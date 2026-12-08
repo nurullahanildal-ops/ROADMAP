@@ -3,7 +3,7 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%97 bitti** (1055 / 1077) · FAZ %97 · bitiş ~1 gün
+**%98 bitti** (1058 / 1078) · FAZ %97 · bitiş ~1 gün
 
 **Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · FAZ 1 Ortak Git altyapısı %97 · FAZ 2 Laptop katılım kapısı %33 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · FAZ 7 Profesyonel kokpit %90 · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %85 · v1.0 Açık sürüm %75
 
@@ -81,13 +81,13 @@ flowchart TD
   - ~~[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-1|1 Laptop hazırlığı]]~~
   - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2|2 Laptop katılımı]] · sıra 1
     - ▶ **[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2a|2a Kurulum ve klon]]** · sıra 1
-    - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2b|2b İlk bağımsız görev]] · sıra 7
-  - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3|3 Kesin kabul kapısı]] · sıra 9
-    - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3a|3a İki yönlü Git]] · sıra 9
-    - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3b|3b Sahiplik yarışı ve merge]] · sıra 10
-    - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3c|3c `yh eko kapi laptop`]] · sıra 11
-  - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-4|4 Paralel başlangıç]] · sıra 14
-    - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-4a|4a Paralel devir kartı]] · sıra 14
+    - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2b|2b İlk bağımsız görev]] · sıra 5
+  - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3|3 Kesin kabul kapısı]] · sıra 7
+    - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3a|3a İki yönlü Git]] · sıra 7
+    - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3b|3b Sahiplik yarışı ve merge]] · sıra 8
+    - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3c|3c `yh eko kapi laptop`]] · sıra 9
+  - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-4|4 Paralel başlangıç]] · sıra 12
+    - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-4a|4a Paralel devir kartı]] · sıra 12
   - ~~[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-5|5 Ortak depoyu Gitea'da aç ve aktar (varez/yol-haritasi)]]~~
 - **[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör|FAZ 3 Ortak sözleşmeler ve çekirdek]]**
   - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1|1 Katalog çekirdeği]] · sıra —
@@ -176,7 +176,7 @@ flowchart TD
   - ~~[[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-8|8 Veri uçları]]~~
   - ~~[[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-9|9 Nabza CPU / GPU / RAM ölçümü ekle]]~~
   - ~~[[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-11|11 Çözüm: Skill önerisi: «eko-kpt» iş türü tekrarlıyor]]~~
-  - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-16|16 Çözüm: Tam takım TEMP'te artık bıraktı: 1 öğe (21e615b3)]] · sıra 8
+  - ★ [[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-16|16 Çözüm: Tam takım TEMP'te artık bıraktı: 1 öğe (21e615b3)]] · sıra 6
 - -- **[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren|FAZ 7 Profesyonel kokpit (2. parça)]]**
   - ~~[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-10|10 Bilgisayarlar paneline bu makinenin ölçümü ve Git ileri / geri sayısı]]~~
   - ~~[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-12|12 Ekran testi: yol haritası ilk ekranda değil]]~~
@@ -241,13 +241,13 @@ flowchart TD
   - ~~[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-10|10 Fikir hattında öneri listesi sorudan önce]]~~
   - ~~[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-11|11 Devir 'Senden' satırı kişinin koşacağı işi göstermiyor (karar 'ben koşarım' dediğinde)]]~~
   - ~~[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-12|12 Kural: kim karar verir, kime ne sorulur]]~~
-  - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-13|13 Bekleyen soruları vekil cevaplar]] · sıra 12
-    - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-13a|13a `yh vekil` geçişi]] · sıra 12
-    - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-13b|13b Her madde geçişinde en az tokenle vekil]] · sıra 13
+  - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-13|13 Bekleyen soruları vekil cevaplar]] · sıra 10
+    - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-13a|13a `yh vekil` geçişi]] · sıra 10
+    - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-13b|13b Her madde geçişinde en az tokenle vekil]] · sıra 11
   - ~~[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-14|14 Claude tarafı ve görünürlük]]~~
   - ~~[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-15|15 Vekil kararını çağıranlar doğru anlatsın ve uygulasın]]~~
-  - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-17|17 Koşu işçisinin paket sözleşmesi vekil cevabında durmasın]] · sıra 5
-  - ★ [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-18|18 Vekil kuralı küresel CLAUDE.md ve yh-isci ajanına da yazılsın]] · sıra 6
+  - ~~[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-17|17 Koşu işçisinin paket sözleşmesi vekil cevabında durmasın]]~~
+  - ~~[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-18|18 Vekil kuralı küresel CLAUDE.md ve yh-isci ajanına da yazılsın]]~~
 - ~~[[Bilgi katmanı ve görünüm — projeyi baştan sona görmek|Bilgi katmanı ve görünüm]]~~
 - ~~[[Bilgi katmanı ve görünüm 2 — Projeyi baştan sona tek yerden görmek|Bilgi katmanı ve görünüm (2. parça)]]~~
 - ~~[[Bilgi katmanı ve görünüm 3 — Projeyi baştan sona tek yerden görmek|Bilgi katmanı ve görünüm (3. parça)]]~~
@@ -262,9 +262,9 @@ flowchart TD
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-3|3 `yh kos --ekip`]]~~
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-4|4 `yh ekip al`]]~~
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5|5 SSH uzak ajan yuvasını sil; yh uzak ve tam takım uzak kalır]]~~
-  - -- [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6|6 Laptop tarifi ve gerçek deneme]] · sıra 15
+  - -- [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6|6 Laptop tarifi ve gerçek deneme]] · sıra 13
     - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6a|6a Tarif]]~~
-    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6b|6b Gerçek deneme]] · sıra 15
+    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6b|6b Gerçek deneme]] · sıra 13
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-7|7 yh ekip devral komutu]]~~
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-8|8 Tam kurulum: yh'nin makinede gerekenleri denetlenir, eksikler onayla kurulur]]~~
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-9|9 Makineden makineye koşu başlatma ve iş alma sırası]]~~
