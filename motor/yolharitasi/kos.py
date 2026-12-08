@@ -3654,14 +3654,23 @@ def _sur(
     return sonuc
 
 
-def _kuyruk_uygula(ayar: Ayar) -> None:
-    """Yazma kuyruğunu uygular; hata sürücüyü durdurmaz (olaya yazılır)."""
+def _kuyruk_uygula(ayar: Ayar) -> list[str]:
+    """Yazma kuyruğunu uygular; hata sürücüyü durdurmaz (olaya yazılır). Dönüş: uygulanan kayıtlar."""
     from . import kuyruk, olay
 
     try:
-        kuyruk.uygula(ayar)
+        return kuyruk.uygula(ayar)
     except Exception as e:  # noqa: BLE001
         olay.yaz(ayar.durum_dizini, "kos_kuyruk_hata", dosya="", neden=f"{type(e).__name__}: {e}"[:200])
+        return []
+
+
+def _bekleyis_yazilari(ayar: Ayar) -> bool:
+    """Boşta / ekip bekleyişinde kuyruk ve istekler uygulanır. Eskiden yalnız madde bitince uygulanıyordu: iş yokken
+    eklenen madde kuyrukta kalıyor, koşu sonsuza dek boş bekliyordu (2026-12-09). Kuyruktan yazı geldiyse True."""
+    yapilan = _kuyruk_uygula(ayar)
+    _istek_uygula(ayar)
+    return bool(yapilan)
 
 
 def _cozulen_sorunlari_kapat(ayar: Ayar) -> None:
@@ -3961,6 +3970,8 @@ def ekip_bekle(ayar: Ayar, p: str, uyku: Callable[[float], None]) -> None:
         olay.yaz(ayar.durum_dizini, "kos_ekip_oto_al", satirlar=alinan[:10])
     if any("birleşti" in s for s in alinan) or ekip_kos.bosta_esitle(ayar):
         return
+    if _bekleyis_yazilari(ayar):  # kuyruktan yeni iş gelmiş olabilir: beklemeden yeniden seç
+        return
     olay.yaz(ayar.durum_dizini, "kos_ekip_bekle", neden=p[:200], sn=EKIP_BEKLE_SN)
     if _surucu_mu(ayar):  # bekleyen sürücü takılmış sayılmasın; panel / durum güncel nedeni görsün
         v = canli_oku(ayar)
@@ -4009,6 +4020,8 @@ def bosta_bekle(ayar: Ayar, p: str, uyku: Callable[[float], None], onceki: str |
             olay.yaz(ayar.durum_dizini, "kos_ekip_oto_al", satirlar=alinan[:10])
         if any("birleşti" in s for s in alinan) or ekip_kos.bosta_esitle(ayar):
             return neden  # yeni iş gelmiş olabilir: beklemeden yeniden seç
+    if _bekleyis_yazilari(ayar):
+        return neden
     if _surucu_mu(ayar):
         v = canli_oku(ayar)
         v["bekliyor"] = neden
