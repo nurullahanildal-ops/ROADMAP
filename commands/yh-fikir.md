@@ -10,6 +10,9 @@ Boşsa: `yh sor fikirler`, hangisinin süreceğini sor; dur.
 **Plan mode:** önce `EnterPlanMode`. Plan mode'da yalnız okunur: harita, fikir kartı, karar, not ve kaynak dosyalarına yazılmaz.
 Yazım onaydan sonra (`ExitPlanMode`) başlar.
 
+**Vekil (F-0084):** her AskUserQuestion'dan önce süzgeç; vekil açıksa (`reference/beyin.md`) iç soruyu kendin karara bağla,
+yalnız `SOR` gelen kritik soruyu düz dille sor.
+
 Plan mode'da (salt okuma):
 1. Notu ayrıştır: kısa başlık, amaç, kabul, boyut, alan. Bu sohbette önceki yh çıktısına bağlı mı bak.
 1a. **Hedef motor (F-0062):** `yh proje coz "<not>"`. `hedef:` çıkarsa fikir o motorundur: 2.–8. adımlar hedefin haritasında
