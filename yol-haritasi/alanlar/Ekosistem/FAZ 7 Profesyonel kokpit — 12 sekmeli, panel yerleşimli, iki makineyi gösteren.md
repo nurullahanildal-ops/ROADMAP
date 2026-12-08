@@ -113,7 +113,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - karar:: K-0473
     - kanit:: test 84/84 tests/test_eklenti_dosya.py + test_vsix + eklenti testleri; ruff ve mypy temiz; dosya: eklenti/yh-harita/src/dosya/index.js; dosya: eklenti/yh-harita/package.json; dosya: tests/test_eklenti_dosya.py; VS Code'da canlı denenmedi; eksik: uzak dosya makine etiketiyle (veri kaynağı yok, ayrı iş açıldı)
     - bulunan:: 0/1
-- [ ] **6** Ajanlar ve çıktı kartları [id:: eko-kpt-6] [dependsOn:: eko-kpt-5] ^eko-kpt-6
+- [x] **6** Ajanlar ve çıktı kartları [id:: eko-kpt-6] [dependsOn:: eko-kpt-5] ^eko-kpt-6
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
   - [x] **6a** Çıktı kartı [id:: eko-kpt-6a] ^eko-kpt-6a
@@ -128,12 +128,13 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - karar:: K-0521
     - kanit:: test 581/581 (1 atlandı) tests/test_eklenti_cikti.py + tests/test_eko_json.py + eklenti testleri · dosya: eklenti/yh-harita/src/cikti/kart.js · dosya: eklenti/yh-harita/src/cikti/index.js · dosya: motor/yolharitasi/haritaveri.py · ruff/mypy temiz · gerçek katalog salt okundu: 611 kayıt · VS Code'da canlı denenmedi · eksik: bu projede [baglayicilar] katalog ayarı yazılmadı
     - bulunan:: 0/1
-  - [ ] **6b** Kişi işlem kartı [id:: eko-kpt-6b] [dependsOn:: eko-kpt-6a] ^eko-kpt-6b
+  - [x] **6b** Kişi işlem kartı [id:: eko-kpt-6b] [dependsOn:: eko-kpt-6a] ^eko-kpt-6b
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - sade:: dosya, klasör, ajan, makine, komut tek tık
-    - dosyalar:: eklenti/yh-harita/src/cikti/
+    - dosyalar:: eklenti/yh-harita/src/cikti/, tests/test_eklenti_cikti.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 16/16 tests/test_eklenti_cikti.py tests/test_vsix.py · dosya: eklenti/yh-harita/src/cikti/kart.js · dosya: eklenti/yh-harita/src/cikti/index.js · ruff/mypy temiz · canlı denenmedi (VS Code'da gözle bakılmadı) · makine adı bilgisayar adıdır (yh makine adı cikti verisinde yok)
 - [x] **7** Kalan sekmeler [id:: eko-kpt-7] [dependsOn:: eko-kpt-2] ^eko-kpt-7
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium

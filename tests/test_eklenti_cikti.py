@@ -43,8 +43,18 @@ const vscode = {
   await t("rapor", "silinen.md"); // listede yok
   require("fs").unlinkSync(p.join(k, "r.md"));
   await t("rapor", "r.md"); // listede var, diskten silinmiş
+  const bas = yapilan.length;
+  await t("klasor", "a.stl"); await t("ajan", "a.stl"); await t("makine", "a.stl"); await t("komut", "kur.exe");
+  await t("klasor", "yok.stl"); await t("komut", "yok.stl"); await t("ajan", "<img>.md"); // düğmesi olmayanlar
+  const islem = yapilan.splice(bas);
   console.log(JSON.stringify({
-    kimlik, yapilan, reddedilen,
+    kimlik, yapilan, reddedilen, islem, makine: require("os").hostname(), klasor: p.basename(k),
+    makineli: kart.dugmeler(oge("a.stl", { ajan: "" }), "m1").map((b) => b.ad),
+    kacisli: kart.govde({ liste: [oge("a.stl", { ajan: "<b>" })] }, "<m>"),
+    komut: {
+      ac: kart.komut("C:\\a b\\o'x.stl", "win32"), egik: kart.komut("C:\\a\u2019;calc;\\r.md", "win32"),
+      exe: kart.komut("C:\\a\\kur.exe", "win32"), mac: kart.komut("/a/o'x.md", "darwin"), linux: kart.komut("/a/kur.sh", "linux"),
+    },
     dugme: Object.fromEntries(liste.map((d) => [d.ad, kart.dugmeler(d).map((b) => b.ad)])),
     govde: gonderilen[0], sayfa: w.webview.html, secenek: w.webview.options,
     ayarsiz: kart.govde({ katalog: null, liste: [] }), bozuk: kart.govde(null),
@@ -68,11 +78,30 @@ class TestCiktiKarti(unittest.TestCase):
 
     def test_dugmeler_ture_gore(self):
         d = self.s["dugme"]
-        self.assertEqual(d["a.stl"], ["STL aç", "Konum", "Yolu kopyala"])
-        self.assertEqual(d["b.blend"], ["Blender aç", "Konum", "Yolu kopyala"])
-        self.assertEqual(d["r.md"], ["Rapor aç", "Konum", "Yolu kopyala"])
-        self.assertEqual(d["kur.exe"], ["Konum", "Yolu kopyala"])
-        self.assertEqual(d["yok.stl"], ["Yolu kopyala"])
+        ortak = ["Konum", "Klasörü aç", "Yolu kopyala", "Komutu kopyala", "Ajan: modelleme"]
+        self.assertEqual(d["a.stl"], ["STL aç", *ortak])
+        self.assertEqual(d["b.blend"], ["Blender aç", *ortak])
+        self.assertEqual(d["r.md"], ["Rapor aç", *ortak])
+        self.assertEqual(d["kur.exe"], ortak)
+        self.assertEqual(d["yok.stl"], ["Yolu kopyala", "Ajan: modelleme"])
+        self.assertEqual(self.s["makineli"][-2:], ["Komutu kopyala", "Makine: m1"])
+
+    def test_kisi_islemi_tek_tik(self):
+        islem = self.s["islem"]
+        self.assertEqual(islem[:3], [["dis", self.s["klasor"]], ["pano", "modelleme"], ["pano", self.s["makine"]]])
+        self.assertEqual(len(islem), 4)  # komut kopyalandı; düğmesi olmayan üç istek işlenmedi
+        self.assertEqual(islem[3][0], "pano")
+        self.assertIn(f"Makine: {self.s['makine']}", self.s["govde"])
+        self.assertIn("Ajan: &lt;b&gt;", self.s["kacisli"])
+        self.assertIn("Makine: &lt;m&gt;", self.s["kacisli"])
+
+    def test_komut_tirnakli_ve_calistirilabiliri_acmaz(self):
+        k = self.s["komut"]
+        self.assertEqual(k["ac"], "Invoke-Item -LiteralPath 'C:\\a b\\o''x.stl'")
+        self.assertEqual(k["egik"], "Invoke-Item -LiteralPath 'C:\\a\u2019\u2019;calc;\\r.md'")
+        self.assertEqual(k["exe"], "Set-Location -LiteralPath 'C:\\a'")
+        self.assertEqual(k["mac"], "open '/a/o'\\''x.md'")
+        self.assertEqual(k["linux"], "cd '/a'")
 
     def test_tik_dogru_eylemi_yapar(self):
         self.assertEqual(self.s["yapilan"], [
