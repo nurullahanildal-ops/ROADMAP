@@ -53,7 +53,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - sorun:: S-0143
     - oturum:: elle
     - kanit:: Amaç gerçekleşti: laptop kendi koşusuyla 24 iş dalını bağımsız yürüttü ve ana dala birleşti (git log main: 'yh ekip al: yh/laptop/*' 24 birleşim; ilk 2026-12-05 mot-bas-162, son 2026-12-08 mot-bey-19; Gitea'da 49 origin/yh/laptop/* dalı; commit yazarı laptop). K-0543'teki EKO-KTL-3a yolu yazıldığı hâliyle kapanamazdı: 3a üst madde 2'ye bağlı, 2 de 2b'yi içeriyor (döngü) ve laptop kapsamı EKO almıyor. 2026-12-08 elle oturum (masaüstü), laptop main ba60a43d'ye eşitlendi
-- [ ] **3** Kesin kabul kapısı [id:: eko-ktl-3] [dependsOn:: eko-ktl-2] ^eko-ktl-3
+- [x] **3** Kesin kabul kapısı [id:: eko-ktl-3] [dependsOn:: eko-ktl-2] ^eko-ktl-3
   - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
   - efor:: sonnet-medium
   - [x] **3a** İki yönlü Git [id:: eko-ktl-3a] ^eko-ktl-3a
@@ -68,7 +68,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 10/10 (tests.test_altsurec_kodlama + tests.test_eko_kapi: çıplak depo + iki yerel klon; sahiplik yarışı, paralel, çakışmalı merge), ruff ve mypy temiz · dosya: motor/yolharitasi/eko/kapi.py · dosya: tests/test_eko_kapi.py · gerçek iki makinede koşulmadı (ağ alt ajana yasak); gerçek rapor EKO-KTL-3c'de
-  - [ ] **3c** `yh eko kapi laptop` [id:: eko-ktl-3c] [dependsOn:: eko-ktl-3b] ^eko-ktl-3c
+  - [x] **3c** `yh eko kapi laptop` [id:: eko-ktl-3c] [dependsOn:: eko-ktl-3b] ^eko-ktl-3c
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - dosyalar:: motor/yolharitasi/eko/kapi.py, motor/yolharitasi/cli.py, tests/test_eko_kapi.py
     - efor:: sonnet-medium
@@ -80,6 +80,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - soru_makine:: ana
     - karar:: K-0559
     - oturum:: elle
+    - kanit:: gerçek iki makine: yh eko kapi laptop GEÇTİ 9/9 (2026-12-08 23:25; 5. madde: origin/main ve görev ağacı iki makinede aynı) · dosya: yol-haritasi/rapor/eko-kapi-laptop.md · sınama ref'leri silindi
 - [ ] **4** Paralel başlangıç [id:: eko-ktl-4] [dependsOn:: eko-ktl-3] ^eko-ktl-4
   - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
   - efor:: sonnet-medium
