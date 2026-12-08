@@ -62,3 +62,21 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: dosya: motor/yolharitasi/eko/saglik.py · dosya: tests/test_eko_saglik_uzak.py · test 30/30 (test_eko_saglik + test_eko_saglik_uzak) · ruff temiz · mypy koşulamadı: Uygulama Denetimi mypy DLL'ini engelledi
+- [ ] **28** Önlem: Canlı depoyu klonlayan test ayrık HEAD'li tam takımda dalsız kalır [id:: eko-ksf-28] ^eko-ksf-28
+  - oncelik:: P1
+  - ders:: Canlı depoyu klonlayan test ayrık HEAD'li tam takımda dalsız
+  - kaynak:: ders Canlı depoyu klonlayan test ayrık HEAD'li tam takımda dalsız
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **29** Önlem: İki makine aynı kapı sorusunu ayrı numarayla yazınca laptop dalı birleşmez [id:: eko-ksf-29] ^eko-ksf-29
+  - oncelik:: P1
+  - ders:: İki makine aynı kapı sorusunu ayrı numarayla yazınca laptop
+  - kaynak:: ders İki makine aynı kapı sorusunu ayrı numarayla yazınca laptop
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **30** Önlem: Panelden açılan koşu kişi yazınca duruyordu (kos kipi) [id:: eko-ksf-30] ^eko-ksf-30
+  - oncelik:: P1
+  - ders:: Panelden açılan koşu kişi yazınca duruyordu (kos kipi)
+  - kaynak:: ders Panelden açılan koşu kişi yazınca duruyordu (kos kipi)
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium

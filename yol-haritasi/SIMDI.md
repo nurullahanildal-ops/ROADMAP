@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (1076 / 1091 yaprak) · güncellendi 2026-12-08T19:39:01+03:00
+yol-haritasi · %98 (1077 / 1094 yaprak) · güncellendi 2026-12-08T19:42:46+03:00
 
 ▶ **[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]]** Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh) · sırada
   Motor › Plan yürütücü (23. parça) › 119 › 119c
@@ -10,9 +10,12 @@ yol-haritasi · %98 (1076 / 1091 yaprak) · güncellendi 2026-12-08T19:39:01+03:
 
 1. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
 2. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
-3. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3b|EKO-KTL-3b]] Sahiplik yarışı ve merge
-4. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-13b|MOT-BEY-13b]] Her madde geçişinde en az tokenle vekil
-5. [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-24|MOT-SRG-24]] Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm. K-0409 ile K-0411 birbiriyle çe
+3. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3c|EKO-KTL-3c]] `yh eko kapi laptop`
+4. [[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-28|EKO-KSF-28]] Önlem: Canlı depoyu klonlayan test ayrık HEAD'li tam takımda dalsız kalır
+5. [[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-29|EKO-KSF-29]] Önlem: İki makine aynı kapı sorusunu ayrı numarayla yazınca laptop dalı birleşmez
+6. [[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-30|EKO-KSF-30]] Önlem: Panelden açılan koşu kişi yazınca duruyordu (kos kipi)
+7. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-13b|MOT-BEY-13b]] Her madde geçişinde en az tokenle vekil
+8. [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-24|MOT-SRG-24]] Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm. K-0409 ile K-0411 birbiriyle çe
 
 ## Kişi kararı bekliyor
 
@@ -26,4 +29,4 @@ yol-haritasi · %98 (1076 / 1091 yaprak) · güncellendi 2026-12-08T19:39:01+03:
 
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 
-Biten / iptal yaprak: 1100
+Biten / iptal yaprak: 1101

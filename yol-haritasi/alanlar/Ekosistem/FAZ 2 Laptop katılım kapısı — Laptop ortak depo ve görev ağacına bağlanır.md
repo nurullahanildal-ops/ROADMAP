@@ -62,11 +62,12 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 5/5 (tests.test_eko_kapi: çıplak depo + iki yerel klon), ruff ve mypy temiz · dosya: motor/yolharitasi/eko/kapi.py · gerçek iki makinede koşulmadı (ağ alt ajana yasak); gerçek rapor EKO-KTL-3c'de
-  - [ ] **3b** Sahiplik yarışı ve merge [id:: eko-ktl-3b] [dependsOn:: eko-ktl-3a] ^eko-ktl-3b
+  - [x] **3b** Sahiplik yarışı ve merge [id:: eko-ktl-3b] [dependsOn:: eko-ktl-3a] ^eko-ktl-3b
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - dosyalar:: motor/yolharitasi/eko/kapi.py, tests/test_eko_kapi.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 10/10 (tests.test_altsurec_kodlama + tests.test_eko_kapi: çıplak depo + iki yerel klon; sahiplik yarışı, paralel, çakışmalı merge), ruff ve mypy temiz · dosya: motor/yolharitasi/eko/kapi.py · dosya: tests/test_eko_kapi.py · gerçek iki makinede koşulmadı (ağ alt ajana yasak); gerçek rapor EKO-KTL-3c'de
   - [ ] **3c** `yh eko kapi laptop` [id:: eko-ktl-3c] [dependsOn:: eko-ktl-3b] ^eko-ktl-3c
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - dosyalar:: motor/yolharitasi/eko/kapi.py, motor/yolharitasi/cli.py, tests/test_eko_kapi.py
@@ -98,3 +99,12 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
   - oncelik:: P0
   - sorun:: S-0143
   - kanit:: test 230/230 OK (test_ana_oturum_127, test_elle_oturum, test_kos_surekli_128 ve ilgili modüller); ruff temiz; mypy koşulamadı (Uygulama Denetimi engeli); ölçüm: eko-ktl-2b için ana_oturum_satiri artık 'bu sohbet' (1/1); dosya: motor/yolharitasi/kos.py
+- [?] **7** Çözüm: Skill önerisi: «eko-ktl» iş türü tekrarlıyor [id:: eko-ktl-7] ^eko-ktl-7
+  - oncelik:: P2
+  - sorun:: S-0145
+  - soru:: «eko-ktl» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
+  - secenek:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - secenek:: Gerek yok, skill'siz sürsün
+  - secenek:: Sonra sor
+  - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
+  - soru_makine:: ana
