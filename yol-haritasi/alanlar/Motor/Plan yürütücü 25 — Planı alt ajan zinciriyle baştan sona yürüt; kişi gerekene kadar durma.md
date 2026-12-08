@@ -54,7 +54,7 @@ kod: MOT-KOS
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0457
   - kanit:: test 17/17 tests/test_sira.py · test 320/320 etkilenen testler · dosya: motor/yolharitasi/sira.py · ruff/mypy temiz
-- [?] **119e** yh makine gorev-kur: laptopta uzak takım görevini kişi onayıyla bir kez kaydet [id:: mot-kos-119e] ^mot-kos-119e
+- [ ] **119e** yh makine gorev-kur: laptopta uzak takım görevini kişi onayıyla bir kez kaydet [id:: mot-kos-119e] [dependsOn:: eko-ktl-3c, mot-kos-119c] ^mot-kos-119e
   - ust:: mot-kos-119
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/cli.py,motor/yolharitasi/uzak.py,tests/test_tam_takim_uzak.py
@@ -65,3 +65,10 @@ kod: MOT-KOS
   - secenek:: Maddeler böyle kalsın
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - soru_makine:: ana
+  - karar:: K-0561
+- [ ] **133** İstek I-0022: soru MOT-KOS-119e için öneri seçeneklerini zenginleştir (cevabı kişi verir) [id:: mot-kos-133] ^mot-kos-133
+  - oncelik:: P0
+  - kaynak:: istek I-0022
+  - sade:: Soru için Claude öneri hazırlar, karar kişide kalır.
+  - efor:: sonnet-medium
+  - bulundu:: mot-kos-119e
