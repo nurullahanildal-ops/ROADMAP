@@ -40,10 +40,16 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - sorun:: S-0117
     - oturum:: elle
     - kanit:: 2026-12-08 ana oturum laptopta kartın 'bu laptop' yolunu uyguladı: var olan klon C:\Projeler\yol-haritasi taşınmadı (K-0342); anahtar id_gitea_laptop + ssh config IdentityFile/BatchMode; laptop main 22668bac'ye alındı; laptoptan git ls-remote git@gitea:varez/yol-haritasi.git main -> 22668bac; kur_kullanici.py --katilim 5/5 tamam. Açık: claude update (2.1.191) kişide; origin hâlâ GitHub (masaüstüyle aynı, origin->Gitea geçişi iki makinede birlikte yapılmalı)
-  - [ ] **2b** İlk bağımsız görev [id:: eko-ktl-2b] [dependsOn:: eko-ktl-2a] ^eko-ktl-2b
+  - [/] **2b** İlk bağımsız görev [id:: eko-ktl-2b] [dependsOn:: eko-ktl-2a] ^eko-ktl-2b
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - efor:: sonnet-medium
     - oncelik:: P1
+    - soru:: EKO-KTL-2b laptopta yapılır: /yh-kos ile EKO-KTL-3a sahiplenilir, dalda commit, push, PR. Alt ajan bunu yapamaz (commit, push, ağ yasak). Nasıl ilerlesin?
+    - secenek:: Laptopta /yh-kos'u ben başlatırım
+    - secenek:: Ana oturum SSH ile laptopta yürütsün
+    - oneri:: Laptopta /yh-kos'u ben başlatırım
+    - soru_makine:: ana
+    - karar:: K-0543
 - [ ] **3** Kesin kabul kapısı [id:: eko-ktl-3] [dependsOn:: eko-ktl-2] ^eko-ktl-3
   - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
   - efor:: sonnet-medium
