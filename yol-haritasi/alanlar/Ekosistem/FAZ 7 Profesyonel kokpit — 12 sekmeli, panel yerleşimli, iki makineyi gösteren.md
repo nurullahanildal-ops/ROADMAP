@@ -116,9 +116,9 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
 - [ ] **6** Ajanlar ve çıktı kartları [id:: eko-kpt-6] [dependsOn:: eko-kpt-5] ^eko-kpt-6
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
-  - [ ] **6a** Çıktı kartı [id:: eko-kpt-6a] ^eko-kpt-6a
+  - [x] **6a** Çıktı kartı [id:: eko-kpt-6a] ^eko-kpt-6a
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
-    - dosyalar:: eklenti/yh-harita/src/cikti/
+    - dosyalar:: eklenti/yh-harita/src/cikti/, eklenti/yh-harita/extension.js, eklenti/yh-harita/package.json, motor/yolharitasi/haritaveri.py, tests/test_eko_json.py
     - efor:: sonnet-medium
     - oncelik:: P1
     - soru:: Çıktı kartı listedeki tek klasörle ekranda görünmez: eklentinin ana ve tanım dosyası, ajan çıktılarını okuyan motor dosyası ve testler de değişmeli. Bu iş onları da değiştirebilsin mi?
@@ -126,6 +126,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - secenek:: Yalnız eklenti dosyaları eklensin; kart şimdilik koşu kayıtlarını göstersin, katalog ayrı iş olsun
     - oneri:: Evet, bu dosyalar işin listesine eklensin (katalog yolu ayardan okunur)
     - karar:: K-0521
+    - kanit:: test 581/581 (1 atlandı) tests/test_eklenti_cikti.py + tests/test_eko_json.py + eklenti testleri · dosya: eklenti/yh-harita/src/cikti/kart.js · dosya: eklenti/yh-harita/src/cikti/index.js · dosya: motor/yolharitasi/haritaveri.py · ruff/mypy temiz · gerçek katalog salt okundu: 611 kayıt · VS Code'da canlı denenmedi · eksik: bu projede [baglayicilar] katalog ayarı yazılmadı
   - [ ] **6b** Kişi işlem kartı [id:: eko-kpt-6b] [dependsOn:: eko-kpt-6a] ^eko-kpt-6b
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - sade:: dosya, klasör, ajan, makine, komut tek tık

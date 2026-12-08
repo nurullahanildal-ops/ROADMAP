@@ -42,3 +42,14 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - kuyruk:: sonra
   - bulundu:: eko-kpt-7a
   - oncelik:: P3
+- [?] **15** Çıktı kartında katalog yolunu proje ayarına yaz [id:: eko-kpt-15] ^eko-kpt-15
+  - efor:: sonnet-medium
+  - dosyalar:: .yolharitasi.toml
+  - sade:: Ajan çıktıları kartlarda görünsün diye katalog dosyasının yeri proje ayarına eklenir
+  - kuyruk:: sonra
+  - bulundu:: eko-kpt-6a
+  - soru:: Yeni maddelerde yer / sıra: MOT-KOS-122 sırasız olabilir: EKO-KPT-15 ile aynı dosya (.yolharitasi.toml), aralarında bağ yok. Ne yapılsın?
+  - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - secenek:: Maddeler böyle kalsın
+  - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - soru_makine:: ana

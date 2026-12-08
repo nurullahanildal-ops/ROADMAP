@@ -98,3 +98,11 @@ kod: MOT-BEY
   - kuyruk:: sonra
   - bulundu:: mot-bey-14a
   - oncelik:: P3
+  - soru:: MOT-BEY-18 Gereksiz soru sormama kuralı yol haritası kullanmayan projelerde de geçerli olsun: bu iş korunan dosyaya dokunuyor (.claude/agents/yh-isci.md). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+  - sorun:: S-0131
+  - secenek:: Evet, yap: Gereksiz soru sormama kuralı yol haritası kullanmayan proje…
+  - secenek:: Bekle: .claude/agents/yh-isci.md için önce planı göster
+  - secenek:: Hayır: Gereksiz soru sormama kuralı yol haritası kullanm… yapılmasın
+  - oneri:: Evet, yap: Gereksiz soru sormama kuralı yol haritası kullanmayan proje…
+  - karar:: K-0531
+  - onay:: kişi 2026-12-08: Evet, yap: Gereksiz soru sormama kuralı yol haritası kullanmayan proje… (panelden, 2026-12-08) (K-0531)
