@@ -54,3 +54,14 @@ kod: MOT-KOS
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0457
   - kanit:: test 17/17 tests/test_sira.py · test 320/320 etkilenen testler · dosya: motor/yolharitasi/sira.py · ruff/mypy temiz
+- [?] **119e** yh makine gorev-kur: laptopta uzak takım görevini kişi onayıyla bir kez kaydet [id:: mot-kos-119e] ^mot-kos-119e
+  - ust:: mot-kos-119
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/cli.py,motor/yolharitasi/uzak.py,tests/test_tam_takim_uzak.py
+  - sade:: Laptoptaki test görevini tek komutla, kişi onayıyla kurmak
+  - bulundu:: mot-kos-119d
+  - soru:: Yeni maddelerde yer / sıra: MOT-KOS-119e sırasız olabilir: EKO-KTL-3c ile aynı dosya (motor/yolharitasi/cli.py), aralarında bağ yok (+2 madde daha). Ne yapılsın?
+  - secenek:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - secenek:: Maddeler böyle kalsın
+  - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
+  - soru_makine:: ana

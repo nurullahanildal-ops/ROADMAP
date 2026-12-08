@@ -40,7 +40,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - sorun:: S-0117
     - oturum:: elle
     - kanit:: 2026-12-08 ana oturum laptopta kartın 'bu laptop' yolunu uyguladı: var olan klon C:\Projeler\yol-haritasi taşınmadı (K-0342); anahtar id_gitea_laptop + ssh config IdentityFile/BatchMode; laptop main 22668bac'ye alındı; laptoptan git ls-remote git@gitea:varez/yol-haritasi.git main -> 22668bac; kur_kullanici.py --katilim 5/5 tamam. Açık: claude update (2.1.191) kişide; origin hâlâ GitHub (masaüstüyle aynı, origin->Gitea geçişi iki makinede birlikte yapılmalı)
-  - [/] **2b** İlk bağımsız görev [id:: eko-ktl-2b] [dependsOn:: eko-ktl-2a] ^eko-ktl-2b
+  - [!] **2b** İlk bağımsız görev [id:: eko-ktl-2b] [dependsOn:: eko-ktl-2a, eko-ktl-6] ^eko-ktl-2b
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - efor:: sonnet-medium
     - oncelik:: P1
@@ -50,6 +50,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - oneri:: Laptopta /yh-kos'u ben başlatırım
     - soru_makine:: ana
     - karar:: K-0543
+    - sorun:: S-0143
 - [ ] **3** Kesin kabul kapısı [id:: eko-ktl-3] [dependsOn:: eko-ktl-2] ^eko-ktl-3
   - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
   - efor:: sonnet-medium
@@ -90,3 +91,6 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
   - secenek:: Şimdilik Gitea'ya geçme, laptop GitHub deposundan bağlansın
   - oneri:: Etkileşimli bir Claude oturumu adım adım yapsın (onaylarımla, Gitea girişi bende)
   - kanit:: ölçüm 2026-12-07 22:4x etkileşimli oturum (K-0431): Gitea API ile varez/yol-haritasi (özel, boş) açıldı 201; masaüstü anahtarı ~/.ssh/gitea_masaustu Gitea'ya kaydedildi (id 3), ~/.ssh/config Host gitea (10.77.0.1:2222, User git); git remote gitea + git push gitea main; git ls-remote git@gitea:varez/yol-haritasi.git main masaüstünden ve laptoptan 1 satır (23bda4d6 refs/heads/main). origin GitHub kaldı; gitea uzak dalı elle push ile güncellenir.
+- [ ] **6** Çözüm: yh kos teşhis (hata): K-0543'te kişi "ana oturum SSH ile laptopta yürütsün" dedi ama sürücü bu kararı görmüyor, maddeyi  [id:: eko-ktl-6] ^eko-ktl-6
+  - oncelik:: P0
+  - sorun:: S-0143

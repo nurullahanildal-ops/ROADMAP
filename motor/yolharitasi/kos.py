@@ -1026,10 +1026,11 @@ def uzak_tam_takim_ciktisi(
     m: Makine, hedef: Path, komut: str, git: Any = None, uzakta: Any = None, sorgu: Callable[..., Any] | None = None
 ) -> str:
     """Kopyanın HEAD'ini uzağa gönderip koşar; uzak günlükten yalnız özet ve düşen test satırlarını getirir.
-    Sonuç alınamazsa `YhHata`."""
+    Koşu SSH oturumunda değil, kişi oturumundaki zamanlanmış görevle (119d: SSH'ta py.exe Uygulama Denetimi'ne takılır);
+    SSH yalnız tetikler ve bekler. Sonuç alınamazsa `YhHata`."""
     from . import uzak, uzak_ssh
 
-    s = uzak.calistir(m, hedef, komut, zaman=UZAK_TAM_SURE, git=git, uzakta=uzakta)
+    s = uzak.calistir(m, hedef, komut, zaman=UZAK_TAM_SURE, git=git, uzakta=uzakta or uzak.gorevle_calistir)
     if not s.tamam or not s.log:
         neden = "; ".join(s.uyari[-1:] + s.son[-1:]) or "sonuç yok"
         raise YhHata(f"uzak koşu başarısız (kod {s.kod}): {neden}"[:200])

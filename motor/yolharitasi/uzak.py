@@ -82,7 +82,7 @@ $w=Join-Path {_ps(cikti)} ('is-'+$ad);$log=Join-Path {_ps(cikti)} ($ad+'.log')
 function Say($a,$s){{ Write-Output ("YH|{{0}}|{{1}}" -f $a,(($s -join ' ') -replace '[\\r\\n]',' ')) }}
 function Duz($x){{ if ($x -is [System.Management.Automation.ErrorRecord]) {{ $x.ToString() }} else {{ $x }} }}
 git -C $kok worktree add --detach $w $dal *> $null
-if ($LASTEXITCODE -ne 0) {{ Say kod 125; Say hata 'calisma agaci acilamadi'; exit 0 }}
+if ($LASTEXITCODE -ne 0) {{ Say kod 125; Say hata 'calisma agaci acilamadi'; return }}
 Set-Location -LiteralPath $w
 $global:LASTEXITCODE=0
 try {{ & ([scriptblock]::Create({_ps(komut)})) *>&1 | ForEach-Object {{ Duz $_ }} | Out-File -Encoding utf8 -LiteralPath $log
@@ -230,6 +230,150 @@ def rapor(m: Makine, s: Sonuc) -> str:
         satir.append(f"son {len(s.son)} satır:")
         satir += [f"  {x}" for x in s.son]
     return "\n".join(satir)
+
+
+# --- MOT-KOS-119d: uzak betik kişi oturumundaki zamanlanmış görevle ----------------------------------------------------
+# Laptopta SSH oturumunda py.exe Uygulama Denetimi'ne takılır; kişinin açık oturumunda çalışır. SSH yalnız tetikler:
+# 1) iş dosyası (`<çıktı>/yh-gorev/is.ps1`) yazılır, görev zaten koşuyorsa yazılmaz;
+# 2) `schtasks /Run` 'Interactive only' görevi başlatır; görev iş dosyasını koşar, sonucu `sonuc-<no>.txt`ye yazar;
+# 3) SSH sonucu bekleyip okur (zaman aşımı). Görev kaydı bir kez, kişi onayıyla (`gorev_kur`); güvenlik ayarı gevşetilmez
+#    (ExecutionPolicy değişmez, en yüksek yetki istenmez, parola saklanmaz).
+GOREV_ADI = "yh-uzak-takim"
+GOREV_DIZINI = "yh-gorev"
+GOREV_BASLAMA = 90  # sn: görev bu sürede başlamazsa kişi oturumu kapalı sayılır
+GOREV_ARALIK = 5  # sn: sonuç yoklama aralığı
+_TR_EN_COK = 261  # `schtasks /TR` sınırı
+_GOREV_BUSY = 126
+_GOREV_YOK = 127
+
+
+def _gorev_dizini(m: Makine) -> str:
+    if not m.cikti:
+        raise YhHata(f"uzak: makine `{m.ad}` için makineler.toml'da `cikti` klasörü tanımlı değil")
+    return m.cikti.strip().replace("\\", "/").rstrip("/") + "/" + GOREV_DIZINI
+
+
+def gorev_eylemi(m: Makine) -> str:
+    """Görevin koştuğu komut: iş dosyasını okuyup koşar. Çift tırnak yok (schtasks / PowerShell tırnak sorunu olmaz)."""
+    yol = _gorev_dizini(m) + "/is.ps1"
+    if '"' in yol or "  " in yol:
+        raise YhHata(f"uzak: görev yolu kullanılamaz: {yol}")
+    eylem = (
+        "powershell -NoProfile -NonInteractive -WindowStyle Hidden -Command "
+        f"iex (Get-Content -Raw -Encoding UTF8 -LiteralPath {_ps(yol)})"
+    )
+    if len(eylem) > _TR_EN_COK:
+        raise YhHata(f"uzak: görev komutu çok uzun ({len(eylem)} > {_TR_EN_COK}); `cikti` yolunu kısalt")
+    return eylem
+
+
+def gorev_kayit_betigi(m: Makine) -> str:
+    """Bir kez, kişi onayıyla: kişi oturumunda koşan ('Interactive only', `/IT`) sınırlı yetkili görev."""
+    return (
+        f"New-Item -ItemType Directory -Force -Path {_ps(_gorev_dizini(m))} | Out-Null\n"
+        f"schtasks /Create /F /IT /RL LIMITED /TN {_ps(GOREV_ADI)} /SC ONCE /ST 00:00 /TR {_ps(gorev_eylemi(m))}\n"
+        "if ($LASTEXITCODE -ne 0) { throw 'gorev kaydedilemedi' }\n"
+        "Write-Output 'YH|kayit|tamam'"
+    )
+
+
+def gorev_kur(m: Makine, onay: bool = False, sorgu: Callable[..., Any] | None = None) -> str:
+    """Görevi uzakta kaydeder. Kişi onayı olmadan (`onay=True`) koşmaz."""
+    from . import uzak_ssh
+
+    if not onay:
+        raise YhHata(f"uzak: `{GOREV_ADI}` görev kaydı kişi onayı ister (bir kez)")
+    s = (sorgu or uzak_ssh.calistir)(m, gorev_kayit_betigi(m), dizin=m.cikti)
+    if not s.tamam or "YH|kayit|tamam" not in s.cikti:
+        raise YhHata(f"uzak: görev kaydı başarısız: {uzak_ssh.hata_ozeti(s.hata, s.cikti, s.kod)}")
+    return f"{m.ad}: `{GOREV_ADI}` görevi kayıtlı (kişi oturumunda koşar)"
+
+
+def _say() -> str:
+    return (
+        "$ErrorActionPreference='Continue'\n"
+        "function Say($a,$s){ Write-Output (\"YH|{0}|{1}\" -f $a,(($s -join ' ') -replace '[\\r\\n]',' ')) }\n"
+    )
+
+
+def _mesgul() -> str:
+    """Koşan görev (`kosuyor` dosyasındaki süreç canlı) varsa `$mesgul`; ölü süreçten kalan işaret silinir."""
+    return (
+        "$mesgul=$false;$k=Join-Path $d 'kosuyor'\n"
+        "if (Test-Path -LiteralPath $k) { $p=(Get-Content -LiteralPath $k -TotalCount 1) -as [int]\n"
+        "  if ($p -and (Get-Process -Id $p -ErrorAction SilentlyContinue)) { $mesgul=$true }\n"
+        "  else { Remove-Item -Force -LiteralPath $k -ErrorAction SilentlyContinue } }\n"
+    )
+
+
+def gorev_isi(m: Makine, no: str, bt: str) -> str:
+    """Görevin koşacağı iş: `bt`nin çıktısı `sonuc-<no>.txt`ye (önce .tmp, bitince taşınır); süreç `kosuyor`da."""
+    d = _gorev_dizini(m)
+    return (
+        f"$d={_ps(d)};$no={_ps(no)}\n"
+        "$t=Join-Path $d ('sonuc-'+$no+'.tmp');$s=Join-Path $d ('sonuc-'+$no+'.txt');$yhk=Join-Path $d 'kosuyor'\n"
+        "Set-Content -LiteralPath $yhk -Value $PID\n"
+        "try { & {\n" + bt.strip("\n") + "\n} *>&1 | ForEach-Object { \"$_\" } | Out-File -Encoding utf8 -LiteralPath $t }\n"
+        "finally { Move-Item -Force -LiteralPath $t -Destination $s; Remove-Item -Force -LiteralPath $yhk "
+        "-ErrorAction SilentlyContinue }\n"
+    )
+
+
+def gorev_yaz_betigi(m: Makine, no: str, bt: str) -> str:
+    """SSH adım 1: görev koşmuyorsa iş dosyasını yaz; koşuyorsa yazma, `YH|kod|126`. İş gzip + base64 gider
+    (kodlu betik sınırı `uzak_ssh.KODLU_EN_COK`; düz metin tam takımda sınırı aşıyordu)."""
+    import base64
+    import gzip
+
+    paket = base64.b64encode(gzip.compress(gorev_isi(m, no, bt).encode("utf-8"), mtime=0)).decode("ascii")
+    return (
+        _say() + f"$d={_ps(_gorev_dizini(m))}\n"
+        "New-Item -ItemType Directory -Force -Path $d | Out-Null\n" + _mesgul()
+        + f"if ($mesgul) {{ Say kod {_GOREV_BUSY}; Say hata 'gorev zaten kosuyor: ikinci kez baslatilmadi'; return }}\n"
+        f"$ms=New-Object IO.MemoryStream(,[Convert]::FromBase64String('{paket}'))\n"
+        "$gz=New-Object IO.Compression.GZipStream($ms,[IO.Compression.CompressionMode]::Decompress)\n"
+        "$r=New-Object IO.StreamReader($gz,[Text.Encoding]::UTF8);$is=$r.ReadToEnd();$r.Close()\n"
+        "Set-Content -Encoding UTF8 -LiteralPath (Join-Path $d 'is.ps1') -Value $is\n"
+        "Write-Output 'YH|yazildi|1'"
+    )
+
+
+def gorev_tetik_betigi(m: Makine, no: str, bekle: float) -> str:
+    """SSH adım 2: görevi başlat, sonucu bekle, oku. Görev başlamazsa / bitmezse `YH|kod|…` + `YH|hata|…`."""
+    return (
+        _say() + f"$d={_ps(_gorev_dizini(m))};$no={_ps(no)}\n"
+        "$s=Join-Path $d ('sonuc-'+$no+'.txt');$t=Join-Path $d ('sonuc-'+$no+'.tmp');$k=Join-Path $d 'kosuyor'\n"
+        f"$c=schtasks /Run /TN {_ps(GOREV_ADI)} 2>&1\n"
+        f"if ($LASTEXITCODE -ne 0) {{ Say kod {_GOREV_YOK}; "
+        f"Say hata ('gorev baslatilamadi ({GOREV_ADI} kayitli mi, kisi onayiyla bir kez kurulur): '"
+        "+(($c | Select-Object -First 1) -as [string])); "
+        "return }\n"
+        "$t0=Get-Date;$basladi=$false\n"
+        "while (-not (Test-Path -LiteralPath $s)) {\n"
+        "  if ((Test-Path -LiteralPath $t) -or (Test-Path -LiteralPath $k)) { $basladi=$true }\n"
+        "  $g=((Get-Date)-$t0).TotalSeconds\n"
+        f"  if (-not $basladi -and $g -gt {GOREV_BASLAMA}) {{ Say kod {_GOREV_YOK}; "
+        "Say hata 'gorev baslamadi: kisi oturumu acik mi'; return }\n"
+        f"  if ($g -gt {int(bekle)}) {{ Say kod 124; Say hata 'gorev sonucu zaman asiminda gelmedi'; return }}\n"
+        f"  Start-Sleep -Seconds {GOREV_ARALIK} }}\n"
+        "Get-Content -Encoding UTF8 -LiteralPath $s\n"
+        "Remove-Item -Force -LiteralPath $s -ErrorAction SilentlyContinue"
+    )
+
+
+def gorevle_calistir(m: Makine, bt: str, zaman: float, sorgu: Callable[..., Any] | None = None) -> Any:
+    """`calistir(uzakta=…)` için: betiği SSH ile değil kişi oturumundaki görevle koştur, sonucu aynı biçimde döndür."""
+    import secrets
+
+    from . import uzak_ssh
+
+    kos = sorgu or uzak_ssh.calistir
+    no = time.strftime("%Y%m%d%H%M%S") + "-" + secrets.token_hex(2)
+    s = kos(m, gorev_yaz_betigi(m, no, bt), dizin=m.cikti)
+    if not s.tamam or "YH|yazildi|1" not in s.cikti:
+        return s  # meşgul (`YH|kod|126`) ya da bağlantı hatası: `calistir` ayrıştırır
+    bekle = max(GOREV_BASLAMA + GOREV_ARALIK, zaman - 60)
+    return kos(m, gorev_tetik_betigi(m, no, bekle), dizin=m.cikti, zaman_asimi=zaman)
 
 
 # --- MOT-KOS-103c: madde testi uzakta ----------------------------------------------------------------------------------
