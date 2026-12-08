@@ -290,8 +290,9 @@ def _kod_kirli(porcelain: str) -> list[str]:
     return kirli
 
 
-def _cek(depo: Path) -> dict[str, str]:
-    """`git pull --ff-only`; izlenen kod dosyasında yerel değişiklik ya da ayrık dal varsa durur."""
+def _cek(depo: Path, birlestir: bool = False) -> dict[str, str]:
+    """`git pull --ff-only`; izlenen kod dosyasında yerel değişiklik ya da ayrık dal varsa durur. birlestir: Güncelle'nin
+    az önceki commit'i dalı ayırdıysa `origin/main` birleştirilir (çakışmada geri alınır, durur)."""
     git = shutil.which("git")
     if git is None or not (_git(depo, "rev-parse", "--git-dir") or "").strip():
         return _adim("depo", "durdu", "git deposu değil")
@@ -308,6 +309,8 @@ def _cek(depo: Path) -> dict[str, str]:
     if kod != 0:
         sayi = (_git(depo, "rev-list", "--left-right", "--count", "@{upstream}...HEAD") or "").split()
         if len(sayi) == 2 and int(sayi[0]) and int(sayi[1]):
+            if birlestir:
+                return _dal_cek(depo, git, once)
             return _adim("depo", "durdu", f"ayrık dal: önde {sayi[1]} · geride {sayi[0]}; elle birleştir (rebase / merge)")
         return _adim("depo", "durdu", f"git pull --ff-only başarısız: {_son_satir(cikti)}")
     sonra = (_git(depo, "rev-parse", "--short", "HEAD") or "").strip()
@@ -368,12 +371,83 @@ def guncelle(
     calis: Callable[[list[str]], int] | None = None,
     code: str = "",
 ) -> list[dict[str, str]]:
-    """`yh guncelle` (EKL-KUR-8a): depo → skill / komutlar → VS Code paneli. Depo adımı durursa gerisi yapılmaz."""
-    adimlar = [_cek(depo)]
-    if adimlar[0]["durum"] == "tamam":
+    """`yh guncelle` (EKL-KUR-8a): commit → depo → push → skill / komutlar → VS Code paneli. Bir adım durursa gerisi
+    yapılmaz. Güncelle demek "yerel değişikliklerle birlikte son hâle getir" demektir: yh projesi olan depoda
+    commit'lenmemiş kod `yh commit uygula --sahipsiz` ile madde başına commit'lenir (gizli dosya girmez)."""
+    adimlar: list[dict[str, str]] = []
+    c = _commit_adimi(depo)
+    if c is not None:
+        adimlar.append(c)
+        if c["durum"] != "tamam":
+            return adimlar
+    adimlar.append(_cek(depo, birlestir=c is not None))
+    if adimlar[-1]["durum"] == "tamam":
+        if c is not None:
+            adimlar.append(_push_adimi(depo))
         adimlar.append(_kullanici_adimi(depo, cl or _hesap_dizini()))
         adimlar.append(_vsix_adimi(depo, ev, calis, code))
     return adimlar
+
+
+CANLI = ("yol-haritasi", "_durum", "kos_canli.json")
+OTO_ORTAM = "YH_GUNCELLE_OTO"  # "1": VS Code eklentisi kişi basmadan çağırdı
+ISCI_TAZE = 3600  # sn: bundan eski canlı kayıt bayat (çökmüş koşu commit'i sonsuza dek engellemesin)
+
+
+def _isci(depo: Path, simdi: float | None = None) -> str:
+    """Bu makinede dosyaya yazan işçinin madde kodu; yoksa "". Laptop yuvası (makine ≠ yerel) yerel ağaca yazmaz."""
+    try:
+        v = json.loads(depo.joinpath(*CANLI).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    if not isinstance(v, dict):
+        return ""
+    if (time.time() if simdi is None else simdi) - float(v.get("guncelleme") or 0) > ISCI_TAZE:
+        return ""
+    m = v.get("madde")
+    if isinstance(m, dict) and not m.get("kapandi"):
+        return str(m.get("kod") or m.get("id") or "?")
+    yuvalar = v.get("yuvalar")
+    for y in (yuvalar.values() if isinstance(yuvalar, dict) else []):
+        if isinstance(y, dict) and (y.get("kod") or y.get("id")) and str(y.get("makine") or "yerel") == "yerel":
+            return str(y.get("kod") or y.get("id"))
+    return ""
+
+
+def _commit_adimi(depo: Path) -> dict[str, str] | None:
+    """Commit'lenmemiş kod varsa ve depo yh projesiyse `yh commit uygula --sahipsiz`; yapacak iş yoksa None.
+    Yürüyen işçi varsa durur: yarım dosyası commit'lenmez, sürücü de "git ihlali" görmez."""
+    if not (depo / ".yolharitasi.toml").is_file() or shutil.which("git") is None:
+        return None
+    kirli = _git(depo, "status", "--porcelain", "--untracked-files=no")
+    if not kirli or not _kod_kirli(kirli):
+        return None
+    n = len(_kod_kirli(kirli))
+    if os.environ.get(OTO_ORTAM) == "1":  # eklentinin kendiliğinden güncellemesi: commit yalnız kişi Güncelle'ye basınca
+        return _adim("commit", "durdu", f"commit'lenmemiş {n} dosya var; otomatik güncelleme commit atmaz, Güncelle'ye bas")
+    if kod := _isci(depo):
+        return _adim("commit", "durdu", f"{n} dosya commit'lenmedi: koşuda {kod} yürüyor (yarım iş); iş bitince yeniden bas")
+    sonuc, cikti = _kos([sys.executable, str(DEPO / "yh.py"), "--kok", str(depo), "commit", "uygula", "--sahipsiz"], depo)
+    if sonuc != 0:
+        return _adim("commit", "durdu", f"yh commit uygula başarısız: {_son_satir(cikti)}")
+    kalan = _kod_kirli(_git(depo, "status", "--porcelain", "--untracked-files=no") or "")
+    if kalan:  # gizli dosya ya da commit'e girmeyen yol: çekme yine durur, neden burada
+        return _adim("commit", "durdu", f"{len(kalan)} dosya commit'lenemedi (gizli dosya olabilir): {kalan[0].strip()}")
+    satirlar = [s.strip() for s in cikti.splitlines() if s.strip()]
+    gruplar = [s[2:].split(":")[0] for s in satirlar if s.startswith("- ")]
+    ozet = (satirlar[0] if satirlar else f"{n} dosya commit'lendi") + (f" ({', '.join(gruplar)})" if gruplar else "")
+    return _adim("commit", "tamam", ozet)
+
+
+def _push_adimi(depo: Path) -> dict[str, str]:
+    """Güncelle'nin yaptığı commit'ler uzağa gider (zorla gönderme yok). Olmazsa güncelleme sürer, neden yazılır."""
+    if not (_git(depo, "rev-parse", "--abbrev-ref", "@{upstream}") or "").strip():
+        return _adim("push", "atlandi", "izlenen uzak dal yok")
+    git = shutil.which("git") or "git"
+    kod, cikti = _kos([git, "-C", str(depo), "push"], depo)
+    if kod != 0:
+        return _adim("push", "atlandi", f"push edilemedi: {_son_satir(cikti)}")
+    return _adim("push", "tamam", "commit'ler uzağa gönderildi")
 
 
 def guncelle_komutu(depo: Path = DEPO) -> tuple[str, int]:
@@ -382,7 +456,7 @@ def guncelle_komutu(depo: Path = DEPO) -> tuple[str, int]:
     durumlar = {"tamam": "tamam", "atlandi": "atlandı", "durdu": "durdu", "hata": "hata"}
     satirlar = [f"{a['ad']}: {durumlar[a['durum']]} ({a['ayrinti']})" for a in adimlar]
     kod = int(any(a["durum"] in ("durdu", "hata") for a in adimlar))
-    if adimlar[0]["durum"] == "durdu":
+    if any(a["durum"] == "durdu" for a in adimlar):
         satirlar.append("güncelleme durdu: sonraki adımlar yapılmadı")
     else:
         surum_kodu, cikti = _kos([sys.executable, str(depo / "yh.py"), "surum"], depo)

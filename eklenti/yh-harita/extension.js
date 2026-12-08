@@ -830,10 +830,11 @@ function pyBaslat(platform, args) {
  * @param {string[]} args
  * @param {(err: Error | null, out: string, errout: string) => void} cb
  * @param {string} [platform] sınama için; yoksa process.platform
- * @param {{sure?: number}} [secenek] sure: ms sınırı (varsayılan 60 sn; commit / push / birleştir uzun sürebilir)
+ * @param {{sure?: number, env?: Object<string, string>}} [secenek] sure: ms sınırı (varsayılan 60 sn; commit / push /
+ *   birleştir uzun sürebilir); env: ek ortam değişkenleri
  */
 function yhCalistir(kok, args, cb, platform, secenek) {
-  const env = Object.assign({}, process.env, { PYTHONPATH: MOTOR, PYTHONIOENCODING: "utf-8" });
+  const env = Object.assign({}, process.env, { PYTHONPATH: MOTOR, PYTHONIOENCODING: "utf-8" }, (secenek && secenek.env) || {});
   const b = pyBaslat(platform || process.platform, args);
   const sure = (secenek && Number(secenek.sure)) || 60000;
   require("child_process").execFile(b.komut, b.args, { cwd: kok, env, encoding: "utf8", timeout: sure, maxBuffer: 16 * 1024 * 1024 },
@@ -1236,6 +1237,7 @@ function activate(context, vscode, calistir) {
   let durumYenile = () => {};
   let otoNeden = ""; // otomatik güncelleme neden yapılmadı (durum çubuğu ipucu)
   let otoDenenen = ""; // aynı eski durum için otomatik güncelleme bir kez denenir (hata döngüsü yok)
+  let otoHata = ""; // son otomatik denemenin durma nedeni (ör. commit'lenmemiş dosya)
   surumBak = () => {
     calistir(kok() || BILGI.depo || require("os").homedir(), surumKomutu(), (err, out) => {
       surum = err ? null : surumOzet(out);
@@ -1260,7 +1262,7 @@ function activate(context, vscode, calistir) {
     const karar = otoGuncelleKarar(surum, !!(k && canliDurum(k, Date.now() / 1000).surucu));
     if (!karar.yap) { otoNeden = karar.neden; return; }
     const imza = JSON.stringify(surum.katmanlar);
-    if (imza === otoDenenen) { otoNeden = "otomatik güncelleme bu durum için denendi, olmadı; Güncelle'ye bas"; return; }
+    if (imza === otoDenenen) { otoNeden = (otoHata ? otoHata + " · " : "") + "Güncelle'ye bas"; return; }
     otoDenenen = imza;
     eklentiGuncelle(true);
   };
@@ -1281,7 +1283,13 @@ function activate(context, vscode, calistir) {
       guncelleniyor = false;
       if (!surumYedek) surumBak();
       // `yh guncelle` durma nedenini stdout'a yazar
-      if (err) { if (vscode.window.showWarningMessage) vscode.window.showWarningMessage("yh: " + (oto ? "otomatik " : "") + "güncellenemedi: " + String(out || errout || err.message).trim().slice(0, 300)); return; }
+      if (err) {
+        const neden = String(out || errout || err.message).trim();
+        // Kendiliğinden deneme sessiz kalır: neden durum çubuğu ipucunda (ör. commit'lenmemiş dosya: Güncelle'ye bas)
+        if (oto) { otoHata = otoNeden = (neden.split(/\r?\n/).find((s) => /: durdu|: hata/.test(s)) || neden.split(/\r?\n/).pop() || "").slice(0, 200); durumYenile(); return; }
+        if (vscode.window.showWarningMessage) vscode.window.showWarningMessage("yh: güncellenemedi: " + neden.slice(0, 300));
+        return;
+      }
       panelTazele(); kenarTam();
       if (EXT_ILK && extOz() !== EXT_ILK) {
         Promise.resolve(vscode.window.showInformationMessage && vscode.window.showInformationMessage("yh: güncellendi; harita ve kokpit yenilendi. Eklenti kodu da değişti: tamamı için pencereyi yeniden yükle.", "Yeniden yükle")).then((s) => {
@@ -1289,7 +1297,7 @@ function activate(context, vscode, calistir) {
         });
       } else if (oto) { if (vscode.window.setStatusBarMessage) vscode.window.setStatusBarMessage("yh: otomatik güncellendi; harita ve kokpit yenilendi", 8000); }
       else if (vscode.window.showInformationMessage) vscode.window.showInformationMessage("yh: güncellendi; harita ve kokpit yenilendi.");
-    }, undefined, { sure: UZUN_SURE });
+    }, undefined, { sure: UZUN_SURE, env: oto ? { YH_GUNCELLE_OTO: "1" } : {} }); // kişi basmadıysa commit atılmaz
   };
   const ekKasalarOku = () => (vscode.workspace.getConfiguration && vscode.workspace.getConfiguration("yh").get("ekKasalar")) || [];
   const gonder = () => {

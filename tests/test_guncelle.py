@@ -36,7 +36,9 @@ def _commit(kok: Path, ad: str, metin: str) -> None:
 
 
 @unittest.skipIf(shutil.which("git") is None, "git yok")
-class GuncelleTesti(unittest.TestCase):
+class DepoKurulumu(unittest.TestCase):
+    """Uzak + klon + sahte hesap / ev dizini; test içermez (alt sınıflar test yöntemlerini miras almasın)."""
+
     def setUp(self) -> None:
         gecici = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(gecici.cleanup)
@@ -59,6 +61,9 @@ class GuncelleTesti(unittest.TestCase):
     def _guncelle(self) -> list[dict[str, str]]:
         return surum.guncelle(self.depo, self.cl, self.ev, self._calis, "code")
 
+
+@unittest.skipIf(shutil.which("git") is None, "git yok")
+class GuncelleTesti(DepoKurulumu):
     def test_ceker_kurulu_olmayani_kurmaz(self) -> None:
         _commit(self.uzak, "yeni.txt", "a")
         adimlar = self._guncelle()
@@ -133,6 +138,88 @@ class GuncelleTesti(unittest.TestCase):
         metin, kod = surum.guncelle_komutu(self.depo)
         self.assertEqual(kod, 1)
         self.assertIn("depo: durdu", metin)
+        self.assertIn("güncelleme durdu", metin)
+
+
+@unittest.skipIf(shutil.which("git") is None, "git yok")
+class GuncelleCommitTesti(DepoKurulumu):
+    """Güncelle = yerel değişikliklerle birlikte son hâl: yh projesinde commit'lenmemiş kod önce madde başına
+    commit'lenir (`yh commit uygula --sahipsiz`), sonra çekilir ve push edilir; yürüyen işçinin yarım dosyası beklenir."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        _commit(self.uzak, ".yolharitasi.toml", "[proje]\n")
+        _git(self.uzak, "config", "receive.denyCurrentBranch", "updateInstead")  # push sınanabilsin
+        subprocess.run(["git", "-C", str(self.depo), "pull", "-q"], check=True, capture_output=True)
+        self.commit_cagri: list[list[str]] = []
+        gercek = surum._kos
+
+        def kos(argv: list[str], cwd: Path) -> tuple[int, str]:
+            if "commit" in argv and "uygula" in argv:  # `yh commit uygula` taklidi: değişeni tek commit'te kaydeder
+                self.commit_cagri.append(argv)
+                if getattr(self, "commit_bozuk", False):
+                    return 1, "YhHata: commit olmadı"
+                _git(cwd, "commit", "-q", "-am", "yh: A-1 iş")
+                return 0, "Commit edildi: 1 commit.\n- A-1 iş: abc1234, 1 dosya\nPush yapılmadı."
+            return gercek(argv, cwd)
+
+        yama = mock.patch.object(surum, "_kos", side_effect=kos)
+        yama.start()
+        self.addCleanup(yama.stop)
+
+    def _canli(self, veri: dict) -> None:
+        d = self.depo / "yol-haritasi" / "_durum"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "kos_canli.json").write_text(json.dumps({"guncelleme": __import__("time").time(), **veri}), encoding="utf-8")
+
+    def test_kirli_kod_commitlenir_cekilir_push_edilir(self) -> None:
+        _commit(self.uzak, "yeni.txt", "a")
+        (self.depo / "kur_kullanici.py").write_text(KUR + "# yerel\n", encoding="utf-8")
+        adimlar = self._guncelle()
+        self.assertEqual([a["ad"] for a in adimlar[:3]], ["commit", "depo", "push"], adimlar)
+        self.assertEqual([a["durum"] for a in adimlar[:3]], ["tamam", "tamam", "tamam"], adimlar)
+        self.assertIn("--sahipsiz", self.commit_cagri[0])
+        self.assertIn("A-1 iş", adimlar[0]["ayrinti"])
+        self.assertTrue((self.depo / "yeni.txt").is_file())  # ayrık dal olmadı: commit sonrası birleşti
+        self.assertEqual(_git(self.depo, "status", "--porcelain", "--untracked-files=no"), "")
+        self.assertEqual(_git(self.depo, "rev-parse", "HEAD"), _git(self.uzak, "rev-parse", "HEAD"))  # push gitti
+
+    def test_temizse_commit_adimi_yok(self) -> None:
+        adimlar = self._guncelle()
+        self.assertEqual(adimlar[0]["ad"], "depo")
+        self.assertEqual(self.commit_cagri, [])
+
+    def test_isci_yururken_yarim_is_commitlenmez(self) -> None:
+        (self.depo / "kur_kullanici.py").write_text("# yarım\n", encoding="utf-8")
+        for veri in ({"madde": {"kod": "A-1", "id": "a-1"}}, {"yuvalar": {"1": {"kod": "B-2", "makine": "yerel"}}}):
+            self._canli(veri)
+            adimlar = self._guncelle()
+            self.assertEqual([(a["ad"], a["durum"]) for a in adimlar], [("commit", "durdu")])
+            self.assertIn("yürüyor", adimlar[0]["ayrinti"])
+        self.assertEqual(self.commit_cagri, [])
+        self.assertEqual((self.depo / "kur_kullanici.py").read_text(encoding="utf-8"), "# yarım\n")
+
+    def test_kapanan_is_ve_laptop_yuvasi_engel_degil(self) -> None:
+        (self.depo / "kur_kullanici.py").write_text(KUR + "# yerel\n", encoding="utf-8")
+        self._canli({"madde": {"kod": "A-1", "kapandi": True}, "yuvalar": {"2": {"kod": "C-3", "makine": "laptop"}}})
+        self.assertEqual(self._guncelle()[0]["durum"], "tamam")
+
+    def test_otomatik_guncelleme_commit_atmaz(self) -> None:
+        (self.depo / "kur_kullanici.py").write_text("# yerel\n", encoding="utf-8")
+        with mock.patch.dict("os.environ", {surum.OTO_ORTAM: "1"}):
+            adimlar = self._guncelle()
+        self.assertEqual([(a["ad"], a["durum"]) for a in adimlar], [("commit", "durdu")])
+        self.assertIn("Güncelle'ye bas", adimlar[0]["ayrinti"])
+        self.assertEqual(self.commit_cagri, [])
+
+    def test_commit_olmazsa_durur(self) -> None:
+        self.commit_bozuk = True
+        (self.depo / "kur_kullanici.py").write_text("# yerel\n", encoding="utf-8")
+        adimlar = self._guncelle()
+        self.assertEqual([(a["ad"], a["durum"]) for a in adimlar], [("commit", "durdu")])
+        self.assertIn("commit olmadı", adimlar[0]["ayrinti"])
+        metin, kod = surum.guncelle_komutu(self.depo)
+        self.assertEqual(kod, 1)
         self.assertIn("güncelleme durdu", metin)
 
 

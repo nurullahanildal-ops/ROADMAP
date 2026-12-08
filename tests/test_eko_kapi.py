@@ -21,7 +21,7 @@ def _git(kok: Path, *argv: str) -> str:
     return c.stdout.strip()
 
 
-class IkiYonluGit(unittest.TestCase):
+class IkiKlon(unittest.TestCase):
     def setUp(self) -> None:
         d = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(d.cleanup)
@@ -43,6 +43,8 @@ class IkiYonluGit(unittest.TestCase):
         _git(klon, "commit", "-m", metin)
         _git(klon, "push", "origin", "HEAD:main")
 
+
+class IkiYonluGit(IkiKlon):
     def _denetle(self) -> list[kapi.Kontrol]:
         return kapi.iki_yonlu_git(kapi.yerel_git(self.a), kapi.yerel_git(self.b), iz="deneme")
 
@@ -56,6 +58,13 @@ class IkiYonluGit(unittest.TestCase):
     def test_geride_kalan_klonda_gorev_agaci_kalir(self) -> None:
         self._commit(self.a, "yeni")
         self.assertEqual([True, True, True, False], [k.gecti for k in self._denetle()])
+
+    def test_is_dalinda_onde_olan_klon_gecer(self) -> None:
+        """Laptop kendi iş dalında commit taşır (gerçek deneme 2026-12-08: yh/laptop/mot-kos-132, 7 önde): ağaç aynı."""
+        _git(self.b, "checkout", "-q", "-b", "yh/laptop/x")
+        (self.b / kapi.GOREV_AGACI / "A.md").write_text("laptop yarım iş", encoding="utf-8")
+        _git(self.b, "commit", "-qam", "yarım")
+        self.assertEqual([True] * 4, [k.gecti for k in self._denetle()])
 
     def test_ortak_depoya_erisemeyen_klon_kalir(self) -> None:
         _git(self.b, "remote", "set-url", "origin", str(self.b / "yok.git"))
@@ -113,6 +122,55 @@ class IkiYonluGit(unittest.TestCase):
         self._iz_yok()
 
 
+class Rapor(IkiKlon):
+    def _ssh_gibi(self, url: str) -> kapi.Git:
+        """Laptop: uzak kabuk süzgecinden geçmeyen argüman burada da reddedilir."""
+        gercek = kapi.yerel_git(self.b)
+
+        def calistir(*argv: str) -> tuple[int, str, str]:
+            for a in argv:
+                self.assertRegex(a, rf"\A(?:{kapi._GUVENLI.pattern})\Z")  # gerçek süzgeçle aynı (git@ dahil)
+            if argv == ("remote", "get-url", "origin"):
+                return 0, url, ""
+            return gercek(*argv)
+
+        return calistir
+
+    def _rapor(self, laptop_url: str) -> list[kapi.Kontrol]:
+        gercek = kapi.yerel_git(self.a)
+
+        def masaustu(*argv: str) -> tuple[int, str, str]:
+            if argv == ("remote", "get-url", "origin"):
+                return 0, "git@gitea:v/depo.git", ""
+            # Sahte Gitea adresi push'ta yerel çıplak depoya döner.
+            return gercek(*(str(self.ortak) if a.startswith("git@gitea:") else a for a in argv))
+
+        def laptop(*argv: str) -> tuple[int, str, str]:
+            ic = self._ssh_gibi(laptop_url)
+            return ic(*("origin" if a == laptop_url else a for a in argv))
+
+        return kapi.kapi_raporu(masaustu, laptop, self.a, "laptop", iz="deneme")
+
+    def _gorev_birlestir(self) -> None:
+        _git(self.a, "checkout", "-b", "yh/laptop/is")
+        _git(self.a, "commit", "--allow-empty", "-m", "iş")
+        _git(self.a, "checkout", "main")
+        _git(self.a, "merge", "--no-ff", "-m", "yh ekip al: yh/laptop/is", "yh/laptop/is")
+        _git(self.a, "push", "origin", "main")
+        _git(self.b, "pull", "origin", "main")
+
+    def test_dokuz_madde_gecer(self) -> None:
+        self._gorev_birlestir()
+        sonuc = self._rapor("git@gitea:v/depo.git")
+        self.assertEqual([True] * 9, [k.gecti for k in sonuc], sonuc)
+        self.assertIn("Sonuç: GEÇTİ (9/9)", kapi.rapor_metni(sonuc, "laptop", "t"))
+
+    def test_baska_depoya_bagli_laptop_ve_birlesmemis_gorev_kalir(self) -> None:
+        sonuc = self._rapor("https://example.invalid/depo.git")
+        self.assertEqual([1, 2, 9], [i for i, k in enumerate(sonuc, 1) if not k.gecti], sonuc)
+        self.assertIn("Sonuç: KALDI (6/9)", kapi.rapor_metni(sonuc, "laptop", "t"))
+
+
 class SshGit(unittest.TestCase):
     def test_komut_uzak_klonda_calisir(self) -> None:
         bitti = subprocess.CompletedProcess([], 0, "abc\n", "")
@@ -120,6 +178,16 @@ class SshGit(unittest.TestCase):
             sonuc = kapi.ssh_git("laptop", r"C:\Projeler\yol haritasi")("rev-parse", "HEAD:")
         self.assertEqual((0, "abc", ""), sonuc)
         self.assertEqual(r'git -C "C:\Projeler\yol haritasi" rev-parse HEAD:', run.call_args.args[0][-1])
+
+    def test_push_adresi_gonderilir_bastaki_at_gonderilmez(self) -> None:
+        """Gerçek deneme 2026-12-08: laptop push'u `git@gitea:…` adresini taşır; süzgeç onu reddediyordu (4 madde kaldı)."""
+        with mock.patch.object(kapi.subprocess, "run") as run:
+            run.return_value = mock.Mock(returncode=0, stdout="", stderr="")
+            kapi.ssh_git("laptop", "C:/k")("push", "git@gitea:varez/yol-haritasi.git", "abc:refs/yh/kapi/x")
+        self.assertIn("git@gitea:varez/yol-haritasi.git", run.call_args.args[0][-1])
+        with mock.patch.object(kapi.subprocess, "run") as run, self.assertRaises(YhHata):
+            kapi.ssh_git("laptop", "C:/k")("@args")  # PowerShell'de baştaki @ yayma işlecidir
+        run.assert_not_called()
 
     def test_kacis_isteyen_arguman_gonderilmez(self) -> None:
         with mock.patch.object(kapi.subprocess, "run") as run, self.assertRaises(YhHata):

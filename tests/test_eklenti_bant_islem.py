@@ -149,11 +149,11 @@ RelativePattern:function(){},StatusBarAlignment:{Left:1},ViewColumn:{Beside:2},U
 window:{createStatusBarItem:()=>sb,showWarningMessage(){},showInformationMessage(){},setStatusBarMessage(){},
   createWebviewPanel:()=>({reveal(){},onDidDispose(){},webview:{set html(v){html++},postMessage(){},onDidReceiveMessage(){}}})},
 commands:{registerCommand:(a,f)=>{kom[a]=f;return{dispose(){}}},executeCommand(){}}};
-const calistir=(k,a,cb)=>{const i=a.indexOf("yolharitasi")+1;const ad=a[i]==="--kok"?a[i+2]:a[i];cagri.push(ad);
-  if(ad==="surum")cb(null,cagri.filter(c=>c==="surum").length>1?s.sonra:s.surum,"");else if(ad==="guncelle")cb(null,"depo: tamam","");else cb(null,"","");};
+const ortam=[];const calistir=(k,a,cb,p,sec)=>{const i=a.indexOf("yolharitasi")+1;const ad=a[i]==="--kok"?a[i+2]:a[i];cagri.push(ad);
+  if(ad==="surum")cb(null,cagri.filter(c=>c==="surum").length>1?s.sonra:s.surum,"");else if(ad==="guncelle"){ortam.push((sec||{}).env||{});cb(null,"depo: tamam","");}else cb(null,"","");};
 const abone=[];ext.activate({subscriptions:abone,extensionMode:s.kip,workspaceState:{get(){},update(){}}},vscode,calistir);
 kom["yh.haritayiAc"]();const ilk=html;
-setTimeout(()=>{process.stdout.write(JSON.stringify({cagri,yeniden:html-ilk}));abone.forEach(x=>x.dispose&&x.dispose())},1900);
+setTimeout(()=>{process.stdout.write(JSON.stringify({cagri,ortam,yeniden:html-ilk}));abone.forEach(x=>x.dispose&&x.dispose())},1900);
 """
 
 
@@ -176,6 +176,7 @@ class OtomatikGuncelleTest(unittest.TestCase):
         o = self.kos(surum=surum(0))
         self.assertEqual(o["cagri"].count("guncelle"), 1)
         self.assertGreaterEqual(o["yeniden"], 1)  # harita paneli yeni harita.html / kokpit.js ile yeniden kuruldu
+        self.assertEqual(o["ortam"], [{"YH_GUNCELLE_OTO": "1"}])  # kişi basmadı: `yh guncelle` commit atmaz
 
     def test_push_edilmemisse_beklenir(self) -> None:
         o = self.kos(surum=surum(2))
