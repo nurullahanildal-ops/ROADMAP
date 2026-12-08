@@ -598,10 +598,10 @@ def _ayristirici() -> argparse.ArgumentParser:
         help="yarım hat zinciri: öneri tek onay turuna ertelenir, adım zincir kaydına yazılır",
     )
     k.add_argument("--dugum", default="", help="--tur: onay turunun kurulum maddesi (yoksa yarım kurulum maddesi)")
-    k = alt.add_parser("makine", help="uzak makine: denetle (salt okur) | kur (kişi onayıyla) (MOT-KOS-102c/d)")
-    k.add_argument("eylem", choices=("denetle", "kur"))
+    k = alt.add_parser("makine", help="uzak makine: denetle (salt okur) | kur / gorev-kur (kişi onayıyla) (MOT-KOS-102c/d, 119e)")
+    k.add_argument("eylem", choices=("denetle", "kur", "gorev-kur"))
     k.add_argument("ad", help="makineler.toml içindeki makine adı")
-    k.add_argument("--onay", action="store_true", help="kur: kişi onayı; yoksa yalnız ne yapılacağı yazılır")
+    k.add_argument("--onay", action="store_true", help="kur / gorev-kur: kişi onayı; yoksa yalnız ne yapılacağı yazılır")
     k = alt.add_parser("uzak", help="komutu uzak makinede ayrı çalışma ağacında koş: yh uzak <makine> -- <komut> (MOT-KOS-103a)")
     k.add_argument("makine", help="makineler.toml içindeki makine adı")
     k.add_argument("--ad", default="", help="koşu adı (dal yh/uzak/<ad>, günlük <ad>.log); varsayılan zaman damgası")
@@ -1970,6 +1970,16 @@ def _makine_denetle(a: argparse.Namespace, ayar: Ayar) -> int:
         adimlar = makine.kur(m, ayar.kok)
         print(makine.kur_raporu(m, adimlar))
         return 0 if not any(x.durum in ("hata", "kisiye") for x in adimlar) else 1
+    if a.eylem == "gorev-kur":
+        from . import uzak
+
+        if not a.onay:
+            print(f"makine {m.ad}: `{uzak.GOREV_ADI}` görevi bir kez kaydedilir (kişi oturumunda, sınırlı yetkiyle koşar):")
+            print(f"  - {uzak.gorev_eylemi(m)}")
+            print("onaylıyorsan aynı komutu `--onay` ile çalıştır.")
+            return 0
+        print(uzak.gorev_kur(m, onay=True))
+        return 0
     b = makine.denetle(m)
     print(makine.rapor(m, b))
     return 0 if all(x.tamam for x in b) else 1
