@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 import time
@@ -12,7 +13,7 @@ from typing import Any
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import kos, makine, olay, uzak_ssh
+from yolharitasi import kos, makine, olay, uzak, uzak_ssh
 from yolharitasi.hata import YhHata
 
 PY = sys.executable
@@ -185,6 +186,139 @@ class SurucuAkisi(KasaTesti):
         r = self._bitir()
         self.assertEqual((r["sonuc"], r["test"], r["makine"]), ("geçti", 1, "yerel"))
         self.assertIn("laptop", r["uzak_neden"])
+
+
+class GorevYolu(unittest.TestCase):
+    """MOT-KOS-119d: uzak betik kişi oturumundaki zamanlanmış görevle; SSH yalnız tetikler (sahte ssh)."""
+
+    BT = "Say kod 0\nreturn\n"
+
+    @staticmethod
+    def _is(betik: str) -> str:
+        import base64
+        import gzip
+        import re
+
+        paket = re.search(r"FromBase64String\('([^']+)'\)", betik)
+        assert paket
+        return gzip.decompress(base64.b64decode(paket.group(1))).decode("utf-8")
+
+    def test_eylem_kisa_tirnaksiz_ve_guvenlik_gevsemez(self) -> None:
+        e = uzak.gorev_eylemi(M)
+        self.assertLessEqual(len(e), 261)
+        self.assertNotIn('"', e)
+        self.assertIn("D:/cikti/yh-gorev/is.ps1", e)
+        k = uzak.gorev_kayit_betigi(M)
+        self.assertIn("/IT", k)
+        self.assertIn("/RL LIMITED", k)
+        for yasak in ("Bypass", "HIGHEST", "/RP", "Set-ExecutionPolicy"):
+            self.assertNotIn(yasak, k + e)
+
+    def test_kayit_kisi_onayi_ister(self) -> None:
+        def patla(*a: Any, **k: Any) -> Any:
+            raise AssertionError("onaysız uzağa gidildi")
+
+        with self.assertRaises(YhHata):
+            uzak.gorev_kur(M, sorgu=patla)
+        giden: list[str] = []
+
+        def sorgu(m: makine.Makine, bt: str, **kw: Any) -> uzak_ssh.Sonuc:
+            giden.append(bt)
+            return uzak_ssh.Sonuc(0, "YH|kayit|tamam", "")
+
+        self.assertIn("kayıtlı", uzak.gorev_kur(M, onay=True, sorgu=sorgu))
+        self.assertIn("schtasks /Create", giden[0])
+        with self.assertRaises(YhHata):
+            uzak.gorev_kur(M, onay=True, sorgu=lambda *a, **k: uzak_ssh.Sonuc(1, "", "ERROR: erisim"))
+
+    def test_is_dosyasi_betigi_tasir_ve_mesgulse_yazmaz(self) -> None:
+        y = uzak.gorev_yaz_betigi(M, "n1", self.BT)
+        ic = self._is(y)
+        self.assertIn(self.BT.strip(), ic)
+        self.assertIn("sonuc-", ic)
+        self.assertIn("kosuyor", ic)
+        self.assertLess(y.index("if ($mesgul)"), y.index("Set-Content"))
+        self.assertIn("Say kod 126", y)
+
+    def test_tam_takim_isi_kodlu_sinira_sigar(self) -> None:
+        k = "[Console]::OutputEncoding=[System.Text.Encoding]::UTF8; " + "x" * 220
+        bt = uzak.betik(M, "uzak-20261208-120000", k)
+        uzak_ssh.argv(M, uzak.gorev_yaz_betigi(M, "20261208120000-abcd", bt), M.cikti)  # YhHata yok
+        uzak_ssh.argv(M, uzak.gorev_tetik_betigi(M, "20261208120000-abcd", 2340), M.cikti)
+
+    def test_tetik_bekler_zaman_asimi_ve_baslamama(self) -> None:
+        t = uzak.gorev_tetik_betigi(M, "n1", 2340)
+        self.assertIn("schtasks /Run /TN 'yh-uzak-takim'", t)
+        self.assertIn("-gt 2340", t)
+        self.assertIn(f"-gt {uzak.GOREV_BASLAMA}", t)
+        self.assertIn("Say kod 124", t)
+        self.assertIn("Say kod 127", t)
+
+    def test_iki_adim_yaz_sonra_tetik(self) -> None:
+        cagri: list[tuple[str, dict[str, Any]]] = []
+
+        def sorgu(m: makine.Makine, bt: str, **kw: Any) -> uzak_ssh.Sonuc:
+            cagri.append((bt, kw))
+            if "schtasks /Run" in bt:
+                return uzak_ssh.Sonuc(0, "YH|kod|0\nYH|log|D:/cikti/a.log", "")
+            return uzak_ssh.Sonuc(0, "YH|yazildi|1", "")
+
+        s = uzak.gorevle_calistir(M, self.BT, 600, sorgu=sorgu)
+        self.assertEqual(len(cagri), 2)
+        self.assertNotIn("schtasks /Run", cagri[0][0])
+        self.assertEqual(cagri[1][1]["zaman_asimi"], 600)
+        no = re.search(r"\$no='([^']+)'", cagri[1][0])
+        assert no
+        self.assertIn(no.group(1), self._is(cagri[0][0]))
+        self.assertEqual(uzak.ayristir(s.cikti)[:2], (0, "D:/cikti/a.log"))
+
+    def test_mesgulse_ikinci_kez_baslatmaz(self) -> None:
+        cagri: list[str] = []
+
+        def sorgu(m: makine.Makine, bt: str, **kw: Any) -> uzak_ssh.Sonuc:
+            cagri.append(bt)
+            return uzak_ssh.Sonuc(0, "YH|kod|126\nYH|hata|gorev zaten kosuyor", "")
+
+        def uzakta(m: makine.Makine, bt: str, zaman: float) -> Any:
+            return uzak.gorevle_calistir(m, bt, zaman, sorgu=sorgu)
+
+        s = uzak.calistir(M, Path("."), "x", ad="a1", git=_sahte_git, uzakta=uzakta)
+        self.assertEqual(len(cagri), 1)
+        self.assertEqual(s.kod, 126)
+        self.assertIn("zaten kosuyor", " ".join(s.uyari))
+
+    def test_tam_takim_varsayilan_gorev_yolu(self) -> None:
+        with mock.patch.object(uzak, "calistir", return_value=uzak.Sonuc("a", "d", 1)) as c, \
+                self.assertRaises(YhHata):
+            kos.uzak_tam_takim_ciktisi(M, Path("."), "x", git=_sahte_git)
+        self.assertIs(c.call_args.kwargs["uzakta"], uzak.gorevle_calistir)
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows PowerShell gerekir")
+    def test_gercek_powershell_is_ve_eylem(self) -> None:
+        import os
+        import tempfile
+
+        with tempfile.TemporaryDirectory(prefix="yh-gorev-") as d:
+            m = makine.Makine(ad="laptop", ssh="k@h", kok=d, cikti=d.replace("\\", "/"))
+
+            def ps(bt: str) -> str:
+                kodlu = uzak_ssh.kodla(uzak_ssh.betik_hazirla(m, bt, m.cikti))
+                p = subprocess.run(
+                    ["powershell", "-NoProfile", "-NonInteractive", "-EncodedCommand", kodlu],
+                    capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120,
+                )
+                return uzak_ssh.clixml_suz(p.stdout)
+
+            bt = "function Say($a,$s){ Write-Output ('YH|{0}|{1}' -f $a,$s) }\nSay kod 3\nreturn\nSay kod 9\n"
+            self.assertIn("YH|yazildi|1", ps(uzak.gorev_yaz_betigi(m, "n1", bt)))
+            subprocess.run(uzak.gorev_eylemi(m), shell=True, capture_output=True, timeout=120, check=True)
+            g = Path(d) / "yh-gorev"
+            self.assertEqual(uzak.ayristir((g / "sonuc-n1.txt").read_text(encoding="utf-8-sig"))[0], 3)
+            self.assertFalse((g / "kosuyor").exists())
+            (g / "kosuyor").write_text(str(os.getpid()), encoding="utf-8")
+            self.assertIn("YH|kod|126", ps(uzak.gorev_yaz_betigi(m, "n2", bt)))
+            (g / "kosuyor").write_text("999999", encoding="utf-8")
+            self.assertIn("YH|yazildi|1", ps(uzak.gorev_yaz_betigi(m, "n3", bt)))
 
 
 if __name__ == "__main__":

@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-08
 dugum: mot-kos-131f
+uygulandi: 2026-12-08
 ---
 # K-0553 Yeni maddelerde yer / sıra: MOT-KOS-131f sırasız olabilir: MOT-BEY-13b ile aynı dosya (motor/yolharitasi/kos.py), aralarında bağ yok (+3 madde daha). Ne yapılsın?
 
