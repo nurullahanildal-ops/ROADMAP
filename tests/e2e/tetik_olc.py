@@ -42,6 +42,7 @@ KUME_DIZINI = Path(__file__).resolve().parent / "tetik"
 RAPOR = KOK / "docs" / "TETIK-OLCUMU.md"
 KAYNAK = {
     "eko-git": ".claude/skills/eko-git/SKILL.md",
+    "mot-bey": ".claude/skills/mot-bey/SKILL.md",
     "yh": "skills/yh/SKILL.md",
     "yh-fikir": "commands/yh-fikir.md",
     "yh-kos": "commands/yh-kos.md",

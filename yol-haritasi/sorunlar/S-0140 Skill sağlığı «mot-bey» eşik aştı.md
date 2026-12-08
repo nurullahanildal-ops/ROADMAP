@@ -3,9 +3,10 @@ tur: sorun
 id: S-0140
 madde: mot-bey-17
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-08
 cozum: mot-bey-19
+kapanis: 2026-12-08
 ---
 # S-0140 Skill sağlığı: «mot-bey» eşik aştı
 

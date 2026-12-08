@@ -1,10 +1,10 @@
 ---
 name: mot-bey
 description: >
-  yol-haritasi deposunda «mot-bey» iş türü (MOT-BEY-NN kodlu maddeler) için çalışma rehberi: sorgulama beyni
+  yol-haritasi deposunda `MOT-BEY-NN` kodlu paket geldiğinde kullanılacak rehber. Sorgulama beyni
   (beyin.py), devir kartı (devir.py), dosya yeri izleyicisi (yerimi.py), fikir hattı (fikir.py) ve
-  brandkit devir (brandkit_devir.py). Paket `MOT-BEY-` ile başlıyorsa ya da beyin, devir, fikir, yerimi
-  modüllerine dokunuluyorsa kullan.
+  brandkit devir (brandkit_devir.py) için çalışma kuralları ve test dizileri. Yalnız paket kodu
+  `MOT-BEY-` ile başlıyorsa devreye girer; başka skill'in modüllere dokunduğu işlerde yüklenmez.
 ---
 
 # mot-bey: beyin, devir, fikir hattı ve dosya yeri işleri
@@ -48,10 +48,7 @@ Yalnız gereken bölümü oku: `grep -n "^## 8\|^## 9\|^## 10\|^## 21" docs/TASA
 ## 3. Kod yazarken
 
 - Kaynak değişikliği Edit aracıyla; yeni dosyadan önce `git ls-files <yol>` (var olanı ezme).
-- Write aracı CRLF yazabilir: `grep -c $'\r' <yol>` 0 olmalı.
 - `_durum/devir.md` ve `_durum/yerimi.jsonl` elle düzenlenmez; motor yazar.
-- Kişinin Obsidian not gövdesine kod dokunmaz.
-- Yalnız standart kitaplık, Python 3.11+.
 - `beyin.sor` doğrudan ağ ya da model çağrısı yapmaz; testlerde gerçek model gerekmez.
 - Fikir GitHub doğrulaması (`fikir.github_getir`) ağ çağrısı yapar: testte `Getirici` parametresiyle
   taklit et (`dogrula(ayar, fid, getir=sahte_getirici)`).

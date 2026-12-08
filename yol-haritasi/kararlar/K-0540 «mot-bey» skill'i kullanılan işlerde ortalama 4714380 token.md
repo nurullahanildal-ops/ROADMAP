@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-08
 dugum: mot-bey-19
+uygulandi: 2026-12-08
 ---
 # K-0540 «mot-bey» skill'i kullanılan işlerde ortalama 4714380 token, skill'siz işlerin 5,0 katı. Bu skill güncellensin mi?
 

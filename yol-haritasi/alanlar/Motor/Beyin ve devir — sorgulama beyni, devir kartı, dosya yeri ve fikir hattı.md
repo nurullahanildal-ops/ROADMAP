@@ -102,7 +102,7 @@ Amaç: sorgulama beyni, devir kartı, dosya yeri ve fikir hattı (§8–§10, §
   - oneri:: Üret: skill-creator ile bu iş türü için proje skill'i kur
   - karar:: K-0510
   - kanit:: dosya: .claude/skills/mot-bey/SKILL.md
-- [ ] **19** Çözüm: Skill sağlığı: «mot-bey» eşik aştı [id:: mot-bey-19] ^mot-bey-19
+- [x] **19** Çözüm: Skill sağlığı: «mot-bey» eşik aştı [id:: mot-bey-19] ^mot-bey-19
   - oncelik:: P2
   - sorun:: S-0140
   - soru:: «mot-bey» skill'i kullanılan işlerde ortalama 4714380 token, skill'siz işlerin 5,0 katı. Bu skill güncellensin mi?
@@ -112,3 +112,4 @@ Amaç: sorgulama beyni, devir kartı, dosya yeri ve fikir hattı (§8–§10, §
   - oneri:: Güncelle: skill-creator eval ile ölç, açıklamayı ve talimatı düzelt
   - soru_makine:: laptop
   - karar:: K-0540
+  - kanit:: tetik küme: mot-bey 11+11 biçim uygun · ruff temiz · dosya: tests/e2e/tetik/mot-bey.json
