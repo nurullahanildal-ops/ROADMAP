@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-08
 dugum: eko-kpt-15
+uygulandi: 2026-12-08
 ---
 # K-0541 Yeni maddelerde yer / sıra: MOT-KOS-122 sırasız olabilir: EKO-KPT-15 ile aynı dosya (.yolharitasi.toml), aralarında bağ yok. Ne yapılsın?
 

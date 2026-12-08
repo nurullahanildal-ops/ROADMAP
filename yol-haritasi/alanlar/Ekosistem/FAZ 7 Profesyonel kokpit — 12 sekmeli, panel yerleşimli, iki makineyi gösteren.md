@@ -127,7 +127,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - oneri:: Evet, bu dosyalar işin listesine eklensin (katalog yolu ayardan okunur)
     - karar:: K-0521
     - kanit:: test 581/581 (1 atlandı) tests/test_eklenti_cikti.py + tests/test_eko_json.py + eklenti testleri · dosya: eklenti/yh-harita/src/cikti/kart.js · dosya: eklenti/yh-harita/src/cikti/index.js · dosya: motor/yolharitasi/haritaveri.py · ruff/mypy temiz · gerçek katalog salt okundu: 611 kayıt · VS Code'da canlı denenmedi · eksik: bu projede [baglayicilar] katalog ayarı yazılmadı
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **6b** Kişi işlem kartı [id:: eko-kpt-6b] [dependsOn:: eko-kpt-6a] ^eko-kpt-6b
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - sade:: dosya, klasör, ajan, makine, komut tek tık
