@@ -122,3 +122,4 @@
 - [[Skill açıklaması modül adı yerine paket kodu üzerinden tetik]] — Skill token ortalaması skill'siz işlerin 5× üstünde çıktı (S-0140); description 
 - [[Ana sürücü boşta uzak ana dalı almazsa elle kapanan maddeyi]] — Masaüstü gece sürücüsü 'MOT-VRM-21e: 2 deneme kapanmadı' diye 1 saat bekledi; ma
 - [[Alt süreçle geçici klasöre yazan test kendi TEMP'ini vermeli]] — Tam takım TEMP'te yh-uzak artığı bıraktı
+- [[Sağlayıcı Gitea ama origin GitHub kalınca Gitea ana dalı ger]] — Gitea main 41 commit geride; laptop ls-remote eski main döndürdü; ekip sahiplik 
