@@ -302,6 +302,8 @@ def _cek(depo: Path) -> dict[str, str]:
         n = len(_kod_kirli(kirli))
         return _adim("depo", "durdu", f"yerel değişiklik var ({n} dosya): önce commit et ya da geri al")
     once = (_git(depo, "rev-parse", "--short", "HEAD") or "").strip()
+    if not (_git(depo, "rev-parse", "--abbrev-ref", "@{upstream}") or "").strip():
+        return _dal_cek(depo, git, once)
     kod, cikti = _kos([git, "-C", str(depo), "pull", "--ff-only"], depo)
     if kod != 0:
         sayi = (_git(depo, "rev-list", "--left-right", "--count", "@{upstream}...HEAD") or "").split()
@@ -310,6 +312,23 @@ def _cek(depo: Path) -> dict[str, str]:
         return _adim("depo", "durdu", f"git pull --ff-only başarısız: {_son_satir(cikti)}")
     sonra = (_git(depo, "rev-parse", "--short", "HEAD") or "").strip()
     return _adim("depo", "tamam", "zaten güncel" if once == sonra else f"{once} → {sonra}")
+
+
+def _dal_cek(depo: Path, git: str, once: str) -> dict[str, str]:
+    """Uzakta izlenen dalı olmayan iş dalı (ekip üyesi `yh/laptop/...`): `pull` olmaz ("set-upstream-to" der); `origin`
+    ana dalı çekilip bu dala birleştirilir. Çakışmada birleştirme geri alınır, ağaç eski hâlinde kalır."""
+    uzak, ana = DAL.split("/", 1)
+    kod, cikti = _kos([git, "-C", str(depo), "fetch", "--quiet", uzak, ana], depo)
+    if kod != 0:
+        return _adim("depo", "durdu", f"git fetch {uzak} {ana} başarısız: {_son_satir(cikti)}")
+    if _git(depo, "merge-base", "--is-ancestor", DAL, "HEAD") is not None:
+        return _adim("depo", "tamam", f"zaten güncel ({DAL} bu dalda)")
+    kod, cikti = _kos([git, "-C", str(depo), "merge", "--no-edit", DAL], depo)
+    if kod != 0:
+        _kos([git, "-C", str(depo), "merge", "--abort"], depo)
+        return _adim("depo", "durdu", f"{DAL} bu dala birleşmedi: {_son_satir(cikti)}; elle birleştir")
+    sonra = (_git(depo, "rev-parse", "--short", "HEAD") or "").strip()
+    return _adim("depo", "tamam", f"{DAL} bu dala birleşti: {once} → {sonra}")
 
 
 def _kullanici_adimi(depo: Path, cl: Path) -> dict[str, str]:

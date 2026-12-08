@@ -116,6 +116,18 @@ class GuncelleTesti(unittest.TestCase):
         self.assertIn("ayrık dal: önde 1 · geride 1", adimlar[0]["ayrinti"])
         self.assertEqual(_git(self.depo, "rev-parse", "HEAD"), once)
 
+    def test_izlenmeyen_is_dali_ana_dali_birlestirir(self) -> None:
+        """Ekip üyesi `yh/laptop/...` dalında: `pull` "set-upstream-to" der; origin/main bu dala birleşir (2026-12-08)."""
+        _git(self.depo, "checkout", "-q", "-b", "yh/laptop/x")
+        _commit(self.depo, "yerel.txt", "b")
+        _commit(self.uzak, "uzak.txt", "a")
+        adimlar = self._guncelle()
+        self.assertEqual(adimlar[0]["durum"], "tamam", adimlar)
+        self.assertIn("bu dala birleşti", adimlar[0]["ayrinti"])
+        self.assertTrue((self.depo / "uzak.txt").is_file())
+        self.assertTrue((self.depo / "yerel.txt").is_file())
+        self.assertIn("zaten güncel", self._guncelle()[0]["ayrinti"])
+
     def test_metin_ve_cikis_kodu(self) -> None:
         (self.depo / "kur_kullanici.py").write_text("# yerel\n", encoding="utf-8")
         metin, kod = surum.guncelle_komutu(self.depo)
