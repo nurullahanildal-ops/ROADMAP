@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import unittest
 from pathlib import Path
 
@@ -23,6 +24,14 @@ class VekilSkillTesti(unittest.TestCase):
         for ad in ("commands/yh-fikir.md", "commands/yh-kos.md"):
             self.assertIn("vekil açıksa", oku(ad), ad)
         self.assertIn("yalnız `SOR` gelirse dur", oku("skills/yh/reference/kos.md"))
+
+    def test_sozlesme_vekil_karari(self) -> None:
+        """MOT-BEY-17: gece sürücüsünün kullandığı SOZLESME vekil cevabında devam et kuralını içermeli."""
+        from motor.yolharitasi import kos
+
+        sozlesme = re.sub(r"\s+", " ", kos.SOZLESME)
+        for parca in ("`OTONOM` / `CEVAP` gelirse durma", "yalnız `SOR` gelirse dur"):
+            self.assertIn(parca, sozlesme, f"SOZLESME eksik: {parca!r}")
 
 
 if __name__ == "__main__":

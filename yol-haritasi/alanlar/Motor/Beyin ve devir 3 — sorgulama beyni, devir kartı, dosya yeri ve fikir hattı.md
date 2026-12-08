@@ -63,7 +63,7 @@ kod: MOT-BEY
     - dosyalar:: skills/, commands/, agents/
     - efor:: sonnet-medium
     - oncelik:: P3
-    - bulunan:: 0/2
+    - bulunan:: 1/2
     - kanit:: test 426/426 · dosya: tests/test_vekil_skill.py · ruff temiz
   - [x] **14b** Senin yerine verdiğim kararlar [id:: mot-bey-14b] [dependsOn:: mot-bey-14a] ^mot-bey-14b
     - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
@@ -79,7 +79,7 @@ kod: MOT-BEY
   - bulundu:: mot-bey-12b
   - oncelik:: P3
   - kanit:: test 7/7 · dosya: tests/test_hat_vekil.py · ruff temiz · mypy temiz
-- [ ] **17** Koşu işçisinin paket sözleşmesi vekil cevabında durmasın [id:: mot-bey-17] ^mot-bey-17
+- [x] **17** Koşu işçisinin paket sözleşmesi vekil cevabında durmasın [id:: mot-bey-17] ^mot-bey-17
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_vekil_skill.py
   - sade:: Gece çalışan yardımcı, sorusu onun yerine cevaplanınca durmayıp işe devam etsin.
@@ -91,6 +91,7 @@ kod: MOT-BEY
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - karar:: K-0525
   - oncelik:: P3
+  - kanit:: test 3/3 (test_vekil_skill); test_kos OK; ruff temiz; dosya: motor/yolharitasi/kos.py, tests/test_vekil_skill.py
 - [ ] **18** Vekil kuralı küresel CLAUDE.md ve yh-isci ajanına da yazılsın [id:: mot-bey-18] ^mot-bey-18
   - efor:: sonnet-medium
   - dosyalar:: .claude/agents/yh-isci.md,~/.claude/CLAUDE.md
@@ -98,3 +99,11 @@ kod: MOT-BEY
   - kuyruk:: sonra
   - bulundu:: mot-bey-14a
   - oncelik:: P3
+  - soru:: MOT-BEY-18 Gereksiz soru sormama kuralı yol haritası kullanmayan projelerde de geçerli olsun: bu iş korunan dosyaya dokunuyor (.claude/agents/yh-isci.md). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+  - sorun:: S-0130
+  - secenek:: Evet, yap: Gereksiz soru sormama kuralı yol haritası kullanmayan proje…
+  - secenek:: Bekle: .claude/agents/yh-isci.md için önce planı göster
+  - secenek:: Hayır: Gereksiz soru sormama kuralı yol haritası kullanm… yapılmasın
+  - oneri:: Evet, yap: Gereksiz soru sormama kuralı yol haritası kullanmayan proje…
+  - karar:: K-0530
+  - onay:: kişi 2026-12-08: Evet, yap: Gereksiz soru sormama kuralı yol haritası kullanmayan proje… (K-0530)
