@@ -3,24 +3,24 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%98 bitti** (1066 / 1085) · FAZ %96 · bitiş ~1 gün
+**%98 bitti** (1067 / 1085) · FAZ %97 · bitiş ~1 gün
 
-**Kilometre taşları:** FAZ 0 Keşif ve ana plan %96 · FAZ 1 Ortak Git altyapısı %97 · FAZ 2 Laptop katılım kapısı %50 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %85 · v1.0 Açık sürüm %75
+**Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · FAZ 1 Ortak Git altyapısı %97 · FAZ 2 Laptop katılım kapısı %50 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %85 · v1.0 Açık sürüm %75
 
 ▶ **Şimdi:** [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2b|EKO-KTL-2b İlk bağımsız görev]] · Ekosistem › FAZ 2 Laptop katılım kapısı › 2 › 2b
 **Sıradaki:** 2. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] · 3. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] · 4. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3a|EKO-KTL-3a]]
 **Bekleyen sorular (1):** [[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119e|MOT-KOS-119e]]
 **Açık sorunlar (1):** [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (1031 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (1032 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Ekosistem %93"]
+  P --> K0["Ekosistem %94"]
   P --> K1["Motor %99"]
   P --> K2["Eklenti %100"]
   P --> K3["Yayın · son evre %84"]
-  M0(["FAZ 0 Keşif ve ana plan"])
+  M0(["FAZ 0 Keşif ve ana plan ✓"])
   M1(["FAZ 1 Ortak Git altyapısı"])
   M0 --> M1
   M2(["FAZ 2 Laptop katılım kapısı"])
@@ -65,15 +65,7 @@ flowchart TD
 
 - ~~[[FAZ 0 Keşif ve ana plan — C diski ve projeler yalnız metadata ile envanterlenir|FAZ 0 Keşif ve ana plan]]~~
 - ~~[[FAZ 0 Keşif ve ana plan 2 — C diski ve projeler yalnız metadata ile envanterlenir|FAZ 0 Keşif ve ana plan (2. parça)]]~~
-- -- **[[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir|FAZ 0 Keşif ve ana plan (3. parça)]]**
-  - ~~[[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-20|20 Önlem: Zamanlamaya bağlı test yavaş makinede kırılır]]~~
-  - ~~[[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-21|21 Önlem: Çalışan Gitea'da gitea dump LOCK dosyasında düşer]]~~
-  - ~~[[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-22|22 Önlem: Projeler arası taşıma fikir bağlı maddede geri alınıyor]]~~
-  - ~~[[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-23|23 Önlem: Dış sorun düzeltmesi bir makinede kalınca kanıt CI koşusu hiç gelmez]]~~
-  - ~~[[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-24|24 Önlem: Ana sürücü boşta uzak ana dalı almazsa elle kapanan maddeyi açık sanar]]~~
-  - ~~[[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-25|25 Önlem: Skill açıklaması modül adı yerine paket kodu üzerinden tetiklenmeli]]~~
-  - ~~[[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-26|26 Önlem: Alt süreçle geçici klasöre yazan test kendi TEMP'ini vermeli]]~~
-  - ★ [[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-27|27 Önlem: Sağlayıcı Gitea ama origin GitHub kalınca Gitea ana dalı geride kalır]] · sıra 9
+- ~~[[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir|FAZ 0 Keşif ve ana plan (3. parça)]]~~
 - ~~[[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı]]~~
 - -- **[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı (2. parça)]]**
   - ★ [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|10 Gitea Actions runner: CI yerelde koşsun]] · sıra 3
@@ -95,8 +87,8 @@ flowchart TD
     - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3a|3a İki yönlü Git]] · sıra 4
     - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3b|3b Sahiplik yarışı ve merge]] · sıra 5
     - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-3c|3c `yh eko kapi laptop`]] · sıra 6
-  - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-4|4 Paralel başlangıç]] · sıra 10
-    - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-4a|4a Paralel devir kartı]] · sıra 10
+  - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-4|4 Paralel başlangıç]] · sıra 9
+    - ★ [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-4a|4a Paralel devir kartı]] · sıra 9
   - ~~[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-5|5 Ortak depoyu Gitea'da aç ve aktar (varez/yol-haritasi)]]~~
   - ~~[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-6|6 Çözüm: yh kos teşhis (hata): K-0543'te kişi "ana oturum SSH ile laptopta yürütsün" dedi ama sürücü bu kararı görmüyor, maddeyi]]~~
 - **[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör|FAZ 3 Ortak sözleşmeler ve çekirdek]]**
@@ -256,9 +248,9 @@ flowchart TD
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-3|3 `yh kos --ekip`]]~~
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-4|4 `yh ekip al`]]~~
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-5|5 SSH uzak ajan yuvasını sil; yh uzak ve tam takım uzak kalır]]~~
-  - -- [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6|6 Laptop tarifi ve gerçek deneme]] · sıra 11
+  - -- [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6|6 Laptop tarifi ve gerçek deneme]] · sıra 10
     - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6a|6a Tarif]]~~
-    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6b|6b Gerçek deneme]] · sıra 11
+    - ★ [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-6b|6b Gerçek deneme]] · sıra 10
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-7|7 yh ekip devral komutu]]~~
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-8|8 Tam kurulum: yh'nin makinede gerekenleri denetlenir, eksikler onayla kurulur]]~~
   - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-9|9 Makineden makineye koşu başlatma ve iş alma sırası]]~~

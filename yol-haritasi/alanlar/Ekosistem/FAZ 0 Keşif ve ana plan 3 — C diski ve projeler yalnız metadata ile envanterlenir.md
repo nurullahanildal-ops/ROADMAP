@@ -55,9 +55,10 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: dosya: tests/test_altsurec_temp.py · test 3/3 · karşı sınama: EKO-KPT-16 öncesi test dosyasıyla koruma kırmızı (1 hata) · ruff temiz
-- [ ] **27** Önlem: Sağlayıcı Gitea ama origin GitHub kalınca Gitea ana dalı geride kalır [id:: eko-ksf-27] ^eko-ksf-27
+- [x] **27** Önlem: Sağlayıcı Gitea ama origin GitHub kalınca Gitea ana dalı geride kalır [id:: eko-ksf-27] ^eko-ksf-27
   - oncelik:: P1
   - ders:: Sağlayıcı Gitea ama origin GitHub kalınca Gitea ana dalı ger
   - kaynak:: ders Sağlayıcı Gitea ama origin GitHub kalınca Gitea ana dalı ger
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: dosya: motor/yolharitasi/eko/saglik.py · dosya: tests/test_eko_saglik_uzak.py · test 30/30 (test_eko_saglik + test_eko_saglik_uzak) · ruff temiz · mypy koşulamadı: Uygulama Denetimi mypy DLL'ini engelledi

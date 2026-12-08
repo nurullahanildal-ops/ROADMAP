@@ -12,6 +12,8 @@ from urllib.parse import urlsplit
 
 from ..ayar import eko_oku
 from ..hata import YhHata
+from ..ortam import GITEA_HOST
+from ..saglayici import git_calistir, saglayici_oku
 
 
 class SaglikSonucu(NamedTuple):
@@ -20,6 +22,7 @@ class SaglikSonucu(NamedTuple):
     ssh: str
     surum: str
     temiz: bool
+    uzak: str = "denetlenmiyor"
 
 
 def _servis_durum(isim: str) -> str:
@@ -69,8 +72,32 @@ def _ssh_ls_remote(host: str, port: int, zaman_asimi: int = 5) -> str:
         return f"hata: {e}"
 
 
+def _uzak_durum(kok: Path, gitea_host: str) -> str:
+    """Sağlayıcı gitea iken `origin` Gitea mı ve ana dalı `github` uzağıyla aynı mı (EKO-KSF-27)."""
+    if saglayici_oku(kok) != "gitea":
+        return "denetlenmiyor"
+    kod, url, _ = git_calistir(kok, "config", "--get", "remote.origin.url")
+    if kod != 0 or not url:
+        return "uyarı: origin uzağı yok"
+    # `ssh://git@ad:port/…` ya da kısa `git@ad:yol` biçimi
+    host = urlsplit(url).hostname if "://" in url else url.split(":", 1)[0].rsplit("@", 1)[-1]
+    if (host or "").lower() not in {GITEA_HOST, gitea_host.lower()}:
+        return "uyarı: saglayici = gitea ama origin Gitea değil (git remote -v)"
+    if git_calistir(kok, "config", "--get", "remote.github.url")[0] != 0:
+        return "OK"
+    uclar = {}
+    for ad in ("origin", "github"):
+        kod, cikti, _ = git_calistir(kok, "ls-remote", ad, "refs/heads/main", "refs/heads/master", zaman=15)
+        if kod != 0:
+            return f"uyarı: {ad} ana dalı okunamadı"
+        uclar[ad] = cikti
+    if uclar["origin"] != uclar["github"]:
+        return "uyarı: origin (Gitea) ile github ana dalı farklı"
+    return "OK"
+
+
 def git_saglik(kok: Path) -> SaglikSonucu:
-    """Gitea kurulumunu denetler: servis, HTTP 200, SSH ls-remote, sürüm. Adres ve port `[eko]`'dan."""
+    """Gitea kurulumunu denetler: servis, HTTP 200, SSH ls-remote, sürüm, origin. Adres ve port `[eko]`'dan."""
     eko = eko_oku(kok)
     if eko.gitea_adres is None or eko.ssh_port is None:
         raise YhHata("ekosistem ayarı yok: .yolharitasi.toml [eko] gitea_adres ve ssh_port yaz")
@@ -78,13 +105,15 @@ def git_saglik(kok: Path) -> SaglikSonucu:
     http = _http_durum(eko.gitea_adres)
     surum = _surum_al(f"{eko.gitea_adres}/api/v1/version")
     ssh = _ssh_ls_remote(urlsplit(eko.gitea_adres).hostname or "", eko.ssh_port)
+    uzak = _uzak_durum(kok, urlsplit(eko.gitea_adres).hostname or "")
     temiz = (
         (eko.gitea_servis is None or servis == "çalışıyor")
         and http.startswith("200")
         and surum != "bilinmiyor"
         and ssh == "OK"
+        and not uzak.startswith("uyarı")
     )
-    return SaglikSonucu(servis=servis, http=http, ssh=ssh, surum=surum, temiz=temiz)
+    return SaglikSonucu(servis=servis, http=http, ssh=ssh, surum=surum, temiz=temiz, uzak=uzak)
 
 
 def metin(s: SaglikSonucu) -> str:
@@ -93,5 +122,6 @@ def metin(s: SaglikSonucu) -> str:
         f"http: {s.http}",
         f"ssh: {s.ssh}",
         f"surum: {s.surum}",
+        f"uzak: {s.uzak}",
     ]
     return "\n".join(satırlar)

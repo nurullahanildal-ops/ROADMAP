@@ -51,6 +51,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - soru_makine:: ana
     - karar:: K-0543
     - sorun:: S-0143
+    - oturum:: elle
 - [ ] **3** Kesin kabul kapısı [id:: eko-ktl-3] [dependsOn:: eko-ktl-2] ^eko-ktl-3
   - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
   - efor:: sonnet-medium

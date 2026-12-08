@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (1066 / 1085 yaprak) · güncellendi 2026-12-08T14:57:14+03:00
+yol-haritasi · %98 (1067 / 1085 yaprak) · güncellendi 2026-12-08T14:58:52+03:00
 
 ▶ **[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2b|EKO-KTL-2b]]** İlk bağımsız görev · sırada
   Ekosistem › FAZ 2 Laptop katılım kapısı › 2 › 2b
@@ -11,7 +11,6 @@ yol-haritasi · %98 (1066 / 1085 yaprak) · güncellendi 2026-12-08T14:57:14+03:
 1. [[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2b|EKO-KTL-2b]] İlk bağımsız görev
 2. [[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]] Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh)
 3. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
-4. [[FAZ 0 Keşif ve ana plan 3 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-27|EKO-KSF-27]] Önlem: Sağlayıcı Gitea ama origin GitHub kalınca Gitea ana dalı geride kalır
 
 ## Kişi kararı bekliyor
 
@@ -25,4 +24,4 @@ yol-haritasi · %98 (1066 / 1085 yaprak) · güncellendi 2026-12-08T14:57:14+03:
 
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 
-Biten / iptal yaprak: 1089
+Biten / iptal yaprak: 1090
