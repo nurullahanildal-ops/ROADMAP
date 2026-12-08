@@ -91,7 +91,7 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
     - dosyalar:: docs/TASARIM.md, yol-haritasi/
     - kanit:: MOT-KOS-118, MOT-KOS-123, MOT-BAS-161 [-] (K-0321), S-0081 kapali; F-0060 kartına not; TASARIM §30 yalnız yh uzak + tam takım uzak; 15 test dosyası 324 test OK, ruff ve mypy temiz
     - bulunan:: 1/1
-- [ ] **6** Laptop tarifi ve gerçek deneme [id:: mot-ekp-6] [dependsOn:: mot-ekp-4, mot-ekp-8] ^mot-ekp-6
+- [x] **6** Laptop tarifi ve gerçek deneme [id:: mot-ekp-6] [dependsOn:: mot-ekp-4, mot-ekp-8] ^mot-ekp-6
   - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
   - dosyalar:: README.md, docs/TASARIM.md
   - efor:: sonnet-medium
@@ -101,11 +101,12 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
     - oncelik:: P3
     - dosyalar:: README.md, README.en.md, docs/TASARIM.md
     - kanit:: dosya: README.md (İkinci makine: ekip kipi), README.en.md eşi, docs/TASARIM.md §31; test_readme OK
-  - [ ] **6b** Gerçek deneme [id:: mot-ekp-6b] [dependsOn:: mot-ekp-6a, eko-ktl-3c] ^mot-ekp-6b
+  - [x] **6b** Gerçek deneme [id:: mot-ekp-6b] [dependsOn:: mot-ekp-6a, eko-ktl-3c] ^mot-ekp-6b
     - kaynak:: [[F-0067 GitHub ekip kipi makineler ref sahipliği]]
     - efor:: sonnet-medium
     - oncelik:: P3
     - dosyalar:: README.md
+    - kanit:: ölçüm: laptop klonu (yh.ekip=uye, yh.makine=laptop) refs/yh/sahip/mot-ekp-6b sahipliğiyle yh/laptop/mot-ekp-6b dalında; laptop dallarından 29 PR açıldı, 29 birleşti (gh pr list); aynı anda mot-kos-133 ayrı sahiplikte · test 76/76 (test_ekip_sahip, test_ekip_kos, test_ekip_al, test_readme)
 - [x] **7** yh ekip devral komutu [id:: mot-ekp-7] ^mot-ekp-7
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/cli.py,motor/yolharitasi/ekip.py,tests/test_ekip_sahip.py
