@@ -47,6 +47,9 @@ class KurTesti(unittest.TestCase):
         self.kaynak = self.tmp / "kaynak"
         subprocess.run(["git", "clone", "-q", str(KOK), str(self.kaynak)], check=True, capture_output=True)
         _git("remote", "remove", "origin", cwd=self.kaynak)  # kişinin klonu gibi: kaynak = bu klon
+        # Tam takım ayrık HEAD'li çalışma ağacında koşar; sürücü araya commit atınca HEAD'e denk dal kalmaz, klon dalsız
+        # açılır ve `git pull --ff-only` "not on a branch" ile düşerdi (9 kez aralıklı kırık). Klon hep `main` dalında.
+        _git("switch", "-q", "-C", "main", cwd=self.kaynak)
         shutil.copy2(KUR, self.kaynak / "kur.py")
         _git("add", "kur.py", cwd=self.kaynak)
         _git("commit", "-q", "--allow-empty", "-m", "kur.py", cwd=self.kaynak)

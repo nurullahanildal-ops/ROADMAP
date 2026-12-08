@@ -14,7 +14,7 @@ kod: MOT-KOS
   - kaynak:: 2026-12-08 duruş analizi (olaylar.jsonl, iki makine)
   - sade:: Laptop ana dalı yerel görünüm dosyası yüzünden geride kalmasın
   - kanit:: test 12/12 tests.test_ekip_esit (kirli SIMDI.md ile ileri sarar) · tam takım 3703 OK · ruff/mypy temiz
-- [ ] **131f** Tam takım: öldürülen koşu kesildi sayılır; kur testi dalsız klonda düşmez; hazır iş sayımı havuzu saymaz [id:: mot-kos-131f] ^mot-kos-131f
+- [x] **131f** Tam takım: öldürülen koşu kesildi sayılır; kur testi dalsız klonda düşmez; hazır iş sayımı havuzu saymaz [id:: mot-kos-131f] ^mot-kos-131f
   - ust:: mot-kos-131
   - kabul:: 12-08 14:09 koşusu 0x40010004 ile öldü, 'kırık 422' yazıldı; test_guncelle_kurulumu_kaynaktan_ceker ayrık HEAD'li tam takımda 9 kez düştü (klon dalsız, git pull 'not on a branch'); '82 açık yaprak' 64 havuz yaprağını sayıyordu
   - efor:: opus-high
@@ -28,3 +28,4 @@ kod: MOT-KOS
   - oneri:: Bulgudaki taşıma / sıra düzeltmesi yapılsın
   - soru_makine:: ana
   - karar:: K-0553
+  - kanit:: test 32/32 tests.test_kos_tam_takim tests.test_tam_takim_uzak tests.test_tam_takim_agac_122 · test_kur eski hâli ayrık worktree'de düştü, yenisi geçti · tam takım 3703 OK · ruff/mypy temiz
