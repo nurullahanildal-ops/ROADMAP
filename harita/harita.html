@@ -171,6 +171,7 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
 @keyframes sol{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
 @keyframes soldan{from{transform:translateX(-100%)}to{transform:none}}@keyframes sagdan{from{transform:translateX(100%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ekograf{position:relative;height:520px;overflow:hidden;border:1px solid var(--yh-kenar)}.ekograf>p{margin:8px}
 </style></head><body><div id="kok">Veri yok.</div><div id="cekmece"></div><div id="arasonuc"></div><div id="okuyucu"></div>
 <script src="kokpit.js"></script>
 <script>
@@ -323,6 +324,7 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
   function panelleri() { var p = document.getElementById("pano"); return p ? Array.prototype.filter.call(p.children, function (x) { return x.classList.contains("panel"); }) : []; }
   function duzenUygula() {
     var p = document.getElementById("pano"); if (!p) return;
+    if (window.YhDock && window.YhDock.uygula(p, duzen(), duzenKaydet)) { gosterIsaretle(); return; } // EKO-KPT-2a
     var d = duzen(), el = {}, gen = {}, varsay = (window.PANELLER || []).map(function (x) { gen[x[0]] = x[2]; return x[0]; });
     panelleri().forEach(function (x) { el[x.getAttribute("data-panel")] = x; });
     var sira = d.sira.filter(function (id) { return el[id]; });
@@ -335,13 +337,18 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
       x.hidden = !!d.gizli[id];
       x.setAttribute("data-uw", x.style.width); x.setAttribute("data-uh", x.style.height);
     });
-    Array.prototype.forEach.call(document.querySelectorAll(".panelgoster"), function (c) { c.checked = !d.gizli[c.getAttribute("data-panel")]; });
+    gosterIsaretle();
     yerlesDuzelt();
   }
+  function gosterIsaretle() {
+    var d = duzen();
+    Array.prototype.forEach.call(document.querySelectorAll(".panelgoster"), function (c) { c.checked = !d.gizli[c.getAttribute("data-panel")]; });
+  }
+  function dockta(p) { return !!(p.classList && p.classList.contains("dock")); } // dockview yönetirken akış hesabı yapılmaz
   // Otomatik yerleşim: görünen paneller sırayla satırlara dizilir (genişlik yüzdesiyle), her satır %100'e oranla
   // ölçeklenir. Panel gizlenince / açılınca ya da boş panel uyuyunca boşluk kalmaz, yalnız kalan panel taşmaz.
   function yerlesDuzelt() {
-    var p = document.getElementById("pano"); if (!p) return;
+    var p = document.getElementById("pano"); if (!p || dockta(p)) return;
     if (window.innerWidth && window.innerWidth < 900) return; // dar ekran: CSS hepsini tam genişlik yapar
     var d = duzen(), gen = {}, satirlar = [], satir = [], top = 0;
     (window.PANELLER || []).forEach(function (x) { gen[x[0]] = x[2]; });
@@ -361,10 +368,10 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     });
   }
   var yerlesZ = 0;
-  window.addEventListener("resize", function () { clearTimeout(yerlesZ); yerlesZ = setTimeout(yerlesDuzelt, 120); });
+  window.addEventListener("resize", function () { clearTimeout(yerlesZ); yerlesZ = setTimeout(window.YhDock ? duzenUygula : yerlesDuzelt, 120); }); // dar / geniş ekran geçişi
   // Boyut: tarayıcının köşe tutamacı satır içi px yazar; bırakınca yüzdeye çevrilip saklanır.
   function boyutOlc() {
-    var p = document.getElementById("pano"); if (!p) return;
+    var p = document.getElementById("pano"); if (!p || dockta(p)) return;
     var W = p.clientWidth, d = duzen(), degisti = false;
     panelleri().forEach(function (x) {
       var id = x.getAttribute("data-panel");
@@ -547,6 +554,7 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     guncelYaz();
     ksonucUygula();
     kosBaslatUygula();
+    if (window.grafikUygula) window.grafikUygula(son); // EKO-KPT-4b
     kaydirKoy(kay); odakKoy(od);
     if (!kaydirIlk && y0) window.scrollTo(0, y0);
   }
@@ -691,7 +699,7 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     else if (t.classList.contains("f-dal")) suz.dal = t.value;
     else return;
     yolCiz();
-    if (t.tagName === "SELECT" && son) { document.getElementById("kok").innerHTML = window.yerlesimHtml(son, suz, canliD); cevapUygula(); sonbakUygula(); yolCiz(); durumUygula(); }
+    if (t.tagName === "SELECT" && son) { document.getElementById("kok").innerHTML = window.yerlesimHtml(son, suz, canliD); cevapUygula(); sonbakUygula(); yolCiz(); durumUygula(); if (window.grafikUygula) window.grafikUygula(son); }
   });
   document.addEventListener("click", function (e) {
     // Düğme / bağlantı içindeki alt öğeye (<b> kod, süre yazısı) tıklanınca da düğmenin kendisi sayılır
