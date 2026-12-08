@@ -293,6 +293,13 @@ function uzakCipleri(uzak, simdi) {
   }).join("");
 }
 var UZAK_DURUM = '<div class="uzakdurum sade" role="status"></div>';
+// Vekil (bu makinede kişi düzeyi): kapalıysa "Vekili aç" düğmesi (`yh vekil ac`), açıksa küçük işaret; bilinmiyorsa yok.
+function vekilDugme(c) {
+  var vk = (c || {}).vekil;
+  if (vk === false) return ' <button type="button" class="vekilac" title="yh vekil ac: kritik olmayan bekleyen sorular önerilen seçenekle cevaplanır (bu makinede)">🤝 Vekili aç</button>';
+  if (vk === true) return ' <span class="cip vekilacik" title="Vekil açık: kritik olmayan sorular önerilen seçenekle cevaplanır">🤝 vekil açık</span>';
+  return "";
+}
 
 function kosuCipleri(k, canli, simdi, v, uzak) {
   if (!k) return uzak && uzak.length ? '<div class="cb-sayac">' + uzakCipleri(uzak, simdi) + "</div>" : "";
@@ -333,7 +340,7 @@ function duraklatBantHtml(kod, kip, v, c) {
   var hs = devamHesaplari(v);
   var gec = hs.length > 1 ? '<p class="sade">Hesapla devam et: ' + hs.map(function (h) { return hesapGec(h, kod, h, true); }).join(" ") + "</p>" : "";
   return '<section class="canlibant duraklatildi">' + bantUst(false, "<b>" + kip + " duraklatıldı:</b> " + ac("madde", kod, '<b class="kod">' + esc(kod) + "</b>"),
-    '<button type="button" class="devam" data-kod="' + esc(kod) + '" data-vurgu="birincil" title="Duraklatmayı kaldırır; ara kayıttan sürer">▶ Devam et</button>') +
+    '<button type="button" class="devam" data-kod="' + esc(kod) + '" data-vurgu="birincil" title="Duraklatmayı kaldırır; ara kayıttan sürer">▶ Devam et</button>' + vekilDugme(c)) +
     kosuCipleri((c || {}).kosu, true, Date.now() / 1000, v) +
     '<div class="cb-bilgi sade">İlerleme ara kayda yazıldı; başka iş yapılmıyor. Devam edince kaldığı yerden sürer.</div>' + gec + cizelgeHtml((c || {}).kosu, v) + "</section>";
 }
@@ -420,14 +427,14 @@ function canliBantHtml(c, su, simdi, v) {
     // Kapanan işin son denetimi (ajan listesi boş) eski tek iş görünümünde kalır
     if (Array.isArray(c.ajanlar) && (c.ajanlar.length || !c.kapandi)) {
       var n = c.ajanlar.length;
-      return '<section class="canlibant calisiyor" aria-live="polite">' + bantUst(true, bostaNeden(c) ? "<b>" + kip + " boşta:</b> " + esc(bostaNeden(c)) : "<b>" + kip + " çalışıyor:</b> " + (n ? n + " ajan çalışıyor" : "ajan arası"), uzakDugme(v) + dur) +
+      return '<section class="canlibant calisiyor" aria-live="polite">' + bantUst(true, bostaNeden(c) ? "<b>" + kip + " boşta:</b> " + esc(bostaNeden(c)) : "<b>" + kip + " çalışıyor:</b> " + (n ? n + " ajan çalışıyor" : "ajan arası"), uzakDugme(v) + dur + vekilDugme(c)) +
         UZAK_DURUM + kosuCipleri(c.kosu, true, simdi, v, c.uzak) + ajanlarHtml(c, simdi) + cizelgeHtml(c.kosu, v) + "</section>";
     }
     var ad = adimListesi(c.adimlar);
     var dkl = c.kod && !c.kapandi ? '<button type="button" class="duraklat" data-kod="' + esc(c.kod) + '" title="İşi hemen ara kayıtla bırakır; Devam et ile sürer">❚❚ Duraklat</button>' : "";
     var ne = c.kapandi ? ' <span class="sade">· iş kapandı, ajan son denetimi yapıyor</span>' : "";
     var is = c.kod ? ac("madde", c.kod, '<b class="kod">' + esc(c.kod) + "</b>") + ' <span class="cb-ad">' + esc(c.baslik || "") + "</span>" + ne : '<span class="sade">sıradaki iş seçiliyor…</span>';
-    return '<section class="canlibant calisiyor" aria-live="polite">' + bantUst(true, "<b>" + kip + " çalışıyor:</b> " + is, uzakDugme(v) + dkl + dur) +
+    return '<section class="canlibant calisiyor" aria-live="polite">' + bantUst(true, "<b>" + kip + " çalışıyor:</b> " + is, uzakDugme(v) + dkl + dur + vekilDugme(c)) +
       UZAK_DURUM + kosuCipleri(c.kosu, true, simdi, v, c.uzak) + '<div class="cb-bilgi sade">' + bilgi + "</div>" +
       beklemeHtml(c, simdi) + (ad ? '<ol class="cb-adim">' + ad + "</ol>" : c.kapandi ? "" : '<p class="sade">Adım bekleniyor…</p>') + cizelgeHtml(c.kosu, v) + "</section>";
   }
@@ -436,7 +443,7 @@ function canliBantHtml(c, su, simdi, v) {
   var bilgi2 = (neden ? "son çıkış" + (saat ? " " + esc(saat) : "") + ": " + esc(neden) : "") +
     (c.kod ? (neden ? " · " : "") + "son iş " + esc(c.kod) : "");
   return '<section class="canlibant durdu">' + bantUst(false, "<b>" + kip + " çalışmıyor</b>", uzakDugme(v) +
-    '<button type="button" class="kosbaslat" data-vurgu="birincil" title="/yh-kos ile aynı: koşu ayrı süreçte başlar, sıradaki işleri yürütür; sohbete yazınca eldeki iş bitip durur">▶ Koşuyu başlat</button>') +
+    '<button type="button" class="kosbaslat" data-vurgu="birincil" title="/yh-kos ile aynı: koşu ayrı süreçte başlar, sıradaki işleri yürütür; sohbete yazınca eldeki iş bitip durur">▶ Koşuyu başlat</button>' + vekilDugme(c)) +
     UZAK_DURUM + kosuCipleri(c.kosu, false, simdi, v) + (bilgi2 ? '<div class="cb-bilgi sade">' + bilgi2 + "</div>" : "") + cizelgeHtml(c.kosu, v) + "</section>";
 }
 

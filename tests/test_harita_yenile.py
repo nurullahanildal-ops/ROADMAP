@@ -40,7 +40,7 @@ class YenileDugmeTest(unittest.TestCase):
     def test_tik_mesaj_ya_da_yeniden_yukleme(self) -> None:
         h = HTML.read_text(encoding="utf-8")
         self.assertIn('classList.contains("yenile")', h)
-        self.assertIn("postMessage({ yenile: true }); else location.reload()", h)
+        self.assertIn('if (vs) islemBasla("yenile", { yenile: true }, t); else location.reload()', h)
 
     def test_komut_yh_uret(self) -> None:
         self.assertEqual(json.loads(node("const e=require(process.argv[1]);process.stdout.write(JSON.stringify(e.yenileUretKomutu('K')))", str(EXT))),
