@@ -44,6 +44,24 @@ class EkipEsitTesti(EkipKurulum):
         self.assertTrue(any("ileri sarıldı" in s for s in satir), satir)
         self.assertEqual(git(self.laptop, "rev-parse", "HEAD"), uc)
 
+    def test_uye_kirli_uretilen_gorunum_ileri_sarmayi_engellemez(self) -> None:
+        """2026-12-08: laptopta SIMDI.md yerelde yeniden üretilmiş (kirli), ana da değiştirmiş: --ff-only reddediyordu."""
+        self.ac(self.kok)
+        on = self.ayar.harita.relative_to(self.kok).as_posix()
+        (self.ayar.harita / "SIMDI.md").write_text("ilk\n", encoding="utf-8")
+        git(self.kok, "add", f"{on}/SIMDI.md")
+        git(self.kok, "commit", "--quiet", "-m", "görünüm")
+        git(self.kok, "push", "--quiet", "origin", "main")
+        git(self.laptop, "pull", "--quiet", "--ff-only")
+        (self.ayar.harita / "SIMDI.md").write_text("ana yeni\n", encoding="utf-8")
+        git(self.kok, "commit", "--quiet", "-am", "ana görünüm")
+        git(self.kok, "push", "--quiet", "origin", "main")
+        git(self.laptop, "fetch", "--quiet", "origin")
+        (self.laptop / on / "SIMDI.md").write_text("laptop yerel üretim\n", encoding="utf-8")
+        satir = ekip_esit.tur(self.lap, kosu=False)
+        self.assertTrue(any("ileri sarıldı" in s for s in satir), satir)
+        self.assertEqual((self.laptop / on / "SIMDI.md").read_text(encoding="utf-8"), "ana yeni\n")
+
     def test_kosu_surerken_dokunmaz(self) -> None:
         self.ac(self.kok)
         git(self.kok, "push", "--quiet", "origin", "main")

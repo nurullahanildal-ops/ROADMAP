@@ -80,6 +80,23 @@ def _uye_ana_dala(kok: Path, ana: str) -> str:
     return f"{ONEK}: {dal} birleşmiş, {ana} dalına geçildi" if kod == 0 else f"{ONEK}: {ana} dalına geçilemedi: {e[:160]}"
 
 
+def _uretilenleri_birak(ayar: Ayar, kirli: list[str]) -> list[str]:
+    """Üye ana dalda: kodun bütünüyle ürettiği notlar (Roadmap, SIMDI, Bitiş, Tanıtım) ana makineden commit'li gelir.
+    Yereldeki üretim farkı `--ff-only`'yi engelliyordu (2026-12-08: laptop ana dalı 5 commit geride kaldı); bu farklar
+    geri alınır, sonraki `yh uret` yeniden yazar. Başka not ya da kod farkına dokunulmaz. Dönüş: geri alınan yollar."""
+    from .uretilen import NOTLAR
+
+    try:
+        on = ayar.harita.resolve().relative_to(ayar.kok.resolve()).as_posix()
+    except ValueError:
+        return []
+    uretilen = {f"{on}/{ad}" if on != "." else ad for ad in NOTLAR}
+    birak = [y for y in kirli if y in uretilen]
+    if birak and _g(ayar.kok, "checkout", "--quiet", "--", *birak, zaman=60)[0] != 0:
+        return []
+    return birak
+
+
 def _notlari_commitle(ayar: Ayar, kirli: list[str], saat: Callable[[], float]) -> str:
     zamanlar = [(ayar.kok / y).stat().st_mtime for y in kirli if (ayar.kok / y).is_file()]
     if zamanlar and saat() - max(zamanlar) < SAKIN_SN:
@@ -109,6 +126,9 @@ def _tur(ayar: Ayar, saat: Callable[[], float]) -> list[str]:
         satir.append(s)
     if _g(kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1] != ana:
         return satir
+    uzak_ana = f"{ekip.UZAK}/{ana}"
+    if rol == "uye" and kirli and _sha(kok, "HEAD") != _sha(kok, uzak_ana) and _ata_mi(kok, "HEAD", uzak_ana):
+        _uretilenleri_birak(ayar, kirli)
     if s := _ileri_sar(kok, ana):
         satir.append(s)
     if rol != "ana":
