@@ -71,6 +71,11 @@ class DockPanel(unittest.TestCase):
         self.assertEqual((r["sifir"]["bolme"], r["sifir"]["kurulum"]), (["durum", "yol"], 2))
         self.assertEqual((r["dar"], r["darPanoda"]), (False, 2))  # dar ekran: paneller akışa döner
 
+    def test_alti_yeni_panel_konu_sekmesinde_dockview_disinda(self):
+        """EKO-KPT-14: altı panel dockview'in sabit yüksekliğindeki Pano'ya girmez, konu sekmesinde gruplanır."""
+        betik = 'const k = require(process.argv[1]); console.log(JSON.stringify(["isler","depolar","bilgi","araclar","modeller","ayarlar"].map(k.panelSekme)));'
+        self.assertEqual(self.kos(betik, KOK / "harita" / "kokpit.js"), ["isler", "projeler", "isler", "araclar", "araclar", "araclar"])
+
 
 if __name__ == "__main__":
     unittest.main()

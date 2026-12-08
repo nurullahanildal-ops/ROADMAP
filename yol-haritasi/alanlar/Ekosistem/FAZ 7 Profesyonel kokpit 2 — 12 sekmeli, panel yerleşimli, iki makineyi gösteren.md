@@ -36,13 +36,14 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - bulundu:: eko-kpt-5b
   - oncelik:: P3
   - kanit:: test 231/231 (1 atlandı) tests/test_eklenti_dosya.py + test_vsix + paket listesi; ruff ve mypy temiz; dosya: eklenti/yh-harita/src/dosya/agac.js; dosya: eklenti/yh-harita/src/dosya/index.js; dosya: tests/test_eklenti_dosya.py; ölçüm: bu depoda 22 uzak dosya listelendi; VS Code'da canlı denenmedi; eksik: yalnız ana dala girmemiş yh/<makine> dallarındaki dosyalar görünür, doğrudan main'de çalışan makinenin ve commit'lenmemiş dosyaları görünmez
-- [ ] **14** Yeni altı sekme panel yerleşiminde sekme olarak gruplansın, yükseklik yetsin [id:: eko-kpt-14] ^eko-kpt-14
+- [x] **14** Yeni altı sekme panel yerleşiminde sekme olarak gruplansın, yükseklik yetsin [id:: eko-kpt-14] ^eko-kpt-14
   - efor:: sonnet-medium
   - dosyalar:: eklenti/yh-harita/src/panel/dock.js,tests/test_dock_panel.py
   - sade:: Altı yeni bölüm VS Code panelinde alt alta sıkışabilir; yan yana sekme olsunlar
   - kuyruk:: sonra
   - bulundu:: eko-kpt-7a
   - oncelik:: P3
+  - kanit:: test 10/10 tests/test_dock_panel.py + test_eklenti_panel + test_altsurec_kodlama; ruff ve mypy temiz; dosya: tests/test_dock_panel.py; istek MOT-HRT-55 (b87f8fe8) ile karşılanmış: altı panel Projeler / İşler ve kararlar / Skills sekmelerinde, akış yerleşiminde içerik yüksekliğiyle, dockview yalnız Pano'da; dock.js değişmedi, test bunu sabitler; VS Code'da canlı denenmedi
 - [?] **15** Çıktı kartında katalog yolunu proje ayarına yaz [id:: eko-kpt-15] ^eko-kpt-15
   - efor:: sonnet-medium
   - dosyalar:: .yolharitasi.toml

@@ -149,7 +149,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - oneri:: Evet, veri dosyası ve testi bu işin listesine eklensin
     - karar:: K-0477
     - kanit:: test 384/384 (1 atlandı) tests/test_kokpit_sekmeler.py ve etkilenen testler · dosya: harita/kokpit.js, motor/yolharitasi/haritaveri.py, tests/test_kokpit_sekmeler.py, tests/test_harita_metro_panel.py · ruff/mypy temiz · VS Code'da canlı denenmedi
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [x] **8** Veri uçları [id:: eko-kpt-8] ^eko-kpt-8
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
