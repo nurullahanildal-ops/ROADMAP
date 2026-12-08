@@ -56,11 +56,12 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
 - [ ] **3** Kesin kabul kapısı [id:: eko-ktl-3] [dependsOn:: eko-ktl-2] ^eko-ktl-3
   - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
   - efor:: sonnet-medium
-  - [ ] **3a** İki yönlü Git [id:: eko-ktl-3a] ^eko-ktl-3a
+  - [x] **3a** İki yönlü Git [id:: eko-ktl-3a] ^eko-ktl-3a
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - dosyalar:: motor/yolharitasi/eko/kapi.py, tests/test_eko_kapi.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 5/5 (tests.test_eko_kapi: çıplak depo + iki yerel klon), ruff ve mypy temiz · dosya: motor/yolharitasi/eko/kapi.py · gerçek iki makinede koşulmadı (ağ alt ajana yasak); gerçek rapor EKO-KTL-3c'de
   - [ ] **3b** Sahiplik yarışı ve merge [id:: eko-ktl-3b] [dependsOn:: eko-ktl-3a] ^eko-ktl-3b
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - dosyalar:: motor/yolharitasi/eko/kapi.py, tests/test_eko_kapi.py
