@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import subprocess
 from unittest import mock
 
 from tests.ornek import KasaTesti
@@ -68,6 +69,33 @@ class HazirlaTesti(KasaTesti):
         self.assertEqual(hazirla.sorunlari_planla(self.ayar), [])
         self.assertEqual(len(self.harita().maddeler), n)
         self.assertEqual(len(self.harita().sorunlar), ns)
+
+    def _git(self, *argv: str) -> None:
+        kimlik = ["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
+        subprocess.run(["git", "-C", str(self.kok), *kimlik, *argv], check=True, capture_output=True)
+
+    def test_ci_bekleyen_dis_sorunda_yerelde_kalan_is_soylenir(self) -> None:
+        islem.sorun(self.ayar, "be-ses-2", "CI koşusu yok", "dis", sinif="dis")
+        self.assertNotIn("yalnız bu bilgisayarda", hazirla.dis_satiri(self.ayar))  # depo / uzak dal yok
+        self._git("init", "-q", "-b", "main")
+        self._git("add", "-A")
+        self._git("commit", "-q", "-m", "ilk")
+        self._git("update-ref", "refs/remotes/origin/main", "HEAD")
+        (self.ayar.harita / "not.md").write_text("x", encoding="utf-8")  # harita notu sayılmaz
+        self.assertEqual(hazirla.yerelde_kalan(self.ayar), "")
+        (self.kok / "duzeltme.py").write_text("x = 1\n", encoding="utf-8")
+        self.assertIn("1 commit'siz dosya", hazirla.dis_satiri(self.ayar))
+        self._git("add", "duzeltme.py")
+        self._git("commit", "-q", "-m", "düzeltme")
+        satir = hazirla.dis_satiri(self.ayar)
+        self.assertIn("1 itilmemiş commit", satir)
+        self.assertEqual(len(satir.splitlines()), 1)
+
+    def test_ci_ile_ilgisiz_dis_sorunda_git_notu_yok(self) -> None:
+        islem.sorun(self.ayar, "be-ses-2", "git-town kurulu değil", "dis", sinif="dis")
+        with mock.patch.object(hazirla, "yerelde_kalan", return_value="1 itilmemiş commit") as y:
+            self.assertNotIn("itilmemiş", hazirla.dis_satiri(self.ayar))
+        y.assert_not_called()
 
     def test_dis_yoksa_satir_bos(self) -> None:
         self._sorun("be-ses-2", "kayıt bozuk", "engel", "hata")

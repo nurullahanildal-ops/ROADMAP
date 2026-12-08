@@ -11,6 +11,7 @@ import contextlib
 import json
 import os
 import re
+import sqlite3
 import subprocess
 import sys
 import time
@@ -1090,8 +1091,40 @@ def _eko_dosya(ayar: Ayar, h: Harita) -> dict[str, Any]:
     }
 
 
+def _katalog_ciktilari(ayar: Ayar) -> tuple[int, list[dict[str, Any]], str | None]:
+    """`[baglayicilar] katalog` (VAREZ R-104 `katalog.db`) içindeki ajanlı dosyalar; salt okunur, geçici / çöp hariç.
+
+    Yollar veri köküne (katalog klasörünün üstü) görelidir; kök dışına çıkan satır atlanır. Ayar yoksa durum None.
+    """
+    db = ayar.baglayici("katalog")
+    if db is None:
+        return 0, [], None
+    if not db.is_file():
+        return 0, [], "yok"
+    kosul = "FROM dosya WHERE ajan <> '' AND katman NOT IN ('gecici', 'cop')"
+    try:
+        db = db.resolve()
+        with contextlib.closing(sqlite3.connect(f"{db.as_uri()}?mode=ro", uri=True)) as bag:
+            sayi = bag.execute(f"SELECT count(*) {kosul}").fetchone()[0]
+            satirlar = bag.execute(
+                f"SELECT yol, boyut, proje, ajan, tur, tarih {kosul} ORDER BY tarih DESC LIMIT ?", (EKO_DOSYA_EN_COK,)
+            ).fetchall()
+    except (OSError, sqlite3.Error):
+        return 0, [], "okunamadı"
+    kok = db.parent.parent
+    liste = []
+    for yol, boy, proje, ajan, tur, tarih in satirlar:
+        goreli = Path(str(yol))
+        if goreli.anchor or ".." in goreli.parts:
+            continue
+        tam = kok / goreli
+        liste.append({"ad": goreli.as_posix(), "tam": str(tam), "boy": boy, "degisim": str(tarih), "var": tam.is_file(),
+                      "kaynak": "katalog", "ajan": str(ajan), "proje": str(proje), "tur": str(tur)})
+    return sayi, liste, "okundu"
+
+
 def _eko_cikti(ayar: Ayar, h: Harita) -> dict[str, Any]:
-    """Ajan çıktıları (`_durum` altındaki rapor, ara kayıt, ekran görüntüsü); en yeni önce, içerik okunmaz."""
+    """Ajan çıktıları: katalog dosyaları ve koşu kayıtları (`_durum` altı); en yeni önce, içerik okunmaz."""
     kok = ayar.durum_dizini
     bulunan: list[tuple[float, int, Path]] = []
     for desen in ("*.md", "*.log", "Harita.html", "ara/*", "ekran/*"):
@@ -1101,14 +1134,15 @@ def _eko_cikti(ayar: Ayar, h: Harita) -> dict[str, Any]:
                 if y.is_file():
                     bulunan.append((st.st_mtime, st.st_size, y))
     bulunan.sort(key=lambda b: b[0], reverse=True)
-    return {
-        "sayi": len(bulunan),
-        "liste": [
-            {"ad": y.relative_to(kok).as_posix(), "tam": str(y), "boy": boy,
-             "degisim": datetime.fromtimestamp(zaman).astimezone().isoformat(timespec="seconds")}
-            for zaman, boy, y in bulunan[:EKO_DOSYA_EN_COK]
-        ],
-    }
+    kosu = [
+        {"ad": y.relative_to(kok).as_posix(), "tam": str(y), "boy": boy,
+         "degisim": datetime.fromtimestamp(zaman).astimezone().isoformat(timespec="seconds"), "var": True,
+         "kaynak": "kosu", "ajan": "", "proje": ayar.ad, "tur": ""}
+        for zaman, boy, y in bulunan[:EKO_DOSYA_EN_COK]
+    ]
+    # İki kaynak ayrı sınırlanır: taze koşu kayıtları katalog dosyalarını listeden itmesin.
+    sayi, katalog, durum = _katalog_ciktilari(ayar)
+    return {"sayi": len(bulunan) + sayi, "katalog": durum, "liste": katalog + kosu}
 
 
 def _eko_git(ayar: Ayar, h: Harita) -> dict[str, Any]:

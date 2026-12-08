@@ -2,7 +2,9 @@
 // VS Code'a bağlı değil; yalnız okur.
 "use strict";
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
+const { execFileSync } = require("child_process");
 
 const ATLA = new Set([".git", "node_modules", "__pycache__", ".venv", "venv", ".mypy_cache", ".ruff_cache", ".yh-is"]);
 const TARAMA_SINIR = 20000;
@@ -105,4 +107,56 @@ function turler(dosyalar) {
 
 const kirinti = (proje, yol) => [proje].concat(String(yol || "").split("/").filter(Boolean)).join(" › ");
 
-module.exports = { coz, kokler, listele, tara, sec, turler, kirinti, uzanti, LISTE_SINIR };
+// Öteki makinenin dosyaları (EKO-KPT-13): ana dala girmemiş `yh/<makine>/<id>` uzak izleme dallarında değişenler.
+// Yalnız yereldeki git nesneleri okunur (ağa çıkmaz; dalları `yh ekip dinle` getirir).
+const git = (kok, args, kodlama) => {
+  try {
+    return execFileSync("git", args, { cwd: kok, encoding: kodlama, windowsHide: true, timeout: 10000,
+      maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
+  } catch (e) { return null; }
+};
+
+function buMakine(kok) {
+  const ham = String(git(kok, ["config", "--get", "yh.makine"], "utf8") || "").trim() || os.hostname();
+  return ham.toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "makine"; // ekip.makine_adi ile aynı
+}
+
+// Aynı makinede aynı yol birkaç daldaysa en yeni dal kalır. `yh/uzak/…` makine değil, uzaktan koşu sonucudur.
+function uzakDosyalar(kok) {
+  const refler = git(kok, ["for-each-ref", "--no-merged", "HEAD", "--sort=-committerdate", "--format=%(refname)",
+    "refs/remotes/*/yh/*/*"], "utf8");
+  if (!refler) return [];
+  const biz = buMakine(kok), gorulen = new Set(), l = [];
+  for (const ref of refler.split("\n").filter(Boolean)) {
+    const makine = ref.split("/")[4];
+    if (makine === biz || makine === "uzak") continue;
+    const adlar = git(kok, ["diff", "--name-only", "-z", "--relative", "--diff-filter=d", "HEAD..." + ref], "utf8");
+    for (const yol of String(adlar || "").split("\0").filter(Boolean)) {
+      const anahtar = makine + "\0" + yol;
+      if (gorulen.has(anahtar)) continue;
+      gorulen.add(anahtar);
+      l.push({ ad: path.posix.basename(yol), yol, tam: ref + ":" + yol, klasor: false, makine, ref });
+    }
+  }
+  return l.sort((a, b) => a.makine.localeCompare(b.makine) || a.yol.localeCompare(b.yol, "tr"));
+}
+
+// Uzak dosyanın salt okunur kopyasını geçici klasöre yazar (ikili dosya da bozulmaz); olmazsa null.
+function uzakKopya(kok, d, hedefKok) {
+  const sha = String(git(kok, ["rev-parse", "--verify", "--quiet", d.ref + "^{commit}"], "utf8") || "").trim();
+  if (!sha) return null;
+  const taban = path.resolve(hedefKok || path.join(os.tmpdir(), "yh-uzak"), d.makine, sha.slice(0, 10));
+  const hedef = path.resolve(taban, d.yol);
+  if (!icinde(taban, hedef)) return null;
+  const icerik = git(kok, ["cat-file", "blob", sha + ":./" + d.yol]);
+  if (!icerik) return null;
+  try {
+    if (!fs.existsSync(hedef)) {
+      fs.mkdirSync(path.dirname(hedef), { recursive: true });
+      fs.writeFileSync(hedef, icerik, { mode: 0o444 });
+    }
+  } catch (e) { return null; }
+  return hedef;
+}
+
+module.exports = { coz, kokler, listele, tara, sec, turler, kirinti, uzanti, uzakDosyalar, uzakKopya, LISTE_SINIR };

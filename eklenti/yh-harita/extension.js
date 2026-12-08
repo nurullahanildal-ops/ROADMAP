@@ -1584,6 +1584,15 @@ function activate(context, vscode, calistir) {
       calistir(k, projeKomutu(k), (err, out) => coz(acik.concat((err ? null : projeOzet(out)) || [])));
     }));
   }
+  if (vscode.window.createTreeView && vscode.window.registerWebviewViewProvider) { // Çıktı kartları (EKO-KPT-6a)
+    require("./src/cikti").kaydet(context, vscode, () => new Promise((coz) => {
+      const k = kok();
+      if (!k) { coz(null); return; }
+      calistir(k, ["-3.12", "-m", "yolharitasi", "--kok", k, "eko", "veri", "cikti", "--json"], (err, out) => {
+        try { coz(err ? null : JSON.parse(String(out)).cikti); } catch (e) { coz(null); }
+      });
+    }));
+  }
   context.subscriptions.push(vscode.commands.registerCommand("yh.eklentiyiGuncelle", eklentiGuncelle));
   context.subscriptions.push(vscode.commands.registerCommand("yh.yenile", () => elleUret()));
   context.subscriptions.push(vscode.commands.registerCommand("yh.haritayiAc", ac));

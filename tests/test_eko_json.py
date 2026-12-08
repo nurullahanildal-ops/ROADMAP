@@ -3,8 +3,10 @@
 import contextlib
 import io
 import json
+import sqlite3
 import subprocess
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from tests.ornek import KasaTesti
@@ -65,6 +67,50 @@ class TestEkoVeri(KasaTesti):
         kod, metin = self.calistir("git")
         self.assertEqual(kod, 0)
         self.assertEqual(set(json.loads(metin)), {"sema", "uretildi", "git"})
+
+    def cikti_bolumu(self, katalog=None):
+        if katalog is not None:
+            with open(self.kok / ".yolharitasi.toml", "a", encoding="utf-8") as f:
+                f.write(f"\n[baglayicilar]\nkatalog = '{katalog}'\n")
+        kod, metin = self.calistir("cikti")
+        self.assertEqual(kod, 0)
+        return json.loads(metin)["cikti"]
+
+    def test_cikti_katalog_ayari_yoksa_yalniz_kosu(self):
+        v = self.cikti_bolumu()
+        self.assertIsNone(v["katalog"])
+        self.assertEqual({d["kaynak"] for d in v["liste"]} - {"kosu"}, set())
+
+    def test_cikti_katalogdan_ajanli_dosyalar(self):
+        veri = self.kok / "veri"
+        (veri / "99-sistem").mkdir(parents=True)
+        (veri / "is").mkdir()
+        (veri / "is" / "a.stl").write_bytes(b"x")
+        db = veri / "99-sistem" / "katalog.db"
+        with contextlib.closing(sqlite3.connect(db)) as bag:
+            bag.execute("CREATE TABLE dosya (yol, boyut, proje, ajan, tur, tarih, katman)")
+            bag.executemany("INSERT INTO dosya VALUES (?, 1, 'p', ?, 'model', ?, ?)", [
+                ("is/a.stl", "modelleme", "2026-01-02", "cikti"),
+                ("is/silik.blend", "modelleme", "2026-01-01", "is"),
+                ("is/gecici.jpg", "atolye", "2026-01-03", "gecici"),
+                ("is/ajansiz.md", "", "2026-01-03", "is"),
+                ("../disari.md", "x", "2026-01-03", "is"),
+            ])
+            bag.commit()
+        v = self.cikti_bolumu(db)
+        self.assertEqual(v["katalog"], "okundu")
+        katalog = [d for d in v["liste"] if d["kaynak"] == "katalog"]
+        self.assertEqual([(d["ad"], d["var"]) for d in katalog], [("is/a.stl", True), ("is/silik.blend", False)])
+        self.assertEqual(katalog[0]["ajan"], "modelleme")
+        self.assertEqual(Path(katalog[0]["tam"]), (veri / "is" / "a.stl").resolve())
+
+    def test_cikti_katalog_yok_ya_da_bozuk(self):
+        bozuk = self.kok / "bozuk.db"
+        bozuk.write_text("veritabanı değil " * 20, encoding="utf-8")
+        self.assertEqual(self.cikti_bolumu(bozuk)["katalog"], "okunamadı")
+        bozuk.unlink()
+        kod, metin = self.calistir("cikti")
+        self.assertEqual((kod, json.loads(metin)["cikti"]["katalog"]), (0, "yok"))
 
     def test_bilinmeyen_bolum_hata(self):
         with contextlib.redirect_stderr(io.StringIO()):

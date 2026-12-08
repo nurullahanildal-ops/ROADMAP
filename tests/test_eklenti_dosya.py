@@ -101,6 +101,72 @@ const vscode = {
 """
 
 
+UZAK = r"""
+const d = require(process.argv[1] + "/index.js"), k = process.argv[2], fs = require("fs");
+const komut = {}, acilan = [], pano = [], cevap = [];
+let saglayici = null, uyari = 0;
+const vscode = {
+  EventEmitter: class { constructor() { this.event = () => {}; } fire() {} },
+  TreeItem: class { constructor(l, c) { this.label = l; this.collapsibleState = c; } },
+  TreeItemCollapsibleState: { None: 0, Collapsed: 1 },
+  Uri: { file: (y) => y },
+  window: { createTreeView: (id, s) => { saglayici = s.treeDataProvider; return { onDidChangeSelection: () => {} }; },
+    showInputBox: async () => cevap[0], showWarningMessage: async () => { uyari++; } },
+  commands: { registerCommand: (ad, f) => { komut[ad] = f; return {}; }, executeCommand: async (ad, y) => { acilan.push(y); } },
+  env: { clipboard: { writeText: async (y) => { pano.push(y); } } },
+};
+(async () => {
+  d.kaydet({ subscriptions: [] }, vscode, async () => [{ ad: "p", kok: k }]);
+  const ust = await saglayici.getChildren();
+  const grup = ust.filter((x) => x.dosyalar);
+  const dosyalar = await saglayici.getChildren(grup[0]);
+  const oge = saglayici.getTreeItem(dosyalar[0]);
+  await komut["yh.dosya.ac"](dosyalar[0]); await komut["yh.dosya.kopyala"](dosyalar[0]); await komut["yh.dosya.konum"](dosyalar[0]);
+  const icerik = fs.readFileSync(acilan[0], "utf8");
+  cevap[0] = "yeni"; await komut["yh.dosya.ara"]();
+  const arama = (await saglayici.getChildren()).map((x) => [x.makine, x.yol]);
+  fs.chmodSync(acilan[0], 0o666); fs.unlinkSync(acilan[0]);
+  console.log(JSON.stringify({ grup: grup.map((x) => x.ad), dosyalar: dosyalar.map((x) => x.yol), etiket: oge.description,
+    tik: oge.command.command, icerik, pano, uyari, arama }));
+})();
+"""
+
+
+@unittest.skipUnless(NODE and shutil.which("git"), "node ya da git kurulu değil")
+class UzakDosyaTest(unittest.TestCase):
+    def test_oteki_makinenin_dosyasi_etiketli_ve_acilir(self) -> None:
+        assert NODE is not None
+        with tempfile.TemporaryDirectory() as gecici:
+            kok = Path(gecici)
+
+            def git(*a: str) -> None:
+                subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a],
+                               cwd=kok, check=True, capture_output=True)
+
+            git("init", "-q", "-b", "main")
+            git("config", "yh.makine", "ana")
+            git("commit", "-q", "--allow-empty", "-m", "ilk")
+            # öteki makine, kendi dalımız ve uzaktan koşu sonucu: yalnız ilki listeye girer
+            for ref, ad in (("laptop/mot-1", "yeni ışık.md"), ("ana/mot-2", "bizim.md"), ("uzak/is-3", "sonuc.md")):
+                git("checkout", "-q", "-b", "gecici", "main")
+                (kok / ad).write_text("uzak içerik", encoding="utf-8")
+                git("add", "-A")
+                git("commit", "-q", "-m", ad)
+                git("update-ref", "refs/remotes/origin/yh/" + ref, "HEAD")
+                git("checkout", "-q", "main")
+                git("branch", "-q", "-D", "gecici")
+            r = subprocess.run([NODE, "-e", UZAK, DOSYA.as_posix(), str(kok)], capture_output=True, encoding="utf-8")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            v = json.loads(r.stdout)
+        self.assertEqual(v["grup"], ["Öteki makine: laptop"])
+        self.assertEqual(v["dosyalar"], ["yeni ışık.md"])
+        self.assertEqual((v["etiket"], v["tik"]), ("laptop · yeni ışık.md", "yh.dosya.ac"))
+        self.assertEqual(v["icerik"], "uzak içerik")
+        self.assertEqual(v["pano"], ["refs/remotes/origin/yh/laptop/mot-1:yeni ışık.md"])
+        self.assertEqual(v["uyari"], 1)
+        self.assertEqual(v["arama"], [["laptop", "yeni ışık.md"]])
+
+
 @unittest.skipUnless(NODE, "node kurulu değil")
 class DosyaMerkeziTest(unittest.TestCase):
     def setUp(self) -> None:

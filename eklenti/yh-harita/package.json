@@ -11,7 +11,8 @@
     "onCommand:yh.haritayiAc",
     "workspaceContains:yol-haritasi/_durum/harita.json",
     "onView:yh.kenar",
-    "onView:yh.dosyalar"
+    "onView:yh.dosyalar",
+    "onView:yh.ciktilar"
   ],
   "contributes": {
     "configuration": {
@@ -55,6 +56,11 @@
         {
           "id": "yh.dosyalar",
           "name": "Dosyalar"
+        },
+        {
+          "type": "webview",
+          "id": "yh.ciktilar",
+          "name": "Çıktılar"
         }
       ]
     },
