@@ -40,6 +40,8 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Düzeltildi
 
+- Öbür makineyi bekleyen gece koşusu da uzak ana dalı alır ve durum satırında güncel bekleme nedenini gösterir
+  (laptop "sırada hazır madde yok" diye beklerken ana dalı almıyor, eski "1 soru bekliyor" nedenini gösteriyordu).
 - Ana makine boşta beklerken uzak ana dalı da alır: başka oturum ana dala bir maddeyi kapatıp itince sürücü eski
   haritayla "2 deneme kapanmadı" diye bekliyor, ekip dalını birleştirip itmesi de reddediliyordu.
 - Telefon kutusu (`yh kutu`) bayat kalmaz: soru haritadan cevaplanınca kutudaki kaydı da kapanır; `yh kutu` maddesi artık

@@ -51,6 +51,23 @@ class EkipBekleTest(KasaTesti):
             kos.ekip_bekle(self.ayar, SAHIPLI, uykular.append)  # oto al hatası bekleyişi bozmaz
         self.assertEqual(uykular, [kos.EKIP_BEKLE_SN])
 
+    def test_bekleyis_nedeni_canliya_yazilir_ana_dal_gelince_uyumaz(self) -> None:
+        uykular: list[float] = []
+        with (
+            mock.patch.object(kos, "_surucu_mu", return_value=True),
+            mock.patch("yolharitasi.ekip_kos.oto_al", return_value=[]),
+            mock.patch("yolharitasi.ekip_kos.bosta_esitle", return_value=False),
+        ):
+            kos.ekip_bekle(self.ayar, "DUR sırada hazır madde yok (11 açık yaprak)", uykular.append)
+        self.assertEqual(kos.canli_oku(self.ayar).get("bekliyor"), "sırada hazır madde yok (11 açık yaprak)")
+        self.assertEqual(uykular, [kos.EKIP_BEKLE_SN])
+        with (
+            mock.patch("yolharitasi.ekip_kos.oto_al", return_value=[]),
+            mock.patch("yolharitasi.ekip_kos.bosta_esitle", return_value=True),
+        ):
+            kos.ekip_bekle(self.ayar, SAHIPLI, uykular.append)
+        self.assertEqual(uykular, [kos.EKIP_BEKLE_SN], "uzak ana dal geldi: beklemeden yeniden seçer")
+
     def test_bekleme_tavani(self) -> None:
         with mock.patch.object(kos, "EKIP_BEKLE_AZAMI_SN", 2 * kos.EKIP_BEKLE_SN):
             son, uykular = self._sur([SAHIPLI] * 5, "gece")
