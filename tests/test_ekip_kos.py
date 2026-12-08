@@ -15,7 +15,7 @@ from typing import Any
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import ekip, ekip_kos, ekip_uzak, islem, kos
+from yolharitasi import ekip, ekip_kos, ekip_uzak, islem, kos, suzgec
 from yolharitasi.ayar import Ayar, yukle
 from yolharitasi.harita import Harita
 from yolharitasi.hata import YhHata
@@ -413,3 +413,97 @@ class RefYarisTesti(EkipKurulum):
     def test_istek_ref_yarisinda_tek_kazanan(self) -> None:
         sonuc = self._yarisi_kos(lambda kok: ekip_uzak.istek_gonder(kok, "hedef")[0])
         self.assertEqual(sorted(sonuc), [False, True])
+
+
+class EkipCevapTesti(EkipKurulum):
+    """MOT-EKP-16: panel cevabı yalnız sorunun sahibi makinede karara dönüşür."""
+
+    def _soru_sor(self) -> None:
+        """Ana makinede ui-ajn-2b maddesini [?] yap, soru_makine:: ana yaz."""
+        suzgec.suz(self.ayar, "Test sorusu?", "ui-ajn-2b", ["evet", "hayır"], "evet")
+
+    def _laptop_a_sync(self) -> None:
+        """Ana makinenin haritasındaki değişen dosyayı laptop klonuna kopyala (git pull simülasyonu)."""
+        m = Harita.yukle(self.ayar).madde("ui-ajn-2b")
+        yol = m.alan.yol
+        goreli = yol.relative_to(self.kok)
+        hedef = self.laptop / goreli
+        hedef.parent.mkdir(parents=True, exist_ok=True)
+        hedef.write_bytes(yol.read_bytes())
+
+    def test_soru_makine_yazilir(self) -> None:
+        self._soru_sor()
+        m = Harita.yukle(self.ayar).madde("ui-ajn-2b")
+        self.assertEqual(m.kutu, "?")
+        self.assertEqual(str(m.deger("soru_makine")), "ana")
+
+    def test_laptop_cevap_veremez(self) -> None:
+        self._soru_sor()
+        self._laptop_a_sync()
+        with self.assertRaisesRegex(YhHata, "sorusunun sahibi ana"):
+            suzgec.cevap(self.lap, "ui-ajn-2b", "evet")
+
+    def test_ana_makine_cevap_verir(self) -> None:
+        self._soru_sor()
+        rc = suzgec.cevap(self.ayar, "ui-ajn-2b", "evet")
+        self.assertIn("karar", rc)
+        m = Harita.yukle(self.ayar).madde("ui-ajn-2b")
+        self.assertEqual(m.kutu, " ")
+
+    def test_soru_makine_yoksa_her_makine_cevaplayabilir(self) -> None:
+        """Eski maddeler (soru_makine:: olmayan) her makinede cevaplanabilir; geriye dönük uyum."""
+        from yolharitasi.bicim import kutu_degistir, not_yaz
+
+        h = Harita.yukle(self.ayar)
+        m = h.madde("ui-ajn-2b")
+        satirlar = m.alan.satirlar
+        kutu_degistir(satirlar, m, "?")
+        not_yaz(m.alan.yol, satirlar)
+        self._laptop_a_sync()
+        rc = suzgec.cevap(self.lap, "ui-ajn-2b", "evet")
+        self.assertIn("karar", rc)
+
+
+class SurekliOtoAlTest(EkipKurulum):
+    """MOT-EKP-17: sürekli koşu her commit'ten sonra oto_al çağırır."""
+
+    def test_surekli_kosu_committen_sonra_laptop_dalini_alir(self) -> None:
+        from yolharitasi import olay as olay_mod
+
+        # laptop bir iş kapatıp dalı origin'e iter
+        lap_kod = paket_kodu(kos.sonraki(self.lap))
+        k = lap_kod.lower()
+        (self.laptop / "is.txt").write_text("iş\n", encoding="utf-8")
+        islem._kutu(self.lap, k, "x")
+        ekip_kos.kapat(self.lap, k, lap_kod, "deneme", "x")
+
+        # oto_al ayarını aç ve commit'le (commit'lenmemiş toml kirli_yollar'ı tetikler, oto_al erken döner)
+        t = self.kok / ".yolharitasi.toml"
+        t.write_text(t.read_text(encoding="utf-8") + "\n[ekip]\noto_al = true\n", encoding="utf-8", newline="\n")
+        git(self.kok, "add", ".yolharitasi.toml")
+        git(self.kok, "commit", "--quiet", "-m", "ekip oto_al ac")
+        git(self.kok, "push", "--quiet", "origin", "main")
+        a = self.ayar  # yeniden yükle
+
+        # ana makinede laptop'ın almadığı bir madde seç
+        h = Harita.yukle(a)
+        ana_m = next(m for m in h.maddeler.values() if m.id != k)
+        paket_str = f"PAKET {ana_m.kod} model: sonnet · efor: medium\n{ana_m.baslik}"
+        kalan = [paket_str]
+
+        def uyku(sn: float) -> None:  # surekli modda "DUR plan bitti" sonsuz döngü yapar; ilk uyku dur sinyali gönderir
+            kos.dur_iste(a, kisi=True)
+
+        with (
+            mock.patch.object(kos, "sonraki", side_effect=lambda *_a, **_k: kalan.pop(0) if kalan else "DUR plan bitti"),
+            mock.patch.object(kos, "kaydet", return_value="TAMAM model: sonnet · efor: medium"),
+            mock.patch.object(kos, "madde_commit", return_value=None),
+            mock.patch.object(kos, "gorunum_yenile"),
+            mock.patch.object(kos, "_test_komutu", return_value=""),  # sina test komutu çalıştırmasın
+        ):
+            kos._sur(a, calistir=lambda *_a: (0, ""), azami=3, uyku=uyku, dal_ac=False, kip="gece", surekli=True)
+
+        olaylar = olay_mod.oku(a.durum_dizini)
+        oto_al_ev = [o for o in olaylar if o.get("olay") == "kos_ekip_oto_al"]
+        self.assertEqual(len(oto_al_ev), 1)
+        self.assertTrue(any("birleşti" in s for s in oto_al_ev[0].get("satirlar", [])))

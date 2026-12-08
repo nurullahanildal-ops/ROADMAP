@@ -68,6 +68,13 @@ class MakinelerPaneli(unittest.TestCase):
         self.assertIn("AAA-1", h)
         self.assertIn("CPU / GPU / RAM: ölçüm yok", h)
 
+    def test_bosta_duran_kosu_calisiyor_gorunmez(self) -> None:
+        veri = json.loads(json.dumps(VERI))
+        veri["serit"]["ekip"]["esler"][0].update(acik=True, kosu=True, madde="", bekliyor="limit")
+        self.assertIn("Koşu açık, boşta: limit", self.js("k.makinelerPanel(v,null)", veri))
+        canli = "{canli:true,surucu:true,ajanlar:[],asama:{ad:'bosta',metin:'cevap bekliyor'}}"
+        self.assertIn("Koşu açık, boşta: cevap bekliyor", self.js(f"k.makinelerPanel(v,{canli})", veri))
+
     def test_bu_makinenin_ajanlari(self) -> None:
         canli = "{canli:true,kod:'BBB-2',adim:3,ajanlar:[{kod:'BBB-2',model:'sonnet'}]}"
         h = self.js(f"k.makinelerPanel(v,{canli})", VERI)

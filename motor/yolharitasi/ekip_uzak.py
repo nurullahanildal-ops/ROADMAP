@@ -132,6 +132,19 @@ def _yuruyen(ayar: Ayar, kosu: bool) -> tuple[str, int]:
     return (str(m.get("kod") or ""), int(m.get("adim") or 0)) if isinstance(m, dict) else ("", 0)
 
 
+def _bekliyor(ayar: Ayar, kosu: bool) -> str:
+    """Koşu açık ama iş yürütmüyorsa kısa neden ("limit", "soru", "iş yok"); yürüyorsa "". Öbür makinenin paneli
+    boşta duran koşuyu "çalışıyor" göstermesin (2026-12-08)."""
+    from . import kos
+
+    c = kos.canli_oku(ayar) if kosu else {}
+    asama = c.get("asama")
+    if isinstance(asama, dict) and asama.get("ad") == "limit":
+        return "limit"
+    neden = str(c.get("bekliyor") or "")
+    return "" if not neden else "soru" if "soru bekliyor" in neden else "iş yok"
+
+
 def _nabiz(ayar: Ayar, kosu: bool, kip: str, saat: Callable[[], float]) -> str:
     """Nabzı gerekiyorsa iter: durum (koşu, kip, rol, yürüyen madde) değiştiyse ya da `NABIZ_SN` geçtiyse.
     Adım sayısı ve ölçüm durum sayılmaz (her turda itilmesin); madde değişince ya da süre dolunca gider."""
@@ -140,7 +153,7 @@ def _nabiz(ayar: Ayar, kosu: bool, kip: str, saat: Callable[[], float]) -> str:
     kok, biz = ayar.kok, ekip.makine_adi(ayar.kok)
     yol = ayar.durum_dizini / SON_NABIZ
     madde, adim = _yuruyen(ayar, kosu)
-    durum = {"kosu": kosu, "kip": kip, "rol": ekip_kos.rol(kok), "madde": madde}
+    durum = {"kosu": kosu, "kip": kip, "rol": ekip_kos.rol(kok), "madde": madde, "bekliyor": _bekliyor(ayar, kosu)}
     try:
         once = json.loads(yol.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -170,6 +183,7 @@ def _esleri_yaz(ayar: Ayar, saat: Callable[[], float]) -> dict[str, dict[str, An
         s[ad] = {
             "makine": ad, "zaman": v.get("zaman"), "kosu": bool(v.get("kosu")), "kip": v.get("kip") or "",
             "rol": v.get("rol") or "", "madde": v.get("madde") or "", "adim": int(v.get("adim") or 0),
+            "bekliyor": str(v.get("bekliyor") or ""),
             "olcum": v["olcum"] if isinstance(v.get("olcum"), dict) else None,  # eski motorun nabzında yok
             "acik": yas < CEVRIMICI_SN,
         }
@@ -224,7 +238,7 @@ def _panel_tazele(ayar: Ayar) -> bool:
 
 
 def _es_ozu(es: dict[str, dict[str, Any]]) -> list[tuple[Any, ...]]:
-    return sorted((a, e.get("acik"), e.get("kosu"), e.get("madde"), e.get("adim")) for a, e in es.items())
+    return sorted((a, e.get("acik"), e.get("kosu"), e.get("madde"), e.get("adim"), e.get("bekliyor")) for a, e in es.items())
 
 
 def dinle(

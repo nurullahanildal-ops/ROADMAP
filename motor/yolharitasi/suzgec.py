@@ -110,6 +110,8 @@ KRITIK_TURLER = (*DIS_EYLEM_TURLERI, "indirme", "skill_kurulum", "amac", "sablon
 KRITIK_SOZCUKLER = (
     *TAM_OTONOM_SOR,
     "projenin amac", "amacı değiş", "amaç dışı", "kapsamı değiş", "kapsam dışına",
+    # izin denetiminin durdurduğu işe ajanın kendi önerisi onay sayılmaz (MOT-BEY-13)
+    "izin denetimi", "izin ver", "açık izin", "gözetimi",
     "ücretli", "hesap aç", "hesabı", "geri alınamaz", "kalıcı olarak sil",
 )
 # metni madde başlığı / dosya yolu listesi olan iç plan soruları: sözcük aranmaz ("gizlilik.py" gizli bilgi değildir)
@@ -148,6 +150,18 @@ def kritik(ayar: Ayar, soru: str, tur: str = "", konu: str = "", m: Any = None) 
     return neden
 
 
+def vekil_diyemez(ayar: Ayar, secim: str) -> str:
+    """Seçilecek cevabın kendisi kişiye mi ait: "ben yaparım", bekle / hayır ya da kritik içerik. Boş = vekil diyebilir."""
+    from .sira import elle_oturum_mu
+
+    if elle_oturum_mu(secim):
+        return "cevap işi kişiye bırakıyor"
+    if not _onay_mi(secim):
+        return "öneri bekle / hayır"
+    kritik_iz = _kritik_metin(ayar, secim, "", "")
+    return f"kritik cevap: {kritik_iz}" if kritik_iz else ""
+
+
 def _vekil_karari(
     ayar: Ayar, h: Harita, soru: str, m: Any, secenekler: list[str], oneri: str, tur: str, konu: str
 ) -> Sonuc | None:
@@ -160,7 +174,9 @@ def _vekil_karari(
     k = onceki_karar(ayar, h, soru, kimlik, konu)
     if k is not None and k.kaynak == "kisi" and k.kapsam in ("proje", "hepsi") and (not secenekler or k.cevap in secenekler):
         secim, gerekce = k.cevap, f"vekil: kişinin önceki kararı {k.id}"
-    if not secim:
+    from .sira import elle_oturum_mu
+
+    if not secim or elle_oturum_mu(secim):  # "ben yaparım" demek kişinin sözüdür
         return None
     kk = karar_yaz(ayar, soru, secim, "madde" if kimlik else "proje", kimlik, konu, VEKIL, secenekler, gerekce)
     if m is not None:
@@ -441,12 +457,33 @@ def suz(
         kutu_degistir(satirlar, m, "?")
         not_yaz(m.alan.yol, satirlar)
         soru_alanlari_yaz(ayar, m.id, soru.strip(), secenekler, oneri)
+        # EKP-16: ekip kipinde soruyu soran makineyi işaretle (cevap yalnız bu makinede karara dönüşür)
+        from . import ekip as _ekip
+        if _ekip.makine_rolu(ayar.kok):
+            mm = Harita.yukle(ayar).madde(m.id)
+            alan_yaz(mm.alan.satirlar, mm, "soru_makine", _ekip.makine_adi(ayar.kok))
+            not_yaz(mm.alan.yol, mm.alan.satirlar)
         olay.yaz(ayar.durum_dizini, "soru", id=m.id, neden=f"her_zaman_sor: {zorunlu}" if zorunlu else "kapsam dışı")
         return Sonuc("SOR", soru.strip(), secenekler=secenekler, oneri=oneri)
 
 
-def cevap(ayar: Ayar, kimlik: str, cevap_metni: str, kapsam: str = "madde", konu: str = "") -> dict[str, Any]:
-    """Kişinin cevabı: karar notu olur, madde [?] -> [ ], açık `karar` sorunu kapanır."""
+def _kutuyu_kapat(ayar: Ayar, kod: str, metin: str) -> None:
+    """Vekilin cevapladığı maddenin ortak kutudaki (telefon) kaydı da kapanır; kutu hatası cevabı bozmaz."""
+    from . import kutu
+
+    try:
+        for k in kutu.bekleyenler():
+            if k.get("madde") == kod and kutu._anahtar(str(k.get("kok", ""))) == kutu._anahtar(ayar.kok):
+                kutu.kapat(str(k["kimlik"]), metin)
+    except (OSError, YhHata) as e:
+        olay.yaz(ayar.durum_dizini, "kutu_hata", id=kod, hata=str(e)[:120])
+
+
+def cevap(
+    ayar: Ayar, kimlik: str, cevap_metni: str, kapsam: str = "madde", konu: str = "", kaynak: str = "kisi", gerekce: str = ""
+) -> dict[str, Any]:
+    """Kişinin cevabı: karar notu olur, madde [?] -> [ ], açık `karar` sorunu kapanır. `kaynak` vekil ise (MOT-BEY-13)
+    yalnız bu madde açılır; kişi kapısı açılmaz (`kapi_cevabi_uygula` yalnız kişi kararına bakar)."""
     from .islem import _sorun_kapat
     from .sira import elle_oturum_mu
 
@@ -455,11 +492,20 @@ def cevap(ayar: Ayar, kimlik: str, cevap_metni: str, kapsam: str = "madde", konu
         m = h.madde(kimlik)
         if m.kutu != "?":
             raise YhHata(f"{m.kod} kişi kararı beklemiyor [{m.kutu}]")
+        # EKP-16: ekip kipinde sorunun sahibi makine değilse karar açılmaz
+        soru_mak = str(m.deger("soru_makine") or "")
+        if soru_mak:
+            from . import ekip as _ekip
+            if _ekip.makine_rolu(ayar.kok) and soru_mak != _ekip.makine_adi(ayar.kok):
+                olay.yaz(ayar.durum_dizini, "cevap_atla", id=m.id, soru_makine=soru_mak)
+                raise YhHata(f"{m.kod} sorusunun sahibi {soru_mak}; bu makinede karar açılmaz (ekip kipi)")
         soru = m.deger("soru") or m.baslik
         konu = konu or str(m.deger("konu") or "")
-        k = karar_yaz(ayar, soru, cevap_metni, kapsam, m.id, konu, "kisi", m.alanlar.get("secenek", []))
+        k = karar_yaz(ayar, soru, cevap_metni, kapsam, m.id, konu, kaynak, m.alanlar.get("secenek", []), gerekce)
         # aynı soru başka maddelerde de bekliyorsa tek cevapla hepsi kapanır (MOT-AG-1d)
         ayni = [x.id for x in h.maddeler.values() if x.kutu == "?" and x.id != m.id and (x.deger("soru") or x.baslik) == soru]
+        if kaynak == VEKIL:  # her madde kendi ölçütünden geçer
+            ayni = []
         kapanan: list[str] = []
         if not _onay_mi(cevap_metni):
             # bekle / hayır / ret: karar kaydı yazılır, madde [?] kalır, açık engel sorunu kapanmaz (MOT-CEK-12)
@@ -482,6 +528,8 @@ def cevap(ayar: Ayar, kimlik: str, cevap_metni: str, kapsam: str = "madde", konu
                     h = Harita.yukle(ayar)
         olay.yaz(ayar.durum_dizini, "cevap", id=m.id, karar=k.id, ayni=ayni or None)
         kodlar = [Harita.yukle(ayar).madde(i).kod for i in ayni]
+    if kaynak == VEKIL:
+        _kutuyu_kapat(ayar, m.kod, cevap_metni)
     kapi_cevabi_uygula(ayar, {m.id, *ayni})
     sonuc: dict[str, Any] = {"karar": k.id, "madde": m.kod, "kapanan_sorun": kapanan, "ayni_soru": kodlar}
     from . import onaytur
@@ -561,7 +609,7 @@ def kapi_cevabi_uygula(ayar: Ayar, kimlikler: set[str] | None = None) -> list[st
 
 
 # Sistemin kendi yazdığı alanlar madde içeriği değişikliği sayılmaz (cevap / onay yazmak imzayı bozmasın)
-_IMZA_DISI = {"onay", "onay_kullanildi", "karar", "soru", "oneri", "secenek", "kanit", "sade", "efor"}
+_IMZA_DISI = {"onay", "onay_kullanildi", "karar", "soru", "oneri", "secenek", "kanit", "sade", "efor", "soru_makine"}
 
 
 def madde_imza(m: Any) -> str:

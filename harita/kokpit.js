@@ -279,11 +279,11 @@ function uzakDugme(v) {
 function ekipAdi(mk) { return mk === "laptop" ? "Laptopta" : mk === "ana" ? "Ana bilgisayarda" : esc(mk) + " makinesinde"; }
 function ekipDugmeleri(ek) {
   return (ek.esler || []).map(function (e) {
-    var durum = e.kosu ? "koşu çalışıyor" : e.acik ? "açık, koşu yok" : "kapalı görünüyor (açılınca başlar)";
+    var durum = e.kosu && e.bekliyor ? "koşu açık, boşta: " + esc(e.bekliyor) : e.kosu ? "koşu çalışıyor" : e.acik ? "açık, koşu yok" : "kapalı görünüyor (açılınca başlar)";
     var son = e.zaman ? " · son sinyal " + saatYaz(e.zaman) : "";
     return '<button type="button" class="uzakbaslat" data-makine="' + esc(e.makine) + '"' + (e.kosu ? " disabled" : "") +
       ' title="' + esc(e.makine) + ": " + durum + son + '. GitHub üstünden başlatma isteği gider; eş makine işleri sahiplik ve sıra zinciriyle ayrı alır">' +
-      (e.acik ? "🟢 " : "⚪ ") + ekipAdi(e.makine) + (e.kosu ? " çalışıyor" : " başlat") + "</button>";
+      (!e.acik ? "⚪ " : e.kosu && e.bekliyor ? "🟡 " : "🟢 ") + ekipAdi(e.makine) + (e.kosu && e.bekliyor ? " boşta (" + esc(e.bekliyor) + ")" : e.kosu ? " çalışıyor" : " başlat") + "</button>";
   }).join("");
 }
 function uzakCipleri(uzak, simdi) {
@@ -400,6 +400,11 @@ function ajanlarHtml(c, simdi) {
   return (asamaHtml(c.asama, simdi) || '<p class="sade">Ajan yok; sürücü sıradaki işe hazırlanıyor.</p>') + takilmaHtml(c.saglik, son, c.asama, simdi);
 }
 
+// Koşu açık ama iş yürütmüyor (yeni iş / cevap ya da limit bekliyor): neden metni; yürüyorsa "".
+function bostaNeden(c) {
+  var a = (c || {}).asama;
+  return a && (a.ad === "bosta" || a.ad === "limit") && !(c.ajanlar || []).length ? String(a.metin || "") : "";
+}
 function canliBantHtml(c, su, simdi, v) {
   su = su || {};
   c = c || { canli: !!su.canli, kod: su.madde || "", adim: su.adim || 0, son: su.son || "", kip: su.kip || "", adimlar: [] };
@@ -415,7 +420,7 @@ function canliBantHtml(c, su, simdi, v) {
     // Kapanan işin son denetimi (ajan listesi boş) eski tek iş görünümünde kalır
     if (Array.isArray(c.ajanlar) && (c.ajanlar.length || !c.kapandi)) {
       var n = c.ajanlar.length;
-      return '<section class="canlibant calisiyor" aria-live="polite">' + bantUst(true, "<b>" + kip + " çalışıyor:</b> " + (n ? n + " ajan çalışıyor" : "ajan arası"), uzakDugme(v) + dur) +
+      return '<section class="canlibant calisiyor" aria-live="polite">' + bantUst(true, bostaNeden(c) ? "<b>" + kip + " boşta:</b> " + esc(bostaNeden(c)) : "<b>" + kip + " çalışıyor:</b> " + (n ? n + " ajan çalışıyor" : "ajan arası"), uzakDugme(v) + dur) +
         UZAK_DURUM + kosuCipleri(c.kosu, true, simdi, v, c.uzak) + ajanlarHtml(c, simdi) + cizelgeHtml(c.kosu, v) + "</section>";
     }
     var ad = adimListesi(c.adimlar);
@@ -929,7 +934,7 @@ function makineKarti(m) {
   return '<div class="makine ' + (m.acik ? "acik" : "kapali") + '" data-makine="' + esc(m.ad) + '"><h4>' + (m.acik ? "🟢 " : "⚪ ") + esc(m.ad) +
     (m.bu ? ' <span class="sade">(bu bilgisayar)</span>' : "") + "</h4>" +
     (m.acik ? "" : '<p class="sade">Bağlantı yok. Son bilinen durum' + (tamZaman(m.zaman) ? " (" + tamZaman(m.zaman) + ")" : " (zamanı bilinmiyor)") + ":</p>") +
-    "<p>" + (m.kosu ? "Koşu çalışıyor" : "Koşu yok") + (m.proje ? " · proje " + esc(m.proje) : "") +
+    "<p>" + (m.kosu && m.bekliyor ? "Koşu açık, boşta: " + esc(m.bekliyor) : m.kosu ? "Koşu çalışıyor" : "Koşu yok") + (m.proje ? " · proje " + esc(m.proje) : "") +
     (m.madde ? " · görev " + ac("madde", m.madde, "<b>" + esc(m.madde) + "</b>") + (m.adim ? " · " + Number(m.adim) + " adım" : "") : "") + "</p>" +
     (m.ajanlar.length ? "<p>Ajanlar: " + m.ajanlar.map(function (a) {
       return esc(a.kod || "?") + (a.model ? " (" + esc(a.model) + ")" : "");
@@ -953,9 +958,9 @@ function makinelerPanel(v, canli) {
   var su = ((v.pano || {}).surucu) || {}, c = canli || {};
   var kosu = canli ? !!c.canli : !!su.canli;
   var liste = [{ ad: ek.makine, bu: true, acik: true, kosu: kosu, proje: v.proje, madde: kosu ? c.kod || su.madde : "",
-    adim: kosu ? c.adim || su.adim : 0, ajanlar: kosu ? c.ajanlar || [] : [], olcum: ek.olcum, zaman: v.uretildi }]
+    adim: kosu ? c.adim || su.adim : 0, ajanlar: kosu ? c.ajanlar || [] : [], bekliyor: kosu ? bostaNeden(c) : "", olcum: ek.olcum, zaman: v.uretildi }]
     .concat((ek.esler || []).map(function (e) {
-      return { ad: e.makine, acik: !!e.acik, kosu: !!e.kosu, proje: v.proje, madde: e.madde, adim: e.adim, ajanlar: [], olcum: e.olcum, zaman: e.zaman };
+      return { ad: e.makine, acik: !!e.acik, kosu: !!e.kosu, bekliyor: e.bekliyor || "", proje: v.proje, madde: e.madde, adim: e.adim, ajanlar: [], olcum: e.olcum, zaman: e.zaman };
     }));
   return kutu("makinelerkutu", "Bilgisayarlar", liste.map(makineKarti).join("") + gitSatiri(s));
 }
