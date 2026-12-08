@@ -118,3 +118,4 @@
 - [[Tam takım süreç sayısı çekirdeğe göre]] — Tam takım 400-520 sn, koşu her turda bekliyor
 - [[Tekrar eden ret kanıttaki dosya oto commit'e girmiyor ; madd]] — 3 kez: kanıttaki dosya oto commit'e girmiyor: ; maddeye ekle (yh ayarla dosyalar
 - [[Dış sorun düzeltmesi bir makinede kalınca kanıt CI koşusu hi]] — Teşhis 'dış' sorunu açık kalır: düzeltme hazır ama yeni CI koşusu ve run linki y
+- [[Kanit dosyasi depo disindaysa (~.claude) dosya olarak goster]] — yh bitti --kanit 'dosya: ~/.claude/CLAUDE.md' -> 'kanit dosyasi yok'

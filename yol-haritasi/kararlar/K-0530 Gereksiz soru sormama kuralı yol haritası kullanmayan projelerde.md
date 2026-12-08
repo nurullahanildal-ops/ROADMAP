@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-08
 dugum: mot-bey-18
+uygulandi: 2026-12-08
 ---
 # K-0530 MOT-BEY-18 Gereksiz soru sormama kuralı yol haritası kullanmayan projelerde de geçerli olsun: bu iş korunan dosyaya dokunuyor (.claude/agents/yh-isci.md). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 

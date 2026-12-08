@@ -63,7 +63,7 @@ kod: MOT-BEY
     - dosyalar:: skills/, commands/, agents/
     - efor:: sonnet-medium
     - oncelik:: P3
-    - bulunan:: 1/2
+    - bulunan:: 2/2
     - kanit:: test 426/426 · dosya: tests/test_vekil_skill.py · ruff temiz
   - [x] **14b** Senin yerine verdiğim kararlar [id:: mot-bey-14b] [dependsOn:: mot-bey-14a] ^mot-bey-14b
     - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
@@ -92,7 +92,7 @@ kod: MOT-BEY
   - karar:: K-0525
   - oncelik:: P3
   - kanit:: test 3/3 (test_vekil_skill); test_kos OK; ruff temiz; dosya: motor/yolharitasi/kos.py, tests/test_vekil_skill.py
-- [ ] **18** Vekil kuralı küresel CLAUDE.md ve yh-isci ajanına da yazılsın [id:: mot-bey-18] ^mot-bey-18
+- [x] **18** Vekil kuralı küresel CLAUDE.md ve yh-isci ajanına da yazılsın [id:: mot-bey-18] ^mot-bey-18
   - efor:: sonnet-medium
   - dosyalar:: .claude/agents/yh-isci.md,~/.claude/CLAUDE.md
   - sade:: Gereksiz soru sormama kuralı yol haritası kullanmayan projelerde de geçerli olsun.
@@ -107,3 +107,4 @@ kod: MOT-BEY
   - oneri:: Evet, yap: Gereksiz soru sormama kuralı yol haritası kullanmayan proje…
   - karar:: K-0530
   - onay:: kişi 2026-12-08: Evet, yap: Gereksiz soru sormama kuralı yol haritası kullanmayan proje… (K-0530)
+  - kanit:: mot-bey-18 seti 18 dosya 4 toplu koşuda hepsi OK (en büyük koşu test 198/198) · dosya: .claude/agents/yh-isci.md · küresel kural ~/.claude/CLAUDE.md de yazıldı · ruff temiz
