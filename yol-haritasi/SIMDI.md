@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %99 (1088 / 1097 yaprak) · güncellendi 2026-12-08T23:35:28+03:00
+yol-haritasi · %99 (1088 / 1097 yaprak) · güncellendi 2026-12-09T01:19:32+03:00
 
 ▶ **[[Plan yürütücü 23 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-119c|MOT-KOS-119c]]** Gerçek laptopta tek uzak tam takım denemesi (ana oturum, ssh) · sırada
   Motor › Plan yürütücü (23. parça) › 119 › 119c

@@ -67,7 +67,7 @@ kod: MOT-KOS
   - soru_makine:: ana
   - karar:: K-0561
   - oncelik:: P3
-  - bulunan:: 1/1
+  - bulunan:: 0/1
 - [x] **133** İstek I-0022: soru MOT-KOS-119e için öneri seçeneklerini zenginleştir (cevabı kişi verir) [id:: mot-kos-133] ^mot-kos-133
   - oncelik:: P0
   - kaynak:: istek I-0022

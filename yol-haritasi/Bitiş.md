@@ -1,7 +1,7 @@
 # Bitiş
 
-Bugünden son kilometre taşına kalan alanlar. Olası ~5 gün (en iyi ~4 gün, kötü ~7 gün).
-Güven: orta (53 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Bugünden son kilometre taşına kalan alanlar. Olası ~1 gün (en iyi ~1 gün, kötü ~2 gün).
+Güven: orta (1040 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - ~~FAZ 0 Keşif ve ana plan~~: 33 / 33 madde · bitti (sıra 1, sıralı)
@@ -17,7 +17,7 @@ gantt
   dateFormat YYYY-MM-DD
   axisFormat %d.%m
   section FAZ 1 Ortak Git altyapısı
-  FAZ 1 Ortak Git altyapısı (2. parça) :a0, 2026-12-08, 1d
+  FAZ 1 Ortak Git altyapısı (2. parça) :a0, 2026-12-09, 1d
   section FAZ 3 Ortak sözleşmeler ve çekirdek
   FAZ 3 Ortak sözleşmeler ve çekirdek :a1, after a0, 1d
   FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça) :a2, after a0 a1, 1d
@@ -32,10 +32,10 @@ gantt
   section FAZ 9 Ortak doğrulama ve teslim
   FAZ 9 Ortak doğrulama ve teslim :a7, after a0 a1 a2 a3 a4 a5 a6, 1d
   section v0.1 Özel yetenek reposu
-  Herkese açık sürüm (5. parça) :a8, 2026-12-08, 1d
+  Herkese açık sürüm (5. parça) :a8, 2026-12-09, 1d
   section v1.0 Açık sürüm
-  Herkese açık sürüm :a9, 2026-12-08, 1d
+  Herkese açık sürüm :a9, 2026-12-09, 1d
   section Kilometre taşı yok
-  Plan yürütücü (23. parça) :a10, 2026-12-08, 1d
+  Plan yürütücü (23. parça) :a10, 2026-12-09, 1d
   Plan yürütücü (25. parça) :a11, after a10, 1d
 ```
