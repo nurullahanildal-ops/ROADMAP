@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (1047 / 1074 yaprak) · güncellendi 2026-12-08T04:45:54+03:00
+yol-haritasi · %97 (1048 / 1074 yaprak) · güncellendi 2026-12-08T05:20:28+03:00
 
 ▶ **[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-2a|EKO-KTL-2a]]** Kurulum ve klon · sırada
   Ekosistem › FAZ 2 Laptop katılım kapısı › 2 › 2a
@@ -14,10 +14,9 @@ yol-haritasi · %97 (1047 / 1074 yaprak) · güncellendi 2026-12-08T04:45:54+03:
 4. [[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü#^eko-git-10|EKO-GIT-10]] Gitea Actions runner: CI yerelde koşsun
 5. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-17|MOT-BEY-17]] Koşu işçisinin paket sözleşmesi vekil cevabında durmasın
 6. [[Verim ve güvence 6 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test#^mot-vrm-21e|MOT-VRM-21e]] GitHub Actions Windows koşusu yeşil: run linki kanıt
-7. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-14b|MOT-BEY-14b]] Senin yerine verdiğim kararlar
-8. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-15|MOT-BEY-15]] Vekil kararını çağıranlar doğru anlatsın ve uygulasın
-9. [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-13|EKO-KPT-13]] Dosya Merkezi: uzak dosya makine etiketiyle
-10. [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-14|EKO-KPT-14]] Yeni altı sekme panel yerleşiminde sekme olarak gruplansın, yükseklik yetsin
+7. [[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-15|MOT-BEY-15]] Vekil kararını çağıranlar doğru anlatsın ve uygulasın
+8. [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-13|EKO-KPT-13]] Dosya Merkezi: uzak dosya makine etiketiyle
+9. [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-14|EKO-KPT-14]] Yeni altı sekme panel yerleşiminde sekme olarak gruplansın, yükseklik yetsin
 
 ## Engelli
 
@@ -27,4 +26,4 @@ yol-haritasi · %97 (1047 / 1074 yaprak) · güncellendi 2026-12-08T04:45:54+03:
 
 - [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi]] (engel)
 
-Biten / iptal yaprak: 1070
+Biten / iptal yaprak: 1071

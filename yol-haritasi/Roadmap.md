@@ -3,7 +3,7 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%97 bitti** (1047 / 1074) · FAZ %97 · bitiş ~2 gün
+**%97 bitti** (1048 / 1074) · FAZ %97 · bitiş ~2 gün
 
 **Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · FAZ 1 Ortak Git altyapısı %97 · FAZ 2 Laptop katılım kapısı %33 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · FAZ 7 Profesyonel kokpit %78 · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %85 · v1.0 Açık sürüm %75
 
@@ -16,7 +16,7 @@ Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 flowchart TD
   P["yol-haritasi"]
   P --> K0["Ekosistem %88"]
-  P --> K1["Motor %98"]
+  P --> K1["Motor %99"]
   P --> K2["Eklenti %100"]
   P --> K3["Yayın · son evre %84"]
   M0(["FAZ 0 Keşif ve ana plan ✓"])
