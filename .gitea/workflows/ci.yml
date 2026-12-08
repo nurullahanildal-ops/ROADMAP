@@ -13,9 +13,11 @@ jobs:
   test:
     name: windows · Python 3.12
     runs-on: windows
-    timeout-minutes: 30
+    # Seri takım masaüstünde ~23 dk sürüyor; yük altında 30 dk yetmez.
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v5
+      # v4 (node20): act_runner 0.2.11 node24 isteyen checkout v5'i koşamaz (ilk run 13 sn'de düştü).
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
