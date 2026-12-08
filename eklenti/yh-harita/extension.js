@@ -271,6 +271,7 @@ function canliDurum(kok, simdi, yasiyor) {
     guncelleme: t,
     durIstegi: fs.existsSync(path.join(kok, ...DURUM, "kos_dur_istegi")), // Durdur basıldı, madde bitince durur (MOT-HRT-31b)
     duraklatilan: duraklatilanlar(kok), // Duraklat basıldı: _durum/duraklat/<id>.json (MOT-HRT-37d)
+    vekil: kisiVekil(), // bu makinede kişi vekili: kapalıysa bantta "Vekili aç"
     kosu: kosOzeti(kok), // bu koşunun (ya da son koşunun) sayaçları
     // Uzak yuvada (laptop) yürüyen işler: bant "laptopta: KOD" gösterir
     uzak: canli && c.yuvalar && typeof c.yuvalar === "object" ? Object.keys(c.yuvalar).map((k) => c.yuvalar[k])
@@ -628,6 +629,27 @@ function duraklatKomutu(kok, c, devam) {
   return ["-3.12", "-m", "yolharitasi", "--kok", kok, devam ? "devam" : "duraklat", kod];
 }
 
+// Canlı bantta Vekili aç: `yh vekil ac` (kişi düzeyi `~/.yolharitasi/kisi.toml` `[vekil] acik = true`).
+function vekilKomutu(kok) {
+  return ["-3.12", "-m", "yolharitasi", "--kok", kok, "vekil", "ac"];
+}
+// Bu makinede kişi vekili açık mı (motorun ayar.kisi_vekil'i gibi; `YH_EV` testlerde ev dizininin yerine geçer).
+// true / false; dosya okunamazsa null (bant düğme göstermez).
+function kisiVekil(ev) {
+  const dizin = ev || process.env.YH_EV || path.join(require("os").homedir(), ".yolharitasi");
+  let metin = "";
+  try { metin = fs.readFileSync(path.join(dizin, "kisi.toml"), "utf8"); } catch (e) { return e && e.code === "ENOENT" ? false : null; }
+  let bolum = "";
+  for (const s of metin.replace(/^﻿/, "").split(/\r?\n/)) {
+    const t = s.replace(/#.*$/, "").trim();
+    const b = /^\[([^\]]+)\]$/.exec(t);
+    if (b) { bolum = b[1].trim(); continue; }
+    const d = /^acik\s*=\s*(true|false)$/.exec(t);
+    if (bolum === "vekil" && d) return d[1] === "true";
+  }
+  return false;
+}
+
 // Claude'a sor (MOT-KOS-37e): düğme `yh iste <tür> <hedef>` çağırır; tür ve hedef doğrulanır.
 function isteKomutu(kok, c) {
   if (!c || !["sorun", "soru", "hata"].includes(c.tur)) return null;
@@ -749,8 +771,19 @@ function surumOzet(ham) {
   try { d = JSON.parse(String(ham)); } catch (e) { return null; }
   if (!d || !d.katmanlar || typeof d.katmanlar !== "object") return null;
   const l = Object.keys(d.katmanlar).filter((a) => d.katmanlar[a] && d.katmanlar[a].durum === "eski")
-    .map((a) => ({ ad: SURUM_ADI[a] || a, ayrinti: String(d.katmanlar[a].ayrinti || "") }));
-  return { eski: !!d.eski, katmanlar: l };
+    .map((a) => ({ ad: SURUM_ADI[a] || a, anahtar: a, ayrinti: String(d.katmanlar[a].ayrinti || "") }));
+  // depo katmanı "origin/main: önde N · geride M": push edilmemiş commit sayısı (okunamazsa null)
+  const o = /önde (\d+)/.exec(String((d.katmanlar.depo && d.katmanlar.depo.ayrinti) || ""));
+  return { eski: !!d.eski, katmanlar: l, onde: o ? Number(o[1]) : null };
+}
+// Otomatik güncelleme kararı: yh eski, bütün commit'ler push edilmiş (önde 0) ve depo çekimi koşuyu bölmeyecekse
+// `yh guncelle` kişi düğmeye basmadan çalışır. Yerel kod değişikliğini `yh guncelle` kendisi reddeder.
+function otoGuncelleKarar(s, kosuyor) {
+  if (!s || !s.eski) return { yap: false, neden: "" };
+  if (s.onde == null) return { yap: false, neden: "push durumu okunamadı" };
+  if (s.onde > 0) return { yap: false, neden: "push edilmemiş " + s.onde + " commit var; push edilince kendisi güncellenir" };
+  if (kosuyor && s.katmanlar.some((k) => k.anahtar === "depo")) return { yap: false, neden: "koşu sürüyor; depo çekimi koşu bitince yapılır" };
+  return { yap: true, neden: "" };
 }
 function surumMetni(s) {
   return s.katmanlar.map((k) => k.ad + ": " + k.ayrinti).join("\n");
@@ -759,6 +792,13 @@ function kenarSurum(s) {
   if (!s || !s.eski) return "";
   return '<h4 class="uyari">⚠ yh eski</h4><ul>' + s.katmanlar.map((k) => "<li><b>" + kacis(k.ad) + '</b> <span class="sade">' + kacis(k.ayrinti) + "</span></li>").join("") +
     '</ul><div class="pdug"><button class="pr" data-komut="guncelle">Güncelle</button></div>';
+}
+
+// Komut hatası tek satır: motorun stderr'deki son anlamlı satırı (Python izinin sonundaki "YhHata: …" dahil),
+// yoksa stdout'un son satırı, o da yoksa hata iletisi. Panel ve bildirim aynı metni gösterir.
+function komutHatasi(err, out, errout) {
+  const son = (x) => String(x || "").trim().split(/\r?\n/).map((s) => s.trim()).filter(Boolean).pop() || "";
+  return (son(errout) || son(out) || String((err && err.message) || "bilinmeyen hata")).slice(0, 200);
 }
 
 function pyBaslat(platform, args) {
@@ -1127,12 +1167,15 @@ function activate(context, vscode, calistir) {
     panel.webview.postMessage({ canlimd: sonuc, canlidurum: durum });
   };
   let kenarYeniden = () => {};
+  let uretHata = ""; // son `yh uret` hatası (Yenile düğmesi sonucu panelde gösterir)
+  let surumBak = () => {};
   // Bütün yenilemeler tek sıradan (uretSirasi): düğme sonrası, not değişimi, git değişimi, panel / pencere öne gelince.
   const sira = uretSirasi((bitti) => {
     const k = kok();
     if (!k) { bitti(); return; }
     calistir(k, yenileUretKomutu(k), (err, out, errout) => {
-      if (err && vscode.window.showWarningMessage) vscode.window.showWarningMessage("yh: harita yenilenemedi: " + String(errout || err.message).trim().slice(0, 200));
+      uretHata = err ? String(errout || err.message).trim().split(/\r?\n/).pop().slice(0, 200) : "";
+      if (err && vscode.window.showWarningMessage) vscode.window.showWarningMessage("yh: harita yenilenemedi: " + uretHata);
       kenarYeniden();
       bitti();
     });
@@ -1157,9 +1200,16 @@ function activate(context, vscode, calistir) {
     // .git/logs/HEAD her birinde eklenir; `git status` ona yazmaz, yenileme kendini tetiklemez.
     let gitZ = null;
     const g = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(kok(), ".git/logs/HEAD"));
-    const gf = () => { if (!otoAcik()) return; if (gitZ) clearTimeout(gitZ); gitZ = setTimeout(() => { gitZ = null; elleUret(); }, 1500); };
+    // Commit ve push sonrası sürüm de yeniden bakılır: yh eski ve her şey push edildiyse kendisi güncellenir.
+    let surumZ = null;
+    const sz = () => { if (surumZ) clearTimeout(surumZ); surumZ = setTimeout(() => { surumZ = null; surumBak(); }, 5000); };
+    const gf = () => { sz(); if (!otoAcik()) return; if (gitZ) clearTimeout(gitZ); gitZ = setTimeout(() => { gitZ = null; elleUret(); }, 1500); };
     g.onDidChange(gf); g.onDidCreate(gf);
     context.subscriptions.push(g);
+    const gp = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(kok(), ".git/logs/refs/remotes/**")); // push / fetch
+    gp.onDidChange(sz); gp.onDidCreate(sz);
+    context.subscriptions.push(gp);
+    context.subscriptions.push({ dispose: () => { if (surumZ) clearTimeout(surumZ); if (gitZ) clearTimeout(gitZ); } });
   }
   if (vscode.window.onDidChangeWindowState) {
     context.subscriptions.push(vscode.window.onDidChangeWindowState((s) => { if (s && s.focused && panel) bayatsa(); }));
@@ -1168,17 +1218,45 @@ function activate(context, vscode, calistir) {
   let surumYedek = false; // `yh surum` çalışmadı: yalnız kurulu panel yerel depoyla karşılaştırılır (MOT-HRT-18)
   let eklentiEski = false;
   let durumYenile = () => {};
-  const surumBak = () => {
+  let otoNeden = ""; // otomatik güncelleme neden yapılmadı (durum çubuğu ipucu)
+  let otoDenenen = ""; // aynı eski durum için otomatik güncelleme bir kez denenir (hata döngüsü yok)
+  surumBak = () => {
     calistir(kok() || BILGI.depo || require("os").homedir(), surumKomutu(), (err, out) => {
       surum = err ? null : surumOzet(out);
       surumYedek = !surum;
       eklentiEski = surumYedek && !!eskiMi(BILGI);
+      otoBak();
       durumYenile();
       kenarYeniden();
     });
   };
+  // Yalnız kurulu eklentide (Production): geliştirme / sınama ortamında `yh guncelle` kendiliğinden çalışmaz
+  const otoGuncelleAcik = () => {
+    if (!vscode.ExtensionMode || context.extensionMode !== vscode.ExtensionMode.Production) return false;
+    const c = vscode.workspace.getConfiguration && vscode.workspace.getConfiguration("yh");
+    return !c || c.get("otomatikGuncelle") !== false;
+  };
+  const otoBak = () => {
+    otoNeden = "";
+    if (!surum || !surum.eski) { otoDenenen = ""; return; }
+    if (!otoGuncelleAcik() || guncelleniyor) return;
+    const k = kok();
+    const karar = otoGuncelleKarar(surum, !!(k && canliDurum(k, Date.now() / 1000).surucu));
+    if (!karar.yap) { otoNeden = karar.neden; return; }
+    const imza = JSON.stringify(surum.katmanlar);
+    if (imza === otoDenenen) { otoNeden = "otomatik güncelleme bu durum için denendi, olmadı; Güncelle'ye bas"; return; }
+    otoDenenen = imza;
+    eklentiGuncelle(true);
+  };
+  // Güncelleme sonrası panel ve kenar kokpit yeni dosyalarla baştan çizilir (pencereyi yeniden yüklemeye gerek yok).
+  // Yalnız eklentinin kendi kodu (extension.js) değiştiyse pencereyi yeniden yükleme önerilir.
+  let panelTazele = () => {};
+  let kenarTam = () => {};
+  const extOz = () => { try { return require("crypto").createHash("sha256").update(fs.readFileSync(__filename)).digest("hex"); } catch (e) { return ""; } };
+  const EXT_ILK = extOz();
   let guncelleniyor = false;
-  const eklentiGuncelle = () => {
+  const eklentiGuncelle = (oto) => {
+    oto = oto === true;
     if (surumYedek && !BILGI.depo) { vscode.window.showWarningMessage("yh: eklentinin kaynağı bilinmiyor; `yh kur --vsix` ile yeniden kur."); return; }
     if (guncelleniyor) return;
     guncelleniyor = true;
@@ -1187,10 +1265,14 @@ function activate(context, vscode, calistir) {
       guncelleniyor = false;
       if (!surumYedek) surumBak();
       // `yh guncelle` durma nedenini stdout'a yazar
-      if (err) { vscode.window.showWarningMessage("yh: güncellenemedi: " + String(out || errout || err.message).trim().slice(0, 300)); return; }
-      Promise.resolve(vscode.window.showInformationMessage && vscode.window.showInformationMessage("yh: güncellendi; pencereyi yeniden yükle.", "Yeniden yükle")).then((s) => {
-        if (s === "Yeniden yükle") vscode.commands.executeCommand("workbench.action.reloadWindow");
-      });
+      if (err) { if (vscode.window.showWarningMessage) vscode.window.showWarningMessage("yh: " + (oto ? "otomatik " : "") + "güncellenemedi: " + String(out || errout || err.message).trim().slice(0, 300)); return; }
+      panelTazele(); kenarTam();
+      if (EXT_ILK && extOz() !== EXT_ILK) {
+        Promise.resolve(vscode.window.showInformationMessage && vscode.window.showInformationMessage("yh: güncellendi; harita ve kokpit yenilendi. Eklenti kodu da değişti: tamamı için pencereyi yeniden yükle.", "Yeniden yükle")).then((s) => {
+          if (s === "Yeniden yükle") vscode.commands.executeCommand("workbench.action.reloadWindow");
+        });
+      } else if (oto) { if (vscode.window.setStatusBarMessage) vscode.window.setStatusBarMessage("yh: otomatik güncellendi; harita ve kokpit yenilendi", 8000); }
+      else if (vscode.window.showInformationMessage) vscode.window.showInformationMessage("yh: güncellendi; harita ve kokpit yenilendi.");
     }, undefined, { sure: UZUN_SURE });
   };
   const ekKasalarOku = () => (vscode.workspace.getConfiguration && vscode.workspace.getConfiguration("yh").get("ekKasalar")) || [];
@@ -1206,6 +1288,7 @@ function activate(context, vscode, calistir) {
       duzen: durum && durum.get ? durum.get("yh.duzen") || null : null, // panel düzeni (MOT-HRT-29b)
       sonbak: sonbak,
       beyin: !!beyinIndeks(k, ekKasalarOku()),
+      islemDestek: true, // bant düğmelerinin sonucu {bantsonuc} iletisiyle gelir (Yenile düğmesi veriyle değil sonuçla açılır)
     });
   };
   // Panel düğmesinden sonra: önce eldeki hâl hemen, sonra harita yeniden üretilip son hâl gider (Yenile'ye gerek kalmaz).
@@ -1233,7 +1316,7 @@ function activate(context, vscode, calistir) {
       const canli = canliKod(k, Date.now() / 1000);
       sb.text = durumMetni(veri, canli) + (eski ? " · ⚠ yh eski" : eklentiEski ? " · ⚠ eklenti eski" : "");
       sb.command = eski || eklentiEski ? "yh.eklentiyiGuncelle" : "yh.haritayiAc";
-      sb.tooltip = eski ? "yh eski; tıkla, güncellensin\n" + surumMetni(surum)
+      sb.tooltip = eski ? "yh eski; " + (guncelleniyor ? "güncelleniyor…" : "tıkla, güncellensin") + "\n" + surumMetni(surum) + (otoNeden ? "\nOtomatik güncelleme bekliyor: " + otoNeden : "")
         : eklentiEski ? "yh: kurulu harita paneli depodakinden eski; tıkla, güncellensin" : "yh: Haritayı aç";
       sb.show();
       if (canli && !koşuBasi) koşuBasi = anlik(veri, "");
@@ -1261,7 +1344,9 @@ function activate(context, vscode, calistir) {
     const k = kok();
     if (!k) { vscode.window.showWarningMessage("yh: açık klasör yok"); return; }
     if (panel) { panel.reveal(); gonder(); bayatsa(); return; }
-    if (((surum && surum.eski) || eklentiEski) && vscode.window.showWarningMessage) {
+    // Otomatik güncelleme sürüyorsa ya da yapılabilecekse kişiye "Güncelle" sorulmaz
+    const otoYapar = guncelleniyor || (otoGuncelleAcik() && surum && otoGuncelleKarar(surum, canliDurum(k, Date.now() / 1000).surucu).yap);
+    if (((surum && surum.eski) || eklentiEski) && !otoYapar && vscode.window.showWarningMessage) {
       const uyari = eklentiEski ? "yh: kurulu harita paneli depodakinden eski." : "yh eski: " + surum.katmanlar.map((x) => x.ad).join(", ");
       Promise.resolve(vscode.window.showWarningMessage(uyari, "Güncelle")).then((sec) => {
         if (sec === "Güncelle") eklentiGuncelle();
@@ -1275,6 +1360,8 @@ function activate(context, vscode, calistir) {
     sonbak = sonBakisFark(simdiki, durum ? durum.get("yh.sonBakis") : null);
     if (durum) durum.update("yh.sonBakis", anlik(simdiki, new Date().toISOString().slice(0, 16).replace("T", " ")));
     const wv = panel.webview;
+    // Sayfa kurulur; güncellemeden sonra da yeni harita.html / kokpit.js ile yeniden kurulur (panelTazele)
+    const htmlKur = () => {
     const ayar = { nonce: nonceUret(), cspSource: wv.cspSource || "" };
     if (wv.asWebviewUri && vscode.Uri && vscode.Uri.file) {
       // MOT-HRT-55: dosya damgası adrese girer; eklenti güncellenince webview önbelleği eski betiği vermez
@@ -1290,6 +1377,12 @@ function activate(context, vscode, calistir) {
       ayar.grafUri = uri(__dirname, "media", "vendor", "cytoscape.min.js");
     }
     wv.html = sayfa(jsonOku(path.join(k, ...DURUM, "harita.json")) || {}, ayar);
+    };
+    htmlKur();
+    const buPanel = panel;
+    panelTazele = () => { if (panel === buPanel) htmlKur(); };
+    // Canlı bant düğmesinin sonucu (Durdur, Duraklat, Devam, Başlat, Yenile, Vekil): panelde düğmenin yanında yazılır
+    const bantSonuc = (ad, ok, metin) => { if (panel) panel.webview.postMessage({ bantsonuc: { ad, ok: !!ok, metin: String(metin || "") } }); };
     if (panel.webview.onDidReceiveMessage) panel.webview.onDidReceiveMessage((m) => {
       if (m && m.hazir) { // sayfa betiği yüklendi: ilk ileti kaybolmasın, kenardan bekleyen tık gitsin
         gonder();
@@ -1364,11 +1457,20 @@ function activate(context, vscode, calistir) {
       }
       if (m && m.kosbaslat) { // Canlı bant: Koşuyu başlat (/yh-kos ile aynı); bant izleyiciyle canlıya döner
         calistir(k, kosBaslatKomutu(k), (err, out, errout) => {
-          const s = String(err ? errout || err.message : out).trim().split(/\r?\n/)[0].slice(0, 200);
+          const s = err ? komutHatasi(err, out, errout) : String(out).trim().split(/\r?\n/)[0].slice(0, 200);
           if (err) vscode.window.showWarningMessage("yh: koşu başlatılamadı: " + s);
-          if (panel) panel.webview.postMessage({ kosbaslatsonuc: { ok: !err, metin: s } });
+          bantSonuc("kosbaslat", !err, err ? "Koşu başlatılamadı: " + s : s || "Koşu başladı");
           canliHafif(); yenileGonder(); kenarYeniden();
         }, undefined, { sure: UZUN_SURE });
+        return;
+      }
+      if (m && m.vekil) { // Canlı bant: Vekili aç (`yh vekil ac`); kritik olmayan sorular önerilen seçenekle cevaplanır
+        calistir(k, vekilKomutu(k), (err, out, errout) => {
+          const s = err ? komutHatasi(err, out, errout) : String(out).trim().split(/\r?\n/).pop().slice(0, 200);
+          if (err) vscode.window.showWarningMessage("yh: vekil açılamadı: " + s);
+          bantSonuc("vekil", !err, err ? "Vekil açılamadı: " + s : s);
+          canliHafif();
+        });
         return;
       }
       if (m && m.eylem) {
@@ -1381,11 +1483,13 @@ function activate(context, vscode, calistir) {
         return;
       }
       if (m && (m.duraklat || m.devam) && !m.hesap) {
+        const ad = m.devam ? "devam" : "duraklat";
         const dk = duraklatKomutu(k, m.duraklat || m.devam, !!m.devam);
-        if (!dk) return;
+        if (!dk) { bantSonuc(ad, false, "Geçersiz madde kodu"); return; }
         calistir(k, dk, (err, out, errout) => {
-          if (err) vscode.window.showWarningMessage("yh: " + (m.devam ? "devam" : "duraklatma") + " yazılamadı: " + String(errout || err.message).slice(0, 200));
-          else if (vscode.window.showInformationMessage) vscode.window.showInformationMessage("yh: " + String(out).trim().slice(0, 120));
+          const s = err ? komutHatasi(err, out, errout) : String(out).trim().slice(0, 200);
+          if (err) vscode.window.showWarningMessage("yh: " + (m.devam ? "devam" : "duraklatma") + " yazılamadı: " + s);
+          bantSonuc(ad, !err, err ? (m.devam ? "Devam edilemedi: " : "Duraklatılamadı: ") + s : s);
           canliHafif(); yenileGonder();
         });
         return;
@@ -1408,7 +1512,9 @@ function activate(context, vscode, calistir) {
         return;
       }
       if (m && m.yenile) { // aynı üretim sırası: otomatik yenileme sürerken basılırsa ikinci üretim ona eklenir
-        elleUret(() => { gonder(); canliHafif(); }); // hata olsa da disktekinin son hâli çizilir, düğme geri gelir
+        // Beklemeden: diskteki son hâl hemen çizilir; `yh uret` (~10 sn) bitince yenisi gelir, sonuç bantta yazılır
+        gonder(); canliHafif();
+        elleUret(() => { gonder(); canliHafif(); bantSonuc("yenile", !uretHata, uretHata ? "Harita yenilenemedi: " + uretHata : "Harita yenilendi"); });
         return;
       }
       if (m && m.kosislem) { // Koşu sonu düğmesi (MOT-HRT-34b): öneri -> onay penceresi -> uygula; onaysız hiçbir şey yazılmaz
@@ -1446,8 +1552,9 @@ function activate(context, vscode, calistir) {
       }
       if (m && m.dur) {
         calistir(k, durKomutu(k), (err, out, errout) => {
-          if (err) vscode.window.showWarningMessage("yh: durdurma isteği yazılamadı: " + String(errout || err.message).slice(0, 200));
-          else if (vscode.window.showInformationMessage) vscode.window.showInformationMessage("yh: " + String(out).trim().slice(0, 120));
+          const s = err ? komutHatasi(err, out, errout) : String(out).trim().slice(0, 200);
+          if (err) vscode.window.showWarningMessage("yh: durdurma isteği yazılamadı: " + s);
+          bantSonuc("dur", !err, err ? "Durdurulamadı: " + s : s || "Durdurma isteği yazıldı; eldeki iş bitince durur");
           canliHafif(); yenileGonder();
         });
         return;
@@ -1544,6 +1651,7 @@ function activate(context, vscode, calistir) {
       });
     };
     kenarYeniden = () => { kenarBitti(); projeTazele(); };
+    kenarTam = () => kenarCiz(true); // güncelleme sonrası kenar kokpit yeni sayfayla
     const projeKosan = new Set(); // onay ya da komut beklerken ikinci tık yok sayılır
     const projeYap = (i) => {
       if (!fs.existsSync(i.kok)) { vscode.window.showWarningMessage("yh: " + i.ad + ": klasör yok: " + i.kok); return; }

@@ -126,3 +126,4 @@
 - [[Panelden açılan koşu kişi yazınca duruyordu (kos kipi)]] — 3 günde 29 'DUR dur isteği (kişi döndü)'; koşu gece başlatıldı sanılırken herhan
 - [[İki makine aynı kapı sorusunu ayrı numarayla yazınca laptop]] — ekip_oto_al_red: yh/laptop/mot-bey-17 ve -18 Beyin ve devir 3 notunda çakışıyor;
 - [[Canlı depoyu klonlayan test ayrık HEAD'li tam takımda dalsız]] — test_guncelle_kurulumu_kaynaktan_ceker 9 kez yalnız tam takımda düştü, ağaçta ge
+- [[Eklenti testinde kendiliğinden komut gerçek yh komutunu koşa]] — Sahte VS Code ile yapılan eklenti testi (gerçek yhCalistir) otomatik güncellemey

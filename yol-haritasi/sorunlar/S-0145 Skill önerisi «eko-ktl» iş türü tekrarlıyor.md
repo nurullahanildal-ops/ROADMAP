@@ -3,9 +3,10 @@ tur: sorun
 id: S-0145
 madde: eko-ktl-3b
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-08
 cozum: eko-ktl-7
+kapanis: 2026-12-08
 ---
 # S-0145 Skill önerisi: «eko-ktl» iş türü tekrarlıyor
 

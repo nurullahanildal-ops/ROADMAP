@@ -68,7 +68,7 @@ class PanelTest(unittest.TestCase):
             self.assertEqual(p.returncode, 0, p.stderr)
             o = json.loads(p.stdout)
         self.assertEqual(o["komut"], ["yh.eklentiyiGuncelle", "yh.yenile", "yh.haritayiAc"])
-        self.assertEqual(len(o["izleyici"]), 5)  # + CANLI.md (MOT-HRT-21a) + notlar (otomatik yenile) + .git/logs/HEAD
+        self.assertEqual(len(o["izleyici"]), 6)  # + CANLI.md, notlar, .git/logs/HEAD, refs/remotes (push)
         self.assertTrue(o["html"] and o["gomulu"])
         self.assertEqual(o["ilk"]["canli"], "")  # bayat kayıt vurgulanmaz
         self.assertEqual(o["ilk"]["veri"]["pano"], {"x": 1})

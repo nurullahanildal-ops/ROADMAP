@@ -142,6 +142,7 @@ button[data-vurgu=tehlike]:hover:not(:disabled){border-color:var(--yh-hata);back
 .cb-sayac{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px}.cip{font-size:12px;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--yh-fg) 7%,transparent);white-space:nowrap}
 .cip b{font-variant-numeric:tabular-nums}.cip.ok{background:color-mix(in srgb,var(--yh-ok) 16%,transparent)}.cip.soru{background:color-mix(in srgb,var(--yh-soru) 16%,transparent)}.cip .bsure{font-variant-numeric:tabular-nums}
 .uzakdurum{font-size:12px;margin-top:4px}.uzakdurum:empty{display:none}.uzakdurum.ok{color:var(--yh-ok);opacity:1}.uzakdurum.hata{color:var(--yh-hata);opacity:1}.cip.uzak{background:color-mix(in srgb,var(--yh-soru) 14%,transparent)}
+.islemdurum{font-size:12.5px;margin:4px 0 2px;padding:3px 8px;border-radius:6px}.islemdurum:empty{display:none}.islemdurum.ok{color:var(--yh-ok);background:color-mix(in srgb,var(--yh-ok) 10%,transparent)}.islemdurum.hata{color:var(--yh-hata);background:color-mix(in srgb,var(--yh-hata) 12%,transparent);font-weight:600}.cip.vekilacik{background:color-mix(in srgb,var(--yh-ok) 14%,transparent)}
 .durduruluyor.cip{background:color-mix(in srgb,var(--yh-uyar) 18%,transparent)}.canlibant.duraklatildi{border-color:var(--yh-uyar)}
 .kodrozet{font-family:var(--vscode-editor-font-family,Consolas,monospace);font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;border:1px solid var(--yh-ince);background:color-mix(in srgb,var(--yh-soru) 12%,transparent);white-space:nowrap;vertical-align:1px}
 .maciklama .k,.ayr-ic .k,.cekmece .k{display:inline}.notsatir{font-size:12px;border:0}.ikincidurum.ok{color:var(--yh-ok);opacity:1}.ikincidurum.hata{color:var(--yh-hata);opacity:1}.p-canli .canlibant{box-shadow:none;border:0}
@@ -504,6 +505,65 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     if (oz === bantSon && e.firstElementChild && !e.querySelector("button:disabled")) return; // aynı bant: düğmeler yerinde kalır, tık kaybolmaz
     bantSon = oz; e.innerHTML = h; kosBaslatUygula();
   }
+  // Canlı bant düğmeleri (Durdur, Duraklat, Devam, Başlat, Yenile, Vekil): basınca düğme beklemeye geçer, sonuç
+  // {bantsonuc} iletisiyle gelir ve bantta tek satır yazılır (hata kırmızı ve kalır; başarı 8 sn sonra silinir).
+  // Yanıt süre sınırında gelmezse düğme geri açılır, "yanıt gelmedi" yazılır: düğme hiçbir zaman kilitli kalmaz.
+  // Eski eklenti (islemDestek yok) sonucu göndermez: o zaman eski davranış (bant yeniden çizilince düğme açılır).
+  var BANT_ISLEM = {
+    dur: { sinif: "durdur", bekle: "Durduruluyor…", sure: 20 },
+    duraklat: { sinif: "duraklat", bekle: "Duraklatılıyor…", sure: 20 },
+    devam: { sinif: "devam", bekle: "Devam ediliyor…", sure: 20 },
+    kosbaslat: { sinif: "kosbaslat", bekle: "Başlatılıyor…", sure: 120 },
+    yenile: { sinif: "yenile", bekle: "", sure: 90 },
+    vekil: { sinif: "vekilac", bekle: "Açılıyor…", sure: 20 },
+  };
+  var islemDestek = false, islemBek = {}, islemSon = null;
+  function islemBasla(ad, ileti, dugme) { // dugme: basılan düğme (hemen beklemeye geçer)
+    var i = BANT_ISLEM[ad];
+    if (!vs) { islemBitti({ ad: ad, ok: false, metin: "Yalnız VS Code panelinde çalışır" }); return; }
+    if (islemDestek) {
+      if (islemBek[ad]) clearTimeout(islemBek[ad]);
+      islemBek[ad] = setTimeout(function () {
+        islemBitti({ ad: ad, ok: false, metin: "Yanıt gelmedi (" + i.sure + " sn). Komut hâlâ sürüyor olabilir; bandı izle ya da yeniden dene." });
+      }, i.sure * 1000);
+      if (islemSon && islemSon.ad === ad) islemSon = null; // yeni deneme: eski sonuç silinir
+    }
+    if (dugme) islemDugme(dugme, BANT_ISLEM[ad]);
+    islemUygula(ad);
+    vs.postMessage(ileti);
+  }
+  function islemBitti(s) {
+    var ad = String(s.ad || "");
+    if (islemBek[ad]) clearTimeout(islemBek[ad]);
+    delete islemBek[ad];
+    var an = Date.now();
+    islemSon = { ad: ad, ok: !!s.ok, metin: String(s.metin || (s.ok ? "Tamam" : "Hata")), t: an };
+    if (islemSon.ok) setTimeout(function () { if (islemSon && islemSon.t === an) { islemSon = null; islemUygula(); } }, 8000);
+    if (ad === "yenile") yenileSifirla(true);
+    bantSon = ""; bantCiz(); // düğme gerçek durumla yeniden çizilir (ör. Durduruluyor işareti, Devam et)
+    islemUygula();
+  }
+  function islemDugme(b, i) {
+    b.disabled = true;
+    b.textContent = i.bekle || (b.classList.contains("ust-yenile") ? "Yenileniyor…" : b.hasAttribute("data-ikon") ? "…" : "Yenileniyor…");
+  }
+  function islemUygula(yeni) { // yeni: az önce basılan (eklenti desteklemese de bu çizimde beklemeye geçer)
+    Object.keys(BANT_ISLEM).forEach(function (ad) {
+      if (!islemBek[ad] && ad !== yeni) return;
+      var i = BANT_ISLEM[ad];
+      Array.prototype.forEach.call(document.querySelectorAll("button." + i.sinif), function (b) { islemDugme(b, i); });
+    });
+    var sec = document.querySelector("#canlibant .canlibant");
+    if (!sec) return;
+    var d = sec.querySelector(".islemdurum");
+    if (!d) {
+      d = document.createElement("div"); d.className = "islemdurum"; d.setAttribute("role", "alert");
+      var ust = sec.querySelector(".cb-ust");
+      if (ust && ust.nextSibling) sec.insertBefore(d, ust.nextSibling); else sec.appendChild(d);
+    }
+    d.textContent = islemSon ? (islemSon.ok ? "✓ " : "✗ ") + islemSon.metin : "";
+    d.className = "islemdurum" + (islemSon ? (islemSon.ok ? " ok" : " hata") : "");
+  }
   if (typeof setInterval === "function") setInterval(function () { if (canliD && canliD.canli && !(canliD.duraklatilan || []).length) bantCiz(); }, 5000); // yalnız yapı değişince (ör. bekleme bildirimi) çizer
   // Bekleme sayacı (test / uzun komut): saniyede bir yalnız süre yazısı yenilenir, bant yeniden çizilmez
   if (typeof setInterval === "function") setInterval(function () {
@@ -642,12 +702,12 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
     else { isaretle(); guncelYaz(); }
     yenileSifirla();
   }
-  function yenileSifirla() {
+  function yenileSifirla(sonuc) {
+    if (!sonuc && islemBek.yenile) return; // diskteki hâl önce gelir; düğme `yh uret` sonucu gelince açılır
     Array.prototype.forEach.call(document.querySelectorAll("button.yenile:disabled"), function (b) {
       b.disabled = false; b.textContent = b.classList.contains("ust-yenile") ? "↻ Yenile" : b.hasAttribute("data-ikon") ? "↻" : "Yenile";
     });
   }
-  var kosBaslatSon = null; // Koşuyu başlat: {bekliyor} ya da sonuç; bant yeniden çizilince de görünür
   var uzakSon = null; // Laptopta başlat: {bekliyor} ya da {ok, metin}; bant yeniden çizilince de görünür
   function uzakUygula() {
     if (!uzakSon) return;
@@ -657,14 +717,9 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
       d.classList.toggle("ok", !!uzakSon.ok); d.classList.toggle("hata", !uzakSon.bekliyor && !uzakSon.ok);
     });
   }
-  function kosBaslatUygula() {
+  function kosBaslatUygula() { // bant yeniden çizilince: uzak sonucu, bekleyen düğmeler ve işlem sonucu geri yazılır
     uzakUygula();
-    if (!kosBaslatSon) return;
-    Array.prototype.forEach.call(document.querySelectorAll("button.kosbaslat"), function (b) {
-      b.disabled = !!kosBaslatSon.bekliyor;
-      b.textContent = kosBaslatSon.bekliyor ? "Başlatılıyor…" : "▶ Koşuyu başlat";
-      if (!kosBaslatSon.bekliyor && kosBaslatSon.metin) b.title = kosBaslatSon.metin;
-    });
+    islemUygula();
   }
   document.addEventListener("keydown", function (e) { // Esc: en üstteki açık katman kapanır
     if (e.key !== "Escape") return;
@@ -716,7 +771,9 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
       ikinciSon[String(d.ikincisonuc.kod)] = d.ikincisonuc; ikinciUygula();
       return;
     }
-    if (d.kosbaslatsonuc) { kosBaslatSon = d.kosbaslatsonuc; kosBaslatUygula(); return; }
+    if (d.bantsonuc) { islemBitti(d.bantsonuc); return; }
+    if (d.kosbaslatsonuc) { islemBitti({ ad: "kosbaslat", ok: d.kosbaslatsonuc.ok, metin: d.kosbaslatsonuc.metin }); return; } // eski eklenti
+    if (d.islemDestek) islemDestek = true;
     if (d.uzaksonuc) { uzakSon = d.uzaksonuc; uzakUygula(); return; }
     if (d.kosislemsonuc) { // koşu sonu düğmesi sonucu: düğme geri açılır, sonuç kısa yazılır; veri iletisi düğmeleri yeniden çizer
       var ks = d.kosislemsonuc;
@@ -862,8 +919,8 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
       return;
     }
     if (t.classList.contains("yenile")) { // canlı bant: harita yeniden üretilir, son hâl çizilir (MOT-HRT-38)
-      t.disabled = true; t.textContent = t.hasAttribute("data-ikon") ? "…" : "Yenileniyor…";
-      if (vs) vs.postMessage({ yenile: true }); else location.reload();
+      if (t.disabled) return;
+      if (vs) islemBasla("yenile", { yenile: true }, t); else location.reload();
       return;
     }
     if (t.classList.contains("kosdugme")) { // Koşu sonu düğmesi: eklenti önce ne olacağını gösterir, onay penceresi açar (MOT-HRT-34b)
@@ -875,18 +932,23 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
       return;
     }
     if (t.classList.contains("durdur")) { // canlı bant: eldeki madde bitince koşu durur (MOT-HRT-31b)
-      t.disabled = true; t.textContent = "Durduruluyor…";
-      if (vs) vs.postMessage({ dur: true });
+      if (t.disabled) return;
+      islemBasla("dur", { dur: true }, t);
       return;
     }
     if (t.classList.contains("duraklat")) { // canlı bant: madde hemen duraklatılır, ara kayıt yazılır (MOT-HRT-37d)
-      t.disabled = true; t.textContent = "Duraklatılıyor…";
-      if (vs) vs.postMessage({ duraklat: { kod: t.getAttribute("data-kod") } });
+      if (t.disabled) return;
+      islemBasla("duraklat", { duraklat: { kod: t.getAttribute("data-kod") } }, t);
       return;
     }
     if (t.classList.contains("devam")) { // Duraklatıldı: aynı hesapla devam, işaret kalkar
-      t.disabled = true; t.textContent = "Devam ediliyor…";
-      if (vs) vs.postMessage({ devam: { kod: t.getAttribute("data-kod") } });
+      if (t.disabled) return;
+      islemBasla("devam", { devam: { kod: t.getAttribute("data-kod") } }, t);
+      return;
+    }
+    if (t.classList.contains("vekilac")) { // canlı bant: Vekili aç (`yh vekil ac`)
+      if (t.disabled) return;
+      islemBasla("vekil", { vekil: true }, t);
       return;
     }
     if (t.classList.contains("ikincibaslat")) { // Ajan başlat: eklenti denetler, maddeyi öne alır, koşuyu başlatır; sonuç ikincisonuc iletisiyle
@@ -905,9 +967,8 @@ body.ilk .pano>.panel:nth-child(2){animation-delay:.03s}body.ilk .pano>.panel:nt
       return;
     }
     if (t.classList.contains("kosbaslat")) { // Canlı bant: Koşuyu başlat (/yh-kos ile aynı)
-      if (t.disabled || !vs) return;
-      kosBaslatSon = { bekliyor: true }; kosBaslatUygula();
-      vs.postMessage({ kosbaslat: true });
+      if (t.disabled) return;
+      islemBasla("kosbaslat", { kosbaslat: true }, t);
       return;
     }
     if (t.classList.contains("eylem")) { // Sürdür / İncele: eklenti terminalde açar

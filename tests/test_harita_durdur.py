@@ -68,7 +68,7 @@ global.ac();tut({dur:true});process.stdout.write(JSON.stringify(cagri));
     def test_html_tiklama_mesaj_gonderir(self) -> None:
         h = HTML.read_text(encoding="utf-8")
         self.assertIn('classList.contains("durdur")', h)
-        self.assertIn("postMessage({ dur: true })", h)
+        self.assertIn('islemBasla("dur", { dur: true }, t)', h)
 
 
 if __name__ == "__main__":

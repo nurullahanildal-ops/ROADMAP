@@ -29,6 +29,11 @@
           "default": true,
           "description": "Harita kendiliğinden yeniden üretilir (yh uret): yol-haritasi/ altında not değişince, commit / birleştirme / dal değişince, panel düğmesinden sonra ve panel ya da pencere öne gelince (30 sn'den eskiyse)."
         },
+        "yh.otomatikGuncelle": {
+          "type": "boolean",
+          "default": true,
+          "description": "yh eski olunca ve bütün commit'ler push edilmişse yh guncelle kendiliğinden çalışır; harita paneli ve kenar kokpit yeni dosyalarla yenilenir (Güncelle'ye basmaya gerek yok). Yerel kod değişikliği varsa ya da koşu sürerken depo çekilecekse beklenir."
+        },
         "yh.ekKasalar": {
           "type": "array",
           "items": { "type": "string" },
