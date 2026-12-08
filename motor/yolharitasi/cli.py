@@ -1730,9 +1730,16 @@ def _gizlilik(a: argparse.Namespace) -> int:
 # Öteki komutlar ayarla `_calistir` (oradan `_y4` / `_y2` / hat / fikir) dalına gider; tam eşleme
 # tests/test_cli_esleme.py'de denetlenir.
 def _kutu(a: argparse.Namespace) -> int:
-    """`yh kutu [--json]`: ortak kutudaki bekleyen sorular, proje gerekmez (MOT-KOS-97b)."""
-    from . import kutu
+    """`yh kutu [--json]`: ortak kutudaki bekleyen sorular, proje gerekmez (MOT-KOS-97b). Önce her projenin bayat
+    kaydı (maddesi artık soru beklemiyor) kapanır; proje yüklenemezse kaydı olduğu gibi kalır."""
+    from . import kutu, suzgec
+    from .ayar import yukle
 
+    for kok in {str(k.get("kok", "")) for k in kutu.bekleyenler()} - {""}:
+        try:
+            suzgec.kutu_bayat_kapat(yukle(Path(kok)))
+        except (OSError, YhHata):
+            continue
     print(kutu.komut(a.json))
     return 0
 
