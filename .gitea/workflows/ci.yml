@@ -2,11 +2,14 @@
 # Runner: masaüstünde act_runner, host kipi, etiket "windows:host". Python 3.12 ve uv makinede kurulu olmalı.
 # Gitea bu klasörü görünce .github/workflows'u koşmaz; GitHub da bu klasörü okumaz.
 # pull_request tetiklemesi yok: host kipinde depo kodu doğrudan masaüstünde çalışır.
+# Push tetiklemesi de yok: Gitea 1.22 aynı dala yeni push gelince süren koşuyu iptal ediyor; koşu sürücüsü birkaç
+# dakikada bir ittiği için ~25 dk'lık takım hiç bitmiyordu (2026-12-09: task 3, 18. dakikada iptal). Zamanlanmış koşu
+# ana dalın ucunu iki saatte bir sınar.
 name: CI
 
 on:
-  push:
-    branches: [main]
+  schedule:
+    - cron: "40 */2 * * *"
   workflow_dispatch:
 
 jobs:
