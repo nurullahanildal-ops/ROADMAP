@@ -127,3 +127,4 @@
 - [[İki makine aynı kapı sorusunu ayrı numarayla yazınca laptop]] — ekip_oto_al_red: yh/laptop/mot-bey-17 ve -18 Beyin ve devir 3 notunda çakışıyor;
 - [[Canlı depoyu klonlayan test ayrık HEAD'li tam takımda dalsız]] — test_guncelle_kurulumu_kaynaktan_ceker 9 kez yalnız tam takımda düştü, ağaçta ge
 - [[Eklenti testinde kendiliğinden komut gerçek yh komutunu koşa]] — Sahte VS Code ile yapılan eklenti testi (gerçek yhCalistir) otomatik güncellemey
+- [[Sahte uzak makine gerçek süzgeçten gevşek olunca hata testte]] — EKO-KTL-3c testleri geçti, gerçek laptop denemesinde 4 madde 'uzak git argümanı 
