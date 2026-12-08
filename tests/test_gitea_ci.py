@@ -23,6 +23,13 @@ class GiteaCiTest(unittest.TestCase):
         self.assertNotIn("-latest", self.metin)
         self.assertNotIn("pull_request:", self.metin)
 
+    def test_runner_baslatici_yukseltmez(self) -> None:
+        # host kipinde işler başlatanın yetkisiyle koşar: betik yönetici istemez, ikinci kopya açmaz
+        betik = (AKIS.parents[2] / "araclar" / "gitea" / "runner.ps1").read_text(encoding="utf-8")
+        self.assertNotIn("RunAs", betik)
+        self.assertNotIn("Highest", betik)
+        self.assertIn("Get-Process -Name act_runner", betik)
+
     def test_checkout_node20(self) -> None:
         # act_runner 0.2.11 node24 eylemini koşamaz: checkout@v5 ilk run'da 13 sn'de düştü (EKO-GIT-10).
         self.assertIn("uses: actions/checkout@v4\n", self.metin)
