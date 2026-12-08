@@ -23,6 +23,11 @@ class GiteaCiTest(unittest.TestCase):
         self.assertNotIn("-latest", self.metin)
         self.assertNotIn("pull_request:", self.metin)
 
+    def test_push_tetiklemesi_yok_zamanlanmis(self) -> None:
+        # Gitea 1.22 yeni push'ta süren koşuyu iptal eder; sık iten koşu sürücüsüyle takım hiç bitmiyordu
+        self.assertNotIn("\n  push:", self.metin)
+        self.assertIn("\n  schedule:\n    - cron: ", self.metin)
+
     def test_runner_baslatici_yukseltmez(self) -> None:
         # host kipinde işler başlatanın yetkisiyle koşar: betik yönetici istemez, ikinci kopya açmaz
         betik = (AKIS.parents[2] / "araclar" / "gitea" / "runner.ps1").read_text(encoding="utf-8")
