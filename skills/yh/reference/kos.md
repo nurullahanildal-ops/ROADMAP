@@ -313,7 +313,8 @@ Aynısı `.claude/agents/yh-isci.md` gövdesinde (ikisi birlikte değişir); gec
   Çıktı dosyasının varlığı bitti sayılmaz (dosya = başladı): başlığı test isteyen madde yalnız `dosya:` ile, doğrulama
   komutu da yoksa kapanmaz; test N/N, ölçüm ya da commit ekle (MOT-SRG-10d).
 - Yasak: commit, push, ağ, paket kurulumu, korunan yollar (`CLAUDE.md`, `.claude/`), maddenin dosyaları dışına yazma
-  (yeni test dosyası serbest), başka ajan başlatma, kişiye soru (soru gerekiyorsa `yh sor --kisiye … --dugum <ID>` ve dur).
+  (yeni test dosyası serbest), başka ajan başlatma, kişiye soru (soru gerekiyorsa `yh sor --kisiye … --dugum <ID>`; `OTONOM` / `CEVAP`
+  gelirse durma, o cevapla sür; yalnız `SOR` gelirse dur. Vekil kuralı: `beyin.md`).
 - Git: `git stash`, `git checkout -- …`, `git restore`, `git reset --hard`, `git clean -f` yasak (ağaç paylaşılır; kanca
   reddeder). Önceden var olan hata: `yh kos onceki-test`. Pakette `önceki iz` varsa önce doğrula, yapılmışsa yeniden yazma.
 - İş ağacı (paralel koşu, `[kos] paralel` > 1): kökte `.yh-yuva` işareti varsa kendi git iş ağacındasın (`.yh-is/<kod>`,

@@ -7,6 +7,7 @@ model: sonnet
 `yh` skill'ini izle. Girdi: `$ARGUMENTS`. Bu komut kendine yeter: `skills/yh/reference/kos.md` yalnız aşağıdaki DUR / hata
 dalında ve yalnız ilgili bölümü okunur (MOT-VRM-3a).
 
+- Soru (F-0084): vekil açıksa iç soruyu kişiye götürme; yalnız süzgecin `SOR` dediği kritik soruyu düz dille ver.
 - Boşsa (ya da eski ad `gece`) sürücüyü başlat: `yh kos devret --kip gece` (MOT-KOS-128). Tek kip vardır: koşu kişi
   durdurana kadar sürer. Sohbete yazmak durdurmaz; limitte sıfırlanmayı bekler (önce öbür hesaba geçer); soru, sorgu ya da
   hazır iş yokken kapanmaz, 5 dk'da bir yeniden bakar (`kos durum`: "bekliyor (…)"). Yalnız `dur` ve sert hata (git ihlali,
