@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-08
 dugum: mot-hrt-55
+uygulandi: 2026-12-08
 ---
 # K-0529 Yeni maddelerde yer / sıra: MOT-HRT-55 sırasız olabilir: EKO-KPT-4b ile aynı dosya (harita/kokpit.js), aralarında bağ yok (+1 madde daha). Ne yapılsın?
 

@@ -65,7 +65,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - oncelik:: P1
     - kanit:: test 4/4 (tests.test_kokpit_genel) · dosya: harita/kokpit.js · dosya: tests/test_kokpit_genel.py · ruff ve mypy temiz · ekran testindeki metro hatası HEAD temiz kopyada da aynı (1576px)
     - bulunan:: 1/1
-- [ ] **4** Projeler ve Ekosistem Haritası [id:: eko-kpt-4] [dependsOn:: eko-kpt-2] ^eko-kpt-4
+- [x] **4** Projeler ve Ekosistem Haritası [id:: eko-kpt-4] [dependsOn:: eko-kpt-2] ^eko-kpt-4
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium
   - [x] **4a** Proje kartları ve seçici [id:: eko-kpt-4a] ^eko-kpt-4a
@@ -75,7 +75,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: dosya: harita/kokpit.js projelerPanel (kart, seçici, Aç / Dosyalar / Harita); dosya: tests/test_kokpit_projeler.py; test 28/28 (kokpit_projeler, kokpit_makineler, harita_kokpit, harita_yerlesim); etkilenen liste test 294/294 (siradaki anahtar düzeltmesinden önce). vscode://file bağlantıları VS Code panelinde canlı denenmedi; Dosyalar şimdilik yolu kopyalar (Dosya Merkezi EKO-KPT-5)
-  - [ ] **4b** Ekosistem grafiği [id:: eko-kpt-4b] [dependsOn:: eko-kpt-4a] ^eko-kpt-4b
+  - [x] **4b** Ekosistem grafiği [id:: eko-kpt-4b] [dependsOn:: eko-kpt-4a] ^eko-kpt-4b
     - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
     - dosyalar:: harita/kokpit.js
     - efor:: sonnet-medium
@@ -86,6 +86,7 @@ Amaç: 12 sekmeli, panel yerleşimli, iki makineyi gösteren, dosya ve çıktıl
     - secenek:: Grafik çizimi olmasın; panel yalnız sorun etkisi metni göstersin
     - oneri:: Açık oturumda ben izin vereyim, satır eklensin
     - oturum:: elle
+    - kanit:: commit b87f8fe8; test 3635/3635; dosya: eklenti/yh-harita/extension.js (cytoscape yüklenir); ekran: Ekosistem Haritası panelde çizildi
 - [x] **5** Dosya Merkezi [id:: eko-kpt-5] [dependsOn:: eko-kpt-2] ^eko-kpt-5
   - kaynak:: [[F-0079 FAZ 7 Profesyonel kokpit 12 sekme, panel yerleşimi]]
   - efor:: sonnet-medium

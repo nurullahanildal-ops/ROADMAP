@@ -63,6 +63,7 @@ kod: MOT-BEY
     - dosyalar:: skills/, commands/, agents/
     - efor:: sonnet-medium
     - oncelik:: P3
+    - bulunan:: 0/2
   - [ ] **14b** Senin yerine verdiğim kararlar [id:: mot-bey-14b] [dependsOn:: mot-bey-14a] ^mot-bey-14b
     - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
     - dosyalar:: motor/yolharitasi/devir.py, motor/yolharitasi/yapilanlar.py, tests/test_devir.py
