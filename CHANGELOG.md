@@ -40,6 +40,10 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Düzeltildi
 
+- Ana makine boşta beklerken uzak ana dalı da alır: başka oturum ana dala bir maddeyi kapatıp itince sürücü eski
+  haritayla "2 deneme kapanmadı" diye bekliyor, ekip dalını birleştirip itmesi de reddediliyordu.
+- Telefon kutusu (`yh kutu`) bayat kalmaz: soru haritadan cevaplanınca kutudaki kaydı da kapanır; `yh kutu` maddesi artık
+  soru beklemeyen kayıtları kapatır. Haritadan cevaplanmış soruya geç gelen telefon cevabı hata vermez.
 - Koşu sonu düğmesinden (Commit et, birleştir, push, depo) sonra panel eski veriyi gösteriyordu ("Koşu sonu (13)" kalıyordu):
   `yh commit | birlestir | push uygula` ve `yh depo ac` bitince harita verisini yeniler.
 - Koşu sonu düğmeleri 60 sn'de kesilmez (10 dk sınır); geçen süre düğmede, sonuç düğmenin yanında yazar. Başarılı cevap ve

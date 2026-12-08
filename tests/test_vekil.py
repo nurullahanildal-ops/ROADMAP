@@ -59,6 +59,20 @@ class VekilGecisTesti(_Ev, KasaTesti):
         soru_koy(self.ayar, "Liste kaç gün tutulsun?")
         self.assertEqual(vekil.gecis(self.ayar)["cevaplanan"], [])
 
+    def test_kisi_cevabi_ve_bayat_kayit_kutuyu_kapatir(self) -> None:
+        soru_koy(self.ayar, "Liste kaç gün tutulsun?")
+        self.assertEqual(len(kutu.bekleyenler()), 1)
+        suzgec.cevap(self.ayar, ID, "7 gün")
+        self.assertEqual(kutu.bekleyenler(), [], "kişi cevabı da kutu kaydını kapatır")
+        soru_koy(self.ayar, "Liste kaç gün tutulsun?")
+        m = Harita.yukle(self.ayar).madde(ID)
+        kutu_degistir(m.alan.satirlar, m, "x")
+        not_yaz(m.alan.yol, m.alan.satirlar)
+        kutu.ekle("baska", self.kok.parent, "Öteki proje?", ["a", "b"], "a", madde=ID)
+        kutu.ekle(self.kok.name, self.kok, "Fikir sorusu?", ["a", "b"], "a", madde="F-0001")
+        self.assertEqual(suzgec.kutu_bayat_kapat(self.ayar), 1)
+        self.assertEqual(sorted(k["soru"] for k in kutu.bekleyenler()), ["Fikir sorusu?", "Öteki proje?"])
+
     def test_kisiye_kalanlar(self) -> None:
         for soru, sec in (
             ("Eski kayıtlar silinsin mi?", ("Evet", "Hayır")),
@@ -121,7 +135,22 @@ class EkipVekilTesti(_Ev, EkipKurulum):
         kos.bosta_bekle(self.lap, "DUR kişi: 2 soru bekliyor", uykular.append, None)
         self.assertTrue((self.laptop / "yeni.txt").is_file())
         self.assertEqual(uykular, [], "yeni iş geldi: beklemeden yeniden seçer")
-        self.assertFalse(ekip_kos.bosta_esitle(self.ayar), "ana makinede çalışmaz")
+        self.assertFalse(ekip_kos.bosta_esitle(self.ayar), "ana zaten güncel")
+
+    def test_bosta_ana_uzak_ana_dali_alir(self) -> None:
+        self.assertFalse(ekip_kos.bosta_esitle(self.ayar), "yeni bir şey yok")
+        git(self.laptop, "fetch", "--quiet", "origin")
+        git(self.laptop, "checkout", "--quiet", "-B", "elle", "origin/main")
+        (self.laptop / "elle.txt").write_text("x\n", encoding="utf-8")
+        git(self.laptop, "add", "elle.txt")
+        git(self.laptop, "commit", "--quiet", "-m", "elle kapatma")
+        git(self.laptop, "push", "--quiet", "origin", "elle:main")
+        (self.kok / "kod.py").write_text("yarım\n", encoding="utf-8")
+        self.assertFalse(ekip_kos.bosta_esitle(self.ayar), "kod değişikliği olan ağaca dokunulmaz")
+        (self.kok / "kod.py").unlink()
+        self.assertTrue(ekip_kos.bosta_esitle(self.ayar))
+        self.assertTrue((self.kok / "elle.txt").is_file())
+        self.assertEqual(git(self.kok, "rev-parse", "HEAD"), git(self.kok, "rev-parse", "origin/main"), "itildi")
 
     def test_limit_beklerken_dur_gorulur_soru_cevaplanir(self) -> None:
         soru_koy(self.ayar, "Liste kaç gün tutulsun?")

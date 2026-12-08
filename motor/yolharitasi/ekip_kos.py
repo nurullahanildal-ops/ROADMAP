@@ -272,20 +272,44 @@ def uye_esitle(ayar: Ayar) -> str:
 
 
 def bosta_esitle(ayar: Ayar) -> bool:
-    """Boşta bekleyen üye ana dalı alır: eski haritayla beklerse çoktan cevaplanmış soruyu açık sanır, yeni işi görmez
-    (laptop 2026-12-08, 11 commit geride boş durdu). Kod değişikliği olan ağaca dokunulmaz. Döner: yeni commit geldi mi."""
+    """Boşta bekleyen makine uzak ana dalı alır: eski haritayla beklerse çoktan cevaplanmış soruyu açık sanır, yeni işi
+    görmez (laptop 2026-12-08, 11 commit geride boş durdu). `ana` da alır: başka oturum ana dala elle kapatıp itince
+    ana sürücü eski haritayla "2 deneme kapanmadı" diye bekliyordu, ekip dalı alıp itmesi de reddediliyordu
+    (masaüstü 2026-12-08). Kod değişikliği olan ağaca dokunulmaz. Döner: yeni commit geldi mi."""
     from . import olay
 
-    if rol(ayar.kok) != "uye" or not yalniz_harita(ayar, kirli_yollar(ayar.kok)):
+    r = rol(ayar.kok)
+    if r not in ("uye", "ana") or not yalniz_harita(ayar, kirli_yollar(ayar.kok)):
         return False
     try:
-        kod, _, e = _git(ayar.kok, "fetch", "--quiet", ekip.UZAK)
-        s, hata = (uye_esitle(ayar), "") if kod == 0 else ("", f"fetch olmadı: {e}")
+        if r == "ana":
+            s, hata = _ana_bosta_al(ayar)
+        else:
+            kod, _, e = _git(ayar.kok, "fetch", "--quiet", ekip.UZAK)
+            s, hata = (uye_esitle(ayar), "") if kod == 0 else ("", f"fetch olmadı: {e}")
     except YhHata as e2:
         s, hata = "", str(e2)
     if s or hata:
         olay.yaz(ayar.durum_dizini, "ekip_bosta_esitle", sonuc=(s or hata)[:200])
     return bool(s)
+
+
+def _ana_bosta_al(ayar: Ayar) -> tuple[str, str]:
+    """`ana` `main`'de boşta: uzak ana dal ileride ise `ana_it` birleştirip iter. Döner: (not, hata); geride değilse
+    ("", "")."""
+    kok, ana = ayar.kok, ana_dal(ayar)
+    if _git(kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1] != ana:
+        return "", ""
+    kod, _, e = _git(kok, "fetch", "--quiet", ekip.UZAK, ana)
+    if kod != 0:
+        return "", f"fetch olmadı: {e}"
+    if _git(kok, "merge-base", "--is-ancestor", f"{ekip.UZAK}/{ana}", "HEAD", zaman=30)[0] == 0:
+        return "", ""
+    once = _git(kok, "rev-parse", "HEAD", zaman=20)[1]
+    s = ana_it(ayar)
+    if _git(kok, "rev-parse", "HEAD", zaman=20)[1] == once:
+        return "", s or "ana dal birleşmedi"
+    return s, ""
 
 
 def ana_it(ayar: Ayar) -> str:
