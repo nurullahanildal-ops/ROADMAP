@@ -27,7 +27,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
 - [ ] **2** Laptop katılımı [id:: eko-ktl-2] [dependsOn:: eko-ktl-1] ^eko-ktl-2
   - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
   - efor:: sonnet-medium
-  - [ ] **2a** Kurulum ve klon [id:: eko-ktl-2a] [dependsOn:: eko-ktl-5] ^eko-ktl-2a
+  - [x] **2a** Kurulum ve klon [id:: eko-ktl-2a] [dependsOn:: eko-ktl-5] ^eko-ktl-2a
     - kabul:: Yeni makinede ROADMAP klonu C:\VAREZ-SIRKET\00-YOL-HARITASI\ROADMAP\ altına; var olan klon taşınmaz (FAZ 6, K-0342)
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - efor:: sonnet-medium
@@ -39,6 +39,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - karar:: K-0423
     - sorun:: S-0117
     - oturum:: elle
+    - kanit:: 2026-12-08 ana oturum laptopta kartın 'bu laptop' yolunu uyguladı: var olan klon C:\Projeler\yol-haritasi taşınmadı (K-0342); anahtar id_gitea_laptop + ssh config IdentityFile/BatchMode; laptop main 22668bac'ye alındı; laptoptan git ls-remote git@gitea:varez/yol-haritasi.git main -> 22668bac; kur_kullanici.py --katilim 5/5 tamam. Açık: claude update (2.1.191) kişide; origin hâlâ GitHub (masaüstüyle aynı, origin->Gitea geçişi iki makinede birlikte yapılmalı)
   - [ ] **2b** İlk bağımsız görev [id:: eko-ktl-2b] [dependsOn:: eko-ktl-2a] ^eko-ktl-2b
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - efor:: sonnet-medium
