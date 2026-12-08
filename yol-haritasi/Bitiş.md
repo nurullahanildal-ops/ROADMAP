@@ -1,10 +1,10 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~1 gün (en iyi ~1 gün, kötü ~2 gün).
-Güven: orta (1035 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (1036 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
-- FAZ 0 Keşif ve ana plan: 31 / 33 madde · kalan ~1 gün (sıra 1, sıralı)
+- FAZ 0 Keşif ve ana plan: 32 / 33 madde · kalan ~1 gün (sıra 1, sıralı)
 - FAZ 1 Ortak Git altyapısı: 38 / 39 madde · kalan ~1 gün (sıra 2, sıralı)
 - FAZ 2 Laptop katılım kapısı: 8 / 11 madde · kalan ~1 gün (sıra 3)
 - ~~FAZ 7 Profesyonel kokpit~~: 21 / 21 madde · bitti (sıra 5)

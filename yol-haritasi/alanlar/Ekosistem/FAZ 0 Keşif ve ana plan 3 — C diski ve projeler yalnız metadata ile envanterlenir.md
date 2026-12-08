@@ -69,12 +69,13 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: önlem commit 764e88ce (tests/test_kur.py setUp: klondan sonra git switch -C main); test 6/6 ayrık HEAD'li, HEAD'e denk dalı olmayan geçici klonda; karşı deneme: aynı klonda önlem satırı çıkarılınca test_guncelle_kurulumu_kaynaktan_ceker beklendiği gibi düştü
-- [ ] **29** Önlem: İki makine aynı kapı sorusunu ayrı numarayla yazınca laptop dalı birleşmez [id:: eko-ksf-29] ^eko-ksf-29
+- [x] **29** Önlem: İki makine aynı kapı sorusunu ayrı numarayla yazınca laptop dalı birleşmez [id:: eko-ksf-29] ^eko-ksf-29
   - oncelik:: P1
   - ders:: İki makine aynı kapı sorusunu ayrı numarayla yazınca laptop
   - kaynak:: ders İki makine aynı kapı sorusunu ayrı numarayla yazınca laptop
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: önlem commit c2cd067e (MOT-KOS-131d: ekipte kapı sorusunu yalnız ana yazar; birlesim_surucu numarasız eşit birimde bizimkini alır); test 48/48 tests.test_suzgec tests.test_ekip_durum
 - [ ] **30** Önlem: Panelden açılan koşu kişi yazınca duruyordu (kos kipi) [id:: eko-ksf-30] ^eko-ksf-30
   - oncelik:: P1
   - ders:: Panelden açılan koşu kişi yazınca duruyordu (kos kipi)
