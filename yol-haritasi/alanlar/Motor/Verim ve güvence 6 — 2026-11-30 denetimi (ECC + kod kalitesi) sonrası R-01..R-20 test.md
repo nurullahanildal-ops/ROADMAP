@@ -52,7 +52,7 @@ efor: sonnet-medium
     - oncelik:: P1
     - sade:: Linux'ta yeni kurulan dosyalar yanlışlıkla eski sayılmasın
     - iptal:: Kişi 2026-12-07: iki bilgisayar da Windows, Linux kullanılmayacak; Linux testi / düzeltmesi yapılmaz, CI yalnız Windows (K-0050 Ubuntu kısmı kalkar)
-  - [!] **21e** GitHub Actions Windows koşusu yeşil: run linki kanıt [id:: mot-vrm-21e] ^mot-vrm-21e
+  - [ ] **21e** GitHub Actions Windows koşusu yeşil: run linki kanıt [id:: mot-vrm-21e] ^mot-vrm-21e
     - kabul:: main'e push sonrası CI'da windows × 3.11 ve 3.12 işleri yeşil; kanıt run linki (gh run view)
     - efor:: sonnet-medium
     - oncelik:: P1
