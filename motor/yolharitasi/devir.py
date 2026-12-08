@@ -435,6 +435,49 @@ def _mechul_satiri(ayar: Ayar) -> str:
     return f"{len(hepsi)} bilinmeyen: {ilk}{kalan}"
 
 
+def _vekil_satirlari(ayar: Ayar, oturum: list[dict[str, Any]], h: Harita) -> list[str]:
+    """Bu oturumda vekil tarafından verilen ve kişi tarafından değiştirilmemiş kararlar (MOT-BEY-14b)."""
+    from .bilgi import kararlar as _kararlar
+
+    vekil_olaylar = [k for k in oturum if k.get("olay") == "vekil_karari"]
+    if not vekil_olaylar:
+        return []
+
+    son_vekil: dict[str, int] = {}
+    for i, k in enumerate(oturum):
+        if k.get("olay") == "vekil_karari" and k.get("id"):
+            son_vekil[str(k["id"])] = i
+    gecersiz: set[str] = set()
+    for i, k in enumerate(oturum):
+        if k.get("olay") == "cevap" and k.get("id"):
+            mid = str(k["id"])
+            if mid in son_vekil and i > son_vekil[mid]:
+                gecersiz.add(mid)
+
+    try:
+        karar_dict = {k.id: k for k in _kararlar(ayar)}
+    except Exception:
+        karar_dict = {}
+
+    parcalar: list[str] = []
+    for k in vekil_olaylar:
+        mid = str(k.get("id") or "")
+        if mid and mid in gecersiz:
+            continue
+        m = h.maddeler.get(mid)
+        kod = m.kod if m else (mid or "proje")
+        karar = karar_dict.get(str(k.get("karar", "")).upper())
+        cevap_metni = karar.cevap[:50] if karar else str(k.get("karar", ""))
+        parcalar.append(f"{kod}: {cevap_metni}")
+
+    if not parcalar:
+        return []
+    ozet = "; ".join(parcalar[:2])
+    if len(parcalar) > 2:
+        ozet += f" (+{len(parcalar) - 2})"
+    return [f"Vekil   {ozet}"]
+
+
 def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = True, calisma: Path | str | None = None) -> str:
     """SONRAKİ ADIM kartı. `calisma`: kartın okunduğu dizin (yoksa cwd); proje kökü dışındaysa Yaz `/yh <proje>:<ID>`."""
     with olay.Kilit(ayar.durum_dizini):
@@ -558,6 +601,7 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
         if el:
             senden.append(f"{len(el)} iş elinizi bekliyor (ilk: {el[0].kod} {el[0].baslik[:50]})")
         satirlar.append(f"Senden  {'; '.join(senden) if senden else 'hiçbir şey'}")
+        satirlar.extend(_vekil_satirlari(ayar, oturum, h))
         if bayat_satiri := _analiz_satiri(ayar, yaz):
             satirlar.append(f"Analiz  {bayat_satiri}")
         if mechul := _mechul_satiri(ayar):
