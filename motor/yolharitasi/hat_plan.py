@@ -207,7 +207,7 @@ def sor(ayar: Ayar) -> str:
         ozet.append(f"{f} ({', '.join(dolu)})")
     gec_metni = f"; geçilen: {', '.join(str(c.deger('faktor')) for c in gecilen)}" if gecilen else ""
     yer = faktor.klasor(ayar).relative_to(ayar.kok).as_posix()
-    suz(
+    sonuc = suz(
         ayar,
         f"Faktör planları onaylansın mı: {'; '.join(ozet)}{gec_metni} (dosyalar {yer}/)?",
         str(asama.kod),
@@ -220,6 +220,8 @@ def sor(ayar: Ayar) -> str:
         hh = Harita.yukle(ayar)
         mm = hh.madde(asama.id)
         alan_yaz(mm.alan.satirlar, mm, "imza", imza(ayar, hh, mm))
+        if sonuc.karar == "OTONOM":
+            alan_yaz(mm.alan.satirlar, mm, "karar", sonuc.kaynak)
         not_yaz(mm.alan.yol, mm.alan.satirlar)
     return f"{asama.kod} [?] onay sorusu kişiye: {len(plan)} plan{f', {len(gecilen)} geçilen' if gecilen else ''}"
 
@@ -227,6 +229,7 @@ def sor(ayar: Ayar) -> str:
 def uygula(ayar: Ayar) -> str:
     """Onaylıysa her plan dosyasına `imza:` + `onay:` yazar, maddesini kanıtla kapatır; geçilenler iptal; aşama kendiliğinden.
     Bütün faktörler geçildiyse onay gerekmez (kararlar `gec` gibi)."""
+    from .hat import _onay_kaynagi
     from .islem import bitti, iptal
 
     h = Harita.yukle(ayar)
@@ -251,7 +254,7 @@ def uygula(ayar: Ayar) -> str:
         f = str(c.deger("faktor"))
         im = faktor.imza_yaz(ayar, f, kid)
         # imza kanıta yazılmaz: 12 haneli onaltılık değer commit sanılır (kanıt denetimi); dosyanın ön bilgisinde durur
-        bitti(ayar, c.id, f"kişi: onay {kid} · dosya: {_goreli(ayar, f)} (imzalı)")
+        bitti(ayar, c.id, f"{_onay_kaynagi(ayar, kid)}: onay {kid} · dosya: {_goreli(ayar, f)} (imzalı)")
         imzalar.append(f"{f} {im}")
     ne = f"{len(plan)} plan imzalandı ({', '.join(imzalar)})" if plan else "plan yok"
     son = "aşama kapandı" if plan else "aşama geçildi (plan yok)"

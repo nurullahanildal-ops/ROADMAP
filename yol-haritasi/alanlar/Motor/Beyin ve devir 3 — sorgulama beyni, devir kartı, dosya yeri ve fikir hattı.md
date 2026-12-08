@@ -30,7 +30,7 @@ kod: MOT-BEY
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: dosya: tests/test_suzgec.py; test 28/28 (tests.test_suzgec); paket listesi 856/856 test OK; ruff ve mypy temiz
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **12c** Düz dil kapısı [id:: mot-bey-12c] [dependsOn:: mot-bey-12b] ^mot-bey-12c
     - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
     - dosyalar:: motor/yolharitasi/suzgec.py, motor/yolharitasi/kanal.py, tests/test_suzgec.py
@@ -71,13 +71,14 @@ kod: MOT-BEY
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 34/34 · dosya: motor/yolharitasi/devir.py · ruff temiz · mypy temiz
-- [ ] **15** Vekil kararını çağıranlar doğru anlatsın ve uygulasın [id:: mot-bey-15] ^mot-bey-15
+- [x] **15** Vekil kararını çağıranlar doğru anlatsın ve uygulasın [id:: mot-bey-15] ^mot-bey-15
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/hat.py,motor/yolharitasi/hat_plan.py,tests/test_hat_vekil.py
   - sade:: Vekil cevabı kişi cevabı gibi görünmesin, onay adımları onunla ilerlesin.
   - kuyruk:: sonra
   - bulundu:: mot-bey-12b
   - oncelik:: P3
+  - kanit:: test 7/7 · dosya: tests/test_hat_vekil.py · ruff temiz · mypy temiz
 - [ ] **17** Koşu işçisinin paket sözleşmesi vekil cevabında durmasın [id:: mot-bey-17] ^mot-bey-17
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/kos.py,tests/test_vekil_skill.py
