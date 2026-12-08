@@ -56,7 +56,7 @@ kod: MOT-KOS
   - secenek:: Gerçek laptopta deneme ve süre ölçümüne izin veriyorum (laptopa deneme dalı gönderilir)
   - secenek:: Şimdilik sahte testle kapat, ayar kapalı kalsın; gerçek deneme ölçüm maddesinde yapılsın
   - oneri:: Gerçek laptopta deneme ve süre ölçümüne izin veriyorum (laptopa deneme dalı gönderilir)
-  - bulunan:: 0/1
+  - bulunan:: 1/1
   - sorun:: S-0088
   - karar:: K-0312
   - kanit:: alt maddeler 119a-119e [x]; kod main'de (kos.tam_takim_makinesi, uzak_tam_takim_komutu, uzak_tam_takim_ciktisi; makine python ayarı; yerele dönüş nedeni olaya), tests/test_tam_takim_uzak.py 25/25 · gerçek makine: laptop uzak tam takım görev yoluyla 3769 test 596 sn (HEAD 56e92ece, 2026-12-09, kos_tam_takim olayı makine laptop); aynı HEAD yerel havuz 412 sn; uzak daha yavaş, [kos] tam_takim_makine kapalı kalır (MOT-KOS-122); push yok

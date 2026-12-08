@@ -22,11 +22,12 @@ efor: sonnet-medium
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: soruyas.bekleyenler/hatirlatma/toplam_metni; kanca açılışında 2 günden eski soru satırı (bağlam + görünen), kos.rapor_yaz başlığında toplam bekleme + en eski; tests/test_soru_hatirlat_20b.py 5 test + test_soru_yas, test_kanca, test_kos: 216 test OK; ruff ve mypy temiz
-- [ ] **21** CI yeşil: takım GitHub koşucularında geçsin [id:: mot-vrm-21] ^mot-vrm-21
+- [x] **21** CI yeşil: takım GitHub koşucularında geçsin [id:: mot-vrm-21] ^mot-vrm-21
   - kabul:: GitHub Actions'ta 2 Windows işi yeşil (windows × 3.11+3.12); kanıt run linki. Ubuntu matristen çıktı (kişi 2026-12-07: Linux yok)
   - efor:: sonnet-medium
   - oncelik:: P1
   - sade:: Testler yalnız bizim bilgisayarda değil, GitHub'ın temiz makinelerinde de geçsin
+  - kanit:: GitHub Actions run 48179408360 (commit 789e7d07, 2026-12-09) iki Windows işi yeşil: windows-latest · Python 3.11 success, windows-latest · Python 3.12 success; https://github.com/nurullahanildal-ops/ROADMAP/actions/runs/48179408360 · önceki kırmızı nedeni: test_guncelle klonunda git kimliği yoktu (düzeltme 789e7d07)
   - [x] **21a** Windows: TEMP kısa yol (RUNNER~1) ↔ uzun yol karşılaştırması [id:: mot-vrm-21a] ^mot-vrm-21a
     - kabul:: test_cizim, test_depo, test_dogrula, test_fikir, test_hat, test_son_skill, test_test_secimi_92 (uzun liste) koşucuda geçer: yollar resolve() ile ya da kısa adı açılmış TEMP ile karşılaştırılır; yerelde TEMP=C:/PROGRA~1 benzeri kısa yolla sınanır
     - efor:: sonnet-medium

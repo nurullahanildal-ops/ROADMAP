@@ -6,7 +6,7 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
 ---
 # FAZ 0 Keşif ve ana plan (4. parça)
 
-- [ ] **31** Önlem: Eklenti testinde kendiliğinden komut gerçek yh komutunu koşar [id:: eko-ksf-31] ^eko-ksf-31
+- [/] **31** Önlem: Eklenti testinde kendiliğinden komut gerçek yh komutunu koşar [id:: eko-ksf-31] ^eko-ksf-31
   - oncelik:: P1
   - ders:: Eklenti testinde kendiliğinden komut gerçek yh komutunu koşa
   - kaynak:: ders Eklenti testinde kendiliğinden komut gerçek yh komutunu koşa
@@ -22,5 +22,11 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - oncelik:: P1
   - ders:: Test klonunda git kimliği yok CI'da birleştirme commit'i düş
   - kaynak:: ders Test klonunda git kimliği yok CI'da birleştirme commit'i düş
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+- [ ] **34** Önlem: Dal birleşmedi engeli: yama ana dalda eşdeğerse sahte [id:: eko-ksf-34] ^eko-ksf-34
+  - oncelik:: P1
+  - ders:: Dal birleşmedi engeli yama ana dalda eşdeğerse sahte
+  - kaynak:: ders Dal birleşmedi engeli yama ana dalda eşdeğerse sahte
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
