@@ -24,7 +24,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - oncelik:: P1
     - kanit:: kart yol-haritasi/rapor/laptop-katilim-karti.md (gerçek değerler, ilk satır BASLIK, <…> yer tutucu yok) + README bağlantısı · 183 test OK (3 atlandı), ruff temiz · AÇIK ön koşul: varez/yol-haritasi Gitea'da yok (EKO-KTL-5), kartta yazılı; kart laptopta uygulanmadı
     - bulunan:: 1/1
-- [ ] **2** Laptop katılımı [id:: eko-ktl-2] [dependsOn:: eko-ktl-1] ^eko-ktl-2
+- [x] **2** Laptop katılımı [id:: eko-ktl-2] [dependsOn:: eko-ktl-1] ^eko-ktl-2
   - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
   - efor:: sonnet-medium
   - [x] **2a** Kurulum ve klon [id:: eko-ktl-2a] [dependsOn:: eko-ktl-5] ^eko-ktl-2a
@@ -40,7 +40,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - sorun:: S-0117
     - oturum:: elle
     - kanit:: 2026-12-08 ana oturum laptopta kartın 'bu laptop' yolunu uyguladı: var olan klon C:\Projeler\yol-haritasi taşınmadı (K-0342); anahtar id_gitea_laptop + ssh config IdentityFile/BatchMode; laptop main 22668bac'ye alındı; laptoptan git ls-remote git@gitea:varez/yol-haritasi.git main -> 22668bac; kur_kullanici.py --katilim 5/5 tamam. Açık: claude update (2.1.191) kişide; origin hâlâ GitHub (masaüstüyle aynı, origin->Gitea geçişi iki makinede birlikte yapılmalı)
-  - [ ] **2b** İlk bağımsız görev [id:: eko-ktl-2b] [dependsOn:: eko-ktl-2a, eko-ktl-6] ^eko-ktl-2b
+  - [x] **2b** İlk bağımsız görev [id:: eko-ktl-2b] [dependsOn:: eko-ktl-2a, eko-ktl-6] ^eko-ktl-2b
     - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
     - efor:: sonnet-medium
     - oncelik:: P1
@@ -52,6 +52,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
     - karar:: K-0543
     - sorun:: S-0143
     - oturum:: elle
+    - kanit:: Amaç gerçekleşti: laptop kendi koşusuyla 24 iş dalını bağımsız yürüttü ve ana dala birleşti (git log main: 'yh ekip al: yh/laptop/*' 24 birleşim; ilk 2026-12-05 mot-bas-162, son 2026-12-08 mot-bey-19; Gitea'da 49 origin/yh/laptop/* dalı; commit yazarı laptop). K-0543'teki EKO-KTL-3a yolu yazıldığı hâliyle kapanamazdı: 3a üst madde 2'ye bağlı, 2 de 2b'yi içeriyor (döngü) ve laptop kapsamı EKO almıyor. 2026-12-08 elle oturum (masaüstü), laptop main ba60a43d'ye eşitlendi
 - [ ] **3** Kesin kabul kapısı [id:: eko-ktl-3] [dependsOn:: eko-ktl-2] ^eko-ktl-3
   - kaynak:: [[F-0074 FAZ 2 Laptop katılım kapısı ikinci bilgisayar aynı depoya ve aynı]]
   - efor:: sonnet-medium
