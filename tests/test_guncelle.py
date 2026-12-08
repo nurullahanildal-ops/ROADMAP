@@ -52,6 +52,9 @@ class DepoKurulumu(unittest.TestCase):
         _commit(self.uzak, "kur_kullanici.py", KUR)
         _commit(self.uzak, "eklenti/yh-harita/package.json", '{"name": "yh-harita", "publisher": "yh", "version": "0.1.0"}')
         subprocess.run(["git", "clone", "-q", str(self.uzak), str(self.depo)], check=True, capture_output=True)
+        # Klonun kendi kimliği: GitHub koşucusunda genel git kimliği yok, kodun attığı birleştirme commit'i düşüyordu.
+        _git(self.depo, "config", "user.name", "t")
+        _git(self.depo, "config", "user.email", "t@example.invalid")
         self.cagrilar: list[list[str]] = []
 
     def _calis(self, argv: list[str]) -> int:
