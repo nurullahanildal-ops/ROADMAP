@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+import json
 import os
+import subprocess
 import tempfile
 from pathlib import Path
+from typing import Any
 from unittest import mock
 
 from tests.ornek import KasaTesti
 from tests.test_ekip_kos import EkipKurulum, git
-from yolharitasi import bilgi, ekip_kos, ekip_uzak, kos, kutu, suzgec, vekil
+from yolharitasi import bilgi, ekip_kos, ekip_uzak, kos, kutu, olay, suzgec, vekil
 from yolharitasi.ayar import Ayar, yukle
 from yolharitasi.bicim import alan_yaz, kutu_degistir, not_yaz
 from yolharitasi.harita import Harita
@@ -17,12 +20,14 @@ from yolharitasi.harita import Harita
 ID = "ui-ajn-2b"
 
 
-def soru_koy(ayar: Ayar, soru: str, secenekler: tuple[str, ...] = ("7 gün", "30 gün"), **alanlar: str) -> None:
-    """Süzgeçten geçmeden `[?]` olmuş soru (vekil açılmadan önce sorulmuş gibi)."""
+def soru_koy(
+    ayar: Ayar, soru: str, secenekler: tuple[str, ...] = ("7 gün", "30 gün"), oneri: str | None = None, **alanlar: str
+) -> None:
+    """Süzgeçten geçmeden `[?]` olmuş soru (vekil açılmadan önce sorulmuş gibi). `oneri=""`: önerisiz soru."""
     m = Harita.yukle(ayar).madde(ID)
     kutu_degistir(m.alan.satirlar, m, "?")
     not_yaz(m.alan.yol, m.alan.satirlar)
-    suzgec.soru_alanlari_yaz(ayar, ID, soru, list(secenekler), secenekler[0])
+    suzgec.soru_alanlari_yaz(ayar, ID, soru, list(secenekler), secenekler[0] if oneri is None else oneri)
     for ad, deger in alanlar.items():
         m = Harita.yukle(ayar).madde(ID)
         alan_yaz(m.alan.satirlar, m, ad, deger)
@@ -108,6 +113,125 @@ class VekilGecisTesti(_Ev, KasaTesti):
         vekil.ac()
         kos.sonraki(yukle(self.kok), zorla=True)
         self.assertNotEqual(self.harita().madde(ID).kutu, "?")
+
+
+class SahteModel:
+    """Katman 2 taklidi: istemleri toplar, verilen cevabı ve token sayısını döner."""
+
+    def __init__(self, cevap: str = "2", token: int = 37) -> None:
+        self.cevap, self.token, self.istemler, self.modeller = cevap, token, [], []  # type: ignore[var-annotated]
+
+    def __call__(self, ayar: Ayar, istem: str, mdl: str) -> tuple[str, int]:
+        self.istemler.append(istem)
+        self.modeller.append(mdl)
+        return self.cevap, self.token
+
+
+class VekilKatmanTesti(_Ev, KasaTesti):
+    """MOT-BEY-13b: sıfır token önce, önerisiz soru ucuz modele, kritik soru modelsiz kişiye; token olaya yazılır."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.ev_kur()
+        vekil.ac()
+        yama = mock.patch.dict(os.environ, {"YH_VEKIL_MODEL": ""})
+        yama.start()
+        self.addCleanup(yama.stop)
+
+    def olaylar(self, tur: str) -> list[dict[str, Any]]:
+        return [o for o in olay.oku(self.ayar.durum_dizini) if o.get("tur") == tur or o.get("olay") == tur]
+
+    def test_oneri_varken_model_cagrilmaz(self) -> None:
+        soru_koy(self.ayar, "Liste kaç gün tutulsun?")
+        sahte = SahteModel()
+        s = vekil.gecis(self.ayar, model=sahte)
+        self.assertEqual((len(s["cevaplanan"]), s["model"], s["token"]), (1, 0, 0))
+        self.assertEqual(sahte.istemler, [])
+
+    def test_onerisiz_soru_ucuz_modele_gider_token_olaya_yazilir(self) -> None:
+        soru_koy(self.ayar, "Liste kaç gün tutulsun?", oneri="")
+        sahte = SahteModel("2", 37)
+        s = vekil.gecis(self.ayar, model=sahte)
+        self.assertEqual((s["model"], s["token"]), (1, 37), s)
+        self.assertIn("30 gün", s["cevaplanan"][0][1])
+        self.assertEqual(sahte.modeller, [vekil.MODEL])
+        istem = sahte.istemler[0]
+        for parca in ("Proje amacı:", "Soru: Liste kaç gün tutulsun?", "1) 7 gün", "2) 30 gün"):
+            self.assertIn(parca, istem)
+        self.assertNotIn(str(self.kok), istem, "istem dosya / yol taşımaz")
+        k = bilgi.kararlar_bul(self.ayar, str(self.harita().madde(ID).deger("karar")))
+        self.assertEqual((k.kaynak, k.cevap), ("vekil", "30 gün"))
+        self.assertIn("ucuz model", k.yol.read_text(encoding="utf-8"), "karar gerekçesi katmanı söyler")
+        g = self.olaylar("vekil_gecis")
+        self.assertTrue(g, "geçiş olayı yazıldı")
+        self.assertEqual((g[-1]["model"], g[-1]["token"], g[-1]["cevaplanan"]), (1, 37, 1))
+
+    def test_model_secemezse_kisiye_kalir_yeniden_sorulmaz(self) -> None:
+        soru_koy(self.ayar, "Liste kaç gün tutulsun?", oneri="")
+        sahte = SahteModel("0", 20)
+        s = vekil.gecis(self.ayar, model=sahte)
+        self.assertEqual(s["cevaplanan"], [])
+        self.assertIn("model seçemedi", dict(s["kalan"])["UI-AJN-2b"])
+        s = vekil.gecis(self.ayar, model=sahte)
+        self.assertEqual((len(sahte.istemler), s["token"]), (1, 0), "aynı soru önbellekten: ikinci geçiş 0 token")
+        self.assertEqual(self.harita().madde(ID).kutu, "?")
+        self.assertEqual(self.olaylar("vekil_gecis")[-1]["token"], 20, "boş ikinci geçiş olay yazmaz")
+
+    def test_kritik_soruda_model_hic_cagrilmaz(self) -> None:
+        soru_koy(self.ayar, "Eski kayıtlar kalıcı olarak silinsin mi?", ("Evet", "Hayır"), oneri="")
+        sahte = SahteModel("1")
+        s = vekil.gecis(self.ayar, model=sahte)
+        self.assertEqual((s["cevaplanan"], sahte.istemler), ([], []))
+        self.assertIn("kritik", dict(s["kalan"])["UI-AJN-2b"])
+
+    def test_kisinin_onceki_karari_sifir_token(self) -> None:
+        bilgi.karar_yaz(self.ayar, "Liste kaç gün tutulsun?", "30 gün", "proje", "", "", "kisi", ["7 gün", "30 gün"], "")
+        soru_koy(self.ayar, "Liste kaç gün tutulsun?", oneri="")
+        sahte = SahteModel("1")
+        s = vekil.gecis(self.ayar, model=sahte)
+        self.assertEqual((s["model"], sahte.istemler), (0, []))
+        self.assertIn("30 gün", s["cevaplanan"][0][1])
+        self.assertEqual(self.olaylar("vekil_karari")[-1]["katman"], "onceki_karar")
+
+    def test_model_kapaliyken_onerisiz_kisiye_kalir(self) -> None:
+        soru_koy(self.ayar, "Liste kaç gün tutulsun?", oneri="")
+        sahte = SahteModel()
+        for ortam in ({"YH_VEKIL_MODEL": "0"}, {}):
+            with self.subTest(ortam=ortam), mock.patch.dict(os.environ, ortam):
+                model = sahte if ortam else None
+                s = vekil.gecis(self.ayar, model=model)
+                self.assertEqual(dict(s["kalan"])["UI-AJN-2b"], "öneri yok")
+        self.assertEqual(sahte.istemler, [])
+
+    def test_surucu_gecisi_model_katmanini_kullanir(self) -> None:
+        soru_koy(self.ayar, "Liste kaç gün tutulsun?", oneri="")
+        sahte = SahteModel("1", 11)
+        with mock.patch.object(vekil, "claude_sor", sahte):
+            kos.sonraki(yukle(self.kok), zorla=True)
+        self.assertEqual(len(sahte.istemler), 1)
+        self.assertNotEqual(self.harita().madde(ID).kutu, "?")
+
+    def test_gecis_basina_cagri_siniri(self) -> None:
+        sahte = SahteModel("0")
+        g = vekil._Gecis(self.ayar, sahte)
+        for i in range(vekil.EN_COK_MODEL + 2):
+            g.sec(f"Soru {i}?", ["a", "b"])
+        self.assertEqual(len(sahte.istemler), vekil.EN_COK_MODEL)
+
+    def test_ayikla_ve_claude_cagrisi(self) -> None:
+        self.assertEqual(vekil.ayikla("2", ["a", "b"]), "b")
+        self.assertEqual(vekil.ayikla("Seçim: 1.", ["a", "b"]), "a")
+        for bos in ("0", "3", "", "yok"):
+            self.assertEqual(vekil.ayikla(bos, ["a", "b"]), "")
+        cikti = json.dumps({"result": "1", "usage": {"input_tokens": 120, "output_tokens": 2, "cache_read_input_tokens": 8}})
+        with mock.patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0, cikti, "")) as r:
+            self.assertEqual(vekil.claude_sor(self.ayar, "istem", "haiku"), ("1", 130))
+        komut = r.call_args.args[0]
+        self.assertIn("haiku", komut)
+        self.assertEqual(komut[komut.index("--tools") + 1], "", "araçsız: dosya okunmaz")
+        self.assertEqual(komut[komut.index("--effort") + 1], "low")
+        with mock.patch.object(subprocess, "run", side_effect=OSError("claude yok")):
+            self.assertEqual(vekil.claude_sor(self.ayar, "istem", "haiku"), ("", 0))
 
 
 class EkipVekilTesti(_Ev, EkipKurulum):

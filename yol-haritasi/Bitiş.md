@@ -1,7 +1,7 @@
 # Bitiş
 
-Bugünden son kilometre taşına kalan alanlar. Olası ~1 hafta (en iyi ~7 gün, kötü ~2 hafta).
-Güven: orta (9 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Bugünden son kilometre taşına kalan alanlar. Olası ~6 gün (en iyi ~4 gün, kötü ~1 hafta).
+Güven: orta (49 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - ~~FAZ 0 Keşif ve ana plan~~: 30 / 30 madde · bitti (sıra 1, sıralı)
@@ -26,9 +26,9 @@ gantt
   section FAZ 4 Ortak beyin ve beceriler
   FAZ 4 Ortak beyin ve beceriler :a4, after a0 a1 a2 a3, 1d
   section FAZ 5 Bilgi indeksi ve token
-  FAZ 5 Bilgi indeksi ve token :a5, after a0 a1 a2 a3, 2d
+  FAZ 5 Bilgi indeksi ve token :a5, after a0 a1 a2 a3, 1d
   section FAZ 6 C diski ve fiziksel düzen
-  FAZ 6 C diski ve fiziksel düzen :a6, after a0 a1 a2 a3, 2d
+  FAZ 6 C diski ve fiziksel düzen :a6, after a0 a1 a2 a3, 1d
   section FAZ 8 VAREZ tam entegrasyon
   FAZ 8 VAREZ tam entegrasyon :a7, after a0 a1 a2 a3, 1d
   section FAZ 9 Ortak doğrulama ve teslim
@@ -38,9 +38,8 @@ gantt
   section v1.0 Açık sürüm
   Herkese açık sürüm :a10, 2026-12-08, 1d
   section Kilometre taşı yok
-  Beyin ve devir (3. parça) :a11, 2026-12-08, 1d
-  Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a12, after a1, 1d
-  Plan yürütücü (23. parça) :a13, 2026-12-08, 1d
-  Plan yürütücü (25. parça) :a14, 2026-12-08, 1d
-  Sorgu (4. parça) :a15, 2026-12-08, 1d
+  Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a11, after a1, 1d
+  Plan yürütücü (23. parça) :a12, 2026-12-08, 1d
+  Plan yürütücü (25. parça) :a13, 2026-12-08, 1d
+  Sorgu (4. parça) :a14, 2026-12-08, 1d
 ```
