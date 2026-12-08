@@ -3864,7 +3864,9 @@ def ekip_bekler_mi(ayar: Ayar, p: str) -> bool:
 
 def ekip_bekle(ayar: Ayar, p: str, uyku: Callable[[float], None]) -> None:
     """Ana makinede `[ekip] oto_al` açıksa önce bekleyen ekip dalları alınır (sınama + birleşim + push); bir dal
-    birleştiyse uyunmaz, zincir hemen yeniden seçilir."""
+    birleştiyse ya da uzak ana dal alındıysa (`bosta_esitle`) uyunmaz, zincir hemen yeniden seçilir. Canlı kayıt bu
+    bekleyişin nedenini taşır: laptop 2026-12-08'de burada bekliyordu, ana dalı hiç almadı, durum satırı da eski
+    "1 soru bekliyor" nedenini gösterdi."""
     from . import ekip_kos, olay
 
     try:
@@ -3873,11 +3875,13 @@ def ekip_bekle(ayar: Ayar, p: str, uyku: Callable[[float], None]) -> None:
         alinan = [f"ekip oto al hatası: {type(e).__name__}: {e}"[:200]]
     if alinan:
         olay.yaz(ayar.durum_dizini, "kos_ekip_oto_al", satirlar=alinan[:10])
-    if any("birleşti" in s for s in alinan):
+    if any("birleşti" in s for s in alinan) or ekip_kos.bosta_esitle(ayar):
         return
     olay.yaz(ayar.durum_dizini, "kos_ekip_bekle", neden=p[:200], sn=EKIP_BEKLE_SN)
-    if _surucu_mu(ayar):  # bekleyen sürücü takılmış sayılmasın
-        _canli_kaydet(ayar, canli_oku(ayar), time.time())
+    if _surucu_mu(ayar):  # bekleyen sürücü takılmış sayılmasın; panel / durum güncel nedeni görsün
+        v = canli_oku(ayar)
+        v["bekliyor"] = (p[4:].strip() if p.startswith("DUR ") else p)[:200]
+        _canli_kaydet(ayar, v, time.time())
     uyku(EKIP_BEKLE_SN)
 
 
