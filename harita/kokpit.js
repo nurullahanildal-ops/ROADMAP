@@ -1214,6 +1214,29 @@ function grafikVurgula(cy) {
   cy.nodes().not(".kume").forEach(function (n) { if (!acik[n.id()]) n.addClass("soluk"); });
   cy.edges().forEach(function (k) { if (!acik[k.source().id()] || !acik[k.target().id()]) k.addClass("soluk"); });
 }
+// Çizim kütüphanesi sayfada yoksa (eklenti güncellendi, pencere yeniden yüklenmedi: eski eklenti süreci cytoscape
+// betiğini eklemez) dockview betiğinin yanındaki cytoscape.min.js aynı nonce ile bir kez yüklenir; bekleyenler yüklenince
+// çağrılır. Dockview betiği olmayan sayfada (tarayıcı, sınama) bir şey yapılmaz. Döner: yükleme başladı / sürüyor mu.
+var GRAF_YUKLE = /** @type {Array<function(): void> | null} */ (null);
+function grafKutuphaneYukle(sonra) {
+  if (typeof document === "undefined") return false;
+  if (GRAF_YUKLE) { GRAF_YUKLE.push(sonra); return true; }
+  var dock = /** @type {any} */ (document.querySelector('script[src*="dockview-core"]'));
+  var src = dock && dock.getAttribute("src");
+  if (!src) return false;
+  GRAF_YUKLE = [sonra];
+  var s = /** @type {any} */ (document.createElement("script"));
+  var nonce = dock.nonce || dock.getAttribute("nonce");
+  if (nonce) s.nonce = nonce;
+  s.src = String(src).replace(/dockview-core\.min\.js(\?[^#]*)?/, "cytoscape.min.js");
+  s.onload = function () {
+    var bekleyen = GRAF_YUKLE || [];
+    GRAF_YUKLE = [];
+    bekleyen.forEach(function (f) { f(); });
+  };
+  document.head.appendChild(s);
+  return true;
+}
 // Her yeniden çizimden sonra çağrılır; kütüphane yoksa (tarayıcıdaki Harita.html) panel metin hâlinde kalır.
 function grafikUygula(v) {
   GRAF.veri = v;
@@ -1221,7 +1244,11 @@ function grafikUygula(v) {
   if (GRAF.izle) { GRAF.izle.disconnect(); GRAF.izle = null; }
   var el = typeof document !== "undefined" && document.querySelector(".ekograf");
   var g = /** @type {any} */ (typeof window !== "undefined" ? window : {});
-  if (!el || !g.cytoscape) return;
+  if (!el) return;
+  if (!g.cytoscape) {
+    grafKutuphaneYukle(function () { if (g.cytoscape) grafikUygula(GRAF.veri); });
+    return;
+  }
   var ogeler = grafikOgeler(v);
   if (!ogeler.length) { el.innerHTML = '<p class="sade">Bu süzgeçte gösterilecek iş yok.</p>'; return; }
   ogeler.forEach(function (o) { if (o.position && GRAF.yer[o.data.id]) o.position = GRAF.yer[o.data.id]; });
@@ -1882,7 +1909,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { islerPanel: islerPanel, depolarPanel: depolarPanel, bilgiPanel: bilgiPanel, araclarPanel: araclarPanel, modellerPanel: modellerPanel, ayarlarPanel: ayarlarPanel, grafikPanel: grafikPanel, grafikOgeler: grafikOgeler, grafikBaglar: grafikBaglar, grafikSec: grafikSec, grafikAg: grafikAg, grafikUygula: grafikUygula, genelPanel: genelPanel, projelerPanel: projelerPanel, projeSecYap: projeSecYap, vsBag: vsBag, makinelerPanel: makinelerPanel, uzakDugme: uzakDugme, gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, SEKMELER: SEKMELER, panelSekme: panelSekme, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc, dosyaBagla: dosyaBagla, dosyaAc: dosyaAc, kosuSonu: kosuSonu, maddeHtml: maddeHtml, hatAdi: hatAdi };
+if (typeof module !== "undefined") module.exports = { islerPanel: islerPanel, depolarPanel: depolarPanel, bilgiPanel: bilgiPanel, araclarPanel: araclarPanel, modellerPanel: modellerPanel, ayarlarPanel: ayarlarPanel, grafikPanel: grafikPanel, grafikOgeler: grafikOgeler, grafikBaglar: grafikBaglar, grafikSec: grafikSec, grafikAg: grafikAg, grafikUygula: grafikUygula, grafKutuphaneYukle: grafKutuphaneYukle, genelPanel: genelPanel, projelerPanel: projelerPanel, projeSecYap: projeSecYap, vsBag: vsBag, makinelerPanel: makinelerPanel, uzakDugme: uzakDugme, gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, SEKMELER: SEKMELER, panelSekme: panelSekme, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc, dosyaBagla: dosyaBagla, dosyaAc: dosyaAc, kosuSonu: kosuSonu, maddeHtml: maddeHtml, hatAdi: hatAdi };
 if (typeof window !== "undefined") {
   // Sayfa betikleri bu adları window üzerinden çağırır; w: tipli olmayan window (yeni genel ad açılmaz).
   (function (w) {

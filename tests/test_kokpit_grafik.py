@@ -78,3 +78,31 @@ class EkosistemGrafigi(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(shutil.which("node"), "node yok")
+class GrafikKutuphaneYukleme(unittest.TestCase):
+    """Eski eklenti süreci cytoscape eklemeyince panel kütüphaneyi dockview betiğinin yanından aynı nonce ile yükler."""
+
+    def calistir(self, dock_var: bool) -> dict:
+        dock = "({nonce:'N1',getAttribute:(a)=>a==='src'?'https://w/media/vendor/dockview-core.min.js?v=12':null})"
+        kod = (
+            "const eklenen=[];let cagri=0;"
+            "global.document={querySelector:()=>" + (dock if dock_var else "null")
+            + ",addEventListener:()=>0,createElement:()=>({}),head:{appendChild:(s)=>eklenen.push(s)}};"
+            f"const k=require({json.dumps(str(KOKPIT))});"
+            "const r1=k.grafKutuphaneYukle(()=>cagri++);const r2=k.grafKutuphaneYukle(()=>cagri++);"
+            "if(eklenen[0])eklenen[0].onload();"
+            "process.stdout.write(JSON.stringify({r1,r2,sayi:eklenen.length,s:eklenen[0]||null,cagri}))"
+        )
+        return json.loads(subprocess.run(["node", "-e", kod], capture_output=True, encoding="utf-8", check=True).stdout)
+
+    def test_dockview_yanindan_nonce_ile_bir_kez_yuklenir(self) -> None:
+        r = self.calistir(True)
+        self.assertEqual((r["r1"], r["r2"], r["sayi"], r["cagri"]), (True, True, 1, 2))
+        self.assertEqual(r["s"]["src"], "https://w/media/vendor/cytoscape.min.js")
+        self.assertEqual(r["s"]["nonce"], "N1")
+
+    def test_dockview_yoksa_yuklemez(self) -> None:
+        r = self.calistir(False)
+        self.assertEqual((r["r1"], r["sayi"]), (False, 0))
