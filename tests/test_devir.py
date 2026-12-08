@@ -11,6 +11,7 @@ from tests.canli import gunluk_birlestir, kasa_kopyala
 from tests.ornek import KasaTesti
 from yolharitasi import devir, islem, olay, onaytur, suzgec, taban, zincir
 from yolharitasi.ayar import yukle
+from yolharitasi.bilgi import karar_yaz
 from yolharitasi.dosya import gecici_sil
 
 KOK = Path(__file__).resolve().parent.parent
@@ -128,6 +129,29 @@ class DevirTesti(KasaTesti):
     def test_eklenen_satiri(self) -> None:
         olay.yaz(self.ayar.durum_dizini, "fikir_yerlesti", fikir="F-0001", maddeler=["UI-AJN-3"])
         self.assertEqual(satir(devir.kart(self.ayar), "Eklenen"), "F-0001 → UI-AJN-3")
+
+    def test_vekil_satiri(self) -> None:
+        """MOT-BEY-14b: vekil kararı devir kartında Vekil satırında görünür; kişi cevabı sonraki ise düşer."""
+        h = self.harita()
+        m = h.madde("be-ses-2")
+        kk = karar_yaz(self.ayar, "hangi yol?", "yol-a", "madde", m.id, "", "vekil")
+        olay.yaz(self.ayar.durum_dizini, "vekil_karari", id=m.id, karar=kk.id)
+        k = devir.kart(self.ayar, yaz=False)
+        vekil_s = satir(k, "Vekil")
+        self.assertIn("BE-SES-2", vekil_s)
+        self.assertIn("yol-a", vekil_s)
+
+    def test_vekil_satiri_kisinin_cevabi_gecer(self) -> None:
+        """MOT-BEY-14b: kişi sonradan cevap verirse vekil kararı Vekil satırından düşer."""
+        h = self.harita()
+        m = h.madde("be-ses-2")
+        kk = karar_yaz(self.ayar, "hangi yol?", "yol-a", "madde", m.id, "", "vekil")
+        olay.yaz(self.ayar.durum_dizini, "vekil_karari", id=m.id, karar=kk.id)
+        # Kişi daha sonra cevap verir
+        kk2 = karar_yaz(self.ayar, "hangi yol?", "yol-b", "madde", m.id, "", "kisi")
+        olay.yaz(self.ayar.durum_dizini, "cevap", id=m.id, karar=kk2.id)
+        k = devir.kart(self.ayar, yaz=False)
+        self.assertEqual(satir(k, "Vekil"), "", "kişi cevabı vekil kararını geçmeli")
 
 
 class GercekOlaylarTesti(unittest.TestCase):

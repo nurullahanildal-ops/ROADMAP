@@ -5,6 +5,7 @@ koşu, yoksa önceki `kos_sur_bitti`'den sonrası (MOT-GOR-4a)."""
 
 from __future__ import annotations
 
+import contextlib
 import re
 from pathlib import Path
 from typing import Any
@@ -170,6 +171,32 @@ def topla(ayar: Ayar, tum: bool = False) -> dict[str, Any]:
     gruplar: dict[str, list[dict[str, Any]]] = {}
     for b in biten.values():
         gruplar.setdefault(b["kilometre_amaci"] or b["alan_amaci"] or b["alan"], []).append(b)
+    # Vekil kararları (MOT-BEY-14b): oturumda vekil tarafından verilen, kişi tarafından değiştirilmemiş kararlar
+    son_vekil_i: dict[str, int] = {}
+    for i, k in enumerate(kayit):
+        if k.get("olay") == "vekil_karari" and k.get("id"):
+            son_vekil_i[str(k["id"])] = i
+    gecersiz_vekil: set[str] = set()
+    for i, k in enumerate(kayit):
+        if k.get("olay") == "cevap" and k.get("id"):
+            mid = str(k["id"])
+            if mid in son_vekil_i and i > son_vekil_i[mid]:
+                gecersiz_vekil.add(mid)
+    vekil_kararlari: list[dict[str, Any]] = []
+    for k in kayit:
+        if k.get("olay") != "vekil_karari":
+            continue
+        mid = str(k.get("id") or "")
+        if mid in gecersiz_vekil:
+            continue
+        mk = madde(k.get("id"))
+        kod = mk.kod if mk else (mid or "proje")
+        karar_id = str(k.get("karar", ""))
+        cevap_metni = ""
+        if karar_id:
+            with contextlib.suppress(YhHata):
+                cevap_metni = kararlar_bul(ayar, karar_id).cevap
+        vekil_kararlari.append({"madde": kod, "karar": karar_id, "cevap": cevap_metni})
     return {
         "tum": tum,
         "olay_sayisi": len(kayit),
@@ -183,6 +210,7 @@ def topla(ayar: Ayar, tum: bool = False) -> dict[str, Any]:
         "bayrakli": bayrakli_maddeler,
         "dis_eylemler": dis_eylemler(ayar, h, kayit),
         "ilerleme": sayim,
+        "vekil_kararlari": vekil_kararlari,
     }
 
 
@@ -197,6 +225,12 @@ def metin(v: dict[str, Any]) -> str:
         st.append("")
     if not v["amaca_gore"]:
         st += ["Biten madde yok.", ""]
+    if v.get("vekil_kararlari"):
+        st.append("## Senin yerine verdiğim kararlar")
+        for vk in v["vekil_kararlari"]:
+            cevap = vk.get("cevap") or vk["karar"]
+            st.append(f"- {vk['madde']}: {cevap}")
+        st.append("")
     if v.get("dis_eylemler"):
         st.append("## Dış eylemler (izin verilen)")
         for e in v["dis_eylemler"]:

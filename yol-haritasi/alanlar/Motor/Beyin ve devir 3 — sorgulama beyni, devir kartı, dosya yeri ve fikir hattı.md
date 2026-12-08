@@ -55,7 +55,7 @@ kod: MOT-BEY
     - dosyalar:: motor/yolharitasi/vekil.py, motor/yolharitasi/surucu.py, motor/yolharitasi/kos.py, tests/test_vekil.py
     - efor:: sonnet-medium
     - oncelik:: P3
-- [ ] **14** Claude tarafı ve görünürlük [id:: mot-bey-14] [dependsOn:: mot-bey-12] ^mot-bey-14
+- [x] **14** Claude tarafı ve görünürlük [id:: mot-bey-14] [dependsOn:: mot-bey-12] ^mot-bey-14
   - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
   - efor:: sonnet-medium
   - [x] **14a** Skill, ajan ve küresel kural [id:: mot-bey-14a] ^mot-bey-14a
@@ -65,11 +65,12 @@ kod: MOT-BEY
     - oncelik:: P3
     - bulunan:: 0/2
     - kanit:: test 426/426 · dosya: tests/test_vekil_skill.py · ruff temiz
-  - [ ] **14b** Senin yerine verdiğim kararlar [id:: mot-bey-14b] [dependsOn:: mot-bey-14a] ^mot-bey-14b
+  - [x] **14b** Senin yerine verdiğim kararlar [id:: mot-bey-14b] [dependsOn:: mot-bey-14a] ^mot-bey-14b
     - kaynak:: [[F-0084 Vekil sorular kişi yerine cevaplanır]]
     - dosyalar:: motor/yolharitasi/devir.py, motor/yolharitasi/yapilanlar.py, tests/test_devir.py
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 34/34 · dosya: motor/yolharitasi/devir.py · ruff temiz · mypy temiz
 - [ ] **15** Vekil kararını çağıranlar doğru anlatsın ve uygulasın [id:: mot-bey-15] ^mot-bey-15
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/hat.py,motor/yolharitasi/hat_plan.py,tests/test_hat_vekil.py

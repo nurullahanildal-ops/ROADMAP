@@ -8,6 +8,7 @@ from unittest import mock
 
 from tests.ornek import KasaTesti
 from yolharitasi import olay, yapilanlar
+from yolharitasi.bilgi import karar_yaz
 from yolharitasi.cli import main
 
 
@@ -54,6 +55,34 @@ class YapilanlarTesti(KasaTesti):
         )
         eski = o("a", "kos_sur_bitti", "b", "kos_kaydet", "kos_kaydet", "bitti")
         self.assertEqual(ad(eski), ["kos_kaydet", "kos_kaydet", "bitti"])
+
+    def test_vekil_kararlari(self) -> None:
+        """MOT-BEY-14b: vekil kararı topla()'ya girer ve metin()'de 'Senin yerine' bölümünde görünür."""
+        d = self.ayar.durum_dizini
+        h = self.harita()
+        m = h.madde("be-ses-2")
+        kk = karar_yaz(self.ayar, "hangi yol?", "yol-a", "madde", m.id, "", "vekil")
+        olay.yaz(d, "vekil_karari", id=m.id, karar=kk.id)
+        v = yapilanlar.topla(self.ayar)
+        self.assertEqual(len(v["vekil_kararlari"]), 1)
+        self.assertEqual(v["vekil_kararlari"][0]["madde"], "BE-SES-2")
+        self.assertEqual(v["vekil_kararlari"][0]["cevap"], "yol-a")
+        met = yapilanlar.metin(v)
+        self.assertIn("Senin yerine verdiğim kararlar", met)
+        self.assertIn("BE-SES-2", met)
+        self.assertIn("yol-a", met)
+
+    def test_vekil_karari_kisinin_cevabi_gecer(self) -> None:
+        """MOT-BEY-14b: kişi sonradan cevap verirse vekil kararı listeden düşer."""
+        d = self.ayar.durum_dizini
+        h = self.harita()
+        m = h.madde("be-ses-2")
+        kk = karar_yaz(self.ayar, "hangi yol?", "yol-a", "madde", m.id, "", "vekil")
+        olay.yaz(d, "vekil_karari", id=m.id, karar=kk.id)
+        kk2 = karar_yaz(self.ayar, "hangi yol?", "yol-b", "madde", m.id, "", "kisi")
+        olay.yaz(d, "cevap", id=m.id, karar=kk2.id)
+        v = yapilanlar.topla(self.ayar)
+        self.assertEqual(v["vekil_kararlari"], [], "kişi cevabı vekil kararını geçmeli")
 
     def test_sur_basla_olayi(self) -> None:
         from yolharitasi import kos
