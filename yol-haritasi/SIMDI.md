@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %93 (1149 / 1230 yaprak) · güncellendi 2026-12-09T21:39:24+03:00
+yol-haritasi · %93 (1149 / 1230 yaprak) · güncellendi 2026-12-09T21:39:55+03:00
 
 ▶ **[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1b-3|EKO-CKR-1b-3]]** Proje kaydı komutu (yh eko proje) · sırada
   Ekosistem › FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça) › 1 › 1b › 1b-3
@@ -17,7 +17,7 @@ yol-haritasi · %93 (1149 / 1230 yaprak) · güncellendi 2026-12-09T21:39:24+03:
 7. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-8a|EKO-DSK-8a]] Kalıntı taraması
 8. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-8|EKO-CKR-8]] Çözüm: Skill önerisi: «eko-ckr» iş türü tekrarlıyor
 9. [[Plan yürütücü 29 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-140|MOT-KOS-140]] Elle yh bitti commit'i de sınama kuyruğuna girsin
-10. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-9|EKO-CKR-9]] Sorgu düzeltmesi: Ayarlar görünümündeki 'Koşunun aldığı dallar' satırı yalnız global `[kos] yalniz
+10. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138b|MOT-KOS-138b]] L0–L3 seviyeleri
 
 ## Açık sorunlar
 
