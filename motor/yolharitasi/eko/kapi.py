@@ -6,7 +6,8 @@
 - push / pull: bir makine ebeveynsiz bir sınama commit'ini `refs/yh/kapi/…` ref'ine iter, öteki çeker; SHA eşit olmalı.
   Dallara ve çalışma ağacına dokunulmaz; sınama ref'i iş bitince silinir.
 - `origin/main`: iki makine de çeker, SHA eşit olmalı.
-- görev ağacı: iki makinenin HEAD'indeki `yol-haritasi/alanlar` ağacı eşit olmalı.
+- görev ağacı: iki makinenin `origin/main`indeki `yol-haritasi/alanlar` ağacı eşit olmalı; 15 dakikadan eski ortak
+  commit'in gerisindeki makine kalır (canlı koşunun taze commit'i henüz çekilmemiş olabilir).
 
 `sahiplik_ve_merge` (3b):
 
@@ -14,8 +15,8 @@
   ister; tam biri alır, öteki reddedilir.
 - paralel: iki makine aynı anda farklı ref'leri alır; ikisi de başarır.
 - çakışmalı merge: iki makine aynı notu farklı yazar (dosyasız çakışma üretmenin yolu `git notes`); masaüstü geçici bir
-  iş ağacında ekibin birleştirmesini (`ekip_kos._birlestir`) koşar. Birleştirme geri alınmalı, ana ağaç, HEAD ve
-  `origin/main` değişmemeli.
+  iş ağacında ekibin birleştirmesini (`ekip_kos._birlestir`) koşar. Birleştirme geri alınmalı; ana ağaçta birleşme izi
+  kalmamalı, HEAD ve `origin/main` yalnız ileri gidebilir (canlı koşu araya commit atar) ve sınama notlarını içeremez.
 
 `kapi_raporu` (3c, `yh eko kapi <makine>`): dokuz maddeyi sırayla yürütür; `rapor_metni` kanıt dosyasının gövdesi.
 """
@@ -26,6 +27,7 @@ import re
 import secrets
 import subprocess
 import tempfile
+import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -42,6 +44,7 @@ Git = Callable[..., tuple[int, str, str]]
 ONEK = "refs/yh/kapi/"
 GOREV_AGACI = "yol-haritasi/alanlar"
 ZAMAN = 60
+TAZE_SN = 900  # bundan genç ortak commit'in gerisinde olmak "geride" sayılmaz
 # Uzak kabuk cmd ya da PowerShell olabilir: kaçış isteyen karakter taşıyan argüman gönderilmez. `@` sözcük içinde
 # (git@gitea:… push adresi) iki kabukta da düz yazıdır; `+` refspec ve --force-with-lease için.
 _GUVENLI = re.compile(r"[A-Za-z0-9._/:=+-][A-Za-z0-9._/:=+@-]*")
@@ -60,6 +63,13 @@ def yerel_git(kok: Path) -> Git:
     return calistir
 
 
+def uzak_arguman_dogrula(argv: tuple[str, ...]) -> None:
+    """Uzak kabuğa gidecek git argümanlarının süzgeci; testteki sahte makine de bunu çağırır, kopyalamaz."""
+    for a in argv:
+        if not _GUVENLI.fullmatch(a):
+            raise YhHata(f"uzak git argümanı güvenli değil: {a}")
+
+
 def ssh_git(hedef: str, klon: str) -> Git:
     """`hedef` makinesindeki `klon` deposunda git çalıştırır."""
     hedef_dogrula(hedef)
@@ -67,9 +77,7 @@ def ssh_git(hedef: str, klon: str) -> Git:
         raise YhHata(f"klon yolunda tırnak olamaz: {klon}")
 
     def calistir(*argv: str) -> tuple[int, str, str]:
-        for a in argv:
-            if not _GUVENLI.fullmatch(a):
-                raise YhHata(f"uzak git argümanı güvenli değil: {a}")
+        uzak_arguman_dogrula(argv)
         komut = f'git -C "{klon}" ' + " ".join(argv)
         try:
             c = subprocess.run(
@@ -134,13 +142,15 @@ def iki_yonlu_git(masaustu: Git, laptop: Git, iz: str = "") -> list[Kontrol]:
 
 def _gorev_agaci(a: Git, b: Git, adlar: tuple[str, str]) -> Kontrol:
     """Ortak dalın görev ağacı iki makinede aynı ve iki makine de onun gerisinde değil. HEAD ağacı karşılaştırılmaz:
-    laptop kendi iş dalında (yarım iş, önde commit) çalışırken de aynı ağaca bağlıdır; geride kalan makine kalır."""
+    laptop kendi iş dalında (yarım iş, önde commit) çalışırken de aynı ağaca bağlıdır; `TAZE_SN`den eski ortak
+    commit'i almamış makine kalır."""
     ad = "görev ağacı aynı"
     try:
         agaclar, geride = [], []
+        sinir = int(time.time()) - TAZE_SN
         for m, git in zip(adlar, (a, b), strict=True):
             agaclar.append(_iste(git, "rev-parse", f"origin/main:{GOREV_AGACI}"))
-            if git("merge-base", "--is-ancestor", "origin/main", "HEAD")[0] != 0:
+            if _iste(git, "rev-list", "--count", f"--min-age={sinir}", "HEAD..origin/main") != "0":
                 geride.append(m)
     except YhHata as e:
         return Kontrol(ad, False, str(e))
@@ -210,6 +220,46 @@ def _ana_hal(git: Git) -> tuple[str, str, str]:
     )
 
 
+_CAKISAN = {"DD", "AU", "UD", "UA", "DU", "AA", "UU"}
+
+
+def _ana_iz(git: Git) -> tuple[str, str, str]:
+    """Ana ağacın birleştirmeye duyarlı hali: HEAD, birleşmemiş dosyalar + MERGE_HEAD, origin/main.
+
+    Commit'siz düz değişiklik kıyaslanmaz: koşu sırasında öteki yh süreçleri (bekçi, dinle) harita dosyalarını yazar,
+    bu birleştirmenin bozması değildir (EKO-KTL-8).
+    """
+    durum = _iste(git, "status", "--porcelain", "--untracked-files=no").splitlines()
+    cakisan = [s for s in durum if s[:2] in _CAKISAN]
+    kod, _, _ = git("rev-parse", "-q", "--verify", "MERGE_HEAD")
+    if kod == 0:
+        cakisan.append("MERGE_HEAD")
+    return _iste(git, "rev-parse", "HEAD"), " | ".join(cakisan), _uzaktaki(git, "refs/heads/main")
+
+
+def _atasi(git: Git, eski: str, yeni: str) -> bool:
+    return git("merge-base", "--is-ancestor", eski, yeni)[0] == 0
+
+
+def _gecis(eski: str, yeni: str) -> str:
+    return f"{eski[:8] or 'yok'} → {yeni[:8] or 'yok'}"
+
+
+def _bozulan(git: Git, once: tuple[str, str, str], sonra: tuple[str, str, str], taban: str) -> list[str]:
+    """Sınamanın ana ağaçta bozduğu şeyler. HEAD ve origin/main'in ileri gitmesi bozulma değildir."""
+    neler = []
+    if sonra[1] and sonra[1] != once[1]:
+        neler.append(f"ana ağaçta birleşme izi kaldı: {sonra[1]}")
+    if sonra[2] != once[2]:
+        _iste(git, "fetch", "origin", "refs/heads/main")  # yeni ucu başka makine itmiş olabilir
+    for ad, eski, yeni in (("HEAD", once[0], sonra[0]), ("origin/main", once[2], sonra[2])):
+        if not _atasi(git, eski, yeni):
+            neler.append(f"{ad} geri sarıldı ya da ayrıştı ({_gecis(eski, yeni)})")
+        elif _atasi(git, taban, yeni):
+            neler.append(f"sınama notu {ad} içine girdi ({_gecis(eski, yeni)})")
+    return neler
+
+
 def _cakisma(masaustu: Git, laptop: Git, kok: Path, iz: str) -> Kontrol:
     ad = "çakışmalı merge ana ağacı bozmaz"
     ref = f"refs/notes/yh-kapi/{iz}"
@@ -219,12 +269,13 @@ def _cakisma(masaustu: Git, laptop: Git, kok: Path, iz: str) -> Kontrol:
         _iste(git, "notes", f"--ref={ref}", "add", "-f", "-m", ileti, hedef)
 
     try:
-        once = _ana_hal(masaustu)
+        once = _ana_iz(masaustu)
         hedef = once[0]
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as gecici:
             agac = Path(gecici) / "agac"
             try:
                 yaz(masaustu, "taban")
+                taban = _iste(masaustu, "rev-parse", ref)
                 _iste(masaustu, "push", "origin", f"{ref}:{ref}")
                 _iste(laptop, "fetch", "origin", f"+{ref}:{ref}")
                 yaz(laptop, "laptop")
@@ -238,23 +289,28 @@ def _cakisma(masaustu: Git, laptop: Git, kok: Path, iz: str) -> Kontrol:
                     birlesme = ""
                 except YhHata as e:
                     birlesme = str(e)
-                temiz = _ana_hal(yerel_git(agac))[:2] == (bizim, "")
+                uc, kirli, _ = _ana_hal(yerel_git(agac))
             finally:
                 masaustu("worktree", "remove", "--force", str(agac))
                 masaustu("push", "origin", f":{ref}")
                 masaustu("push", "origin", f":{karsi}")
                 for git, r in ((masaustu, ref), (masaustu, karsi), (laptop, ref)):
                     git("update-ref", "-d", r)
-        sonra = _ana_hal(masaustu)
+        sonra = _ana_iz(masaustu)
+        neler = _bozulan(masaustu, once, sonra, taban)
     except YhHata as e:
         return Kontrol(ad, False, str(e))
     if "(çakışma)" not in birlesme or hedef not in birlesme:
         return Kontrol(ad, False, f"beklenen çakışma çıkmadı: {birlesme or 'birleşti'}")
-    if not temiz:
-        return Kontrol(ad, False, "birleştirme geri alınmadı: iş ağacı kirli")
-    if once != sonra:
-        return Kontrol(ad, False, "ana ağaç, HEAD ya da origin/main değişti")
-    return Kontrol(ad, True, f"çakışma geri alındı, HEAD {hedef[:8]} aynı")
+    kalan = [] if uc == bizim else [f"HEAD {_gecis(bizim, uc)}"]
+    if kirli:
+        kalan.append(f"çalışma ağacı: {' | '.join(kirli.splitlines())}")
+    if kalan:
+        return Kontrol(ad, False, f"birleştirme geri alınmadı: {', '.join(kalan)}")
+    if neler:
+        return Kontrol(ad, False, ", ".join(neler))
+    hal = "aynı" if sonra[0] == hedef else f"ileri gitti ({sonra[0][:8]})"
+    return Kontrol(ad, True, f"çakışma geri alındı, HEAD {hedef[:8]} {hal}")
 
 
 def sahiplik_ve_merge(masaustu: Git, laptop: Git, kok: Path, iz: str = "") -> list[Kontrol]:

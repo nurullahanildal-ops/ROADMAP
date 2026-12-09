@@ -5,7 +5,7 @@ kod: MOT-KOS
 ---
 # Plan yürütücü (23. parça)
 
-- [!] **122** Uzak tam takım ölçümü: aynı HEAD'de yerel ve laptop süresi [id:: mot-kos-122] [dependsOn:: mot-kos-119] ^mot-kos-122
+- [x] **122** Uzak tam takım ölçümü: aynı HEAD'de yerel ve laptop süresi [id:: mot-kos-122] [dependsOn:: mot-kos-119] ^mot-kos-122
   - kabul:: MOT-KOS-119 commit'lendikten sonra: makineler.toml'da laptop için python = "py -3.14"; aynı HEAD'de yerel tam takım süresi ile [kos] tam_takim_makine = "laptop" açıkken laptop süresi (kos_tam_takim olayı) yazılır; laptopta ortam kaynaklı düşen test varsa not edilir; uzak daha yavaşsa ayar kapalı kalır. Ağ (ssh, uzak dal) gerekir; origin'e push yok.
   - boyut:: S
   - efor:: sonnet-medium
@@ -14,6 +14,7 @@ kod: MOT-KOS
   - kuyruk:: sonra
   - bulundu:: mot-kos-119
   - sorun:: S-0088
+  - kanit:: ölçüm aynı HEAD 56e92ece, havuzlu tam takım (kos.uzak_havuz): yerel masaüstü 412 sn (3769 test, eşzamanlı Gitea CI yükü altında), laptop 596 sn (3769 test, görev yolu, py 3.14, MOT-KOS-119c). İkisinde de tek düşen test_oto_genislik_77c.test_seri_ile_oto_olcum (yük kararsızlığı, 0f15ba13 ile düzeltildi); laptopa özgü ortam kaynaklı düşen test yok. Uzak daha yavaş: [kos] tam_takim_makine kapalı kalır (.yolharitasi.toml değişmedi)
 - [x] **119a** Uzak makinenin Python komutu ayarı ana dala alınsın [id:: mot-kos-119a] ^mot-kos-119a
   - ust:: mot-kos-119
   - kabul:: Hazır kod e13b795b'den (dal yh/is/MOT-KOS-119; yalnız git show / diff ile okunur) alınır: makineler.toml 'python' alanı, öntanım 'py -3', çift tırnak / satır sonu reddedilir; önce kırmızı test; tests/test_tam_takim_uzak.py yalnız bu ayarın testleriyle başlar ve geçer; ruff ve mypy temiz; push yok.

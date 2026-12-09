@@ -1,0 +1,15 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-KOS
+---
+# Plan yürütücü (28. parça)
+
+- [ ] **135** Ekip dalı sınanırken sürücü canlı aşama yazar; panel takılma sanmaz [id:: mot-kos-135] ^mot-kos-135
+  - kabul:: ekip_bekle → oto_al her dalı sınamadan/birleştirmeden önce kos_canli.json'a aşama yazar (ör. 'ekip dalı sınanıyor: <dal>', başlangıç zamanıyla), bitince kaldırır; paneldeki takılma uyarısı aşama varken çıkmaz, aşama metni kartta görünür; test: sahte calistir uzun sürerken canlı dosyada aşama var, sonra yok
+  - efor:: sonnet-medium
+  - oncelik:: P2
+  - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/ekip_kos.py, tests/test_ekip_kos.py
+  - kaynak:: 2026-12-08 23:30: panel '⚠ Takılmış olabilir: 26 dk sessiz · süreç yaşıyor'; sürücü (pid 21128) oto_al içinde yh/laptop/mot-kos-132 tam takımını sınıyordu (23:21:58'den beri), kos_canli.json son 23:02:49
+  - sade:: Laptop işini sınarken panel yanlışlıkla 'takılmış olabilir' demesin
+  - karar:: K-0577

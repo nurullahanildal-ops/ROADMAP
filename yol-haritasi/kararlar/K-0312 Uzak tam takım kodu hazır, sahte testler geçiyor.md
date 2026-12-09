@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-05
 dugum: mot-kos-119
+uygulandi: 2026-12-09
 ---
 # K-0312 Uzak tam takım kodu hazır, sahte testler geçiyor; kapanış gerçek laptop denemesi istiyor, işçiye ağ yasak. Nasıl ilerlensin?
 

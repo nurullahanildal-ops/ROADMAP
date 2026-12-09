@@ -28,6 +28,16 @@ from yolharitasi.dosya import gecici_sil  # noqa: E402
 
 atexit.register(gecici_sil, os.environ["YH_EV"])
 
+# Git kimliği: testler geliştiricinin genel git ayarını görmez (EKO-KSF-33). CI koşucusunda user.email yok;
+# yerelde genel kimliğe dayanan test yeşil, CI'da commit'te kırmızıydı. useConfigOnly git'in adresi tahmin etmesini de
+# kapatır. Commit atan test kimliği kendisi verir (`-c user.name=…` ya da depoda `git config`).
+_git_ayar = Path(os.environ["YH_EV"]) / "gitconfig"
+_git_ayar.write_text("[user]\n\tuseConfigOnly = true\n", encoding="utf-8")
+os.environ["GIT_CONFIG_GLOBAL"] = str(_git_ayar)
+# Sistem ayarı açık kalır: Git for Windows `core.autocrlf` orada (CI'da da); kapatınca satır sonu davranışı değişir.
+for _ad in ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "EMAIL"):
+    os.environ.pop(_ad, None)
+
 # Çıktı UTF-8: yh ve kur_kullanici.py girişleri stdout'u UTF-8 yapar; testler işlevleri doğrudan çağırınca bu adım
 # atlanıyor ve cp1252 konsolda (GitHub Windows koşucusu) Türkçe print UnicodeEncodeError veriyordu. Önceden hangi
 # testin cli.main çağırdığına göre değişen, sıraya bağlı kırmızı da böylece kalkar.

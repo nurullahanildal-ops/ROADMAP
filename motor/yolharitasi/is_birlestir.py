@@ -31,6 +31,14 @@ def _g(kok: Path, *argv: str) -> tuple[int, str]:
     return r.returncode, (r.stdout if r.returncode == 0 else r.stderr + r.stdout).strip()
 
 
+def yama_esdeger(kok: Path, ana: str, dal: str) -> bool:
+    """EKO-KSF-34: dalın her commit'inin eşi `ana`da mı (`git cherry` yalnız `-`). Ata ilişkisi olmasa da iş ana daldadır.
+    Dal yoksa ya da önde commit'i yoksa False."""
+    rc, c = _g(kok, "cherry", ana, dal)
+    satirlar = c.splitlines()
+    return rc == 0 and bool(satirlar) and all(s.startswith("-") for s in satirlar)
+
+
 def _komutlar(ayar: Ayar, kod: str) -> list[str]:
     from .islem import _yukle
 
