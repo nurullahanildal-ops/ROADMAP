@@ -107,7 +107,7 @@ Amaç: başka biri yh'yi kurup kendi projesinde yol bulabilsin; herkese açık s
     - onay:: kişi 2026-11-27: onay: v0.1 özel yetenek reposu, v1.0 açık sürüm (K-0046)
     - kanit:: dosya: yol-haritasi/kilometre (v0.1 Özel yetenek reposu sıra 1 sıralı; v1.0 Açık sürüm sıra 2 sıralı; K-0046); Yayın alanları 1-4 kilometre v0.1, 1m ve 1n kilometre:: v1.0 (yh ayarla); dosya: motor/yolharitasi/cizim.py bitis_md çubuk = (alan, taş), taş maddeden, sıralı taş faz kapısıyla sonra, taş başına kalan satırı; dosya: tests/test_cizim.py test_bitis_taslara_gore; Bitiş.md v0.1 22/24, v1.0 0/2; test 792/792; ruff ve mypy temiz
     - bulunan:: 1/1
-  - [ ] **1m** Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir) [id:: yay-her-1m] [dependsOn:: yay-her-1a, yay-her-1d, yay-her-1e, yay-her-1f, yay-her-1g, yay-her-1h, yay-her-1i, yay-her-1j, yay-her-1k, yay-her-1l, yay-her-3] ^yay-her-1m
+  - [x] **1m** Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir) [id:: yay-her-1m] [dependsOn:: yay-her-1a, yay-her-1d, yay-her-1e, yay-her-1f, yay-her-1g, yay-her-1h, yay-her-1i, yay-her-1j, yay-her-1k, yay-her-1l, yay-her-3] ^yay-her-1m
     - kabul:: repo açık, About + topics yazılı, ikinci proje bilgisi yok (gizlilik denetimi 0)
     - boyut:: M
     - kisi:: onay
@@ -126,6 +126,7 @@ Amaç: başka biri yh'yi kurup kendi projesinde yol bulabilsin; herkese açık s
     - sorun:: S-0032
     - oturum:: elle
     - oncelik:: P3
+    - kanit:: kişi: 2026-12-09 ana oturumda 'Evet, yayınla' onayı · GitHub nurullahanildal-ops/ROADMAP PUBLIC; About (docs/YAYIN-METNI.md TR metni, 310 karakter) ve 7 topic (claude-code, claude-skill, obsidian, roadmap, project-management, ai-agents, python) gh repo edit ile yazıldı, gh repo view ile doğrulandı · README.md / README.en.md kökte, <repo-url> yer tutucusu yok · yh gizlilik 0 bulgu · tarayıcı yerine gh CLI kullanıldı (aynı sonuç) · dosya: docs/YAYIN-METNI.md
 - [x] **9** Çözüm: test_kur 3 testi alt ajan kabuğunda stdout None ile kırılıyor (PowerShell'de 6/6) [id:: yay-her-9] ^yay-her-9
   - oncelik:: P0
   - sorun:: S-0029
