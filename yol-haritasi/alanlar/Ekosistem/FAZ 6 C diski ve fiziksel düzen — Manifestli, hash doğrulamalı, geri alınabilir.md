@@ -121,3 +121,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
 - [x] **7** Silme güvencesi [id:: eko-dsk-7] ^eko-dsk-7
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
+- [ ] **10** Çözüm: Skill önerisi: «eko-dsk» iş türü tekrarlıyor [id:: eko-dsk-10] ^eko-dsk-10
+  - oncelik:: P2
+  - sorun:: S-0180
+  - karar:: K-0700
