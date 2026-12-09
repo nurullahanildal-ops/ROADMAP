@@ -127,3 +127,26 @@ class KuyrugaEkleTesti(unittest.TestCase):
             ham = json.loads((Path(d) / "sinama_kuyruk.json").read_text(encoding="utf-8"))
             self.assertEqual(ham["a1"]["durum"], "bayat")
             self.assertEqual(ham["b2"]["durum"], "bekliyor")
+
+
+class ElleCommitKuyrukTesti(unittest.TestCase):
+    def test_elle_commit_sha_kuyruga_eklenir(self):
+        from types import SimpleNamespace
+        from unittest import mock
+
+        from yolharitasi import koruma, kos
+
+        ayar = SimpleNamespace(kod_kok=Path("."), durum_dizini=Path("."))
+        m = SimpleNamespace(id="X-1")
+        with (
+            mock.patch.object(koruma, "_git", return_value=(0, "true")),
+            mock.patch.object(koruma, "degisenler", return_value=["a.py"]),
+            mock.patch.object(koruma, "kasa_yollari", return_value=[]),
+            mock.patch.object(koruma, "oto_commit", return_value="abc123"),
+            mock.patch.object(kos, "yazi_kaydi", return_value=["a.py"]),
+            mock.patch("yolharitasi.sira.dosyalar", return_value=[]),
+            mock.patch.object(kos, "sinama_kuyruguna_ekle") as ekle,
+        ):
+            r = koruma.elle_commit(ayar, m)
+        self.assertEqual(r["sha"], "abc123")
+        ekle.assert_called_once_with(ayar, "abc123")
