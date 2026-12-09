@@ -3,12 +3,11 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%99 bitti** (1100 / 1106) · v0.1 %90 · bitiş ~1 gün
+**%99 bitti** (1101 / 1106) · v0.1 %90 · bitiş ~1 gün
 
 **Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %90 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-134|MOT-KOS-134 ekip al KIRIK: düşen testin hata satırları saklansın; test_iki_yuva_ayni_anda_cakisan_beklemede havuzlu takımda kararsız]] · Motor › Plan yürütücü (27. parça) › 134
-**Sıradaki:** 1. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-135|MOT-KOS-135]]
+▶ **Şimdi:** [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-135|MOT-KOS-135 Ekip dalı sınanırken sürücü canlı aşama yazar; panel takılma sanmaz]] · Motor › Plan yürütücü (28. parça) › 135
 **Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (1054 bitti kaydı, 14 gün)
 
 ```mermaid
@@ -255,7 +254,7 @@ flowchart TD
 - ~~[[Plan yürütücü 26 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (26. parça)]]~~
 - ~~[[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (27. parça)]]~~
 - **[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (28. parça)]]**
-  - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-135|135 Ekip dalı sınanırken sürücü canlı aşama yazar; panel takılma sanmaz]] · sıra 1
+  - ▶ **[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-135|135 Ekip dalı sınanırken sürücü canlı aşama yazar; panel takılma sanmaz]]** · sıra 1
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~

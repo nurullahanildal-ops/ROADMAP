@@ -34,6 +34,5 @@ gantt
   section v1.0 Açık sürüm
   Herkese açık sürüm :a8, 2026-12-09, 1d
   section Kilometre taşı yok
-  Plan yürütücü (27. parça) :a9, 2026-12-09, 1d
-  Plan yürütücü (28. parça) :a10, 2026-12-09, 1d
+  Plan yürütücü (28. parça) :a9, 2026-12-09, 1d
 ```
