@@ -77,9 +77,10 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: dosya: tests/test_ekip_al.py · test 32/32 (tests.test_ekip_al + tests.test_altsurec_kodlama); 0 testli elle commit itilmez testi eklendi, ruff ve mypy temiz
-- [ ] **42** Önlem: Etkilenen test seçimi depo çapı bekçi testlerini atlar [id:: eko-ksf-42] ^eko-ksf-42
+- [x] **42** Önlem: Etkilenen test seçimi depo çapı bekçi testlerini atlar [id:: eko-ksf-42] ^eko-ksf-42
   - oncelik:: P1
   - ders:: Etkilenen test seçimi depo çapı bekçi testlerini atlar
   - kaynak:: ders Etkilenen test seçimi depo çapı bekçi testlerini atlar
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: dosya: tests/test_bekci_listesi_eko42.py · test 3/3; listede eksik 3 bekçi testi + yeni test [ekip] her_zaman'a eklendi, ruff ve mypy temiz. Not: test_bekci.test_obur_proje_adi_yok commit'li K-0659 notu yüzünden düşüyor (cadfcad0), bu işten bağımsız
