@@ -120,6 +120,21 @@ def _agac_bilgisi(ayar: Ayar, kod: str, yer: str, ana_dal: str) -> dict[str, str
     return {"agac": agac, "dal": dal, "sha": sha, "taban": taban}
 
 
+CIKTI_SATIR = 20  # ajan özetinde son N dolu çıktı satırı
+
+
+def cikti_satirlari(ham: Any, n: int = CIKTI_SATIR) -> list[str]:
+    """Kayıttaki çıktı (liste ya da metin) → son `n` dolu satır, gizli değerler maskeli. Kayıt yoksa boş liste."""
+    from .gizlilik import gizli_maskele
+
+    if isinstance(ham, str):
+        ham = ham.splitlines()
+    if not isinstance(ham, list):
+        return []
+    satirlar = [gizli_maskele(str(x).rstrip()) for x in ham if str(x).strip()]
+    return [_kisa(x, 300) for x in satirlar[-n:]] if n > 0 else []
+
+
 def _ajan(y: dict[str, Any], s: dict[str, Any] | None, simdi: float, yasiyor: Callable[[int], bool],
           duraklatilan: set[str]) -> dict[str, Any]:
     """Yuva (ya da tek madde + sürücü aracı) kaydından ajan özeti."""
@@ -153,6 +168,7 @@ def _ajan(y: dict[str, Any], s: dict[str, Any] | None, simdi: float, yasiyor: Ca
         "sessiz_sn": int(simdi - son) if son else 0, "pid_yasiyor": pid_var,
         "asama": {"ad": str(asama.get("ad") or ""), "metin": str(asama.get("metin") or "")} if asama else None,
         "test": test_durumu(arac, ayrinti, arac_zaman, arac_bitti, simdi),
+        "cikti": cikti_satirlari(y.get("cikti") or (s or {}).get("cikti")),
         "adimlar": [{"saat": float(a.get("saat") or 0), "arac": str(a.get("arac") or ""),
                      "ayrinti": _kisa(a.get("ayrinti"), 200)} for a in adimlar[-8:]],
     }
@@ -431,6 +447,7 @@ def es(e: dict[str, Any], simdi: float, onbellek_saat: float) -> dict[str, Any]:
         })
     for a in g.get("ajanlar") or []:
         a.setdefault("makine", "")
+        a["cikti"] = cikti_satirlari(a.get("cikti"))  # eşten gelen çıktı yeniden süzülür
     if not acik:
         g["son_bilinen_durum"] = g.get("durum")
         g["durum"] = "cevrimdisi"

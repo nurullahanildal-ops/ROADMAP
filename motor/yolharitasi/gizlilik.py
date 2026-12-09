@@ -423,3 +423,29 @@ def denetle(kok: Path, ek: tuple[str, ...] = ()) -> list[Bulgu]:
             for tur, parca in satir_denetle(satir, terim, ev_adi, kamu, acik):
                 bulgular.append(Bulgu(ad, i, tur, parca))
     return bulgular
+
+
+# --- gizli değer maskesi (EKO-KPT-17a): ekrana çıkan ajan çıktısında anahtar / parola kalmasın ----------------------
+
+GIZLI = "[gizli]"
+_GIZLI_DESENLER: tuple[re.Pattern[str], ...] = (
+    re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?(?:-----END [A-Z ]*PRIVATE KEY-----|\Z)", re.S),
+    re.compile(r"(?i)\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{8,}"),
+    re.compile(r"(?i)(://[^\s/:@]*:)[^\s/@]+(?=@)"),
+    re.compile(r"\b(?:sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"
+               r"|AKIA[0-9A-Z]{16}|xox[abprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{30,})"),
+    re.compile(r"(?i)\b((?:[\w-]*(?:token|secret|password|passwd|parola|sifre|şifre|api[_-]?key|apikey|access[_-]?key)"
+               r"[\w-]*)\s*[=:]\s*)(?:\"[^\"]*\"|'[^']*'|[^\s,;\"']+)"),
+)
+
+
+def gizli_maskele(metin: str) -> str:
+    """Token / anahtar / parola / Bearer / URL parolası / özel anahtar desenlerini `[gizli]` yapar; sıradan metin değişmez."""
+    for i, d in enumerate(_GIZLI_DESENLER):
+        if i == 0 or i == 3:
+            metin = d.sub(GIZLI, metin)
+        elif i == 1:
+            metin = d.sub(lambda m: f"{m.group(1)} {GIZLI}", metin)
+        else:
+            metin = d.sub(lambda m: f"{m.group(1)}{GIZLI}", metin)
+    return metin

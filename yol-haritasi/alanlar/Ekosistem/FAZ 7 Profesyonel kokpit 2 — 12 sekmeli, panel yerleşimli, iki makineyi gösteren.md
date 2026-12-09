@@ -57,13 +57,14 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - soru_makine:: ana
   - karar:: K-0541
   - kanit:: dosya: .yolharitasi.toml · test 1309/1309 (2 atlandı) .yolharitasi/testler/eko-kpt-15.txt + tests.test_eko_json · ölçüm: gerçek katalogdan okuma durumu okundu, 611 ajanlı dosya, listelenen 200/200 diskte var · ruff/mypy temiz · canlı denenmedi (VS Code'da kart gözle bakılmadı)
-- [ ] **17** Canlı koşu panelinde ajanların son terminal çıktısı (gizli değerler maskeli) [id:: eko-kpt-17] ^eko-kpt-17
+- [/] **17** Canlı koşu panelinde ajanların son terminal çıktısı (gizli değerler maskeli) [id:: eko-kpt-17] ^eko-kpt-17
   - kabul:: İki makinede her ajanın son N satırı panelde; token / anahtar / şifre desenleri maskelenir (testli); çıktı yoksa boş, uydurulmaz; Canlı koşu 2.0 sonrası iş
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/operasyon.py, harita/kokpit.js, motor/yolharitasi/gizlilik.py
   - sade:: Panelde her ajanın son ekran çıktısı görünür; şifre, anahtar gibi gizli değerler gizlenir
   - karar:: K-0681
   - oncelik:: P3
+  - bulunan:: 0/1
 - [ ] **18** Her iş için başlangıç SHA ve bitiş SHA takibi [id:: eko-kpt-18] ^eko-kpt-18
   - kabul:: Madde başlarken HEAD, bitince commit SHA kaydedilir ve panelde aralık olarak görünür; bilinmeyen SHA boş kalır, tahmin edilmez; iki makine
   - efor:: sonnet-medium
