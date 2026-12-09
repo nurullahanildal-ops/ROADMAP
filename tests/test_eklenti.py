@@ -299,6 +299,10 @@ class EklentiDosyalariTesti(unittest.TestCase):
             self.assertIn(parca, duz)
         for komut in ("init --ad", "proje ekle <H>", "proje kaydol <proje yolu>"):
             self.assertIn(komut, duz)
+        # EKO-CKR-17: motor hafif kimliği izler (EKO-CKR-15); rehber eski uyarıyı taşımaz
+        self.assertIn("proje klasöründen bayraksız verilen `yh …` komutu bağlı haritayı", duz)
+        self.assertNotIn("henüz kendisi izlemez", duz)
+        self.assertNotIn("bayraksız çalıştırma", duz)
         ayristirici = _ayristirici()
         for argv in (
             ["--kok", "H", "init", "--ad", "a", "--sablon", "yazilim"],

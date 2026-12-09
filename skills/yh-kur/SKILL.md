@@ -73,7 +73,9 @@ kaydetme; geçiş ayrı iştir, kişiye söyle.
       harita = "projeler/<ad>"
       ```
 
-      Motor bu bağlantıyı henüz kendisi izlemez: komutları `yh --kok <H> …` ile ver, proje klasöründen bayraksız çalıştırma.
+      Motor bu bağlantıyı kendisi izler: proje klasöründen bayraksız verilen `yh …` komutu bağlı haritayı (`<H>`) bulur.
+      `harita` yolu çalışan motorun deposuna göre çözülür, yani komut bu deponun `yh.py` dosyasıyla verilir; başka
+      klasörden `yh --kok <H> …` kullan.
    Sonra: içe aktarma → `yh --kok <H> kapsam` boş → `yh --kok <H> anlik kurulum` → `yh --kok <H> uret` →
    `yh --kok <H> devir`. `yh init` `<harita>/hafiza/` (ders klasörü, `00_INDEX.md`) açar ve ayara `[baglayicilar] hafiza`
    yazar; var olan klasöre dokunmaz, var olan ayara yalnız eksik satırı ekler (planın 7. maddesinde bu adım ayrıca yazılır).

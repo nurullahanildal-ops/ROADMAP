@@ -54,7 +54,7 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - bulundu:: eko-ckr-7b
   - oncelik:: P3
   - kanit:: test 862/862 (12 atlandı) tests/test_uzak_harita.py + bağlı takım · ruff/mypy temiz · dosya: motor/yolharitasi/ayar.py · dosya: tests/test_uzak_harita.py
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **16** Yarım hat ayrı kod kökünde çalışır [id:: eko-ckr-16] ^eko-ckr-16
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/yarim.py,motor/yolharitasi/yarim_hepsi.py,skills/yh-kur/SKILL.md,tests/test_uzak_harita.py
@@ -65,16 +65,18 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - oncelik:: P3
   - kanit:: test 1134/1134 (4 atlandı) tests/test_uzak_harita.py + bağlı takım · ruff/mypy temiz · dosya: motor/yolharitasi/yarim.py · dosya: motor/yolharitasi/yarim_hepsi.py · dosya: skills/yh-kur/SKILL.md · dosya: tests/test_uzak_harita.py
   - bulunan:: 0/1
-- [ ] **17** yh-kur skill'i hafif kimlik yönlenmesini anlatır [id:: eko-ckr-17] ^eko-ckr-17
+- [x] **17** yh-kur skill'i hafif kimlik yönlenmesini anlatır [id:: eko-ckr-17] ^eko-ckr-17
   - efor:: sonnet-medium
   - dosyalar:: skills/yh-kur/SKILL.md,tests/test_eklenti.py
   - sade:: kurulum rehberi artık proje klasöründen bayraksız komut verilebildiğini söylesin
   - bulundu:: eko-ckr-15
   - karar:: K-0741
   - oncelik:: P3
+  - kanit:: test 271/271 tests/test_eklenti.py + bağlı takım · ruff/mypy temiz · dosya: skills/yh-kur/SKILL.md · dosya: tests/test_eklenti.py
 - [ ] **18** Yarım hattın kalan adımları ayrı kod kökünde çalışır [id:: eko-ckr-18] ^eko-ckr-18
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/amac.py,motor/yolharitasi/bitis.py,motor/yolharitasi/cli.py,motor/yolharitasi/taban.py,motor/yolharitasi/toplama_uygula.py,motor/yolharitasi/mimari.py,motor/yolharitasi/yapi.py,motor/yolharitasi/guvenlik.py,motor/yolharitasi/bosluk.py,motor/yolharitasi/sorgu_yarim.py,skills/yh-kur/SKILL.md,tests/test_uzak_harita.py
   - sade:: haritası ayrı depodaki projede amaç, taban ve denetim adımları da projenin koduna baksın
   - bulundu:: eko-ckr-16
   - karar:: K-0745
+  - oncelik:: P3
