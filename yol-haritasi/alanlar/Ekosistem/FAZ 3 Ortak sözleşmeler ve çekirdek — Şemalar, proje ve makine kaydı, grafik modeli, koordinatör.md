@@ -77,13 +77,14 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
     - efor:: sonnet-low
     - oncelik:: P1
     - kanit:: test 342/342 (1 atlandı): maddenin 44 test dosyası + yeni tests/test_panel_kayit.py; dosya: harita/kokpit.js panelKayit/panelBul (şema panel.v1)
-  - [ ] **4c** 12 sekme kabuğu [id:: eko-ckr-4c] [dependsOn:: eko-ckr-4b] ^eko-ckr-4c
+  - [x] **4c** 12 sekme kabuğu [id:: eko-ckr-4c] [dependsOn:: eko-ckr-4b] ^eko-ckr-4c
     - not:: Eksik analizi 2026-12-09: EKO-KPT-7a ve EKO-KPT-14 karşıladı: 12 panelin hepsi var, kişi kararıyla (MOT-HRT-55) 6 konu sekmesinde gruplu. 12 ayrı sekme açma; var olanı kanıt göstererek kapat.
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - sade:: Türkçe sekmeler; mevcut paneller yerlerine taşınır
     - dosyalar:: harita/kokpit.js, harita/harita.html
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 13/13: tests.test_kokpit_sekmeler, test_panel_kayit, test_komutlar_sekmesi; dosya: harita/kokpit.js — 12 panel kayıt defterinde (satır ~1340-1362), 6 konu sekmesi SEKMELER'de (MOT-HRT-55), yeni kod yazılmadı
   - [ ] **4d** Veri sözleşmesi [id:: eko-ckr-4d] [dependsOn:: eko-ckr-4c, eko-ckr-1a] ^eko-ckr-4d
     - not:: Eksik analizi 2026-12-09: `yh eko veri … --json` (EKO-KPT-8a) `sema: 1` yazıyor. Eksik: kokpit bu sürümü EKO-CKR-1a şema sürümüyle karşılaştırır, fark varsa görünür uyarı.
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
