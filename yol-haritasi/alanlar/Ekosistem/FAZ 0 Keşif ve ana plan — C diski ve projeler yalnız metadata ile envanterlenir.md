@@ -100,3 +100,7 @@ Amaç: C diski ve projeler yalnız metadata ile envanterlenir, projeler yh'ye ba
   - oncelik:: P0
   - sorun:: S-0097
   - kanit:: commit e0eb13b9: dogrula.py sira döngüsel importu fonksiyon içine alındı (kök neden; 3 test buradan düşüyordu, test_kur tek başına geçiyor) · test tests/test_ice_aktarma_dongu.py · tam takım 3398 test 0 başarısız
+- [x] **39** Çözüm: Motor kodu değişince iki sürücü birden açılıyor, aynı maddeyi ikisi alıyor [id:: eko-ksf-39] ^eko-ksf-39
+  - oncelik:: P0
+  - sorun:: S-0149
+  - kanit:: test 289/289: tests/test_devret_yaris.py (yeni), test_ekip_terk.py, test_baslatici_kipi.py, test_kos.py, test_kos_kip.py, test_hazirla.py, test_ekip_kos.py, test_surucu_canli_146.py; ruff + mypy temiz; dosya: motor/yolharitasi/kos.py (devret kilit altında), tests/test_devret_yaris.py

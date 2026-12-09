@@ -3857,7 +3857,24 @@ def devret(
 ) -> str:
     """K-0024: bağlam eşiğinde zincir durmaz; gece sürücüsü (`kos sur`) ayrı süreçte başlar. Aynı anda tek sürücü;
     kayıttaki sürücü ölmüşse (çöktü, bilgisayar kapandı) `--zorla` gerekmez (MOT-KOS-20c); takılmışsa da gerekmez:
-    eski süreç kapatılır, yenisi başlar."""
+    eski süreç kapatılır, yenisi başlar. S-0149: bakma + başlatma + kayıt tek kilit altında; sürücünün kendi yeniden başlatması
+    ile bekçi aynı anda gelirse ikincisi kilidi bekler, birincinin `kos_devret` kaydını görür ve ZATEN SÜRÜYOR döner."""
+    from . import olay
+
+    with olay.Kilit(ayar.durum_dizini, bekle=120.0, ad="kos_devret.kilit"):
+        return _devret_kilitli(ayar, azami, zorla, baslat, canli, kip, dogum, oldur)
+
+
+def _devret_kilitli(
+    ayar: Ayar,
+    azami: int,
+    zorla: bool,
+    baslat: Callable[[list[str], Path], int] | None,
+    canli: Callable[[int], bool],
+    kip: str,
+    dogum: Callable[[int], float | None],
+    oldur: Callable[[int], None],
+) -> str:
     from . import hazirla, olay
 
     olaylar = olay.oku(ayar.durum_dizini)

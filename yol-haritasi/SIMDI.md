@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %94 (1118 / 1181 yaprak) · güncellendi 2026-12-09T15:44:55+03:00
+yol-haritasi · %94 (1119 / 1182 yaprak) · güncellendi 2026-12-09T15:50:24+03:00
 
 ▶ **[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-4a|EKO-CKR-4a]]** extension.js bölünür · sırada
   Ekosistem › FAZ 3 Ortak sözleşmeler ve çekirdek › 4 › 4a
@@ -13,4 +13,4 @@ yol-haritasi · %94 (1118 / 1181 yaprak) · güncellendi 2026-12-09T15:44:55+03:
 3. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1c|EKO-CKR-1c]] Makine kaydı
 4. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-6a|EKO-CKR-6a]] Ayar ayrımı
 
-Biten / iptal yaprak: 1143
+Biten / iptal yaprak: 1144
