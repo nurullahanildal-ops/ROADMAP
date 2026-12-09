@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-04
 dugum: yay-her-12b
+uygulandi: 2026-12-09
 ---
 # K-0276 YAY-HER-12b Denemede kaç soru soruldu, nerede takıldı, hangi hatalar çıktı yazılır: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 
