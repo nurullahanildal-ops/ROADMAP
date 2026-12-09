@@ -1,6 +1,9 @@
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 
-from yolharitasi.sinama import SinamaKuyrugu
+from yolharitasi.sinama import GeciciDalHata, SinamaKuyrugu, gecici_dalda
 
 
 class KuyrukTesti(unittest.TestCase):
@@ -63,6 +66,45 @@ class KuyrukTesti(unittest.TestCase):
     def test_bos_sha(self):
         with self.assertRaises(ValueError):
             SinamaKuyrugu().ekle("")
+
+
+class GeciciDalTesti(unittest.TestCase):
+    def setUp(self):
+        self._t = tempfile.TemporaryDirectory()
+        self.kok = Path(self._t.name)
+        self.addCleanup(self._t.cleanup)
+        self.g("init", "-q")
+        self.g("config", "user.email", "t@t")
+        self.g("config", "user.name", "t")
+        (self.kok / "a.txt").write_text("bir")
+        self.g("add", ".")
+        self.g("commit", "-q", "-m", "ilk")
+        self.sha = self.g("rev-parse", "HEAD")
+
+    def g(self, *arg):
+        p = subprocess.run(
+            ["git", "-C", str(self.kok), *arg], capture_output=True, text=True, encoding="utf-8", errors="replace", check=True
+        )
+        return p.stdout.strip()
+
+    def test_ac_kos_temizle(self):
+        with gecici_dalda(self.kok, self.sha, "m1") as agac:
+            self.assertEqual((agac / "a.txt").read_text(), "bir")
+            self.assertIn("yh/sinama/m1-", self.g("branch"))
+        self.assertFalse(agac.exists())
+        self.assertNotIn("yh/sinama", self.g("branch"))
+
+    def test_hata_olsa_da_temizlenir(self):
+        with self.assertRaises(RuntimeError), gecici_dalda(self.kok, self.sha) as agac:
+            raise RuntimeError("x")
+        self.assertFalse(agac.exists())
+        self.assertNotIn("yh/sinama", self.g("branch"))
+
+    def test_gecersiz_sha(self):
+        with self.assertRaises(GeciciDalHata), gecici_dalda(self.kok, "0" * 40):
+            pass
+        with self.assertRaises(ValueError), gecici_dalda(self.kok, "--x"):
+            pass
 
 
 if __name__ == "__main__":

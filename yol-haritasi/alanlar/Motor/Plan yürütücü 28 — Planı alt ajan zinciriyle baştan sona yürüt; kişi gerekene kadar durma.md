@@ -38,13 +38,14 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - oncelik:: P2
   - kanit:: test 22/22 (test_sinama_kuyruk, test_sinama, test_guvenlik_sinama_139); ruff temiz; mypy temiz; dosya: motor/yolharitasi/sinama.py, tests/test_sinama_kuyruk.py
-- [ ] **137c** Geçici dalda koşu [id:: mot-kos-137c] [dependsOn:: mot-kos-137b] ^mot-kos-137c
+- [x] **137c** Geçici dalda koşu [id:: mot-kos-137c] [dependsOn:: mot-kos-137b] ^mot-kos-137c
   - ust:: mot-kos-137
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - sade:: testler sabit SHA'dan açılan geçici dalda koşar, sonra temizlenir
   - dosyalar:: motor/yolharitasi/sinama.py, tests/test_sinama_kuyruk.py
   - efor:: sonnet-medium
   - oncelik:: P3
+  - kanit:: test 20/20, ruff temiz, mypy temiz; dosya: motor/yolharitasi/sinama.py, tests/test_sinama_kuyruk.py
 - [ ] **137d** Elle commit kuyruğa [id:: mot-kos-137d] [dependsOn:: mot-kos-137c, mot-ekp-23] ^mot-kos-137d
   - ust:: mot-kos-137
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]

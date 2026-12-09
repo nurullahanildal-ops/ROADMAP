@@ -6,7 +6,12 @@ değilse beklet. `hayir`: bu makine sınamaz.
 """
 from __future__ import annotations
 
+import subprocess
+import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager, suppress
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 POLITIKALAR = ("once", "bosta", "hayir")
@@ -171,3 +176,42 @@ class SinamaKuyrugu:
                 raise ValueError(f"bilinmeyen kuyruk durumu: {k.get('durum')!r}")
             kuyruk._kayit[sha] = {"durum": k["durum"], "makine": k.get("makine")}
         return kuyruk
+
+
+# --- Geçici dalda koşu (MOT-KOS-137c) ---
+# Sınama sabit bir SHA'dan açılan geçici dal + iş ağacında koşar; bitince (hata olsa da)
+# ağaç ve dal silinir. Ana ağaca, indekse ve stash'e dokunulmaz.
+class GeciciDalHata(RuntimeError):
+    pass
+
+
+def _git(kok: Path, *arg: str) -> tuple[int, str]:
+    p = subprocess.run(
+        ["git", "-C", str(kok), *arg], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300
+    )
+    return p.returncode, (p.stdout + p.stderr).strip()
+
+
+@contextmanager
+def gecici_dalda(kok: str | Path, sha: str, makine: str = "m") -> Iterator[Path]:
+    """`sha`'dan geçici dal açar, iş ağacının yolunu verir; çıkışta ağacı ve dalı temizler."""
+    if not sha or not isinstance(sha, str) or sha.startswith("-"):
+        raise ValueError("SHA geçersiz")
+    kok = Path(kok)
+    dal = f"yh/sinama/{makine}-{sha[:12]}"
+    ust = Path(tempfile.mkdtemp(prefix="yh-sinama-"))
+    agac = ust / "agac"
+    kod, cikti = _git(kok, "worktree", "add", "--quiet", "-b", dal, str(agac), sha)
+    if kod != 0:
+        _git(kok, "branch", "-D", dal)
+        with suppress(OSError):
+            ust.rmdir()
+        raise GeciciDalHata(f"geçici dal açılamadı: {cikti[:200]}")
+    try:
+        yield agac
+    finally:
+        _git(kok, "worktree", "remove", "--force", str(agac))
+        _git(kok, "worktree", "prune")
+        _git(kok, "branch", "-D", dal)
+        with suppress(OSError):
+            ust.rmdir()

@@ -149,6 +149,7 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
   - oncelik:: P0
   - sorun:: S-0163
   - kanit:: test 100/100 (test_ekip_al, test_ekip_kos, test_ekip_esit, test_test_secimi_92, test_ayar) · ruff/mypy temiz · bekçi listesi 59/60, tek hata önceden var (test_bekci, K-0659) · dosya: motor/yolharitasi/ekip_kos.py
+  - bulunan:: 0/1
 - [ ] **23** Çözüm: Elle commit test kapısından geçmiyor [id:: mot-ekp-23] ^mot-ekp-23
   - oncelik:: P0
   - sorun:: S-0165

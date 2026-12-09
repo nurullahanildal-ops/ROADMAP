@@ -1,25 +1,25 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %92 (1139 / 1226 yaprak) · güncellendi 2026-12-09T20:38:05+03:00
+yol-haritasi · %92 (1141 / 1228 yaprak) · güncellendi 2026-12-09T20:40:43+03:00
 
-▶ **[[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-22|MOT-EKP-22]]** Çözüm: ekip al seçicisi depo çapı bekçi testlerini atlıyor · sırada
-  Motor › Ekip kipi — her makine GitHub klonundan bağımsız geliştirici › 22
+▶ **[[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-23|MOT-EKP-23]]** Çözüm: Elle commit test kapısından geçmiyor · sırada
+  Motor › Ekip kipi — her makine GitHub klonundan bağımsız geliştirici › 23
 
 ## Sırada
 
-1. [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-22|MOT-EKP-22]] Çözüm: ekip al seçicisi depo çapı bekçi testlerini atlıyor
-2. [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-23|MOT-EKP-23]] Çözüm: Elle commit test kapısından geçmiyor
-3. [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-24|MOT-EKP-24]] Çözüm: Bölünmüş üst madde sahipliği alan kilidini tutuyor
-4. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-40|EKO-KSF-40]] Önlem: Skill talimatı paket sözleşmesini tekrarlamamalı, çelişmemeli
-5. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137c|MOT-KOS-137c]] Geçici dalda koşu
+1. [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-23|MOT-EKP-23]] Çözüm: Elle commit test kapısından geçmiyor
+2. [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-24|MOT-EKP-24]] Çözüm: Bölünmüş üst madde sahipliği alan kilidini tutuyor
+3. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-40|EKO-KSF-40]] Önlem: Skill talimatı paket sözleşmesini tekrarlamamalı, çelişmemeli
+4. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-41|EKO-KSF-41]] Önlem: Boş test seçimi geçti sayılmaz
+5. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138a|MOT-KOS-138a]] Zincirleme seçici
 6. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139d|MOT-KOS-139d]] Sürücü son PASS SHA'sı
+7. [[Ekip kipi 3 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-25|MOT-EKP-25]] test_bekci ana dalda kırık: K-0659 cevabındaki öteki proje adı bekçiye takılıyor
 
 ## Açık sorunlar
 
 - [[S-0150 Skill önerisi «eko-ckr» iş türü tekrarlıyor]] (skill)
-- [[S-0163 ekip al seçicisi depo çapı bekçi testlerini atlıyo]] (hata)
 - [[S-0165 Elle commit test kapısından geçmiyor]] (hata)
 - [[S-0167 Bölünmüş üst madde sahipliği alan kilidini tutuyor]] (hata)
 
-Biten / iptal yaprak: 1164
+Biten / iptal yaprak: 1166
