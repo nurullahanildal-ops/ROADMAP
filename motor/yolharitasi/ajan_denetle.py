@@ -25,6 +25,7 @@ from typing import Any
 
 from .ayar import Ayar
 
+DUR_GECIKME_SN = 120  # sn: iş yokken durdurma isteği bundan eskiyse sürücü durmamış sayılır
 TAKILI_SN = 1200  # sn: boşta ve bu kadar sessiz işçi takılmış sayılır (`[kos] takili_sn`)
 ORNEK_SN = 3.0  # CPU örnekleme aralığı
 CPU_ESIK = 0.15  # sn: örnek aralığında ağacın harcadığı CPU bundan azsa boşta
@@ -157,6 +158,32 @@ def _yuva_bosalt(ayar: Ayar, a: dict[str, Any], neden: str) -> str:
     return f"yuva {k} boşaltıldı"
 
 
+def _durmayan_surucu(ayar: Ayar, y: dict[str, Any], oldur: Callable[[int], None]) -> dict[str, str]:
+    """Durdurma istendi, yürüyen iş yok ama sürücü hâlâ yaşıyor (ör. eş dalı sınıyor): istek yeniyse beklenir; eskiyse
+    sürücü kapatılır, koşu "dur isteği" nedeniyle bitmiş yazılır (bekçi yeniden başlatmaz), işaret kalkar."""
+    from . import kos, olay
+
+    isaret = kos.dur_isareti(ayar)
+    try:
+        yas = time.time() - isaret.stat().st_mtime
+    except OSError:
+        yas = 0.0
+    asama = str((y.get("asama") or {}).get("metin") or "aşama yok")
+    if yas < DUR_GECIKME_SN:
+        return {"kod": "", "karar": "bekliyor", "metin": f"durdurma isteği {_dk(yas)} önce yazıldı; sürücü şu an: {asama}",
+                "eylem": f"dokunulmadı; {_dk(DUR_GECIKME_SN - yas)} sonra hâlâ durmadıysa Kontrol et sürücüyü kapatır"}
+    pid = int((y.get("surucu") or {}).get("pid") or 0)
+    oldur(pid)
+    neden = f"dur isteği (kişi döndü) · Kontrol et: iş yokken {_dk(yas)} durmayan sürücü kapatıldı (pid {pid}, {asama})"
+    olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden=neden[:200])
+    olay.yaz(ayar.durum_dizini, "op_denetle", id="", karar="takildi", neden=neden[:200])
+    with contextlib.suppress(OSError):
+        isaret.unlink()
+    metin = f"durdurma isteği {_dk(yas)} önce yazıldı, yürüyen iş yok, sürücü durmadı ({asama})"
+    return {"kod": "", "karar": "takildi", "metin": metin,
+            "eylem": "sürücü kapatıldı; koşu durdu (yarım iş yoktu)"}
+
+
 def denetle(
     ayar: Ayar,
     y: dict[str, Any],
@@ -176,6 +203,8 @@ def denetle(
     surucu = y.get("surucu") or {}
     if not surucu.get("var"):
         return [{"kod": "", "karar": "durmus", "metin": "koşu sürücüsü çalışmıyor", "eylem": "Başlat ile yeniden başlatılabilir"}]
+    if not ajanlar and y.get("dur_istegi"):
+        return [_durmayan_surucu(ayar, y, oldur)]
     if not ajanlar:
         return [{"kod": "", "karar": "saglikli", "metin": "sürücü çalışıyor, şu an yürüyen ajan yok", "eylem": "gerek yok"}]
     esik = takili_sn(ayar)

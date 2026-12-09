@@ -179,3 +179,32 @@ class OperasyonBagTesti(KasaTesti):
         s = operasyon.olay_satiri({"olay": "op_denetle", "karar": "calisiyor", "neden": "test sürüyor"}, "")
         assert s is not None
         self.assertEqual(s["tur"], "kontrol")
+
+
+class DurmayanSurucuTesti(KasaTesti):
+    def denetle(self, yas: float) -> tuple[list[dict[str, str]], list[int]]:
+        isaret = kos.dur_isareti(self.ayar)
+        isaret.parent.mkdir(parents=True, exist_ok=True)
+        isaret.write_text("kisi", encoding="utf-8")
+        import os
+
+        os.utime(isaret, (time.time() - yas, time.time() - yas))
+        olen: list[int] = []
+        y = {**yerel(), "dur_istegi": True, "asama": {"metin": "ekip dalı sınanıyor: yh/laptop/x"}}
+        return ajan_denetle.denetle(self.ayar, y, liste=lambda: [], oldur=olen.append), olen
+
+    def test_yeni_istek_beklenir(self) -> None:
+        r, olen = self.denetle(30)
+        self.assertEqual(r[0]["karar"], "bekliyor", r)
+        self.assertEqual(olen, [])
+        self.assertTrue(kos.dur_isareti(self.ayar).exists())
+
+    def test_eski_istek_is_yokken_surucu_kapanir(self) -> None:
+        r, olen = self.denetle(2000)
+        self.assertEqual(r[0]["karar"], "takildi", r)
+        self.assertIn("ekip dalı sınanıyor", r[0]["metin"])
+        self.assertEqual(olen, [SURUCU])
+        self.assertFalse(kos.dur_isareti(self.ayar).exists())
+        bitti = [o for o in olay.oku(self.ayar.durum_dizini) if o["olay"] == "kos_sur_bitti"]
+        self.assertTrue(bitti and "dur isteği" in bitti[-1]["neden"], "bekçi yeniden başlatmasın: neden kişi durdurması")
+        self.assertFalse(kos.yeniden_baslanir(self.ayar))

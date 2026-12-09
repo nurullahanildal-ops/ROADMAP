@@ -722,7 +722,16 @@ def oto_al(
     reddedilen = {a for a, n in red_sayisi.items() if n >= OTO_AL_DENEME}
     satirlar: list[str] = []
     sinanan = 0
+    from . import kos
+
+    def kisi_dur() -> bool:  # kişi "Durdur" dedi: sıradaki dal sınanmaz (bir sınama ~15 dk; durdurma beklemesin)
+        isaret = kos.dur_isareti(ayar)
+        return isaret.exists() and kos._kisi_isareti(isaret)  # noqa: SLF001
+
     for d in liste:
+        if kisi_dur():
+            satirlar.append("ekip al: durdu (kişi durdurma istedi)")
+            break
         uc = _git(ayar.kok, "rev-parse", f"{ekip.UZAK}/{d.dal}", zaman=20)[1]
         if (d.dal, uc) in reddedilen:
             continue
@@ -742,6 +751,9 @@ def oto_al(
             continue
         if dur and dur():
             satirlar.append("ekip al: durdu (bu makinede koşu başladı)")
+            break
+        if kisi_dur():
+            satirlar.append("ekip al: durdu (kişi durdurma istedi; sınanan dal birleştirilmedi)")
             break
         kirli = kirli_yollar(ayar.kok)
         if kirli and not yalniz_harita(ayar, kirli):

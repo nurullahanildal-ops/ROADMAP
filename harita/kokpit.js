@@ -423,7 +423,7 @@ function canliBantHtml(c, su, simdi, v) {
     var bilgi = [c.model ? "ajan " + esc(c.model) + (c.efor ? " · " + esc(c.efor) : "") : "",
       c.baslangic && simdi ? 'süre: <span class="bsure" data-bas="' + Number(c.baslangic) + '">' + sure(simdi - c.baslangic) + "</span>" : "",
       (c.adim || 0) + " adım", c.son ? "son: " + esc(c.son) : ""].filter(Boolean).join(" · ");
-    var dur = !c.surucu ? "" : c.durIstegi ? '<span class="durduruluyor cip" title="Eldeki iş bitince koşu duracak">Durduruluyor…</span>'
+    var dur = !c.surucu ? "" : c.durIstegi ? '<span class="durduruluyor cip" title="Eldeki iş bitince koşu duracak">Durduruluyor…</span> ' + opDugme("denetle", "bu", "", OP_DENETLE[0], OP_DENETLE[1])
       : '<button type="button" class="durdur" data-vurgu="tehlike" title="Eldeki iş bitince koşuyu durdurur; yarıda kesmez">■ Durdur</button>';
     // Kapanan işin son denetimi (ajan listesi boş) eski tek iş görünümünde kalır
     if (Array.isArray(c.ajanlar) && (c.ajanlar.length || !c.kapandi)) {
@@ -600,7 +600,7 @@ function opMakineDugmeleri(mk) {
     if (sv && (mk.ajanlar || []).some(function (a) { return a.durum !== "duraklatiliyor"; }) && d !== "durduruluyor")
       l.push(opDugme("duraklat", ad, d, "⏸ Duraklat", "Bu makinedeki çalışan işler ara kayıtla bırakılır; sürücü durur. Öteki makine etkilenmez"));
     if ((mk.duraklatilan || []).length) l.push(opDugme("devam", ad, d, "▶ Devam ettir", "Duraklatma kalkar; sürücü yoksa başlar"));
-    if (sv && (d === "sorun" || (mk.ajanlar || []).some(opSorunlu))) l.push(opDugme("denetle", ad, d, OP_DENETLE[0], OP_DENETLE[1]));
+    if (sv && (d === "sorun" || d === "durduruluyor" || (mk.ajanlar || []).some(opSorunlu))) l.push(opDugme("denetle", ad, d, OP_DENETLE[0], OP_DENETLE[1]));
     if (sv && !mk.dur_istegi) l.push(opDugme("dur", ad, d, "■ Güvenli durdur", "Eldeki iş bitince durur; iş kesilmez (onay sorulur)", "tehlike"));
   }
   return l.join("");
@@ -691,7 +691,7 @@ function opGenelDugmeleri(op) {
   if (ms.some(function (m) { return !sv(m); })) l.push(opDugme("baslat", "hepsi", g.durum, "▶ Başlat", "Koşusu olmayan bütün makinelerde koşuyu başlatır", "birincil"));
   if (ms.some(function (m) { return sv(m) && (m.bu || m.ayrinti) && (m.ajanlar || []).length && m.durum !== "durduruluyor"; })) l.push(opDugme("duraklat", "hepsi", g.durum, "⏸ Duraklat", "Bütün makinelerde çalışan işler ara kayıtla bırakılır (onay sorulur)"));
   if (ms.some(function (m) { return (m.duraklatilan || []).length; })) l.push(opDugme("devam", "hepsi", g.durum, "▶ Devam ettir", "Duraklatılan işler kaldığı yerden sürer"));
-  if (g.durum === "sorun") l.push(opDugme("denetle", "hepsi", g.durum, OP_DENETLE[0], OP_DENETLE[1]));
+  if (g.durum === "sorun" || g.durum === "durduruluyor") l.push(opDugme("denetle", "hepsi", g.durum, OP_DENETLE[0], OP_DENETLE[1]));
   if (ms.some(function (m) { return sv(m) && !m.dur_istegi && (m.bu || m.ayrinti); })) l.push(opDugme("dur", "hepsi", g.durum, "■ Tümünü durdur", "Bütün makinelerde eldeki iş bitince durur (onay sorulur)", "tehlike"));
   return l.join("");
 }
