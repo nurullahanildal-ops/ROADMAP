@@ -522,19 +522,23 @@ def sina(
             kod, _, e = _git(agac, "merge", "--quiet", "--no-edit", f"{ekip.UZAK}/{dal}", zaman=300)
             if kod != 0:
                 return f"ekip al: {dal} geçici ağaçta birleşmedi: {e[:200]}"
+            ek = ""
             if sina_kipi(ayar) == "etkilenen":
                 secili = etkilenen_komut(ayar, agac, komut)
-                if secili is None:
-                    return f"ekip al: {dal} temiz birleşir; değişen dosyaya bağlı test yok, test koşulmadı"
-                komut = secili
+                if secili is None:  # sıfır test geçti sayılmaz (S-0161): tam takıma düşülür
+                    ek = " · bağlı test yok, tam takım koştu"
+                else:
+                    komut = secili
             kod, cikti = (calistir or _komut_calistir)(komut, agac)
         finally:
             _git(ayar.kok, "worktree", "remove", "--force", str(agac), zaman=120)
             _git(ayar.kok, "branch", "--quiet", "-D", gecici_dal, zaman=30)
     oz = tam_takim_ozeti(cikti)
+    if kod == 0 and not oz["test"] and re.search(r"^Ran 0 tests|no tests ran", cikti, re.M):
+        return f"ekip al: {dal} temiz birleşir; 0 test koştu, test koşulmadı{ek}"
     sonuc = "geçti" if kod == 0 else "KIRIK"
     dusen = f" · düşen: {', '.join(oz['dusen'][:5])}" if oz.get("dusen") else ""
-    metin = f"ekip al: {dal} birleşik hâlde test {sonuc} · {oz['test']} test, {oz['basarisiz']} başarısız{dusen}"
+    metin = f"ekip al: {dal} birleşik hâlde test {sonuc} · {oz['test']} test, {oz['basarisiz']} başarısız{dusen}{ek}"
     if kod != 0:
         bloklar = hata_bloklari(cikti)
         gunluk = _kirik_yaz(ayar, dal, metin, bloklar)
@@ -549,7 +553,7 @@ SINA_KIPLERI = ("tam", "etkilenen")
 
 def sina_kipi(ayar: Ayar) -> str:
     """`[ekip] sina`: dal sınamasında koşan testler. `tam` (öntanım): bütün takım. `etkilenen`: yalnız dalın değiştirdiği
-    dosyalara bağlı test modülleri (kişi isteği 2026-12-09: "gereksiz tam test koşma")."""
+    dosyalara bağlı test modülleri (kişi isteği 2026-12-09: "gereksiz tam test koşma"); bağlı test yoksa bütün takım."""
     v = str(ayar.ham.get("ekip", {}).get("sina", "tam")).strip().lower()
     return v if v in SINA_KIPLERI else "tam"
 
@@ -662,7 +666,7 @@ def oto_al(
         else:
             with yuva.asama(ayar, f"ekip dalı sınanıyor: {d.dal}"):  # MOT-KOS-135: panel takılma sanmasın
                 s = sina(ayar, d.dal, calistir, kirik)
-            neden = "" if (" test geçti " in s or "test koşulmadı" in s) else s
+            neden = "" if " test geçti " in s else s  # koşulmayan test geçti değildir: dal kişiye kalır
         if neden:
             olay.yaz(ayar.durum_dizini, "ekip_oto_al_red", dal=d.dal, uc=uc, neden=neden[:200], **kirik)
             satirlar.append(neden[:200])

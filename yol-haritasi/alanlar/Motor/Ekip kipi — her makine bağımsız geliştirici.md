@@ -141,9 +141,10 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
   - karar:: K-0373
   - kanit:: dosya:.claude/skills/mot-ekp/SKILL.md · andığı modül, test ve işlev adları denetlendi · ekip testleri 129/129 OK · CR=0 · skill-creator eval koşulmadı
   - bulunan:: 1/1
-- [ ] **21** Çözüm: ekip al boş test seçimini geçti sayıyor [id:: mot-ekp-21] ^mot-ekp-21
+- [x] **21** Çözüm: ekip al boş test seçimini geçti sayıyor [id:: mot-ekp-21] ^mot-ekp-21
   - oncelik:: P0
   - sorun:: S-0161
+  - kanit:: test 70/70 (test_ekip_al, test_ekip_kos, test_ekip_esit, test_altsurec_kodlama) · ruff/mypy temiz · dosya: motor/yolharitasi/ekip_kos.py
 - [ ] **22** Çözüm: ekip al seçicisi depo çapı bekçi testlerini atlıyor [id:: mot-ekp-22] ^mot-ekp-22
   - oncelik:: P0
   - sorun:: S-0163

@@ -69,6 +69,24 @@ class EkipAlTesti(EkipKurulum):
         self.assertIn("tests.test_yeni_lap", komutlar[0])
         self.assertNotIn("discover", komutlar[0])
 
+    def test_sina_bagli_test_yoksa_tam_takim(self) -> None:
+        """S-0161: boş test seçimi geçti sayılmaz; tam takım koşar."""
+        _, dal = self.laptop_isi()
+        ayar = self.ayar
+        ayar.ham.setdefault("ekip", {})["sina"] = "etkilenen"
+        komutlar: list[str] = []
+
+        def calistir(komut: str, dizin: Path) -> tuple[int, str]:
+            komutlar.append(komut)
+            return 1, "Ran 3 tests in 0.1s\n\nFAILED (failures=1)\n"
+
+        tam = "py -m unittest discover -s tests -t ."
+        with mock.patch("yolharitasi.kos._test_komutu", return_value=tam):
+            metin = ekip_kos.sina(ayar, dal, calistir)
+        self.assertEqual(komutlar, [tam])
+        self.assertIn("test KIRIK", metin)
+        self.assertIn("bağlı test yok, tam takım koştu", metin)
+
     def test_sina_kipi_ontanim_tam(self) -> None:
         ayar = self.ayar
         self.assertEqual(ekip_kos.sina_kipi(ayar), "tam")
@@ -157,6 +175,25 @@ class EkipOtoAlTesti(EkipAlTesti):
         satirlar, _ = self.al(rc=0)
         self.assertIn("ekip al: main itildi", satirlar)
         self.assertEqual(self.harita().madde(k).kutu, "x")
+
+    def test_sifir_test_birlesmez(self) -> None:
+        self.ac()
+        _, dal = self.laptop_isi()
+        once = git(self.kok, "rev-parse", "HEAD")
+        with mock.patch("yolharitasi.kos._test_komutu", return_value="py -m unittest"):
+            satirlar = ekip_kos.oto_al(self.ayar, lambda k, d: (0, "Ran 0 tests in 0.0s\n\nOK\n"))
+        self.assertTrue(any("test koşulmadı" in s for s in satirlar), satirlar)
+        self.assertEqual(git(self.kok, "rev-parse", "HEAD"), once)
+        self.assertEqual([d.dal for d in ekip_kos.dallar(self.ayar)], [dal])
+
+    def test_test_komutu_yoksa_birlesmez(self) -> None:
+        self.ac()
+        self.laptop_isi()
+        once = git(self.kok, "rev-parse", "HEAD")
+        with mock.patch("yolharitasi.kos._test_komutu", return_value=""):
+            satirlar = ekip_kos.oto_al(self.ayar)
+        self.assertTrue(any("test koşulmadı" in s for s in satirlar), satirlar)
+        self.assertEqual(git(self.kok, "rev-parse", "HEAD"), once)
 
     def test_kirli_agacta_dokunmaz(self) -> None:
         self.ac()

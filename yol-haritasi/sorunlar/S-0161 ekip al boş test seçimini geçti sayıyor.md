@@ -3,9 +3,10 @@ tur: sorun
 id: S-0161
 madde: mot-ekp-17
 sorun_turu: hata
-durum: acik
+durum: kapali
 tarih: 2026-12-09
 cozum: mot-ekp-21
+kapanis: 2026-12-09
 ---
 # S-0161 ekip al boş test seçimini geçti sayıyor
 

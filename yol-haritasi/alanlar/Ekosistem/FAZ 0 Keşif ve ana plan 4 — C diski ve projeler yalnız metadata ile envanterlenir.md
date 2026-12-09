@@ -63,3 +63,9 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: dosya: motor/yolharitasi/olcum.py, tests/test_olcum.py; test 5/5 (test_olcum), ruff temiz, mypy temiz; kanca ölçümü artık 'araç çıktısı düzeyi, oturum toplamı değil' notunu taşır
+- [ ] **40** Önlem: Skill talimatı paket sözleşmesini tekrarlamamalı, çelişmemeli [id:: eko-ksf-40] ^eko-ksf-40
+  - oncelik:: P1
+  - ders:: Skill talimatı paket sözleşmesini tekrarlamamalı, çelişmemel
+  - kaynak:: ders Skill talimatı paket sözleşmesini tekrarlamamalı, çelişmemel
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
