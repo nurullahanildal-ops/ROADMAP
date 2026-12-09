@@ -1,14 +1,13 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %99 (1108 / 1113 yaprak) · güncellendi 2026-12-09T07:47:34+03:00
+yol-haritasi · %99 (1111 / 1113 yaprak) · güncellendi 2026-12-09T08:44:57+03:00
 
-▶ **[[Beyin ve devir 4 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-20|MOT-BEY-20]]** Devir kartı 'Biten yok' diyor; oturumda yarım hat adımları kapanmışken · sırada
-  Motor › Beyin ve devir (4. parça) › 20
+▶ **[[Herkese açık sürüm 6 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12c|YAY-HER-12c]]** İkinci projenin olay günlüğünden denemede kişiye sorulan soru sayısı masaüstünde sayılır · sırada
+  Yayın › Herkese açık sürüm (6. parça) › 12 › 12c
 
 ## Sırada
 
-1. [[Beyin ve devir 4 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-20|MOT-BEY-20]] Devir kartı 'Biten yok' diyor; oturumda yarım hat adımları kapanmışken
-2. [[Beyin ve devir 4 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-21|MOT-BEY-21]] Devir kartı 'Sırada' satırı kişide bekleyen onay turu varken açık dal maddesini öneriyor
+1. [[Herkese açık sürüm 6 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12c|YAY-HER-12c]] İkinci projenin olay günlüğünden denemede kişiye sorulan soru sayısı masaüstünde sayılır
 
-Biten / iptal yaprak: 1133
+Biten / iptal yaprak: 1136

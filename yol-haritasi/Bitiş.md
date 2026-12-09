@@ -8,7 +8,7 @@ Güven: orta (1059 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 
 - ~~FAZ 1 Ortak Git altyapısı~~: 39 / 39 madde · bitti (sıra 2, sıralı)
 - ~~FAZ 2 Laptop katılım kapısı~~: 14 / 14 madde · bitti (sıra 3)
 - ~~FAZ 7 Profesyonel kokpit~~: 21 / 21 madde · bitti (sıra 5)
-- v0.1 Özel yetenek reposu: 31 / 34 madde · kalan ~1 gün (sıra 7)
+- v0.1 Özel yetenek reposu: 32 / 34 madde · kalan ~1 gün (sıra 7)
 - ~~v1.0 Açık sürüm~~: 4 / 4 madde · bitti (sıra 8)
 
 ```mermaid
@@ -32,6 +32,4 @@ gantt
   section v0.1 Özel yetenek reposu
   Herkese açık sürüm (5. parça) :a7, 2026-12-09, 1d
   Herkese açık sürüm (6. parça) :a8, 2026-12-09, 1d
-  section Kilometre taşı yok
-  Beyin ve devir (4. parça) :a9, 2026-12-09, 1d
 ```
