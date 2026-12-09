@@ -1,7 +1,7 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~1 gün (en iyi ~1 gün, kötü ~2 gün).
-Güven: orta (1054 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (1055 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - ~~FAZ 0 Keşif ve ana plan~~: 38 / 38 madde · bitti (sıra 1, sıralı)
@@ -9,7 +9,7 @@ Güven: orta (1054 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 
 - ~~FAZ 2 Laptop katılım kapısı~~: 14 / 14 madde · bitti (sıra 3)
 - ~~FAZ 7 Profesyonel kokpit~~: 21 / 21 madde · bitti (sıra 5)
 - v0.1 Özel yetenek reposu: 30 / 33 madde · kalan ~1 gün (sıra 7)
-- v1.0 Açık sürüm: 3 / 4 madde · kalan ~1 gün (sıra 8)
+- ~~v1.0 Açık sürüm~~: 4 / 4 madde · bitti (sıra 8)
 
 ```mermaid
 gantt
@@ -31,6 +31,4 @@ gantt
   FAZ 9 Ortak doğrulama ve teslim :a6, after a0 a1 a2 a3 a4 a5, 1d
   section v0.1 Özel yetenek reposu
   Herkese açık sürüm (5. parça) :a7, 2026-12-09, 1d
-  section v1.0 Açık sürüm
-  Herkese açık sürüm :a8, 2026-12-09, 1d
 ```
