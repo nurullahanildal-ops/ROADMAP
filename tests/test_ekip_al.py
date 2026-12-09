@@ -299,10 +299,25 @@ class EkipOtoAlTesti(EkipAlTesti):
         self.ac()
         self.laptop_isi()
         once = git(self.kok, "rev-parse", "HEAD")
+        durlar = iter([False])  # sınamadan önce dur yok, sınama sürerken koşu başladı
         with mock.patch("yolharitasi.kos._test_komutu", return_value="py -m unittest"):
-            satirlar = ekip_kos.oto_al(self.ayar, lambda k, d: (0, "Ran 3 tests in 0.1s\n\nOK\n"), dur=lambda: True)
+            satirlar = ekip_kos.oto_al(
+                self.ayar, lambda k, d: (0, "Ran 3 tests in 0.1s\n\nOK\n"), dur=lambda: next(durlar, True)
+            )
         self.assertIn("ekip al: durdu (bu makinede koşu başladı)", satirlar)
         self.assertEqual(git(self.kok, "rev-parse", "HEAD"), once)
+
+    def test_dur_sinamadan_once_durdurur(self) -> None:
+        """Motor kodu değişti / koşu başladı: ~15 dk'lık sınama hiç başlamaz."""
+        self.ac()
+        self.laptop_isi()
+        sinanan: list[Path] = []
+        with mock.patch("yolharitasi.kos._test_komutu", return_value="py -m unittest"):
+            satirlar = ekip_kos.oto_al(
+                self.ayar, lambda k, d: (sinanan.append(d), (0, "Ran 3 tests in 0.1s\n\nOK\n"))[1], dur=lambda: True
+            )
+        self.assertEqual(sinanan, [])
+        self.assertIn("ekip al: durdu (bu makinede koşu başladı)", satirlar)
 
     def test_en_cok_bir_dal_sinanir(self) -> None:
         self.ac()
