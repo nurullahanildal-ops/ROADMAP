@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %93 (1155 / 1229 yaprak) · güncellendi 2026-12-09T22:31:58+03:00
+yol-haritasi · %93 (1155 / 1233 yaprak) · güncellendi 2026-12-09T22:36:19+03:00
 
 ▶ **[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-7a|EKO-DSK-7a]]** Yol etkisi sorgusu · sırada
   Ekosistem › FAZ 6 C diski ve fiziksel düzen (2. parça) › 7 › 7a
