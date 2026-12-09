@@ -1,0 +1,74 @@
+[
+ {
+  "soru": "nerede",
+  "kip": "motorsuz",
+  "girdi_toplam": 51531,
+  "yeni": 2,
+  "cache_yaz": 51529,
+  "cache_oku": 0,
+  "cikti": 373,
+  "tur": 1,
+  "ucret": 0.2099817,
+  "cevap": "Proje: PRJ-20261121-mercedes-w220-b-parca. Durum READY_TO_PRINT. Geo QA `W220_B_CAD_v4.stl` PASS (kapalı, manifold, 247x65.5x51.5 mm).\n\nSıradaki iş:\n- Bağımsız `geometry-inspector` denetimi eksik. Bas"
+ },
+ {
+  "soru": "nerede",
+  "kip": "motorlu",
+  "girdi_toplam": 52127,
+  "yeni": 2,
+  "cache_yaz": 28821,
+  "cache_oku": 23304,
+  "cikti": 490,
+  "tur": 1,
+  "ucret": 0.1226501,
+  "cevap": "Kaldığımız yer: `BE-KOK-2` \"Commit'lenmemiş iş: 78 dosya\" (Backend / Çekirdek › motorlu). Kapanmadı. motorlu %45, 3 açık sorun var.\n\nSıradaki iş yine `BE-KOK-2`. 78 dosyalık commit'siz işi toplayıp ka"
+ },
+ {
+  "soru": "dosya",
+  "kip": "motorsuz",
+  "girdi_toplam": 158974,
+  "yeni": 6,
+  "cache_yaz": 28010,
+  "cache_oku": 130958,
+  "cikti": 414,
+  "tur": 3,
+  "ucret": 0.12952740000000001,
+  "cevap": "`scripts/bambu/printer_gate.py`. Yazıcıya gönderme kapısı bu dosyada. `scripts/bambu/bambu.py` yalnız dilimleme tarafı, gönderme eşleşmesi tek satır. Dosyayı açıp içini okumadım, bu yüzden kesinliği e"
+ },
+ {
+  "soru": "dosya",
+  "kip": "motorlu",
+  "girdi_toplam": 160619,
+  "yeni": 6,
+  "cache_yaz": 28894,
+  "cache_oku": 131719,
+  "cikti": 483,
+  "tur": 3,
+  "ucret": 0.1338445,
+  "cevap": "`scripts\\bambu\\printer_gate.py` — yazıcıya gönderme/baskı başlatma kapısı. Ama bu dosya kapalı: `send` hiç ağ bağlantısı kurmaz, yalnız Bambu Studio ile elle gönderme adımlarını verir."
+ },
+ {
+  "soru": "karar",
+  "kip": "motorsuz",
+  "girdi_toplam": 157240,
+  "yeni": 6,
+  "cache_yaz": 28402,
+  "cache_oku": 128832,
+  "cikti": 808,
+  "tur": 3,
+  "ucret": 0.1347141,
+  "cevap": "ADR-005: kalıcı iş deposu = tek SQLite dosyası. Temporal, LangGraph, Redis yok.\n\n- Tablolar: `iş`, `adım`, `olay`.\n- Adım çıktısı SHA-256 ile içerik adresli dosya. Yeniden başlatmada biten adımlar atl"
+ },
+ {
+  "soru": "karar",
+  "kip": "motorlu",
+  "girdi_toplam": 158356,
+  "yeni": 6,
+  "cache_yaz": 28770,
+  "cache_oku": 129580,
+  "cikti": 835,
+  "tur": 3,
+  "ucret": 0.1365309,
+  "cevap": "ADR-005 (`VAREZ_ARCHITECTURE_DECISIONS.md:50`): kalıcı iş deposu = **SQLite**. Temporal, LangGraph, Redis yok.\n\n- Tek dosya, tablolar: `iş`, `adım`, `olay`.\n- Adım çıktısı SHA-256 ile içerik adresli d"
+ }
+]

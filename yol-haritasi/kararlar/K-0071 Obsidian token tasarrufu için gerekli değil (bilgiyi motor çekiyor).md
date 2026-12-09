@@ -57,3 +57,23 @@ iki API çağrısının girdi toplamı (`input + cache_read + cache_creation`) f
 Sonuç: "bilgiyi motor çekiyor" öncülü ikinci projede gerçek sayımla **nerede kaldık** ve **dosya nerede** için doğrulandı (57–66 kat).
 **Ne karar verildi** için tasarruf 6.6 kat ama cevap eksik; MOT-BEY-22 kapanana kadar bu soru için doğrulanmış sayılmaz.
 Sınır: tek oturum, tek model, her soru türünde tek sorgu.
+
+## Uçtan uca oturum sayımı (YAY-HER-13 eki, 2026-12-09)
+
+Yukarıdaki ölçüm yanıtın kaynağı olan araç çıktısını sayar ("motorsuz" = yh haritasını motorsuz okumak). Bu ek, aynı soruyu
+yh'siz ve yh'li iki taze kopyada sıfırdan soran bütün oturumu sayar: ikinci projenin bugünkü hâli, iki kopya (motorsuz: yh yok;
+motorlu: `yh init` + `yh yarim --hepsi --derinlik tam` 20/20, sorgu bulguları adımı boş geçildi, onay turları kopyada `hepsi`).
+Her soru `claude -p` (sonnet), MCP kapalı, yazma araçları kapalı; sayı oturumun gerçek girdi token'ı (yeni + önbellek yazma +
+önbellek okuma). Asıl projeye yazılmadı.
+
+| Soru | Motorsuz | Motorlu | Fark |
+| --- | --- | --- | --- |
+| Nerede kaldık / sıradaki iş | 51 531 (1 tur) | 52 127 (1 tur) | +%1,2 |
+| Dosya nerede (Bambu gönderimi) | 158 974 (3 tur) | 160 619 (3 tur) | +%1,0 |
+| Ne karar verildi (kalıcı iş deposu) | 157 240 (3 tur) | 158 356 (3 tur) | +%0,7 |
+
+Okuma: kısa, taze bir oturumda toplamı her turdaki sabit bağlam (sistem istemi, araçlar, kancalar; tur başına ~50 bin)
+belirliyor; motorsuz ajan dosyaları baştan sona okumuyor, `Grep` ile az okuyor; bu proje "nerede kaldık" bilgisini kendi
+SessionStart kancasıyla zaten veriyor. Bu koşulda tasarruf yok (motorlu ~%1 pahalı). İki ölçüm çelişmez: araç çıktısı
+düzeyindeki 57–66 kat fark gerçek, ama oturum toplamına ancak uzun oturumda ve okunacak çok dosya olduğunda yansır.
+Herkese açık metinde "token tasarrufu" bu sınırla yazılır. Ham sonuç: `yol-haritasi/rapor/token-olcum-yay-her-13.json`.
