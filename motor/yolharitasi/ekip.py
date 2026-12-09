@@ -81,6 +81,11 @@ def makine_rolu(kok: Path) -> str:
     return d if d in EKIP_ROLLER else ""
 
 
+def entegrator_mu(kok: Path) -> bool:
+    """Entegrasyon (birleştirme, ana dala itme) yalnız `ana` rolünde; ekip kipi kapalıysa tek makine entegre eder."""
+    return makine_rolu(kok) != "uye"
+
+
 def _uzak_refler(kok: Path, uzak: str, desen: str = ONEK + "*") -> dict[str, str]:
     """Madde kimliği → uzaktaki sahiplik commit'i."""
     s: dict[str, str] = {}
