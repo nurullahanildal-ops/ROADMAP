@@ -15,7 +15,13 @@ from yolharitasi.ayar import yukle
 
 def _g(dizin: Path, *a: str) -> str:
     r = subprocess.run(
-        ["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=dizin, check=True, capture_output=True, text=True
+        ["git", "-c", "user.name=t", "-c", "user.email=t@t", *a],
+        cwd=dizin,
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     return r.stdout
 
