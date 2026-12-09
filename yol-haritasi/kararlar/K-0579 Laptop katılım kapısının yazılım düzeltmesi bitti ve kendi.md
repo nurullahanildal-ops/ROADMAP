@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-09
 dugum: eko-ktl-8
+uygulandi: 2026-12-09
 ---
 # K-0579 Laptop katılım kapısının yazılım düzeltmesi bitti ve kendi sınamalarından geçti. Son adım, iki bilgisayar arasında gerçek bağlantıyla kapıyı bir kez koşmak; bu adım ağ ve uzak bağlantı istediği için arka plandaki yardımcı yapamaz. Kim koşsun?
 
