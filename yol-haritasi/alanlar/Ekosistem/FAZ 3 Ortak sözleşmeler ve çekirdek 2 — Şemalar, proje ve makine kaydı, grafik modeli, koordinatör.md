@@ -64,3 +64,7 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - sade:: Kişi tek komutla projeleri görür ya da yeni proje kaydeder
   - karar:: K-0620
   - oncelik:: P2
+- [ ] **9** Sorgu düzeltmesi: Ayarlar görünümündeki 'Koşunun aldığı dallar' satırı yalnız global `[kos] yalniz [id:: eko-ckr-9] ^eko-ckr-9
+  - kaynak:: K-0647
+  - efor:: sonnet-medium
+  - alinti:: motor/yolharitasi/haritaveri.py:918#e83f09bf

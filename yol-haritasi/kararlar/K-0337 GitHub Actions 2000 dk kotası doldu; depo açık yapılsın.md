@@ -13,5 +13,5 @@ konu: gizlilik
 
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)
-- Kararlar: [[K-0018 Git geçmişinde ikinci proje var]]
+- Kararlar: [[K-0018 Git geçmişinde ikinci proje var]], [[K-0292 Depo açık yayınlanacak mı; öteki proje adı, e-posta]], [[K-0643 kararı hâlâ 'Depo açık yayınlanmaz' diyor ve geçersiz olduğuna dair]]
 <!-- /yh:baglar -->

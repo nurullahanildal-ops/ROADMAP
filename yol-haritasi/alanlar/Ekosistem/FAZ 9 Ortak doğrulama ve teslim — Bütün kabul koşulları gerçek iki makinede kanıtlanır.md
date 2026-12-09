@@ -63,10 +63,19 @@ Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ek
 - [ ] **6** Teslim [id:: eko-dog-6] [dependsOn:: eko-dog-2, eko-dog-3, eko-dog-4, eko-dog-5] ^eko-dog-6
   - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
   - efor:: sonnet-medium
-  - [ ] **6a** Teslim raporu ve ekleme rehberi [id:: eko-dog-6a] ^eko-dog-6a
+  - [ ] **6a** Teslim raporu ve ekleme rehberi [id:: eko-dog-6a] [dependsOn:: eko-dog-7, eko-dog-8] ^eko-dog-6a
     - not:: Eksik analizi 2026-12-09: Ekosistem bitince .yolharitasi.toml [kos] `yalniz = ["EKO"]` satırı silinir (satırın kendi yorumu), FAZ 3–9 kilometre kapıları doğrulanır.
     - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
     - sade:: yeni proje / model / ajan / özellik ekleme adımları (TASARIM §32), son devir
     - dosyalar:: docs/TASARIM.md, yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
+- [ ] **7** Sorgu düzeltmesi: FAZ 9 teslim planı (EKO-DOG-6a), Ekosistem bitince global `[kos] yalniz = ["EKO" [id:: eko-dog-7] ^eko-dog-7
+  - efor:: sonnet-medium
+  - bulundu:: eko-dog-6a
+  - alinti:: yol-haritasi/alanlar/Ekosistem/FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır.md:67#8d590c76
+- [ ] **8** Genel kullanıcı yolu denemesi: eko kapalıyken temiz kurulum [id:: eko-dog-8] ^eko-dog-8
+  - kabul:: eko tablosu olmayan geçici projede yh kur ve yh hat ilk adımlar hatasız; çıktıda kişisel yol, makine adı ya da VAREZ geçmez; sonuç rapora yazılır
+  - efor:: sonnet-medium
+  - kaynak:: K-0649
+  - sade:: Şirket ayarı olmayan temiz projede kurulum ve ilk adımlar hatasız yürür
