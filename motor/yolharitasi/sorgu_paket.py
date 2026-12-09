@@ -109,6 +109,8 @@ def paket(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]] | None = None) -
 
     def kur(n_yuk: int, n_bul: int, kesim: int) -> str:
         parcalar = [f"## Amaç\n{amac}"]
+        if ayar.kod_kok.resolve() != ayar.kok.resolve():
+            parcalar.append(f"## Kod kökü\n{ayar.kod_kok.as_posix()}\nKod burada; kanıt yolu bu köke göreli yazılır.")
         parcalar.append(
             "## Yük taşıyan seçim\n" + "\n".join(f"- {a['id']} ({a['tur']}): {_kes(a['metin'], kesim)}" for a in yuk[:n_yuk])
         )
@@ -166,47 +168,39 @@ def bulgulari_oku(cikti: str) -> list[dict[str, Any]]:
     return [b for b in veri if isinstance(b, dict)] if isinstance(veri, list) else []
 
 
-def _kanit_yolu(ayar: Ayar, yol_yazi: str) -> Path:
-    """Kanıt yolu kasa kökünden; kökte olmayan çıplak `olaylar.jsonl` durum dizinindeki günlüktür (teşhis özeti kısa yazar)."""
-    yol = (ayar.kok / yol_yazi).resolve()
-    if yol_yazi == GUNLUK and not yol.is_file():
-        return (ayar.durum_dizini / GUNLUK).resolve()
-    return yol
+def _kanit_yollari(ayar: Ayar, yol_yazi: str) -> list[Path]:
+    """Kanıt yolunun kasa ve kod kökündeki var olan karşılıkları (EKO-CKR-19); köklerin dışına çıkan yol sayılmaz.
+
+    Hiçbirinde olmayan çıplak `olaylar.jsonl` durum dizinindeki günlüktür (teşhis özeti kısa yazar)."""
+    kokler = list(dict.fromkeys((ayar.kok.resolve(), ayar.kod_kok.resolve())))
+    adaylar = [(kok / yol_yazi).resolve() for kok in kokler]
+    if yol_yazi == GUNLUK and not any(y.is_file() for y in adaylar):
+        adaylar = [(ayar.durum_dizini / GUNLUK).resolve()]
+    return [y for y in dict.fromkeys(adaylar) if y.is_file() and any(y.is_relative_to(k) for k in kokler)]
 
 
 def kanit_gecerli(ayar: Ayar, kanit: str) -> bool:
-    """`dosya:satır`: dosya kasa içinde var ve satır dosyada var."""
+    """`dosya:satır`: dosya kasada ya da kod kökünde var ve satır dosyada var."""
     e = _KANIT.match(kanit.strip())
     if e is None:
         return False
-    yol = _kanit_yolu(ayar, e["yol"].strip())
-    try:
-        yol.relative_to(ayar.kok.resolve())
-    except ValueError:
-        return False
-    if not yol.is_file():
-        return False
     satir = int(e["satir"])
-    try:
-        n = len(yol.read_text(encoding="utf-8").splitlines())
-    except (OSError, UnicodeDecodeError):
-        return False
-    return 1 <= satir <= n
+    for yol in _kanit_yollari(ayar, e["yol"].strip()):
+        try:
+            n = len(yol.read_text(encoding="utf-8").splitlines())
+        except (OSError, UnicodeDecodeError):
+            continue
+        if 1 <= satir <= n:
+            return True
+    return False
 
 
 def kanit_dosyasi_var(ayar: Ayar, kanit: str) -> bool:
-    """Bayat bulgu süzgeci (MOT-SRG-2): kanıt `dosya[:satır]` kasa içinde hâlâ var mı? Dosya silinmiş / taşınmışsa False."""
+    """Bayat bulgu süzgeci (MOT-SRG-2): kanıt `dosya[:satır]` kasada ya da kod kökünde hâlâ var mı? Silinmiş / taşınmışsa yok."""
     yazi = kanit.strip()
     e = _KANIT.match(yazi)
     yol_yazi = (e["yol"] if e else yazi).strip()
-    if not yol_yazi:
-        return False
-    yol = _kanit_yolu(ayar, yol_yazi)
-    try:
-        yol.relative_to(ayar.kok.resolve())
-    except ValueError:
-        return False
-    return yol.is_file()
+    return bool(yol_yazi) and bool(_kanit_yollari(ayar, yol_yazi))
 
 
 def suz(ayar: Ayar, ham: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[tuple[dict[str, Any], str]]]:

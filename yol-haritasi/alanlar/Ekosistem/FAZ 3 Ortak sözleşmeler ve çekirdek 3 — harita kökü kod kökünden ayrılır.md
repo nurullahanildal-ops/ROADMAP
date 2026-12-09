@@ -81,10 +81,12 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - karar:: K-0745
   - oncelik:: P3
   - kanit:: test 1695/1695 (6 atlandı) .yolharitasi/testler/eko-ckr-18.txt · ruff/mypy temiz · dosya: motor/yolharitasi/bitis.py · dosya: motor/yolharitasi/bosluk.py · dosya: motor/yolharitasi/cli.py · dosya: motor/yolharitasi/guvenlik.py · dosya: motor/yolharitasi/mimari.py · dosya: motor/yolharitasi/sorgu_yarim.py · dosya: motor/yolharitasi/taban.py · dosya: motor/yolharitasi/toplama_uygula.py · dosya: motor/yolharitasi/yapi.py · dosya: skills/yh-kur/SKILL.md · dosya: tests/test_uzak_harita.py
-  - bulunan:: 0/1
-- [ ] **19** Sorgu adımları ayrı kod kökündeki kanıtı görür [id:: eko-ckr-19] ^eko-ckr-19
+  - bulunan:: 1/1
+- [x] **19** Sorgu adımları ayrı kod kökündeki kanıtı görür [id:: eko-ckr-19] ^eko-ckr-19
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/sorgu.py,motor/yolharitasi/sorgu_paket.py,motor/yolharitasi/sorgu_tara.py,motor/yolharitasi/sorgu_taze.py,motor/yolharitasi/sorgu_kayma.py,skills/yh-kur/SKILL.md,tests/test_uzak_harita.py
   - sade:: haritası ayrı depodaki projede sorgu adımları proje kodundaki kanıtı düşürmesin
   - bulundu:: eko-ckr-18
   - karar:: K-0747
+  - oncelik:: P3
+  - kanit:: test 477/477 .yolharitasi/testler/eko-ckr-19.txt · ruff/mypy temiz · dosya: motor/yolharitasi/sorgu_paket.py · dosya: motor/yolharitasi/sorgu_tara.py · dosya: skills/yh-kur/SKILL.md · dosya: tests/test_uzak_harita.py

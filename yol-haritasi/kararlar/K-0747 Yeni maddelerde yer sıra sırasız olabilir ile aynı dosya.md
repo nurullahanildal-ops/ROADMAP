@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-10
 dugum: eko-ckr-19
+uygulandi: 2026-12-10
 ---
 # K-0747 Yeni maddelerde yer / sıra: EKO-CKR-19 sırasız olabilir: EKO-CKR-18 ile aynı dosya (skills/yh-kur/SKILL.md), aralarında bağ yok. Ne yapılsın?
 

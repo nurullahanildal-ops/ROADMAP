@@ -12,8 +12,23 @@ from pathlib import Path
 from unittest import mock
 
 from yolharitasi import ayar as ayar_modulu
-from yolharitasi import bosluk, cli, git, guvenlik, kos, mimari, sorgu_yarim, taban, yapi, yarim, yarim_hepsi
+from yolharitasi import (
+    bosluk,
+    cli,
+    git,
+    guvenlik,
+    kos,
+    mimari,
+    sorgu_paket,
+    sorgu_tara,
+    sorgu_yarim,
+    taban,
+    yapi,
+    yarim,
+    yarim_hepsi,
+)
 from yolharitasi.ayar import yukle
+from yolharitasi.harita import Harita
 from yolharitasi.hata import YhHata
 
 
@@ -245,6 +260,49 @@ class HafifKimlik(unittest.TestCase):
         (self.harita / ".yolharitasi.toml").write_text('[baglanti]\nharita = "projeler/t"\n', encoding="utf-8")
         with self.assertRaisesRegex(YhHata, "da hafif kimlik"):
             yukle(self.proje)
+
+
+class SorguAyriKok(unittest.TestCase):
+    """EKO-CKR-19: sorgu adımları kanıtı ve belgeleri kod kökünde de arar."""
+
+    def setUp(self) -> None:
+        UzakHaritaUcTanUca.setUp(self)  # type: ignore[arg-type]
+        with contextlib.redirect_stdout(io.StringIO()):
+            cli.main(["--kok", str(self.harita), "init"])
+        self.ayar = yukle(self.harita)
+
+    def test_kod_kanidi_dusmez(self) -> None:
+        self.assertTrue(sorgu_paket.kanit_gecerli(self.ayar, "uygulama.py:1"))
+        self.assertTrue(sorgu_paket.kanit_dosyasi_var(self.ayar, "uygulama.py"))
+        self.assertTrue(sorgu_paket.kanit_gecerli(self.ayar, ".yolharitasi.toml:1"))
+        b = {"mercek": "amac", "onem": "ORTA", "ozet": "x", "kanit": "uygulama.py:1"}
+        self.assertEqual(sorgu_paket.suz(self.ayar, [b]), ([b], []))
+
+    def test_gecersiz_kanit_duser(self) -> None:
+        (self.kod.parent / "dis.py").write_text("x\n", encoding="utf-8")
+        for kotu in ("uygulama.py:9", "yok.py:1", "../dis.py:1"):
+            self.assertFalse(sorgu_paket.kanit_gecerli(self.ayar, kotu), kotu)
+
+    def test_ayni_adli_dosyada_satir_kod_kokunde_aranir(self) -> None:
+        (self.harita / "ortak.md").write_text("a\n", encoding="utf-8")
+        (self.kod / "ortak.md").write_text("a\nb\n", encoding="utf-8")
+        self.assertTrue(sorgu_paket.kanit_gecerli(self.ayar, "ortak.md:2"))
+
+    def test_belgeler_kod_kokunden_taranir(self) -> None:
+        (self.kod / "CLAUDE.md").write_text("`src/yok.py` ve `uygulama/yok.md`\n", encoding="utf-8")
+        (self.kod / "docs").mkdir()
+        (self.kod / "docs" / "TASARIM.md").write_text("- **Durum:** kod yok\n", encoding="utf-8")
+        (self.kod / "adr").mkdir()
+        (self.kod / "adr" / "adr-001.md").write_text("# Seçim\n", encoding="utf-8")
+        h = Harita.yukle(self.ayar)
+        for gecis in (sorgu_tara.gecis_c, sorgu_tara.gecis_j):
+            bulgular = gecis(self.ayar, h, [])
+            self.assertTrue(bulgular, gecis.__name__)
+            self.assertTrue(all(sorgu_paket.kanit_gecerli(self.ayar, b["kanit"]) for b in bulgular))
+        self.assertEqual([a["id"] for a in sorgu_tara.proje_kararlari(self.ayar)], ["adr/adr-001.md"])
+
+    def test_paket_kod_kokunu_soyler(self) -> None:
+        self.assertIn(self.kod.as_posix(), sorgu_paket.paket(self.ayar, Harita.yukle(self.ayar)))
 
 
 if __name__ == "__main__":

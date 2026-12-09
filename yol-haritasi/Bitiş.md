@@ -1,13 +1,13 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~1 gün (en iyi ~1 gün, kötü ~2 gün).
-Güven: orta (1097 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (1098 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - ~~FAZ 0 Keşif ve ana plan~~: 45 / 45 madde · bitti (sıra 1, sıralı)
 - ~~FAZ 1 Ortak Git altyapısı~~: 39 / 39 madde · bitti (sıra 2, sıralı)
 - ~~FAZ 2 Laptop katılım kapısı~~: 14 / 14 madde · bitti (sıra 3)
-- FAZ 3 Ortak sözleşmeler ve çekirdek: 32 / 37 madde · kalan ~1 gün (sıra 4, sıralı)
+- FAZ 3 Ortak sözleşmeler ve çekirdek: 33 / 37 madde · kalan ~1 gün (sıra 4, sıralı)
 - FAZ 6 C diski ve fiziksel düzen: 4 / 18 madde · kalan ~1 gün (sıra 4, sıralı)
 - FAZ 4 Ortak beyin ve beceriler: 0 / 12 madde · kalan ~1 gün (sıra 5, sıralı)
 - FAZ 7 Profesyonel kokpit: 21 / 25 madde · kalan ~1 gün (sıra 5)
@@ -25,25 +25,24 @@ gantt
   axisFormat %d.%m
   section FAZ 3 Ortak sözleşmeler ve çekirdek
   FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça) :a0, 2026-12-10, 1d
-  FAZ 3 Ortak sözleşmeler ve çekirdek (3. parça) :a1, 2026-12-10, 1d
   section FAZ 6 C diski ve fiziksel düzen
-  FAZ 6 C diski ve fiziksel düzen (2. parça) :a2, 2026-12-10, 1d
-  FAZ 6 C diski ve fiziksel düzen :a3, after a2, 1d
+  FAZ 6 C diski ve fiziksel düzen (2. parça) :a1, 2026-12-10, 1d
+  FAZ 6 C diski ve fiziksel düzen :a2, after a1, 1d
   section FAZ 4 Ortak beyin ve beceriler
-  FAZ 4 Ortak beyin ve beceriler :a4, after a0 a1 a2 a3, 1d
+  FAZ 4 Ortak beyin ve beceriler :a3, after a0 a1 a2, 1d
   section FAZ 7 Profesyonel kokpit
-  FAZ 7 Profesyonel kokpit (2. parça) :a5, 2026-12-10, 1d
-  FAZ 7 Profesyonel kokpit (3. parça) :a6, 2026-12-10, 1d
+  FAZ 7 Profesyonel kokpit (2. parça) :a4, 2026-12-10, 1d
+  FAZ 7 Profesyonel kokpit (3. parça) :a5, 2026-12-10, 1d
   section FAZ 5 Bilgi indeksi ve token
-  FAZ 5 Bilgi indeksi ve token :a7, after a0 a1 a2 a3 a4 a5 a6, 1d
+  FAZ 5 Bilgi indeksi ve token :a6, after a0 a1 a2 a3 a4 a5, 1d
   section FAZ 6-C Eski kaynak temizliği
-  FAZ 6 C diski ve fiziksel düzen :a8, after a0 a1 a2 a3 a4 a5 a6 a7, 1d
+  FAZ 6 C diski ve fiziksel düzen :a7, after a0 a1 a2 a3 a4 a5 a6, 1d
   section FAZ 8 VAREZ tam entegrasyon
-  FAZ 8 VAREZ tam entegrasyon :a9, after a0 a1 a2 a3 a4 a5 a6 a7, 1d
+  FAZ 8 VAREZ tam entegrasyon :a8, after a0 a1 a2 a3 a4 a5 a6, 1d
   section FAZ 9 Ortak doğrulama ve teslim
-  FAZ 9 Ortak doğrulama ve teslim :a10, after a0 a1 a2 a3 a4 a5 a6 a7 a8 a9, 1d
+  FAZ 9 Ortak doğrulama ve teslim :a9, after a0 a1 a2 a3 a4 a5 a6 a7 a8, 1d
   section Kilometre taşı yok
-  Ekip kipi — her makine GitHub klonundan bağımsız geliştirici (3. parça) :a11, 2026-12-10, 1d
-  Harita (13. parça) :a12, 2026-12-10, 1d
-  Plan yürütücü (28. parça) :a13, 2026-12-10, 1d
+  Ekip kipi — her makine GitHub klonundan bağımsız geliştirici (3. parça) :a10, 2026-12-10, 1d
+  Harita (13. parça) :a11, 2026-12-10, 1d
+  Plan yürütücü (28. parça) :a12, 2026-12-10, 1d
 ```

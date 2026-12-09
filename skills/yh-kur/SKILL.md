@@ -90,8 +90,8 @@ kaydetme; geçiş ayrı iştir, kişiye söyle.
    dosyaya dokunulmaz.
 4. **Yarım proje:** açık dallar ve commit'lenmemiş işler `[/]` maddelere bağlanır; ilk kart kaldığımız yerden başlar.
    `kod_dizini` ayrı olan kayıtta hat (`yh --kok <H> yarim …`) git'i, defterleri, kodu, test komutlarını ve toplamayı
-   proje klasöründe yürütür; harita kayıtları `<H>`de kalır. Sınır: sorgu adımları proje kodundaki kanıtı henüz
-   görmüyor; bu düzende `yh --kok <H> yarim --hepsi --derinlik standart` koş, `tam` seçme.
+   proje klasöründe yürütür; harita kayıtları `<H>`de kalır. Sorgu adımları da proje kodundaki kanıtı görür
+   (`dosya:satır` proje klasörüne göreli), her derinlik seçilebilir.
    Kurulum onaylanınca hat kendiliğinden başlar: `yh yarim --hepsi` (K-0172). Kişi adım komutu yazmaz, `/yh-sorgula`
    gerekmez; sorgu paketi çıkınca istemi yanıtla, sorular tek onay turunda gelir (`yh sor bekleyen_sorular`), cevaptan
    sonra aynı komut sürer. Hat bitince `/yh-kos` kişisiz maddeleri sürer.
