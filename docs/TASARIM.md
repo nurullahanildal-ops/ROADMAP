@@ -1631,7 +1631,9 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
   (gh yoksa elle PR yolu yazılır).
 - **Ana makine:** dal açmaz (ekip kipinde gece dalı da açılmaz). Biten her madde commit'lenir, `origin/<ana>` birleştirilip
   zorlamasız itilir (K-0322, K-0323): üye biteni hemen görür, sahiplik kalkar. `yh ekip al`: bekleyen ekip dalları,
-  `merge-tree` ile çakışma; `sina`: birleşik hâl geçici iş ağacında test; `birlestir`: `merge --no-ff`, `yh uret`,
+  `merge-tree` ile çakışma; `sina`: birleşik hâl geçici iş ağacında test
+  (`[ekip] sina = "etkilenen"`: yalnız bağlı testler, bağlı test yoksa tam takım; sıfır test geçti sayılmaz, `oto_al`
+  yalnız koşup geçen dalı birleştirir); `birlestir`: `merge --no-ff`, `yh uret`,
   üretilen notlar commit'lenir.
 - **Kendiliğinden eşitleme (`[ekip] oto_esitle`, kişi isteği 2026-12-06):** `yh ekip dinle` her turda, bu makinede
   koşu yoksa: ana dal `origin/<ana>`'nın gerisindeyse `--ff-only` ileri sarılır; üye, birleşmiş `yh/<makine>/*` dalında

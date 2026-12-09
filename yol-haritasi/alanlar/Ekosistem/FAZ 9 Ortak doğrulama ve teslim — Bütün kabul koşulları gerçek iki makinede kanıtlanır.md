@@ -70,6 +70,7 @@ Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ek
     - dosyalar:: docs/TASARIM.md, yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - bulunan:: 0/1
 - [ ] **7** Sorgu düzeltmesi: FAZ 9 teslim planı (EKO-DOG-6a), Ekosistem bitince global `[kos] yalniz = ["EKO" [id:: eko-dog-7] ^eko-dog-7
   - efor:: sonnet-medium
   - bulundu:: eko-dog-6a

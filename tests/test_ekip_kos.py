@@ -562,7 +562,8 @@ class SurekliOtoAlTest(EkipKurulum):
             mock.patch.object(kos, "kaydet", return_value="TAMAM model: sonnet · efor: medium"),
             mock.patch.object(kos, "madde_commit", return_value=None),
             mock.patch.object(kos, "gorunum_yenile"),
-            mock.patch.object(kos, "_test_komutu", return_value=""),  # sina test komutu çalıştırmasın
+            mock.patch.object(kos, "_test_komutu", return_value="py -m unittest"),
+            mock.patch.object(ekip_kos, "_komut_calistir", return_value=(0, "Ran 1 test in 0.1s\n\nOK\n")),
         ):
             kos._sur(a, calistir=lambda *_a: (0, ""), azami=3, uyku=uyku, dal_ac=False, kip="gece", surekli=True)
 
