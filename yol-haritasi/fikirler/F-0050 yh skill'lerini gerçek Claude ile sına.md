@@ -8,7 +8,8 @@ boyut: M
 merdiven: 2
 dogrulandi: evet
 maddeler: yay-her-16, yay-her-16a, yay-her-16b
-ilerleme: 0/2
+ilerleme: 2/2
+uygulandi: 2026-12-09
 ---
 # F-0050 yh skill'lerini gerçek Claude ile sına
 
