@@ -55,7 +55,7 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - karar:: K-0610
   - oncelik:: P2
   - kanit:: test 33/33 (test_eko_katalog, test_eko_windows), ruff temiz, mypy temiz, dosya: motor/yolharitasi/eko/katalog.py, dosya: tests/test_eko_katalog.py
-- [ ] **1b-3** Proje kaydı komutu (yh eko proje) [id:: eko-ckr-1b-3] [dependsOn:: eko-ckr-1b-2] ^eko-ckr-1b-3
+- [x] **1b-3** Proje kaydı komutu (yh eko proje) [id:: eko-ckr-1b-3] [dependsOn:: eko-ckr-1b-2] ^eko-ckr-1b-3
   - ust:: eko-ckr-1b
   - kabul:: yh eko proje kayıtları listeler, ad verilirse --aciklama/--tur ile kaydeder; --json {projeler, hatalar} verir; hata varsa çıkış 1; komut düzeyi test (geçici harita) geçer, ruff+mypy temiz
   - boyut:: S
@@ -64,6 +64,7 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - sade:: Kişi tek komutla projeleri görür ya da yeni proje kaydeder
   - karar:: K-0620
   - oncelik:: P2
+  - kanit:: test 1479/1479 (6 atlandı; tests.test_eko_katalog komut testleri dahil), ruff ve mypy temiz; dosya: motor/yolharitasi/cli.py, tests/test_eko_katalog.py
 - [ ] **9** Sorgu düzeltmesi: Ayarlar görünümündeki 'Koşunun aldığı dallar' satırı yalnız global `[kos] yalniz [id:: eko-ckr-9] ^eko-ckr-9
   - kaynak:: K-0647
   - efor:: sonnet-medium

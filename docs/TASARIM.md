@@ -1683,6 +1683,8 @@ Kategori `EKO`, FAZ başına bir fikir, bir alan, bir kilometre taşı.
   - `80-SERVIS\gitea\`
   - `03-ORTAK-VARLIKLAR` ve `90-YEDEKLER` kopya olmaz: README, R-104 `C:\VAREZ\20-ciktilar` ve `C:\VAREZ_BACKUPS`'ı gösterir.
     Veri ve çıktı R-104 kökü `C:\VAREZ\`'de kalır.
+  - İskelet (EKO-DSK-2a, ana makine): üst klasörler kuruldu, kökte `.git` yok. `00`, `01`, `02`, `04` boştur;
+    içerik taşıma dalgalarıyla (EKO-DSK-3) ve indeksle gelir. `ROADMAP\` alt klasörü taşımada oluşur.
 - **Beyin:**
   - Genel beyin metni `eko/beyin/GENEL.md` (≤150 satır). `C:\VAREZ-SIRKET\CLAUDE.md` onu yalnız `@` ile içe aktarır;
     üst dizin yükleme ve `@` resmî belgeyle doğrulanır (EKO-BYN-1a).

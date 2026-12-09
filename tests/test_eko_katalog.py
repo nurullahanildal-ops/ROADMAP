@@ -2,11 +2,16 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
+import json
 import tempfile
 import tomllib
 import unittest
 from pathlib import Path
 
+from tests.ornek import KasaTesti
+from yolharitasi import cli
 from yolharitasi.eko import katalog, sema
 from yolharitasi.hata import YhHata
 from yolharitasi.makine import Makine
@@ -123,6 +128,47 @@ class MakineKatalogTestleri(unittest.TestCase):
         sonuc = katalog.birlestir(k, yerel)
         self.assertIsNone(sonuc[0][1])
         self.assertEqual(sonuc[1][1], yerel[0])
+
+
+class ProjeKomutTestleri(KasaTesti):
+    """EKO-CKR-1b-3: `yh eko proje` komutu, geçici harita üzerinde."""
+
+    def calistir(self, *argv: str) -> tuple[int, str]:
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti), contextlib.redirect_stderr(cikti):
+            kod = cli.main(["--kok", str(self.kok), "eko", "proje", *argv])
+        return kod, cikti.getvalue()
+
+    def test_kaydet_ve_listele(self) -> None:
+        kod, metin = self.calistir("--json")
+        self.assertEqual((kod, json.loads(metin)), (0, {"projeler": [], "hatalar": []}))
+        kod, metin = self.calistir("p1", "--tur", "oyun", "--aciklama", "deneme")
+        self.assertEqual(kod, 0, metin)
+        self.assertIn("proje kaydedildi: p1", metin)
+        kod, metin = self.calistir()
+        self.assertEqual(kod, 0)
+        self.assertIn("- p1 (oyun)", metin)
+        veri = json.loads(self.calistir("--json")[1])
+        self.assertEqual(veri["hatalar"], [])
+        self.assertEqual(
+            [(p["ad"], p["tur"], p["aciklama"]) for p in veri["projeler"]], [("p1", "oyun", "deneme")]
+        )
+
+    def test_ayni_ad_ve_adsiz_secenek_reddedilir(self) -> None:
+        self.assertEqual(self.calistir("p1")[0], 0)
+        self.assertNotEqual(self.calistir("p1")[0], 0)
+        self.assertNotEqual(self.calistir("--tur", "oyun")[0], 0)
+
+    def test_bozuk_kayit_cikis_1(self) -> None:
+        self.assertEqual(self.calistir("p1")[0], 0)
+        yol = next(self.kok.rglob("eko/projeler.toml"))
+        (yol.parent / "bozuk.toml").write_text("bozuk [[", encoding="utf-8")
+        kod, metin = self.calistir("--json")
+        self.assertEqual(kod, 1)
+        veri = json.loads(metin)
+        self.assertEqual([p["ad"] for p in veri["projeler"]], ["p1"])
+        self.assertTrue(any("bozuk.toml" in h for h in veri["hatalar"]))
+        self.assertEqual(self.calistir()[0], 1)
 
 
 if __name__ == "__main__":

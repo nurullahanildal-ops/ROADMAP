@@ -11,11 +11,12 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
 - [ ] **1** Manifest motoru [id:: eko-dsk-1] ^eko-dsk-1
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium
-  - [ ] **1a** Manifest [id:: eko-dsk-1a] [dependsOn:: eko-ckr-1b-3] ^eko-dsk-1a
+  - [x] **1a** Manifest [id:: eko-dsk-1a] [dependsOn:: eko-ckr-1b-3] ^eko-dsk-1a
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - dosyalar:: motor/yolharitasi/eko/tasima.py, tests/test_eko_tasima.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: dosya: motor/yolharitasi/eko/tasima.py; dosya: tests/test_eko_tasima.py; test 18/18
   - [ ] **1b** Doğrula-kopyala-karşılaştır [id:: eko-dsk-1b] [dependsOn:: eko-dsk-1a] ^eko-dsk-1b
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - dosyalar:: motor/yolharitasi/eko/tasima.py, tests/test_eko_tasima.py
@@ -27,15 +28,16 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - dosyalar:: motor/yolharitasi/eko/tasima.py, tests/test_eko_tasima.py
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **2** Çalışma merkezi iskeleti [id:: eko-dsk-2] ^eko-dsk-2
+- [x] **2** Çalışma merkezi iskeleti [id:: eko-dsk-2] ^eko-dsk-2
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium
   - makine:: ana
-  - [ ] **2a** C:\VAREZ-SIRKET\ [id:: eko-dsk-2a] [dependsOn:: eko-ckr-1b-3] ^eko-dsk-2a
+  - [x] **2a** C:\VAREZ-SIRKET\ [id:: eko-dsk-2a] [dependsOn:: eko-ckr-1b-3] ^eko-dsk-2a
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - dosyalar:: docs/TASARIM.md
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: dosya: docs/TASARIM.md; C:\VAREZ-SIRKET altında 7 üst klasör var (00,01,02,03,04,80,90), kökte .git yok, 03 ve 90 README kopyasız yeri gösteriyor; test 330/330
 - [ ] **3** Onaylı taşıma dalgaları [id:: eko-dsk-3] [dependsOn:: eko-dsk-1, eko-dsk-2] ^eko-dsk-3
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium

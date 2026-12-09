@@ -8,7 +8,7 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
 
 Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit modül iskeleti · Kısıt (K-0403): eko kodu isteğe bağlı, makine adı / adres / port / kişisel yol sabiti yok, ayardan okunur; yalnız maddeye bağlı testleri koş, tam takım yok.
 
-- [ ] **1** Katalog çekirdeği [id:: eko-ckr-1] ^eko-ckr-1
+- [x] **1** Katalog çekirdeği [id:: eko-ckr-1] ^eko-ckr-1
   - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
   - efor:: sonnet-medium
   - [x] **1a** Sürümlü şema [id:: eko-ckr-1a] ^eko-ckr-1a
@@ -17,7 +17,7 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 12/12 tests.test_eko_katalog; ruff temiz; mypy temiz; dosya: motor/yolharitasi/eko/sema.py
-  - [/] **1b** Proje kaydı [id:: eko-ckr-1b] [dependsOn:: eko-ckr-1a, mot-dzn-2c] ^eko-ckr-1b
+  - [x] **1b** Proje kaydı [id:: eko-ckr-1b] [dependsOn:: eko-ckr-1a, mot-dzn-2c] ^eko-ckr-1b
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - dosyalar:: motor/yolharitasi/eko/katalog.py, motor/yolharitasi/cli.py, tests/test_eko_katalog.py
     - efor:: sonnet-medium
@@ -28,12 +28,13 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 18/18, ruff ve mypy temiz
-  - [ ] **1d** Modül yalıtımı [id:: eko-ckr-1d] [dependsOn:: eko-ckr-1b] ^eko-ckr-1d
+  - [x] **1d** Modül yalıtımı [id:: eko-ckr-1d] [dependsOn:: eko-ckr-1b] ^eko-ckr-1d
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - sade:: bozuk kayıt ya da modül hatası tek modülde kalır, olay günlüğüne düşer
     - dosyalar:: motor/yolharitasi/eko/katalog.py, tests/test_eko_katalog.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 46/46 (test_altsurec_kodlama, test_eko_katalog, test_eko_windows), ruff ve mypy temiz; dosya: motor/yolharitasi/eko/katalog.py, tests/test_eko_katalog.py
 - [ ] **2** Grafik veri modeli [id:: eko-ckr-2] [dependsOn:: eko-ckr-1] ^eko-ckr-2
   - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
   - efor:: sonnet-medium
