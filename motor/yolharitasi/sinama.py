@@ -71,3 +71,33 @@ def sinayici_sec(
         if karar_ver(ayar, yuk).sina:
             adaylar.append((0 if ayar.politika == "once" else 1, yuk if yuk is not None else 0.0, ad))
     return [ad for _, _, ad in sorted(adaylar)]
+
+
+# --- Sınama durum modeli (MOT-KOS-137a) ---
+# Sonuç beş durumdan biridir; "hiç test seçilmedi" geçti sayılmaz.
+DURUMLAR = ("gecti", "kaldi", "hata", "atlandi", "secilmedi")
+# Yalnız `gecti` işi kapatmaya yeter.
+GECER = frozenset({"gecti"})
+
+
+def durum_belirle(
+    secilen: int, gecen: int = 0, kalan: int = 0, hata: bool = False,
+    atlandi: bool = False,
+) -> str:
+    """Sayımlardan tek durum üretir. Önce hata, sonra atlama; sıfır test
+    seçilmişse `secilmedi` (geçti DEĞİL); kalan varsa `kaldi`."""
+    if hata:
+        return "hata"
+    if atlandi:
+        return "atlandi"
+    if secilen <= 0:
+        return "secilmedi"
+    if kalan > 0 or gecen < secilen:
+        return "kaldi"
+    return "gecti"
+
+
+def gecti_mi(durum: str) -> bool:
+    if durum not in DURUMLAR:
+        raise ValueError(f"bilinmeyen sınama durumu: {durum}")
+    return durum in GECER
