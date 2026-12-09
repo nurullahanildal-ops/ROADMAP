@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %99 (1103 / 1106 yaprak) · güncellendi 2026-12-09T04:30:29+03:00
+yol-haritasi · %99 (1104 / 1109 yaprak) · güncellendi 2026-12-09T05:43:34+03:00
 
-▶ **[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-16b|YAY-HER-16b]]** Uçtan uca durum sınaması betiği, elle çalışır · sırada
-  Yayın › Herkese açık sürüm (5. parça) › 16 › 16b
+▶ **[[Beyin ve devir 4 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-20|MOT-BEY-20]]** Devir kartı 'Biten yok' diyor; oturumda yarım hat adımları kapanmışken · sırada
+  Motor › Beyin ve devir (4. parça) › 20
 
 ## Sırada
 
-1. [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-16b|YAY-HER-16b]] Uçtan uca durum sınaması betiği, elle çalışır
-2. [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12b|YAY-HER-12b]] Deneme kaydı: sorulan soru sayısı, takılan adımlar, bulunan hatalar madde olarak bağlanır
+1. [[Beyin ve devir 4 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-20|MOT-BEY-20]] Devir kartı 'Biten yok' diyor; oturumda yarım hat adımları kapanmışken
+2. [[Beyin ve devir 4 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-21|MOT-BEY-21]] Devir kartı 'Sırada' satırı kişide bekleyen onay turu varken açık dal maddesini öneriyor
 
-Biten / iptal yaprak: 1128
+Biten / iptal yaprak: 1129

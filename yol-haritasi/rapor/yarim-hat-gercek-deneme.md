@@ -88,3 +88,38 @@ yh dosyaları. Push yok.
 - İlk devir kartı: proje %47 (215 / 448), sırada UI-SRC-2; 13 soru, 23 iş kişide; 10 çözümsüz sorun.
 - Asıl proje: `git status` 44 dosya, HEAD b73929e; denemeden önce ve sonra aynı.
 - Takılan adım: yok. Toplama kopyada uygulandı: dal 42 → 2, 82 yedek etiketi (gerçek projede 42 dal, 0 etiket; dokunulmadı). Gerçek projede aynı toplama kişi onayıyla ayrıca yapılır.
+
+## Deneme kaydı (YAY-HER-12b), 2026-12-09
+
+### Kişiye sorulan soru
+
+Sayım kaynağı: bu deponun olay günlüğü (`_durum/olaylar.jsonl`, izlenmeden önceki son hali `git show 7f99ba38^:…`, 4534 satır,
+2026-12-01'den başlar). `yay-her-12` ağacına bağlı olaylar: `sorun` 2, `karar` 2, `cevap` 1, `kapi_onay` 1, `bitti_reddi` 2.
+
+- Günlükte görünen kişi soruları: 2 sorun (S-0072 engel, S-0074 onay), 2 karar (K-0235, K-0276).
+- `sorunlar/` klasöründe denemeye bağlı soru kaydı 4: S-0050, S-0051, S-0072, S-0074. S-0050 ve S-0051 günlük penceresinden
+  (2026-12-01) önce açıldığı için olay sayımına girmiyor.
+- İkinci projenin içinde sorulan sorular (deneme 2'de elle yazılan 3) o projenin kendi günlüğünde; günlük bu makinede (dizüstü) yok,
+  sayılamadı. Sayım YAY-HER-12c olarak masaüstüne bırakıldı.
+
+### Takılan adımlar
+
+| Deneme | Adım | Takılma | Çözüm |
+| --- | --- | --- | --- |
+| 2 | 11 sorgu bulguları | ajan çıktısı bekledi | denetçi cevabı yazıldı |
+| 2 | 14 güvenlik taraması | iki kez: sınama verisindeki sahte anahtar kritik sayıldı | MOT-BAS-127 (S-0072) |
+| 2 | 19 onay turu | kişi iki konuyu bekletti (boşluk, toplama) | deneme 3'te kopyada "hepsi" |
+| 2 | 20 kod kapısı | onay turu açık olduğu için çalışmadı | deneme 3'te geçti |
+| 3 | — | yok, 20/20 | — |
+| kapanış | YAY-HER-12a `yh bitti` | 2 ret (öteki depo commit'i bulunamadı; kanıt biçimi tanınmadı) | `dosya:` kanıtı |
+
+### İlk devir kartı
+
+Deneme 2 bölümündeki kart (adsızlaştırılmış). Deneme 3 kartı: proje %47 (215 / 448), sırada UI-SRC-2, 13 soru, 23 iş kişide, 10 çözümsüz sorun.
+
+### Bulunan hatalar (her biri `bulundu:: yay-her-12` ağacında)
+
+- Deneme 1 (YAY-HER-12): MOT-BAS-66, 67, 68, 69, 70 — hepsi kapandı.
+- Deneme 2-3 (YAY-HER-12a): MOT-BAS-124, 125, 126, 127, 128, 129, 130, 131, 132 — hepsi kapandı.
+- Bu kayıtta açılan (YAY-HER-12): MOT-BEY-20 (kart "Biten yok" diyor), MOT-BEY-21 (kart onay beklerken açık dal öneriyor),
+  YAY-HER-12c (ikinci projenin günlüğünden soru sayımı).

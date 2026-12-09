@@ -1,0 +1,22 @@
+---
+tur: alan
+kategori: "[[Motor]]"
+kod: MOT-BEY
+---
+# Beyin ve devir (4. parça)
+
+- [ ] **20** Devir kartı 'Biten yok' diyor; oturumda yarım hat adımları kapanmışken [id:: mot-bey-20] ^mot-bey-20
+  - kabul:: yarım hat adımı kapanan oturumda Biten satırı o adımları sayar; testle
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/devir.py,tests/test_devir.py
+  - sade:: Devir kartı bu oturumda biten hat adımlarını da 'biten' diye göstersin.
+  - bulundu:: yay-her-12
+- [ ] **21** Devir kartı 'Sırada' satırı kişide bekleyen onay turu varken açık dal maddesini öneriyor [id:: mot-bey-21] ^mot-bey-21
+  - kabul:: kişiden onay bekleyen hat konusu varken Sırada onu ya da Senden satırını öne alır; testle
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/devir.py,tests/test_devir.py
+  - sade:: Kişi bir onay beklerken kart başka işi 'sırada' diye göstermesin.
+  - bulundu:: yay-her-12
+  - karar:: K-0580
