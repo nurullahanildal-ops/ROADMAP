@@ -44,7 +44,7 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - karar:: K-0600
   - oncelik:: P2
   - kanit:: test 19/19 tests.test_eko_katalog; ruff+mypy temiz; dosya: motor/yolharitasi/eko/katalog.py
-- [ ] **1b-2** Proje kaydı yazma [id:: eko-ckr-1b-2] [dependsOn:: eko-ckr-1b-1] ^eko-ckr-1b-2
+- [x] **1b-2** Proje kaydı yazma [id:: eko-ckr-1b-2] [dependsOn:: eko-ckr-1b-1] ^eko-ckr-1b-2
   - ust:: eko-ckr-1b
   - kabul:: katalog.proje_ekle doğrulanmış kaydı eko/projeler.toml'a LF ile ekler; geçersiz kayıt ve aynı ad (büyük/küçük harf duyarsız) YhHata verir; tırnak, ters bölü ve satır sonu içeren değer geri okununca aynı çıkar (TOML kaçışı); testler geçer, ruff+mypy temiz
   - boyut:: S
@@ -53,6 +53,7 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - sade:: Yeni proje deftere güvenle eklenir; aynı ad iki kez yazılmaz, bozuk kayıt reddedilir
   - karar:: K-0610
   - oncelik:: P2
+  - kanit:: test 33/33 (test_eko_katalog, test_eko_windows), ruff temiz, mypy temiz, dosya: motor/yolharitasi/eko/katalog.py, dosya: tests/test_eko_katalog.py
 - [ ] **1b-3** Proje kaydı komutu (yh eko proje) [id:: eko-ckr-1b-3] [dependsOn:: eko-ckr-1b-2] ^eko-ckr-1b-3
   - ust:: eko-ckr-1b
   - kabul:: yh eko proje kayıtları listeler, ad verilirse --aciklama/--tur ile kaydeder; --json {projeler, hatalar} verir; hata varsa çıkış 1; komut düzeyi test (geçici harita) geçer, ruff+mypy temiz
