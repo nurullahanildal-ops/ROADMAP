@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %92 (1137 / 1228 yaprak) · güncellendi 2026-12-09T20:33:25+03:00
+yol-haritasi · %92 (1138 / 1228 yaprak) · güncellendi 2026-12-09T20:33:54+03:00
 
 ▶ **[[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-23|MOT-EKP-23]]** Çözüm: Elle commit test kapısından geçmiyor · sırada
   Motor › Ekip kipi — her makine GitHub klonundan bağımsız geliştirici › 23
@@ -12,7 +12,7 @@ yol-haritasi · %92 (1137 / 1228 yaprak) · güncellendi 2026-12-09T20:33:25+03:
 2. [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-24|MOT-EKP-24]] Çözüm: Bölünmüş üst madde sahipliği alan kilidini tutuyor
 3. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-40|EKO-KSF-40]] Önlem: Skill talimatı paket sözleşmesini tekrarlamamalı, çelişmemeli
 4. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-41|EKO-KSF-41]] Önlem: Boş test seçimi geçti sayılmaz
-5. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137a|MOT-KOS-137a]] Sınama durum modeli
+5. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137b|MOT-KOS-137b]] Ref kuyruğu
 6. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139c|MOT-KOS-139c]] test_kos bölme
 7. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138a|MOT-KOS-138a]] Zincirleme seçici
 8. [[Ekip kipi 3 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-25|MOT-EKP-25]] test_bekci ana dalda kırık: K-0659 cevabındaki öteki proje adı bekçiye takılıyor
@@ -23,4 +23,4 @@ yol-haritasi · %92 (1137 / 1228 yaprak) · güncellendi 2026-12-09T20:33:25+03:
 - [[S-0165 Elle commit test kapısından geçmiyor]] (hata)
 - [[S-0167 Bölünmüş üst madde sahipliği alan kilidini tutuyor]] (hata)
 
-Biten / iptal yaprak: 1162
+Biten / iptal yaprak: 1163
