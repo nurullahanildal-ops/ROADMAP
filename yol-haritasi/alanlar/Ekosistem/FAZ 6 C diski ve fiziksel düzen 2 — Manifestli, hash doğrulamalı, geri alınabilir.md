@@ -6,12 +6,13 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
 ---
 # FAZ 6 C diski ve fiziksel düzen (2. parça)
 
-- [ ] **7a** Yol etkisi sorgusu [id:: eko-dsk-7a] ^eko-dsk-7a
+- [x] **7a** Yol etkisi sorgusu [id:: eko-dsk-7a] ^eko-dsk-7a
   - ust:: eko-dsk-7
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - dosyalar:: motor/yolharitasi/eko/etki.py, tests/test_eko_etki.py
   - efor:: sonnet-medium
   - oncelik:: P3
+  - kanit:: test 8/8 tests.test_eko_etki (+ test_eko_tasima 32/32), ruff temiz, mypy temiz; dosya: motor/yolharitasi/eko/etki.py, tests/test_eko_etki.py
 - [ ] **7b** Karantina [id:: eko-dsk-7b] [dependsOn:: eko-dsk-7a, eko-dsk-1b] ^eko-dsk-7b
   - ust:: eko-dsk-7
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
