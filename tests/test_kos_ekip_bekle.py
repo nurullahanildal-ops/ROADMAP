@@ -74,6 +74,22 @@ class EkipBekleTest(KasaTesti):
         self.assertEqual(son, SAHIPLI)
         self.assertEqual(len(uykular), 2)
 
+    def test_bekleyiste_motor_degisince_yeniden_baslar(self) -> None:
+        """2026-12-10: madde alamayan sürücü motor değişikliğini görmüyor, eski kodla saatlerce ekip dalı sınıyordu."""
+        izler = iter(["eski"])
+        uykular: list[float] = []
+        with (
+            mock.patch.object(kos, "sonraki", return_value=SAHIPLI),
+            mock.patch.object(kos, "devret", return_value="sürücü başladı") as devret,
+        ):
+            son = kos._sur(
+                self.ayar, calistir=lambda *a: (0, ""), azami=3, uyku=uykular.append, dal_ac=False, kip="gece",
+                iz=lambda: next(izler, "yeni"),
+            )
+        self.assertTrue(son.startswith("YENİDEN "), son)
+        self.assertEqual(devret.call_args.kwargs["azami"], 3)
+        self.assertEqual(uykular, [], "motor değişti: uyumadan yeniden başlar")
+
 
 class EsDonguEkipBekleTest(KasaTesti):
     def setUp(self) -> None:
@@ -99,6 +115,18 @@ class EsDonguEkipBekleTest(KasaTesti):
             )
         self.assertEqual(son, "DUR plan bitti")
         self.assertEqual(uykular.count(kos.EKIP_BEKLE_SN), 1)
+
+    def test_paralel_bekleyiste_motor_degisince_cikar(self) -> None:
+        izler = iter(["eski"])
+        with (
+            mock.patch.object(kos, "sonraki", return_value=SAHIPLI),
+            mock.patch.object(kos, "kod_izi", side_effect=lambda *a: next(izler, "yeni")),
+        ):
+            son = esdongu.surdur(
+                self.ayar, lambda *a: (0, ""), 3, lambda _s: None, time.time, True, False, True, lambda: False
+            )
+        self.assertEqual(son, esdongu.MOTOR_DEGISTI)
+        self.assertTrue(any(a in son for a in kos._BEKCI_YENIDEN), "bekçi yeni kodla diriltir")
 
 
 if __name__ == "__main__":

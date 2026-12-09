@@ -35,6 +35,8 @@ from .harita import Harita
 Calistir = Callable[[Ayar, str, str, str, int], tuple[int, str]]
 Saglik = Callable[[Ayar, set[str]], object]
 SAGLIK_SN = 300.0
+# bekleyişte motor kodu değişti: döngü çıkar, bekçi (`kos._BEKCI_YENIDEN`) sürücüyü yeni kodla diriltir
+MOTOR_DEGISTI = "motor kodu değişti: sürücü yeni süreçte yeniden başlıyor"
 
 
 def _saglik_araligi(ayar: Ayar) -> float:
@@ -185,6 +187,10 @@ class Dongu:
         self.tur = 0
         self.durdur: str | None = None  # dolu ise yeni iş başlamaz; yürüyenler biter
         self.limit: tuple[str, float | None] | None = None
+        self.ilk_iz = kos.kod_izi()  # bekleyişte motor değişirse sürücü yeni süreçte yeniden başlar (bekçi diriltir)
+
+    def _motor_degisti(self) -> bool:
+        return kos.kod_izi() != self.ilk_iz
 
     # -- seçim -------------------------------------------------------------------------------------------------------
     def _yeni(self, k: int) -> str | None:
@@ -538,12 +544,18 @@ class Dongu:
                     and self.ekip_beklenen < kos.EKIP_BEKLE_AZAMI_SN
                     and kos.ekip_bekler_mi(self.ayar, son)
                 ):
-                    kos.ekip_bekle(self.ayar, son, self.uyku)
+                    kos.ekip_bekle(self.ayar, son, self.uyku, dur=self._motor_degisti)
                     self.ekip_beklenen += kos.EKIP_BEKLE_SN
+                    if self._motor_degisti():
+                        return MOTOR_DEGISTI
                     continue
                 # MOT-KOS-128a: gece kipi kişi durdurana kadar sürer; soru / sorgu / hazır iş yokken bekleyip yeniden seçer
                 if son is not None and self.bekle and self.surekli and kos.bosta_bekler_mi(son):
-                    self.bosta_neden = kos.bosta_bekle(self.ayar, son, self.uyku, self.bosta_neden)
+                    self.bosta_neden = kos.bosta_bekle(
+                        self.ayar, son, self.uyku, self.bosta_neden, dur=self._motor_degisti
+                    )
+                    if self._motor_degisti():
+                        return MOTOR_DEGISTI
                     if self.tazele is not None:
                         kos.tazele_cagir(self.ayar, self.tazele)
                     continue

@@ -697,7 +697,8 @@ def oto_al(
     itilir (sahiplik sonraki seçimde kalkar, zincir ana dalda ilerler). Çakışan / kırık dal kişiye kalır; aynı uç commit
     bir daha sınanmaz (`ekip_oto_al_red`). Harita notu dışında kirli ağaçta hiçbir şey yapılmaz; sınama sürerken ağaç
     kod değişikliğiyle kirlenirse birleşim yapılmaz (kişinin yarım işi "harita notu" diye commit'lenmez).
-    `en_cok` > 0: en çok bu kadar dal sınanır. `dur()` doğruysa (ör. bu makinede koşu başladı) birleşimden önce durulur.
+    `en_cok` > 0: en çok bu kadar dal sınanır. `dur()` doğruysa (ör. bu makinede koşu başladı, motor kodu değişti)
+    sınamadan ve birleşimden önce durulur.
     Döner: olay satırları."""
     from . import olay, yuva
 
@@ -742,6 +743,9 @@ def oto_al(
         if uc and _git(ayar.kok, "merge-base", "--is-ancestor", uc, ana, zaman=20)[0] == 0:
             continue  # daha uçtaki dalın birleşimiyle zaten geldi
         if en_cok and sinanan >= en_cok:
+            break
+        if dur and dur():  # ~15 dk'lık sınama başlamadan: koşu başladı ya da motor kodu değişti
+            satirlar.append("ekip al: durdu (bu makinede koşu başladı)")
             break
         sinanan += 1
         kirik: dict[str, object] = {}

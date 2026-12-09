@@ -3595,14 +3595,23 @@ def _sur(
             if isaret.exists() and _kisi_isareti(isaret):
                 break
             if ekip_beklenen < EKIP_BEKLE_AZAMI_SN and ekip_bekler_mi(ayar, p):
-                ekip_bekle(ayar, p, uyku)
+                ekip_bekle(ayar, p, uyku, dur=lambda: iz() != ilk_iz)
                 ekip_beklenen += EKIP_BEKLE_SN
             else:
-                bosta_neden = bosta_bekle(ayar, p, uyku, bosta_neden)
+                bosta_neden = bosta_bekle(ayar, p, uyku, bosta_neden, dur=lambda: iz() != ilk_iz)
+            if iz() != ilk_iz:
+                break  # motor kodu değişti (elle commit ya da birleşen ekip dalı): aşağıda yeni süreçte yeniden başlar
             if tazele is not None:
                 tazele_cagir(ayar, tazele)  # öbür makineden çekilen kod da kurulumu eskitir
             p = sonraki(ayar, gozetimsiz=True, saat=saat, baglam_denetle=False)
-        if p.startswith("DUR") and isaret.exists() and _kisi_isareti(isaret):
+        kisi_dur = isaret.exists() and _kisi_isareti(isaret)
+        if p.startswith("DUR") and not kisi_dur and iz() != ilk_iz:
+            # 2026-12-10: bekleyen sürücü motor değişikliğini yalnız madde bitince görüyordu; madde alamayan sürücü eski
+            # kodla saatlerce ekip dalı sınadı, düzeltme devreye girmedi.
+            olay.yaz(ayar.durum_dizini, "kos_sur_bitti", neden="motor kodu değişti: sürücü yeni süreçte yeniden başlıyor")
+            canli_bitir(ayar, "motor kodu değişti: sürücü yeniden başlıyor")
+            return "YENİDEN " + devret(ayar, azami=azami - tur, baslat=baslat, kip=kip)
+        if p.startswith("DUR") and kisi_dur:
             sonuc = _dur("dur isteği (kişi döndü)")
             break
         if bosta_neden is not None:
@@ -4045,19 +4054,23 @@ def ekip_bekler_mi(ayar: Ayar, p: str) -> bool:
     return any(s.makine != biz and not ekip.bayat(s) for s in liste)
 
 
-def ekip_bekle(ayar: Ayar, p: str, uyku: Callable[[float], None]) -> None:
+def ekip_bekle(
+    ayar: Ayar, p: str, uyku: Callable[[float], None], dur: Callable[[], bool] | None = None
+) -> None:
     """Ana makinede `[ekip] oto_al` açıksa önce bekleyen ekip dalları alınır (sınama + birleşim + push); bir dal
     birleştiyse ya da uzak ana dal alındıysa (`bosta_esitle`) uyunmaz, zincir hemen yeniden seçilir. Canlı kayıt bu
     bekleyişin nedenini taşır: laptop 2026-12-08'de burada bekliyordu, ana dalı hiç almadı, durum satırı da eski
-    "1 soru bekliyor" nedenini gösterdi."""
+    "1 soru bekliyor" nedenini gösterdi. `dur()` doğruysa (motor kodu değişti) sıradaki dal sınanmaz, uyunmaz."""
     from . import ekip_kos, olay
 
     try:
-        alinan = ekip_kos.oto_al(ayar)
+        alinan = ekip_kos.oto_al(ayar, dur=dur)
     except Exception as e:  # noqa: BLE001  oto al hatası bekleyişi bozmaz
         alinan = [f"ekip oto al hatası: {type(e).__name__}: {e}"[:200]]
     if alinan:
         olay.yaz(ayar.durum_dizini, "kos_ekip_oto_al", satirlar=alinan[:10])
+    if dur and dur():
+        return
     if any("birleşti" in s for s in alinan) or ekip_kos.bosta_esitle(ayar):
         return
     if _bekleyis_yazilari(ayar):  # kuyruktan yeni iş gelmiş olabilir: beklemeden yeniden seç
@@ -4093,9 +4106,16 @@ def engelde_surer(ayar: Ayar, kimlik: str, k: str) -> bool:
     return True
 
 
-def bosta_bekle(ayar: Ayar, p: str, uyku: Callable[[float], None], onceki: str | None) -> str:
+def bosta_bekle(
+    ayar: Ayar,
+    p: str,
+    uyku: Callable[[float], None],
+    onceki: str | None,
+    dur: Callable[[], bool] | None = None,
+) -> str:
     """Boşta bekleyiş: neden değişince bir olay (`kos_bosta_bekle`), ana makinede ekip dalları alınır, canlı kayıt
-    tazelenir (bekçi takılı saymasın), `EKIP_BEKLE_SN` uyunur. Dönüş: bu bekleyişin nedeni (sonraki çağrıya `onceki`)."""
+    tazelenir (bekçi takılı saymasın), `EKIP_BEKLE_SN` uyunur. Dönüş: bu bekleyişin nedeni (sonraki çağrıya `onceki`).
+    `dur()` doğruysa (motor kodu değişti) sıradaki dal sınanmaz, uyunmaz."""
     from . import ekip_kos, olay
 
     neden = p[4:].strip()[:200] if p.startswith("DUR ") else p[:200]
@@ -4103,11 +4123,13 @@ def bosta_bekle(ayar: Ayar, p: str, uyku: Callable[[float], None], onceki: str |
         olay.yaz(ayar.durum_dizini, "kos_bosta_bekle", neden=neden, sn=EKIP_BEKLE_SN)
     if ekip_kos.rol(ayar.kok):
         try:
-            alinan = ekip_kos.oto_al(ayar)
+            alinan = ekip_kos.oto_al(ayar, dur=dur)
         except Exception as e:  # noqa: BLE001  oto al hatası bekleyişi bozmaz
             alinan = [f"ekip oto al hatası: {type(e).__name__}: {e}"[:200]]
         if alinan:
             olay.yaz(ayar.durum_dizini, "kos_ekip_oto_al", satirlar=alinan[:10])
+        if dur and dur():
+            return neden
         if any("birleşti" in s for s in alinan) or ekip_kos.bosta_esitle(ayar):
             return neden  # yeni iş gelmiş olabilir: beklemeden yeniden seç
     if _bekleyis_yazilari(ayar):
