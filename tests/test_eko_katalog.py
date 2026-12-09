@@ -1,11 +1,14 @@
-"""EKO-CKR-1a: sürümlü şema ve doğrulayıcı."""
+"""EKO-CKR-1a: sürümlü şema ve doğrulayıcı; EKO-CKR-1c: makine kaydı."""
 
 from __future__ import annotations
 
+import tempfile
 import tomllib
 import unittest
+from pathlib import Path
 
-from yolharitasi.eko import sema
+from yolharitasi.eko import katalog, sema
+from yolharitasi.makine import Makine
 
 
 class SemaTestleri(unittest.TestCase):
@@ -78,6 +81,47 @@ class SemaTestleri(unittest.TestCase):
 
     def test_duz_metin_kisisel_yol_sayilmaz(self) -> None:
         self.assertEqual(sema.kayit_dogrula("proje", {"ad": "a", "aciklama": "ve/veya 3/4 oran, Users tablosu"}), [])
+
+
+class MakineKatalogTestleri(unittest.TestCase):
+    def test_belgeden_kayit(self) -> None:
+        b = tomllib.loads('bicim = 1\n[[makine]]\nad = "ana"\nrol = "ana"\nyetenekler = ["gpu"]\n[[makine]]\nad = "ikinci"\n')
+        k = katalog.belgelerden([("a.toml", b)])
+        self.assertEqual(k.hatalar, ())
+        self.assertEqual([m.ad for m in k.makineler], ["ana", "ikinci"])
+        ana = k.bul("ana")
+        assert ana is not None
+        self.assertEqual(ana.yetenekler, ("gpu",))
+        self.assertIsNone(k.bul("yok"))
+        self.assertEqual([m.ad for m in k.yetenekliler("gpu")], ["ana"])
+
+    def test_bozuk_kayit_tek_kayitta_kalir(self) -> None:
+        b = {"bicim": 1, "makine": [{"ad": "iyi"}, {"rol": "adsız"}, {"ad": "kotu", "aciklama": "C:\\x"}, {"ad": "iyi"}]}
+        k = katalog.belgelerden([("a.toml", b)])
+        self.assertEqual([m.ad for m in k.makineler], ["iyi"])
+        self.assertEqual(len(k.hatalar), 3)
+        self.assertTrue(any("yinelenen" in h for h in k.hatalar))
+
+    def test_bicim_hatasi_raporlanir(self) -> None:
+        k = katalog.belgelerden([("a.toml", {"bicim": 2, "makine": [{"ad": "m"}]})])
+        self.assertTrue(any("desteklenmiyor" in h for h in k.hatalar))
+
+    def test_dizinden_yukle(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            (d / "a.toml").write_text('bicim = 1\n[[makine]]\nad = "ana"\n', encoding="utf-8")
+            (d / "b.toml").write_text("bozuk = [", encoding="utf-8")
+            k = katalog.yukle(d)
+            self.assertEqual([m.ad for m in k.makineler], ["ana"])
+            self.assertTrue(any("b.toml: okunamadı" in h for h in k.hatalar))
+            self.assertEqual(katalog.yukle(d / "yok"), katalog.MakineKatalogu())
+
+    def test_birlestir_yerel_ayarla(self) -> None:
+        k = katalog.belgelerden([("a.toml", {"bicim": 1, "makine": [{"ad": "ana"}, {"ad": "uzak"}]})])
+        yerel = [Makine(ad="uzak", ssh="h", kok="k")]
+        sonuc = katalog.birlestir(k, yerel)
+        self.assertIsNone(sonuc[0][1])
+        self.assertEqual(sonuc[1][1], yerel[0])
 
 
 if __name__ == "__main__":
