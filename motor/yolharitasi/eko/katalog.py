@@ -4,22 +4,27 @@
 Kayıtta yalnız makinenin rolü, işletim sistemi ve yetenekleri durur; SSH hedefi, kök yol ve port gibi makineye özel
 değerler kişinin `~/.yolharitasi/makineler.toml` dosyasında kalır (`makine.py`); `birlestir` ikisini ada göre eşler.
 Bozuk dosya ya da kayıt yalnız kendini düşürür, kalan kayıtlar yüklenir (istisna atılmaz, `hatalar`a yazılır).
+EKO-CKR-1d: bir türün bozuk kaydı öteki türün kataloğuna sızmaz; hatalar olay günlüğüne `eko_hata` olarak düşer.
 Makine adı, adres, port ya da kişisel yol sabiti yok.
 """
 
 from __future__ import annotations
 
 import tomllib
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeVar
 
+from .. import olay
 from ..hata import YhHata
 from ..makine import Makine
 from . import sema
 
 TUR = "makine"
+OLAY = "eko_hata"
+OLAY_SINIR = 20  # olay satırına giren en çok hata
+K = TypeVar("K")
 
 
 @dataclass(frozen=True)
@@ -55,41 +60,99 @@ def _kayit(ham: dict[str, Any]) -> MakineKaydi:
 
 def belgelerden(belgeler: Iterable[tuple[str, Any]]) -> MakineKatalogu:
     """(kaynak adı, ayrıştırılmış belge) çiftlerinden katalog; kaynak adı hata iletisinde görünür."""
-    kayitlar: dict[str, MakineKaydi] = {}
-    hatalar: list[str] = []
-    for kaynak, belge in belgeler:
-        ust = [h for h in sema.dogrula(belge) if not h.startswith(("makine #", "makine:"))]
-        hatalar.extend(f"{kaynak}: {h}" for h in ust)
-        liste = belge.get(TUR) if isinstance(belge, dict) else None
-        if not isinstance(liste, list):
-            continue
-        for i, ham in enumerate(liste, 1):
-            kayit_hata = sema.kayit_dogrula(TUR, ham)
-            if kayit_hata:
-                hatalar.extend(f"{kaynak}: makine #{i}: {h}" for h in kayit_hata)
-                continue
-            kayit = _kayit(ham)
-            if kayit.ad in kayitlar:
-                hatalar.append(f"{kaynak}: makine #{i}: yinelenen ad: {kayit.ad}")
-                continue
-            kayitlar[kayit.ad] = kayit
-    return MakineKatalogu(tuple(kayitlar.values()), tuple(hatalar))
+    kayitlar, hatalar = _kayitlar(TUR, belgeler, _kayit)
+    return MakineKatalogu(tuple(kayitlar), tuple(hatalar))
 
 
 def yukle(dizin: Path) -> MakineKatalogu:
     """`dizin/*.toml` dosyalarını ad sırasıyla okur; dizin yoksa boş katalog."""
     if not dizin.is_dir():
         return MakineKatalogu()
+    belgeler, okuma = _oku(dizin)
+    kat = belgelerden(belgeler)
+    hatalar = tuple(okuma) + kat.hatalar
+    _gunluge(dizin, TUR, list(hatalar))
+    return MakineKatalogu(kat.makineler, hatalar)
+
+
+def _oku(dizin: Path) -> tuple[list[tuple[str, Any]], list[str]]:
+    """`dizin/*.toml` → (ad, belge) listesi ve okunamayan dosyaların hataları."""
     belgeler: list[tuple[str, Any]] = []
     hatalar: list[str] = []
     for yol in sorted(dizin.glob("*.toml")):
         try:
             with yol.open("rb") as f:
                 belgeler.append((yol.name, tomllib.load(f)))
-        except (OSError, tomllib.TOMLDecodeError) as e:
+        except OSError as e:  # ileti tam yolu taşır; günlüğe yalnız neden girer
+            hatalar.append(f"{yol.name}: okunamadı: {e.strerror or type(e).__name__}")
+        except Exception as e:  # bozuk sözdizimi, kodlama, aşırı iç içe yapı: yalnız bu dosya düşer
             hatalar.append(f"{yol.name}: okunamadı: {e}")
-    kat = belgelerden(belgeler)
-    return MakineKatalogu(kat.makineler, tuple(hatalar) + kat.hatalar)
+    return belgeler, hatalar
+
+
+def _belge_hatalari(tur: str, belge: Any) -> list[str]:
+    """Belge düzeyindeki hatalar ve `tur` tablosunun biçimi; başka türlerin hataları kendi modülünde kalır."""
+    baska = tuple(on for t in sema.TURLER for on in (f"{t} #", f"{t}: "))
+    hatalar = [h for h in sema.dogrula(belge) if not h.startswith(baska)]
+    if isinstance(belge, dict) and tur in belge and not isinstance(belge[tur], list):
+        hatalar.append(f"{tur}: kayıt listesi olmalı ([[{tur}]])")
+    return hatalar
+
+
+def _kayitlar(
+    tur: str, belgeler: Iterable[tuple[str, Any]], kur: Callable[[dict[str, Any]], K]
+) -> tuple[list[K], list[str]]:
+    """`tur` kayıtlarını kurar; bir kayıttaki ya da belgedeki beklenmedik hata yalnız onu düşürür."""
+    kayitlar: dict[str, K] = {}
+    hatalar: list[str] = []
+    for kaynak, belge in belgeler:
+        try:
+            hatalar.extend(f"{kaynak}: {h}" for h in _belge_hatalari(tur, belge))
+            liste = belge.get(tur) if isinstance(belge, dict) else None
+        except Exception as e:
+            hatalar.append(f"{kaynak}: işlenemedi: {type(e).__name__}: {e}")
+            continue
+        if not isinstance(liste, list):
+            continue
+        for i, ham in enumerate(liste, 1):
+            yer = f"{kaynak}: {tur} #{i}"
+            try:
+                kayit_hata = sema.kayit_dogrula(tur, ham)
+                if kayit_hata:
+                    hatalar.extend(f"{yer}: {h}" for h in kayit_hata)
+                    continue
+                kayit = kur(ham)
+            except Exception as e:
+                hatalar.append(f"{yer}: işlenemedi: {type(e).__name__}: {e}")
+                continue
+            ad = ham["ad"].strip()
+            if ad in kayitlar:
+                hatalar.append(f"{yer}: yinelenen ad: {ad}")
+                continue
+            kayitlar[ad] = kayit
+    return list(kayitlar.values()), hatalar
+
+
+def _gunluge(dizin: Path, modul: str, hatalar: list[str]) -> None:
+    """Hataları yanındaki `_durum` olay günlüğüne `eko_hata` yazar; aynı liste yeniden yazılmaz.
+
+    `_durum` yoksa (harita dışı klasör) yazılmaz; günlük hatası kataloğu düşürmez.
+    """
+    durum = dizin.parent / "_durum"
+    if not durum.is_dir():
+        return
+    try:
+        onceki = olay.oku_son(
+            durum,
+            lambda olaylar: next(
+                (o for o in reversed(olaylar) if o.get("olay") == OLAY and o.get("modul") == modul), None
+            ),
+        )
+        son = onceki.get("hatalar", []) if onceki else []
+        if hatalar[:OLAY_SINIR] != son:  # boş liste de yazılır: düzelip yeniden bozulan kayıt görünsün
+            olay.yaz(durum, OLAY, modul=modul, hatalar=hatalar[:OLAY_SINIR])
+    except (OSError, ValueError, YhHata):
+        pass
 
 
 @dataclass(frozen=True)
@@ -135,30 +198,10 @@ def projeler(dizin: Path) -> ProjeKatalogu:
     """`dizin/*.toml` içindeki `[[proje]]` kayıtlarını okur; bozuk dosya/kayıt hataya düşer, dizin yoksa boş."""
     if not dizin.is_dir():
         return ProjeKatalogu()
-    kayitlar: dict[str, ProjeKaydi] = {}
-    hatalar: list[str] = []
-    for yol in sorted(dizin.glob("*.toml")):
-        try:
-            with yol.open("rb") as f:
-                belge = tomllib.load(f)
-        except (OSError, tomllib.TOMLDecodeError, UnicodeDecodeError) as e:
-            hatalar.append(f"{yol.name}: okunamadı: {e}")
-            continue
-        hatalar.extend(f"{yol.name}: {h}" for h in sema.dogrula(belge) if not h.startswith(("proje #", "proje:")))
-        liste = belge.get("proje") if isinstance(belge, dict) else None
-        if not isinstance(liste, list):
-            continue
-        for i, ham in enumerate(liste, 1):
-            kayit_hata = sema.kayit_dogrula("proje", ham)
-            if kayit_hata:
-                hatalar.extend(f"{yol.name}: proje #{i}: {h}" for h in kayit_hata)
-                continue
-            kayit = _proje(ham)
-            if kayit.ad in kayitlar:
-                hatalar.append(f"{yol.name}: proje #{i}: yinelenen ad: {kayit.ad}")
-                continue
-            kayitlar[kayit.ad] = kayit
-    return ProjeKatalogu(tuple(kayitlar.values()), tuple(hatalar))
+    belgeler, okuma = _oku(dizin)
+    kayitlar, hatalar = _kayitlar("proje", belgeler, _proje)
+    _gunluge(dizin, "proje", okuma + hatalar)
+    return ProjeKatalogu(tuple(kayitlar), tuple(okuma + hatalar))
 
 
 _KACIS = {"\\": "\\\\", '"': '\\"', "\n": "\\n", "\r": "\\r", "\t": "\\t"}
@@ -195,7 +238,10 @@ def proje_ekle(dizin: Path, kayit: dict[str, Any]) -> Path:
         if p.ad.casefold() == ad.casefold():
             raise YhHata(f"proje zaten kayıtlı: {p.ad}")
     yol = dizin / "projeler.toml"
-    onceki = yol.read_bytes().decode("utf-8").replace("\r\n", "\n") if yol.is_file() else ""
+    try:
+        onceki = yol.read_bytes().decode("utf-8").replace("\r\n", "\n") if yol.is_file() else ""
+    except (OSError, UnicodeDecodeError) as e:
+        raise YhHata(f"proje kaydı yazılamadı: {yol.name} okunamadı ({type(e).__name__})") from e
     if not onceki.strip():
         onceki = f"bicim = {sema.BICIM}\n"
     elif not onceki.endswith("\n"):
