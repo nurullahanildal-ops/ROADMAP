@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 from yolharitasi import ayar as ayar_modulu
-from yolharitasi import cli, git, kos, yarim, yarim_hepsi
+from yolharitasi import bosluk, cli, git, guvenlik, kos, mimari, sorgu_yarim, taban, yapi, yarim, yarim_hepsi
 from yolharitasi.ayar import yukle
 from yolharitasi.hata import YhHata
 
@@ -122,6 +122,66 @@ class YarimHatAyriKok(unittest.TestCase):
 
         yarim_hepsi.yurut(yukle(self.harita), calistir, "hizli")
         self.assertEqual(gorulen[0], ["kur", "--kesif", "--yarim", str(self.kod)])
+
+
+class YarimKalanAdimlar(unittest.TestCase):
+    """EKO-CKR-18: amaç, taban, mimari, yapı, güvenlik ve toplama da kod kökünü okur."""
+
+    def setUp(self) -> None:
+        YarimHatAyriKok.setUp(self)  # type: ignore[arg-type]
+        (self.kod / "README.md").write_text("# Defter\n\nKişisel notları saklayan küçük uygulama.\n", encoding="utf-8")
+        (self.kod / "package.json").write_text('{"scripts": {"test": "node t.js"}}\n', encoding="utf-8")
+        _g(self.kod, "add", "-A")
+        _g(self.kod, "commit", "-q", "-m", "readme")
+        self.ayar = yukle(self.harita)
+
+    def _kod_durumu(self) -> str:
+        return _g(self.kod, "status", "--porcelain", "-uall", "--ignored")
+
+    def _cli(self, *arg: str) -> str:
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti):
+            self.assertEqual(cli.main(["--kok", str(self.harita), *arg]), 0)
+        return cikti.getvalue()
+
+    def test_amac_ve_mimari_kodun_readmesini_okur(self) -> None:
+        self.assertIn("notları saklayan", self._cli("yarim", "amac"))
+        self.assertIn("notları saklayan", mimari.amac(self.ayar)[0])
+
+    def test_taban_komutu_ve_degisen_dosyalar_koddan(self) -> None:
+        self.assertIn("test", taban.komutlar(self.ayar))
+        sha = _g(self.kod, "rev-parse", "HEAD").strip()
+        (self.kod / "uygulama.py").write_text("x = 3\n", encoding="utf-8")
+        self.assertEqual(taban.degisen_dosyalar(self.ayar, {"sha": sha}), ["uygulama.py"])
+
+    def test_yapi_guvenlik_bosluk_kodu_gorur_koda_yazmaz(self) -> None:
+        once = self._kod_durumu()
+        d = yapi.denetle(self.ayar)
+        self.assertEqual(d.kod_sayisi, 1)
+        self.assertNotIn("README yok", [b.baslik for b in d.bulgular])
+        guvenlik.bulgular(self.ayar)
+        bosluk.celiskiler(self.ayar, {})
+        self.assertEqual(sorgu_yarim._yedek(self.ayar), "README.md")
+        self.assertTrue(sorgu_yarim._gecerli(self.ayar, "README.md:1"))
+        self.assertEqual(self._kod_durumu(), once)
+
+    def test_toplama_envanteri_kod_deposundan(self) -> None:
+        _g(self.kod, "branch", "yan-dal")
+        once = self._kod_durumu()
+        self.assertIn("yan-dal", self._cli("toplama-envanter"))
+        self.assertEqual(self._kod_durumu(), once)
+
+    def test_toplama_onayi_kod_deposunda_uygulanir(self) -> None:
+        (self.kod / "package.json").write_text('{"scripts": {"test": "python -c 0"}}\n', encoding="utf-8")
+        _g(self.kod, "commit", "-q", "-am", "test komutu")
+        _g(self.kod, "branch", "yan-dal")
+        self._cli("yarim", "agac", "--uygula")
+        self._cli("yarim", "topla", "--uygula")
+        self._cli("cevap", "ALT-YARIM-2", "öneri")
+        self._cli("yarim", "topla", "--onay")
+        self.assertNotIn("yan-dal", _g(self.kod, "branch"))
+        self.assertIn("/dal/yan-dal", _g(self.kod, "tag"))
+        self.assertEqual(_g(self.kod, "status", "--porcelain", "-uall"), "")
 
 
 class HafifKimlik(unittest.TestCase):

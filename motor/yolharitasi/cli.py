@@ -752,6 +752,10 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
     from . import beyin, bilgi, devir, dosya, fikir, suzgec, yeniden
 
     sonuc: Any  # dallar farklı tipte sonuç tutar (eko: TaramaSonucu, toplama-oneri: dict)
+    if a.komut.startswith("toplama-") or a.komut == "toplama":
+        from .yarim import _kod_ayari
+
+        ayar = _kod_ayari(ayar)  # EKO-CKR-18: envanter ve güvence kod deposunda
     if a.komut == "sor":
         if a.kisiye:
             r = suzgec.suz(ayar, a.kisiye, a.dugum, a.secenek, a.oneri, a.tur, a.konu, a.geri_donussuz)
@@ -2201,7 +2205,7 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         if a.eylem == "topla":
             from . import yarim_topla
 
-            print(yarim_topla.calistir(ayar, a.dugum, a.uygula, a.sor, a.onay))
+            print(yarim_topla.calistir(yarim._kod_ayari(ayar), a.dugum, a.uygula, a.sor, a.onay))
             return 0
         if a.eylem == "ayikla":
             from . import ayikla
@@ -2234,7 +2238,7 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         if a.eylem == "amac":
             from . import amac
 
-            cikan = amac.cikar(ayar.kok, ayar)
+            cikan = amac.cikar(ayar.kod_kok, ayar)
             if a.sor:
                 if not a.dugum and not a.tur:
                     raise YhHata("yh yarim amac --sor: --dugum <ID> ver (soru bir maddeye bağlanır)")

@@ -64,7 +64,7 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - karar:: K-0701
   - oncelik:: P3
   - kanit:: test 1134/1134 (4 atlandı) tests/test_uzak_harita.py + bağlı takım · ruff/mypy temiz · dosya: motor/yolharitasi/yarim.py · dosya: motor/yolharitasi/yarim_hepsi.py · dosya: skills/yh-kur/SKILL.md · dosya: tests/test_uzak_harita.py
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **17** yh-kur skill'i hafif kimlik yönlenmesini anlatır [id:: eko-ckr-17] ^eko-ckr-17
   - efor:: sonnet-medium
   - dosyalar:: skills/yh-kur/SKILL.md,tests/test_eklenti.py
@@ -73,10 +73,18 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - karar:: K-0741
   - oncelik:: P3
   - kanit:: test 271/271 tests/test_eklenti.py + bağlı takım · ruff/mypy temiz · dosya: skills/yh-kur/SKILL.md · dosya: tests/test_eklenti.py
-- [ ] **18** Yarım hattın kalan adımları ayrı kod kökünde çalışır [id:: eko-ckr-18] ^eko-ckr-18
+- [x] **18** Yarım hattın kalan adımları ayrı kod kökünde çalışır [id:: eko-ckr-18] ^eko-ckr-18
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/amac.py,motor/yolharitasi/bitis.py,motor/yolharitasi/cli.py,motor/yolharitasi/taban.py,motor/yolharitasi/toplama_uygula.py,motor/yolharitasi/mimari.py,motor/yolharitasi/yapi.py,motor/yolharitasi/guvenlik.py,motor/yolharitasi/bosluk.py,motor/yolharitasi/sorgu_yarim.py,skills/yh-kur/SKILL.md,tests/test_uzak_harita.py
   - sade:: haritası ayrı depodaki projede amaç, taban ve denetim adımları da projenin koduna baksın
   - bulundu:: eko-ckr-16
   - karar:: K-0745
   - oncelik:: P3
+  - kanit:: test 1695/1695 (6 atlandı) .yolharitasi/testler/eko-ckr-18.txt · ruff/mypy temiz · dosya: motor/yolharitasi/bitis.py · dosya: motor/yolharitasi/bosluk.py · dosya: motor/yolharitasi/cli.py · dosya: motor/yolharitasi/guvenlik.py · dosya: motor/yolharitasi/mimari.py · dosya: motor/yolharitasi/sorgu_yarim.py · dosya: motor/yolharitasi/taban.py · dosya: motor/yolharitasi/toplama_uygula.py · dosya: motor/yolharitasi/yapi.py · dosya: skills/yh-kur/SKILL.md · dosya: tests/test_uzak_harita.py
+  - bulunan:: 0/1
+- [ ] **19** Sorgu adımları ayrı kod kökündeki kanıtı görür [id:: eko-ckr-19] ^eko-ckr-19
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/sorgu.py,motor/yolharitasi/sorgu_paket.py,motor/yolharitasi/sorgu_tara.py,motor/yolharitasi/sorgu_taze.py,motor/yolharitasi/sorgu_kayma.py,skills/yh-kur/SKILL.md,tests/test_uzak_harita.py
+  - sade:: haritası ayrı depodaki projede sorgu adımları proje kodundaki kanıtı düşürmesin
+  - bulundu:: eko-ckr-18
+  - karar:: K-0747

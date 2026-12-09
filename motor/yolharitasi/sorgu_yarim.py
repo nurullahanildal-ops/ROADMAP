@@ -30,17 +30,22 @@ def _kanit(ayar: Ayar, aday: list[str], yedek: str) -> str:
     """İlk geçerli `dosya:satır`; dosya satırsız ise :1; yoksa yedek dosya :1."""
     for a in aday:
         a = a.strip()
-        if sorgu_paket.kanit_gecerli(ayar, a):
+        if _gecerli(ayar, a):
             return a
         yol = a.split(":")[0].rstrip("/")
-        if yol and sorgu_paket.kanit_gecerli(ayar, f"{yol}:1"):
+        if yol and _gecerli(ayar, f"{yol}:1"):
             return f"{yol}:1"
-    return f"{yedek}:1" if yedek and sorgu_paket.kanit_gecerli(ayar, f"{yedek}:1") else ""
+    return f"{yedek}:1" if yedek and _gecerli(ayar, f"{yedek}:1") else ""
+
+
+def _gecerli(ayar: Ayar, kanit: str) -> bool:
+    """Kanıt haritada ya da (ayrı ise) kod kökünde olabilir (EKO-CKR-18)."""
+    return sorgu_paket.kanit_gecerli(ayar, kanit) or sorgu_paket.kanit_gecerli(yarim._kod_ayari(ayar), kanit)
 
 
 def _yedek(ayar: Ayar) -> str:
     for ad in ("README.md", "CLAUDE.md"):
-        if (ayar.kok / ad).is_file():
+        if (ayar.kod_kok / ad).is_file():
             return ad
     kod = yarim.kod_dosyalari(ayar)
     return kod[0] if kod else ""

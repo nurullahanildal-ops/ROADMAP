@@ -89,11 +89,9 @@ kaydetme; geçiş ayrı iştir, kişiye söyle.
    (kişi onayı; `.claude/` korunan yol) depodaki `commands/yh-kos.md` projenin `.claude/commands/` klasörüne kopyalanır; var olan
    dosyaya dokunulmaz.
 4. **Yarım proje:** açık dallar ve commit'lenmemiş işler `[/]` maddelere bağlanır; ilk kart kaldığımız yerden başlar.
-   `kod_dizini` ayrı olan kayıtta keşif ve ağaç (`yh --kok <H> yarim agac`) git'i, defterleri ve kodu proje klasöründe
-   okur, projeye yazmaz. Sınır: hattın öteki adımları (amaç, taban, mimari, yapı, güvenlik vb.) henüz hepsiyle proje
-   klasörüne bakmıyor. Kayıtlı düzende yalnız bu ikisini koş, `--hepsi` başlatma; kişiye söyle ve sor: kalan destek
-   gelene kadar beklensin mi, yoksa eski düzen (`yh init` projenin içinde, ayrı onay) mi kurulsun. Aşağıdaki hat eski
-   düzende koşar.
+   `kod_dizini` ayrı olan kayıtta hat (`yh --kok <H> yarim …`) git'i, defterleri, kodu, test komutlarını ve toplamayı
+   proje klasöründe yürütür; harita kayıtları `<H>`de kalır. Sınır: sorgu adımları proje kodundaki kanıtı henüz
+   görmüyor; bu düzende `yh --kok <H> yarim --hepsi --derinlik standart` koş, `tam` seçme.
    Kurulum onaylanınca hat kendiliğinden başlar: `yh yarim --hepsi` (K-0172). Kişi adım komutu yazmaz, `/yh-sorgula`
    gerekmez; sorgu paketi çıkınca istemi yanıtla, sorular tek onay turunda gelir (`yh sor bekleyen_sorular`), cevaptan
    sonra aynı komut sürer. Hat bitince `/yh-kos` kişisiz maddeleri sürer.

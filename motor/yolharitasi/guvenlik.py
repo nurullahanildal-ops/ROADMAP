@@ -137,7 +137,7 @@ def bulgular(ayar: Ayar) -> list[Acik]:
     from .backend import denetle
 
     sonuc = [Acik(c, b.baslik, b.kanit, b.oneri) for b in denetle(ayar).bulgular if (c := _ciddiyet(b))]
-    return _sirala(sonuc + guvenlik_talimat.tara(ayar.kok))
+    return _sirala(sonuc + guvenlik_talimat.tara(ayar.kod_kok))
 
 
 def _sirala(liste: list[Acik]) -> list[Acik]:
@@ -275,7 +275,7 @@ def dis_tara(ayar: Ayar) -> tuple[list[Acik], list[str]]:
             notlar.append(f"{ad} kurulu değil (kurmak kişiye: {KURULUM[ad]})")
             continue
         try:
-            liste, notu = kos(yol, ayar.kok)
+            liste, notu = kos(yol, ayar.kod_kok)
         except (OSError, subprocess.SubprocessError, ValueError) as e:  # json.JSONDecodeError ValueError'dur
             liste, notu = [], f"{ad} çıktısı okunamadı: {type(e).__name__}"
         acik += liste
