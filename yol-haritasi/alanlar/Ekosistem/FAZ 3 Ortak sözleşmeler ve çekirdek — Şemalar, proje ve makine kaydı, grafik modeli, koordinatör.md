@@ -102,7 +102,7 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 9/9: tests.test_eko_windows; ruff temiz; dosya: tests/test_eko_windows.py
-- [ ] **6** Harita ROADMAP'te: kod kökü ile harita kökü ayrılır [id:: eko-ckr-6] ^eko-ckr-6
+- [x] **6** Harita ROADMAP'te: kod kökü ile harita kökü ayrılır [id:: eko-ckr-6] ^eko-ckr-6
   - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
   - efor:: sonnet-medium
   - [x] **6a** Ayar ayrımı [id:: eko-ckr-6a] ^eko-ckr-6a

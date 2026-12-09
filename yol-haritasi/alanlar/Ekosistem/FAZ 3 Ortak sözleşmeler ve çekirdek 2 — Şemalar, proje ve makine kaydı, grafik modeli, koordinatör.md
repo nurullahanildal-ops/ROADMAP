@@ -8,12 +8,13 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
 
 Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kayıt yapar · Kısıt (K-0403): eko kodu isteğe bağlı, makine adı / adres / port / kişisel yol sabiti yok, ayardan okunur; yalnız maddeye bağlı testleri koş, tam takım yok.
 
-- [ ] **6d** Uçtan uca [id:: eko-ckr-6d] [dependsOn:: eko-ckr-6c] ^eko-ckr-6d
+- [x] **6d** Uçtan uca [id:: eko-ckr-6d] [dependsOn:: eko-ckr-6c] ^eko-ckr-6d
   - ust:: eko-ckr-6
   - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
   - dosyalar:: tests/test_uzak_harita.py
   - efor:: sonnet-medium
   - oncelik:: P3
+  - kanit:: test: tests.test_uzak_harita 2/2 OK (+ test_kod_kok_6b, test_iki_depo_commit_6c); ruff temiz; dosya: tests/test_uzak_harita.py
 - [ ] **7a** `yh proje kaydol <yol>` [id:: eko-ckr-7a] ^eko-ckr-7a
   - ust:: eko-ckr-7
   - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
