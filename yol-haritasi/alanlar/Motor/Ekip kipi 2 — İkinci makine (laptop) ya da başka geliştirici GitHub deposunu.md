@@ -67,3 +67,11 @@ kod: MOT-EKP
   - kaynak:: ekip_bosta_esitle reddi 2026-12-09
   - sade:: Boşta bekleyen ana bilgisayar yarım not yüzünden güncellemeyi kaçırmasın.
   - kanit:: commit d82b0277 · test 3807/3807 (skipped=18) · ruff, mypy temiz
+- [x] **19** Harita notu birleştirme: aynı maddeye iki yanda farklı anahtar eklenince çakışıyor [id:: mot-ekp-19] ^mot-ekp-19
+  - kabul:: madde gövdesi tekil anahtar satırlarıysa anahtar bazında üç yollu birleşir; aynı anahtar iki yanda farklıysa çakışma kalır; testle
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/birlesim_surucu.py,tests/test_ekip_durum.py
+  - kaynak:: MOT-BEY-20 ekip al reddi 2026-12-09
+  - sade:: İki bilgisayar aynı maddeye farklı bilgi ekleyince notlar kendiliğinden birleşsin.
+  - kanit:: commit 45aab902 · test 3811/3811 (skipped=18) · ruff, mypy temiz · gerçek MOT-BEY-20 notu temiz birleşti
