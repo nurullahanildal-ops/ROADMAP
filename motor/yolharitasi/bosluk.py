@@ -91,8 +91,8 @@ def _ui_dosyalari(ayar: Ayar) -> list[str]:
     from .yarim import _proje_dosyasi
 
     sonuc = []
-    for p in _dosyalar(ayar.kok):
-        g = p.relative_to(ayar.kok).as_posix()
+    for p in _dosyalar(ayar.kod_kok):
+        g = p.relative_to(ayar.kod_kok).as_posix()
         if p.suffix.lower() in UI_UZANTI and _proje_dosyasi(ayar, g):
             sonuc.append(g)
     return sorted(sonuc)
@@ -106,7 +106,7 @@ def arac(komut: str) -> str:
 
 def _gecen(ayar: Ayar, komut: str) -> int:
     """Komutun geçtiği belge / yapılandırma dosyası (kök + .github/workflows): değişince bunlar da güncellenir."""
-    adaylar = [*ayar.kok.glob("*"), *ayar.kok.glob("docs/*"), *(ayar.kok / ".github" / "workflows").glob("*")]
+    adaylar = [*ayar.kod_kok.glob("*"), *ayar.kod_kok.glob("docs/*"), *(ayar.kod_kok / ".github" / "workflows").glob("*")]
     n = 0
     for p in adaylar:
         if p.is_file() and p.suffix.lower() in BELGE_UZANTI and p.stat().st_size < 200_000:
@@ -116,7 +116,7 @@ def _gecen(ayar: Ayar, komut: str) -> int:
 
 
 def _klasor_dosyasi(ayar: Ayar, klasor: str) -> int:
-    return sum(1 for p in (ayar.kok / klasor).rglob("*") if p.is_file() and "__pycache__" not in p.parts)
+    return sum(1 for p in (ayar.kod_kok / klasor).rglob("*") if p.is_file() and "__pycache__" not in p.parts)
 
 
 # --- aşama denetimleri ---
@@ -133,7 +133,7 @@ def _amac(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
         if not km:
             a.ajan = "2–5 kilometre taşı öner, ilki MVP: yh kilometre … (amaç onaylı)"
         return
-    adaylar = amac.cikar(ayar.kok, ayar).adaylar
+    adaylar = amac.cikar(ayar.kod_kok, ayar).adaylar
     a.konu = "amac"
     if adaylar:
         a.durum = "kısmen"
@@ -149,7 +149,7 @@ def _skill(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
     if (k := kar.get("skill")) is not None:
         a.durum, a.kanit = "var", [_karar_izi(k)]
         return
-    kurulu = sorted(p.parent.name for p in (ayar.kok / ".claude" / "skills").glob("*/SKILL.md"))
+    kurulu = sorted(p.parent.name for p in (ayar.kod_kok / ".claude" / "skills").glob("*/SKILL.md"))
     if kurulu:
         a.durum, a.kanit = "var", [f"projede skill: {', '.join(kurulu[:4])}"]
         return
@@ -260,7 +260,7 @@ def _hesap(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
     from .hat import lisans_bul
 
     lis = kar.get("lisans")
-    dosya, spdx = lisans_bul(ayar.kok)
+    dosya, spdx = lisans_bul(ayar.kod_kok)
     if lis is not None:
         a.kanit.append(f"lisans: {_karar_izi(lis)}")
     elif dosya:
@@ -301,7 +301,7 @@ def _maddeler(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
 def _duzen(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
     ice = {v for m in h.maddeler.values() for v in m.alanlar.get("ice", [])}
     denetim = sum(1 for v in ice if v.startswith("denetim:yapi:"))
-    claude = (ayar.kok / "CLAUDE.md").is_file() or (ayar.kok / ".claude" / "CLAUDE.md").is_file()
+    claude = (ayar.kod_kok / "CLAUDE.md").is_file() or (ayar.kod_kok / ".claude" / "CLAUDE.md").is_file()
     if claude:
         a.kanit.append("CLAUDE.md var")
     if denetim:
@@ -427,7 +427,7 @@ def celiskiler(ayar: Ayar, kar: dict[str, Karar]) -> list[Celiski]:
         maliyet += f", komutun geçtiği {_gecen(ayar, var)} belge"
         sonuc.append(Celiski("test", ad, f"`{komut}`", f"`{var}`", maliyet))
     # dosya düzeni: çekirdek klasör başka adla var
-    klasorler = {p.name for p in ayar.kok.iterdir() if p.is_dir() and not p.name.startswith(".")}
+    klasorler = {p.name for p in ayar.kod_kok.iterdir() if p.is_dir() and not p.name.startswith(".")}
     yollar, _ = dal_yollari(ayar, dosyalar, bol=False)  # düzen sorusu üst klasöre bakar, alt dala (src/k16) değil
     for c in cekirdek_karsilastir(ayar, klasorler, [y for y in yollar if y != "."]):
         if c.durum == "esdeger":

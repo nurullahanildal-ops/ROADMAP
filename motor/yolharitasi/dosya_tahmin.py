@@ -112,7 +112,7 @@ def gecmis_oku(ayar: Ayar) -> Gecmis:
 
 
 def _git_gecmisi(ayar: Ayar) -> Gecmis:
-    c = _git(ayar.kok, "-c", "core.quotePath=false", "log", "--reverse", "--format=%x00%s", "--name-only")
+    c = _git(ayar.kod_kok, "-c", "core.quotePath=false", "log", "--reverse", "--format=%x00%s", "--name-only")
     g = Gecmis()
     if not c:
         return g
@@ -131,7 +131,7 @@ def _git_gecmisi(ayar: Ayar) -> Gecmis:
 
 
 def izlenen(ayar: Ayar) -> list[str]:
-    c = _git(ayar.kok, "-c", "core.quotePath=false", "ls-files")
+    c = _git(ayar.kod_kok, "-c", "core.quotePath=false", "ls-files")
     return [y for y in (c or "").splitlines() if y and _yol_uygun(y)]
 
 

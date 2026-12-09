@@ -145,12 +145,12 @@ def _dosyalar(m: Any) -> tuple[list[str], bool]:
 def _dal(ayar: Ayar, m: Any, ad: str) -> Is:
     ipucu = f"git dalı silinmez; kişi isterse `git branch -D {ad}`"
     yap = _yap(m, "dal", ipucu)
-    if _git(ayar.kok, "rev-parse", "--verify", "--quiet", f"refs/heads/{ad}") is None:
+    if _git(ayar.kod_kok, "rev-parse", "--verify", "--quiet", f"refs/heads/{ad}") is None:
         return yap("at", "dal artık yok (silinmiş ya da adı değişmiş)")
-    onde = (_git(ayar.kok, "rev-list", "--count", f"HEAD..{ad}") or "0").strip()
+    onde = (_git(ayar.kod_kok, "rev-list", "--count", f"HEAD..{ad}") or "0").strip()
     if onde == "0":
         return yap("at", "geçerli dala birleşmiş: önde commit yok")
-    ts = (_git(ayar.kok, "log", "-1", "--format=%ct", ad) or "").strip()
+    ts = (_git(ayar.kod_kok, "log", "-1", "--format=%ct", ad) or "").strip()
     if not ts.isdigit():
         return yap("bitir", "yaş bilinmiyor")
     g = _gun(int(ts))
@@ -168,7 +168,7 @@ def _degisen(ayar: Ayar, m: Any, kirli: set[str]) -> Is:
     hala = [g for g in dosya if g in kirli]
     if not hala and not kirpik:
         return yap("at", "dosyalar artık temiz (commit'lendi ya da geri alındı)")
-    zaman = [(ayar.kok / g).stat().st_mtime for g in (hala or dosya) if (ayar.kok / g).is_file()]
+    zaman = [(ayar.kod_kok / g).stat().st_mtime for g in (hala or dosya) if (ayar.kod_kok / g).is_file()]
     if not zaman:
         return yap("bitir", "yaş bilinmiyor")
     g = _gun(max(zaman))
@@ -178,11 +178,11 @@ def _degisen(ayar: Ayar, m: Any, kirli: set[str]) -> Is:
 
 
 def _satir_yasi(ayar: Ayar, g: str, satir: int) -> int | None:
-    c = _git(ayar.kok, "blame", "--porcelain", "-L", f"{satir},{satir}", "--", g)
+    c = _git(ayar.kod_kok, "blame", "--porcelain", "-L", f"{satir},{satir}", "--", g)
     a = re.search(r"^author-time (\d+)", c or "", re.M)
     if a:
         return _gun(int(a[1]))
-    y = ayar.kok / g
+    y = ayar.kod_kok / g
     return _gun(y.stat().st_mtime) if y.is_file() else None
 
 
@@ -233,7 +233,7 @@ def isler(ayar: Ayar, h: Harita, dugum: str | None = None) -> list[Is]:
     if dugum:
         dm = h.madde(dugum)
         haric = {dm.id, *(a.id for a in h.atalar(dm))}
-    kirli = set(commitlenmemis(ayar.kok))
+    kirli = set(commitlenmemis(ayar.kod_kok))
     olaylar = olay.oku(ayar.durum_dizini)
     from .yarim_topla import devredilen_dallar
 
@@ -283,7 +283,7 @@ def _eol(tablo: dict[Any, str], surum: Any, alt: Any, bugun: date) -> str:
 
 def _metin(ayar: Ayar, g: str) -> str:
     try:
-        return (ayar.kok / g).read_text(encoding="utf-8", errors="replace")
+        return (ayar.kod_kok / g).read_text(encoding="utf-8", errors="replace")
     except OSError:
         return ""
 
@@ -353,7 +353,7 @@ def borclar(ayar: Ayar, bugun: date | None = None) -> list[Borc]:
     from .yarim import _proje_dosyasi, kod_dosyalari
 
     bugun = bugun or date.today()
-    hepsi = [p.relative_to(ayar.kok).as_posix() for p in tum_dosyalar(ayar.kok)]
+    hepsi = [p.relative_to(ayar.kod_kok).as_posix() for p in tum_dosyalar(ayar.kod_kok)]
     hepsi = sorted(g for g in hepsi if _proje_dosyasi(ayar, g))
     adlar = ("pyproject.toml", "setup.cfg", "setup.py", "package.json", ".python-version", ".nvmrc")
     sonuc = [
@@ -363,7 +363,7 @@ def borclar(ayar: Ayar, bugun: date | None = None) -> list[Borc]:
         for b in _surumler(ayar, g, bugun)
     ]
     for g in (x for x in hepsi if x.rsplit("/", 1)[-1] in KILITLER):
-        ts = (_git(ayar.kok, "log", "-1", "--format=%ct", "--", g) or "").strip()
+        ts = (_git(ayar.kod_kok, "log", "-1", "--format=%ct", "--", g) or "").strip()
         if ts.isdigit() and (gun := _gun(int(ts))) > KILIT_GUN:
             sonuc.append(
                 Borc(

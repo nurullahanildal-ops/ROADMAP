@@ -33,7 +33,7 @@ def _gh(kok: Path, *a: str) -> Any:
 
 
 def _github_mi(ayar: Ayar) -> bool:
-    if not any((ayar.kok / ".github" / "workflows").glob("*.y*ml")):
+    if not any((ayar.kod_kok / ".github" / "workflows").glob("*.y*ml")):
         return False
     uzak = push.uzak_sec(ayar)
     if not uzak:
@@ -57,7 +57,7 @@ def uyarilar(ayar: Ayar) -> list[str]:
     if not dal:
         return []
     runlar = _gh(
-        ayar.kok, "run", "list", "--branch", dal, "--limit", str(SINIR),
+        ayar.kod_kok, "run", "list", "--branch", dal, "--limit", str(SINIR),
         "--json", "conclusion,createdAt,databaseId,workflowName",
     )
     if not isinstance(runlar, list):
@@ -81,7 +81,7 @@ def uyarilar(ayar: Ayar) -> list[str]:
             f"CI kırmızı: {ad} ({dal}) {en_az}{len(dizi)} run üst üste başarısız, "
             f"{str(dizi[-1].get('createdAt') or '')[:10]} tarihinden beri (gh run view {son})"
         )
-        if _adimsiz(ayar.kok, son):
+        if _adimsiz(ayar.kod_kok, son):
             metin += " — hiçbir adım koşmamış: kota / fatura sınırına bak"
         st.append(metin)
     return st
