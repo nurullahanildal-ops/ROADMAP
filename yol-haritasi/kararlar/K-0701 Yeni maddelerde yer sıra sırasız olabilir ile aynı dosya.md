@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-09
 dugum: eko-ckr-16
+uygulandi: 2026-12-09
 ---
 # K-0701 Yeni maddelerde yer / sıra: EKO-CKR-16 sırasız olabilir: EKO-CKR-15 ile aynı dosya (tests/test_uzak_harita.py), aralarında bağ yok. Ne yapılsın?
 

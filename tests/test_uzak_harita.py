@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 from yolharitasi import ayar as ayar_modulu
-from yolharitasi import cli, git, kos
+from yolharitasi import cli, git, kos, yarim, yarim_hepsi
 from yolharitasi.ayar import yukle
 from yolharitasi.hata import YhHata
 
@@ -79,6 +79,49 @@ class UzakHaritaUcTanUca(unittest.TestCase):
         self.assertTrue(kos.harita_commit(ayar, _M(), "yh gece"))  # type: ignore[arg-type]
         self.assertNotIn("Roadmap.md", _g(self.harita, "status", "--porcelain"))
         self.assertEqual(_g(self.kod, "status", "--porcelain").split(), ["M", "uygulama.py"])
+
+
+class YarimHatAyriKok(unittest.TestCase):
+    """EKO-CKR-16: yarım hat git'i, defteri ve kodu kod kökünde arar."""
+
+    def setUp(self) -> None:
+        UzakHaritaUcTanUca.setUp(self)  # type: ignore[arg-type]
+        with contextlib.redirect_stdout(io.StringIO()):
+            cli.main(["--kok", str(self.harita), "init"])
+
+    def test_taslak_kodu_gorur_koda_yazmaz(self) -> None:
+        def yaz(ad: str, *satirlar: str) -> None:
+            (self.kod / ad).write_text("".join(f"{s}\n" for s in satirlar), encoding="utf-8")
+
+        yaz("STATE.md", "## Sıradaki adım", "", "- giriş ekranını bitir")
+        yaz("LICENSE", "MIT License")
+        _g(self.kod, "add", "-A")
+        _g(self.kod, "commit", "-q", "-m", "defter")
+        _g(self.kod, "checkout", "-q", "-b", "deneme")
+        yaz("yeni.py", "y = 1")
+        _g(self.kod, "add", "-A")
+        _g(self.kod, "commit", "-q", "-m", "dalda")
+        _g(self.kod, "checkout", "-q", "-")
+        yaz("uygulama.py", "x = 2  # TODO: sınır koy")
+        once = _g(self.kod, "status", "--porcelain", "-uall", "--ignored")
+        t = yarim.taslak(yukle(self.harita))
+        anahtarlar = [y.anahtar for d in t.dallar for y in d.yapraklar]
+        for bek in ("yarim:kaldik:STATE.md", "yarim:biten:.", "yarim:degisen:.", "yarim:gitdal:deneme"):
+            self.assertIn(bek, anahtarlar)
+        self.assertTrue(any(a.startswith("yarim:todo:uygulama.py") for a in anahtarlar))
+        self.assertIn("dil", [k.konu for k in t.kararlar])
+        self.assertIn("lisans", [k.konu for k in t.kararlar])
+        self.assertEqual(_g(self.kod, "status", "--porcelain", "-uall", "--ignored"), once)
+
+    def test_hepsi_kesfi_kod_kokunde_kosar(self) -> None:
+        gorulen: list[list[str]] = []
+
+        def calistir(arg: list[str]) -> int:
+            gorulen.append(arg)
+            return 1
+
+        yarim_hepsi.yurut(yukle(self.harita), calistir, "hizli")
+        self.assertEqual(gorulen[0], ["kur", "--kesif", "--yarim", str(self.kod)])
 
 
 class HafifKimlik(unittest.TestCase):

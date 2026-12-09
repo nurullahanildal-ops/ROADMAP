@@ -187,7 +187,7 @@ def _yurut(ayar: Ayar, calistir: Calistir, profil: tuple[str, ...]) -> Sonuc:
     from . import onaytur
     from .yarim import SIRA
 
-    kok = str(ayar.kok)
+    proje = str(ayar.kod_kok)  # `<yol>`: bakılan proje, harita deposu değil (EKO-CKR-16)
     zincir.tazele(ayar)
     yapilan = {k for k, a in zincir.oku(ayar)["adimlar"].items() if not a.get("bayat")}
     adimlar: list[Adim] = []
@@ -210,7 +210,7 @@ def _yurut(ayar: Ayar, calistir: Calistir, profil: tuple[str, ...]) -> Sonuc:
                     t = Adim(kod, ad, "takıldı", str(e))
                     adimlar.append(t)
                     return Sonuc(adimlar, t, "önceki adımı tamamla")
-        arg = argv(komut, dugum, kok)
+        arg = argv(komut, dugum, proje)
         rc, cikti, hata = _kos(calistir, arg)
         if rc != 0:
             t = Adim(kod, ad, "takıldı", _neden(cikti, hata, rc))
