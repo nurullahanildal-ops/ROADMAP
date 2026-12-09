@@ -48,7 +48,7 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
     - dosyalar:: motor/yolharitasi/eko/grafik.py, motor/yolharitasi/cli.py, tests/test_eko_grafik.py
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **3** Koordinatör sözleşmesi [id:: eko-ckr-3] [dependsOn:: eko-ckr-1] ^eko-ckr-3
+- [x] **3** Koordinatör sözleşmesi [id:: eko-ckr-3] [dependsOn:: eko-ckr-1] ^eko-ckr-3
   - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
   - efor:: sonnet-medium
   - [x] **3a** Görev dağıtım kuralı [id:: eko-ckr-3a] [dependsOn:: mot-kos-137b, mot-kos-139b] ^eko-ckr-3a
@@ -58,11 +58,12 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 144/144 OK (tests.test_eko_koord 8 yeni + ekip/kos paket testleri); ruff temiz; mypy 176 dosya temiz; dosya: motor/yolharitasi/eko/koordinator.py
-  - [ ] **3b** Proje geçiş kartı [id:: eko-ckr-3b] [dependsOn:: eko-ckr-3a] ^eko-ckr-3b
+  - [x] **3b** Proje geçiş kartı [id:: eko-ckr-3b] [dependsOn:: eko-ckr-3a] ^eko-ckr-3b
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - dosyalar:: motor/yolharitasi/eko/koordinator.py, motor/yolharitasi/cli.py, tests/test_eko_koord.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: yh eko gec <proje> kartı (en çok 60 satır, salt okunur); dosya: motor/yolharitasi/eko/koordinator.py, motor/yolharitasi/cli.py, tests/test_eko_koord.py; test 1489/1489 (6 atlandı), ruff ve mypy temiz
 - [x] **4** Kokpit modül iskeleti [id:: eko-ckr-4] ^eko-ckr-4
   - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
   - efor:: sonnet-medium
