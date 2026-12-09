@@ -215,6 +215,17 @@ class UzakCakismaTesti(KasaTesti):
         self.assertIsNone(self.engel("ui-ajn-2b", u))
         self.assertIsNone(self.engel("be-ses-3", u, cakisma_onayli=True))
 
+    def test_bolunmus_ust_sahipligi_alt_maddeyi_ve_alani_kilitlemez(self) -> None:
+        h = self.harita()
+        ust = h.madde("ui-ajn-2b").ust
+        assert ust is not None
+        u = self.uzak(ust.id)
+        for m in h.maddeler.values():
+            if m.alan is ust.alan and m.yaprak:
+                self.assertNotIn("başka makinede", self.engel(m.id, u) or "", m.id)
+        # kardeş yaprak sahipliği kilidi sürdürür
+        self.assertRegex(self.engel("ui-ajn-2a", self.uzak("ui-ajn-2b")) or "", "başka makinede")
+
     def test_ortak_dosya_cakisir(self) -> None:
         yeni = islem.ekle(self.ayar, "GUV-ONY", "Ses ayarını okur", alanlar={"dosyalar": "çekirdek/"})
         self.assertRegex(self.engel(yeni, self.uzak("be-ses-3")) or "", "aynı dosya")

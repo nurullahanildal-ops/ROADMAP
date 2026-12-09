@@ -3,9 +3,10 @@ tur: sorun
 id: S-0167
 madde: mot-ekp-10
 sorun_turu: hata
-durum: acik
+durum: kapali
 tarih: 2026-12-09
 cozum: mot-ekp-24
+kapanis: 2026-12-09
 ---
 # S-0167 Bölünmüş üst madde sahipliği alan kilidini tutuyor
 

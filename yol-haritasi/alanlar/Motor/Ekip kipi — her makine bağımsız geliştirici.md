@@ -154,6 +154,7 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
   - oncelik:: P0
   - sorun:: S-0165
   - kanit:: test 100/100 (test_ekip_al, test_ekip_kos, test_ekip_esit, test_ekip_uzak) · ruff/mypy temiz · dosya: motor/yolharitasi/ekip_kos.py
-- [ ] **24** Çözüm: Bölünmüş üst madde sahipliği alan kilidini tutuyor [id:: mot-ekp-24] ^mot-ekp-24
+- [x] **24** Çözüm: Bölünmüş üst madde sahipliği alan kilidini tutuyor [id:: mot-ekp-24] ^mot-ekp-24
   - oncelik:: P0
   - sorun:: S-0167
+  - kanit:: test 87/87 (test_ekip_sahip, test_sahiplik, test_ekip_terk, test_ekip_kos) · ruff/mypy temiz · dosya: motor/yolharitasi/sahiplik.py, tests/test_ekip_sahip.py
