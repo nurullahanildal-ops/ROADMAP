@@ -14,7 +14,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - iptal:: Yanlış alana düştü (son evre: proje bitene kadar bekliyordu); Motor/Plan yürütücü altına P0 olarak taşındı
 - [-] **18** Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm. K-0409 ile K-0411 birbiriyle çe [id:: yay-her-18] ^yay-her-18
   - tasindi:: yol-haritasi:MOT-SRG-24
-- [ ] **12c** İkinci projenin olay günlüğünden denemede kişiye sorulan soru sayısı masaüstünde sayılır [id:: yay-her-12c] ^yay-her-12c
+- [x] **12c** İkinci projenin olay günlüğünden denemede kişiye sorulan soru sayısı masaüstünde sayılır [id:: yay-her-12c] ^yay-her-12c
   - ust:: yay-her-12
   - kabul:: masaüstünde ikinci projenin olaylar.jsonl 2026-12-04 kayıtlarından soru / karar olayları sayılır, rapora yazılır
   - boyut:: S
@@ -24,3 +24,5 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - bulundu:: yay-her-12
   - karar:: K-0590
   - oncelik:: P3
+  - onay:: kisi
+  - kanit:: ölçüm: ikinci projenin olaylar.jsonl 2026-12-04: 13 soru, 3 cevap, 20 karar (17 kişi), 3 onay turu; dosya: yol-haritasi/rapor/yarim-hat-gercek-deneme.md

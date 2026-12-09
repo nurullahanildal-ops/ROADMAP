@@ -123,3 +123,18 @@ Deneme 2 bölümündeki kart (adsızlaştırılmış). Deneme 3 kartı: proje %4
 - Deneme 2-3 (YAY-HER-12a): MOT-BAS-124, 125, 126, 127, 128, 129, 130, 131, 132 — hepsi kapandı.
 - Bu kayıtta açılan (YAY-HER-12): MOT-BEY-20 (kart "Biten yok" diyor), MOT-BEY-21 (kart onay beklerken açık dal öneriyor),
   YAY-HER-12c (ikinci projenin günlüğünden soru sayımı).
+
+### İkinci projenin günlüğünden soru sayımı (YAY-HER-12c), 2026-12-09
+
+Kaynak: ikinci projenin `docs/yol-haritasi/_durum/olaylar.jsonl` (masaüstü, 872 satır; 2026-11-26: 463, 2026-12-04: 409).
+Aşağıdaki sayılar yalnız 2026-12-04 kayıtlarından (deneme 2-3 günü).
+
+- `soru` olayı (ajanın kişiye sorması gereken an): 13. Dökümü: onay turuna ertelendi 8, her zaman sorulur (gizli) 3,
+  her zaman sorulur (push) 1, kapsam dışı 1.
+- `cevap` olayı (kişi cevabı yazıldı): 3. Deneme 2'de elle yazılan sayı (3) ile aynı.
+- `karar` olayı: 20; kaynağı kişi 17 (proje kapsamı 10, madde kapsamı 7), kod 3.
+- `onay_turu`: 3 açıldı, 2 cevaplandı (`onay_turu_cevap`); ilk turda 10 konu uygulandı, 2 kaldı.
+- `sorun` olayı: 47 (güvenlik 25, engel 18, borç 4); bunların kişiye soru sayılanı yok, çözümsüz olanlar devir kartında "Senden" satırına düştü.
+
+Sonuç: denemede kişiye fiilen sorulan soru 3 (cevap olayı), kişi kararı 17; 13 soru anının 8'i onay turuna toplanarak
+kişiyi tek tek bölmedi. Deneme 2 raporundaki "3 soru" sayısı günlükle doğrulandı.
