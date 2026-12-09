@@ -139,3 +139,4 @@
 - [[Boş test seçimi geçti sayılmaz]] — ekip oto al, hiç test koşmadan dalı ana dala birleştirip itiyordu
 - [[Etkilenen test seçimi depo çapı bekçi testlerini atlar]] — ekip al sina etkilenen kipinde dal geçti alıyor, bütün depoyu tarayan test birle
 - [[Bölünmüş üst madde sahipliği öteki makinede alanı kilitliyor]] — Alt maddelere bölünen üst madde sahipli kaldı; öteki makine aynı alanda iş alama
+- [[Karar notuna öteki proje adı yazılınca laptop dalları ekip a]] — ekip al: laptop dalı birleşik hâlde test KIRIK, düşen test_bekci.test_obur_proje
