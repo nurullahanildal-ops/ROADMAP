@@ -33,6 +33,4 @@ gantt
   Herkese açık sürüm (5. parça) :a7, 2026-12-09, 1d
   section v1.0 Açık sürüm
   Herkese açık sürüm :a8, 2026-12-09, 1d
-  section Kilometre taşı yok
-  Plan yürütücü (28. parça) :a9, 2026-12-09, 1d
 ```
