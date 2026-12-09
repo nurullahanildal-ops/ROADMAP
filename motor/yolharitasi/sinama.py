@@ -101,3 +101,73 @@ def gecti_mi(durum: str) -> bool:
     if durum not in DURUMLAR:
         raise ValueError(f"bilinmeyen sınama durumu: {durum}")
     return durum in GECER
+
+
+# --- Ref kuyruğu (MOT-KOS-137b) ---
+# Her SHA bir kayıt. Kayıt: bekliyor -> alindi (bir makine) -> bitti; yeni SHA gelince
+# eski bekleyenler `bayat` olur (sınanmaz). Saf veri: dosya/ağ yok, durum dict'e çevrilir.
+KUYRUK_DURUMLARI = ("bekliyor", "alindi", "bitti", "bayat")
+
+
+class SinamaKuyrugu:
+    def __init__(self) -> None:
+        # ekleme sırası korunur (dict sıralı)
+        self._kayit: dict[str, dict[str, str | None]] = {}
+
+    def ekle(self, sha: str) -> bool:
+        """SHA'yı kuyruğa koyar. Zaten varsa False (ikinci kayıt açılmaz).
+        Eklenen SHA öncekilerin en yenisi olur; eski `bekliyor` kayıtlar bayat olur."""
+        if not sha or not isinstance(sha, str):
+            raise ValueError("SHA boş olamaz")
+        if sha in self._kayit:
+            return False
+        for k in self._kayit.values():
+            if k["durum"] == "bekliyor":
+                k["durum"] = "bayat"
+        self._kayit[sha] = {"durum": "bekliyor", "makine": None}
+        return True
+
+    def al(self, makine: str) -> str | None:
+        """Makineye bekleyen en yeni SHA'yı verir ve `alindi` yapar; yoksa None.
+        Aynı SHA ikinci makineye verilmez."""
+        for sha in reversed(list(self._kayit)):
+            k = self._kayit[sha]
+            if k["durum"] == "bekliyor":
+                k["durum"] = "alindi"
+                k["makine"] = makine
+                return sha
+        return None
+
+    def bitir(self, sha: str, makine: str) -> None:
+        k = self._kayit.get(sha)
+        if k is None:
+            raise KeyError(f"kuyrukta yok: {sha}")
+        if k["durum"] != "alindi" or k["makine"] != makine:
+            raise ValueError(f"{sha} bu makineye ait değil ya da alınmamış")
+        k["durum"] = "bitti"
+
+    def birak(self, sha: str, makine: str) -> bool:
+        """Alan makine sınayamadıysa SHA geri döner; ama artık en yeni değilse bayat olur."""
+        k = self._kayit.get(sha)
+        if k is None or k["durum"] != "alindi" or k["makine"] != makine:
+            return False
+        en_yeni = next(reversed(self._kayit)) == sha
+        k["durum"] = "bekliyor" if en_yeni else "bayat"
+        k["makine"] = None
+        return True
+
+    def durum(self, sha: str) -> str | None:
+        k = self._kayit.get(sha)
+        return k["durum"] if k else None
+
+    def dict_e(self) -> dict[str, dict[str, str | None]]:
+        return {s: dict(k) for s, k in self._kayit.items()}
+
+    @classmethod
+    def dict_ten(cls, ham: dict[str, dict[str, str | None]]) -> SinamaKuyrugu:
+        kuyruk = cls()
+        for sha, k in ham.items():
+            if k.get("durum") not in KUYRUK_DURUMLARI:
+                raise ValueError(f"bilinmeyen kuyruk durumu: {k.get('durum')!r}")
+            kuyruk._kayit[sha] = {"durum": k["durum"], "makine": k.get("makine")}
+        return kuyruk

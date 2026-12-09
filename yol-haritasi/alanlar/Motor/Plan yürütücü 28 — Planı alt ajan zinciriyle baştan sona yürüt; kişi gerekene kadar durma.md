@@ -30,13 +30,14 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - oncelik:: P2
   - kanit:: test 9/9 (tests.test_altsurec_kodlama, tests.test_sinama); ruff temiz; mypy temiz; dosya: motor/yolharitasi/sinama.py, tests/test_sinama.py
-- [ ] **137b** Ref kuyruğu [id:: mot-kos-137b] [dependsOn:: mot-kos-137a] ^mot-kos-137b
+- [x] **137b** Ref kuyruğu [id:: mot-kos-137b] [dependsOn:: mot-kos-137a] ^mot-kos-137b
   - ust:: mot-kos-137
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - sade:: her SHA bir kuyruk kaydı; iki makine aynı SHA'yı iki kez almaz; eski SHA bayat sayılır
   - dosyalar:: motor/yolharitasi/sinama.py, tests/test_sinama_kuyruk.py
   - efor:: sonnet-medium
   - oncelik:: P2
+  - kanit:: test 22/22 (test_sinama_kuyruk, test_sinama, test_guvenlik_sinama_139); ruff temiz; mypy temiz; dosya: motor/yolharitasi/sinama.py, tests/test_sinama_kuyruk.py
 - [ ] **137c** Geçici dalda koşu [id:: mot-kos-137c] [dependsOn:: mot-kos-137b] ^mot-kos-137c
   - ust:: mot-kos-137
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
