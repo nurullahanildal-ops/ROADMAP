@@ -132,7 +132,8 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
 - [ ] **7** yh-kur kaydol akışı [id:: eko-ckr-7] [dependsOn:: eko-ckr-6] ^eko-ckr-7
   - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
   - efor:: sonnet-medium
-- [ ] **8** Çözüm: Skill önerisi: «eko-ckr» iş türü tekrarlıyor [id:: eko-ckr-8] ^eko-ckr-8
+- [x] **8** Çözüm: Skill önerisi: «eko-ckr» iş türü tekrarlıyor [id:: eko-ckr-8] ^eko-ckr-8
   - oncelik:: P2
   - sorun:: S-0150
   - karar:: K-0630
+  - kanit:: dosya: .claude/skills/eko-ckr/SKILL.md · andığı yollar denetlendi, eksik 0 · test 11/11 (test_skill_sozlesme_eko40, test_satir_sonu_lf, test_bekci)

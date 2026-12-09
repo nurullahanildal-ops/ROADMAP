@@ -3,9 +3,10 @@ tur: sorun
 id: S-0150
 madde: eko-ckr-1c
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-09
 cozum: eko-ckr-8
+kapanis: 2026-12-09
 ---
 # S-0150 Skill önerisi: «eko-ckr» iş türü tekrarlıyor
 

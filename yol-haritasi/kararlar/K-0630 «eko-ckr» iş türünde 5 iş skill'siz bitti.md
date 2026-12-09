@@ -6,6 +6,7 @@ kaynak: vekil
 tarih: 2026-12-09
 dugum: eko-ckr-8
 konu: skill
+uygulandi: 2026-12-09
 ---
 # K-0630 «eko-ckr» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
 
