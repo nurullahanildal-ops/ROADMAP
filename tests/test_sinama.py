@@ -1,6 +1,6 @@
 import unittest
 
-from yolharitasi.sinama import SinamaAyar, ayar_oku, karar_ver, sinayici_sec
+from yolharitasi.sinama import DURUMLAR, SinamaAyar, ayar_oku, durum_belirle, gecti_mi, karar_ver, sinayici_sec
 
 
 class SinamaPolitikasi(unittest.TestCase):
@@ -36,6 +36,27 @@ class SinamaPolitikasi(unittest.TestCase):
             "e": (SinamaAyar("bosta", 0.7), 0.9),
         }
         self.assertEqual(sinayici_sec(m), ["b", "c", "a"])
+
+
+class SinamaDurumu(unittest.TestCase):
+    def test_bes_durum(self) -> None:
+        self.assertEqual(len(DURUMLAR), 5)
+        self.assertEqual(durum_belirle(3, gecen=3), "gecti")
+        self.assertEqual(durum_belirle(3, gecen=2, kalan=1), "kaldi")
+        self.assertEqual(durum_belirle(3, hata=True), "hata")
+        self.assertEqual(durum_belirle(3, atlandi=True), "atlandi")
+
+    def test_sifir_secim_gecmez(self) -> None:
+        d = durum_belirle(0)
+        self.assertEqual(d, "secilmedi")
+        self.assertFalse(gecti_mi(d))
+
+    def test_yalniz_gecti_gecer(self) -> None:
+        self.assertTrue(gecti_mi("gecti"))
+        for d in ("kaldi", "hata", "atlandi", "secilmedi"):
+            self.assertFalse(gecti_mi(d))
+        with self.assertRaises(ValueError):
+            gecti_mi("x")
 
 
 if __name__ == "__main__":

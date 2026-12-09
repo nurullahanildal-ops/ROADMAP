@@ -22,13 +22,14 @@ kod: MOT-KOS
   - kaynak:: YAY-HER-12b kilidi 2026-12-09
   - sade:: Son aşamadaki yarım iş öbür işleri bekletmesin, geri bırakılsın.
   - kanit:: commit d82b0277 · test 3807/3807 (skipped=18) · ruff, mypy temiz
-- [ ] **137a** Sınama durum modeli [id:: mot-kos-137a] [dependsOn:: mot-ekp-21] ^mot-kos-137a
+- [x] **137a** Sınama durum modeli [id:: mot-kos-137a] [dependsOn:: mot-ekp-21] ^mot-kos-137a
   - ust:: mot-kos-137
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - sade:: test sonucu beş durumdan biri olur; hiç test seçilmemesi geçti sayılmaz
   - dosyalar:: motor/yolharitasi/sinama.py, tests/test_sinama.py
   - efor:: sonnet-medium
   - oncelik:: P2
+  - kanit:: test 9/9 (tests.test_altsurec_kodlama, tests.test_sinama); ruff temiz; mypy temiz; dosya: motor/yolharitasi/sinama.py, tests/test_sinama.py
 - [ ] **137b** Ref kuyruğu [id:: mot-kos-137b] [dependsOn:: mot-kos-137a] ^mot-kos-137b
   - ust:: mot-kos-137
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
