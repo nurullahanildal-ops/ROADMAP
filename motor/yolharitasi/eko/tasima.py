@@ -1,9 +1,13 @@
-"""EKO-DSK-1a: taşıma manifesti.
+"""EKO-DSK-1a / 1b: taşıma manifesti ve doğrulamalı kopya.
 
 Bir proje klasörü taşınmadan önce ne taşınacağını yazar: kaynak, hedef, proje, dosya sayısı, boyut, sha256 ağaç özeti,
 git durumu, mutlak yol referansları, risk ve geri alma. `tasima_satirlari` VAREZ R-104 `tasima(eski, yeni, sha256,
 boyut, zaman)` biçimini verir. Kaynağa hiçbir şey yazılmaz, bağlantılar (symlink / junction) izlenmez, yalnız
-listelenir. Makine adı, adres, port ya da kişisel yol sabiti yok: kaynak, hedef ve ek taranacak dosyalar çağırandan gelir.
+listelenir. Makine adı, adres, port ya da kişisel yol sabiti yok: kaynak, hedef, yedek ve ek taranacak dosyalar
+çağırandan gelir.
+
+`kopyala` sırası: kaynağı manifestle doğrula, yedek al, hedefe kopyala, her kopyanın özetini karşılaştır, yol düzeltme
+önerisi ver. Hiçbir şey silinmez; hata olursa kaynak olduğu gibi durur ve yarım kopya yerinde kalır.
 """
 
 from __future__ import annotations
@@ -329,3 +333,91 @@ def oku(yol: Path) -> Manifest:
         return Manifest(**ham)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
         raise YhHata(f"manifest okunamadı: {yol} ({e})") from None
+
+
+@dataclass(frozen=True)
+class Kopya:
+    kaynak: str
+    hedef: str
+    yedek: str
+    agac_sha256: str  # kaynak, yedek ve hedefte aynı
+    yol_onerileri: tuple[str, ...]  # yalnız öneri; dosyalara dokunulmaz
+    geri_alma: tuple[str, ...]
+
+
+def fark(m: Manifest, a: Agac) -> tuple[str, ...]:
+    """Ağacın manifestten ayrıldığı yollar; boşsa birebir aynı."""
+    beklenen = {d.yol: d for d in m.dosyalar}
+    bulunan = {d.yol: d for d in a.dosyalar}
+    f = [f"eksik: {y}" for y in sorted(beklenen.keys() - bulunan.keys())]
+    f += [f"fazla: {y}" for y in sorted(bulunan.keys() - beklenen.keys())]
+    f += [f"farklı: {y}" for y in sorted(beklenen.keys() & bulunan.keys()) if beklenen[y] != bulunan[y]]
+    f += [f"eksik boş klasör: {y}" for y in sorted(set(m.bos_klasorler) - set(a.bos_klasorler))]
+    f += [f"fazla boş klasör: {y}" for y in sorted(set(a.bos_klasorler) - set(m.bos_klasorler))]
+    f += [f"bağlantı: {y}" for y in a.baglantilar]
+    f += [f"okunamadı: {y}" for y in a.okunamayan]
+    return tuple(f)
+
+
+def _dogrula(m: Manifest, kok: Path, ad: str) -> None:
+    f = fark(m, agac(kok))
+    if f:
+        fazlasi = f" (+{len(f) - 5})" if len(f) > 5 else ""
+        raise YhHata(f"{ad} manifestle uyuşmuyor: {kok} · " + " · ".join(f[:5]) + fazlasi)
+
+
+def _robocopy(kaynak: Path, hedef: Path) -> None:
+    """Windows'ta robocopy (uzun yol, zaman damgası), başka yerde `copytree`. Bağlantılar izlenmez, silme yapılmaz."""
+    if os.name != "nt":
+        try:
+            shutil.copytree(kaynak, hedef, symlinks=True, dirs_exist_ok=True)
+        except OSError as e:
+            raise YhHata(f"kopya başarısız: {hedef} ({e})") from None
+        return
+    secenekler = ["/E", "/COPY:DAT", "/DCOPY:DAT", "/XJ", "/R:1", "/W:1", "/NFL", "/NDL", "/NJH", "/NJS", "/NP"]
+    try:
+        r = subprocess.run(["robocopy", str(kaynak), str(hedef), *secenekler], capture_output=True, check=False)
+    except OSError as e:
+        raise YhHata(f"robocopy çalışmadı: {e}") from None
+    # robocopy'de 0–7 başarı, 8 ve üstü hata.
+    if not 0 <= r.returncode < 8:
+        raise YhHata(f"kopya başarısız (robocopy {r.returncode}): {hedef}")
+
+
+def _yol_onerileri(m: Manifest) -> tuple[str, ...]:
+    hedef = Path(m.hedef)
+    oneriler = []
+    for r in m.referanslar:
+        dosya = r.dosya if os.path.isabs(r.dosya) else str(hedef / r.dosya)
+        oneriler.append(f"{dosya}:{r.satir}: {m.kaynak} yerine {m.hedef}")
+    return tuple(oneriler)
+
+
+def kopyala(m: Manifest, yedek: Path) -> Kopya:
+    """Yedek alır, hedefe kopyalar, ikisini de özetle karşılaştırır. Kaynak silinmez ve değiştirilmez.
+
+    Kopyadan önce `YhHata`: kaynak manifestten sonra değişmiş, bağlantı ya da okunamayan yol var, yedek ya da hedef
+    dolu, ya da kaynak / hedef / yedek iç içe. Kopya sırasında kaynak değişirse de `YhHata`.
+    """
+    kaynak, hedef = Path(m.kaynak), Path(m.hedef)
+    yedek = Path(os.path.abspath(yedek))
+    if not kaynak.is_dir():
+        raise YhHata(f"kaynak klasör yok: {kaynak}")
+    if m.baglantilar or m.okunamayan:
+        raise YhHata(f"manifestte bağlantı ya da okunamayan yol var, kopya doğrulanamaz: {kaynak}")
+    gercek = [p.resolve() for p in (kaynak, hedef, yedek)]
+    for i, a in enumerate(gercek):
+        for b in gercek[i + 1 :]:
+            if a.is_relative_to(b) or b.is_relative_to(a):
+                raise YhHata(f"kaynak, hedef ve yedek iç içe olamaz: {a} · {b}")
+    for ad, yol in (("yedek", yedek), ("hedef", hedef)):
+        s = _uzun(yol)
+        if os.path.exists(s) and (not os.path.isdir(s) or os.listdir(s)):
+            raise YhHata(f"{ad} boş değil: {yol}")
+    _dogrula(m, kaynak, "kaynak")
+    _robocopy(kaynak, yedek)
+    _dogrula(m, yedek, "yedek")
+    _robocopy(kaynak, hedef)
+    _dogrula(m, hedef, "hedef")
+    _dogrula(m, kaynak, "kaynak")
+    return Kopya(str(kaynak), str(hedef), str(yedek), m.agac_sha256, _yol_onerileri(m), m.geri_alma)
