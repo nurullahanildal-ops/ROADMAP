@@ -279,6 +279,10 @@ def secenekler(argv: list[str]) -> argparse.Namespace:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for akis in (sys.stdout, sys.stderr):  # cp1252 konsolda Türkçe print UnicodeEncodeError vermesin (EKO-KSF-14)
+        reconfigure = getattr(akis, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8")
     ayar = secenekler(sys.argv[1:] if argv is None else argv)
     claude = shutil.which("claude")
     if not claude:
