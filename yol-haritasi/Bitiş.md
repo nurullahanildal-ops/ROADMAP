@@ -7,7 +7,7 @@ Güven: orta (1068 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 
 - ~~FAZ 0 Keşif ve ana plan~~: 42 / 42 madde · bitti (sıra 1, sıralı)
 - ~~FAZ 1 Ortak Git altyapısı~~: 39 / 39 madde · bitti (sıra 2, sıralı)
 - ~~FAZ 2 Laptop katılım kapısı~~: 14 / 14 madde · bitti (sıra 3)
-- FAZ 3 Ortak sözleşmeler ve çekirdek: 8 / 23 madde · kalan ~1 gün (sıra 4, sıralı)
+- FAZ 3 Ortak sözleşmeler ve çekirdek: 9 / 23 madde · kalan ~1 gün (sıra 4, sıralı)
 - FAZ 4 Ortak beyin ve beceriler: 0 / 8 madde · kalan ~1 gün (sıra 5, sıralı)
 - FAZ 5 Bilgi indeksi ve token: 0 / 10 madde · kalan ~1 gün (sıra 5, sıralı)
 - FAZ 6 C diski ve fiziksel düzen: 0 / 12 madde · kalan ~1 gün (sıra 5, sıralı)
@@ -35,4 +35,6 @@ gantt
   FAZ 8 VAREZ tam entegrasyon :a5, after a0 a1, 1d
   section FAZ 9 Ortak doğrulama ve teslim
   FAZ 9 Ortak doğrulama ve teslim :a6, after a0 a1 a2 a3 a4 a5, 1d
+  section Kilometre taşı yok
+  Başlangıç hattı (1. parça) :a7, 2026-12-09, 1d
 ```
