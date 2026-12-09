@@ -1,7 +1,7 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~5 gün (en iyi ~4 gün, kötü ~7 gün).
-Güven: orta (79 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (80 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - FAZ 0 Keşif ve ana plan: 42 / 44 madde · kalan ~1 gün (sıra 1, sıralı)

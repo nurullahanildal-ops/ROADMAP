@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %92 (1141 / 1228 yaprak) · güncellendi 2026-12-09T20:40:43+03:00
+yol-haritasi · %92 (1142 / 1228 yaprak) · güncellendi 2026-12-09T21:08:24+03:00
 
 ▶ **[[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-23|MOT-EKP-23]]** Çözüm: Elle commit test kapısından geçmiyor · sırada
   Motor › Ekip kipi — her makine GitHub klonundan bağımsız geliştirici › 23
@@ -12,8 +12,8 @@ yol-haritasi · %92 (1141 / 1228 yaprak) · güncellendi 2026-12-09T20:40:43+03:
 2. [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-24|MOT-EKP-24]] Çözüm: Bölünmüş üst madde sahipliği alan kilidini tutuyor
 3. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-40|EKO-KSF-40]] Önlem: Skill talimatı paket sözleşmesini tekrarlamamalı, çelişmemeli
 4. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-41|EKO-KSF-41]] Önlem: Boş test seçimi geçti sayılmaz
-5. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138a|MOT-KOS-138a]] Zincirleme seçici
-6. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139d|MOT-KOS-139d]] Sürücü son PASS SHA'sı
+5. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139d|MOT-KOS-139d]] Sürücü son PASS SHA'sı
+6. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138b|MOT-KOS-138b]] L0–L3 seviyeleri
 7. [[Ekip kipi 3 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-25|MOT-EKP-25]] test_bekci ana dalda kırık: K-0659 cevabındaki öteki proje adı bekçiye takılıyor
 
 ## Açık sorunlar
@@ -22,4 +22,4 @@ yol-haritasi · %92 (1141 / 1228 yaprak) · güncellendi 2026-12-09T20:40:43+03:
 - [[S-0165 Elle commit test kapısından geçmiyor]] (hata)
 - [[S-0167 Bölünmüş üst madde sahipliği alan kilidini tutuyor]] (hata)
 
-Biten / iptal yaprak: 1166
+Biten / iptal yaprak: 1167

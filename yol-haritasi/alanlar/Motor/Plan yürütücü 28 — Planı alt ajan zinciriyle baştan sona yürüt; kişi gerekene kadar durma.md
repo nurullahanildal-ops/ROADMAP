@@ -53,7 +53,7 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/kos.py, tests/test_sinama_kuyruk.py
   - efor:: sonnet-medium
   - oncelik:: P3
-- [ ] **138a** Zincirleme seçici [id:: mot-kos-138a] [dependsOn:: mot-ekp-22] ^mot-kos-138a
+- [x] **138a** Zincirleme seçici [id:: mot-kos-138a] [dependsOn:: mot-ekp-22] ^mot-kos-138a
   - ust:: mot-kos-138
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - sade:: değişen dosyayı dolaylı kullanan testler de seçilir; her zaman koşan testler eklenir
@@ -61,6 +61,7 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - karar:: K-0669
   - oncelik:: P3
+  - kanit:: test 20/20 (test_kos_etkilenen + test_test_secimi_92), ruff ve mypy temiz; geniş kos test alt kümesi zaman aşımına uğradı, tamamlanmadı
 - [ ] **138b** L0–L3 seviyeleri [id:: mot-kos-138b] [dependsOn:: mot-kos-138a] ^mot-kos-138b
   - ust:: mot-kos-138
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]

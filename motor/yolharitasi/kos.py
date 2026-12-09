@@ -779,9 +779,44 @@ def _bagli_mi(metin: str, yol: str) -> bool:
     return False
 
 
-def etkilenen_testler(ayar: Ayar, yollar: list[str], komut: str = "") -> list[str]:
+ZINCIR_DERINLIGI = 2  # değişen modülü dolaylı kullanan modül kaç halka öteye kadar izlenir (0 = yalnız doğrudan)
+HER_ZAMAN_TESTLER = ("tests/test_altsurec_kodlama.py",)  # .py değişince listede hep olan testler
+_KAYNAK_ATLA = {".git", ".venv", "venv", "node_modules", "__pycache__", ".yh-is", ".yolharitasi", ".claude"}
+
+
+def _dolayli_kaynaklar(kok: Path, testler: set[Path], py_yollar: list[str], derinlik: int) -> list[str]:
+    """MOT-KOS-138a: değişen modülü içe aktaran kaynak modüller, `derinlik` halka boyunca (zincir). Test dosyaları
+    hariç; dönen yollar köke göreli, değişenlerin kendisi dışında."""
+    if derinlik <= 0 or not py_yollar:
+        return []
+    kaynaklar: dict[str, str] = {}
+    for p in kok.rglob("*.py"):
+        if _KAYNAK_ATLA & set(p.relative_to(kok).parts) or p in testler:
+            continue
+        try:
+            kaynaklar[p.relative_to(kok).as_posix()] = p.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+    gorulen = set(py_yollar)
+    sinir = list(py_yollar)
+    bulunan: list[str] = []
+    for _ in range(derinlik):
+        yeni = [
+            g for g, metin in kaynaklar.items()
+            if g not in gorulen and any(_bagli_mi(metin, y) for y in sinir)
+        ]
+        if not yeni:
+            break
+        gorulen.update(yeni)
+        bulunan.extend(yeni)
+        sinir = yeni
+    return sorted(bulunan)
+
+
+def etkilenen_testler(ayar: Ayar, yollar: list[str], komut: str = "", derinlik: int = ZINCIR_DERINLIGI) -> list[str]:
     """Değişen (ya da değişecek) yollara bağlı test dosyaları, köke göreli. Dizin ve olmayan yol atlanır; test dosyası
-    kendisi listededir. Test komutu tanınmıyorsa (unittest discover / pytest değil) boş."""
+    kendisi listededir. Dolaylı bağ: değişeni kullanan modülü kullanan testler de (`derinlik` halka). Test komutu
+    tanınmıyorsa (unittest discover / pytest değil) boş."""
     komut = komut or _test_komutu(ayar)
     testler = _test_dosyalari(ayar, komut)
     kok = ayar.kod_kok
@@ -809,9 +844,19 @@ def etkilenen_testler(ayar: Ayar, yollar: list[str], komut: str = "") -> list[st
                 continue
             if any(_bagli_mi(metin, y) for y in adaylar):
                 secili.add(g)
-    _TARAYICI = "tests/test_altsurec_kodlama.py"
-    if py_dosya_var and _TARAYICI in goreli.values() and _TARAYICI not in secili:
-        secili.add(_TARAYICI)
+        dolayli = _dolayli_kaynaklar(kok, set(testler), [y for y in adaylar if y.endswith(".py")], derinlik)
+        if dolayli:
+            for t, g in goreli.items():
+                if g in secili:
+                    continue
+                try:
+                    metin = t.read_text(encoding="utf-8", errors="replace")
+                except OSError:
+                    continue
+                if any(_bagli_mi(metin, y) for y in dolayli):
+                    secili.add(g)
+    if py_dosya_var:
+        secili.update(h for h in HER_ZAMAN_TESTLER if h in goreli.values())
     return sorted(secili)
 
 
