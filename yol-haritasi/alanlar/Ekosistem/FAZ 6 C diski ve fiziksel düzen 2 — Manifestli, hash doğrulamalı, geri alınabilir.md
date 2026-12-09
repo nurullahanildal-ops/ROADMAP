@@ -13,12 +13,13 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - efor:: sonnet-medium
   - oncelik:: P3
   - kanit:: test 8/8 tests.test_eko_etki (+ test_eko_tasima 32/32), ruff temiz, mypy temiz; dosya: motor/yolharitasi/eko/etki.py, tests/test_eko_etki.py
-- [ ] **7b** Karantina [id:: eko-dsk-7b] [dependsOn:: eko-dsk-7a, eko-dsk-1b] ^eko-dsk-7b
+- [x] **7b** Karantina [id:: eko-dsk-7b] [dependsOn:: eko-dsk-7a, eko-dsk-1b] ^eko-dsk-7b
   - ust:: eko-dsk-7
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - dosyalar:: motor/yolharitasi/eko/tasima.py, tests/test_eko_tasima.py
   - efor:: sonnet-medium
   - oncelik:: P3
+  - kanit:: test 33/33 tests.test_eko_tasima (7 yeni karantina testi; test_altsurec_kodlama'da önceden var olan test_kos_surucu.py:24 hatası), ruff temiz, mypy temiz; dosya: motor/yolharitasi/eko/tasima.py, tests/test_eko_tasima.py
 - [ ] **8** Claude kalıntıları [id:: eko-dsk-8] ^eko-dsk-8
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium

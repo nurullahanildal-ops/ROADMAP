@@ -117,6 +117,6 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - dosyalar:: motor/yolharitasi/eko/katalog.py, yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P3
-- [ ] **7** Silme güvencesi [id:: eko-dsk-7] ^eko-dsk-7
+- [x] **7** Silme güvencesi [id:: eko-dsk-7] ^eko-dsk-7
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
