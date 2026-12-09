@@ -35,19 +35,22 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 46/46 (test_altsurec_kodlama, test_eko_katalog, test_eko_windows), ruff ve mypy temiz; dosya: motor/yolharitasi/eko/katalog.py, tests/test_eko_katalog.py
-- [ ] **2** Grafik veri modeli [id:: eko-ckr-2] [dependsOn:: eko-ckr-1] ^eko-ckr-2
+- [x] **2** Grafik veri modeli [id:: eko-ckr-2] [dependsOn:: eko-ckr-1] ^eko-ckr-2
   - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
   - efor:: sonnet-medium
-  - [ ] **2a** Düğüm ve kenar [id:: eko-ckr-2a] [dependsOn:: eko-ckr-10a] ^eko-ckr-2a
+  - [x] **2a** Düğüm ve kenar [id:: eko-ckr-2a] [dependsOn:: eko-ckr-10a] ^eko-ckr-2a
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - dosyalar:: motor/yolharitasi/eko/grafik.py, tests/test_eko_grafik.py
     - efor:: sonnet-medium
     - oncelik:: P1
-  - [ ] **2b** Etki sorgusu [id:: eko-ckr-2b] [dependsOn:: eko-ckr-2a] ^eko-ckr-2b
+    - karar:: K-0679
+    - kanit:: test 56/56 OK (test_eko_grafik, test_altsurec_kodlama, test_cizim, test_proje_gorunum, test_haritaveri, test_harita_yenile), ruff ve mypy temiz; dosya: motor/yolharitasi/eko/grafik.py, tests/test_eko_grafik.py, motor/yolharitasi/gorunum.py (yh uret bağlantısı, K-0679)
+  - [x] **2b** Etki sorgusu [id:: eko-ckr-2b] [dependsOn:: eko-ckr-2a] ^eko-ckr-2b
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - dosyalar:: motor/yolharitasi/eko/grafik.py, motor/yolharitasi/cli.py, tests/test_eko_grafik.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 1497/1497 OK (skipped=6; paket test listesi + tests.test_eko_grafik), ruff ve mypy temiz; dosya: motor/yolharitasi/eko/grafik.py, motor/yolharitasi/cli.py, tests/test_eko_grafik.py
 - [x] **3** Koordinatör sözleşmesi [id:: eko-ckr-3] [dependsOn:: eko-ckr-1] ^eko-ckr-3
   - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
   - efor:: sonnet-medium

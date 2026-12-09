@@ -402,12 +402,15 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--json", action="store_true")
     # EKO-KTL-3c, EKO-CKR-1b-3
     k = alt.add_parser(
-        "eko", help="ekosistem: tara [dizin] · saglik git · veri [bölüm] · kapi <makine> · proje [ad] · gec [proje]"
+        "eko",
+        help="ekosistem: tara [dizin] · saglik git · veri [bölüm] · kapi <makine> · proje [ad] · gec [proje]"
+        " · etki <düğüm>",
     )
-    k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec"), nargs="?", default="tara")
+    k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec", "etki"), nargs="?", default="tara")
     k.add_argument("dizin", nargs="?", default="",
                    help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git) · veri: proje|makine|grafik|dosya|cikti|git"
-                   " · kapi: makine adı · proje: kaydedilecek ad (yoksa listeler) · gec: proje adı (yoksa bu proje)")
+                   " · kapi: makine adı · proje: kaydedilecek ad (yoksa listeler) · gec: proje adı (yoksa bu proje)"
+                   " · etki: düğüm (tür:ad ya da tek anlamlı ad)")
     k.add_argument("--aciklama", default="", help="proje: kaydın açıklaması")
     k.add_argument("--tur", default="", help="proje: kaydın türü")
     k.add_argument("--json", action="store_true", help="makine okur biçim")
@@ -908,6 +911,17 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
             kart = _koordinator.gecis_verisi(ayar, a.dizin)
             print(_json.dumps(kart, ensure_ascii=False) if a.json else _koordinator.gecis_karti(kart))
+            return 0
+        if a.eylem == "etki":  # EKO-CKR-2b: geçişli etki, salt okunur
+            from .eko import grafik as _grafik
+
+            if not a.dizin:
+                raise YhHata("yh eko etki <düğüm>")
+            try:
+                etki = _grafik.etki_verisi(_grafik.yukle(ayar.harita / "eko"), a.dizin)
+            except ValueError as e:
+                raise YhHata(str(e)) from e
+            print(_json.dumps(etki, ensure_ascii=False) if a.json else _grafik.etki_metni(etki))
             return 0
         if a.eylem == "proje":  # EKO-CKR-1b-3: ad verilirse kaydeder, sonra (ya da yalnız) listeler
             from dataclasses import asdict

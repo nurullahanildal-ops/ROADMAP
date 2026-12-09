@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import re
 from pathlib import Path
 from typing import Any
@@ -199,4 +200,10 @@ def uret(ayar: Ayar, otomatik: bool = False, maddeler: bool = False) -> list[Pat
             harita_sayfa.yaz(ayar, h, otomatik)
         cizilen = cizim.uret(ayar, h, maddeler or cizim.agac_maddeli(h))
         _motorlar_yaz(ayar)  # MOT-PRJ-3a: cizim Roadmap'in kendi bloğunu yazdıktan sonra
-        return [yol, *cizilen, *([veri] if veri else [])]
+        grafik_yolu = None
+        if veri and (ayar.harita / "eko").is_dir():  # EKO-CKR-2a: eko isteğe bağlı
+            from .eko import grafik
+
+            with contextlib.suppress(OSError):  # grafik yazılamazsa öteki görünümler düşmez
+                grafik_yolu = grafik.yaz(ayar.harita / "eko")
+        return [yol, *cizilen, *([veri] if veri else []), *([grafik_yolu] if grafik_yolu else [])]
