@@ -3,12 +3,12 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%99 bitti** (1104 / 1110) · v0.1 %91 · bitiş ~1 gün
+**%99 bitti** (1104 / 1111) · v0.1 %91 · bitiş ~1 gün
 
 **Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %91 · ~~v1.0 Açık sürüm~~
 
 ▶ **Şimdi:** [[Beyin ve devir 4 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-20|MOT-BEY-20 Devir kartı 'Biten yok' diyor; oturumda yarım hat adımları kapanmışken]] · Motor › Beyin ve devir (4. parça) › 20
-**Sıradaki:** 2. [[Beyin ve devir 4 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-21|MOT-BEY-21]] · 3. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-136|MOT-KOS-136]]
+**Sıradaki:** 2. [[Beyin ve devir 4 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-21|MOT-BEY-21]] · 3. [[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-18|MOT-EKP-18]] · 4. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-136|MOT-KOS-136]]
 **Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (1055 bitti kaydı, 14 gün)
 
 ```mermaid
@@ -216,7 +216,15 @@ flowchart TD
 - ~~[[Düzen — her madde yerli yerinde|Düzen — her madde yerli yerinde]]~~
 - ~~[[Düzen 2|Düzen — her madde yerli yerinde (2. parça)]]~~
 - ~~[[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu|Ekip kipi — her makine GitHub klonundan bağımsız geliştirici]]~~
-- ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu|Ekip kipi — her makine GitHub klonundan bağımsız geliştirici (2. parça)]]~~
+- -- **[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu|Ekip kipi — her makine GitHub klonundan bağımsız geliştirici (2. parça)]]**
+  - ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-10|10 Bırakılmış iş ve takılan sürücü kendiliğinden geçilir]]~~
+  - ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-11|11 İki makine aynı karar ve sorun numarasını veriyor]]~~
+  - ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-13|13 Paketteki skill yazımı talimatı eski: kişiye kopyalama komutu istiyor]]~~
+  - ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-14|14 Koşu belgesi ve eski ders skill dosyası için hâlâ kopyalama komutu anlatıyor]]~~
+  - ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-15|15 İstek I-0021: hata MOT-EKP-11 için çözüm üret]]~~
+  - ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-16|16 Panel cevabı yalnız sorunun sahibi makinede karara dönüşsün; öteki makine kopya karar açmasın, kapsam dışı (EKO) notuna yazmasın (bugün laptop K-0420, K-0430, K-0440 kopyalarını açtı, dal çakıştı)]]~~
+  - ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-17|17 Sürekli koşuda laptop dalları da alınsın: oto_al yalnız sürücü beklerken çalışıyor, sürekli kipte hiç beklemediği için laptop işleri ana dala girmiyor (son oto_al 04:22, MOT-VRM-30 bekledi)]]~~
+  - ★ [[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-18|18 Boşta eşitleme kirli harita notu varken uzak ana dalı birleştiremiyor]] · sıra 3
 - ~~[[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol|Harita]]~~
 - ~~[[Harita 2 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (2. parça)]]~~
 - ~~[[Harita 3 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (3. parça)]]~~
@@ -259,7 +267,7 @@ flowchart TD
 - ~~[[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (27. parça)]]~~
 - -- **[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (28. parça)]]**
   - ~~[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-135|135 Ekip dalı sınanırken sürücü canlı aşama yazar; panel takılma sanmaz]]~~
-  - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-136|136 Kapısı kapalı son evre maddesi [/] kalınca iki makinenin koşusu bekliyor]] · sıra 3
+  - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-136|136 Kapısı kapalı son evre maddesi [/] kalınca iki makinenin koşusu bekliyor]] · sıra 4
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~

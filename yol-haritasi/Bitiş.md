@@ -34,5 +34,6 @@ gantt
   Herkese açık sürüm (6. parça) :a8, 2026-12-09, 1d
   section Kilometre taşı yok
   Beyin ve devir (4. parça) :a9, 2026-12-09, 1d
-  Plan yürütücü (28. parça) :a10, 2026-12-09, 1d
+  Ekip kipi — her makine GitHub klonundan bağımsız geliştirici (2. parça) :a10, 2026-12-09, 1d
+  Plan yürütücü (28. parça) :a11, 2026-12-09, 1d
 ```
