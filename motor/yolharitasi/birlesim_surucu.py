@@ -30,6 +30,7 @@ BLOK = re.compile(r"(<!-- yh:([\w-]+)[^>]*-->)(.*?)(<!-- /yh:\2 -->)", re.S)
 KUTU = re.compile(r"^(\s*)- \[.\] (.*)$")
 KUTU_PARCA = re.compile(r"^(\s*- \[)(.)(\].*)$", re.S)
 SAYAC = re.compile(r"^\s*- bulunan:: ")
+META = re.compile(r"^\s*- ([\w-]+):: ")
 KIMLIK = re.compile(r"\^([\w-]+)\s*$|\[id:: *([\w-]+)\]")
 URETILEN_ANAHTAR = ("ilerleme",)
 # İki makine aynı maddeye aynı soruyu kendi numarasıyla yazabilir (S-0130 / S-0131): numarasız hâlleri aynıysa tek soru.
@@ -120,7 +121,10 @@ def _satir_birlestir(bv: str | None, ov: str, tv: str, a: str) -> str:
     if not (kb and ko and kt):
         raise Cakisma(a)
     bas = "".join(_satirlar(list(kb.groups()), list(ko.groups()), list(kt.groups()), a))
-    govde = _satirlar(b[1:], o[1:], t[1:], a)
+    try:
+        govde = _satirlar(b[1:], o[1:], t[1:], a)
+    except Cakisma:
+        govde = _anahtarli(b[1:], o[1:], t[1:], a)
     if sayac and govde and not govde[-1].endswith("\n"):
         govde[-1] += "\n"
     return bas + "".join(govde) + sayac
@@ -142,6 +146,47 @@ def _satirlar(b: list[str], o: list[str], t: list[str], a: str) -> list[str]:
             sonuc.append(ts)
         else:
             raise Cakisma(a)
+    return sonuc
+
+
+def _anahtar_haritasi(satirlar: list[str], a: str) -> dict[str, str]:
+    """Her satır tek satırlık `- anahtar:: değer` ve anahtarlar tekil olmalı; değilse `Cakisma` (güvenli yol)."""
+    h: dict[str, str] = {}
+    for s in satirlar:
+        m = META.match(s)
+        if not m or not s.endswith("\n") or m.group(1) in h:
+            raise Cakisma(a)
+        h[m.group(1)] = s
+    return h
+
+
+def _anahtarli(b: list[str], o: list[str], t: list[str], a: str) -> list[str]:
+    """Madde gövdesi anahtar anahtar üç yollu (2026-12-09: bir yan `oncelik::`, öbürü `kanit::` ekledi). Aynı anahtar
+    iki yanda farklı değiştiyse, biri silip öbürü değiştirdiyse `Cakisma`. Sıra bizimki; onlarda yeni anahtar sona."""
+    bh, oh, th = (_anahtar_haritasi(x, a) for x in (b, o, t))
+    sonuc = []
+    for k, ov in oh.items():
+        bv, tv = bh.get(k), th.get(k)
+        if tv is None:
+            if bv is None:
+                sonuc.append(ov)  # yalnız bizde yeni
+            elif ov != bv:
+                raise Cakisma(a)  # onlar sildi, biz değiştirdik
+            continue  # onlar sildi
+        if ov == tv or tv == bv:
+            sonuc.append(ov)
+        elif ov == bv:
+            sonuc.append(tv)
+        else:
+            raise Cakisma(a)
+    for k, tv in th.items():
+        if k in oh:
+            continue
+        bv = bh.get(k)
+        if bv is None:
+            sonuc.append(tv)  # yalnız onlarda yeni
+        elif tv != bv:
+            raise Cakisma(a)  # biz sildik, onlar değiştirdi
     return sonuc
 
 

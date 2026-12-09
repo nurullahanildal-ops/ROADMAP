@@ -190,6 +190,18 @@ class SurucuBirimTesti(unittest.TestCase):
             True,
         ))
 
+    def test_iki_yanda_ayri_anahtar_eklenince_cakismaz(self) -> None:
+        """2026-12-09: masaüstü sıra düzenlemesi `oncelik::` ekledi, laptop aynı maddeyi kapatıp `kanit::` yazdı
+        (MOT-BEY-20); gövde uzunlukları farklı diye dal birleşmedi, kişiye kaldı."""
+        ata = "# A\n- [ ] **1** bir ^a-1\n  - efor:: s\n  - bulundu:: x\n"
+        biz = ata + "  - oncelik:: P3\n"
+        onlar = ata.replace("[ ]", "[x]") + "  - oncelik:: P3\n  - kanit:: test 1/1\n"
+        self.assertEqual(birlesim_surucu.birlestir(ata, biz, onlar, "not"), (onlar, True))
+        biz2 = ata.replace("efor:: s", "efor:: m") + "  - oncelik:: P2\n"
+        self.assertEqual(birlesim_surucu.birlestir(ata, biz2, onlar, "not")[1], False, "aynı anahtar iki yanda farklı")
+        biz3 = ata.replace("  - efor:: s\n", "") + "  - oncelik:: P3\n"
+        self.assertEqual(birlesim_surucu.birlestir(ata, biz3, onlar, "not"), (onlar.replace("  - efor:: s\n", ""), True))
+
     def test_ayni_soru_iki_numarayla_tek_soru(self) -> None:
         """2026-12-08 (MOT-BEY-18): iki makine aynı kapı sorusunu S-0130 / S-0131 diye yazdı, laptop dalı birleşmedi."""
         ata = "# A\n- [ ] **1** bir ^a-1\n  - efor:: s\n"
