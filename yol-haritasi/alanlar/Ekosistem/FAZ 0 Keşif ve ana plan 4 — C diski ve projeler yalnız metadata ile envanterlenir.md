@@ -75,3 +75,9 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - kaynak:: ders Boş test seçimi geçti sayılmaz
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+- [ ] **42** Önlem: Etkilenen test seçimi depo çapı bekçi testlerini atlar [id:: eko-ksf-42] ^eko-ksf-42
+  - oncelik:: P1
+  - ders:: Etkilenen test seçimi depo çapı bekçi testlerini atlar
+  - kaynak:: ders Etkilenen test seçimi depo çapı bekçi testlerini atlar
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium

@@ -18,3 +18,4 @@ kod: MOT-EKP
   - dosyalar:: tests/test_bekci.py,motor/yolharitasi/gizlilik.py
   - sade:: Ad gizliliği testi bir karar notuna takılıyor; düzelmeden laptop işi birleşmez
   - bulundu:: mot-ekp-22
+  - oncelik:: P3

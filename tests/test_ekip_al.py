@@ -154,6 +154,7 @@ class EkipOtoAlTesti(EkipAlTesti):
         t = self.kok / ".yolharitasi.toml"
         t.write_text(t.read_text(encoding="utf-8") + "\n[ekip]\noto_al = true\n", encoding="utf-8")
         git(self.kok, "commit", "--quiet", "-am", "oto al açık")
+        git(self.kok, "push", "--quiet", "origin", "main")  # itilmemiş elle commit ayrıca sınanırdı (S-0165)
 
     def al(self, rc: int = 0) -> tuple[list[str], list[Path]]:
         gorulen: list[Path] = []
@@ -190,6 +191,28 @@ class EkipOtoAlTesti(EkipAlTesti):
         self.assertEqual(git(self.kok, "rev-parse", "HEAD"), once)
         self.assertEqual(self.al(rc=1), ([], []))  # aynı uç commit artık sınanmaz
         self.assertEqual([d.dal for d in ekip_kos.dallar(self.ayar)], [dal])  # kişiye kaldı
+
+    def test_kirik_elle_commit_birlesimle_itilmez(self) -> None:
+        self.ac()
+        self.laptop_isi()
+        (self.kok / "elle.py").write_text("x = 1\n", encoding="utf-8")
+        git(self.kok, "add", "elle.py")
+        git(self.kok, "commit", "--quiet", "-m", "yh elle: deneme")
+        uzak = git(self.kok, "rev-parse", "origin/main")
+
+        def calistir(komut: str, dizin: Path) -> tuple[int, str]:
+            kirik = (dizin / "elle.py").is_file()  # dal sınaması elle commit'li ana daldan açılır
+            sinama = len(gorulen)
+            gorulen.append(dizin)
+            if kirik and sinama:
+                return 1, "Ran 3 tests in 0.1s\n\nFAILED (failures=1)\n"
+            return 0, "Ran 3 tests in 0.1s\n\nOK\n"
+
+        gorulen: list[Path] = []
+        with mock.patch("yolharitasi.kos._test_komutu", return_value="py -m unittest"):
+            satirlar = ekip_kos.oto_al(self.ayar, calistir)
+        self.assertTrue(any("elle commit test KIRIK" in s for s in satirlar), satirlar)
+        self.assertEqual(git(self.kok, "rev-parse", "origin/main"), uzak)
 
     def test_ikinci_denemede_gecen_birlesir(self) -> None:
         self.ac()
@@ -257,3 +280,58 @@ class EkipOtoAlTesti(EkipAlTesti):
         with mock.patch("yolharitasi.kos._test_komutu", return_value="py -m unittest"):
             ekip_kos.oto_al(self.ayar, lambda k, d: (gorulen.append(d), (1, "FAILED (failures=1)\n"))[1], en_cok=1)
         self.assertEqual(len(gorulen), 1)
+
+class ElleKapiTesti(EkipKurulum):
+    """S-0165: ana dala elle yapılan commit test kapısından geçmeden itilmez."""
+
+    def commitle(self, yol: str, konu: str) -> str:
+        hedef = self.kok / yol
+        hedef.parent.mkdir(parents=True, exist_ok=True)
+        hedef.write_text(f"{konu}\n", encoding="utf-8")
+        git(self.kok, "add", "--", yol)
+        git(self.kok, "commit", "--quiet", "-m", konu)
+        return git(self.kok, "rev-parse", "HEAD")
+
+    def it(self, rc: int) -> tuple[str, int]:
+        kosan: list[str] = []
+
+        def calistir(komut: str, dizin: Path) -> tuple[int, str]:
+            kosan.append(komut)
+            return rc, "Ran 3 tests in 0.1s\n\nOK\n" if rc == 0 else "Ran 3 tests in 0.1s\n\nFAILED (failures=1)\n"
+
+        with mock.patch("yolharitasi.kos._test_komutu", return_value="py -m unittest"):
+            return ekip_kos.ana_it(self.ayar, calistir), len(kosan)
+
+    def uzak_uc(self) -> str:
+        return git(self.kok, "ls-remote", "origin", "refs/heads/main").split()[0]
+
+    def test_kirik_elle_commit_itilmez_iki_kez_sinanir(self) -> None:
+        once = self.uzak_uc()
+        self.commitle("arac.py", "yh elle: deneme")
+        for _ in range(ekip_kos.OTO_AL_DENEME):
+            not_, n = self.it(rc=1)
+            self.assertIn("itilmedi", not_)
+            self.assertEqual(n, 1)
+        not_, n = self.it(rc=1)
+        self.assertIn("itilmedi", not_)
+        self.assertEqual(n, 0)  # aynı uç bir daha sınanmaz
+        self.assertEqual(self.uzak_uc(), once)
+
+    def test_gecen_elle_commit_itilir(self) -> None:
+        uc = self.commitle("arac.py", "düzeltme")
+        self.assertEqual(self.it(rc=0), ("ekip: main itildi", 1))
+        self.assertEqual(self.uzak_uc(), uc)
+
+    def test_duzeltme_commiti_yeniden_sinanir(self) -> None:
+        self.commitle("arac.py", "bozuk")
+        self.it(rc=1)
+        uc = self.commitle("arac.py", "onarım")
+        self.assertEqual(self.it(rc=0), ("ekip: main itildi", 1))
+        self.assertEqual(self.uzak_uc(), uc)
+
+    def test_isci_commiti_ve_harita_notu_sinanmadan_itilir(self) -> None:
+        self.commitle("arac.py", "yh gece: MOT-X-1 iş")
+        not_yolu = (self.ayar.harita / "elle-not.md").relative_to(self.kok).as_posix()
+        uc = self.commitle(not_yolu, "not yazdım")
+        self.assertEqual(self.it(rc=1), ("ekip: main itildi", 0))
+        self.assertEqual(self.uzak_uc(), uc)

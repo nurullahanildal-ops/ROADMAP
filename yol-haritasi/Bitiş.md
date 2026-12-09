@@ -1,10 +1,10 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~2 gün (en iyi ~1 gün, kötü ~2 gün).
-Güven: orta (1070 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (1071 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
-- FAZ 0 Keşif ve ana plan: 42 / 44 madde · kalan ~1 gün (sıra 1, sıralı)
+- FAZ 0 Keşif ve ana plan: 42 / 45 madde · kalan ~1 gün (sıra 1, sıralı)
 - ~~FAZ 1 Ortak Git altyapısı~~: 39 / 39 madde · bitti (sıra 2, sıralı)
 - ~~FAZ 2 Laptop katılım kapısı~~: 14 / 14 madde · bitti (sıra 3)
 - FAZ 3 Ortak sözleşmeler ve çekirdek: 14 / 30 madde · kalan ~1 gün (sıra 4, sıralı)
@@ -45,5 +45,5 @@ gantt
   section Kilometre taşı yok
   Ekip kipi — her makine GitHub klonundan bağımsız geliştirici :a11, 2026-12-09, 1d
   Ekip kipi — her makine GitHub klonundan bağımsız geliştirici (3. parça) :a12, 2026-12-09, 1d
-  Plan yürütücü (28. parça) :a13, after a11, 1d
+  Plan yürütücü (28. parça) :a13, 2026-12-09, 1d
 ```

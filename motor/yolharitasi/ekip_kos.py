@@ -21,7 +21,8 @@ from __future__ import annotations
 import re
 import subprocess
 import uuid
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -316,9 +317,58 @@ def _ana_bosta_al(ayar: Ayar) -> tuple[str, str]:
     return s, ""
 
 
-def ana_it(ayar: Ayar) -> str:
+# Bu önekli commit'ler testten geçerek gelir (işçi kapanışı, ekip dalı sınaması); gerisi elle sayılır (S-0165).
+SINANMIS_ONEK = ("yh gece:", "yh kos", "yh ekip")
+
+
+def elle_yollar(ayar: Ayar) -> list[str]:
+    """Ana dalda itilmeyi bekleyen elle commit'lerin harita dışı yolları."""
+    aralik = f"{ekip.UZAK}/{ana_dal(ayar)}..HEAD"
+    _, out, _ = _git(ayar.kok, "-c", "core.quotepath=false", "log", "--first-parent", "--no-merges", "--no-renames",
+                     "--name-only", "--format=%x01%s", aralik, zaman=60)
+    yollar: set[str] = set()
+    for blok in out.split("\x01"):
+        konu, *dosyalar = blok.strip().splitlines() or [""]
+        if not konu.startswith(SINANMIS_ONEK):
+            yollar |= {y for y in dosyalar if y and not yalniz_harita(ayar, [y])}
+    return sorted(yollar)
+
+
+def elle_kapi(ayar: Ayar, calistir: Callable[[str, Path], tuple[int, str]] | None = None) -> str:
+    """Ana dal itilmeden önce: bekleyen elle commit kod / ayar değiştirdiyse HEAD geçici iş ağacında sınanır (kip
+    `[ekip] sina`). Döner: "" = itilebilir; yoksa itmeme nedeni. Aynı uç commit en çok `OTO_AL_DENEME` kez sınanır."""
+    from . import olay, yuva
+    from .kos import _test_komutu, tam_takim_ozeti
+
+    komut = _test_komutu(ayar)
+    if not komut or ("discover -s tests" in komut and not (ayar.kok / "tests").is_dir()):
+        return ""  # sınanacak test yok (öntanım komut, `tests/` yok): kapı itmeyi kilitlemez
+    yollar = elle_yollar(ayar)
+    if not yollar:
+        return ""
+    uc = _git(ayar.kok, "rev-parse", "HEAD", zaman=20)[1]
+    redler = [k for k in olay.oku(ayar.durum_dizini) if k.get("olay") == "ekip_elle_red" and k.get("uc") == uc]
+    if len(redler) >= OTO_AL_DENEME:
+        return str(redler[-1].get("neden", "ekip: elle commit test KIRIK, itilmedi"))
+    with yuva.asama(ayar, "elle commit sınanıyor"), _gecici_agac(ayar, "HEAD") as agac:
+        if sina_kipi(ayar) == "etkilenen":
+            komut = etkilenen_komut(ayar, agac, komut, yollar) or komut
+        kod, cikti = (calistir or _komut_calistir)(komut, agac)
+    oz = tam_takim_ozeti(cikti)
+    if kod == 0 and (oz["test"] or not re.search(r"^Ran 0 tests|no tests ran", cikti, re.M)):
+        return ""
+    dusen = f" · düşen: {', '.join(oz['dusen'][:5])}" if oz.get("dusen") else ""
+    neden = f"ekip: elle commit test KIRIK ({uc[:8]}), itilmedi{dusen}"
+    gunluk = _kirik_yaz(ayar, "elle-commit", neden, hata_bloklari(cikti))
+    neden += f" · ayrıntı: {gunluk}" if gunluk else ""
+    olay.yaz(ayar.durum_dizini, "ekip_elle_red", uc=uc, neden=neden[:300])
+    return neden
+
+
+def ana_it(ayar: Ayar, calistir: Callable[[str, Path], tuple[int, str]] | None = None) -> str:
     """`ana` `main`'deyse: uzaktaki ana dal birleştirilir (üretilen notlar sürücüyle), sonra itilir (zorlamasız,
-    K-0322). Döner: not; rol / dal uymazsa "". Çakışmada birleştirme geri alınır, itme yapılmaz."""
+    K-0322). Döner: not; rol / dal uymazsa "". Çakışmada birleştirme geri alınır, itme yapılmaz. Sınanmamış elle commit
+    test kapısından geçmezse de itilmez (`elle_kapi`)."""
     if rol(ayar.kok) != "ana":
         return ""
     kok, ana = ayar.kok, ana_dal(ayar)
@@ -335,6 +385,8 @@ def ana_it(ayar: Ayar) -> str:
             _git(kok, "merge", "--abort", zaman=60)
             ayrinti = ", ".join(dosyalar.splitlines()[:5]) or e or c
             return f"ekip: {uzak} birleşmedi (çakışma), itilmedi: {ayrinti[:160]}"
+    if neden := elle_kapi(ayar, calistir):
+        return neden
     kod, _, e = _git(kok, "push", "--quiet", ekip.UZAK, f"{ana}:{ana}")
     return f"ekip: {ana} itildi" if kod == 0 else f"ekip: {ana} itilemedi: {e[:160]}"
 
@@ -493,6 +545,25 @@ def _kirik_yaz(ayar: Ayar, dal: str, baslik: str, bloklar: list[str]) -> str:
     return f"{SINA_GUNLUK}/{yol.name}"
 
 
+@contextmanager
+def _gecici_agac(ayar: Ayar, ref: str) -> Iterator[Path]:
+    """`ref` ucunda geçici iş ağacı; çıkışta silinir. Geçici dalda açılır: dalsız (detached) HEAD'den klon alan testler
+    `git pull`da yanıltıcı düşer."""
+    import tempfile
+
+    with tempfile.TemporaryDirectory(prefix="yh-ekip-al-", ignore_cleanup_errors=True) as gecici:
+        agac = Path(gecici) / "agac"
+        dal = f"yh-sina/{uuid.uuid4().hex[:12]}"
+        kod, _, e = _git(ayar.kok, "worktree", "add", "--quiet", "-b", dal, str(agac), ref, zaman=300)
+        if kod != 0:
+            raise YhHata(f"ekip al: geçici iş ağacı açılamadı: {e[:200]}")
+        try:
+            yield agac
+        finally:
+            _git(ayar.kok, "worktree", "remove", "--force", str(agac), zaman=120)
+            _git(ayar.kok, "branch", "--quiet", "-D", dal, zaman=30)
+
+
 def sina(
     ayar: Ayar,
     dal: str,
@@ -501,8 +572,6 @@ def sina(
 ) -> str:
     """Dal ana dala birleşmiş hâliyle geçici iş ağacında test edilir; ana kök değişmez. KIRIK sonuçta düşen testlerin hata
     blokları günlük dosyasına yazılır; `kirik` verilirse `hatalar` ve `gunluk` ona da konur (olay için)."""
-    import tempfile
-
     from .kos import _test_komutu, tam_takim_ozeti
 
     d = _bul(ayar, dal)
@@ -511,28 +580,18 @@ def sina(
     komut = _test_komutu(ayar)
     if not komut:
         return f"ekip al: {dal} temiz birleşir; `[tarif] test` yok, test koşulmadı"
-    with tempfile.TemporaryDirectory(prefix="yh-ekip-al-", ignore_cleanup_errors=True) as gecici:
-        agac = Path(gecici) / "agac"
-        # Geçici dalda açılır: dalsız (detached) HEAD'den klon alan testler `git pull`da yanıltıcı düşer.
-        gecici_dal = f"yh-sina/{uuid.uuid4().hex[:12]}"
-        kod, _, e = _git(ayar.kok, "worktree", "add", "--quiet", "-b", gecici_dal, str(agac), ana_dal(ayar), zaman=300)
+    with _gecici_agac(ayar, ana_dal(ayar)) as agac:
+        kod, _, e = _git(agac, "merge", "--quiet", "--no-edit", f"{ekip.UZAK}/{dal}", zaman=300)
         if kod != 0:
-            raise YhHata(f"ekip al: geçici iş ağacı açılamadı: {e[:200]}")
-        try:
-            kod, _, e = _git(agac, "merge", "--quiet", "--no-edit", f"{ekip.UZAK}/{dal}", zaman=300)
-            if kod != 0:
-                return f"ekip al: {dal} geçici ağaçta birleşmedi: {e[:200]}"
-            ek = ""
-            if sina_kipi(ayar) == "etkilenen":
-                secili = etkilenen_komut(ayar, agac, komut)
-                if secili is None:  # sıfır test geçti sayılmaz (S-0161): tam takıma düşülür
-                    ek = " · bağlı test yok, tam takım koştu"
-                else:
-                    komut = secili
-            kod, cikti = (calistir or _komut_calistir)(komut, agac)
-        finally:
-            _git(ayar.kok, "worktree", "remove", "--force", str(agac), zaman=120)
-            _git(ayar.kok, "branch", "--quiet", "-D", gecici_dal, zaman=30)
+            return f"ekip al: {dal} geçici ağaçta birleşmedi: {e[:200]}"
+        ek = ""
+        if sina_kipi(ayar) == "etkilenen":
+            secili = etkilenen_komut(ayar, agac, komut)
+            if secili is None:  # sıfır test geçti sayılmaz (S-0161): tam takıma düşülür
+                ek = " · bağlı test yok, tam takım koştu"
+            else:
+                komut = secili
+        kod, cikti = (calistir or _komut_calistir)(komut, agac)
     oz = tam_takim_ozeti(cikti)
     if kod == 0 and not oz["test"] and re.search(r"^Ran 0 tests|no tests ran", cikti, re.M):
         return f"ekip al: {dal} temiz birleşir; 0 test koştu, test koşulmadı{ek}"
@@ -558,13 +617,14 @@ def sina_kipi(ayar: Ayar) -> str:
     return v if v in SINA_KIPLERI else "tam"
 
 
-def etkilenen_komut(ayar: Ayar, agac: Path, komut: str) -> str | None:
+def etkilenen_komut(ayar: Ayar, agac: Path, komut: str, yollar: list[str] | None = None) -> str | None:
     """Birleşik geçici ağaçta dalın değiştirdiği yollara bağlı testleri koşan komut; bağlı test yoksa None. Dalın getirdiği
     yeni test dosyası (ana kökte henüz yok) doğrudan seçilir. Bağlı test varsa `her_zaman` bekçileri de eklenir."""
     from .kos import etkilenen_testler, secili_komut
 
-    _, degisen, _ = _git(agac, "diff", "--name-only", "--no-renames", f"{ana_dal(ayar)}...HEAD", zaman=60)
-    yollar = [y.strip() for y in degisen.splitlines() if y.strip()]
+    if yollar is None:
+        _, degisen, _ = _git(agac, "diff", "--name-only", "--no-renames", f"{ana_dal(ayar)}...HEAD", zaman=60)
+        yollar = [y.strip() for y in degisen.splitlines() if y.strip()]
     testler = set(etkilenen_testler(ayar, yollar, komut))
     testler |= {y for y in yollar if re.fullmatch(r"tests/test_[^/]*\.py", y) and (agac / y).is_file()}
     if testler:  # boş seçim bekçilerle dolmaz: tam takıma düşer (S-0161)
@@ -697,6 +757,11 @@ def oto_al(
                 olay.yaz(ayar.durum_dizini, "ekip_oto_al_red", dal=d.dal, uc=uc, neden=str(e)[:200])
                 satirlar.append(str(e)[:200])
                 continue
+        if kapi := elle_kapi(ayar, calistir):  # birleşimle birlikte bekleyen elle commit de itilir (S-0165)
+            satirlar.append(kapi[:200])
+            olay.yaz(ayar.durum_dizini, "ekip_oto_al", dal=d.dal, uc=uc, itildi=False)
+            break
+        with yuva.asama(ayar, f"ekip dalı itiliyor: {d.dal}"):
             kod, _, hata = _git(ayar.kok, "push", "--quiet", ekip.UZAK, f"{ana}:{ana}", zaman=120)
         satirlar.append(f"ekip al: {ana} itildi" if kod == 0 else f"ekip al: {ana} itilemedi: {hata[:160]}")
         olay.yaz(ayar.durum_dizini, "ekip_oto_al", dal=d.dal, uc=uc, itildi=kod == 0)
