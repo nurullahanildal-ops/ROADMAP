@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-09
 dugum: mot-bey-21
+uygulandi: 2026-12-09
 ---
 # K-0580 Yeni maddelerde yer / sıra: MOT-BEY-21 sırasız olabilir: MOT-BEY-20 ile aynı dosya (motor/yolharitasi/devir.py), aralarında bağ yok. Ne yapılsın?
 

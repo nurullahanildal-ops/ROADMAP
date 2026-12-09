@@ -555,6 +555,9 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
             ek = f"{len(hat_adim)} yarım hat adımı ({', '.join(hat_adim[:4])}{' …' if len(hat_adim) > 4 else ''})"
             biten = f"{biten} · +{ek}" if bitenler else ek
 
+        from . import onaytur
+
+        tur_ = onaytur.bekleyen_tur(h)
         satirlar = [CIZGI.replace("─" * 14, "SONRAKİ ADIM ", 1).ljust(62, "─"), f"Proje   {proje}", f"Biten   {biten}"]
         yeni_nedenler: list[str] = []
         if geri_alinan:
@@ -574,6 +577,8 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
             else:
                 satirlar.append(f"Sırada  {m.kod} {m.baslik[:70]} · {h.yol_adi(m)}")
             satirlar.append(f"        neden: {_neden(h, m, ters)}")
+            if tur_ is not None and tur_ is not m:  # MOT-BEY-21: kişide bekleyen onay turu varken açık dal önde sayılmaz
+                satirlar.append(f"        önce kişi onayı: {tur_.kod} onay turu bekliyor (bu iş ondan sonra)")
             ef = efor_sec(ayar, h, m)
             calisilan = [
                 h.maddeler[str(k["id"])] for k in oturum if k.get("olay") in ("bitti", "basla") and k.get("id") in h.maddeler
@@ -629,6 +634,8 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
             and not bekleme_nedeni(h, x, kapilar=False)
         ]
         senden = []
+        if tur_ is not None:
+            senden.append(f"onay turu bekliyor: {tur_.kod} (cevabın gelmeden ilerlemez)")
         if kosacak:
             km_, is_ = kosacak[0]
             senden.append(f"{len(kosacak)} işi sen koşacaksın (ilk: {km_.kod} {is_[:90]})")

@@ -79,6 +79,27 @@ class DevirTesti(KasaTesti):
         zincir.yaz(self.ayar, {"adimlar": {"MOT-BAS-2a": {"zaman": 1, "bayat": False}}})
         self.assertIn("yok", satir(devir.kart(self.ayar, baglam=20, model="sonnet"), "Biten"), "önceki oturumun adımı sayılmaz")
 
+    def test_onay_turu_bekleyen_sirada_onde(self) -> None:
+        """MOT-BEY-21: kişide bekleyen onay turu varken kart onu öne alır, Senden'in başına yazar."""
+        k = devir.kart(self.ayar, baglam=20, model="sonnet")
+        self.assertNotIn("onay turu", k)
+        kod = islem.ekle(
+            self.ayar,
+            "BE-SES",
+            "Yarım hat: onay turu",
+            alanlar={"hat": "yarim", "asama": onaytur.ASAMA, "bekleyen": "2", "boyut": "S"},
+        )
+        k = devir.kart(self.ayar, baglam=20, model="sonnet")
+        self.assertEqual(satir(k, "Sırada").split()[0], kod.upper(), "sıradaki zaten onay turuysa ek satır yok")
+        self.assertNotIn("önce kişi onayı", k)
+        tur = self.harita().madde(kod)
+        islem.ekle(self.ayar, "BE-SES", "Açık dal işi")
+        with mock.patch.object(onaytur, "bekleyen_tur", return_value=tur), mock.patch.object(devir, "imlec") as im:
+            im.return_value = self.harita().madde("be-ses-2")
+            k = devir.kart(self.ayar, baglam=20, model="sonnet", yaz=False)
+        self.assertIn(f"önce kişi onayı: {tur.kod} onay turu bekliyor", k)
+        self.assertTrue(satir(k, "Senden").startswith(f"onay turu bekliyor: {kod.upper()}"), satir(k, "Senden"))
+
     def test_yaz_tam_komut(self) -> None:
         """EKL-KUR-3e: YENİ kartta Yaz = /yh <ID>; kart proje kökü dışında okunuyorsa /yh <klasör>:<ID>."""
         suzgec.cevap(self.ayar, "ui-ajn-2a", "yalnız çalışan işte")

@@ -14,7 +14,7 @@ kod: MOT-BEY
   - bulundu:: yay-her-12
   - oncelik:: P3
   - kanit:: test 512/512 (madde test listesi, 2 atlandı; yeni test_devir.test_biten_yarim_hat_adimlari: zincire yazılan yarım hat adımları Biten satırında sayılır, bayat / onay bekleyen / önceki oturumdaki sayılmaz, bitti olayıyla birlikte +N gösterilir); ruff check + format temiz; mypy temiz; dosya: motor/yolharitasi/devir.py, dosya: tests/test_devir.py
-- [ ] **21** Devir kartı 'Sırada' satırı kişide bekleyen onay turu varken açık dal maddesini öneriyor [id:: mot-bey-21] ^mot-bey-21
+- [x] **21** Devir kartı 'Sırada' satırı kişide bekleyen onay turu varken açık dal maddesini öneriyor [id:: mot-bey-21] ^mot-bey-21
   - kabul:: kişiden onay bekleyen hat konusu varken Sırada onu ya da Senden satırını öne alır; testle
   - boyut:: S
   - efor:: sonnet-medium
@@ -23,3 +23,4 @@ kod: MOT-BEY
   - bulundu:: yay-her-12
   - karar:: K-0580
   - oncelik:: P3
+  - kanit:: test 19/19 (tests.test_devir; yeni test_onay_turu_bekleyen_sirada_onde); ruff check temiz; mypy temiz; dosya: motor/yolharitasi/devir.py, dosya: tests/test_devir.py
