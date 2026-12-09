@@ -108,6 +108,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
 - [ ] **6** Gerçek envanter [id:: eko-dsk-6] ^eko-dsk-6
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
+  - makine:: ana
   - [!] **6a** Masaüstü envanteri yeniden [id:: eko-dsk-6a] [dependsOn:: eko-ckr-1b-3] ^eko-dsk-6a
     - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
     - dosyalar:: yol-haritasi/rapor/

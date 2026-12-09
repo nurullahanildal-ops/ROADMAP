@@ -35,6 +35,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: ölçüm: 9 aday, 747 KB tarandı (salt okur); dosya: yol-haritasi/rapor/claude-kalinti-toplama.md
+    - makine:: ana
 - [x] **9** Yeni proje yeri [id:: eko-dsk-9] ^eko-dsk-9
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
