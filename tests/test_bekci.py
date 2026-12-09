@@ -64,17 +64,15 @@ class BekciTesti(unittest.TestCase):
     def test_obur_proje_adi_yok(self) -> None:
         """F-0004: öteki projelerin adı (depo dışındaki yer imi / `gizlilik.txt` listesinden; ad depoya yazılmaz) dosya
         adında ve içerikte geçmez. Listesi olmayan makinede yalnız ilk iki test koşar. Bu depoda `[gizlilik] serbest`
-        `oteki_proje` içerir (depo açık yayınlanmaz): yer imi adları sayılmaz, yalnız elle `gizlilik.txt` listesi aranır."""
+        `oteki_proje` içerir (depo açık yayınlanmaz): yer imi adları sayılmaz, yalnız elle `gizlilik.txt` listesi aranır.
+        Liste boşsa test geçti sayılmaz, nedeniyle atlanır (laptopta liste yokken boş geçiyordu); eksik yapılandırmayı
+        `yh gizlilik --liste` ayrıca bildirir. Hata iletisi adı yazmaz (ad #n), günlüğe ad düşmez. Tarama mantığı
+        gerçek listeden bağımsız: tests/test_gizlilik_liste_bekci.py."""
         adlar = gizlilik.proje_adlari(KOK, gecici_dahil=False)  # test kasalarının geçici adları sayılmaz
-        for p in _dosyalar():
-            rel = p.relative_to(KOK).as_posix()
-            try:
-                metin = p.read_text(encoding="utf-8", errors="replace").lower()
-            except FileNotFoundError:
-                continue
-            for ad in adlar:
-                self.assertNotIn(ad, rel.lower(), f"yol: {rel}")
-                self.assertNotIn(ad, metin, f"içerik: {rel} (öteki projenin adı)")
+        if not adlar:
+            self.skipTest("öteki proje adı listesi yok (~/.yolharitasi/gizlilik.txt); denetim yapılmadı: yh gizlilik --liste")
+        ihlal = gizlilik.ad_ihlalleri(KOK, _dosyalar(), adlar)
+        self.assertEqual(ihlal, [], "öteki projenin adı geçiyor:\n" + "\n".join(ihlal[:20]))
 
     def test_icerikte_yok(self) -> None:
         kamu = gizlilik.kamu_kimligi(KOK)  # yazar adı istisnası: kişinin bilerek seçtiği görünen ad (karar / eklenti bilgisi)
