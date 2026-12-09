@@ -59,3 +59,11 @@ kod: MOT-EKP
   - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/ekip_kos.py,tests/test_ekip_kos.py
   - oncelik:: P3
   - kanit:: test 1/1 geçti (SurekliOtoAlTest) · ruff/mypy temiz · dosya:motor/yolharitasi/kos.py · dosya:tests/test_ekip_kos.py
+- [x] **18** Boşta eşitleme kirli harita notu varken uzak ana dalı birleştiremiyor [id:: mot-ekp-18] ^mot-ekp-18
+  - kabul:: yalnız harita notu kirliyken boşta eşitleme önce commit'ler, sonra birleştirip iter; testle
+  - boyut:: S
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/ekip_kos.py,tests/test_vekil.py
+  - kaynak:: ekip_bosta_esitle reddi 2026-12-09
+  - sade:: Boşta bekleyen ana bilgisayar yarım not yüzünden güncellemeyi kaçırmasın.
+  - kanit:: commit d82b0277 · test 3807/3807 (skipped=18) · ruff, mypy temiz

@@ -305,6 +305,10 @@ def _ana_bosta_al(ayar: Ayar) -> tuple[str, str]:
         return "", f"fetch olmadı: {e}"
     if _git(kok, "merge-base", "--is-ancestor", f"{ekip.UZAK}/{ana}", "HEAD", zaman=30)[0] == 0:
         return "", ""
+    kirli = kirli_yollar(kok)
+    if kirli:  # yalnız harita notu (`bosta_esitle` baktı): uzak aynı notu değiştirdiyse merge yerel değişikliği reddeder
+        _git(kok, "add", "-A", "--", *kirli, zaman=60)
+        _git(kok, "commit", "--quiet", "-m", "yh: harita notları (boşta eşitleme öncesi)", zaman=120)
     once = _git(kok, "rev-parse", "HEAD", zaman=20)[1]
     s = ana_it(ayar)
     if _git(kok, "rev-parse", "HEAD", zaman=20)[1] == once:

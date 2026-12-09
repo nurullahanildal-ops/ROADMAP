@@ -2011,10 +2011,12 @@ def _sonraki(
         except YhHata as hata_s:
             return _dur(str(hata_s)[:240])
         return _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla, ekip_deneme + 1)
-    if neden == ELLE_KAPI and m.kutu == "/" and ekip_deneme + 1 < ekip_kos.SECIM_DENEME:
+    son_evre = bool(neden and neden.startswith("son evre:"))
+    if (neden == ELLE_KAPI or son_evre) and m.kutu == "/" and ekip_deneme + 1 < ekip_kos.SECIM_DENEME:
         # 2026-12-07: `[/]` kalmış elle oturumlu madde her seçimde dönüp gece koşusunu DUR ile bitiriyor, alanını (ekipte
         # öbür makineyi de) kilitliyordu. Seçim kişinin canlı oturumundaki işi zaten atlar; buraya gelen sahipsiz ya da
         # bizimdir: geri bırak, sahipliği kaldır, sıra başka maddeyle sürsün. Madde elle oturuma kalır.
+        # 2026-12-09: son evre maddesi de (işçi yeni madde açınca kapısı kapandı) aynı biçimde iki makineyi bekletti.
         from . import olay
 
         islem._kutu(ayar, m.id, " ")
