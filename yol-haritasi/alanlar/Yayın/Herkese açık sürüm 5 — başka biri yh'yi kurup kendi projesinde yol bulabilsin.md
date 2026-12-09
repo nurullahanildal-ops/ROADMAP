@@ -21,7 +21,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - secenek:: Hepsi önerildiği gibi ama taban testi çalışmasın (hepsi; 2: hayır)
   - secenek:: Konuları tek tek ben cevaplayacağım
   - oneri:: Hepsi önerildiği gibi (hepsi)
-  - bulunan:: 5/8
+  - bulunan:: 7/8
   - oncelik:: P3
   - [x] **12a** Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, ilk devir kartı alınır [id:: yay-her-12a] [dependsOn:: mot-bas-127] ^yay-her-12a
     - kabul:: Varez Modelleme Agent geçici kopyasında yh yarim --hepsi onay turu K-0191 (hepsi) ile sürer; 20/20 adım geçer ya da takıldığı adım yazılır; ilk devir kartı metni rapora alınır; asıl projede git status değişmez
@@ -41,7 +41,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - sorun:: S-0072
     - bulunan:: 9/9
     - kanit:: dosya: yol-haritasi/rapor/yarim-hat-gercek-deneme.md
-  - [ ] **12b** Deneme kaydı: sorulan soru sayısı, takılan adımlar, bulunan hatalar madde olarak bağlanır [id:: yay-her-12b] [dependsOn:: yay-her-12a] ^yay-her-12b
+  - [x] **12b** Deneme kaydı: sorulan soru sayısı, takılan adımlar, bulunan hatalar madde olarak bağlanır [id:: yay-her-12b] [dependsOn:: yay-her-12a] ^yay-her-12b
     - kabul:: rapor dosyasında: kişiye sorulan soru sayısı (olaylar.jsonl sayımı), takılan adım listesi, ilk devir kartı, bulunan hataların madde kodları (MOT-BAS-66..70 ve yeni çıkanlar, her biri --bulundu YAY-HER-12); 'yh ders ekle' ile en az 1 ders; rapor uydurma sayı içermez
     - boyut:: S
     - efor:: sonnet-medium
@@ -56,6 +56,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - oneri:: Evet, yap: rapor dosyasında: kişiye sorulan soru sayısı (olaylar.jsonl sayımı),…
     - karar:: K-0276
     - onay:: kisi
+    - kanit:: dosya: yol-haritasi/rapor/yarim-hat-gercek-deneme.md
 - [ ] **13** Token tasarrufu ikinci projede gerçek sayımla ölçülür [id:: yay-her-13] [dependsOn:: yay-her-12] ^yay-her-13
   - kabul:: ikinci projede 3 soru türü (nerede kaldık, dosya yeri, karar) motorlu ve motorsuz; oturumun gerçek girdi token sayısıyla; sonuç K-0071'e yazılır
   - efor:: sonnet-medium
