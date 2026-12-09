@@ -11,11 +11,12 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
 - [ ] **1** Manifest motoru [id:: eko-dsk-1] ^eko-dsk-1
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium
-  - [ ] **1a** Manifest [id:: eko-dsk-1a] [dependsOn:: eko-ckr-1b-3] ^eko-dsk-1a
+  - [x] **1a** Manifest [id:: eko-dsk-1a] [dependsOn:: eko-ckr-1b-3] ^eko-dsk-1a
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - dosyalar:: motor/yolharitasi/eko/tasima.py, tests/test_eko_tasima.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: dosya: motor/yolharitasi/eko/tasima.py; dosya: tests/test_eko_tasima.py; test 18/18
   - [ ] **1b** Doğrula-kopyala-karşılaştır [id:: eko-dsk-1b] [dependsOn:: eko-dsk-1a] ^eko-dsk-1b
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - dosyalar:: motor/yolharitasi/eko/tasima.py, tests/test_eko_tasima.py

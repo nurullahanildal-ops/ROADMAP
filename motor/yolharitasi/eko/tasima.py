@@ -1,0 +1,331 @@
+"""EKO-DSK-1a: taşıma manifesti.
+
+Bir proje klasörü taşınmadan önce ne taşınacağını yazar: kaynak, hedef, proje, dosya sayısı, boyut, sha256 ağaç özeti,
+git durumu, mutlak yol referansları, risk ve geri alma. `tasima_satirlari` VAREZ R-104 `tasima(eski, yeni, sha256,
+boyut, zaman)` biçimini verir. Kaynağa hiçbir şey yazılmaz, bağlantılar (symlink / junction) izlenmez, yalnız
+listelenir. Makine adı, adres, port ya da kişisel yol sabiti yok: kaynak, hedef ve ek taranacak dosyalar çağırandan gelir.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+from collections.abc import Iterable
+from dataclasses import asdict, dataclass
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+from ..hata import YhHata
+
+BICIM = 1
+PARCA = 1 << 20  # özet okuma parçası
+TARAMA_SINIRI = 1 << 20  # referans aramasında bundan büyük dosya okunmaz
+REFERANS_SINIRI = 200
+BAGLANTI_ETIKETI = 0xA0000003  # Windows junction (IO_REPARSE_TAG_MOUNT_POINT)
+TARANMAYAN = frozenset({".git", "node_modules", "__pycache__", ".venv", "venv"})
+
+
+@dataclass(frozen=True)
+class Dosya:
+    yol: str  # kaynağa göreli, "/" ayraçlı
+    boyut: int
+    sha256: str
+
+
+@dataclass(frozen=True)
+class GitDurumu:
+    depo: bool = False
+    temiz: bool = False
+    degisen: int = 0
+    itilmemis: int = 0
+    uzak: bool = False
+    head: str = ""
+    zula: int = 0
+    is_agaci: bool = False  # bağlı iş ağacı var ya da klasörün kendisi bağlı iş ağacı
+    hata: str = ""
+
+
+@dataclass(frozen=True)
+class Referans:
+    dosya: str  # kaynak içindeyse göreli, dışındaysa tam yol
+    satir: int  # satırın içeriği yazılmaz (gizli değer sızmasın)
+
+
+@dataclass(frozen=True)
+class Manifest:
+    proje: str
+    kaynak: str
+    hedef: str
+    zaman: str
+    dosya_sayisi: int
+    boyut: int
+    agac_sha256: str
+    dosyalar: tuple[Dosya, ...]
+    bos_klasorler: tuple[str, ...]
+    baglantilar: tuple[str, ...]
+    okunamayan: tuple[str, ...]
+    git: GitDurumu
+    referanslar: tuple[Referans, ...]
+    riskler: tuple[str, ...]
+    geri_alma: tuple[str, ...]
+    bicim: int = BICIM
+
+    def tasima_satirlari(self) -> list[tuple[str, str, str, int, str]]:
+        """R-104 `tasima(eski, yeni, sha256, boyut, zaman)` satırları, dosya başına bir tane."""
+        eski, yeni = Path(self.kaynak), Path(self.hedef)
+        return [(str(eski / d.yol), str(yeni / d.yol), d.sha256, d.boyut, self.zaman) for d in self.dosyalar]
+
+
+def _uzun(yol: Path) -> str:
+    """Windows'ta 260 karakter sınırını aşan yol da açılsın."""
+    s = str(yol)
+    if os.name != "nt" or s.startswith("\\\\?\\"):
+        return s
+    return "\\\\?\\UNC\\" + s[2:] if s.startswith("\\\\") else "\\\\?\\" + s
+
+
+def _baglanti(girdi: os.DirEntry[str]) -> bool:
+    if girdi.is_symlink():
+        return True
+    return getattr(girdi.stat(follow_symlinks=False), "st_reparse_tag", 0) == BAGLANTI_ETIKETI
+
+
+def _sha256(yol: str) -> tuple[str, int]:
+    ozet, boyut = hashlib.sha256(), 0
+    with open(yol, "rb") as f:
+        while parca := f.read(PARCA):
+            ozet.update(parca)
+            boyut += len(parca)
+    return ozet.hexdigest(), boyut
+
+
+@dataclass(frozen=True)
+class Agac:
+    dosyalar: tuple[Dosya, ...]
+    bos_klasorler: tuple[str, ...]
+    baglantilar: tuple[str, ...]
+    okunamayan: tuple[str, ...]
+
+    @property
+    def sha256(self) -> str:
+        """Dosya yolu, boyutu, içeriği ve boş klasörlerden tek özet; zaman damgası ve kök yol girmez."""
+        ozet = hashlib.sha256()
+        satirlar = [f"d\0{d.yol}\0{d.boyut}\0{d.sha256}" for d in self.dosyalar]
+        satirlar += [f"k\0{k}" for k in self.bos_klasorler]
+        for s in sorted(satirlar):
+            ozet.update(s.encode("utf-8", "surrogateescape") + b"\n")
+        return ozet.hexdigest()
+
+
+def agac(kok: Path) -> Agac:
+    """Klasörün bütün dosyaları (`.git` dahil) özetleriyle. Bağlantının içine girilmez."""
+    dosyalar: list[Dosya] = []
+    bos: list[str] = []
+    baglantilar: list[str] = []
+    okunamayan: list[str] = []
+    yigin = [""]
+    while yigin:
+        goreli = yigin.pop()
+        try:
+            with os.scandir(_uzun(kok / goreli)) as it:
+                girdiler = list(it)
+        except OSError:
+            okunamayan.append(goreli or ".")
+            continue
+        if not girdiler and goreli:
+            bos.append(goreli)
+        for g in girdiler:
+            y = f"{goreli}/{g.name}" if goreli else g.name
+            try:
+                if _baglanti(g):
+                    baglantilar.append(y)
+                elif g.is_dir(follow_symlinks=False):
+                    yigin.append(y)
+                elif g.is_file(follow_symlinks=False):
+                    sha, boyut = _sha256(g.path)
+                    dosyalar.append(Dosya(y, boyut, sha))
+                else:
+                    okunamayan.append(y)
+            except OSError:
+                okunamayan.append(y)
+    return Agac(
+        tuple(sorted(dosyalar, key=lambda d: d.yol)),
+        tuple(sorted(bos)),
+        tuple(sorted(baglantilar)),
+        tuple(sorted(okunamayan)),
+    )
+
+
+def _git(kok: Path, *argv: str) -> str | None:
+    # --no-optional-locks: `status` dizini (index) yeniden yazıp ağaç özetini değiştirmesin.
+    r = subprocess.run(
+        ["git", "--no-optional-locks", "-c", "core.fsmonitor=false", "-C", str(kok), *argv],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    return r.stdout if r.returncode == 0 else None
+
+
+def git_durumu(kok: Path) -> GitDurumu:
+    """Klasörün kendisi depo köküyse durumu; üst klasörün deposu sayılmaz."""
+    nokta = kok / ".git"
+    if not nokta.exists():
+        return GitDurumu()
+    if shutil.which("git") is None:
+        return GitDurumu(depo=True, hata="git bulunamadı")
+    durum = _git(kok, "status", "--porcelain", "-uall")
+    if durum is None:
+        return GitDurumu(depo=True, hata="git status çalışmadı")
+    degisen = len(durum.splitlines())
+    uzak = bool((_git(kok, "remote") or "").strip())
+    # HEAD yoksa (commit'siz depo) `HEAD` adı verilmez; --branches boş döner.
+    head = (_git(kok, "rev-parse", "--verify", "-q", "HEAD") or "").strip()
+    uclar = ["--branches", "HEAD"] if head else ["--branches"]
+    sayi = (_git(kok, "rev-list", "--count", *uclar, "--not", "--remotes") or "0").strip()
+    zula = len((_git(kok, "stash", "list") or "").splitlines())
+    agaclar = nokta / "worktrees"
+    is_agaci = nokta.is_file() or (agaclar.is_dir() and any(agaclar.iterdir()))
+    return GitDurumu(True, degisen == 0, degisen, int(sayi or 0), uzak, head, zula, is_agaci)
+
+
+def _desen(kaynak: Path) -> re.Pattern[str]:
+    """Kaynak yolunun yazılışları: `\\`, `\\\\` (JSON), `/` ve Git Bash `/c/…`. Uzun adlı komşu klasör eşleşmez."""
+    parcalar = [p for p in re.split(r"[\\/]+", str(kaynak)) if p]
+    ayrac = r"(?:\\{1,2}|/)"
+    govde = ayrac.join(re.escape(p) for p in parcalar)
+    if parcalar and re.fullmatch(r"[A-Za-z]:", parcalar[0]):
+        kalan = ayrac.join(re.escape(p) for p in parcalar[1:])
+        govde = f"(?:{govde}|/{parcalar[0][0]}/{kalan})"
+    elif str(kaynak).startswith(("/", "\\")):
+        govde = ayrac + govde
+    bayrak = re.IGNORECASE if os.name == "nt" else 0
+    return re.compile(govde + r"(?![\w-]|\.\w)", bayrak)
+
+
+def _satirlar(yol: Path) -> list[str]:
+    try:
+        with open(_uzun(yol), "rb") as f:
+            veri = f.read(TARAMA_SINIRI + 1)
+    except OSError:
+        return []
+    if len(veri) > TARAMA_SINIRI or b"\0" in veri:
+        return []
+    return veri.decode("utf-8", "replace").split("\n")
+
+
+def referanslar(kaynak: Path, dosyalar: Iterable[Dosya], ek: Iterable[Path] = ()) -> tuple[Referans, ...]:
+    """Kaynağın mutlak yolunu anan satırlar: projenin metin dosyaları ve `ek` (ayar, hook, görev dosyaları)."""
+    desen = _desen(kaynak)
+    adaylar = [(d.yol, kaynak / d.yol) for d in dosyalar if not TARANMAYAN & set(d.yol.split("/")[:-1])]
+    adaylar += [(str(p), p) for p in ek]
+    bulunan: list[Referans] = []
+    for ad, yol in adaylar:
+        for no, satir in enumerate(_satirlar(yol), 1):
+            if desen.search(satir):
+                bulunan.append(Referans(ad, no))
+                if len(bulunan) >= REFERANS_SINIRI:
+                    return tuple(bulunan)
+    return tuple(bulunan)
+
+
+def _riskler(a: Agac, g: GitDurumu, refs: tuple[Referans, ...], hedef: Path) -> tuple[str, ...]:
+    r: list[str] = []
+    if a.baglantilar:
+        r.append(f"{len(a.baglantilar)} bağlantı (symlink / junction): izlenmedi, taşımadan önce kişiye sorulur")
+    if a.okunamayan:
+        r.append(f"{len(a.okunamayan)} yol okunamadı: ağaç özeti eksik, taşıma doğrulanamaz")
+    if os.path.isdir(_uzun(hedef)) and os.listdir(_uzun(hedef)):
+        r.append("hedef boş değil")
+    elif os.path.isfile(_uzun(hedef)):
+        r.append("hedef bir dosya")
+    if g.hata:
+        r.append(f"git durumu bilinmiyor: {g.hata}")
+    elif g.depo:
+        if g.degisen:
+            r.append(f"{g.degisen} commit'lenmemiş değişiklik")
+        if g.itilmemis:
+            r.append(f"{g.itilmemis} itilmemiş commit" + ("" if g.uzak else " (uzak depo yok)"))
+        if g.zula:
+            r.append(f"{g.zula} zula (stash) kaydı")
+        if g.is_agaci:
+            r.append("bağlı git iş ağacı: mutlak yol tutar, taşıma sonrası `git worktree repair` gerekir")
+    if refs:
+        on = "en az " if len(refs) >= REFERANS_SINIRI else ""
+        r.append(f"{on}{len(refs)} mutlak yol referansı: taşıma sonrası düzeltilmeli")
+    return tuple(r)
+
+
+def _geri_alma(kaynak: Path, hedef: Path, ozet: str) -> tuple[str, ...]:
+    return (
+        f"Kaynak silinmez ve değiştirilmez: {kaynak}",
+        f"Geri dönüş: servisleri ve yol ayarlarını yeniden kaynağa çevir; kaynağın ağaç özeti {ozet} olmalı",
+        f"Hedef kopya ({hedef}) ancak kişi onayıyla kaldırılır; taşımadan sonra orada yapılan değişiklik önce alınır",
+    )
+
+
+def cikar(kaynak: Path, hedef: Path, proje: str = "", ek: Iterable[Path] = (), zaman: str = "") -> Manifest:
+    """Manifesti üretir; diske yazmaz. Hedef ile kaynak iç içeyse ya da kaynak bağlantıysa `YhHata`."""
+    kaynak, hedef = Path(os.path.abspath(kaynak)), Path(os.path.abspath(hedef))
+    if not kaynak.is_dir():
+        raise YhHata(f"kaynak klasör yok: {kaynak}")
+    gercek, varis = kaynak.resolve(), hedef.resolve()
+    if os.path.normcase(gercek) != os.path.normcase(kaynak.parent.resolve() / kaynak.name):
+        raise YhHata(f"kaynak bir bağlantı (symlink / junction): {kaynak}")
+    if varis.is_relative_to(gercek) or gercek.is_relative_to(varis):
+        raise YhHata(f"kaynak ve hedef iç içe olamaz: {kaynak} · {hedef}")
+    g = git_durumu(kaynak)
+    a = agac(kaynak)
+    refs = referanslar(kaynak, a.dosyalar, ek)
+    return Manifest(
+        proje=proje or kaynak.name,
+        kaynak=str(kaynak),
+        hedef=str(hedef),
+        zaman=zaman or datetime.now().astimezone().isoformat(timespec="seconds"),
+        dosya_sayisi=len(a.dosyalar),
+        boyut=sum(d.boyut for d in a.dosyalar),
+        agac_sha256=a.sha256,
+        dosyalar=a.dosyalar,
+        bos_klasorler=a.bos_klasorler,
+        baglantilar=a.baglantilar,
+        okunamayan=a.okunamayan,
+        git=g,
+        referanslar=refs,
+        riskler=_riskler(a, g, refs, hedef),
+        geri_alma=_geri_alma(kaynak, hedef, a.sha256),
+    )
+
+
+def yaz(m: Manifest, yol: Path) -> None:
+    """Manifesti JSON olarak yazar. Var olanın üstüne ve kaynağın içine yazılmaz."""
+    if yol.resolve().is_relative_to(Path(m.kaynak).resolve()):
+        raise YhHata(f"manifest kaynağın içine yazılamaz: {yol}")
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with open(yol, "x", encoding="utf-8", newline="\n") as f:
+            json.dump(asdict(m), f, ensure_ascii=False, indent=1)
+            f.write("\n")
+    except FileExistsError:
+        raise YhHata(f"manifest zaten var: {yol}") from None
+
+
+def oku(yol: Path) -> Manifest:
+    try:
+        ham: dict[str, Any] = json.loads(yol.read_text(encoding="utf-8"))
+        if ham.get("bicim") != BICIM:
+            raise YhHata(f"manifest biçimi tanınmıyor: {yol}")
+        ham["dosyalar"] = tuple(Dosya(**d) for d in ham["dosyalar"])
+        ham["referanslar"] = tuple(Referans(**r) for r in ham["referanslar"])
+        ham["git"] = GitDurumu(**ham["git"])
+        for k in ("bos_klasorler", "baglantilar", "okunamayan", "riskler", "geri_alma"):
+            ham[k] = tuple(ham[k])
+        return Manifest(**ham)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        raise YhHata(f"manifest okunamadı: {yol} ({e})") from None

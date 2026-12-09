@@ -1,0 +1,162 @@
+"""EKO-DSK-1a: taşıma manifesti."""
+
+from __future__ import annotations
+
+import hashlib
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from yolharitasi.eko import tasima
+from yolharitasi.hata import YhHata
+
+
+def _yaz(yol: Path, veri: bytes) -> None:
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    yol.write_bytes(veri)
+
+
+class _Gecici(unittest.TestCase):
+    def setUp(self) -> None:
+        gecici = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(gecici.cleanup)
+        self.ust = Path(gecici.name).resolve()
+        self.kaynak = self.ust / "proje"
+        self.hedef = self.ust / "yeni" / "proje"
+        _yaz(self.kaynak / "a.txt", b"bir\n")
+        _yaz(self.kaynak / "alt" / "b.bin", b"\0\1\2")
+
+
+class ManifestTestleri(_Gecici):
+    def test_alanlar(self) -> None:
+        m = tasima.cikar(self.kaynak, self.hedef, zaman="2026-01-01T00:00:00+00:00")
+        self.assertEqual((m.proje, m.kaynak, m.hedef), ("proje", str(self.kaynak), str(self.hedef)))
+        self.assertEqual((m.dosya_sayisi, m.boyut), (2, 7))
+        self.assertEqual([d.yol for d in m.dosyalar], ["a.txt", "alt/b.bin"])
+        self.assertEqual(m.dosyalar[0].sha256, hashlib.sha256(b"bir\n").hexdigest())
+        self.assertFalse(m.git.depo)
+        self.assertEqual(m.riskler, ())
+        self.assertIn(m.agac_sha256, " ".join(m.geri_alma))
+        self.assertFalse(self.hedef.exists())
+
+    def test_agac_ozeti_kopyada_esit_degisiklikte_farkli(self) -> None:
+        (self.kaynak / "bos").mkdir()
+        ilk = tasima.agac(self.kaynak)
+        kopya = self.ust / "kopya"
+        shutil.copytree(self.kaynak, kopya)
+        self.assertEqual(tasima.agac(kopya).sha256, ilk.sha256)
+        (kopya / "bos").rmdir()
+        self.assertNotEqual(tasima.agac(kopya).sha256, ilk.sha256)
+        _yaz(self.kaynak / "a.txt", b"iki\n")
+        self.assertNotEqual(tasima.agac(self.kaynak).sha256, ilk.sha256)
+
+    def test_r104_satirlari(self) -> None:
+        m = tasima.cikar(self.kaynak, self.hedef, zaman="z")
+        eski, yeni, sha, boyut, zaman = m.tasima_satirlari()[0]
+        self.assertEqual((Path(eski), Path(yeni)), (self.kaynak / "a.txt", self.hedef / "a.txt"))
+        self.assertEqual((sha, boyut, zaman), (m.dosyalar[0].sha256, 4, "z"))
+
+    def test_mutlak_yol_referanslari(self) -> None:
+        duz = str(self.kaynak)
+        egik = self.kaynak.as_posix()
+        json_hali = duz.replace("\\", "\\\\")
+        _yaz(self.kaynak / "ayar.txt", f"yok\nyol={duz}\n{egik}/x\n\"{json_hali}\"\n{duz}-eski\n".encode())
+        _yaz(self.kaynak / "node_modules" / "m.js", duz.encode())
+        disari = self.ust / "settings.json"
+        _yaz(disari, f"{egik}\n".encode())
+        m = tasima.cikar(self.kaynak, self.hedef, ek=[disari, self.ust / "olmayan"])
+        self.assertEqual(
+            [(r.dosya, r.satir) for r in m.referanslar],
+            [("ayar.txt", 2), ("ayar.txt", 3), ("ayar.txt", 4), (str(disari), 1)],
+        )
+        self.assertTrue(any("4 mutlak yol referansı" in r for r in m.riskler))
+
+    def test_dolu_hedef_risk(self) -> None:
+        _yaz(self.hedef / "var.txt", b"x")
+        self.assertIn("hedef boş değil", tasima.cikar(self.kaynak, self.hedef).riskler)
+
+    def test_gecersiz_yollar(self) -> None:
+        for kaynak, hedef in (
+            (self.ust / "yok", self.hedef),
+            (self.kaynak, self.kaynak),
+            (self.kaynak, self.kaynak / "ic"),
+            (self.kaynak, self.ust),
+        ):
+            with self.subTest(hedef=hedef), self.assertRaises(YhHata):
+                tasima.cikar(kaynak, hedef)
+
+    def test_baglanti_izlenmez(self) -> None:
+        disari = self.ust / "disari"
+        _yaz(disari / "gizli.txt", b"x")
+        bag = self.kaynak / "bag"
+        if os.name == "nt":
+            subprocess.run(["cmd", "/c", "mklink", "/J", str(bag), str(disari)], capture_output=True, check=True)
+            self.addCleanup(os.rmdir, bag)
+        else:
+            bag.symlink_to(disari, target_is_directory=True)
+        m = tasima.cikar(self.kaynak, self.hedef)
+        self.assertEqual(m.baglantilar, ("bag",))
+        self.assertEqual(m.dosya_sayisi, 2)
+        self.assertTrue(any("bağlantı" in r for r in m.riskler))
+        with self.assertRaises(YhHata):
+            tasima.cikar(bag, self.hedef)
+
+    def test_yaz_oku(self) -> None:
+        m = tasima.cikar(self.kaynak, self.hedef)
+        yol = self.ust / "kayit" / "m.json"
+        tasima.yaz(m, yol)
+        self.assertEqual(tasima.oku(yol), m)
+        self.assertNotIn(b"\r", yol.read_bytes())
+        with self.assertRaises(YhHata):
+            tasima.yaz(m, yol)
+        with self.assertRaises(YhHata):
+            tasima.yaz(m, self.kaynak / "m.json")
+
+    def test_bozuk_manifest(self) -> None:
+        for veri in (b"{", b"[]", b'{"bicim": 99}', b'{"bicim": 1}'):
+            yol = self.ust / "m.json"
+            _yaz(yol, veri)
+            with self.subTest(veri=veri), self.assertRaises(YhHata):
+                tasima.oku(yol)
+
+
+@unittest.skipIf(shutil.which("git") is None, "git yok")
+class GitDurumuTestleri(_Gecici):
+    def _git(self, *argv: str) -> None:
+        kimlik = ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false"]
+        subprocess.run(["git", "-C", str(self.kaynak), *kimlik, *argv], capture_output=True, check=True)
+
+    def test_temiz_itilmemis_ve_degisen(self) -> None:
+        self._git("init", "-q")
+        self.assertEqual(tasima.git_durumu(self.kaynak).itilmemis, 0)
+        self._git("add", "-A")
+        self._git("commit", "-qm", "ilk")
+        g = tasima.git_durumu(self.kaynak)
+        self.assertEqual((g.depo, g.temiz, g.itilmemis, g.uzak), (True, True, 1, False))
+        self.assertEqual(len(g.head), 40)
+        _yaz(self.kaynak / "yeni.txt", b"x")
+        m = tasima.cikar(self.kaynak, self.hedef)
+        self.assertEqual((m.git.temiz, m.git.degisen), (False, 1))
+        self.assertIn("1 commit'lenmemiş değişiklik", m.riskler)
+        self.assertIn("1 itilmemiş commit (uzak depo yok)", m.riskler)
+        self.assertTrue(any(d.yol.startswith(".git/") for d in m.dosyalar))
+
+    def test_manifest_kaynagi_degistirmez(self) -> None:
+        self._git("init", "-q")
+        self._git("add", "-A")
+        self._git("commit", "-qm", "ilk")
+        os.utime(self.kaynak / "a.txt", (1, 1))  # `status` dizini tazelemek istesin
+        once = tasima.agac(self.kaynak).sha256
+        self.assertEqual(tasima.cikar(self.kaynak, self.hedef).agac_sha256, once)
+        self.assertEqual(tasima.agac(self.kaynak).sha256, once)
+
+    def test_ust_klasorun_deposu_sayilmaz(self) -> None:
+        self._git("init", "-q")
+        self.assertFalse(tasima.git_durumu(self.kaynak / "alt").depo)
+
+
+if __name__ == "__main__":
+    unittest.main()
