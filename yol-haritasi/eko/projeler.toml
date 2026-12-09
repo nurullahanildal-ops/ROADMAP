@@ -1,0 +1,58 @@
+bicim = 2
+# Görünen adlar: K-0659. `ad` bugünkü klasör adı; FAZ 6 taşımasında değişir, `gorunen` kalır.
+
+[[proje]]
+ad = "Doublepc"
+tur = "motor"
+gorunen = "Varez Göz"
+
+[[proje]]
+ad = "Varez Robotics"
+tur = "motor"
+gorunen = "Varez Devre"
+
+[[proje]]
+ad = "Varez Modelleme Agent"
+tur = "motor"
+gorunen = "Varez Biçim"
+
+[[proje]]
+ad = "varez-atolye"
+tur = "motor"
+gorunen = "Varez Biçim"
+
+[[proje]]
+ad = "Video editör"
+tur = "motor"
+gorunen = "Varez Kurgu"
+
+[[proje]]
+ad = "VarezVoiceControl"
+tur = "motor"
+gorunen = "Varez Ses"
+
+[[proje]]
+# klasör adı gizlilik listesinde (tests/test_bekci.py): genel ad yazılır
+ad = "XR çalışma alanı"
+tur = "motor"
+gorunen = "Varez Ufuk"
+
+[[proje]]
+ad = "varez-spatial-interface"
+tur = "motor"
+gorunen = "Varez Ufuk"
+
+[[proje]]
+ad = "GTA 5 FİVEM CLOTHİNG"
+tur = "motor"
+gorunen = "Varez Terzi"
+
+[[proje]]
+ad = "Varez Şirket"
+tur = "sirket"
+gorunen = "Varez"
+
+[[proje]]
+ad = "yol-haritasi"
+tur = "arac"
+gorunen = "Yol Haritası"
