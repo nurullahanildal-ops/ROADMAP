@@ -8,7 +8,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
 
 Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:\VAREZ-SIRKET\ düzeni · Kısıt (K-0403): eko kodu isteğe bağlı, makine adı / adres / port / kişisel yol sabiti yok, ayardan okunur; yalnız maddeye bağlı testleri koş, tam takım yok.
 
-- [ ] **1** Manifest motoru [id:: eko-dsk-1] ^eko-dsk-1
+- [x] **1** Manifest motoru [id:: eko-dsk-1] ^eko-dsk-1
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium
   - [x] **1a** Manifest [id:: eko-dsk-1a] [dependsOn:: eko-ckr-1b-3] ^eko-dsk-1a
@@ -23,12 +23,13 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 29/29; dosya: motor/yolharitasi/eko/tasima.py; dosya: tests/test_eko_tasima.py; ruff ve mypy temiz
-  - [ ] **1c** Junction / symlink kapısı [id:: eko-dsk-1c] [dependsOn:: eko-dsk-1b] ^eko-dsk-1c
+  - [x] **1c** Junction / symlink kapısı [id:: eko-dsk-1c] [dependsOn:: eko-dsk-1b] ^eko-dsk-1c
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - sade:: bulunursa durur, kişiye sorar
     - dosyalar:: motor/yolharitasi/eko/tasima.py, tests/test_eko_tasima.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 25/25; dosya: motor/yolharitasi/eko/tasima.py; dosya: tests/test_eko_tasima.py; ruff ve mypy temiz
 - [x] **2** Çalışma merkezi iskeleti [id:: eko-dsk-2] ^eko-dsk-2
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium

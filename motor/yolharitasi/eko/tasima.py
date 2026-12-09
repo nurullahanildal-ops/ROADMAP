@@ -1,4 +1,4 @@
-"""EKO-DSK-1a / 1b: taşıma manifesti ve doğrulamalı kopya.
+"""EKO-DSK-1a / 1b / 1c: taşıma manifesti, doğrulamalı kopya ve bağlantı kapısı.
 
 Bir proje klasörü taşınmadan önce ne taşınacağını yazar: kaynak, hedef, proje, dosya sayısı, boyut, sha256 ağaç özeti,
 git durumu, mutlak yol referansları, risk ve geri alma. `tasima_satirlari` VAREZ R-104 `tasima(eski, yeni, sha256,
@@ -8,6 +8,9 @@ listelenir. Makine adı, adres, port ya da kişisel yol sabiti yok: kaynak, hede
 
 `kopyala` sırası: kaynağı manifestle doğrula, yedek al, hedefe kopyala, her kopyanın özetini karşılaştır, yol düzeltme
 önerisi ver. Hiçbir şey silinmez; hata olursa kaynak olduğu gibi durur ve yarım kopya yerinde kalır.
+
+Bağlantı kapısı: kaynakta, hedefte, yedekte ya da bunların üst klasörlerinde symlink / junction görülürse iş
+`BaglantiBulundu` ile durur ve kişiye sorulur. Kapıyı atlayan bir seçenek yoktur.
 """
 
 from __future__ import annotations
@@ -17,6 +20,7 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass
@@ -97,6 +101,46 @@ def _baglanti(girdi: os.DirEntry[str]) -> bool:
     if girdi.is_symlink():
         return True
     return getattr(girdi.stat(follow_symlinks=False), "st_reparse_tag", 0) == BAGLANTI_ETIKETI
+
+
+class BaglantiBulundu(YhHata):
+    """Symlink / junction görüldü: iş durur, karar kişinindir."""
+
+    def __init__(self, yollar: Iterable[Path]) -> None:
+        self.baglantilar = tuple((str(y), _nereye(y)) for y in yollar)
+        liste = " · ".join(f"{y} → {n}" for y, n in self.baglantilar[:5])
+        fazlasi = f" (+{len(self.baglantilar) - 5})" if len(self.baglantilar) > 5 else ""
+        self.soru = (
+            f"Taşıma durdu, {len(self.baglantilar)} bağlantı (symlink / junction) bulundu: {liste}{fazlasi}. "
+            "Bağlantı kaldırılıp ya da gerçek yol verilip yeni manifest mi çıkarılsın, taşıma iptal mi edilsin?"
+        )
+        super().__init__(self.soru)
+
+
+def _nereye(yol: Path) -> str:
+    try:
+        return os.readlink(_uzun(yol)).removeprefix("\\\\?\\")
+    except OSError:
+        return "?"
+
+
+def _baglanti_mi(yol: Path) -> bool:
+    try:
+        s = os.lstat(_uzun(yol))
+    except OSError:  # henüz olmayan yol bağlantı değildir
+        return False
+    return stat.S_ISLNK(s.st_mode) or getattr(s, "st_reparse_tag", 0) == BAGLANTI_ETIKETI
+
+
+def _zincir(*yollar: Path) -> list[Path]:
+    """Yolların kendisinde ve üst klasörlerinde duran bağlantılar."""
+    return [a for y in yollar for a in (*reversed(y.parents), y) if _baglanti_mi(a)]
+
+
+def _kapi(yollar: Iterable[Path]) -> None:
+    bulunan = tuple(dict.fromkeys(yollar))
+    if bulunan:
+        raise BaglantiBulundu(bulunan)
 
 
 def _sha256(yol: str) -> tuple[str, int]:
@@ -282,7 +326,7 @@ def cikar(kaynak: Path, hedef: Path, proje: str = "", ek: Iterable[Path] = (), z
         raise YhHata(f"kaynak klasör yok: {kaynak}")
     gercek, varis = kaynak.resolve(), hedef.resolve()
     if os.path.normcase(gercek) != os.path.normcase(kaynak.parent.resolve() / kaynak.name):
-        raise YhHata(f"kaynak bir bağlantı (symlink / junction): {kaynak}")
+        raise BaglantiBulundu((kaynak,))
     if varis.is_relative_to(gercek) or gercek.is_relative_to(varis):
         raise YhHata(f"kaynak ve hedef iç içe olamaz: {kaynak} · {hedef}")
     g = git_durumu(kaynak)
@@ -360,7 +404,9 @@ def fark(m: Manifest, a: Agac) -> tuple[str, ...]:
 
 
 def _dogrula(m: Manifest, kok: Path, ad: str) -> None:
-    f = fark(m, agac(kok))
+    a = agac(kok)
+    _kapi(kok / y for y in a.baglantilar)
+    f = fark(m, a)
     if f:
         fazlasi = f" (+{len(f) - 5})" if len(f) > 5 else ""
         raise YhHata(f"{ad} manifestle uyuşmuyor: {kok} · " + " · ".join(f[:5]) + fazlasi)
@@ -396,15 +442,17 @@ def _yol_onerileri(m: Manifest) -> tuple[str, ...]:
 def kopyala(m: Manifest, yedek: Path) -> Kopya:
     """Yedek alır, hedefe kopyalar, ikisini de özetle karşılaştırır. Kaynak silinmez ve değiştirilmez.
 
-    Kopyadan önce `YhHata`: kaynak manifestten sonra değişmiş, bağlantı ya da okunamayan yol var, yedek ya da hedef
-    dolu, ya da kaynak / hedef / yedek iç içe. Kopya sırasında kaynak değişirse de `YhHata`.
+    Kopyadan önce `YhHata`: kaynak manifestten sonra değişmiş, okunamayan yol var, yedek ya da hedef dolu, ya da
+    kaynak / hedef / yedek iç içe. Kopya sırasında kaynak değişirse de `YhHata`. Bağlantı görülürse (manifestte,
+    diskte ya da üç yolun üst klasörlerinde) `BaglantiBulundu`.
     """
     kaynak, hedef = Path(m.kaynak), Path(m.hedef)
     yedek = Path(os.path.abspath(yedek))
+    _kapi([*_zincir(kaynak, hedef, yedek), *(kaynak / y for y in m.baglantilar)])
     if not kaynak.is_dir():
         raise YhHata(f"kaynak klasör yok: {kaynak}")
-    if m.baglantilar or m.okunamayan:
-        raise YhHata(f"manifestte bağlantı ya da okunamayan yol var, kopya doğrulanamaz: {kaynak}")
+    if m.okunamayan:
+        raise YhHata(f"manifestte okunamayan yol var, kopya doğrulanamaz: {kaynak}")
     gercek = [p.resolve() for p in (kaynak, hedef, yedek)]
     for i, a in enumerate(gercek):
         for b in gercek[i + 1 :]:
