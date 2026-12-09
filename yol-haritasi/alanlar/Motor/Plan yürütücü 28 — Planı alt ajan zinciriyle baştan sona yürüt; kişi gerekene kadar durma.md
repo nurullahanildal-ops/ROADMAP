@@ -68,12 +68,13 @@ kod: MOT-KOS
 - [ ] **139** Makine profili ve politika [id:: mot-kos-139] ^mot-kos-139
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - efor:: sonnet-medium
-  - [ ] **139a** Ölçülen profil [id:: mot-kos-139a] ^mot-kos-139a
+  - [x] **139a** Ölçülen profil [id:: mot-kos-139a] ^mot-kos-139a
     - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
     - sade:: her makinenin işçi sayısına göre test süresi, CPU ve RAM'i ölçülüp kayda yazılır
     - dosyalar:: motor/yolharitasi/olcum.py, tests/test_olcum.py
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: test 36/36 (8 dosya), ruff+mypy temiz; olcum.py: profil_kaydi/yaz/oku/ozeti/metni/en_iyi_isci, ram_gb; tests/test_olcum.py ProfilTest 3 test
   - [ ] **139b** Sınama politikası [id:: mot-kos-139b] [dependsOn:: mot-kos-139a] ^mot-kos-139b
     - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
     - sade:: makine başına sınama seçimi (önce, boşta, hayır) ve yük eşiği koordinatöre girer
