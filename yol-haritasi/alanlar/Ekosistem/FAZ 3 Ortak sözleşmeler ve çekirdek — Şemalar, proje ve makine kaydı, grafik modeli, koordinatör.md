@@ -105,11 +105,12 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
 - [ ] **6** Harita ROADMAP'te: kod kökü ile harita kökü ayrılır [id:: eko-ckr-6] ^eko-ckr-6
   - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
   - efor:: sonnet-medium
-  - [ ] **6a** Ayar ayrımı [id:: eko-ckr-6a] ^eko-ckr-6a
+  - [x] **6a** Ayar ayrımı [id:: eko-ckr-6a] ^eko-ckr-6a
     - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
     - dosyalar:: motor/yolharitasi/ayar.py, motor/yolharitasi/kurulum.py, tests/test_ayar.py
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: test 44/44 (test_ayar +3 KodDizini, ayar/yuva/kurulum testleri); ruff temiz; mypy temiz; dosya: motor/yolharitasi/ayar.py
   - [ ] **6b** Kök varsayımı kalkar [id:: eko-ckr-6b] [dependsOn:: eko-ckr-6a] ^eko-ckr-6b
     - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
     - dosyalar:: motor/yolharitasi/

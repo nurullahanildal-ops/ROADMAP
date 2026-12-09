@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from yolharitasi.ayar import yukle
+from yolharitasi.ayar import Ayar, yukle
 from yolharitasi.hata import YhHata
 
 ACIK = "[vekil]\nacik = true\n"
@@ -59,6 +59,33 @@ class VekilAyarTesti(unittest.TestCase):
         for metin in ("[vekil\n", '[vekil]\nacik = "false"\n', "vekil = true\n"):
             with self.subTest(metin=metin), self.assertRaises(YhHata):
                 self.vekil(metin)
+
+
+class KodDizini(unittest.TestCase):
+    """EKO-CKR-6a: kod kökü haritadan ayrı verilebilir; yazılmazsa bugünkü davranış."""
+
+    def ayar(self, ek: str) -> tuple[Path, Ayar]:
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        kok = Path(t.name).resolve() / "harita"
+        kok.mkdir()
+        (kok / ".yolharitasi.toml").write_text('[proje]\nad = "t"\nkod = "T"\n' + ek, encoding="utf-8")
+        return kok, yukle(kok)
+
+    def test_yoksa_kok(self) -> None:
+        kok, a = self.ayar("")
+        self.assertIsNone(a.kod_dizini)
+        self.assertEqual(a.kod_kok, kok)
+
+    def test_goreli_kok_e_gore(self) -> None:
+        kok, a = self.ayar('kod_dizini = "../kod"\n')
+        self.assertEqual(a.kod_kok, (kok / "../kod").resolve())
+        self.assertEqual(a.kok, kok)
+
+    def test_mutlak_yol(self) -> None:
+        hedef = Path(tempfile.gettempdir()).resolve() / "yh-kod-x"
+        _, a = self.ayar(f'kod_dizini = "{hedef.as_posix()}"\n')
+        self.assertEqual(a.kod_kok, hedef)
 
 
 if __name__ == "__main__":
