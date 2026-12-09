@@ -29,13 +29,14 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - secenek:: Bekle: önce onay işini ben yapayım
   - secenek:: Hayır: Varez ve motor depoları kayda alınır; başka depoy… yapılmasın
   - oneri:: Evet, yap: Varez ve motor depoları kayda alınır; başka depoya yazım ki…
-- [ ] **13** alt:: alanı bilinen alanlara girsin [id:: eko-ckr-13] ^eko-ckr-13
+- [x] **13** alt:: alanı bilinen alanlara girsin [id:: eko-ckr-13] ^eko-ckr-13
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/bicim.py,tests/test_eko_sirket.py
   - sade:: şirket haritasındaki alt iş bağı denetimde bilinmeyen alan uyarısı vermesin
   - bulundu:: eko-ckr-11a
   - karar:: K-0689
   - oncelik:: P3
+  - kanit:: test 297/297 (24 dosya, tests/test_eko_sirket.py dahil) · ruff/mypy temiz · dosya: motor/yolharitasi/bicim.py, tests/test_eko_sirket.py
 - [x] **14** Proje listesi görünen adı gösterir [id:: eko-ckr-14] ^eko-ckr-14
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/eko/katalog.py,tests/test_eko_katalog.py
@@ -48,6 +49,7 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - dosyalar:: motor/yolharitasi/ayar.py,tests/test_uzak_harita.py
   - sade:: proje klasöründen çalıştırılan komut hafif kimliği okuyup doğru haritayı kendisi bulsun
   - bulundu:: eko-ckr-7b
+  - oncelik:: P3
 - [ ] **16** Yarım hat ayrı kod kökünde çalışır [id:: eko-ckr-16] ^eko-ckr-16
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/yarim.py,motor/yolharitasi/yarim_hepsi.py,skills/yh-kur/SKILL.md,tests/test_uzak_harita.py
@@ -55,3 +57,4 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - kuyruk:: sonra
   - bulundu:: eko-ckr-7b
   - karar:: K-0701
+  - oncelik:: P3

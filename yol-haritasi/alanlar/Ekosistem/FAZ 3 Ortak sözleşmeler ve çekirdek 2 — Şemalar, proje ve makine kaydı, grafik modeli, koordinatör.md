@@ -100,7 +100,7 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 9/9 (py -3.12 -m unittest tests.test_eko_sirket tests.test_altsurec_kodlama); ruff ve mypy temiz; dosya: motor/yolharitasi/eko/sirket.py, tests/test_eko_sirket.py
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [ ] **11b** İlerleme toplama [id:: eko-ckr-11b] [dependsOn:: eko-ckr-11a] ^eko-ckr-11b
     - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
     - sade:: üst işin ilerlemesi alt haritalardan hesaplanır, kopyalanmaz

@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "motor"))
 
-from yolharitasi import kurulum
+from yolharitasi import dogrula, kurulum
 from yolharitasi.ayar import yukle
 from yolharitasi.bicim import not_yaz
 from yolharitasi.eko import sirket
@@ -73,6 +73,11 @@ class SirketHaritasi(unittest.TestCase):
         self.assertEqual(b.hatalar, ())
         self.assertEqual([a.kimlik for a in b.altlar("SR-IS-1")], ["dm-is-1", "dm-is-2"])
         self.assertEqual(b.altlar("SR-IS-2"), ())
+
+    def test_alt_satiri_bilinmeyen_alan_uyarisi_vermez(self) -> None:
+        sirket.bagla(self.ayar, "SR-IS-1", "demo:DM-IS-1")
+        bulgular = dogrula.dogrula(self.ayar)
+        self.assertEqual([b for b in bulgular if "bilinmeyen alan" in str(b)], [])
 
     def test_ayni_bag_iki_kez_yazilmaz(self) -> None:
         sirket.bagla(self.ayar, "SR-IS-1", "demo:DM-IS-1")
