@@ -6,6 +6,8 @@ import os
 import re
 import sys
 import tempfile
+import textwrap
+import tomllib
 import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -286,6 +288,27 @@ class EklentiDosyalariTesti(unittest.TestCase):
         self.assertIn("yh kos yurut", skill)
         self.assertTrue((KOK / "commands" / "yh.md").is_file())
         self.assertIn("--konu fikir", (KOK / "commands" / "yh-fikir.md").read_text(encoding="utf-8"))
+
+    def test_yh_kur_kaydola_doner(self) -> None:
+        """EKO-CKR-7b: "projeme kur" projeye tam yh kurmaz; kaydeder, projeye yalnız hafif kimlik yazar."""
+        from yolharitasi.cli import _ayristirici
+
+        s = (KOK / "skills" / "yh-kur" / "SKILL.md").read_text(encoding="utf-8")
+        duz = " ".join(s.split())
+        for parca in ("yh her projeye kurulmaz", "yalnız hafif `.yolharitasi.toml`", "kod_dizini", "eski düzen"):
+            self.assertIn(parca, duz)
+        for komut in ("init --ad", "proje ekle <H>", "proje kaydol <proje yolu>"):
+            self.assertIn(komut, duz)
+        ayristirici = _ayristirici()
+        for argv in (
+            ["--kok", "H", "init", "--ad", "a", "--sablon", "yazilim"],
+            ["--kok", "D", "proje", "ekle", "H", "--ad", "a"],
+            ["--kok", "D", "proje", "kaydol", "P", "--ad", "a", "--tur", "t", "--aciklama", "x"],
+        ):
+            ayristirici.parse_args(argv)
+        kimlik = tomllib.loads(textwrap.dedent(re.search(r"```toml\n(.*?)```", s, re.S).group(1)))  # type: ignore[union-attr]
+        self.assertEqual(set(kimlik), {"proje", "baglanti"})
+        self.assertEqual(set(kimlik["proje"]), {"ad", "kod"})
 
     def test_yh_fikir_cok_isli_not_boler(self) -> None:
         komut = (KOK / "commands" / "yh-fikir.md").read_text(encoding="utf-8")

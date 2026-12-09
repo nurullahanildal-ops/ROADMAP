@@ -87,6 +87,7 @@ BILINEN_ALANLAR = frozenset(
         "olcut",
         "sure",
         "geldigi",
+        "alt",
     }
 )
 

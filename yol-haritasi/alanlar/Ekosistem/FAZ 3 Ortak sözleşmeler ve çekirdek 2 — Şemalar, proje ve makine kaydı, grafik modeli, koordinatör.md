@@ -22,12 +22,14 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - efor:: sonnet-medium
   - oncelik:: P2
   - kanit:: test 41/41 (test_proje, test_eko_katalog), ruff temiz, mypy temiz; dosya: motor/yolharitasi/proje.py, motor/yolharitasi/cli.py, tests/test_proje.py
-- [ ] **7b** yh-kur skill'i kaydola döner [id:: eko-ckr-7b] [dependsOn:: eko-ckr-7a] ^eko-ckr-7b
+- [x] **7b** yh-kur skill'i kaydola döner [id:: eko-ckr-7b] [dependsOn:: eko-ckr-7a] ^eko-ckr-7b
   - ust:: eko-ckr-7
   - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
   - dosyalar:: skills/yh-kur/SKILL.md, tests/test_eklenti.py, tests/test_kur.py
   - efor:: sonnet-medium
   - oncelik:: P3
+  - kanit:: test 293/293 OK (paket listesi + test_dvr_skill, test_yarim_sira, test_baslatici), ruff temiz, mypy temiz; dosya: skills/yh-kur/SKILL.md, tests/test_eklenti.py, tests/test_kur.py
+  - bulunan:: 0/2
 - [ ] **7c** Eski düzen uyarısı [id:: eko-ckr-7c] [dependsOn:: eko-ckr-7a] ^eko-ckr-7c
   - ust:: eko-ckr-7
   - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
@@ -98,7 +100,7 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 9/9 (py -3.12 -m unittest tests.test_eko_sirket tests.test_altsurec_kodlama); ruff ve mypy temiz; dosya: motor/yolharitasi/eko/sirket.py, tests/test_eko_sirket.py
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [ ] **11b** İlerleme toplama [id:: eko-ckr-11b] [dependsOn:: eko-ckr-11a] ^eko-ckr-11b
     - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
     - sade:: üst işin ilerlemesi alt haritalardan hesaplanır, kopyalanmaz

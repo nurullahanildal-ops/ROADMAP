@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import os
 import shutil
@@ -10,6 +12,9 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+from yolharitasi import cli
+from yolharitasi.ayar import yukle
 
 KOK = Path(__file__).resolve().parent.parent
 KUR = KOK / "kur.py"
@@ -33,6 +38,41 @@ def _git(*arg: str, cwd: Path) -> None:
     subprocess.run(
         ["git", "-c", "user.name=t", "-c", "user.email=t@t", *arg], cwd=cwd, check=True, capture_output=True
     )
+
+
+class KaydolAkisiTesti(unittest.TestCase):
+    """EKO-CKR-7b: yh-kur skill'indeki kayıt adımları uçtan uca; projeye hiçbir komut dosya yazmaz."""
+
+    def test_skill_adimlari_projeye_yazmaz(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            ana = Path(t).resolve()
+            depo, proje = ana / "depo", ana / "uygulama"
+            h = depo / "projeler" / "uygulama"
+            h.mkdir(parents=True)
+            proje.mkdir()
+            (proje / "main.py").write_text("x = 1\n", encoding="utf-8")
+            (depo / ".yolharitasi.toml").write_text('[proje]\nad = "depo"\nkod = "D"\n', encoding="utf-8")
+
+            def yh(*arg: str) -> None:
+                with contextlib.redirect_stdout(io.StringIO()) as cikti:
+                    self.assertEqual(cli.main(list(arg)), 0, cikti.getvalue())
+
+            yh("--kok", str(h), "init", "--ad", "uygulama", "--sablon", "yazilim")
+            ayar_dosyasi = h / ".yolharitasi.toml"
+            metin = ayar_dosyasi.read_text(encoding="utf-8")
+            self.assertIn("[proje]\n", metin)
+            ayar_dosyasi.write_text(
+                metin.replace("[proje]\n", '[proje]\nkod_dizini = "../../../uygulama"\n', 1), encoding="utf-8"
+            )
+            yh("--kok", str(depo), "proje", "ekle", str(h), "--ad", "uygulama")
+            yh("--kok", str(depo), "proje", "kaydol", str(proje), "--ad", "uygulama", "--tur", "yazilim")
+
+            self.assertEqual(yukle(h).kod_kok, proje)
+            self.assertTrue((h / "yol-haritasi" / "hafiza").is_dir())
+            self.assertIn("[[motor]]", (depo / ".yolharitasi.toml").read_text(encoding="utf-8"))
+            kayit = (depo / "yol-haritasi" / "eko" / "projeler.toml").read_text(encoding="utf-8")
+            self.assertIn("uygulama", kayit)
+            self.assertEqual([p.name for p in proje.iterdir()], ["main.py"])
 
 
 @unittest.skipUnless(shutil.which("git"), "git yok")

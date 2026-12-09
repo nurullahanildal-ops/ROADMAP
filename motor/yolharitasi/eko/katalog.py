@@ -162,6 +162,7 @@ class ProjeKaydi:
     aciklama: str = ""
     etiketler: tuple[str, ...] = ()
     durum: str = ""
+    gorunen: str = ""
 
 
 @dataclass(frozen=True)
@@ -173,11 +174,12 @@ class ProjeKatalogu:
         return next((p for p in self.projeler if p.ad == ad), None)
 
     def metin(self) -> str:
-        """Kısa düz özet: kayıt sayısı, her proje bir satır, varsa hata sayısı."""
+        """Kısa düz özet: kayıt sayısı, her proje bir satır (varsa görünen adıyla), varsa hata sayısı."""
         satirlar = [f"{len(self.projeler)} proje kaydı"]
         for p in self.projeler:
             ek = " · ".join(x for x in (p.tur, p.durum) if x)
-            satirlar.append(f"- {p.ad}" + (f" ({ek})" if ek else ""))
+            ad = f"{p.ad} — {p.gorunen}" if p.gorunen and p.gorunen != p.ad else p.ad
+            satirlar.append(f"- {ad}" + (f" ({ek})" if ek else ""))
         if self.hatalar:
             satirlar.append(f"{len(self.hatalar)} hata")
             satirlar.extend(f"  ! {h}" for h in self.hatalar)
@@ -191,6 +193,7 @@ def _proje(ham: dict[str, Any]) -> ProjeKaydi:
         aciklama=ham.get("aciklama", ""),
         etiketler=tuple(ham.get("etiketler", ())),
         durum=ham.get("durum", ""),
+        gorunen=ham.get("gorunen", "").strip(),
     )
 
 
