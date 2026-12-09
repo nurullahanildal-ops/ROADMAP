@@ -126,3 +126,22 @@ class MakineKatalogTestleri(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProjeKatalogTestleri(unittest.TestCase):
+    def test_gecerli_ve_bozuk(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "a.toml").write_text(
+                'bicim = 1\n[[proje]]\nad = "p1"\ntur = "oyun"\n[[proje]]\ntur = "adsiz"\n', encoding="utf-8"
+            )
+            (Path(d) / "b.toml").write_text("bozuk [[", encoding="utf-8")
+            k = katalog.projeler(Path(d))
+        self.assertEqual([p.ad for p in k.projeler], ["p1"])
+        self.assertTrue(any("b.toml" in h for h in k.hatalar))
+        self.assertTrue(any("proje #2" in h for h in k.hatalar))
+        self.assertIn("1 proje kaydı", k.metin())
+
+    def test_klasor_yok_bos(self) -> None:
+        k = katalog.projeler(Path("yok-klasor-xyz"))
+        self.assertEqual((k.projeler, k.hatalar), ((), ()))
+        self.assertIn("0 proje", k.metin())

@@ -34,7 +34,7 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - dosyalar:: motor/yolharitasi/proje.py, tests/test_proje.py
   - efor:: sonnet-medium
   - oncelik:: P3
-- [ ] **1b-1** Proje kaydını okuma [id:: eko-ckr-1b-1] ^eko-ckr-1b-1
+- [x] **1b-1** Proje kaydını okuma [id:: eko-ckr-1b-1] ^eko-ckr-1b-1
   - ust:: eko-ckr-1b
   - kabul:: katalog.projeler eko/*.toml içindeki geçerli proje kayıtlarını döndürür; bozuk dosya ya da kayıt istisna atmadan hataya düşer, klasör yoksa boş; metin() özet verir; test_eko_katalog okuma testleri geçer, ruff+mypy temiz
   - boyut:: S
@@ -43,6 +43,7 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - sade:: Kayıtlı projeler listesi okunur; bozuk bir dosya bütün listeyi bozmaz, yalnız uyarı olur
   - karar:: K-0600
   - oncelik:: P2
+  - kanit:: test 19/19 tests.test_eko_katalog; ruff+mypy temiz; dosya: motor/yolharitasi/eko/katalog.py
 - [ ] **1b-2** Proje kaydı yazma [id:: eko-ckr-1b-2] [dependsOn:: eko-ckr-1b-1] ^eko-ckr-1b-2
   - ust:: eko-ckr-1b
   - kabul:: katalog.proje_ekle doğrulanmış kaydı eko/projeler.toml'a LF ile ekler; geçersiz kayıt ve aynı ad (büyük/küçük harf duyarsız) YhHata verir; tırnak, ters bölü ve satır sonu içeren değer geri okununca aynı çıkar (TOML kaçışı); testler geçer, ruff+mypy temiz

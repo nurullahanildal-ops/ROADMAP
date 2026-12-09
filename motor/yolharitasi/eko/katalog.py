@@ -91,6 +91,75 @@ def yukle(dizin: Path) -> MakineKatalogu:
     return MakineKatalogu(kat.makineler, tuple(hatalar) + kat.hatalar)
 
 
+@dataclass(frozen=True)
+class ProjeKaydi:
+    ad: str
+    tur: str = ""
+    aciklama: str = ""
+    etiketler: tuple[str, ...] = ()
+    durum: str = ""
+
+
+@dataclass(frozen=True)
+class ProjeKatalogu:
+    projeler: tuple[ProjeKaydi, ...] = ()
+    hatalar: tuple[str, ...] = field(default=())
+
+    def bul(self, ad: str) -> ProjeKaydi | None:
+        return next((p for p in self.projeler if p.ad == ad), None)
+
+    def metin(self) -> str:
+        """Kısa düz özet: kayıt sayısı, her proje bir satır, varsa hata sayısı."""
+        satirlar = [f"{len(self.projeler)} proje kaydı"]
+        for p in self.projeler:
+            ek = " · ".join(x for x in (p.tur, p.durum) if x)
+            satirlar.append(f"- {p.ad}" + (f" ({ek})" if ek else ""))
+        if self.hatalar:
+            satirlar.append(f"{len(self.hatalar)} hata")
+            satirlar.extend(f"  ! {h}" for h in self.hatalar)
+        return "\n".join(satirlar)
+
+
+def _proje(ham: dict[str, Any]) -> ProjeKaydi:
+    return ProjeKaydi(
+        ad=ham["ad"].strip(),
+        tur=ham.get("tur", ""),
+        aciklama=ham.get("aciklama", ""),
+        etiketler=tuple(ham.get("etiketler", ())),
+        durum=ham.get("durum", ""),
+    )
+
+
+def projeler(dizin: Path) -> ProjeKatalogu:
+    """`dizin/*.toml` içindeki `[[proje]]` kayıtlarını okur; bozuk dosya/kayıt hataya düşer, dizin yoksa boş."""
+    if not dizin.is_dir():
+        return ProjeKatalogu()
+    kayitlar: dict[str, ProjeKaydi] = {}
+    hatalar: list[str] = []
+    for yol in sorted(dizin.glob("*.toml")):
+        try:
+            with yol.open("rb") as f:
+                belge = tomllib.load(f)
+        except (OSError, tomllib.TOMLDecodeError, UnicodeDecodeError) as e:
+            hatalar.append(f"{yol.name}: okunamadı: {e}")
+            continue
+        hatalar.extend(f"{yol.name}: {h}" for h in sema.dogrula(belge) if not h.startswith(("proje #", "proje:")))
+        liste = belge.get("proje") if isinstance(belge, dict) else None
+        if not isinstance(liste, list):
+            continue
+        for i, ham in enumerate(liste, 1):
+            kayit_hata = sema.kayit_dogrula("proje", ham)
+            if kayit_hata:
+                hatalar.extend(f"{yol.name}: proje #{i}: {h}" for h in kayit_hata)
+                continue
+            kayit = _proje(ham)
+            if kayit.ad in kayitlar:
+                hatalar.append(f"{yol.name}: proje #{i}: yinelenen ad: {kayit.ad}")
+                continue
+            kayitlar[kayit.ad] = kayit
+    return ProjeKatalogu(tuple(kayitlar.values()), tuple(hatalar))
+
+
 def birlestir(kat: MakineKatalogu, yerel: Iterable[Makine]) -> tuple[tuple[MakineKaydi, Makine | None], ...]:
     """Her katalog kaydını, aynı adlı yerel makine ayarıyla eşler (yoksa None: bu makinede tanımsız)."""
     ada = {m.ad: m for m in yerel}
