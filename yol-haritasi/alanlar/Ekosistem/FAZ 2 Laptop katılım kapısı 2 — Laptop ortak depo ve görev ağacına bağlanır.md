@@ -6,7 +6,7 @@ kilometre: "[[FAZ 2 Laptop katılım kapısı]]"
 ---
 # FAZ 2 Laptop katılım kapısı (2. parça)
 
-- [ ] **8** Kilometre sınaması kaldı: FAZ 2 Laptop katılım kapısı — sınama komutu geçmedi: kanıt dosyası: yol-haritasi/rapor/eko-kapi-laptop.md [id:: eko-ktl-8] [dependsOn:: eko-ktl-10] ^eko-ktl-8
+- [x] **8** Kilometre sınaması kaldı: FAZ 2 Laptop katılım kapısı — sınama komutu geçmedi: kanıt dosyası: yol-haritasi/rapor/eko-kapi-laptop.md [id:: eko-ktl-8] [dependsOn:: eko-ktl-10] ^eko-ktl-8
   - kilometre:: [[FAZ 2 Laptop katılım kapısı]]
   - sade:: Ara hedefin sınaması kaldı; eksik giderilince hedef yeniden sınanır.
   - efor:: sonnet-medium
@@ -18,6 +18,7 @@ kilometre: "[[FAZ 2 Laptop katılım kapısı]]"
   - bulunan:: 1/1
   - karar:: K-0579
   - oturum:: elle
+  - kanit:: gerçek makine: yh eko kapi laptop GEÇTİ 9/9 (2026-12-09 ~03:36, ana oturum, iki koşu canlıyken). Kod: kontrol 8 ileri gidiş + birleşme izi denetimi (83349a35, f8a00d8e), kontrol 5 taze commit toleransı TAZE_SN=900 (rev-list --min-age); tests/test_eko_kapi.py yeşil. Önceki 7/9 ve 8/9 kalışları canlı koşu yarışıydı · dosya: yol-haritasi/rapor/eko-kapi-laptop.md
 - [x] **9** Kapının çakışma denetimi hangi değerin değiştiğini yazsın (HEAD, çalışma ağacı, uzak main) [id:: eko-ktl-9] ^eko-ktl-9
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/eko/kapi.py,tests/test_eko_kapi.py
