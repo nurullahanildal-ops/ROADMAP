@@ -105,6 +105,14 @@ class NiyetTesti(KasaTesti):
         self.assertIn("evet, ağ geçidinde", beyin.sor(self.ayar, "ne_karar_verildi ısıtma"))
         self.assertIn("karar yok", beyin.sor(self.ayar, "ne_karar_verildi uçak"))
 
+    def test_ne_karar_verildi_uzun_karar_cevabi_kesmez(self) -> None:
+        for i in range(3):
+            bilgi.karar_yaz(self.ayar, "devloop " + "uzun soru " * 60, f"CEVAP{i}-net sonuç", "proje", konu="devloop")
+        s = beyin.sor(self.ayar, "ne_karar_verildi devloop")
+        for i in range(3):
+            self.assertIn(f"CEVAP{i}-net sonuç", s)
+        self.assertLessEqual(len(s.encode("utf-8")), 1024)
+
     def test_ne_degisti(self) -> None:
         self.assertIn("Anlık görüntü yok", beyin.sor(self.ayar, "ne_degisti"))
         beyin.anlik_yaz(self.ayar, "onay")

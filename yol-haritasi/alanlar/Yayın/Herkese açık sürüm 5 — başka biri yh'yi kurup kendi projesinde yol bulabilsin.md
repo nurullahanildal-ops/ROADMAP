@@ -58,13 +58,20 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - karar:: K-0276
     - onay:: kisi
     - kanit:: dosya: yol-haritasi/rapor/yarim-hat-gercek-deneme.md
-- [ ] **13** Token tasarrufu ikinci projede gerçek sayımla ölçülür [id:: yay-her-13] [dependsOn:: yay-her-12] ^yay-her-13
+- [?] **13** Token tasarrufu ikinci projede gerçek sayımla ölçülür [id:: yay-her-13] [dependsOn:: yay-her-12] ^yay-her-13
   - kabul:: ikinci projede 3 soru türü (nerede kaldık, dosya yeri, karar) motorlu ve motorsuz; oturumun gerçek girdi token sayısıyla; sonuç K-0071'e yazılır
   - efor:: sonnet-medium
   - kaynak:: K-0170
   - sade:: Token tasarrufu iddiası gerçek bir projede gerçek sayımla doğrulanır.
   - oncelik:: P3
   - onay:: kisi
+  - soru:: Token ölçümü bitti ve karara yazıldı. Ölçümde karar sorusunun cevabı kestiği bir hata çıktı; bu yeni iş açık kaldığı için son iş kapanamıyor. Ne yapalım?
+  - secenek:: Hatayı şimdi düzelt, sonra ikisini kapat
+  - secenek:: Hatayı sonraki aşamaya taşı, ölçümü kapat
+  - secenek:: Bekle, ölçüm açık kalsın
+  - oneri:: Hatayı şimdi düzelt, sonra ikisini kapat
+  - soru_makine:: ana
+  - bulunan:: 1/1
 - [-] **14** Bekçi öteki projenin adını depo dışındaki listeden arasın [id:: yay-her-14] ^yay-her-14
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/gizlilik.py, tests/test_bekci.py, tests/test_amac.py, tests/test_devir.py, tests/test_sablon_3b.py, tests/test_sorun.py, tests/test_sorun_guvenlik.py, tests/test_yarim_uctan_uca.py

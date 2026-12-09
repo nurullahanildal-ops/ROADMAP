@@ -449,7 +449,16 @@ def ne_karar_verildi(ayar: Ayar, h: Harita, arg: str) -> str:
     bulunan = [k for p, k in puanli if p >= 0.4][:5]
     if not bulunan:
         return f'"{arg}" için karar yok.'
-    return _sinirla("\n".join(f"- {k.id} ({k.tarih}, {k.kaynak}, {k.kapsam}): {k.soru} → {k.cevap}" for k in bulunan))
+    # Sınır paylaşılır: her satıra eşit bütçe; soru kısalır, cevap her zaman görünür.
+    pay = 1024 // len(bulunan) - 1
+    satirlar = []
+    for k in bulunan:
+        bas = f"- {k.id} ({k.tarih}, {k.kaynak}, {k.kapsam}): "
+        kalan = max(pay - len(bas.encode("utf-8")) - 5, 40)  # " → " + " …" payı
+        soru = _sinirla(" ".join(k.soru.split()), min(80, kalan // 3 or 1))
+        cevap = _sinirla(" ".join(k.cevap.split()), max(kalan - len(soru.encode("utf-8")), 40))
+        satirlar.append(f"{bas}{soru} → {cevap}")
+    return _sinirla("\n".join(satirlar))
 
 
 def anlik_yaz(ayar: Ayar, ad: str) -> Path:

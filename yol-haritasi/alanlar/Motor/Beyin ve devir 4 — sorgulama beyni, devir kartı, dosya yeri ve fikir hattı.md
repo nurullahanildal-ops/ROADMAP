@@ -24,3 +24,10 @@ kod: MOT-BEY
   - karar:: K-0580
   - oncelik:: P3
   - kanit:: test 19/19 (tests.test_devir; yeni test_onay_turu_bekleyen_sirada_onde); ruff check temiz; mypy temiz; dosya: motor/yolharitasi/devir.py, dosya: tests/test_devir.py
+- [x] **22** Karar sorgusu ilk uzun kararla sınırı dolduruyor, asıl cevap kesiliyor [id:: mot-bey-22] ^mot-bey-22
+  - kabul:: ne_karar_verildi her karar satırında soruyu kısaltır, cevabı her zaman gösterir; ikinci projede 'devloop' sorusunda K-0026 ve cevabı çıkar; testle
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/beyin.py,tests/test_beyin.py
+  - sade:: Karar sorusunda uzun ilk karar bütün yeri kaplıyor; asıl karar ve cevabı görünmüyor.
+  - bulundu:: yay-her-13
+  - kanit:: test 118/118 (10 dosya), ruff temiz, mypy temiz; dosya: motor/yolharitasi/beyin.py, tests/test_beyin.py: test_ne_karar_verildi_uzun_karar_cevabi_kesmez
