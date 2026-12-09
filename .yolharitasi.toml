@@ -57,16 +57,20 @@ her_zaman = [
   "tests/test_altsurec_temp.py",
   "tests/test_baslatici_kipi.py",
   "tests/test_bekci.py",
+  "tests/test_bekci_listesi_eko42.py",
   "tests/test_cp1252_giris.py",
   "tests/test_ice_aktarma_dongu.py",
   "tests/test_kaynak_kontrol_karakteri_89.py",
+  "tests/test_kasa_temiz.py",
   "tests/test_komut_tek_kaynak.py",
+  "tests/test_komutlar_sekmesi.py",
   "tests/test_miras_onlem_118.py",
   "tests/test_pid_canli_108.py",
   "tests/test_powershell_regex_onlem_150.py",
   "tests/test_readme.py",
   "tests/test_sablon_ust_duzey.py",
   "tests/test_satir_sonu_lf.py",
+  "tests/test_skill_sozlesme_eko40.py",
   "tests/test_ssh_secim_onlem_152.py",
   "tests/test_sure_siniri_onlem.py",
   "tests/test_surum_taban_101.py",
@@ -80,8 +84,9 @@ oto_esitle = true
 [kos]
 limit_basta = true  # yeni sohbette her hesabın limiti bir kez okunur
 makineler = ["laptop"]  # kişi kararı 2026-12-04: uzak yuva açık (K-0274 "sonra açılır")
-# Kişi isteği 2026-12-05: gece koşusu yalnız Ekosistem (FAZ 0–9) maddelerini alır; araya başka madde girmez.
-# Ekosistem bitince bu satır silinir, koşu yeniden bütün projeyi sürer.
+# Kişi isteği 2026-12-05: kendi tablosu olmayan makine yalnız Ekosistem (FAZ 0–9) maddelerini alır. Aşağıdaki
+# `[kos.makine.<ad>] yalniz` o makinede bu satırın yerine geçer (ana: bütün proje, laptop: MOT / EKL / YAY).
+# Ekosistem bitince bu satır silinir.
 yalniz = ["EKO"]
 # Kişi isteği 2026-12-09: "gereksiz tam test koşma"; madde kendi testleriyle kapanır, ara tam takım kapalı.
 tam_takim_her = 0
@@ -90,8 +95,8 @@ tam_takim_her = 0
 
 [kos.makine.laptop]
 # Kişi isteği 2026-12-07: FAZ 1 EKO-GIT maddeleri sırayla gider ve masaüstü yürütürken laptop boş bekliyordu;
-# laptop Ekosistem dışındaki maddeleri alır (kişi isteği 2026-12-07, ikinci). Masaüstü yalnız EKO'da kalır.
-# Geri almak için bu tabloyu sil.
+# laptop Ekosistem dışındaki maddeleri alır (kişi isteği 2026-12-07, ikinci). Masaüstünün kapsamı `[kos.makine.ana]`da.
+# Geri almak için bu tabloyu sil (laptop yine genel `yalniz`ı alır).
 yalniz = ["MOT", "EKL", "YAY"]
 # Kişi isteği 2026-12-08 (MOT-KOS-132): kapsamında alınabilir iş kalmayınca laptop boş beklemez, bütün projeden uygun işi
 # ödünç alır. Masaüstüne özgü maddede `makine:: ana` yazar, laptop onu almaz. Kapatmak için satırı sil.
@@ -99,8 +104,8 @@ bosta_hepsi = true
 
 [kos.makine.ana]
 # Kişi isteği 2026-12-07 ("yh-kos durmasın; ana bilgisayarın işi ana bilgisayarda"): EKO kişi sorusunda kalınca masaüstü
-# boşta duruyordu, dar kuyruk her boşalışta koşu duruyordu. Masaüstü bütün projeden iş alır (boş liste = hepsi); EKO
-# yalnız burada koşar çünkü laptop EKO almaz. İki makinenin aynı işe / aynı alan notuna girmesini sahiplik kuralı önler,
+# boşta duruyordu, dar kuyruk her boşalışta koşu duruyordu. Masaüstü bütün projeden iş alır (boş liste = hepsi); laptop
+# EKO'yu yalnız kendi kapsamı boşalınca ödünç alır (`bosta_hepsi`). İki makinenin aynı işe / aynı alan notuna girmesini sahiplik kuralı önler,
 # karar / sorun numarası makineye göre ayrıldı (MOT-EKP-11). Geri almak için bu tabloyu sil (masaüstü yine yalnız EKO).
 yalniz = []
 

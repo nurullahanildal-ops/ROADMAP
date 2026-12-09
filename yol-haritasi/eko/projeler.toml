@@ -1,50 +1,60 @@
 bicim = 2
 # Görünen adlar: K-0659. `ad` bugünkü klasör adı; FAZ 6 taşımasında değişir, `gorunen` kalır.
+# Motorlar şirketin altında (`ust`, F-0088, K-0743): grafikte Varez motoru sahiptir. Yol makineye özel, kayda girmez.
 
 [[proje]]
 ad = "Doublepc"
 tur = "motor"
+ust = "Varez Şirket"
 gorunen = "Varez Göz"
 
 [[proje]]
 ad = "Varez Robotics"
 tur = "motor"
+ust = "Varez Şirket"
 gorunen = "Varez Devre"
 
 [[proje]]
 ad = "Varez Modelleme Agent"
 tur = "motor"
+ust = "Varez Şirket"
 gorunen = "Varez Biçim"
 
 [[proje]]
 ad = "varez-atolye"
 tur = "motor"
+ust = "Varez Şirket"
 gorunen = "Varez Biçim"
 
 [[proje]]
 ad = "Video editör"
 tur = "motor"
+ust = "Varez Şirket"
 gorunen = "Varez Kurgu"
 
 [[proje]]
 ad = "VarezVoiceControl"
 tur = "motor"
+ust = "Varez Şirket"
 gorunen = "Varez Ses"
 
 [[proje]]
 # klasör adı gizlilik listesinde (tests/test_bekci.py): genel ad yazılır
 ad = "XR çalışma alanı"
 tur = "motor"
+ust = "Varez Şirket"
 gorunen = "Varez Ufuk"
 
 [[proje]]
 ad = "varez-spatial-interface"
 tur = "motor"
+ust = "Varez Şirket"
 gorunen = "Varez Ufuk"
 
 [[proje]]
 ad = "GTA 5 FİVEM CLOTHİNG"
 tur = "motor"
+ust = "Varez Şirket"
 gorunen = "Varez Terzi"
 
 [[proje]]

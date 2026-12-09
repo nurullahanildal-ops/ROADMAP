@@ -46,7 +46,9 @@ OZET = (
 def komutlar(ayar: Ayar) -> dict[str, str]:
     """Taban komutları SIRA düzeninde: tarif adı tam eşleşirse o, yoksa eylem eşlemesi (ör. `typecheck` → tip, `derle` → build).
     Sunucu başlatan (`dev`, `start`, `calistir`) komut tabana girmez."""
-    t = tarif(ayar)
+    from .yarim import _kod_ayari
+
+    t = tarif(_kod_ayari(ayar))
     sonuc: dict[str, str] = {ad: t[ad]["komut"] for ad in SIRA if ad in t}
     for ad, d in t.items():
         es = next((e for desen, e in EYLEM_ESLEME if re.search(desen, sade(ad))), "")
@@ -264,11 +266,11 @@ def al(ayar: Ayar, onay: bool, yeniden: bool = False) -> dict[str, Any]:
     sonuc: dict[str, Any] = {}
     for ad, komut in komutlar(ayar).items():
         ok, cikti = _calistir(komut, ayar.kod_kok, ayar.zaman_asimi)
-        sonuc[ad] = {"komut": komut, "ok": ok, "son": cikti[-SON:], **({} if ok else ayristir(ad, cikti, ayar.kok))}
+        sonuc[ad] = {"komut": komut, "ok": ok, "son": cikti[-SON:], **({} if ok else ayristir(ad, cikti, ayar.kod_kok))}
         if not ok and (eksik := kurulum_eksigi(komut, cikti, sonuc[ad]["kirmizi"], ayar.kod_kok)):
             sonuc[ad]["eksik"] = eksik
     yeni: dict[str, Any] = {"zaman": olay.simdi(), "sonuc": sonuc}
-    if c := git.son_commit(ayar.kok):
+    if c := git.son_commit(ayar.kod_kok):
         yeni["sha"] = c["sha"]  # değişen dosyalar bu commit'ten bu yana sayılır
     if v.get("sonuc"):
         ilk = v.get("ilk") or {k: v[k] for k in ("zaman", "sonuc", "sha") if k in v}
@@ -436,7 +438,7 @@ def _baz_commit(ayar: Ayar, ilk: dict[str, Any]) -> str:
         return str(ilk["sha"])
     if not ilk.get("zaman"):
         return ""
-    c = git._git(ayar.kok, "rev-list", "-1", f"--before={ilk['zaman']}", "HEAD")
+    c = git._git(ayar.kod_kok, "rev-list", "-1", f"--before={ilk['zaman']}", "HEAD")
     return c.strip() if c else ""
 
 
@@ -448,11 +450,11 @@ def degisen_dosyalar(ayar: Ayar, ilk: dict[str, Any]) -> list[str] | None:
     sha = _baz_commit(ayar, ilk)
     if not sha:
         return None
-    c = git._git(ayar.kok, "diff", "--name-only", "--relative", "-z", sha)
+    c = git._git(ayar.kod_kok, "diff", "--name-only", "--relative", "-z", sha)
     if c is None:
         return None
     yh = yh_yollari(ayar)
-    yollar = dict.fromkeys([*(y.replace("\\", "/") for y in c.split("\0") if y), *git.commitlenmemis(ayar.kok)])
+    yollar = dict.fromkeys([*(y.replace("\\", "/") for y in c.split("\0") if y), *git.commitlenmemis(ayar.kod_kok)])
     return [y for y in yollar if not any(y == p or y.startswith(p + "/") for p in yh)]
 
 

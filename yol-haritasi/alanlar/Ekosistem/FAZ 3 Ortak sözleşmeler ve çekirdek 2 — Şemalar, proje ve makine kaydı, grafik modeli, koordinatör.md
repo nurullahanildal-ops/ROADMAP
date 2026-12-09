@@ -29,7 +29,7 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - efor:: sonnet-medium
   - oncelik:: P3
   - kanit:: test 293/293 OK (paket listesi + test_dvr_skill, test_yarim_sira, test_baslatici), ruff temiz, mypy temiz; dosya: skills/yh-kur/SKILL.md, tests/test_eklenti.py, tests/test_kur.py
-  - bulunan:: 0/2
+  - bulunan:: 2/2
 - [ ] **7c** Eski düzen uyarısı [id:: eko-ckr-7c] [dependsOn:: eko-ckr-7a] ^eko-ckr-7c
   - ust:: eko-ckr-7
   - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
@@ -67,11 +67,12 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - karar:: K-0620
   - oncelik:: P2
   - kanit:: test 1479/1479 (6 atlandı; tests.test_eko_katalog komut testleri dahil), ruff ve mypy temiz; dosya: motor/yolharitasi/cli.py, tests/test_eko_katalog.py
-- [ ] **9** Sorgu düzeltmesi: Ayarlar görünümündeki 'Koşunun aldığı dallar' satırı yalnız global `[kos] yalniz [id:: eko-ckr-9] ^eko-ckr-9
+- [x] **9** Sorgu düzeltmesi: Ayarlar görünümündeki 'Koşunun aldığı dallar' satırı yalnız global `[kos] yalniz [id:: eko-ckr-9] ^eko-ckr-9
   - kaynak:: K-0647
   - efor:: sonnet-medium
   - alinti:: motor/yolharitasi/haritaveri.py:918#e83f09bf
   - oncelik:: P3
+  - kanit:: test 15/15 tests/test_kokpit_sekmeler.py (+cp1252, satir_sonu_lf, bekci) · ruff/mypy temiz · dosya: motor/yolharitasi/haritaveri.py, tests/test_kokpit_sekmeler.py, .yolharitasi.toml
 - [ ] **10** Proje hiyerarşisi [id:: eko-ckr-10] ^eko-ckr-10
   - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
   - efor:: sonnet-medium
@@ -107,6 +108,6 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
     - dosyalar:: motor/yolharitasi/eko/sirket.py, tests/test_eko_sirket.py
     - efor:: sonnet-medium
     - oncelik:: P3
-- [ ] **12** Motor kaydı [id:: eko-ckr-12] ^eko-ckr-12
+- [x] **12** Motor kaydı [id:: eko-ckr-12] ^eko-ckr-12
   - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
   - efor:: sonnet-medium

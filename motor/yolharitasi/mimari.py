@@ -52,7 +52,7 @@ def amac(ayar: Ayar) -> tuple[str, str]:
     ak = [k for k in kararlar(ayar) if k.konu == "amac" and k.cevap.strip()]
     if ak:
         return ak[-1].cevap.strip()[:300], f"karar {ak[-1].id}"
-    a = adaylar(ayar.kok)
+    a = adaylar(ayar.kod_kok)
     return (a[0].cumle[:300], f"{' + '.join(a[0].kaynaklar)} (tahmin)") if a else ("", "")
 
 
@@ -66,10 +66,10 @@ def mimari_karti(ayar: Ayar) -> Any:
 
 def ozet(ayar: Ayar) -> Ozet:
     from .kesif import kod_haritasi, sicak_noktalar
-    from .yarim import KOK, _proje_dosyasi, dal_yollari, dal_yolu, koddan_kararlar
+    from .yarim import KOK, _kod_ayari, _proje_dosyasi, dal_yollari, dal_yolu, koddan_kararlar
 
     a, ak = amac(ayar)
-    kh = kod_haritasi(ayar)
+    kh = kod_haritasi(_kod_ayari(ayar))
     moduller: dict[str, Any] = {g: v for g, v in kh.get("moduller", {}).items() if _proje_dosyasi(ayar, g)}
     yollar, _ = dal_yollari(ayar, sorted(moduller))
     dal = {g: dal_yolu(g, yollar) for g in moduller}
@@ -96,7 +96,7 @@ def ozet(ayar: Ayar) -> Ozet:
     )
     satir = {g: int(v.get("satir", 0)) for g, v in moduller.items()}
     buyuk = sorted(((g, s) for g, s in satir.items() if s > BUYUK_SATIR), key=lambda t: -t[1])
-    sicak = [x for x in sicak_noktalar(ayar, {"moduller": moduller}, 5)]
+    sicak = [x for x in sicak_noktalar(_kod_ayari(ayar), {"moduller": moduller}, 5)]
     kararlar = [(k.konu, k.cevap) for k in koddan_kararlar(ayar)]
     o = Ozet(a, ak, str(kh.get("kaynak", "")), dallar, yonler, donguler, merkez, buyuk, sicak, kararlar)
     o.kart = mimari_karti(ayar)

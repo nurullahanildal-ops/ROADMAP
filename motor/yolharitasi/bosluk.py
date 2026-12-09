@@ -172,8 +172,9 @@ def _benzer(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
 
 def _indirme(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
     from .katman import profil
+    from .yarim import _kod_ayari
 
-    bag = profil(ayar).get("bagimlilik", [])
+    bag = profil(_kod_ayari(ayar)).get("bagimlilik", [])
     if bag:
         a.durum, a.kanit = "var", [f"manifest bağımlılığı {len(bag)} (kurulumla iner)"]
         return
@@ -196,12 +197,12 @@ def _not_kararlari(ayar: Ayar) -> Any:
     """Defterdeki "Kesinleşmiş kararlar" / "Kararlar" / "Decisions" bölümü (en az bir madde) ya da None."""
     from .bak import KARAR_BOLUM_RE, defter_bolumu
 
-    return defter_bolumu(ayar.kok, KARAR_BOLUM_RE)
+    return defter_bolumu(ayar.kod_kok, KARAR_BOLUM_RE)
 
 
 def _kararlar(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
     from .hat import brandkit_bul, karar_konulari
-    from .yarim import koddan_kararlar
+    from .yarim import _kod_ayari, koddan_kararlar
 
     kod = {k.konu: k for k in koddan_kararlar(ayar)}
     eksik: list[dict[str, str]] = []
@@ -212,8 +213,8 @@ def _kararlar(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
         elif konu in kod:
             a.kanit.append(f"{konu}: koddan {_kisa(kod[konu].cevap, 40)}")
             a.ajan = "koddan kararlar yazılmadı: yh yarim agac --uygula"
-        elif konu == "tasarim" and (bk := brandkit_bul(ayar)):
-            a.kanit.append(f"tasarim: brandkit {bk[0].relative_to(ayar.kok).as_posix()}")
+        elif konu == "tasarim" and (bk := brandkit_bul(_kod_ayari(ayar))):
+            a.kanit.append(f"tasarim: brandkit {bk[0].relative_to(ayar.kod_kok).as_posix()}")
         elif konu == "tasarim" and not _ui_dosyalari(ayar):
             a.kanit.append("tasarim: arayüz dosyası yok, gerek yok")
         else:
@@ -232,8 +233,9 @@ def _kararlar(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
 def _test(a: Asama, ayar: Ayar, kar: dict[str, Karar], h: Harita) -> None:
     from . import taban
     from .katman import tarif
+    from .yarim import _kod_ayari
 
-    komutlar = {x: y for x, y in tarif(ayar).items() if x in ("test", "lint", "tip", "typecheck")}
+    komutlar = {x: y for x, y in tarif(_kod_ayari(ayar)).items() if x in ("test", "lint", "tip", "typecheck")}
     if (k := kar.get("test")) is not None:
         a.kanit.append(_karar_izi(k))
     elif komutlar:
@@ -404,7 +406,7 @@ def celiskiler(ayar: Ayar, kar: dict[str, Karar]) -> list[Celiski]:
     from .ayar import sablon_oku
     from .katman import tarif
     from .yapi import TEST_ADI, cekirdek_karsilastir
-    from .yarim import dal_yollari, kod_dosyalari
+    from .yarim import _kod_ayari, dal_yollari, kod_dosyalari
 
     sonuc: list[Celiski] = []
     dosyalar = kod_dosyalari(ayar)
@@ -415,7 +417,7 @@ def celiskiler(ayar: Ayar, kar: dict[str, Karar]) -> list[Celiski]:
         from .yarim import koddan_kararlar
 
         dil = next((sade(k.cevap) for k in koddan_kararlar(ayar) if k.konu == "dil"), "")
-    mevcut = {x: y["komut"] for x, y in tarif(ayar).items()}
+    mevcut = {x: y["komut"] for x, y in tarif(_kod_ayari(ayar)).items()}
     sab: list[dict[str, Any]] = ayar.ham.get("test_komut") or sablon_oku(ayar.sablon).get("test_komut") or []
     diller = {x.strip() for x in re.split(r"[,\s]+", dil) if x.strip()}
     for d in sab:

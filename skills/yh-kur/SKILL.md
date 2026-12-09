@@ -73,7 +73,9 @@ kaydetme; geçiş ayrı iştir, kişiye söyle.
       harita = "projeler/<ad>"
       ```
 
-      Motor bu bağlantıyı henüz kendisi izlemez: komutları `yh --kok <H> …` ile ver, proje klasöründen bayraksız çalıştırma.
+      Motor bu bağlantıyı kendisi izler: proje klasöründen bayraksız verilen `yh …` komutu bağlı haritayı (`<H>`) bulur.
+      `harita` yolu çalışan motorun deposuna göre çözülür, yani komut bu deponun `yh.py` dosyasıyla verilir; başka
+      klasörden `yh --kok <H> …` kullan.
    Sonra: içe aktarma → `yh --kok <H> kapsam` boş → `yh --kok <H> anlik kurulum` → `yh --kok <H> uret` →
    `yh --kok <H> devir`. `yh init` `<harita>/hafiza/` (ders klasörü, `00_INDEX.md`) açar ve ayara `[baglayicilar] hafiza`
    yazar; var olan klasöre dokunmaz, var olan ayara yalnız eksik satırı ekler (planın 7. maddesinde bu adım ayrıca yazılır).
@@ -87,10 +89,9 @@ kaydetme; geçiş ayrı iştir, kişiye söyle.
    (kişi onayı; `.claude/` korunan yol) depodaki `commands/yh-kos.md` projenin `.claude/commands/` klasörüne kopyalanır; var olan
    dosyaya dokunulmaz.
 4. **Yarım proje:** açık dallar ve commit'lenmemiş işler `[/]` maddelere bağlanır; ilk kart kaldığımız yerden başlar.
-   Sınır: yarım hat git'i ve defterleri henüz harita kökünde arar; `kod_dizini` ayrı olan kayıtta projeyi göremez. Kayıtlı
-   düzende yalnız keşfi (`yh kur --kesif --yarim <proje yolu>`) koş, hattı başlatma; kişiye söyle ve sor: hat desteği
-   gelene kadar beklensin mi, yoksa eski düzen (`yh init` projenin içinde, ayrı onay) mi kurulsun. Aşağıdaki hat eski
-   düzende koşar.
+   `kod_dizini` ayrı olan kayıtta hat (`yh --kok <H> yarim …`) git'i, defterleri, kodu, test komutlarını ve toplamayı
+   proje klasöründe yürütür; harita kayıtları `<H>`de kalır. Sorgu adımları da proje kodundaki kanıtı görür
+   (`dosya:satır` proje klasörüne göreli), her derinlik seçilebilir.
    Kurulum onaylanınca hat kendiliğinden başlar: `yh yarim --hepsi` (K-0172). Kişi adım komutu yazmaz, `/yh-sorgula`
    gerekmez; sorgu paketi çıkınca istemi yanıtla, sorular tek onay turunda gelir (`yh sor bekleyen_sorular`), cevaptan
    sonra aynı komut sürer. Hat bitince `/yh-kos` kişisiz maddeleri sürer.

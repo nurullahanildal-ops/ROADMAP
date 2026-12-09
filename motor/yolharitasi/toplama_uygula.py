@@ -557,11 +557,14 @@ def uygula(ayar: Ayar, onay: bool, dugum: str | None = None, dene: bool = False,
         return {"dene": False, "plan": p, "adimlar": [], "durdu": "", "taban": {}}
     if not taban.komutlar(ayar):
         raise YhHata("taban komutu yok (test / lint / tip): tarif'e komut ekle; testsiz uygulama yapılmaz")
-    g = toplama_guvence.guvence(ayar)
+    from .yarim import _kod_ayari
+
+    kod = _kod_ayari(ayar)  # EKO-CKR-18: git işleri kod deposunda; harita yazıları `ayar` ile
+    g = toplama_guvence.guvence(kod)
     damga = str(g.get("damga", ""))
     ham = (toplama._json(toplama.veri_yolu(ayar)) or {}).get("kalemler", [])
     kalemler = {str(k.get("id")): k for k in ham if isinstance(k, dict)}
-    tab = kos_(ayar)
+    tab = kos_(kod)
     kayit = oku(ayar)
     kk: dict[str, Any] = dict(kayit.get("kalemler") or {})
     adimlar: list[dict[str, Any]] = []
@@ -572,14 +575,14 @@ def uygula(ayar: Ayar, onay: bool, dugum: str | None = None, dene: bool = False,
         if s["eylem"] == "dondur":
             a |= {"durum": "donduruldu", "neden": "dokunulmadı, işaretlendi"}
         else:
-            once = _iz(ayar)
-            r = EYLEMLER[(s["tur"], s["eylem"])](ayar, k, damga)
+            once = _iz(kod)
+            r = EYLEMLER[(s["tur"], s["eylem"])](kod, k, damga)
             a |= {"durum": r["durum"], "neden": r["neden"], "geri_yolu": r["geri_yolu"]}
             kirmizi: list[str] = []
             if r["durum"] == "catisma":
                 kirmizi = [r["neden"]]
-            elif r["durum"] == "yapildi" and _iz(ayar) != once:
-                yeni = kos_(ayar)
+            elif r["durum"] == "yapildi" and _iz(kod) != once:
+                yeni = kos_(kod)
                 kirmizi = kirildi(tab, yeni)
                 a["test"] = "kirmizi" if kirmizi else "yesil"
                 if not kirmizi:
@@ -587,7 +590,7 @@ def uygula(ayar: Ayar, onay: bool, dugum: str | None = None, dene: bool = False,
             if kirmizi:
                 hata = r["geri"]() if r.get("geri") else ""
                 a |= {"durum": "geri_alindi", "kirmizi": kirmizi, "neden": "; ".join(kirmizi)[:300]}
-                if hata or _iz(ayar) != once:
+                if hata or _iz(kod) != once:
                     durdu = f"{s['kalem']} geri alınamadı: {hata or 'ağaç adım öncesi hâle dönmedi'}; elle: {r['geri_yolu']}"
                     a["neden"] += f" · {durdu}"
                 a["sorun"] = _sorun(ayar, dugum, a)

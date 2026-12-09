@@ -53,10 +53,12 @@ _DENEME = re.compile(r"deneme|ölçüm|ölçül|kanıt|test|prototip|kuru koşu"
 
 
 def _goreli(ayar: Ayar, yol: Path) -> str:
-    try:
-        return yol.resolve().relative_to(ayar.kok.resolve()).as_posix()
-    except ValueError:
-        return yol.as_posix()
+    for kok in (ayar.kok, ayar.kod_kok):
+        try:
+            return yol.resolve().relative_to(kok.resolve()).as_posix()
+        except ValueError:
+            continue
+    return yol.as_posix()
 
 
 def _madde_kanit(ayar: Ayar, m: Madde) -> str:
@@ -83,7 +85,7 @@ def proje_kararlari(ayar: Ayar, sinir: int = ADR_SAYISI) -> list[dict[str, Any]]
     """Projede bulunan ADR / karar belgeleri (`adr/`, `decisions/`, `kararlar/` klasörü ya da `adr-001.md`): her biri
     {tur: adr, id: göreli yol, metin: ilk başlık, puan}. Harita klasörü, gizli ve bağımlılık klasörleri atlanır; durumu
     superseded / deprecated / rejected olan belge yük taşımaz (MOT-BAS-68)."""
-    kok = ayar.kok.resolve()
+    kok = ayar.kod_kok.resolve()
     harita = ayar.harita.resolve()
     sonuc: list[dict[str, Any]] = []
     for dizin, altlar, adlar in os.walk(kok):
@@ -149,21 +151,21 @@ def gecis_b(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str
     sonuc = []
     for k in kararlar:
         for yol in _YOL.findall(k.cevap):
-            if not (ayar.kok / yol).exists():
+            if not (ayar.kod_kok / yol).exists() and not (ayar.kok / yol).exists():
                 sonuc.append(_b("B", "ORTA", f"{k.id} var olmayan yolu anıyor: {yol}", _karar_kanit(ayar, k)))
     return sonuc
 
 
 def gecis_c(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
     """CLAUDE.md'de anılan yol ya da madde kimliği haritada / diskte yok."""
-    dosya = ayar.kok / "CLAUDE.md"
+    dosya = ayar.kod_kok / "CLAUDE.md"
     if not dosya.is_file():
         return []
     sonuc = []
     kodlar = {m.kod for m in h.maddeler.values()}
     for no, satir in enumerate(dosya.read_text(encoding="utf-8").splitlines(), 1):
         for yol in _YOL.findall(satir):
-            if not any(c in yol for c in "*<>{}") and not (ayar.kok / yol).exists():
+            if not any(c in yol for c in "*<>{}") and not (ayar.kod_kok / yol).exists() and not (ayar.kok / yol).exists():
                 sonuc.append(_b("C", "ORTA", f"CLAUDE.md var olmayan yolu anıyor: {yol}", f"CLAUDE.md:{no}"))
         for kod in _MADDE_KOD.findall(satir):
             if kod not in kodlar:
@@ -384,20 +386,20 @@ def _kod_var(kok: Path) -> bool:
 
 def gecis_j(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
     """Tasarım belgesi §3 ağacında ya da Durum satırında anılan yol diskte yok; Durum 'kod yok' derken kod var."""
-    dosya = ayar.kok / TASARIM
+    dosya = ayar.kod_kok / TASARIM
     if not dosya.is_file():
         return []
     satirlar = dosya.read_text(encoding="utf-8").splitlines()
     sonuc = []
     for no, yol in agac_yollari(satirlar):
-        if not _var_mi(ayar.kok, yol):
+        if not _var_mi(ayar.kod_kok, yol) and not _var_mi(ayar.kok, yol):
             sonuc.append(_b("J", "ORTA", f"TASARIM §3 ağacı var olmayan yolu anıyor: {yol}", f"{TASARIM}:{no}"))
     for no, satir in _durum_satirlari(satirlar):
         for yol in _YOL.findall(satir) + _DIZIN_YOL.findall(satir):
-            if not any(c in yol for c in "*<>{}") and not _var_mi(ayar.kok, yol):
+            if not any(c in yol for c in "*<>{}") and not _var_mi(ayar.kod_kok, yol) and not _var_mi(ayar.kok, yol):
                 sonuc.append(_b("J", "ORTA", f"TASARIM Durum satırı var olmayan yolu anıyor: {yol}", f"{TASARIM}:{no}"))
         e = _KOD_YOK.search(satir)
-        if e and _kod_var(ayar.kok):
+        if e and _kod_var(ayar.kod_kok):
             sonuc.append(_b("J", "ORTA", f"TASARIM Durum satırı '{e.group(0)}' diyor ama kaynak kod var", f"{TASARIM}:{no}"))
     return sonuc
 
@@ -439,7 +441,7 @@ def _aday_motor(ayar: Ayar, yazi: str) -> str | None:
         d = proje.coz(ayar, yazi)
     except YhHata:
         return None
-    if "motor" not in d or Path(d["kok"]).resolve() == ayar.kok.resolve():
+    if "motor" not in d or Path(d["kok"]).resolve() in (ayar.kok.resolve(), ayar.kod_kok.resolve()):
         return None
     return str(d["motor"])
 

@@ -911,11 +911,23 @@ def ayarlar(ayar: Ayar) -> list[dict[str, str]]:
     def yaz_(x: Any) -> str:
         return ", ".join(str(i) for i in x) if isinstance(x, list) else str(x or "")
 
+    kos = ayar.ham.get("kos", {})
+    genel = kos.get("yalniz")
+    tablolar = kos.get("makine")
+    ozel = {a: v for a, v in tablolar.items() if isinstance(v, dict)} if isinstance(tablolar, dict) else {}
+    # Makine tablosundaki `yalniz` genelin yerine geçer (sira.kapsam); tabloda yoksa genel geçerli.
+    dallar = [("Koşunun aldığı dallar" + (" (öteki makineler)" if ozel else ""), yaz_(genel) or "hepsi")]
+    for ad, v in sorted(ozel.items()):
+        deger = yaz_(v.get("yalniz", genel)) or "hepsi"
+        if v.get("bosta_hepsi") is True and deger != "hepsi":
+            deger += " (boş kalınca hepsi)"
+        dallar.append((f"Koşunun aldığı dallar ({ad})", deger))
+
     satirlar = (
         ("Proje", ayar.ad),
         ("Otonomi profili", ayar.profil or "olağan"),
         ("Vekil", "açık" if ayar.vekil else "kapalı"),
-        ("Koşunun aldığı dallar", yaz_(ayar.ham.get("kos", {}).get("yalniz")) or "hepsi"),
+        *dallar,
         ("Git sağlayıcı", yaz_(ayar.ham.get("git", {}).get("saglayici")) or "ayarlı değil"),
         ("Korunan yollar", yaz_(ayar.korunan) or "yok"),
         ("Her zaman sorulur", yaz_(ayar.her_zaman_sor) or "yok"),

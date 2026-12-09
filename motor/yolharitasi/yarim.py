@@ -11,7 +11,7 @@ dokunulmaz.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -24,7 +24,7 @@ from .harita import Harita
 from .hata import YhHata
 from .ice import _karma, _temiz, kategori_bul
 from .islem import GECERSIZ_AD, kategori_not_adi, kullanilmis_kimlikler
-from .katman import DIL_UZANTI, MANIFESTLER, _dosyalar, profil
+from .katman import DIL_UZANTI, MANIFESTLER, _dosyalar, onbellek_dizini, profil
 from .metin import sade
 
 KOK = "."
@@ -173,9 +173,17 @@ class Taslak:
 # --- dallar ---
 
 
+def _kod_ayari(ayar: Ayar) -> Ayar:
+    """Profil kod kökünden okunur; önbelleği harita kökünde kalır, kod deposuna yh dosyası girmez (EKO-CKR-16)."""
+    if ayar.kod_kok == ayar.kok:
+        return ayar
+    onbellek = {**ayar.ham.get("onbellek", {}), "yer": str(onbellek_dizini(ayar))}
+    return replace(ayar, kok=ayar.kod_kok, ham={**ayar.ham, "onbellek": onbellek})
+
+
 def _harita_goreli(ayar: Ayar) -> str:
     try:
-        return ayar.harita.resolve().relative_to(ayar.kok.resolve()).as_posix()
+        return ayar.harita.resolve().relative_to(ayar.kod_kok.resolve()).as_posix()
     except ValueError:
         return ""
 
@@ -193,7 +201,7 @@ def kaldigimiz_yer(ayar: Ayar) -> Yaprak | None:
     yer"), commit'lenmemiş dosya yığınından değil. Başlık ilk madde, kaynak `dosya:satır`; defter bütün yazılmaz."""
     from .bak import KALDIK_RE, defter_bolumu
 
-    b = defter_bolumu(ayar.kok, KALDIK_RE)
+    b = defter_bolumu(ayar.kod_kok, KALDIK_RE)
     if b is None:
         return None
     dosya = b.kaynak.rsplit(":", 1)[0]
@@ -207,7 +215,7 @@ def kaldigimiz_yer(ayar: Ayar) -> Yaprak | None:
 
 
 def kod_dosyalari(ayar: Ayar) -> list[str]:
-    kok = ayar.kok
+    kok = ayar.kod_kok
     sonuc = []
     for p in _dosyalar(kok):
         g = p.relative_to(kok).as_posix()
@@ -218,7 +226,7 @@ def kod_dosyalari(ayar: Ayar) -> list[str]:
 
 def _manifest_dizinleri(ayar: Ayar) -> dict[str, str]:
     """Kök dışındaki manifest klasörü → manifest adı (ilk bulunan)."""
-    kok = ayar.kok
+    kok = ayar.kod_kok
     sonuc: dict[str, str] = {}
     for ad in MANIFESTLER:
         for p in sorted([*kok.glob(f"*/{ad}"), *kok.glob(f"*/*/{ad}")]):
@@ -362,7 +370,7 @@ def _biten(ayar: Ayar, yol: str, alt: tuple[str, ...] = ()) -> Yaprak | None:
     başka dallar (bölünmüş büyük dal, MOT-BAS-16), geçmişleri sayılmaz."""
     spec = ":(glob)*" if yol == KOK else yol
     haric = [f":(exclude){a}" for a in alt]
-    cikti = _git(ayar.kok, "log", "--format=%h%x09%cs%x09%s", "--", spec, *haric) or ""
+    cikti = _git(ayar.kod_kok, "log", "--format=%h%x09%cs%x09%s", "--", spec, *haric) or ""
     satirlar = [s.split("\t") for s in cikti.splitlines() if s.count("\t") >= 2]
     if not satirlar:
         return None
@@ -372,20 +380,20 @@ def _biten(ayar: Ayar, yol: str, alt: tuple[str, ...] = ()) -> Yaprak | None:
 
 
 def _gecerli_dal(ayar: Ayar) -> str:
-    return (_git(ayar.kok, "rev-parse", "--abbrev-ref", "HEAD") or "").strip()
+    return (_git(ayar.kod_kok, "rev-parse", "--abbrev-ref", "HEAD") or "").strip()
 
 
 def acik_git_dallari(ayar: Ayar) -> list[tuple[str, int, list[str]]]:
     """Geçerli dala göre önde commit'i olan yerel dallar: (ad, önde commit, değişen dosyalar)."""
     simdi = _gecerli_dal(ayar)
     sonuc = []
-    for ad in (_git(ayar.kok, "branch", "--format=%(refname:short)") or "").split():
+    for ad in (_git(ayar.kod_kok, "branch", "--format=%(refname:short)") or "").split():
         if not ad or ad == simdi:
             continue
-        sayi = (_git(ayar.kok, "rev-list", "--count", f"HEAD..{ad}") or "0").strip()
+        sayi = (_git(ayar.kod_kok, "rev-list", "--count", f"HEAD..{ad}") or "0").strip()
         if not sayi.isdigit() or int(sayi) == 0:
             continue
-        dosya = [g for g in (_git(ayar.kok, "diff", "--name-only", f"HEAD...{ad}") or "").splitlines() if g.strip()]
+        dosya = [g for g in (_git(ayar.kod_kok, "diff", "--name-only", f"HEAD...{ad}") or "").splitlines() if g.strip()]
         sonuc.append((ad, int(sayi), dosya))
     return sonuc
 
@@ -405,7 +413,7 @@ def _liste(dosyalar: list[str], sinir: int = 8) -> str:
 def todolar(ayar: Ayar, g: str) -> list[tuple[int, str, str]]:
     """(satır, tür, metin): yalnız yorumdaki TODO / FIXME / XXX / HACK / shortcut:."""
     try:
-        metin = (ayar.kok / g).read_text(encoding="utf-8", errors="replace")
+        metin = (ayar.kod_kok / g).read_text(encoding="utf-8", errors="replace")
     except OSError:
         return []
     sonuc = []
@@ -456,7 +464,7 @@ def koddan_kararlar(ayar: Ayar) -> list[VerilmisKarar]:
     """Koddan okunan kararlar: dil (dosya sayısı), altyapı (manifest bağımlılığı), test komutları, lisans."""
     from .hat import lisans_bul
 
-    p = profil(ayar)
+    p = profil(_kod_ayari(ayar))
     sonuc: list[VerilmisKarar] = []
     diller: dict[str, int] = p.get("diller", {})
     toplam = sum(diller.values())
@@ -473,7 +481,7 @@ def koddan_kararlar(ayar: Ayar) -> list[VerilmisKarar]:
             bulunan.append(x)
             kaynak.append(yer)
     for dosya, ad in ALTYAPI_DOSYA.items():
-        if (ayar.kok / dosya).is_file() and ad not in bulunan:
+        if (ayar.kod_kok / dosya).is_file() and ad not in bulunan:
             bulunan.append(ad)
             kaynak.append(dosya)
     if bulunan:
@@ -484,7 +492,7 @@ def koddan_kararlar(ayar: Ayar) -> list[VerilmisKarar]:
     if secili:
         cevap = " · ".join(f"{a}: `{k}`" for a, k in secili.items())
         sonuc.append(VerilmisKarar("test", _soru(ayar, "test"), cevap, "manifest / tests klasörü (profil)"))
-    dosya, spdx = lisans_bul(ayar.kok)
+    dosya, spdx = lisans_bul(ayar.kod_kok)
     lisans = str(p.get("lisans", "")) or spdx
     if lisans or dosya:
         sonuc.append(VerilmisKarar("lisans", _soru(ayar, "lisans"), lisans or "lisans dosyası var", dosya or "manifest"))
@@ -506,11 +514,11 @@ def taslak(ayar: Ayar) -> Taslak:
     for g in dosyalar:
         dagilim.setdefault(dal_yolu(g, yollar), []).append(g)
     degisen: dict[str, list[str]] = {}
-    for g in commitlenmemis(ayar.kok):
+    for g in commitlenmemis(ayar.kod_kok):
         if _proje_dosyasi(ayar, g):
             degisen.setdefault(dal_yolu(g, yollar), []).append(g)
     gitdal = [(ad, sayi, dosya, _cogunluk(dosya, yollar)) for ad, sayi, dosya in acik_git_dallari(ayar)]
-    kok_man = next((m for m in MANIFESTLER if (ayar.kok / m).is_file()), "")
+    kok_man = next((m for m in MANIFESTLER if (ayar.kod_kok / m).is_file()), "")
     kaldik = kaldigimiz_yer(ayar)
     sirali = [y for y in yollar if dagilim.get(y) or y in man]
     if dagilim.get(KOK) or kok_man or degisen.get(KOK) or any(x[3] == KOK for x in gitdal) or kaldik or not sirali:

@@ -15,7 +15,8 @@ from .hata import YhHata
 
 AYAR_ADI = ".yolharitasi.toml"
 KISI_AYAR_ADI = "kisi.toml"  # kişi düzeyi: `~/.yolharitasi/kisi.toml` (F-0084)
-SABLON_KOKU = Path(__file__).resolve().parent.parent.parent / "sablonlar"
+DEPO_KOKU = Path(__file__).resolve().parent.parent.parent
+SABLON_KOKU = DEPO_KOKU / "sablonlar"
 
 # Model ve efor kademeleri (K-0175): ayar yoksa bunlar geçer. Sıra ucuzdan pahalıya; tekrar denemede bir sonrakine çıkılır.
 VARSAYILAN_KADEMELER: tuple[str, ...] = ("sonnet-low", "sonnet-medium", "opus-high", "opus-xhigh")
@@ -184,6 +185,31 @@ def kok_bul(baslangic: Path) -> Path:
     raise YhHata(f"{AYAR_ADI} bulunamadı ({baslangic} ve üstleri). Önce `yh init`.")
 
 
+def kimlik_coz(kok: Path) -> Path:
+    """EKO-CKR-15: `kok` ayarı hafif kimlikse (`[baglanti] harita`) yh deposundaki harita kökü, değilse `kok`.
+
+    Kimlik başka depodan gelir: yol yalnız yh deposunun içini gösterebilir, hedef tam ayar olmalı (zincir yok).
+    """
+    yol = kok / AYAR_ADI
+    if not yol.is_file():
+        return kok
+    with yol.open("rb") as f:
+        baglanti = tomllib.load(f).get("baglanti")
+    if not isinstance(baglanti, dict) or "harita" not in baglanti:
+        return kok
+    goreli = str(baglanti["harita"]).strip()
+    depo = DEPO_KOKU.resolve()
+    hedef = (depo / goreli).resolve()
+    if not goreli or hedef == depo or not hedef.is_relative_to(depo):
+        raise YhHata(f"{yol}: [baglanti] harita yh deposunun içinde göreli bir klasör olmalı: {goreli!r}")
+    if not (hedef / AYAR_ADI).is_file():
+        raise YhHata(f"{yol}: bağlı harita yok: {hedef} ({AYAR_ADI} bulunamadı). Haritayı `--kok <klasör>` ile ver.")
+    with (hedef / AYAR_ADI).open("rb") as f:
+        if "baglanti" in tomllib.load(f):
+            raise YhHata(f"{yol}: bağlı harita da hafif kimlik: {hedef}")
+    return hedef
+
+
 def sablon_oku(ad: str) -> dict[str, Any]:
     yol = SABLON_KOKU / ad / "sablon.toml"
     if not yol.is_file():
@@ -235,7 +261,8 @@ def _salt_okuma(kok: Path, agac: Path | None = None) -> bool:
     if not os.environ.get("YH_KOK"):
         return False
     try:
-        return kok_bul(Path.cwd()) not in (kok, agac)
+        burasi = kok_bul(Path.cwd())
+        return burasi not in (kok, agac) and kimlik_coz(burasi) != kok
     except YhHata:
         return True
 
@@ -327,6 +354,7 @@ def yukle(kok: Path | None = None) -> Ayar:
     kok = kok.resolve()
     ana = ana_kok_bul(kok)  # MOT-KOS-70b: yuvada kasa ana kökten, kod iş ağacından
     agac, kok = (kok, ana) if ana else (None, kok)
+    kok = kimlik_coz(kok)  # EKO-CKR-15: proje klasöründen çalışan komut bağlı haritayı bulur
     yol = kok / AYAR_ADI
     if not yol.is_file():
         raise YhHata(f"{AYAR_ADI} yok: {kok}")

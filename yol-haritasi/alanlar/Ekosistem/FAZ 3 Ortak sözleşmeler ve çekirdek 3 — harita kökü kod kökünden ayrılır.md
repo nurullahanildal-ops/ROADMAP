@@ -15,7 +15,7 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - oncelik:: P3
   - kanit:: dosya: yol-haritasi/eko/projeler.toml · 11 kayıt K-0659 görünen adlarıyla, sema.dogrula 0 hata · test 98/98
   - bulunan:: 1/1
-- [?] **12b** Motor projeleri kaydı [id:: eko-ckr-12b] [dependsOn:: eko-ckr-12a] ^eko-ckr-12b
+- [x] **12b** Motor projeleri kaydı [id:: eko-ckr-12b] [dependsOn:: eko-ckr-12a] ^eko-ckr-12b
   - ust:: eko-ckr-12
   - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
   - sade:: Varez ve motor depoları kayda alınır; başka depoya yazım kişi onayıyla
@@ -29,6 +29,9 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - secenek:: Bekle: önce onay işini ben yapayım
   - secenek:: Hayır: Varez ve motor depoları kayda alınır; başka depoy… yapılmasın
   - oneri:: Evet, yap: Varez ve motor depoları kayda alınır; başka depoya yazım ki…
+  - karar:: K-0743
+  - onay:: kişi 2026-12-09: Evet, yap: Varez ve motor depoları kayda alınır; başka depoya yazım ki… (panelden, 2026-12-09) (K-0743)
+  - kanit:: test 101/101 tests/test_eko_motor_kaydi_12b.py + test_eko_katalog/grafik/sema/sirket, test_proje, test_kur, test_bekci · ruff/mypy temiz · 9 motor ust=Varez Şirket, grafik 0 hata, Varez sahiptir 9 motor · dosya: yol-haritasi/eko/projeler.toml · dosya: yol-haritasi/eko/grafik.json · dosya: tests/test_eko_motor_kaydi_12b.py
 - [x] **13** alt:: alanı bilinen alanlara girsin [id:: eko-ckr-13] ^eko-ckr-13
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/bicim.py,tests/test_eko_sirket.py
@@ -45,13 +48,15 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - karar:: K-0691
   - kanit:: test 93/93 tests/test_eko_katalog.py ve ilgili eko testleri · ruff/mypy temiz · dosya: motor/yolharitasi/eko/katalog.py · dosya: tests/test_eko_katalog.py
   - oncelik:: P3
-- [ ] **15** Hafif kimlikten harita köküne yönlenme [id:: eko-ckr-15] ^eko-ckr-15
+- [x] **15** Hafif kimlikten harita köküne yönlenme [id:: eko-ckr-15] ^eko-ckr-15
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/ayar.py,tests/test_uzak_harita.py
   - sade:: proje klasöründen çalıştırılan komut hafif kimliği okuyup doğru haritayı kendisi bulsun
   - bulundu:: eko-ckr-7b
   - oncelik:: P3
-- [ ] **16** Yarım hat ayrı kod kökünde çalışır [id:: eko-ckr-16] ^eko-ckr-16
+  - kanit:: test 862/862 (12 atlandı) tests/test_uzak_harita.py + bağlı takım · ruff/mypy temiz · dosya: motor/yolharitasi/ayar.py · dosya: tests/test_uzak_harita.py
+  - bulunan:: 1/1
+- [x] **16** Yarım hat ayrı kod kökünde çalışır [id:: eko-ckr-16] ^eko-ckr-16
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/yarim.py,motor/yolharitasi/yarim_hepsi.py,skills/yh-kur/SKILL.md,tests/test_uzak_harita.py
   - sade:: haritası ayrı depoda duran yarım projede de devralma hattı kodu görsün
@@ -59,3 +64,30 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - bulundu:: eko-ckr-7b
   - karar:: K-0701
   - oncelik:: P3
+  - kanit:: test 1134/1134 (4 atlandı) tests/test_uzak_harita.py + bağlı takım · ruff/mypy temiz · dosya: motor/yolharitasi/yarim.py · dosya: motor/yolharitasi/yarim_hepsi.py · dosya: skills/yh-kur/SKILL.md · dosya: tests/test_uzak_harita.py
+  - bulunan:: 1/1
+- [x] **17** yh-kur skill'i hafif kimlik yönlenmesini anlatır [id:: eko-ckr-17] ^eko-ckr-17
+  - efor:: sonnet-medium
+  - dosyalar:: skills/yh-kur/SKILL.md,tests/test_eklenti.py
+  - sade:: kurulum rehberi artık proje klasöründen bayraksız komut verilebildiğini söylesin
+  - bulundu:: eko-ckr-15
+  - karar:: K-0741
+  - oncelik:: P3
+  - kanit:: test 271/271 tests/test_eklenti.py + bağlı takım · ruff/mypy temiz · dosya: skills/yh-kur/SKILL.md · dosya: tests/test_eklenti.py
+- [x] **18** Yarım hattın kalan adımları ayrı kod kökünde çalışır [id:: eko-ckr-18] ^eko-ckr-18
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/amac.py,motor/yolharitasi/bitis.py,motor/yolharitasi/cli.py,motor/yolharitasi/taban.py,motor/yolharitasi/toplama_uygula.py,motor/yolharitasi/mimari.py,motor/yolharitasi/yapi.py,motor/yolharitasi/guvenlik.py,motor/yolharitasi/bosluk.py,motor/yolharitasi/sorgu_yarim.py,skills/yh-kur/SKILL.md,tests/test_uzak_harita.py
+  - sade:: haritası ayrı depodaki projede amaç, taban ve denetim adımları da projenin koduna baksın
+  - bulundu:: eko-ckr-16
+  - karar:: K-0745
+  - oncelik:: P3
+  - kanit:: test 1695/1695 (6 atlandı) .yolharitasi/testler/eko-ckr-18.txt · ruff/mypy temiz · dosya: motor/yolharitasi/bitis.py · dosya: motor/yolharitasi/bosluk.py · dosya: motor/yolharitasi/cli.py · dosya: motor/yolharitasi/guvenlik.py · dosya: motor/yolharitasi/mimari.py · dosya: motor/yolharitasi/sorgu_yarim.py · dosya: motor/yolharitasi/taban.py · dosya: motor/yolharitasi/toplama_uygula.py · dosya: motor/yolharitasi/yapi.py · dosya: skills/yh-kur/SKILL.md · dosya: tests/test_uzak_harita.py
+  - bulunan:: 1/1
+- [x] **19** Sorgu adımları ayrı kod kökündeki kanıtı görür [id:: eko-ckr-19] ^eko-ckr-19
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/sorgu.py,motor/yolharitasi/sorgu_paket.py,motor/yolharitasi/sorgu_tara.py,motor/yolharitasi/sorgu_taze.py,motor/yolharitasi/sorgu_kayma.py,skills/yh-kur/SKILL.md,tests/test_uzak_harita.py
+  - sade:: haritası ayrı depodaki projede sorgu adımları proje kodundaki kanıtı düşürmesin
+  - bulundu:: eko-ckr-18
+  - karar:: K-0747
+  - oncelik:: P3
+  - kanit:: test 477/477 .yolharitasi/testler/eko-ckr-19.txt · ruff/mypy temiz · dosya: motor/yolharitasi/sorgu_paket.py · dosya: motor/yolharitasi/sorgu_tara.py · dosya: skills/yh-kur/SKILL.md · dosya: tests/test_uzak_harita.py

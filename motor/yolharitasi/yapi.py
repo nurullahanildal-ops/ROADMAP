@@ -129,8 +129,9 @@ def cekirdek_karsilastir(ayar: Ayar, klasorler: set[str], kod_dallari: list[str]
 
 
 def denetle(ayar: Ayar) -> Denetim:
-    from .yarim import KOK, _proje_dosyasi, dal_yollari, kod_dosyalari
+    from .yarim import KOK, _kod_ayari, _proje_dosyasi, dal_yollari, kod_dosyalari
 
+    ayar = _kod_ayari(ayar)  # EKO-CKR-18: dosya yapısı kod kökünde okunur
     kod = kod_dosyalari(ayar)
     dallar, _ = dal_yollari(ayar, kod)
     kod_dallari = sorted({d.split("/")[0] for d in dallar if d != KOK})
@@ -376,5 +377,5 @@ def calistir(ayar: Ayar, uygula_: bool, dugum: str | None, alan: str | None) -> 
     # MOT-BAS-72d (F-0039): yarım projede arayüz dosyası varsa yapay görünüm derecesi; düzeltme `yh hat kararlar iz` + onay
     from . import arayuz_iz
 
-    satir = arayuz_iz.hat_satiri(ayar.kok)
+    satir = arayuz_iz.hat_satiri(ayar.kod_kok)
     return f"{cikti.rstrip()}\n{satir}" if satir else cikti

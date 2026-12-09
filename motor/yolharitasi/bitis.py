@@ -181,10 +181,11 @@ def _liste(ogeler: list[str], yok: str = "bulunamadı") -> str:
 def rapor(ayar: Ayar) -> list[str]:
     """Devralma raporu satırları (MOT-DVR-10a): envanter, özellik sınıfları, işletim riski, bilinmeyenler. Salt okuma."""
     from . import amac, backend, katman
+    from .yarim import _kod_ayari
 
     d = backend.denetle(ayar)
-    s = amac.cikar(ayar.kok, ayar)
-    diller = list(katman.profil(ayar)["diller"])[:3]
+    s = amac.cikar(ayar.kod_kok, ayar)
+    diller = list(katman.profil(_kod_ayari(ayar))["diller"])[:3]
     sinif = amac.sinif_sayilari(s)
     risk = [x.baslik.removeprefix("İşletim riski: ") for x in d.bulgular if x.konu == "isletim"]
     if not risk:
