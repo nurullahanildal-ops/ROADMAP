@@ -58,6 +58,8 @@ makineler = ["laptop"]  # kişi kararı 2026-12-04: uzak yuva açık (K-0274 "so
 # Kişi isteği 2026-12-05: gece koşusu yalnız Ekosistem (FAZ 0–9) maddelerini alır; araya başka madde girmez.
 # Ekosistem bitince bu satır silinir, koşu yeniden bütün projeyi sürer.
 yalniz = ["EKO"]
+# Kişi isteği 2026-12-09: "gereksiz tam test koşma"; madde kendi testleriyle kapanır, ara tam takım kapalı.
+tam_takim_her = 0
 # Bağlam penceresi: kesin değer için baglam_token; yoksa model adına göre tahmin (yüzde "tahmin" diye işaretlenir).
 # baglam_token = 1000000
 
