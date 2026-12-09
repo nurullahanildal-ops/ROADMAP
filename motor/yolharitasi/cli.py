@@ -127,7 +127,9 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("ice", help="içe aktarma: [[ice]] kaynaklarındaki eksik birimleri maddeye çevir")
     k.add_argument("--kuru", action="store_true", help="yalnız say, yazma")
     k = alt.add_parser("kapsam", help="kaynakta olup maddesi olmayan birimler (boş olmalı)")
-    alt.add_parser("gizlilik", help="yayın paketinde kişisel bilgi denetimi: e-posta, ev yolu, ad (YAY-HER-1d)")
+    k = alt.add_parser("gizlilik", help="yayın paketinde kişisel bilgi denetimi: e-posta, ev yolu, ad (YAY-HER-1d)")
+    k.add_argument("--liste", action="store_true",
+                   help="yalnız öteki proje adı listesi bu makinede var mı (adları yazmaz); yoksa çıkış 1")
     k = alt.add_parser("goc", help="biçim göçü: eski biçimli .yolharitasi.toml motorun biçimine (§14)")
     k.add_argument("--uygula", action="store_true", help="yaz (yoksa yalnız söyler)")
     k = alt.add_parser(
@@ -1825,6 +1827,14 @@ def _goc(a: argparse.Namespace) -> int:
 def _gizlilik(a: argparse.Namespace) -> int:
     from . import gizlilik
 
+    if getattr(a, "liste", False):  # bekçi boş listeyle "geçti" saymasın: eksik yapılandırma ayrı denetlenir
+        d = gizlilik.liste_durumu(Path(a.kok or ".").resolve())
+        if d["eksik"]:
+            print("gizlilik listesi: YOK — öteki proje adı bekçisi bu makinede denetim yapmaz"
+                  " (~/.yolharitasi/gizlilik.txt, satır başına bir ad)")
+            return 1
+        print(f"gizlilik listesi: {d['ad']} ad · {', '.join(map(str, d['dosyalar'])) or 'yer imleri'}")
+        return 0
     bulgular = gizlilik.denetle(Path(a.kok or "."))
     for g in bulgular[:60]:
         print(f"- {g.metin()}")

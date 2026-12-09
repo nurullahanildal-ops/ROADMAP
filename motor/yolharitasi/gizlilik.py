@@ -29,6 +29,7 @@ import shutil
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TypedDict
 
 PAKET: tuple[str, ...] = (
     ".claude-plugin/",
@@ -227,6 +228,42 @@ def oteki_adlar(kok: Path, kendi: tuple[str, ...] = ()) -> set[str]:
     """MOT-BAS-156: kasaya sızmaması gereken öteki proje adları. Geçici yer imleri sayılmaz; `kendi` (projenin adı,
     kasa klasörü: her projede aynı olabilir) düşülür."""
     return proje_adlari(kok, gecici_dahil=False) - {x.lower() for x in kendi}
+
+
+class ListeDurumu(TypedDict):
+    dosyalar: list[str]
+    ad: int
+    eksik: bool
+
+
+def liste_durumu(kok: Path) -> ListeDurumu:
+    """Öteki proje adı listesi bu makinede var mı (bekçi boş listeyle "geçti" saymasın). `dosyalar`: bulunan elle liste
+    dosyaları; `ad`: sayılan ad sayısı (adların kendisi dönmez); `eksik`: hiç ad yoksa."""
+    dosyalar = [str(d / "gizlilik.txt") for d in _ev_dizinleri() if (d / "gizlilik.txt").is_file()]
+    ad = len(proje_adlari(kok, gecici_dahil=False))
+    return {"dosyalar": dosyalar, "ad": ad, "eksik": ad == 0}
+
+
+def ad_ihlalleri(kok: Path, dosyalar: list[Path], adlar: set[str]) -> list[str]:
+    """Bekçi taraması: ad dosya yolunda ya da içerikte (küçük harf, alt dize) geçiyor mu. Dönen satırda ad yazılmaz:
+    yoldaki ad maskelenir, ad sıra numarasıyla (`ad #n`, sıralı listede) anılır; günlüğe ad düşmez."""
+    sirali = sorted({a.lower() for a in adlar if a})
+    sonuc: list[str] = []
+    for p in dosyalar:
+        rel = p.relative_to(kok).as_posix()
+        try:
+            metin = p.read_text(encoding="utf-8", errors="replace").lower()
+        except (FileNotFoundError, IsADirectoryError):
+            continue
+        gor = rel
+        for ad in sirali:
+            gor = re.sub(re.escape(ad), MASKE, gor, flags=re.I)
+        for i, ad in enumerate(sirali, 1):
+            if ad in rel.lower():
+                sonuc.append(f"yol: {gor} (ad #{i})")
+            if ad in metin:
+                sonuc.append(f"içerik: {gor} (ad #{i})")
+    return sonuc
 
 
 def _ad_deseni(adlar: set[str]) -> re.Pattern[str] | None:
