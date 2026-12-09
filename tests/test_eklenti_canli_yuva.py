@@ -134,6 +134,8 @@ class CanliYuvaTest(unittest.TestCase):
         for h in ciz(d, SIMDI + 700):  # eklentinin anlık değeri "iyi", çizim anında 12 dk sessiz
             self.assertIn("Takılmış olabilir", h)
             self.assertIn("12 dk sessiz · süreç yaşıyor", h)
+            self.assertTrue('data-eylem="denetle" data-kapsam="bu"' in h or 'data-komut="denetle"' in h,
+                            "takılma uyarısında Kontrol et düğmesi (bant: opk, kenar: pr)")
         for h in ciz(durum(kayit(yuva(1)), olu=(101,))):
             self.assertIn("süreç yaşamıyor", h)
 

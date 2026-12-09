@@ -93,6 +93,16 @@ class GorunumTesti(unittest.TestCase):
         self.assertNotIn('data-eylem="baslat" data-kapsam="ana"', h)
         self.assertIn('data-eylem="dur" data-kapsam="hepsi"', h)
 
+    def test_sessiz_ajanda_kontrol_et(self) -> None:
+        sessiz = ajan("MOT-A-1", durum="sessiz", sessiz_sn=900)
+        h = self.ciz(model(makine("ana", True, durum="sorun", ajanlar=[sessiz, ajan("MOT-A-2")]), durum="sorun"))
+        self.assertIn('data-eylem="denetle" data-kapsam="ana" data-gordugu="sorun"', h)
+        self.assertIn('data-eylem="denetle" data-kapsam="hepsi"', h)
+        self.assertIn("15 dk araç / olay yok: durmuş, takılmış ya da uzun iş sürüyor olabilir", h)
+        self.assertEqual(h.count('data-eylem="denetle" data-kapsam="ana"'), 2, "ajan kartında ve makine kartında")
+        h = self.ciz(model(makine("ana", True, ajanlar=[ajan("MOT-A-1")])))
+        self.assertNotIn('data-eylem="denetle"', h, "sorun yokken düğme yok")
+
     def test_duraklatilan_makine_devam(self) -> None:
         h = self.ciz(model(makine("ana", True, durum="duraklatildi", surucu={"var": False}, duraklatilan=["MOT-A-1"]), durum="duraklatildi"))
         self.assertIn('data-eylem="devam" data-kapsam="ana"', h)
@@ -146,6 +156,8 @@ class EklentiModulTesti(unittest.TestCase):
         self.assertEqual(self.js("o.opKontrolKomutu('K',{eylem:'dur',kapsam:'laptop',gordugu:'calisiyor'})")[-7:],
                          ["kontrol", "dur", "--kapsam", "laptop", "--gordugu", "calisiyor", "--json"])
         self.assertIsNone(self.js("o.opKontrolKomutu('K',{eylem:'rm',kapsam:'hepsi'})"))
+        self.assertEqual(self.js("o.opKontrolKomutu('K',{eylem:'denetle',kapsam:'bu'})")[-5:], ["kontrol", "denetle", "--kapsam", "bu", "--json"])
+        self.assertIsNone(self.js("o.opOnay({eylem:'denetle',kapsam:'hepsi'})"), "Kontrol et onay sormaz")
         self.assertIsNone(self.js("o.opKontrolKomutu('K',{eylem:'dur',kapsam:'x; del'})"))
         self.assertNotIn("--gordugu", self.js("o.opKontrolKomutu('K',{eylem:'dur',kapsam:'hepsi',gordugu:'<x>'})"))
 

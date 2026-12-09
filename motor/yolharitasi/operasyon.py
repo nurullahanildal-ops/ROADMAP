@@ -8,6 +8,7 @@ Yeni kayıt, kuyruk ya da sürücü açılmaz; var olan kayıtlar okunur:
 - kuyruk: harita (sıra, kapı, soru, engel) + bu makinenin olayları.
 
 Kontrol (`kontrol`): yalnız var olan işlemler: `kos devret --kip gece`, `kos dur --kisi`, `yh duraklat` / `yh devam`;
+`denetle` ("Kontrol et": sessiz ajan durmuş mu / takılmış mı, `ajan_denetle`);
 eşe `ekip_uzak` istek ref'leri (başlat: `refs/yh/istek/`, dur / duraklat / devam: `refs/yh/kontrol/`). Aynı anda tek
 kontrol (`op_kontrol.kilit`); kişinin gördüğü durum eskidiyse (`gordugu`) işlem yapılmaz.
 """
@@ -36,8 +37,8 @@ KUYRUK_SAYI = 12
 KONTROL_KILIT = "op_kontrol.kilit"
 GIDEN = "op_giden.json"  # eşe gönderilen kontrol istekleri (panel "gönderildi, bekleniyor" yazar)
 KONTROL_SON = "ekip_kontrol_son.json"  # bu makinenin uyguladığı son uzak kontrol (nabızla eşe gider)
-EYLEMLER = ("baslat", "dur", "duraklat", "devam")
-UZAK_EYLEMLER = ("dur", "duraklat", "devam")  # eşe `refs/yh/kontrol/` ile gider; başlat var olan istek ref'iyle
+EYLEMLER = ("baslat", "dur", "duraklat", "devam", "denetle")
+UZAK_EYLEMLER = ("dur", "duraklat", "devam", "denetle")  # eşe `refs/yh/kontrol/` ile gider; başlat var olan istek ref'iyle
 
 # Ajanın yürüttüğü aracın test mi, denetim mi olduğu (komut metninden). Eklentinin TEST_DESEN'iyle aynı kapsam.
 TEST_RE = re.compile(r"unittest|pytest|\btests?[/\\._ ]|\btest_\w+|node --test|npm (?:run )?test", re.IGNORECASE)
@@ -165,7 +166,7 @@ def _ajan(y: dict[str, Any], s: dict[str, Any] | None, simdi: float, yasiyor: Ca
         "hesap": str(y.get("hesap") or ""), "yer": str(y.get("yer") or ""), "makine": str(y.get("makine") or ""),
         "baslangic": baslangic, "adim": int(y.get("adim") or 0), "arac": arac, "ayrinti": _kisa(ayrinti),
         "arac_zaman": arac_zaman, "arac_bitti": arac_bitti, "durum": durum,
-        "sessiz_sn": int(simdi - son) if son else 0, "pid_yasiyor": pid_var,
+        "sessiz_sn": int(simdi - son) if son else 0, "pid": pid, "pid_yasiyor": pid_var,
         "asama": {"ad": str(asama.get("ad") or ""), "metin": str(asama.get("metin") or "")} if asama else None,
         "test": test_durumu(arac, ayrinti, arac_zaman, arac_bitti, simdi),
         "cikti": cikti_satirlari(y.get("cikti") or (s or {}).get("cikti")),
@@ -190,6 +191,7 @@ _OLAY: dict[str, tuple[str, str]] = {
     "sorun": ("hata", "sorun kaydedildi"), "ekip_uzak_istek": ("kontrol", "uzaktan başlatma isteği"),
     "ekip_kontrol": ("kontrol", "uzaktan kontrol uygulandı"), "op_kontrol": ("kontrol", "panelden kontrol"),
     "ekip_es_degisti": ("makine", "eş makine"), "kos_teshis": ("hata", "takılma teşhis edildi"),
+    "op_denetle": ("kontrol", "Kontrol et"),
 }
 
 
@@ -215,6 +217,12 @@ def olay_satiri(o: dict[str, Any], makine: str) -> dict[str, Any] | None:
         ek = _kisa(f"{o.get('eylem', '')} {o.get('kapsam', '')}: {o.get('sonuc', '')}", 140)
     elif ad == "ekip_es_degisti":
         metin = f"eş makine {o.get('makine', '?')} {'bağlandı' if o.get('acik') else 'bağlantısı kesildi'}"
+    elif ad == "op_denetle":
+        karar = str(o.get("karar") or "")
+        metin = {"takildi": "takılmıştı, işçi kapatıldı", "durmus": "durmuştu, yuva boşaltıldı"}.get(
+            karar, f"kontrol edildi: {karar}")
+        tur = "hata" if karar in ("takildi", "durmus") else "kontrol"
+        ek = _kisa(o.get("neden"), 140)
     elif ad == "kos_deneme" and o.get("sonuc") not in (None, "kapanmadi"):
         return None
     kod = str(o.get("madde") or o.get("id") or "")  # kimlik küçük harf; model haritadan gerçek koda çevirir
@@ -668,9 +676,16 @@ def model(ayar: Ayar, saat: Callable[[], float] = time.time, yasiyor: Callable[[
 # --- kontrol --------------------------------------------------------------------------------------------------------
 
 
-def _yerel_uygula(ayar: Ayar, eylem: str, y: dict[str, Any], baslat: Callable[[Ayar], str] | None = None) -> tuple[bool, str]:
+Denetci = Callable[[Ayar, dict[str, Any]], list[dict[str, str]]]
+
+
+def _yerel_uygula(ayar: Ayar, eylem: str, y: dict[str, Any], baslat: Callable[[Ayar], str] | None = None,
+                  denetle: Denetci | None = None) -> tuple[bool, str]:
     """Bu makinede var olan işlemle uygular. Durum uymuyorsa hiçbir şey yazılmaz."""
-    from . import duraklat, kos
+    from . import ajan_denetle, duraklat, kos
+
+    if eylem == "denetle":  # durumdan bağımsız: her zaman bakılır, aksiyon bulguya göre
+        return True, ajan_denetle.ozet((denetle or ajan_denetle.denetle)(ayar, y))
 
     bas = baslat or (lambda a: kos.devret(a, azami=10000, kip="gece"))
     calisan = [a["kod"] for a in y["ajanlar"] if not a.get("makine") and a.get("durum") != "duraklatiliyor"]
@@ -729,6 +744,8 @@ def _es_uygula(ayar: Ayar, e: dict[str, Any], eylem: str, gonder: Callable[[Path
             return False, "duraklatılacak çalışan iş yok"
         if eylem == "devam" and not e.get("duraklatilan"):
             return False, "duraklatılmış iş yok"
+        if eylem == "denetle" and not (e.get("surucu") or {}).get("var"):
+            return False, "eşte koşu çalışmıyor; denetlenecek ajan yok"
         ok, metin = (gonder or ekip_uzak.kontrol_gonder)(ayar.kok, e["makine"], eylem)
     if ok:
         _giden_yaz(ayar, e["makine"], eylem, saat)
@@ -738,10 +755,11 @@ def _es_uygula(ayar: Ayar, e: dict[str, Any], eylem: str, gonder: Callable[[Path
 def kontrol(
     ayar: Ayar, eylem: str, kapsam: str, gordugu: str = "", saat: Callable[[], float] = time.time,
     yasiyor: Callable[[int], bool] | None = None, baslat: Callable[[Ayar], str] | None = None,
-    gonder: Callable[[Path, str, str], tuple[bool, str]] | None = None,
+    gonder: Callable[[Path, str, str], tuple[bool, str]] | None = None, denetle: Denetci | None = None,
 ) -> dict[str, Any]:
     """Panel kontrolü. `kapsam`: "hepsi" ya da makine adı. `gordugu`: kişinin karar verdiği durum (hedef makinenin;
-    "hepsi"de genel durum); şimdiki durum farklıysa işlem yapılmaz. Aynı anda tek kontrol."""
+    "hepsi"de genel durum); şimdiki durum farklıysa işlem yapılmaz (`denetle` hariç: bakış her durumda geçerli).
+    Aynı anda tek kontrol."""
     from . import olay
 
     if eylem not in EYLEMLER:
@@ -755,6 +773,8 @@ def kontrol(
         bu = yerel(ayar, saat, yasiyor, olcum=False, git=False)
         es_l, _ = esler(ayar, saat)
         makineler = [bu, *es_l]
+        if kapsam == "bu":  # canlı bant: makine adını bilmez
+            kapsam = bu["makine"]
         if kapsam == "hepsi":
             hedefler = [m for m in makineler if m["bu"] or m.get("acik")]
             simdi_durum = genel(makineler, {"calisan": [], "test": [], "sirada_toplam": 0, "basarisiz": []})["durum"]
@@ -763,13 +783,14 @@ def kontrol(
             if not hedefler:
                 return {"ok": False, "metin": f"makine yok: {kapsam}", "sonuclar": []}
             simdi_durum = str(hedefler[0].get("durum"))
-        if gordugu and gordugu != simdi_durum:
+        if gordugu and gordugu != simdi_durum and eylem != "denetle":
             return {"ok": False, "eski": True, "durum": simdi_durum, "sonuclar": [],
                     "metin": f"durum değişti (gördüğün: {gordugu}, şimdi: {simdi_durum}); panel yenilendi, yeniden bak"}
         sonuclar = []
         for m in hedefler:
             try:
-                ok, metin = _yerel_uygula(ayar, eylem, bu, baslat) if m["bu"] else _es_uygula(ayar, m, eylem, gonder, saat)
+                ok, metin = (_yerel_uygula(ayar, eylem, bu, baslat, denetle) if m["bu"]
+                             else _es_uygula(ayar, m, eylem, gonder, saat))
             except (YhHata, ValueError, OSError) as e:
                 ok, metin = False, f"{type(e).__name__}: {e}"[:200]
             sonuclar.append({"makine": m["makine"], "ok": ok, "metin": metin})
@@ -783,14 +804,14 @@ def kontrol(
 
 
 def uzak_uygula(ayar: Ayar, eylem: str, isteyen: str, saat: Callable[[], float] = time.time,
-                baslat: Callable[[Ayar], str] | None = None) -> str:
+                baslat: Callable[[Ayar], str] | None = None, denetle: Denetci | None = None) -> str:
     """Eşten gelen kontrol isteği (`ekip dinle`): bu makinede uygulanır, sonucu nabızla geri gider."""
     from . import olay
 
     if eylem not in UZAK_EYLEMLER:
         return f"kontrol ({isteyen}): bilinmeyen eylem {eylem!r}, uygulanmadı"
     try:
-        ok, metin = _yerel_uygula(ayar, eylem, yerel(ayar, saat, olcum=False, git=False), baslat)
+        ok, metin = _yerel_uygula(ayar, eylem, yerel(ayar, saat, olcum=False, git=False), baslat, denetle)
     except (YhHata, ValueError, OSError) as e:
         ok, metin = False, f"{type(e).__name__}: {e}"[:200]
     kayit = {"eylem": eylem, "isteyen": isteyen, "zaman": _iso(saat()), "ok": ok, "sonuc": metin[:200]}

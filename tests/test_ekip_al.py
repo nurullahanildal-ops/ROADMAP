@@ -181,6 +181,17 @@ class EkipOtoAlTesti(EkipAlTesti):
         self.assertEqual(git(self.kok, "rev-parse", "HEAD"), git(self.kok, "rev-parse", "origin/main"))
         self.assertEqual(ekip_kos.dallar(self.ayar), [])
 
+    def test_kisi_durdurunca_dal_sinanmaz(self) -> None:
+        self.ac()
+        _, dal = self.laptop_isi()
+        once = git(self.kok, "rev-parse", "HEAD")
+        kos.dur_iste(self.ayar, kisi=True)
+        satirlar, gorulen = self.al()
+        self.assertEqual(gorulen, [], "durdurma isteğinde ~15 dk'lık sınama başlamaz")
+        self.assertIn("ekip al: durdu (kişi durdurma istedi)", satirlar)
+        self.assertEqual(git(self.kok, "rev-parse", "HEAD"), once)
+        self.assertEqual([d.dal for d in ekip_kos.dallar(self.ayar)], [dal])
+
     def test_kirik_dal_birlesmez_iki_kez_denenir(self) -> None:
         self.ac()
         _, dal = self.laptop_isi()
