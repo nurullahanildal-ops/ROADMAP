@@ -27,10 +27,10 @@ gantt
   FAZ 0 Keşif ve ana plan (4. parça) :a0, 2026-12-09, 1d
   section FAZ 3 Ortak sözleşmeler ve çekirdek
   FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça) :a1, after a0, 1d
-  FAZ 3 Ortak sözleşmeler ve çekirdek (3. parça) :a2, after a0, 1d
-  FAZ 3 Ortak sözleşmeler ve çekirdek :a3, after a0 a1, 1d
+  FAZ 3 Ortak sözleşmeler ve çekirdek :a2, after a0 a1, 1d
+  FAZ 3 Ortak sözleşmeler ve çekirdek (3. parça) :a3, after a0, 1d
   section FAZ 6 C diski ve fiziksel düzen
-  FAZ 6 C diski ve fiziksel düzen :a4, after a0 a1 a3, 1d
+  FAZ 6 C diski ve fiziksel düzen :a4, after a0 a1 a2, 1d
   FAZ 6 C diski ve fiziksel düzen (2. parça) :a5, after a0 a4, 1d
   section FAZ 4 Ortak beyin ve beceriler
   FAZ 4 Ortak beyin ve beceriler :a6, after a0 a1 a2 a3 a4 a5, 1d
