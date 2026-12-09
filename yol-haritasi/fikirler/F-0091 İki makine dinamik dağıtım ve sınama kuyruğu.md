@@ -39,6 +39,7 @@ XL: kuyruk + durum modeli, seçici, seviyeler, profil, politika, bölme, sürüc
 - `ekip.py` `refs/yh/sahip/*` force-with-lease deseni kuyruk için örnek.
 - Ölçüm (masaüstü, 3852 test): 8 işçi 389 sn, 6 → 461, 4 → 590, 2 → 994; `test_kos` tek başına 345 sn. İki makineye bölme en çok %11 kazanç (LPT modeli), v1'de yok.
 - Ayrık HEAD worktree'de `test_kur` klonları düşüyor (ölçüldü).
+- Laptop ölçümü (2026-12-09, aynı SHA bccf31c3, 16 mantıksal, 15,7 GB): 8 işçi 991 sn, 6 → 1115, 4 → 1616, 2 → 3052; masaüstünden 2,5–3,1 kat yavaş (MOT-KOS-122'deki ×1,45 varsayımı tutmadı). Laptop'ta `test_kos` tek başına 966 sn; laptop'ta `test_kur` düşmedi, ayrık HEAD düşüşü yalnız masaüstünde görüldü.
 
 ## Dış tarama
 
