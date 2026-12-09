@@ -106,12 +106,13 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
 - [ ] **6** Gerçek envanter [id:: eko-dsk-6] ^eko-dsk-6
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
-  - [ ] **6a** Masaüstü envanteri yeniden [id:: eko-dsk-6a] [dependsOn:: eko-ckr-1b-3] ^eko-dsk-6a
+  - [!] **6a** Masaüstü envanteri yeniden [id:: eko-dsk-6a] [dependsOn:: eko-ckr-1b-3] ^eko-dsk-6a
     - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - karar:: K-0661
     - oncelik:: P3
+    - sorun:: S-0170
   - [ ] **6b** Proje sınıflaması [id:: eko-dsk-6b] [dependsOn:: eko-dsk-6a, eko-ckr-1d] ^eko-dsk-6b
     - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
     - dosyalar:: motor/yolharitasi/eko/katalog.py, yol-haritasi/rapor/

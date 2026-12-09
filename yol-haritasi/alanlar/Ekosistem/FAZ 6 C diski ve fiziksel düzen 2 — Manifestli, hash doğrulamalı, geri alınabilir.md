@@ -23,11 +23,12 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
 - [ ] **8** Claude kalıntıları [id:: eko-dsk-8] ^eko-dsk-8
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
-  - [ ] **8a** Kalıntı taraması [id:: eko-dsk-8a] ^eko-dsk-8a
+  - [x] **8a** Kalıntı taraması [id:: eko-dsk-8a] ^eko-dsk-8a
     - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
     - dosyalar:: motor/yolharitasi/eko/kalinti.py, tests/test_eko_kalinti.py
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 7/7 tests.test_eko_kalinti; ruff temiz; mypy temiz; dosya: motor/yolharitasi/eko/kalinti.py, tests/test_eko_kalinti.py
   - [ ] **8b** Tek klasöre toplama [id:: eko-dsk-8b] [dependsOn:: eko-dsk-8a] ^eko-dsk-8b
     - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
     - dosyalar:: yol-haritasi/rapor/
