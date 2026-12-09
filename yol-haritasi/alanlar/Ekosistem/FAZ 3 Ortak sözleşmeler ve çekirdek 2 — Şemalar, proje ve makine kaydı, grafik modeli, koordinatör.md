@@ -73,12 +73,14 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
 - [ ] **10** Proje hiyerarşisi [id:: eko-ckr-10] ^eko-ckr-10
   - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
   - efor:: sonnet-medium
-  - [ ] **10a** Şema bicim 2 [id:: eko-ckr-10a] [dependsOn:: eko-ckr-1b-3] ^eko-ckr-10a
+  - [x] **10a** Şema bicim 2 [id:: eko-ckr-10a] [dependsOn:: eko-ckr-1b-3] ^eko-ckr-10a
     - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
     - sade:: proje kaydına üst proje, tür, görünen ad ve modül eklenir; eski kayıt göçle okunur
-    - dosyalar:: motor/yolharitasi/eko/sema.py, tests/test_eko_sema.py
+    - dosyalar:: motor/yolharitasi/eko/sema.py, tests/test_eko_sema.py, tests/test_eko_katalog.py
     - efor:: sonnet-medium
     - oncelik:: P3
+    - karar:: K-0677
+    - kanit:: test 56/56 (test_eko_sema, test_eko_katalog, test_eko_sema_uyari, test_altsurec_kodlama, satır sonu, kontrol karakteri), ruff ve mypy temiz; dosya: motor/yolharitasi/eko/sema.py, tests/test_eko_sema.py, tests/test_eko_katalog.py (iki eski beklenti, K-0677)
   - [ ] **10b** Sınıflama ölçütü [id:: eko-ckr-10b] [dependsOn:: eko-ckr-10a] ^eko-ckr-10b
     - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
     - sade:: beş soruyla bir klasörün proje mi modül mü olduğu önerilir

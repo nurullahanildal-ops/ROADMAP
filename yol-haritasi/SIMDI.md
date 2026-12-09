@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %93 (1152 / 1229 yaprak) · güncellendi 2026-12-09T22:08:38+03:00
+yol-haritasi · %93 (1153 / 1229 yaprak) · güncellendi 2026-12-09T22:10:53+03:00
 
-▶ **[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-10a|EKO-CKR-10a]]** Şema bicim 2 · sırada
-  Ekosistem › FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça) › 10 › 10a
+▶ **[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-2a|EKO-CKR-2a]]** Düğüm ve kenar · sırada
+  Ekosistem › FAZ 3 Ortak sözleşmeler ve çekirdek › 2 › 2a
 
 ## Sırada
 
-1. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-10a|EKO-CKR-10a]] Şema bicim 2
+1. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-2a|EKO-CKR-2a]] Düğüm ve kenar
 2. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-7a|EKO-DSK-7a]] Yol etkisi sorgusu
 3. [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-6a|EKO-DSK-6a]] Masaüstü envanteri yeniden
 4. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-11a|EKO-CKR-11a]] Şirket haritası iskeleti
@@ -23,4 +23,4 @@ yol-haritasi · %93 (1152 / 1229 yaprak) · güncellendi 2026-12-09T22:08:38+03:
 
 - [[S-0150 Skill önerisi «eko-ckr» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 1177
+Biten / iptal yaprak: 1178
