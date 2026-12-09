@@ -81,8 +81,12 @@ class SekmeVerisi(KasaTesti):
         kalemler = haritaveri.araclar(self.ayar, Path(t.name))
         self.assertIn({"tur": "kanca", "ad": "kanca", "kapsam": "kullanici", "olay": "Stop", "yol": ""}, kalemler)
         self.assertNotIn("GIZLI", json.dumps(kalemler))
-        self.ayar.ham["eko"] = {"gitea_adres": "http://GIZLI"}
-        self.assertNotIn("GIZLI", json.dumps(haritaveri.ayarlar(self.ayar)))
+        ayar = self.ayar  # her erişim ayarı yeniden okur
+        ayar.ham["eko"] = {"gitea_adres": "http://GIZLI"}
+        ayar.ham["git"] = {"saglayici": "gitea", "adres": "http://GIZLI"}
+        satirlar = haritaveri.ayarlar(ayar)
+        self.assertIn({"ad": "Git sağlayıcı", "deger": "gitea"}, satirlar)  # değiştirilen ayar okundu
+        self.assertNotIn("GIZLI", json.dumps(satirlar))
 
     def test_kosu_dallari_makineye_gore(self) -> None:
         ayar = self.ayar  # her erişim ayarı yeniden okur
