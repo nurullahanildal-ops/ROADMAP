@@ -63,15 +63,18 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - dosyalar:: motor/yolharitasi/operasyon.py, harita/kokpit.js, motor/yolharitasi/gizlilik.py
   - sade:: Panelde her ajanın son ekran çıktısı görünür; şifre, anahtar gibi gizli değerler gizlenir
   - karar:: K-0681
+  - oncelik:: P3
 - [ ] **18** Her iş için başlangıç SHA ve bitiş SHA takibi [id:: eko-kpt-18] ^eko-kpt-18
   - kabul:: Madde başlarken HEAD, bitince commit SHA kaydedilir ve panelde aralık olarak görünür; bilinmeyen SHA boş kalır, tahmin edilmez; iki makine
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/operasyon.py, motor/yolharitasi/kos.py, harita/kokpit.js
   - sade:: Her işin hangi kod hâlinden başlayıp hangi commit ile bittiği panelde görünür
   - karar:: K-0683
+  - oncelik:: P3
 - [ ] **19** Yeni Git dalı açılma olaylarının kaydı ve panelde gösterimi [id:: eko-kpt-19] ^eko-kpt-19
   - kabul:: Dal olayı motorun gerçek git dal açma işleminden (ya da ref değişiminden) yazılır, varsayımla üretilmez; panel olay akışında iki makine için görünür; testli
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/operasyon.py, motor/yolharitasi/kos.py, harita/kokpit.js
   - sade:: Yeni bir iş dalı açıldığında olay olarak kaydedilir ve panelde görünür
   - karar:: K-0685
+  - oncelik:: P3

@@ -21,3 +21,9 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - efor:: sonnet-medium
   - oncelik:: P3
   - kisi:: onay
+- [ ] **13** alt:: alanı bilinen alanlara girsin [id:: eko-ckr-13] ^eko-ckr-13
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/bicim.py,tests/test_eko_sirket.py
+  - sade:: şirket haritasındaki alt iş bağı denetimde bilinmeyen alan uyarısı vermesin
+  - bulundu:: eko-ckr-11a
+  - karar:: K-0689

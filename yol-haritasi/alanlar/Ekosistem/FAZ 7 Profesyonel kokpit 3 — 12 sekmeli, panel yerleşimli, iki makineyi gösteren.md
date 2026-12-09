@@ -12,3 +12,4 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - dosyalar:: motor/yolharitasi/ekip_uzak.py, motor/yolharitasi/operasyon.py
   - sade:: Laptopun durum bilgisi panelde daha taze görünür; ayar ölçümle seçilir
   - karar:: K-0687
+  - oncelik:: P3
