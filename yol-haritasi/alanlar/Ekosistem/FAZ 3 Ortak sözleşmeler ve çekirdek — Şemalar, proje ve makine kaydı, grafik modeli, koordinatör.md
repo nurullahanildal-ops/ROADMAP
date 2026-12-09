@@ -11,11 +11,12 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
 - [ ] **1** Katalog çekirdeği [id:: eko-ckr-1] ^eko-ckr-1
   - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
   - efor:: sonnet-medium
-  - [ ] **1a** Sürümlü şema [id:: eko-ckr-1a] ^eko-ckr-1a
+  - [x] **1a** Sürümlü şema [id:: eko-ckr-1a] ^eko-ckr-1a
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - dosyalar:: motor/yolharitasi/eko/__init__.py, motor/yolharitasi/eko/sema.py, tests/test_eko_katalog.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 12/12 tests.test_eko_katalog; ruff temiz; mypy temiz; dosya: motor/yolharitasi/eko/sema.py
   - [ ] **1b** Proje kaydı [id:: eko-ckr-1b] [dependsOn:: eko-ckr-1a, mot-dzn-2c] ^eko-ckr-1b
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - dosyalar:: motor/yolharitasi/eko/katalog.py, motor/yolharitasi/cli.py, tests/test_eko_katalog.py
