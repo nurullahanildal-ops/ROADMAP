@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import os
 import re
 import tomllib
 from pathlib import Path
@@ -421,3 +422,127 @@ def kok_oner_satir(d: dict[str, Any]) -> str:
     if d["var"]:
         s += " · klasör zaten var: başka ad seç ya da var olanı kaydet"
     return s
+
+
+# --- EKO-DSK-5a: eski düzenli projenin harita geçiş planı (F-0083, K-0362) ---------------------------------------
+
+_KOD_DIZINI_RE = re.compile(r"(?m)^[ \t]*kod_dizini[ \t]*=.*\n?")
+_PROJE_BASLIK_RE = re.compile(r"(?m)^[ \t]*\[proje\][ \t]*(?:#.*)?$")
+
+
+def _yeni_ayar(metin: str, kod_dizini: str) -> str:
+    """Tam ayarın harita deposuna gidecek hâli: yalnız `[proje] kod_dizini` değişir. Okunamayan sonuç YhHata."""
+    metin = _KOD_DIZINI_RE.sub("", metin.replace("\r\n", "\n"))
+    satir = f"kod_dizini = {_toml_yazi(kod_dizini)}"
+    yeni, n = _PROJE_BASLIK_RE.subn(lambda m: f"{m.group(0)}\n{satir}", metin, count=1)
+    if not n:
+        yeni = f"{metin.rstrip()}\n\n[proje]\n{satir}\n"
+    try:
+        tomllib.loads(yeni)
+    except tomllib.TOMLDecodeError as e:
+        raise YhHata(f"ayara kod_dizini eklenemedi, [proje] tablosu elle düzenlenmeli: {e}") from e
+    return yeni
+
+
+def gecis_plani(ayar: Ayar, ad: str) -> dict[str, Any]:
+    """Kayıtlı eski düzenli projenin haritası `<sürücü>/projeler/<ad>/` altına taşınsa ne olur. Hiçbir şey yazılmaz.
+
+    `engeller` boş değilse geçiş yapılamaz; `uyarilar` geçişten önce bakılacaklardır. `yeni_ayar` hedefe, `hafif_ayar`
+    projeye yazılacak ayar metnidir. Kod ve git geçmişi plana girmez.
+    """
+    from . import ayar as ayar_modulu
+    from .eko import tasima
+
+    m = hedef_motor(ayar, ad)
+    if m is None:
+        raise YhHata("sürücünün kendi haritası taşınmaz")
+    kok = m.kok.resolve()
+    if not _eski_duzen(kok):
+        raise YhHata(f"{m.ad} eski düzende değil, taşınacak harita yok")
+    if re.search(r'[\\/:*?"<>|]', m.ad) or m.ad.strip(". ") != m.ad:
+        raise YhHata(f"proje adı klasör adı olamaz: {m.ad!r}")
+    metin = (kok / AYAR_ADI).read_text(encoding="utf-8")
+    ham = tomllib.loads(metin)
+    proje_ = ham.get("proje", {})
+    harita_adi = Path(str(proje_.get("harita", "yol-haritasi"))).as_posix()
+    harita = (kok / harita_adi).resolve()
+    if harita == kok or not harita.is_relative_to(kok):
+        raise YhHata(f"{m.ad}: harita klasörü projenin içinde ayrı bir klasör olmalı: {harita_adi}")
+    depo = ayar.kok.resolve()
+    hedef = depo / "projeler" / m.ad
+    kod = (kok / Path(str(proje_.get("kod_dizini", "")).strip() or ".").expanduser()).resolve()
+    try:
+        kod_yolu = Path(os.path.relpath(kod, hedef)).as_posix()
+    except ValueError:  # Windows'ta ayrı disk: göreli yol yok
+        kod_yolu = kod.as_posix()
+
+    engeller: list[str] = []
+    uyarilar: list[str] = []
+    if depo != ayar_modulu.DEPO_KOKU.resolve():
+        engeller.append("sürücü yh deposu değil: hafif kimlik yalnız yh deposunun içini gösterebilir")
+    if hedef.is_file() or (hedef.is_dir() and any(hedef.iterdir())):
+        engeller.append(f"hedef boş değil: {hedef}")
+
+    klasorler = [harita]
+    hafiza = str(ham.get("baglayicilar", {}).get("hafiza", "")).strip()
+    for alan, deger in ham.get("baglayicilar", {}).items():
+        yol = Path(str(deger)).expanduser()
+        if yol.is_absolute():
+            continue
+        tam = (kok / yol).resolve()
+        if tam.is_relative_to(harita):
+            continue
+        if str(deger).strip() == hafiza and alan == "hafiza" and tam != kok and tam.is_relative_to(kok) and tam.is_dir():
+            klasorler.append(tam)
+        else:
+            uyarilar.append(f"[baglayicilar] {alan} göreli yol, geçişten sonra çözülmez: {deger}")
+    if str(proje_.get("kasa", ".")) != ".":
+        uyarilar.append(f"[proje] kasa ayrı klasör, elle bakılmalı: {proje_['kasa']}")
+    if ham.get("motor"):
+        uyarilar.append("ayarda [[motor]] listesi var: göreli kökler yeni yerden yanlış çözülür")
+    if ham.get("kurallar", {}).get("korunan_yollar_kaynagi"):
+        uyarilar.append("korunan_yollar_kaynagi harita kökünden okunur, geçişten sonra bulunamaz")
+
+    dosyalar: list[dict[str, Any]] = []
+    for klasor in klasorler:
+        a = tasima.agac(klasor)
+        onek = klasor.relative_to(kok).as_posix()
+        dosyalar += [{"yol": f"{onek}/{d.yol}", "boyut": d.boyut, "sha256": d.sha256} for d in a.dosyalar]
+        if a.baglantilar:
+            engeller.append(f"{onek}: {len(a.baglantilar)} bağlantı (symlink / junction), taşımadan önce kişiye sorulur")
+        if a.okunamayan:
+            engeller.append(f"{onek}: {len(a.okunamayan)} yol okunamadı")
+    if any(d["yol"].startswith(f"{harita_adi}/_durum/") for d in dosyalar):
+        uyarilar.append("_durum makineye özel: harita deposunda git dışında tutulmalı (.gitignore)")
+
+    ozet = durum(m)
+    if "hata" in ozet:
+        engeller.append(ozet["hata"])
+    return {
+        "ad": m.ad,
+        "kaynak": str(kok),
+        "hedef": str(hedef),
+        "klasorler": [k.relative_to(kok).as_posix() for k in klasorler],
+        "dosyalar": dosyalar,
+        "boyut": sum(d["boyut"] for d in dosyalar),
+        "madde": ozet.get("toplam"),
+        "yeni_ayar": _yeni_ayar(metin, kod_yolu),
+        "hafif_ayar": f"[baglanti]\nharita = {_toml_yazi(f'projeler/{m.ad}')}\n",
+        "engeller": engeller,
+        "uyarilar": uyarilar,
+    }
+
+
+def gecis_plani_metni(p: dict[str, Any]) -> str:
+    s = [
+        f"harita geçiş planı: {p['ad']} (kuru, hiçbir şey yazılmadı)",
+        f"kaynak: {p['kaynak']}",
+        f"hedef: {p['hedef']}",
+        f"taşınacak: {', '.join(p['klasorler'])} · {len(p['dosyalar'])} dosya · {p['boyut']} bayt · {p['madde']} madde",
+        f"hedefteki {AYAR_ADI}: bugünkü ayar, [proje] kod_dizini projeyi gösterir",
+        f"projede kalan {AYAR_ADI}:",
+        *("  " + x for x in p["hafif_ayar"].splitlines()),
+    ]
+    s += [f"ENGEL: {x}" for x in p["engeller"]]
+    s += [f"uyarı: {x}" for x in p["uyarilar"]]
+    return "\n".join(s)
