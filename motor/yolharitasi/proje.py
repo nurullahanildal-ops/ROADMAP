@@ -330,3 +330,31 @@ def ekle_satir(d: dict[str, Any]) -> str:
     if d["takma"]:
         s += f" · takma: {', '.join(d['takma'])}"
     return s + ("" if d["yh"] else " · hedefte yh kurulu değil: yazmak için önce /yh-kur (kişi onayı)")
+
+
+def kaydol(ayar: Ayar, yol: Path, ad: str = "", tur: str = "", aciklama: str = "") -> dict[str, Any]:
+    """EKO-CKR-7a: projeyi ekosistem proje kaydına (`<harita>/eko/projeler.toml`) yazar.
+
+    Yalnız bu haritanın kayıt dosyasına yazar; hedef projeye hiçbir şey yazılmaz (kişi onayı gerekir). Kayıtta yol
+    yok, yalnız ad: yol makineye özeldir. Hedef klasör var olmalı.
+    """
+    if ayar.salt_okuma:
+        raise YhHata("salt okunur ayar: proje kaydolmaz")
+    hedef = yol.expanduser().resolve()
+    if not hedef.is_dir():
+        raise YhHata(f"klasör yok: {hedef}")
+    ad = (ad or hedef.name).strip()
+    kayit: dict[str, Any] = {"ad": ad}
+    if tur.strip():
+        kayit["tur"] = tur.strip()
+    if aciklama.strip():
+        kayit["aciklama"] = aciklama.strip()
+    from .eko import katalog
+
+    dosya = katalog.proje_ekle(ayar.harita / "eko", kayit)
+    return {"ad": ad, "dosya": dosya.name, "yh": (hedef / AYAR_ADI).is_file()}
+
+
+def kaydol_satir(d: dict[str, Any]) -> str:
+    s = f"proje kaydedildi: {d['ad']}"
+    return s + ("" if d["yh"] else " · projede yh kurulu değil: kayıt yeter, haritası için önce /yh-kur (kişi onayı)")

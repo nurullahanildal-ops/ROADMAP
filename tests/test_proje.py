@@ -191,5 +191,37 @@ class ProjeTaraEkleTesti(KasaTesti):
         self.assertIn("yh proje ekle <yol>", hata.getvalue())
 
 
+class ProjeKaydolTesti(KasaTesti):
+    """EKO-CKR-7a: `yh proje kaydol` ekosistem proje kaydına yazar; projeye yazmaz."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.hedef = self._gecici / "yeni proje"
+        self.hedef.mkdir()
+
+    def test_kaydol_kayda_yazar_projeye_yazmaz(self) -> None:
+        d = proje.kaydol(self.ayar, self.hedef, tur="uygulama", aciklama="deneme")
+        self.assertEqual((d["ad"], d["yh"]), ("yeni proje", False))
+        metin = (self.ayar.harita / "eko" / "projeler.toml").read_text(encoding="utf-8")
+        self.assertIn('ad = "yeni proje"', metin)
+        self.assertNotIn(str(self.hedef.parent), metin, "kayıtta yol yok")
+        self.assertEqual(list(self.hedef.iterdir()), [], "projeye yazılmaz")
+        self.assertIn("/yh-kur", proje.kaydol_satir(d))
+
+    def test_ayni_ad_ve_olmayan_klasor_hata(self) -> None:
+        proje.kaydol(self.ayar, self.hedef)
+        with self.assertRaises(YhHata):
+            proje.kaydol(self.ayar, self.hedef)
+        with self.assertRaises(YhHata):
+            proje.kaydol(self.ayar, self._gecici / "yok")
+
+    def test_cli(self) -> None:
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti):
+            kod = cli.main(["--kok", str(self.kok), "proje", "kaydol", str(self.hedef), "--ad", "Takma"])
+        self.assertEqual(kod, 0)
+        self.assertIn("proje kaydedildi: Takma", cikti.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
