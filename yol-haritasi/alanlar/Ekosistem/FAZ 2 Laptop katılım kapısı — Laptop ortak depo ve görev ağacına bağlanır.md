@@ -121,3 +121,7 @@ Amaç: Laptop ortak depo ve görev ağacına bağlanır; kapı geçmeden paralel
   - karar:: K-0557
   - kanit:: dosya: .claude/skills/eko-ktl/SKILL.md · ölçüm: andığı 11 yol var, CR 0 · skill-creator eval koşulmadı
   - bulunan:: 0/1
+- [x] **10** Çözüm: yh kos teşhis (hata): 03:01 koşusunda gece koşusu araya commit attı (7cf0cff1). Kapı HEAD ile uzak dalın yalnız ileri gi [id:: eko-ktl-10] ^eko-ktl-10
+  - oncelik:: P0
+  - sorun:: S-0147
+  - kanit:: test 22/22 tests/test_eko_kapi.py · dosya: motor/yolharitasi/eko/kapi.py, tests/test_eko_kapi.py · ruff/mypy temiz · gerçek iki makinede koşulmadı (kapı ana oturumda, EKO-KTL-8)

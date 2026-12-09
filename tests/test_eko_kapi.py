@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
 import tempfile
 import time
@@ -56,8 +57,13 @@ class IkiYonluGit(IkiKlon):
         self.assertEqual(once, _git(self.ortak, "rev-parse", "main"))
 
     def test_geride_kalan_klonda_gorev_agaci_kalir(self) -> None:
-        self._commit(self.a, "yeni")
+        with mock.patch.dict(os.environ, {"GIT_COMMITTER_DATE": f"{int(time.time()) - 3600} +0000"}):
+            self._commit(self.a, "yeni")
         self.assertEqual([True, True, True, False], [k.gecti for k in self._denetle()])
+
+    def test_taze_commit_gerisindeki_klon_gecer(self) -> None:
+        self._commit(self.a, "az önce")
+        self.assertEqual([True] * 4, [k.gecti for k in self._denetle()])
 
     def test_is_dalinda_onde_olan_klon_gecer(self) -> None:
         """Laptop kendi iş dalında commit taşır (gerçek deneme 2026-12-08: yh/laptop/mot-kos-132, 7 önde): ağaç aynı."""
@@ -119,6 +125,64 @@ class IkiYonluGit(IkiKlon):
         with mock.patch.object(kapi, "_birlestir", birakan):
             son = self._yarisi_denetle()[2]
         self.assertEqual((False, "birleştirme geri alınmadı: iş ağacı kirli"), (son.gecti, son.ayrinti))
+        self._iz_yok()
+
+    def _birlesirken(self, yan: object) -> kapi.Kontrol:
+        gercek = kapi._birlestir
+
+        def araya(kok: Path, *a: object) -> None:
+            yan()  # type: ignore[operator]
+            gercek(kok, *a)  # type: ignore[arg-type]
+
+        with mock.patch.object(kapi, "_birlestir", araya):
+            return self._yarisi_denetle()[2]
+
+    def test_ote_surecin_harita_yazimi_bozulma_sayilmaz(self) -> None:
+        """Gerçek koşu 2026-12-09 01:56: bekçi koşu sırasında harita dosyasını yazdı, 8 KALDI oldu (EKO-KTL-8)."""
+        son = self._birlesirken(lambda: (self.a / kapi.GOREV_AGACI / "A.md").write_text("bekçi", encoding="utf-8"))
+        self.assertTrue(son.gecti, son)
+        self._iz_yok()
+
+    def test_araya_giren_commit_ve_itme_gecer(self) -> None:
+        """Gerçek koşu 2026-12-09 03:01: gece koşusu sınama sırasında ana dala commit attı (S-0147)."""
+        son = self._birlesirken(lambda: self._commit(self.a, "araya giren"))
+        self.assertTrue(son.gecti, son)
+        self.assertIn("ileri gitti", son.ayrinti)
+        self._iz_yok()
+
+    def test_oteki_makinenin_itmesi_gecer(self) -> None:
+        son = self._birlesirken(lambda: self._commit(self.b, "laptop itti"))
+        self.assertTrue(son.gecti, son)
+        self._iz_yok()
+
+    def test_head_geri_sarilirsa_kalir(self) -> None:
+        self._commit(self.a, "ikinci")
+        son = self._birlesirken(lambda: _git(self.a, "reset", "--soft", "HEAD~1"))
+        self.assertEqual((False, "HEAD geri sarıldı ya da ayrıştı"), (son.gecti, son.ayrinti))
+        self._iz_yok()
+
+    def test_origin_main_geri_sarilirsa_kalir(self) -> None:
+        self._commit(self.a, "ikinci")
+        son = self._birlesirken(lambda: _git(self.ortak, "update-ref", "refs/heads/main", "main~1"))
+        self.assertEqual((False, "origin/main geri sarıldı ya da ayrıştı"), (son.gecti, son.ayrinti))
+        self._iz_yok()
+
+    def test_ana_agacta_birlesme_izi_kalirsa_kalir(self) -> None:
+        iz = self.a / ".git" / "MERGE_HEAD"
+        son = self._birlesirken(lambda: iz.write_text(_git(self.a, "rev-parse", "HEAD") + "\n", encoding="ascii"))
+        self.assertEqual((False, "ana ağaçta birleşme izi kaldı"), (son.gecti, son.ayrinti))
+        self._iz_yok()
+
+    def test_sinama_notu_ana_dala_girerse_kalir(self) -> None:
+        def sizdir() -> None:
+            ana = _git(self.a, "rev-parse", "HEAD")
+            not_ucu = _git(self.a, "rev-parse", "refs/notes/yh-kapi/deneme")
+            agac = _git(self.a, "rev-parse", "HEAD:")
+            karisik = _git(self.a, "commit-tree", agac, "-p", ana, "-p", not_ucu, "-m", "sızdı")
+            _git(self.a, "update-ref", "HEAD", karisik)
+
+        son = self._birlesirken(sizdir)
+        self.assertEqual((False, "sınama notu HEAD içine girdi"), (son.gecti, son.ayrinti))
         self._iz_yok()
 
 
