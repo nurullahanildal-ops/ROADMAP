@@ -60,7 +60,7 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
     - dosyalar:: motor/yolharitasi/eko/koordinator.py, motor/yolharitasi/cli.py, tests/test_eko_koord.py
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **4** Kokpit modül iskeleti [id:: eko-ckr-4] ^eko-ckr-4
+- [x] **4** Kokpit modül iskeleti [id:: eko-ckr-4] ^eko-ckr-4
   - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
   - efor:: sonnet-medium
   - [x] **4a** extension.js bölünür [id:: eko-ckr-4a] ^eko-ckr-4a
@@ -85,12 +85,13 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 13/13: tests.test_kokpit_sekmeler, test_panel_kayit, test_komutlar_sekmesi; dosya: harita/kokpit.js — 12 panel kayıt defterinde (satır ~1340-1362), 6 konu sekmesi SEKMELER'de (MOT-HRT-55), yeni kod yazılmadı
-  - [ ] **4d** Veri sözleşmesi [id:: eko-ckr-4d] [dependsOn:: eko-ckr-4c, eko-ckr-1a] ^eko-ckr-4d
+  - [x] **4d** Veri sözleşmesi [id:: eko-ckr-4d] [dependsOn:: eko-ckr-4c, eko-ckr-1a] ^eko-ckr-4d
     - not:: Eksik analizi 2026-12-09: `yh eko veri … --json` (EKO-KPT-8a) `sema: 1` yazıyor. Eksik: kokpit bu sürümü EKO-CKR-1a şema sürümüyle karşılaştırır, fark varsa görünür uyarı.
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - dosyalar:: eklenti/yh-harita/src/, harita/kokpit.js
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 16/16: tests.test_eko_sema_uyari + test_panel_kayit + test_eko_json; dosya: harita/kokpit.js (ekoSemaUyari, EKO_SEMA_BEKLENEN), tests/test_eko_sema_uyari.py
 - [ ] **5** Windows uyumluluk [id:: eko-ckr-5] [dependsOn:: eko-ckr-4] ^eko-ckr-5
   - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
   - efor:: sonnet-medium
