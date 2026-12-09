@@ -595,7 +595,7 @@ def oto_al(
     kod değişikliğiyle kirlenirse birleşim yapılmaz (kişinin yarım işi "harita notu" diye commit'lenmez).
     `en_cok` > 0: en çok bu kadar dal sınanır. `dur()` doğruysa (ör. bu makinede koşu başladı) birleşimden önce durulur.
     Döner: olay satırları."""
-    from . import olay
+    from . import olay, yuva
 
     if not oto_al_acik(ayar):
         return []
@@ -629,7 +629,8 @@ def oto_al(
         if d.cakisma:
             neden = f"ekip al: {d.dal} çakışıyor ({', '.join(d.cakisma[:5])}); kişiye kaldı"
         else:
-            s = sina(ayar, d.dal, calistir, kirik)
+            with yuva.asama(ayar, f"ekip dalı sınanıyor: {d.dal}"):  # MOT-KOS-135: panel takılma sanmasın
+                s = sina(ayar, d.dal, calistir, kirik)
             neden = "" if (" test geçti " in s or "test koşulmadı" in s) else s
         if neden:
             olay.yaz(ayar.durum_dizini, "ekip_oto_al_red", dal=d.dal, uc=uc, neden=neden[:200], **kirik)
@@ -645,13 +646,14 @@ def oto_al(
         if kirli:  # yalnız harita notu: birleşimden önce commit'lenir
             _git(ayar.kok, "add", "-A", "--", *kirli, zaman=60)
             _git(ayar.kok, "commit", "--quiet", "-m", "yh: harita notları (ekip oto al öncesi)", zaman=120)
-        try:
-            satirlar.append(birlestir(ayar, d.dal).split(" · push:")[0])
-        except YhHata as e:
-            olay.yaz(ayar.durum_dizini, "ekip_oto_al_red", dal=d.dal, uc=uc, neden=str(e)[:200])
-            satirlar.append(str(e)[:200])
-            continue
-        kod, _, hata = _git(ayar.kok, "push", "--quiet", ekip.UZAK, f"{ana}:{ana}", zaman=120)
+        with yuva.asama(ayar, f"ekip dalı birleştiriliyor: {d.dal}"):
+            try:
+                satirlar.append(birlestir(ayar, d.dal).split(" · push:")[0])
+            except YhHata as e:
+                olay.yaz(ayar.durum_dizini, "ekip_oto_al_red", dal=d.dal, uc=uc, neden=str(e)[:200])
+                satirlar.append(str(e)[:200])
+                continue
+            kod, _, hata = _git(ayar.kok, "push", "--quiet", ekip.UZAK, f"{ana}:{ana}", zaman=120)
         satirlar.append(f"ekip al: {ana} itildi" if kod == 0 else f"ekip al: {ana} itilemedi: {hata[:160]}")
         olay.yaz(ayar.durum_dizini, "ekip_oto_al", dal=d.dal, uc=uc, itildi=kod == 0)
     return satirlar
