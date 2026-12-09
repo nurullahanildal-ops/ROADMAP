@@ -46,13 +46,14 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - oncelik:: P3
   - kanit:: test 20/20, ruff temiz, mypy temiz; dosya: motor/yolharitasi/sinama.py, tests/test_sinama_kuyruk.py
-- [ ] **137d** Elle commit kuyruğa [id:: mot-kos-137d] [dependsOn:: mot-kos-137c, mot-ekp-23] ^mot-kos-137d
+- [x] **137d** Elle commit kuyruğa [id:: mot-kos-137d] [dependsOn:: mot-kos-137c, mot-ekp-23] ^mot-kos-137d
   - ust:: mot-kos-137
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - sade:: ana dala gelen her commit, elle olsa da, test kuyruğuna girer
   - dosyalar:: motor/yolharitasi/kos.py, tests/test_sinama_kuyruk.py
   - efor:: sonnet-medium
   - oncelik:: P3
+  - kanit:: kos.sinama_kuyruguna_ekle: durum dizininde sinama_kuyruk.json, tekrar sha girmez; madde_commit her commit'i kuyruğa yazar. test 64/64 (test_ekip_kos, test_test_secimi_92, test_sinama_kuyruk), ruff+mypy temiz. dosya: motor/yolharitasi/kos.py, tests/test_sinama_kuyruk.py. Elle yh bitti yolu (koruma.elle_commit) kapsam dışı: yeni madde açıldı
 - [x] **138a** Zincirleme seçici [id:: mot-kos-138a] [dependsOn:: mot-ekp-22] ^mot-kos-138a
   - ust:: mot-kos-138
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]

@@ -109,3 +109,21 @@ class GeciciDalTesti(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class KuyrugaEkleTesti(unittest.TestCase):
+    def test_commit_kuyruga_girer_tekrar_girmez(self):
+        import json
+        from types import SimpleNamespace
+
+        from yolharitasi import kos
+
+        with tempfile.TemporaryDirectory() as d:
+            ayar = SimpleNamespace(durum_dizini=Path(d))
+            self.assertTrue(kos.sinama_kuyruguna_ekle(ayar, "a1"))
+            self.assertFalse(kos.sinama_kuyruguna_ekle(ayar, "a1"))
+            self.assertFalse(kos.sinama_kuyruguna_ekle(ayar, None))
+            self.assertTrue(kos.sinama_kuyruguna_ekle(ayar, "b2"))
+            ham = json.loads((Path(d) / "sinama_kuyruk.json").read_text(encoding="utf-8"))
+            self.assertEqual(ham["a1"]["durum"], "bayat")
+            self.assertEqual(ham["b2"]["durum"], "bekliyor")

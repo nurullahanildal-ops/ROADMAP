@@ -3407,6 +3407,32 @@ def harita_commit(ayar: Ayar, m: Madde, onek: str = "yh gece") -> str | None:
     return sha
 
 
+def sinama_kuyruguna_ekle(ayar: Ayar, sha: str | None) -> bool:
+    """MOT-KOS-137d: ana dala gelen her commit (elle olsa da) sınama kuyruğuna girir. Kuyruk durum dizininde
+    `sinama_kuyruk.json` dosyasında durur; aynı sha ikinci kez eklenmez. Hata sürücüyü durdurmaz (False)."""
+    if not sha:
+        return False
+    from . import olay
+    from .sinama import SinamaKuyrugu
+
+    dosya = ayar.durum_dizini / "sinama_kuyruk.json"
+    try:
+        try:
+            k = SinamaKuyrugu.dict_ten(json.loads(dosya.read_text(encoding="utf-8")))
+        except FileNotFoundError:
+            k = SinamaKuyrugu()
+        eklendi = k.ekle(sha)
+        if eklendi:
+            dosya.parent.mkdir(parents=True, exist_ok=True)
+            dosya.write_text(json.dumps(k.dict_e(), ensure_ascii=False, indent=0) + "\n", encoding="utf-8", newline="\n")
+            olay.yaz(ayar.durum_dizini, "sinama_kuyruk_ekle", sha=sha)
+        return eklendi
+    except (OSError, ValueError, KeyError, AttributeError) as e:
+        with contextlib.suppress(Exception):
+            olay.yaz(ayar.durum_dizini, "sinama_kuyruk_hata", sha=sha, neden=f"{type(e).__name__}: {e}"[:200])
+        return False
+
+
 def madde_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh gece") -> str | None:
     """Sürücünün madde commit'i (MOT-KOS-13, MOT-KOS-50e): madde sırasında değişen yollar + harita kasası; gizli dosya
     girmez, push yok. Gündüz koşusunda da çalışır (K-0139), açık dala (K-0140). Dönüş kısa sha ya da None."""
@@ -3415,6 +3441,7 @@ def madde_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh gece")
     sha = koruma.oto_commit(ayar, m, yollar, onek)
     harita_sha = harita_commit(ayar, m, onek)
     sha = sha or harita_sha
+    sinama_kuyruguna_ekle(ayar, sha)
     if onek in ("yh gece", "yh kos"):  # MOT-KOS-92: N işte bir tam takım; commit'ten sonra: HEAD işi içerir
         try:
             tam_takim_turu(ayar, onek == "yh gece", m.id)
