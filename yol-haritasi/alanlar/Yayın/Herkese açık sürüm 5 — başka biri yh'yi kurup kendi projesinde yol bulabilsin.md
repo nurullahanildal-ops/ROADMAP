@@ -82,7 +82,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - onay:: kişi 2026-12-01: Evet, yap: Sorgu düzeltmesi: Amacın yarısının dayandığı en riskli vars… (panelden, 2026-12-01) (K-0206)
   - oncelik:: P0
   - kanit:: dosya: yol-haritasi/rapor/yarim-hat-gercek-deneme.md · K-0200 cevabı uygulandı: YAY-HER-12 gerçek projede kişi başındayken koşuldu (12a [x]); Deneme 2 asıl projede 19/20, takılan adımlar 11 (ajan çıktısı) ve 14 (güvenlik yanlış alarm), kişiye 3 soru; Deneme 3 kopyada onay turu 'hepsi' ile 20/20, takılan adım yok, asıl proje git durumu değişmedi; ilk devir kartı rapora adsız kondu; bulunan 9 hata madde oldu ve kapandı (MOT-BAS-124..132 hepsi [x]). Karttaki 2 tutarsızlık YAY-HER-12b'de. Kod değişmedi.
-- [ ] **16** yh skill'lerini gerçek Claude ile sına [id:: yay-her-16] ^yay-her-16
+- [x] **16** yh skill'lerini gerçek Claude ile sına [id:: yay-her-16] ^yay-her-16
   - kaynak:: [[F-0050 yh skill'lerini gerçek Claude ile sına]]
   - efor:: sonnet-medium
   - [-] **16a** Tetik eval kümesi ve skill-creator ölçümü, rapor [id:: yay-her-16a] ^yay-her-16a
@@ -100,7 +100,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - oneri:: Ben koşarım: py -3.12 tests/e2e/tetik_olc.py (3 tekrar, 187 çağrı); rapor dolunca madde kapansın
     - bulunan:: 1/1
     - iptal:: kişi kararı 2026-12-09: gerçek Claude ile tetik ölçümü kapsam dışı
-  - [ ] **16b** Uçtan uca durum sınaması betiği, elle çalışır [id:: yay-her-16b] ^yay-her-16b
+  - [x] **16b** Uçtan uca durum sınaması betiği, elle çalışır [id:: yay-her-16b] ^yay-her-16b
     - kaynak:: [[F-0050 yh skill'lerini gerçek Claude ile sına]]
     - efor:: sonnet-medium
     - sade:: Geçici projede üç istek verilir, yh kayıtlarının doğru değiştiği denetlenir.
@@ -113,3 +113,4 @@ kaynak: "[[00 Proje Tanıtımı]]"
     - karar:: K-0210
     - onay:: kisi
     - oncelik:: P0
+    - kanit:: dosya: tests/e2e/durum_sina.py · test 6/6 (tests.test_durum_sina, sahte Claude ile üç istek: nerede kaldık / ekle / sıradaki iş, durum + yh çağrısı + jeton raporu) · ruff temiz · gerçek Claude koşusu elle, kişide: py -3.12 tests/e2e/durum_sina.py

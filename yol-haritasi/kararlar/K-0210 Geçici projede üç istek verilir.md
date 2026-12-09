@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-01
 dugum: yay-her-16b
+uygulandi: 2026-12-09
 ---
 # K-0210 YAY-HER-16b Geçici projede üç istek verilir, yh kayıtlarının doğru değiştiği denetlenir: bu alandaki işler senin onayınla yürür. Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 
