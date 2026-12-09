@@ -678,6 +678,10 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
         st.append(f"okunması muhtemel (geçmiş isabet): {', '.join(ogrenilen)}")
     for d in dersler(ayar, dosyalar(m)):
         st.append(f"ders: {d}")
+    from . import olcum_yeri
+
+    if yer_uyarisi := olcum_yeri.uyari(m):  # EKO-KSF-36
+        st.append(yer_uyarisi)
     st += [f"süreç dersi: {ad}" for ad in kalip.surec_dersleri(ayar) if f"ders: {ad}" not in st]
     bekleyen = kalip.bekleyenler(ayar)
     if bekleyen:

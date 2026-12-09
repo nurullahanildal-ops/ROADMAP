@@ -12,6 +12,7 @@ kod: MOT-BEY
   - dosyalar:: motor/yolharitasi/devir.py,tests/test_devir.py
   - sade:: Devir kartı bu oturumda biten hat adımlarını da 'biten' diye göstersin.
   - bulundu:: yay-her-12
+  - oncelik:: P3
 - [ ] **21** Devir kartı 'Sırada' satırı kişide bekleyen onay turu varken açık dal maddesini öneriyor [id:: mot-bey-21] ^mot-bey-21
   - kabul:: kişiden onay bekleyen hat konusu varken Sırada onu ya da Senden satırını öne alır; testle
   - boyut:: S
@@ -20,3 +21,4 @@ kod: MOT-BEY
   - sade:: Kişi bir onay beklerken kart başka işi 'sırada' diye göstermesin.
   - bulundu:: yay-her-12
   - karar:: K-0580
+  - oncelik:: P3

@@ -42,3 +42,10 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: önlem 0a15afbe (EKO-KTL-10) ile kodda ve testte: kapı eşitlik yerine merge-base --is-ancestor, birleşme izi ve sınama notu denetler; sınama ortasında commit/itme testi geçer · test 22/22 tests/test_eko_kapi.py · bu maddede yeni kod yazılmadı
+- [x] **36** Önlem: Öteki projede yapılan denemenin sayımı o projenin günlüğünden, o makinede yapılır [id:: eko-ksf-36] ^eko-ksf-36
+  - oncelik:: P1
+  - ders:: Öteki projede yapılan denemenin sayımı o projenin günlüğünde
+  - kaynak:: ders Öteki projede yapılan denemenin sayımı o projenin günlüğünde
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: iş paketi öteki projenin olay günlüğünden sayım isteyen, makine kısıtı olmayan maddede uyarıyor · test 203/203 tests/test_olcum_yeri_36.py tests/test_kos.py · ruff ve mypy temiz · dosya: motor/yolharitasi/olcum_yeri.py

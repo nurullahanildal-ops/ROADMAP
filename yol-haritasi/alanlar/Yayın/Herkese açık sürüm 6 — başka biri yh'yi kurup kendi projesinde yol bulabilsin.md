@@ -23,3 +23,4 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - sade:: Denemede kişiye kaç soru sorulduğu ikinci projenin kendi kaydından sayılır.
   - bulundu:: yay-her-12
   - karar:: K-0590
+  - oncelik:: P3
