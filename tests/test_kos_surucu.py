@@ -22,7 +22,7 @@ class SonPassTesti(KosTabani):
         subprocess.run([*g, "init", "-q"], cwd=kok, check=True)
         subprocess.run([*g, "commit", "-q", "--allow-empty", "-m", "x"], cwd=kok, check=True)
         sha = subprocess.run(
-            ["git", "rev-parse", "HEAD"], cwd=kok, capture_output=True, text=True, check=True
+            ["git", "rev-parse", "HEAD"], cwd=kok, capture_output=True, text=True, encoding="utf-8", errors="replace", check=True
         ).stdout.strip()
         kos.son_pass_yaz(self.ayar, sha)
         self.assertEqual(kos.son_pass_sha(self.ayar), sha)

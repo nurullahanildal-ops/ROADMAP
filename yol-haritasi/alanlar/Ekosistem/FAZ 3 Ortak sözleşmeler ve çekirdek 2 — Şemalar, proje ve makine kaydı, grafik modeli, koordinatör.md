@@ -38,7 +38,7 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - efor:: sonnet-medium
   - oncelik:: P3
   - kanit:: test 24/24 tests/test_proje.py · ruff temiz · mypy temiz · paket listesindeki tek hata önceden var (kodlama denetimi, HEAD 968f6209 kopyasında doğrulandı) · dosya: motor/yolharitasi/proje.py, tests/test_proje.py
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **1b-1** Proje kaydını okuma [id:: eko-ckr-1b-1] ^eko-ckr-1b-1
   - ust:: eko-ckr-1b
   - kabul:: katalog.projeler eko/*.toml içindeki geçerli proje kayıtlarını döndürür; bozuk dosya ya da kayıt istisna atmadan hataya düşer, klasör yoksa boş; metin() özet verir; test_eko_katalog okuma testleri geçer, ruff+mypy temiz
