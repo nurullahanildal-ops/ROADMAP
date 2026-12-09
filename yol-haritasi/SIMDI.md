@@ -1,15 +1,19 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %94 (1124 / 1184 yaprak) · güncellendi 2026-12-09T16:29:01+03:00
+yol-haritasi · %94 (1125 / 1185 yaprak) · güncellendi 2026-12-09T16:40:15+03:00
 
-▶ **[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-5a|EKO-CKR-5a]]** Yol testleri · sırada
-  Ekosistem › FAZ 3 Ortak sözleşmeler ve çekirdek › 5 › 5a
+▶ **[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-6a|EKO-CKR-6a]]** Ayar ayrımı · sırada
+  Ekosistem › FAZ 3 Ortak sözleşmeler ve çekirdek › 6 › 6a
 
 ## Sırada
 
-1. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-5a|EKO-CKR-5a]] Yol testleri
-2. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-6a|EKO-CKR-6a]] Ayar ayrımı
-3. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1b-1|EKO-CKR-1b-1]] Proje kaydını okuma
+1. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-6a|EKO-CKR-6a]] Ayar ayrımı
+2. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1b-1|EKO-CKR-1b-1]] Proje kaydını okuma
+3. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-8|EKO-CKR-8]] Çözüm: Skill önerisi: «eko-ckr» iş türü tekrarlıyor
 
-Biten / iptal yaprak: 1149
+## Açık sorunlar
+
+- [[S-0150 Skill önerisi «eko-ckr» iş türü tekrarlıyor]] (skill)
+
+Biten / iptal yaprak: 1150
