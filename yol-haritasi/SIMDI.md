@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (1191 / 1250 yaprak) · güncellendi 2026-12-10T02:50:25+03:00
+yol-haritasi · %95 (1192 / 1251 yaprak) · güncellendi 2026-12-10T02:54:44+03:00
 
-▶ **[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-10b|EKO-CKR-10b]]** Sınıflama ölçütü · sırada
-  Ekosistem › FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça) › 10 › 10b
+▶ **[[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-22|EKO-CKR-22]]** Sınıflama komutu (yh eko proje sinifla) · sırada
+  Ekosistem › FAZ 3 Ortak sözleşmeler ve çekirdek (4. parça) › 22
 
 ## Sırada
 
-1. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-10b|EKO-CKR-10b]] Sınıflama ölçütü
+1. [[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-22|EKO-CKR-22]] Sınıflama komutu (yh eko proje sinifla)
 2. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-11b|EKO-CKR-11b]] İlerleme toplama
 3. [[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-20|EKO-CKR-20]] Ayarlar sızıntı testi boşa geçiyor
 4. [[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-21|EKO-CKR-21]] Kuyruk görünümü makine tablosunda dal yazılmamışsa genel kapsamı yok sayıyor
@@ -29,4 +29,4 @@ yol-haritasi · %95 (1191 / 1250 yaprak) · güncellendi 2026-12-10T02:50:25+03:
 
 - [[S-0170 yh kos 2 deneme kapanmadı]] (engel)
 
-Biten / iptal yaprak: 1216
+Biten / iptal yaprak: 1217

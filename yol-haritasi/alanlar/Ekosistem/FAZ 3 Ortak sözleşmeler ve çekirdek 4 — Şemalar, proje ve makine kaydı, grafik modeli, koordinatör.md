@@ -19,3 +19,9 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - bulundu:: eko-ckr-9
   - karar:: K-0749
   - oncelik:: P3
+- [ ] **22** Sınıflama komutu (yh eko proje sinifla) [id:: eko-ckr-22] ^eko-ckr-22
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/cli.py,tests/test_eko_katalog.py
+  - sade:: bir klasörün proje mi modül mü olduğu önerisi komutla görülür
+  - bulundu:: eko-ckr-10b
+  - karar:: K-0760
