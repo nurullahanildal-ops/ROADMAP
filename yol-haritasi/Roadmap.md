@@ -3,13 +3,13 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%99 bitti** (1104 / 1111) · v0.1 %91 · bitiş ~1 gün
+**%99 bitti** (1105 / 1111) · v0.1 %91 · bitiş ~1 gün
 
 **Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %91 · ~~v1.0 Açık sürüm~~
 
 ▶ **Şimdi:** [[Beyin ve devir 4 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-20|MOT-BEY-20 Devir kartı 'Biten yok' diyor; oturumda yarım hat adımları kapanmışken]] · Motor › Beyin ve devir (4. parça) › 20
-**Sıradaki:** 2. [[Beyin ve devir 4 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-21|MOT-BEY-21]] · 3. [[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-18|MOT-EKP-18]] · 4. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-136|MOT-KOS-136]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (1055 bitti kaydı, 14 gün)
+**Sıradaki:** 2. [[Beyin ve devir 4 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-21|MOT-BEY-21]] · 3. [[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-18|MOT-EKP-18]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (1056 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -265,9 +265,7 @@ flowchart TD
 - ~~[[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (25. parça)]]~~
 - ~~[[Plan yürütücü 26 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (26. parça)]]~~
 - ~~[[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (27. parça)]]~~
-- -- **[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (28. parça)]]**
-  - ~~[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-135|135 Ekip dalı sınanırken sürücü canlı aşama yazar; panel takılma sanmaz]]~~
-  - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-136|136 Kapısı kapalı son evre maddesi [/] kalınca iki makinenin koşusu bekliyor]] · sıra 4
+- ~~[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (28. parça)]]~~
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~
