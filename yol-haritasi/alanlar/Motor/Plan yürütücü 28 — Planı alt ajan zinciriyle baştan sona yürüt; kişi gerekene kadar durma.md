@@ -84,12 +84,13 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: test_sinama 5/5 geçti; ruff ve mypy temiz; dosya: motor/yolharitasi/sinama.py, tests/test_sinama.py
-  - [ ] **139c** test_kos bölme [id:: mot-kos-139c] [dependsOn:: mot-kos-139b] ^mot-kos-139c
+  - [x] **139c** test_kos bölme [id:: mot-kos-139c] [dependsOn:: mot-kos-139b] ^mot-kos-139c
     - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
     - sade:: en uzun test dosyası (345 sn) test kimliği düzeyinde parçalanır
-    - dosyalar:: tests/test_kos.py
+    - dosyalar:: tests/test_kos.py, tests/kos_taban.py
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: test: test_kos 4 dosyaya bölündü (test_kos, _b, _c, _d), 103 test, hepsi geçti (OK); ruff temiz; mypy temiz; dosya: tests/test_kos.py, tests/test_kos_b.py, tests/test_kos_c.py, tests/test_kos_d.py, tests/kos_taban.py
   - [ ] **139d** Sürücü son PASS SHA'sı [id:: mot-kos-139d] [dependsOn:: mot-kos-139c] ^mot-kos-139d
     - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
     - sade:: koşu sürücüsü geliştirme ağacı yerine son geçen SHA'yı çalıştırır
