@@ -117,11 +117,12 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: test 81/81: tests.test_kod_kok_6b (yeni) + backend/ayikla/bosluk/arac/ci/ayar testleri; ruff temiz; mypy temiz; dosya: motor/yolharitasi/backend.py, tests/test_kod_kok_6b.py
-  - [ ] **6c** İki depoya commit [id:: eko-ckr-6c] [dependsOn:: eko-ckr-6b] ^eko-ckr-6c
+  - [x] **6c** İki depoya commit [id:: eko-ckr-6c] [dependsOn:: eko-ckr-6b] ^eko-ckr-6c
     - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
     - dosyalar:: motor/yolharitasi/git.py, motor/yolharitasi/kos.py, motor/yolharitasi/ekip_kos.py, motor/yolharitasi/kanca.py
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: test 52/52: tests.test_iki_depo_commit_6c (yeni, 3) + koruma/ayar/kod_kok_6b testleri; ruff temiz; mypy temiz; dosya: motor/yolharitasi/git.py, motor/yolharitasi/kos.py, tests/test_iki_depo_commit_6c.py
 - [ ] **7** yh-kur kaydol akışı [id:: eko-ckr-7] [dependsOn:: eko-ckr-6] ^eko-ckr-7
   - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
   - efor:: sonnet-medium
