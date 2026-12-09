@@ -4,12 +4,12 @@
 # pull_request tetiklemesi yok: host kipinde depo kodu doğrudan masaüstünde çalışır.
 # Push tetiklemesi de yok: Gitea 1.22 aynı dala yeni push gelince süren koşuyu iptal ediyor; koşu sürücüsü birkaç
 # dakikada bir ittiği için ~25 dk'lık takım hiç bitmiyordu (2026-12-09: task 3, 18. dakikada iptal). Zamanlanmış koşu
-# ana dalın ucunu iki saatte bir sınar.
+# ana dalın ucunu her gece saat 01:00da bir kez sınar.
 name: CI
 
 on:
   schedule:
-    - cron: "40 */2 * * *"
+    - cron: "0 1 * * *"
   workflow_dispatch:
 
 jobs:

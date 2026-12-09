@@ -28,6 +28,11 @@ class GiteaCiTest(unittest.TestCase):
         self.assertNotIn("\n  push:", self.metin)
         self.assertIn("\n  schedule:\n    - cron: ", self.metin)
 
+    def test_gece_tek_kosu(self) -> None:
+        # iki saatte bir değil, gecede bir: sık koşu makineyi tutuyordu (MOT-KOS-139e)
+        self.assertIn('- cron: "0 1 * * *"', self.metin)
+        self.assertNotIn("*/2", self.metin)
+
     def test_runner_baslatici_yukseltmez(self) -> None:
         # host kipinde işler başlatanın yetkisiyle koşar: betik yönetici istemez, ikinci kopya açmaz
         betik = (AKIS.parents[2] / "araclar" / "gitea" / "runner.ps1").read_text(encoding="utf-8")

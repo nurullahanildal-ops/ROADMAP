@@ -72,7 +72,7 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - oncelik:: P3
   - kanit:: test 11/11 (test_sinama), ruff ve mypy temiz. dosya: motor/yolharitasi/sinama.py, tests/test_sinama.py
-- [ ] **139** Makine profili ve politika [id:: mot-kos-139] ^mot-kos-139
+- [x] **139** Makine profili ve politika [id:: mot-kos-139] ^mot-kos-139
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - efor:: sonnet-medium
   - [x] **139a** Ölçülen profil [id:: mot-kos-139a] ^mot-kos-139a
@@ -103,9 +103,10 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test_kos_surucu 3/3 + test_kos, _b, _c, _d geçti; ruff temiz; mypy temiz; kos.py: son_pass_yaz/son_pass_sha, tam takım geçince SHA kaydı; dosya: motor/yolharitasi/kos.py, tests/test_kos_surucu.py
-  - [ ] **139e** Gitea gece tek koşu [id:: mot-kos-139e] [dependsOn:: mot-kos-139d] ^mot-kos-139e
+  - [x] **139e** Gitea gece tek koşu [id:: mot-kos-139e] [dependsOn:: mot-kos-139d] ^mot-kos-139e
     - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
     - sade:: masaüstündeki iki saatte bir tam test gece bire iner; tam takım boştaki makinede koşar
-    - dosyalar:: .gitea/workflows/ci.yml
+    - dosyalar:: .gitea/workflows/ci.yml, tests/test_gitea_ci.py
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 13/13: tests.test_gitea_ci tests.test_ci_kirmizi
