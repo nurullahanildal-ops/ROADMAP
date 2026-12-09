@@ -22,12 +22,14 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - efor:: sonnet-medium
   - oncelik:: P2
   - kanit:: test 41/41 (test_proje, test_eko_katalog), ruff temiz, mypy temiz; dosya: motor/yolharitasi/proje.py, motor/yolharitasi/cli.py, tests/test_proje.py
-- [ ] **7b** yh-kur skill'i kaydola döner [id:: eko-ckr-7b] [dependsOn:: eko-ckr-7a] ^eko-ckr-7b
+- [x] **7b** yh-kur skill'i kaydola döner [id:: eko-ckr-7b] [dependsOn:: eko-ckr-7a] ^eko-ckr-7b
   - ust:: eko-ckr-7
   - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
   - dosyalar:: skills/yh-kur/SKILL.md, tests/test_eklenti.py, tests/test_kur.py
   - efor:: sonnet-medium
   - oncelik:: P3
+  - kanit:: test 293/293 OK (paket listesi + test_dvr_skill, test_yarim_sira, test_baslatici), ruff temiz, mypy temiz; dosya: skills/yh-kur/SKILL.md, tests/test_eklenti.py, tests/test_kur.py
+  - bulunan:: 0/1
 - [ ] **7c** Eski düzen uyarısı [id:: eko-ckr-7c] [dependsOn:: eko-ckr-7a] ^eko-ckr-7c
   - ust:: eko-ckr-7
   - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]

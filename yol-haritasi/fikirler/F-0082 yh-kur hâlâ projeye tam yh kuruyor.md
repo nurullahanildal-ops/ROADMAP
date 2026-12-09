@@ -8,7 +8,7 @@ boyut: XL
 merdiven: 1
 dogrulandi: evet
 maddeler: eko-ckr-6, eko-ckr-6a, eko-ckr-6b, eko-ckr-6c, eko-ckr-6d, eko-ckr-7, eko-ckr-7a, eko-ckr-7b, eko-ckr-7c
-ilerleme: 6/9
+ilerleme: 7/9
 ---
 # F-0082 yh-kur hâlâ projeye tam yh kuruyor (yh init: harita, hafıza, kilometre projede);
 
