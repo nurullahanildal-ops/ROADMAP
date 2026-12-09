@@ -317,6 +317,14 @@ class ElleKapiTesti(EkipKurulum):
         self.assertEqual(n, 0)  # aynı uç bir daha sınanmaz
         self.assertEqual(self.uzak_uc(), once)
 
+    def test_sifir_test_elle_commiti_itmez(self) -> None:
+        once = self.uzak_uc()
+        self.commitle("arac.py", "yh elle: deneme")
+        with mock.patch("yolharitasi.kos._test_komutu", return_value="py -m unittest"):
+            not_ = ekip_kos.ana_it(self.ayar, lambda k, d: (0, "Ran 0 tests in 0.0s\n\nOK\n"))
+        self.assertIn("itilmedi", not_)
+        self.assertEqual(self.uzak_uc(), once)
+
     def test_gecen_elle_commit_itilir(self) -> None:
         uc = self.commitle("arac.py", "düzeltme")
         self.assertEqual(self.it(rc=0), ("ekip: main itildi", 1))

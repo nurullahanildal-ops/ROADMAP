@@ -3,14 +3,14 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%92 bitti** (1142 / 1229) · FAZ %95 · bitiş ~2 gün
+**%93 bitti** (1143 / 1229) · FAZ %97 · bitiş ~2 gün
 
-**Kilometre taşları:** FAZ 0 Keşif ve ana plan %95 · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · FAZ 3 Ortak sözleşmeler ve çekirdek %46 · FAZ 6 C diski ve fiziksel düzen %0 · FAZ 4 Ortak beyin ve beceriler %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6-C Eski kaynak temizliği %0 · FAZ 8 VAREZ tam entegrasyon %0 · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %0 · ~~v1.0 Açık sürüm~~
+**Kilometre taşları:** FAZ 0 Keşif ve ana plan %97 · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · FAZ 3 Ortak sözleşmeler ve çekirdek %46 · FAZ 6 C diski ve fiziksel düzen %0 · FAZ 4 Ortak beyin ve beceriler %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6-C Eski kaynak temizliği %0 · FAZ 8 VAREZ tam entegrasyon %0 · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %0 · ~~v1.0 Açık sürüm~~
 
-▶ **Şimdi:** [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-41|EKO-KSF-41 Önlem: Boş test seçimi geçti sayılmaz]] · Ekosistem › FAZ 0 Keşif ve ana plan (4. parça) › 41
-**Sıradaki:** 2. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-42|EKO-KSF-42]] · 3. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139c|MOT-KOS-139c]] · 4. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137c|MOT-KOS-137c]]
+▶ **Şimdi:** [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-42|EKO-KSF-42 Önlem: Etkilenen test seçimi depo çapı bekçi testlerini atlar]] · Ekosistem › FAZ 0 Keşif ve ana plan (4. parça) › 42
+**Sıradaki:** 2. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139c|MOT-KOS-139c]] · 3. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137c|MOT-KOS-137c]] · 4. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138a|MOT-KOS-138a]]
 **Açık sorunlar (1):** [[S-0150 Skill önerisi «eko-ckr» iş türü tekrarlıyor|S-0150]]
-**Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (1073 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (1074 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -77,8 +77,8 @@ flowchart TD
   - ~~[[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-37|37 Önlem: Son evre maddesi [/] kalınca iki makinenin koşusu kilitlenir]]~~
   - ~~[[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-38|38 Önlem: Token tasarrufu iki düzeyde ölçülür: araç çıktısı ve oturum toplamı]]~~
   - ~~[[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-40|40 Önlem: Skill talimatı paket sözleşmesini tekrarlamamalı, çelişmemeli]]~~
-  - ▶ **[[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-41|41 Önlem: Boş test seçimi geçti sayılmaz]]** · sıra 1
-  - ★ [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-42|42 Önlem: Etkilenen test seçimi depo çapı bekçi testlerini atlar]] · sıra 2
+  - ~~[[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-41|41 Önlem: Boş test seçimi geçti sayılmaz]]~~
+  - ▶ **[[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-42|42 Önlem: Etkilenen test seçimi depo çapı bekçi testlerini atlar]]** · sıra 1
 - ~~[[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı]]~~
 - ~~[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı (2. parça)]]~~
 - ~~[[FAZ 1 Ortak Git altyapısı 3 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı (3. parça)]]~~
@@ -262,7 +262,7 @@ flowchart TD
 - ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu|Ekip kipi — her makine GitHub klonundan bağımsız geliştirici (2. parça)]]~~
 - -- **[[Ekip kipi 3 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu|Ekip kipi — her makine GitHub klonundan bağımsız geliştirici (3. parça)]]**
   - ~~[[Ekip kipi 3 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-20|20 Harita notu birleştirme: geri bırakılan madde ile kapanış çakışıyor]]~~
-  - ★ [[Ekip kipi 3 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-25|25 test_bekci ana dalda kırık: K-0659 cevabındaki öteki proje adı bekçiye takılıyor]] · sıra 7
+  - ★ [[Ekip kipi 3 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-25|25 test_bekci ana dalda kırık: K-0659 cevabındaki öteki proje adı bekçiye takılıyor]] · sıra 6
 - ~~[[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol|Harita]]~~
 - ~~[[Harita 2 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (2. parça)]]~~
 - ~~[[Harita 3 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (3. parça)]]~~
@@ -305,23 +305,23 @@ flowchart TD
 - -- **[[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (27. parça)]]**
   - ~~[[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-132|132 Boştaki makine kendi kapsamı dışından uygun işi ödünç alır]]~~
   - ~~[[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-134|134 ekip al KIRIK: düşen testin hata satırları saklansın; test_iki_yuva_ayni_anda_cakisan_beklemede havuzlu takımda kararsız]]~~
-  - -- [[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137|137 Sınama kuyruğu]] · sıra 4
+  - -- [[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137|137 Sınama kuyruğu]] · sıra 3
     - ~~[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137a|137a Sınama durum modeli]]~~
     - ~~[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137b|137b Ref kuyruğu]]~~
-    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137c|137c Geçici dalda koşu]] · sıra 4
-    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137d|137d Elle commit kuyruğa]] · sıra 8
-  - ★ [[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138|138 Test seviyeleri]] · sıra 5
-    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138a|138a Zincirleme seçici]] · sıra 5
-    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138b|138b L0–L3 seviyeleri]] · sıra 9
+    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137c|137c Geçici dalda koşu]] · sıra 3
+    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137d|137d Elle commit kuyruğa]] · sıra 7
+  - ★ [[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138|138 Test seviyeleri]] · sıra 4
+    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138a|138a Zincirleme seçici]] · sıra 4
+    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138b|138b L0–L3 seviyeleri]] · sıra 8
 - -- **[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (28. parça)]]**
   - ~~[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-135|135 Ekip dalı sınanırken sürücü canlı aşama yazar; panel takılma sanmaz]]~~
   - ~~[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-136|136 Kapısı kapalı son evre maddesi [/] kalınca iki makinenin koşusu bekliyor]]~~
-  - -- [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139|139 Makine profili ve politika]] · sıra 3
+  - -- [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139|139 Makine profili ve politika]] · sıra 2
     - ~~[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139a|139a Ölçülen profil]]~~
     - ~~[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139b|139b Sınama politikası]]~~
-    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139c|139c test_kos bölme]] · sıra 3
-    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139d|139d Sürücü son PASS SHA'sı]] · sıra 6
-    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139e|139e Gitea gece tek koşu]] · sıra 10
+    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139c|139c test_kos bölme]] · sıra 2
+    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139d|139d Sürücü son PASS SHA'sı]] · sıra 5
+    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139e|139e Gitea gece tek koşu]] · sıra 9
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~

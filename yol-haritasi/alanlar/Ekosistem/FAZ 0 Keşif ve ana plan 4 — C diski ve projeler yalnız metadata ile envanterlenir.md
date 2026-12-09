@@ -70,12 +70,13 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 5/5 · dosya: tests/test_skill_sozlesme_eko40.py · ruff ve mypy temiz
-- [ ] **41** Önlem: Boş test seçimi geçti sayılmaz [id:: eko-ksf-41] ^eko-ksf-41
+- [x] **41** Önlem: Boş test seçimi geçti sayılmaz [id:: eko-ksf-41] ^eko-ksf-41
   - oncelik:: P1
   - ders:: Boş test seçimi geçti sayılmaz
   - kaynak:: ders Boş test seçimi geçti sayılmaz
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: dosya: tests/test_ekip_al.py · test 32/32 (tests.test_ekip_al + tests.test_altsurec_kodlama); 0 testli elle commit itilmez testi eklendi, ruff ve mypy temiz
 - [ ] **42** Önlem: Etkilenen test seçimi depo çapı bekçi testlerini atlar [id:: eko-ksf-42] ^eko-ksf-42
   - oncelik:: P1
   - ders:: Etkilenen test seçimi depo çapı bekçi testlerini atlar
