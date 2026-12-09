@@ -962,6 +962,33 @@ def _tam_takim_kaydi(ayar: Ayar) -> Path:
     return ayar.kok / ".yolharitasi" / TAM_TAKIM_DOSYASI
 
 
+def _son_pass_dosyasi(ayar: Ayar) -> Path:
+    return ayar.kok / ".yolharitasi" / "son-pass.json"
+
+
+def son_pass_yaz(ayar: Ayar, sha: str) -> None:
+    """Tam takım geçince SHA kaydedilir (MOT-KOS-139d)."""
+    if not sha:
+        return
+    d = _son_pass_dosyasi(ayar)
+    d.parent.mkdir(parents=True, exist_ok=True)
+    d.write_text(json.dumps({"sha": sha}), encoding="utf-8")
+
+
+def son_pass_sha(ayar: Ayar) -> str | None:
+    """Son geçen SHA; HEAD'in atası değilse (ya da yoksa) None: sürücü o zaman HEAD'e döner."""
+    from .koruma import _git
+
+    try:
+        sha = str(json.loads(_son_pass_dosyasi(ayar).read_text(encoding="utf-8")).get("sha") or "")
+    except (OSError, ValueError, AttributeError):
+        return None
+    if not sha:
+        return None
+    rc, _ = _git(ayar.kod_kok, "merge-base", "--is-ancestor", sha, "HEAD", zaman=30)
+    return sha if rc == 0 else None
+
+
 def tam_takim_sayaci(ayar: Ayar, olaylar: list[dict[str, Any]] | None = None) -> int:
     """Son tam takım başlangıcından beri kanıtla kapanan iş sayısı (`kos_kaydet` tamam; olaylardan okunur: sürücü
     yeniden başlasa da sayaç sürer)."""
@@ -1329,6 +1356,8 @@ def tam_takim_denetle(
     if artik:
         sonuc.update(artik=len(artik), artik_ornek=artik[:5])
     olay.yaz(ayar.durum_dizini, "kos_tam_takim", **sonuc)
+    if sonuc["sonuc"] == "geçti":
+        son_pass_yaz(ayar, str(sonuc.get("sha") or ""))
     _git(ayar.kod_kok, "worktree", "remove", "--force", str(k.get("hedef")), zaman=120)
     _git(ayar.kod_kok, "worktree", "prune", zaman=60)
     gecici_sil(str(k.get("gecici")))

@@ -1,25 +1,26 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %92 (1142 / 1228 yaprak) · güncellendi 2026-12-09T21:08:24+03:00
+yol-haritasi · %93 (1148 / 1229 yaprak) · güncellendi 2026-12-09T21:16:04+03:00
 
-▶ **[[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-23|MOT-EKP-23]]** Çözüm: Elle commit test kapısından geçmiyor · sırada
-  Motor › Ekip kipi — her makine GitHub klonundan bağımsız geliştirici › 23
+▶ **[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1b-3|EKO-CKR-1b-3]]** Proje kaydı komutu (yh eko proje) · sırada
+  Ekosistem › FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça) › 1 › 1b › 1b-3
 
 ## Sırada
 
-1. [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-23|MOT-EKP-23]] Çözüm: Elle commit test kapısından geçmiyor
-2. [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-24|MOT-EKP-24]] Çözüm: Bölünmüş üst madde sahipliği alan kilidini tutuyor
-3. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-40|EKO-KSF-40]] Önlem: Skill talimatı paket sözleşmesini tekrarlamamalı, çelişmemeli
-4. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-41|EKO-KSF-41]] Önlem: Boş test seçimi geçti sayılmaz
-5. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139d|MOT-KOS-139d]] Sürücü son PASS SHA'sı
-6. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138b|MOT-KOS-138b]] L0–L3 seviyeleri
-7. [[Ekip kipi 3 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-25|MOT-EKP-25]] test_bekci ana dalda kırık: K-0659 cevabındaki öteki proje adı bekçiye takılıyor
+1. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1b-3|EKO-CKR-1b-3]] Proje kaydı komutu (yh eko proje)
+2. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-7a|EKO-DSK-7a]] Yol etkisi sorgusu
+3. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-11a|EKO-CKR-11a]] Şirket haritası iskeleti
+4. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-7b|EKO-CKR-7b]] yh-kur skill'i kaydola döner
+5. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-7c|EKO-CKR-7c]] Eski düzen uyarısı
+6. [[FAZ 3 Ortak sözleşmeler ve çekirdek 3 — harita kökü kod kökünden ayrılır#^eko-ckr-12a|EKO-CKR-12a]] Görünen adlar
+7. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-8a|EKO-DSK-8a]] Kalıntı taraması
+8. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-8|EKO-CKR-8]] Çözüm: Skill önerisi: «eko-ckr» iş türü tekrarlıyor
+9. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137d|MOT-KOS-137d]] Elle commit kuyruğa
+10. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138b|MOT-KOS-138b]] L0–L3 seviyeleri
 
 ## Açık sorunlar
 
 - [[S-0150 Skill önerisi «eko-ckr» iş türü tekrarlıyor]] (skill)
-- [[S-0165 Elle commit test kapısından geçmiyor]] (hata)
-- [[S-0167 Bölünmüş üst madde sahipliği alan kilidini tutuyor]] (hata)
 
-Biten / iptal yaprak: 1167
+Biten / iptal yaprak: 1173

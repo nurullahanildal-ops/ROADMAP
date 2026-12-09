@@ -93,12 +93,13 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: test: test_kos 4 dosyaya bölündü (test_kos, _b, _c, _d), 103 test, hepsi geçti (OK); ruff temiz; mypy temiz; dosya: tests/test_kos.py, tests/test_kos_b.py, tests/test_kos_c.py, tests/test_kos_d.py, tests/kos_taban.py
-  - [ ] **139d** Sürücü son PASS SHA'sı [id:: mot-kos-139d] [dependsOn:: mot-kos-139c] ^mot-kos-139d
+  - [x] **139d** Sürücü son PASS SHA'sı [id:: mot-kos-139d] [dependsOn:: mot-kos-139c] ^mot-kos-139d
     - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
     - sade:: koşu sürücüsü geliştirme ağacı yerine son geçen SHA'yı çalıştırır
     - dosyalar:: motor/yolharitasi/kos.py, tests/test_kos_surucu.py
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test_kos_surucu 3/3 + test_kos, _b, _c, _d geçti; ruff temiz; mypy temiz; kos.py: son_pass_yaz/son_pass_sha, tam takım geçince SHA kaydı; dosya: motor/yolharitasi/kos.py, tests/test_kos_surucu.py
   - [ ] **139e** Gitea gece tek koşu [id:: mot-kos-139e] [dependsOn:: mot-kos-139d] ^mot-kos-139e
     - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
     - sade:: masaüstündeki iki saatte bir tam test gece bire iner; tam takım boştaki makinede koşar
