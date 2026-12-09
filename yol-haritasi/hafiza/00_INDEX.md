@@ -132,3 +132,4 @@
 - [[Test klonunda git kimliği yok CI'da birleştirme commit'i düş]] — GitHub Actions'ta test_guncelle 2 test kırmızı: unable to auto-detect email addr
 - [[Dal birleşmedi engeli yama ana dalda eşdeğerse sahte]] — S-0088: 'MOT-KOS-119 kodu kendi dalında commit'li ama ana dala birleşmedi' engel
 - [[Canlı depoda sınama eşitlik değil ileri gidiş denetlenir]] — Katılım kapısı gece koşusu sürerken kaldı: HEAD, origin/main ya da harita dosyas
+- [[Öteki projede yapılan denemenin sayımı o projenin günlüğünde]] — Deneme kaydında soru sayısı olay günlüğünden istendi; ikinci projenin günlüğü ya

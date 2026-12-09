@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %99 (1103 / 1106 yaprak) · güncellendi 2026-12-09T04:10:57+03:00
+yol-haritasi · %99 (1103 / 1109 yaprak) · güncellendi 2026-12-09T04:14:50+03:00
 
-▶ **[[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12b|YAY-HER-12b]]** Deneme kaydı: sorulan soru sayısı, takılan adımlar, bulunan hatalar madde olarak bağlanır · sırada
-  Yayın › Herkese açık sürüm (5. parça) › 12 › 12b
+▶ **[[Beyin ve devir 4 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-20|MOT-BEY-20]]** Devir kartı 'Biten yok' diyor; oturumda yarım hat adımları kapanmışken · sırada
+  Motor › Beyin ve devir (4. parça) › 20
 
 ## Sırada
 
-1. [[Herkese açık sürüm 5 — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-12b|YAY-HER-12b]] Deneme kaydı: sorulan soru sayısı, takılan adımlar, bulunan hatalar madde olarak bağlanır
-2. [[Herkese açık sürüm — başka biri yh'yi kurup kendi projesinde yol bulabilsin#^yay-her-1m|YAY-HER-1m]] Tarayıcıyla paylaşım: harita bitince Claude, Claude in Chrome ile GitHub'da yetenek reposunu açar; About, topics, README docs/YAYIN-METNI.md'den; şimdilik bekler (kişi izni 2026-11-26, başlarken son kez söylenir)
+1. [[Beyin ve devir 4 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-20|MOT-BEY-20]] Devir kartı 'Biten yok' diyor; oturumda yarım hat adımları kapanmışken
+2. [[Beyin ve devir 4 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı#^mot-bey-21|MOT-BEY-21]] Devir kartı 'Sırada' satırı kişide bekleyen onay turu varken açık dal maddesini öneriyor
 
 Biten / iptal yaprak: 1128
