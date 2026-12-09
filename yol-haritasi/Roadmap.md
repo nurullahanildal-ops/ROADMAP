@@ -3,14 +3,14 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%92 bitti** (1136 / 1226) · FAZ %97 · bitiş ~2 gün
+**%92 bitti** (1137 / 1228) · FAZ %95 · bitiş ~2 gün
 
-**Kilometre taşları:** FAZ 0 Keşif ve ana plan %97 · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · FAZ 3 Ortak sözleşmeler ve çekirdek %46 · FAZ 6 C diski ve fiziksel düzen %0 · FAZ 4 Ortak beyin ve beceriler %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6-C Eski kaynak temizliği %0 · FAZ 8 VAREZ tam entegrasyon %0 · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %0 · ~~v1.0 Açık sürüm~~
+**Kilometre taşları:** FAZ 0 Keşif ve ana plan %95 · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · FAZ 3 Ortak sözleşmeler ve çekirdek %46 · FAZ 6 C diski ve fiziksel düzen %0 · FAZ 4 Ortak beyin ve beceriler %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6-C Eski kaynak temizliği %0 · FAZ 8 VAREZ tam entegrasyon %0 · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %0 · ~~v1.0 Açık sürüm~~
 
-▶ **Şimdi:** [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-22|MOT-EKP-22 Çözüm: ekip al seçicisi depo çapı bekçi testlerini atlıyor]] · Motor › Ekip kipi — her makine GitHub klonundan bağımsız geliştirici › 22
-**Sıradaki:** 2. [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-23|MOT-EKP-23]] · 3. [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-24|MOT-EKP-24]] · 4. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-40|EKO-KSF-40]]
-**Açık sorunlar (4):** [[S-0150 Skill önerisi «eko-ckr» iş türü tekrarlıyor|S-0150]] · [[S-0163 ekip al seçicisi depo çapı bekçi testlerini atlıyo|S-0163]] · [[S-0165 Elle commit test kapısından geçmiyor|S-0165]] · [[S-0167 Bölünmüş üst madde sahipliği alan kilidini tutuyor|S-0167]]
-**Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (1069 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-23|MOT-EKP-23 Çözüm: Elle commit test kapısından geçmiyor]] · Motor › Ekip kipi — her makine GitHub klonundan bağımsız geliştirici › 23
+**Sıradaki:** 2. [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-24|MOT-EKP-24]] · 3. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-40|EKO-KSF-40]] · 4. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-41|EKO-KSF-41]]
+**Açık sorunlar (3):** [[S-0150 Skill önerisi «eko-ckr» iş türü tekrarlıyor|S-0150]] · [[S-0165 Elle commit test kapısından geçmiyor|S-0165]] · [[S-0167 Bölünmüş üst madde sahipliği alan kilidini tutuyor|S-0167]]
+**Bitiş:** en iyi ~1 gün · olası ~2 gün · kötü ~2 gün · güven orta (1070 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -76,7 +76,8 @@ flowchart TD
   - ~~[[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-36|36 Önlem: Öteki projede yapılan denemenin sayımı o projenin günlüğünden, o makinede yapılır]]~~
   - ~~[[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-37|37 Önlem: Son evre maddesi [/] kalınca iki makinenin koşusu kilitlenir]]~~
   - ~~[[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-38|38 Önlem: Token tasarrufu iki düzeyde ölçülür: araç çıktısı ve oturum toplamı]]~~
-  - ★ [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-40|40 Önlem: Skill talimatı paket sözleşmesini tekrarlamamalı, çelişmemeli]] · sıra 4
+  - ★ [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-40|40 Önlem: Skill talimatı paket sözleşmesini tekrarlamamalı, çelişmemeli]] · sıra 3
+  - ★ [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-41|41 Önlem: Boş test seçimi geçti sayılmaz]] · sıra 4
 - ~~[[FAZ 1 Ortak Git altyapısı — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı]]~~
 - ~~[[FAZ 1 Ortak Git altyapısı 2 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı (2. parça)]]~~
 - ~~[[FAZ 1 Ortak Git altyapısı 3 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı (3. parça)]]~~
@@ -268,11 +269,13 @@ flowchart TD
   - ~~[[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-9|9 Makineden makineye koşu başlatma ve iş alma sırası]]~~
   - ~~[[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-12|12 Çözüm: Skill önerisi: «mot-ekp» iş türü tekrarlıyor]]~~
   - ~~[[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-21|21 Çözüm: ekip al boş test seçimini geçti sayıyor]]~~
-  - ▶ **[[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-22|22 Çözüm: ekip al seçicisi depo çapı bekçi testlerini atlıyor]]** · sıra 1
-  - ★ [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-23|23 Çözüm: Elle commit test kapısından geçmiyor]] · sıra 2
-  - ★ [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-24|24 Çözüm: Bölünmüş üst madde sahipliği alan kilidini tutuyor]] · sıra 3
+  - ~~[[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-22|22 Çözüm: ekip al seçicisi depo çapı bekçi testlerini atlıyor]]~~
+  - ▶ **[[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-23|23 Çözüm: Elle commit test kapısından geçmiyor]]** · sıra 1
+  - ★ [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-24|24 Çözüm: Bölünmüş üst madde sahipliği alan kilidini tutuyor]] · sıra 2
 - ~~[[Ekip kipi 2 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu|Ekip kipi — her makine GitHub klonundan bağımsız geliştirici (2. parça)]]~~
-- ~~[[Ekip kipi 3 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu|Ekip kipi — her makine GitHub klonundan bağımsız geliştirici (3. parça)]]~~
+- -- **[[Ekip kipi 3 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu|Ekip kipi — her makine GitHub klonundan bağımsız geliştirici (3. parça)]]**
+  - ~~[[Ekip kipi 3 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-20|20 Harita notu birleştirme: geri bırakılan madde ile kapanış çakışıyor]]~~
+  - ★ [[Ekip kipi 3 — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-25|25 test_bekci ana dalda kırık: K-0659 cevabındaki öteki proje adı bekçiye takılıyor]] · sıra 11
 - ~~[[Harita — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol|Harita]]~~
 - ~~[[Harita 2 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (2. parça)]]~~
 - ~~[[Harita 3 — Projenin her ayrıntısını tek panelde görmek nerede kaldık|Harita (3. parça)]]~~
@@ -319,10 +322,10 @@ flowchart TD
     - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137a|137a Sınama durum modeli]] · sıra 5
     - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137b|137b Ref kuyruğu]] · sıra 6
     - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137c|137c Geçici dalda koşu]] · sıra 8
-    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137d|137d Elle commit kuyruğa]] · sıra 11
+    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137d|137d Elle commit kuyruğa]] · sıra 12
   - ★ [[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138|138 Test seviyeleri]] · sıra 9
     - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138a|138a Zincirleme seçici]] · sıra 9
-    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138b|138b L0–L3 seviyeleri]] · sıra 12
+    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138b|138b L0–L3 seviyeleri]] · sıra 13
 - -- **[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (28. parça)]]**
   - ~~[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-135|135 Ekip dalı sınanırken sürücü canlı aşama yazar; panel takılma sanmaz]]~~
   - ~~[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-136|136 Kapısı kapalı son evre maddesi [/] kalınca iki makinenin koşusu bekliyor]]~~
@@ -331,7 +334,7 @@ flowchart TD
     - ~~[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139b|139b Sınama politikası]]~~
     - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139c|139c test_kos bölme]] · sıra 7
     - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139d|139d Sürücü son PASS SHA'sı]] · sıra 10
-    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139e|139e Gitea gece tek koşu]] · sıra 13
+    - ★ [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-139e|139e Gitea gece tek koşu]] · sıra 14
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~

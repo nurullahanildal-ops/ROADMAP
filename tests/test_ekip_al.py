@@ -87,6 +87,29 @@ class EkipAlTesti(EkipKurulum):
         self.assertIn("test KIRIK", metin)
         self.assertIn("bağlı test yok, tam takım koştu", metin)
 
+    def test_sina_etkilenen_kipinde_her_zaman_listesi_eklenir(self) -> None:
+        """S-0163: depo çapı bekçi testi import bağı olmadan da koşar; ağaçta olmayan yol atlanır."""
+        (self.kok / "tests").mkdir(exist_ok=True)
+        (self.kok / "tests" / "test_bekci_ornek.py").write_text("import unittest\n", encoding="utf-8")
+        git(self.kok, "add", "tests/test_bekci_ornek.py")
+        git(self.kok, "commit", "-q", "-m", "bekçi testi")
+        ayar = self.ayar
+        ayar.ham.setdefault("ekip", {})["her_zaman"] = ["tests/test_bekci_ornek.py", "tests/test_olmayan.py"]
+        tam = "py -m unittest discover -s tests -t ."
+        with mock.patch.object(ekip_kos, "_git", return_value=(0, "tests/test_yeni.py", "")):
+            (self.kok / "tests" / "test_yeni.py").write_text("import unittest\n", encoding="utf-8")
+            komut = ekip_kos.etkilenen_komut(ayar, self.kok, tam)
+        self.assertEqual(komut, "py -m unittest tests.test_bekci_ornek tests.test_yeni")
+
+    def test_her_zaman_listesi_bos_secimi_doldurmaz(self) -> None:
+        """S-0161 korunur: bağlı test yoksa yalnız bekçiler değil tam takım koşar."""
+        (self.kok / "tests").mkdir(exist_ok=True)
+        (self.kok / "tests" / "test_bekci_ornek.py").write_text("import unittest\n", encoding="utf-8")
+        ayar = self.ayar
+        ayar.ham.setdefault("ekip", {})["her_zaman"] = ["tests/test_bekci_ornek.py"]
+        with mock.patch.object(ekip_kos, "_git", return_value=(0, "laptop.txt", "")):
+            self.assertIsNone(ekip_kos.etkilenen_komut(ayar, self.kok, "py -m unittest discover -s tests -t ."))
+
     def test_sina_kipi_ontanim_tam(self) -> None:
         ayar = self.ayar
         self.assertEqual(ekip_kos.sina_kipi(ayar), "tam")
