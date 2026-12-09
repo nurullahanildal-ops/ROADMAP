@@ -78,5 +78,37 @@ class OlcumTest(unittest.TestCase):
         self.assertEqual(olcum.metin(r), "son 30 gün, 0 oturum")
 
 
+class ProfilTest(unittest.TestCase):
+    def _ayar(self):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        return type("A", (), {"durum_dizini": Path(d.name) / "durum"})()
+
+    def test_yaz_oku_ozet(self):
+        a = self._ayar()
+        for isci, sure, gun in [(8, 389, 1), (4, 590, 2), (8, 400, 3)]:
+            olcum.profil_yaz(a, olcum.profil_kaydi(isci, sure, 3852, "abc", makine="m1", simdi=SIMDI + timedelta(days=gun)))
+        olcum.profil_yaz(a, olcum.profil_kaydi(8, 991, makine="m2", simdi=SIMDI))
+        k = olcum.profil_oku(a)
+        self.assertEqual(len(k), 4)
+        self.assertEqual(olcum.profil_ozeti(k), {"m1": {8: 400.0, 4: 590.0}, "m2": {8: 991.0}})
+        self.assertEqual(olcum.en_iyi_isci(k, "m1"), 8)
+        self.assertIsNone(olcum.en_iyi_isci(k, "yok"))
+        self.assertIn("m1 (", olcum.profil_metni(k))
+        self.assertIn("8 işçi 400 sn, 4 işçi 590 sn", olcum.profil_metni(k))
+
+    def test_bos_ve_bozuk(self):
+        a = self._ayar()
+        self.assertEqual(olcum.profil_metni(olcum.profil_oku(a)), "makine profili yok")
+        a.durum_dizini.mkdir(parents=True)
+        (a.durum_dizini / olcum.PROFIL_DOSYASI).write_text("{bozuk" + chr(10) + "[1]" + chr(10), encoding="utf-8")
+        self.assertEqual(olcum.profil_oku(a), [])
+
+    def test_kayit_alanlari(self):
+        k = olcum.profil_kaydi(6, 461.04, makine="x", simdi=SIMDI)
+        self.assertEqual((k["makine"], k["isci"], k["sure_sn"]), ("x", 6, 461.0))
+        self.assertIn("cpu", k)
+
+
 if __name__ == "__main__":
     unittest.main()

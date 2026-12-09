@@ -374,3 +374,103 @@ def uretim_oner(ayar: Ayar, kayit: list[dict[str, Any]] | None = None) -> list[s
         cevap = f"soru {s['cozum']} (yh sor bekleyen_sorular)" if r.karar == "SOR" else f"önceki karar: {r.metin}"
         satirlar.append(f"SKILL ÖNERİSİ «{tur}»: {sayi} iş skill'siz; sorun {s['sorun']}, {cevap}")
     return satirlar
+
+
+# --- Makine profili (MOT-KOS-139a): işçi sayısına göre test süresi, CPU ve RAM ölçümü kayda girer ---
+
+PROFIL_DOSYASI = "makine-profil.jsonl"
+
+
+def ram_gb() -> float | None:
+    """Toplam RAM (GB); öğrenilemezse None. Yalnız standart kitaplık."""
+    try:
+        if os.name == "nt":
+            import ctypes
+
+            class _Bellek(ctypes.Structure):
+                _fields_ = [("uzunluk", ctypes.c_ulong), ("yuk", ctypes.c_ulong), ("toplam", ctypes.c_ulonglong),
+                            ("bos", ctypes.c_ulonglong), ("sw_t", ctypes.c_ulonglong), ("sw_b", ctypes.c_ulonglong),
+                            ("sa_t", ctypes.c_ulonglong), ("sa_b", ctypes.c_ulonglong), ("g", ctypes.c_ulonglong)]
+
+            b = _Bellek()
+            b.uzunluk = ctypes.sizeof(_Bellek)
+            if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(b)):
+                return None
+            return float(round(b.toplam / 1024**3, 1))
+        sysconf: Any = getattr(os, "sysconf")  # noqa: B009
+        return float(round(sysconf("SC_PAGE_SIZE") * sysconf("SC_PHYS_PAGES") / 1024**3, 1))
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def makine_adi() -> str:
+    import platform
+
+    return platform.node() or "bilinmiyor"
+
+
+def profil_kaydi(isci: int, sure_sn: float, test_sayisi: int | None = None, sha: str = "", cpu_yuk: float | None = None,
+                 makine: str | None = None, simdi: datetime | None = None) -> dict[str, Any]:
+    """Tek ölçüm: bu makinede `isci` işçiyle tam takım `sure_sn` sürdü. cpu_yuk: ortalama CPU yüzdesi (biliniyorsa)."""
+    return {
+        "zaman": (simdi or datetime.now(UTC)).isoformat(),
+        "makine": makine or makine_adi(),
+        "cpu": os.cpu_count(),
+        "ram_gb": ram_gb(),
+        "isci": isci,
+        "sure_sn": round(sure_sn, 1),
+        "test": test_sayisi,
+        "sha": sha,
+        "cpu_yuk": cpu_yuk,
+    }
+
+
+def profil_yaz(ayar: Ayar, kayit: dict[str, Any]) -> Path:
+    yol = ayar.durum_dizini / PROFIL_DOSYASI
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    with yol.open("a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(kayit, ensure_ascii=False) + "\n")
+    return yol
+
+
+def profil_oku(ayar: Ayar) -> list[dict[str, Any]]:
+    yol = ayar.durum_dizini / PROFIL_DOSYASI
+    if not yol.is_file():
+        return []
+    sonuc: list[dict[str, Any]] = []
+    for satir in yol.read_text(encoding="utf-8").splitlines():
+        try:
+            k = json.loads(satir)
+        except ValueError:
+            continue
+        if isinstance(k, dict) and isinstance(k.get("makine"), str) and isinstance(k.get("isci"), int) \
+                and isinstance(k.get("sure_sn"), int | float):
+            sonuc.append(k)
+    return sonuc
+
+
+def profil_ozeti(kayit: list[dict[str, Any]]) -> dict[str, dict[int, float]]:
+    """Makine → {işçi sayısı: en son ölçülen süre (sn)}."""
+    o: dict[str, dict[int, float]] = {}
+    for k in sorted(kayit, key=lambda x: str(x.get("zaman", ""))):
+        o.setdefault(k["makine"], {})[k["isci"]] = float(k["sure_sn"])
+    return o
+
+
+def profil_metni(kayit: list[dict[str, Any]]) -> str:
+    if not kayit:
+        return "makine profili yok"
+    son = {k["makine"]: k for k in sorted(kayit, key=lambda x: str(x.get("zaman", "")))}
+    satirlar = []
+    for makine, sureler in sorted(profil_ozeti(kayit).items()):
+        k = son[makine]
+        ram = f", {k['ram_gb']} GB" if k.get("ram_gb") else ""
+        dizi = ", ".join(f"{i} işçi {round(s)} sn" for i, s in sorted(sureler.items(), reverse=True))
+        satirlar.append(f"{makine} ({k.get('cpu')} çekirdek{ram}): {dizi}")
+    return "\n".join(satirlar)
+
+
+def en_iyi_isci(kayit: list[dict[str, Any]], makine: str) -> int | None:
+    """Bu makinede ölçülen en kısa süreli işçi sayısı; ölçüm yoksa None."""
+    s = profil_ozeti(kayit).get(makine)
+    return min(s, key=lambda i: s[i]) if s else None
