@@ -1,7 +1,7 @@
 ---
 tur: fikir
 id: F-0087
-durum: taslak
+durum: arastiriliyor
 kaynak: kisi
 tarih: 2026-12-09
 boyut: L
