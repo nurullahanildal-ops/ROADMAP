@@ -6,7 +6,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
 ---
 # FAZ 6 C diski ve fiziksel düzen
 
-Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:\VAREZ-SIRKET\ düzeni
+Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:\VAREZ-SIRKET\ düzeni · Kısıt (K-0403): eko kodu isteğe bağlı, makine adı / adres / port / kişisel yol sabiti yok, ayardan okunur; yalnız maddeye bağlı testleri koş, tam takım yok.
 
 - [ ] **1** Manifest motoru [id:: eko-dsk-1] ^eko-dsk-1
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
@@ -46,18 +46,21 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P1
   - [ ] **3b** Dalga 1 küçük depolar [id:: eko-dsk-3b] [dependsOn:: eko-dsk-3a] ^eko-dsk-3b
+    - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - sade:: kişi onayıyla 2–3 küçük depo; manifest → kopya → hash → test → git log eşit; eski yerinde
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
   - [ ] **3c** Dalga 2 Varez Şirket → 01-VAREZ-MOTORU [id:: eko-dsk-3c] [dependsOn:: eko-dsk-3b] ^eko-dsk-3c
+    - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - sade:: servisler (LM Studio, tray, görevler) durur, taşınır, yollar, test, başlatılır
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
   - [ ] **3d** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP [id:: eko-dsk-3d] [dependsOn:: eko-dsk-3c] ^eko-dsk-3d
+    - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - sade:: en son; Claude hafıza klasörü, hook yolları, eklenti, kos görevleri
     - dosyalar:: yol-haritasi/rapor/
@@ -73,6 +76,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
   - efor:: sonnet-medium
   - makine:: ana
   - [ ] **4a** Onaylı temizlik listesi [id:: eko-dsk-4a] ^eko-dsk-4a
+    - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - sade:: doğrulanmış her kaynak için tek tek kişi onayı; otomatik silme yok
     - dosyalar:: yol-haritasi/rapor/
@@ -87,6 +91,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P3
   - [ ] **5b** Onaylı geçiş [id:: eko-dsk-5b] [dependsOn:: eko-dsk-5a] ^eko-dsk-5b
+    - kisi:: onay
     - kaynak:: [[F-0083 Eski düzenli projelerin haritası ROADMAP'e taşınır]]
     - dosyalar:: motor/yolharitasi/proje.py, tests/test_proje_gecis.py
     - efor:: sonnet-medium

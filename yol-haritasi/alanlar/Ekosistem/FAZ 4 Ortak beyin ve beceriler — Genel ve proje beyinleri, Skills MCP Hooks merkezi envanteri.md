@@ -6,7 +6,7 @@ kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
 ---
 # FAZ 4 Ortak beyin ve beceriler
 
-Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başına beceri
+Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başına beceri · Kısıt (K-0403): eko kodu isteğe bağlı, makine adı / adres / port / kişisel yol sabiti yok, ayardan okunur; yalnız maddeye bağlı testleri koş, tam takım yok.
 
 - [ ] **1** Beyin modeli [id:: eko-byn-1] ^eko-byn-1
   - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
@@ -22,6 +22,7 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - efor:: sonnet-medium
     - oncelik:: P1
   - [ ] **1c** Proje beyinlerini güncelle [id:: eko-byn-1c] [dependsOn:: eko-byn-1b] ^eko-byn-1c
+    - kisi:: onay
     - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
     - sade:: proje başına fark önerisi; başka depoya yazma her projede kişi onayı
     - dosyalar:: yol-haritasi/rapor/

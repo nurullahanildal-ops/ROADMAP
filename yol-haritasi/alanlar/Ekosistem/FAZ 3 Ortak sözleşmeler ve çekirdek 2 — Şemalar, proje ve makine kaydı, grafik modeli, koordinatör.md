@@ -6,6 +6,8 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
 ---
 # FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça)
 
+Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kayıt yapar · Kısıt (K-0403): eko kodu isteğe bağlı, makine adı / adres / port / kişisel yol sabiti yok, ayardan okunur; yalnız maddeye bağlı testleri koş, tam takım yok.
+
 - [ ] **6d** Uçtan uca [id:: eko-ckr-6d] [dependsOn:: eko-ckr-6c] ^eko-ckr-6d
   - ust:: eko-ckr-6
   - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]

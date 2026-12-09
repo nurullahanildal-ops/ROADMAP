@@ -6,7 +6,7 @@ kilometre: "[[FAZ 8 VAREZ tam entegrasyon]]"
 ---
 # FAZ 8 VAREZ tam entegrasyon
 
-Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü, çapraz proje sorun
+Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü, çapraz proje sorun · Kısıt (K-0403): eko kodu isteğe bağlı, makine adı / adres / port / kişisel yol sabiti yok, ayardan okunur; yalnız maddeye bağlı testleri koş, tam takım yok.
 
 - [ ] **1** VAREZ haritasına devret [id:: eko-vrz-1] ^eko-vrz-1
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]

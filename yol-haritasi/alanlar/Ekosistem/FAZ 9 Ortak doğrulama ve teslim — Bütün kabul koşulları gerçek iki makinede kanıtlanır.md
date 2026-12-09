@@ -6,7 +6,7 @@ kilometre: "[[FAZ 9 Ortak doğrulama ve teslim]]"
 ---
 # FAZ 9 Ortak doğrulama ve teslim
 
-Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ekleme rehberi
+Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ekleme rehberi · Kısıt (K-0403): eko kodu isteğe bağlı, makine adı / adres / port / kişisel yol sabiti yok, ayardan okunur; yalnız maddeye bağlı testleri koş, tam takım yok.
 
 - [ ] **1** Git ve ekip [id:: eko-dog-1] ^eko-dog-1
   - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
@@ -30,6 +30,7 @@ Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ek
   - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
   - efor:: sonnet-medium
   - [ ] **3a** Kişi kontrolü [id:: eko-dog-3a] ^eko-dog-3a
+    - kisi:: el
     - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium

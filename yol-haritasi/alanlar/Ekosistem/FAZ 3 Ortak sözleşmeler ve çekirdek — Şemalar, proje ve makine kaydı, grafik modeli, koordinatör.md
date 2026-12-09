@@ -6,7 +6,7 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
 ---
 # FAZ 3 Ortak sözleşmeler ve çekirdek
 
-Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit modül iskeleti
+Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit modül iskeleti · Kısıt (K-0403): eko kodu isteğe bağlı, makine adı / adres / port / kişisel yol sabiti yok, ayardan okunur; yalnız maddeye bağlı testleri koş, tam takım yok.
 
 - [ ] **1** Katalog çekirdeği [id:: eko-ckr-1] ^eko-ckr-1
   - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]

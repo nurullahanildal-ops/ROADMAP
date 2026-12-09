@@ -6,7 +6,7 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
 ---
 # FAZ 5 Bilgi indeksi ve token
 
-Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü
+Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü · Kısıt (K-0403): eko kodu isteğe bağlı, makine adı / adres / port / kişisel yol sabiti yok, ayardan okunur; yalnız maddeye bağlı testleri koş, tam takım yok.
 
 - [ ] **1** Taban ölçüm [id:: eko-idx-1] ^eko-idx-1
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
