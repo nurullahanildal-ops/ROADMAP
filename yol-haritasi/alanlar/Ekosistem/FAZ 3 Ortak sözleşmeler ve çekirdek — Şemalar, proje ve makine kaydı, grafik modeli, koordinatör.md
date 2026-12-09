@@ -51,12 +51,13 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
 - [ ] **3** Koordinatör sözleşmesi [id:: eko-ckr-3] [dependsOn:: eko-ckr-1] ^eko-ckr-3
   - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
   - efor:: sonnet-medium
-  - [ ] **3a** Görev dağıtım kuralı [id:: eko-ckr-3a] [dependsOn:: mot-kos-137b, mot-kos-139b] ^eko-ckr-3a
+  - [x] **3a** Görev dağıtım kuralı [id:: eko-ckr-3a] [dependsOn:: mot-kos-137b, mot-kos-139b] ^eko-ckr-3a
     - not:: Eksik analizi 2026-12-09: makine:: / gerek:: seçimi (EKO-GIT-5a) ve sahiplik.cakisma var; koordinatör bunların üstüne ince kural katmanı, yerine geçmez.
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - dosyalar:: motor/yolharitasi/eko/koordinator.py, motor/yolharitasi/ekip.py, tests/test_eko_koord.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 144/144 OK (tests.test_eko_koord 8 yeni + ekip/kos paket testleri); ruff temiz; mypy 176 dosya temiz; dosya: motor/yolharitasi/eko/koordinator.py
   - [ ] **3b** Proje geçiş kartı [id:: eko-ckr-3b] [dependsOn:: eko-ckr-3a] ^eko-ckr-3b
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - dosyalar:: motor/yolharitasi/eko/koordinator.py, motor/yolharitasi/cli.py, tests/test_eko_koord.py
