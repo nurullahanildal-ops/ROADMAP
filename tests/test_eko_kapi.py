@@ -124,7 +124,8 @@ class IkiYonluGit(IkiKlon):
 
         with mock.patch.object(kapi, "_birlestir", birakan):
             son = self._yarisi_denetle()[2]
-        self.assertEqual((False, "birleştirme geri alınmadı: iş ağacı kirli"), (son.gecti, son.ayrinti))
+        self.assertFalse(son.gecti)
+        self.assertRegex(son.ayrinti, r"^birleştirme geri alınmadı: çalışma ağacı: \S")
         self._iz_yok()
 
     def _birlesirken(self, yan: object) -> kapi.Kontrol:
@@ -157,20 +158,23 @@ class IkiYonluGit(IkiKlon):
 
     def test_head_geri_sarilirsa_kalir(self) -> None:
         self._commit(self.a, "ikinci")
+        eski, yeni = (_git(self.a, "rev-parse", r)[:8] for r in ("HEAD", "HEAD~1"))
         son = self._birlesirken(lambda: _git(self.a, "reset", "--soft", "HEAD~1"))
-        self.assertEqual((False, "HEAD geri sarıldı ya da ayrıştı"), (son.gecti, son.ayrinti))
+        self.assertEqual((False, f"HEAD geri sarıldı ya da ayrıştı ({eski} → {yeni})"), (son.gecti, son.ayrinti))
         self._iz_yok()
 
     def test_origin_main_geri_sarilirsa_kalir(self) -> None:
         self._commit(self.a, "ikinci")
+        eski, yeni = (_git(self.ortak, "rev-parse", r)[:8] for r in ("main", "main~1"))
         son = self._birlesirken(lambda: _git(self.ortak, "update-ref", "refs/heads/main", "main~1"))
-        self.assertEqual((False, "origin/main geri sarıldı ya da ayrıştı"), (son.gecti, son.ayrinti))
+        beklenen = f"origin/main geri sarıldı ya da ayrıştı ({eski} → {yeni})"
+        self.assertEqual((False, beklenen), (son.gecti, son.ayrinti))
         self._iz_yok()
 
     def test_ana_agacta_birlesme_izi_kalirsa_kalir(self) -> None:
         iz = self.a / ".git" / "MERGE_HEAD"
         son = self._birlesirken(lambda: iz.write_text(_git(self.a, "rev-parse", "HEAD") + "\n", encoding="ascii"))
-        self.assertEqual((False, "ana ağaçta birleşme izi kaldı"), (son.gecti, son.ayrinti))
+        self.assertEqual((False, "ana ağaçta birleşme izi kaldı: MERGE_HEAD"), (son.gecti, son.ayrinti))
         self._iz_yok()
 
     def test_sinama_notu_ana_dala_girerse_kalir(self) -> None:
@@ -182,7 +186,8 @@ class IkiYonluGit(IkiKlon):
             _git(self.a, "update-ref", "HEAD", karisik)
 
         son = self._birlesirken(sizdir)
-        self.assertEqual((False, "sınama notu HEAD içine girdi"), (son.gecti, son.ayrinti))
+        self.assertFalse(son.gecti)
+        self.assertRegex(son.ayrinti, r"^sınama notu HEAD içine girdi \([0-9a-f]{8} → [0-9a-f]{8}\)$")
         self._iz_yok()
 
 

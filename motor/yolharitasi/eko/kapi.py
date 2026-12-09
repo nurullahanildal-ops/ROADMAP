@@ -241,18 +241,22 @@ def _atasi(git: Git, eski: str, yeni: str) -> bool:
     return git("merge-base", "--is-ancestor", eski, yeni)[0] == 0
 
 
+def _gecis(eski: str, yeni: str) -> str:
+    return f"{eski[:8] or 'yok'} → {yeni[:8] or 'yok'}"
+
+
 def _bozulan(git: Git, once: tuple[str, str, str], sonra: tuple[str, str, str], taban: str) -> list[str]:
     """Sınamanın ana ağaçta bozduğu şeyler. HEAD ve origin/main'in ileri gitmesi bozulma değildir."""
     neler = []
     if sonra[1] and sonra[1] != once[1]:
-        neler.append("ana ağaçta birleşme izi kaldı")
+        neler.append(f"ana ağaçta birleşme izi kaldı: {sonra[1]}")
     if sonra[2] != once[2]:
         _iste(git, "fetch", "origin", "refs/heads/main")  # yeni ucu başka makine itmiş olabilir
     for ad, eski, yeni in (("HEAD", once[0], sonra[0]), ("origin/main", once[2], sonra[2])):
         if not _atasi(git, eski, yeni):
-            neler.append(f"{ad} geri sarıldı ya da ayrıştı")
+            neler.append(f"{ad} geri sarıldı ya da ayrıştı ({_gecis(eski, yeni)})")
         elif _atasi(git, taban, yeni):
-            neler.append(f"sınama notu {ad} içine girdi")
+            neler.append(f"sınama notu {ad} içine girdi ({_gecis(eski, yeni)})")
     return neler
 
 
@@ -285,7 +289,7 @@ def _cakisma(masaustu: Git, laptop: Git, kok: Path, iz: str) -> Kontrol:
                     birlesme = ""
                 except YhHata as e:
                     birlesme = str(e)
-                temiz = _ana_hal(yerel_git(agac))[:2] == (bizim, "")
+                uc, kirli, _ = _ana_hal(yerel_git(agac))
             finally:
                 masaustu("worktree", "remove", "--force", str(agac))
                 masaustu("push", "origin", f":{ref}")
@@ -298,8 +302,11 @@ def _cakisma(masaustu: Git, laptop: Git, kok: Path, iz: str) -> Kontrol:
         return Kontrol(ad, False, str(e))
     if "(çakışma)" not in birlesme or hedef not in birlesme:
         return Kontrol(ad, False, f"beklenen çakışma çıkmadı: {birlesme or 'birleşti'}")
-    if not temiz:
-        return Kontrol(ad, False, "birleştirme geri alınmadı: iş ağacı kirli")
+    kalan = [] if uc == bizim else [f"HEAD {_gecis(bizim, uc)}"]
+    if kirli:
+        kalan.append(f"çalışma ağacı: {' | '.join(kirli.splitlines())}")
+    if kalan:
+        return Kontrol(ad, False, f"birleştirme geri alınmadı: {', '.join(kalan)}")
     if neler:
         return Kontrol(ad, False, ", ".join(neler))
     hal = "aynı" if sonra[0] == hedef else f"ileri gitti ({sonra[0][:8]})"
