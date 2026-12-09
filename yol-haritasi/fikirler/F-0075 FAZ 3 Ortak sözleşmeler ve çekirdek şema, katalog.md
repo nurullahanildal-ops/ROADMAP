@@ -9,7 +9,7 @@ oncelik: hemen
 merdiven: 2
 dogrulandi: evet
 maddeler: eko-ckr-1, eko-ckr-1a, eko-ckr-1b, eko-ckr-1c, eko-ckr-1d, eko-ckr-2, eko-ckr-2a, eko-ckr-2b, eko-ckr-3, eko-ckr-3a, eko-ckr-3b, eko-ckr-4, eko-ckr-4a, eko-ckr-4b, eko-ckr-4c, eko-ckr-4d, eko-ckr-5, eko-ckr-5a
-ilerleme: 6/18
+ilerleme: 7/18
 ---
 # F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek: şema, katalog, grafik, koordinatör, kokpit iskeleti
 
