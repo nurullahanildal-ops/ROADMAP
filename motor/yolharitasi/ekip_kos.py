@@ -522,6 +522,11 @@ def sina(
             kod, _, e = _git(agac, "merge", "--quiet", "--no-edit", f"{ekip.UZAK}/{dal}", zaman=300)
             if kod != 0:
                 return f"ekip al: {dal} geçici ağaçta birleşmedi: {e[:200]}"
+            if sina_kipi(ayar) == "etkilenen":
+                secili = etkilenen_komut(ayar, agac, komut)
+                if secili is None:
+                    return f"ekip al: {dal} temiz birleşir; değişen dosyaya bağlı test yok, test koşulmadı"
+                komut = secili
             kod, cikti = (calistir or _komut_calistir)(komut, agac)
         finally:
             _git(ayar.kok, "worktree", "remove", "--force", str(agac), zaman=120)
@@ -537,6 +542,28 @@ def sina(
             kirik.update(hatalar=bloklar[:OLAY_BLOK], gunluk=gunluk)
         metin += f" · ayrıntı: {gunluk}" if gunluk else ""
     return metin
+
+
+SINA_KIPLERI = ("tam", "etkilenen")
+
+
+def sina_kipi(ayar: Ayar) -> str:
+    """`[ekip] sina`: dal sınamasında koşan testler. `tam` (öntanım): bütün takım. `etkilenen`: yalnız dalın değiştirdiği
+    dosyalara bağlı test modülleri (kişi isteği 2026-12-09: "gereksiz tam test koşma")."""
+    v = str(ayar.ham.get("ekip", {}).get("sina", "tam")).strip().lower()
+    return v if v in SINA_KIPLERI else "tam"
+
+
+def etkilenen_komut(ayar: Ayar, agac: Path, komut: str) -> str | None:
+    """Birleşik geçici ağaçta dalın değiştirdiği yollara bağlı testleri koşan komut; bağlı test yoksa None. Dalın getirdiği
+    yeni test dosyası (ana kökte henüz yok) doğrudan seçilir."""
+    from .kos import etkilenen_testler, secili_komut
+
+    _, degisen, _ = _git(agac, "diff", "--name-only", "--no-renames", f"{ana_dal(ayar)}...HEAD", zaman=60)
+    yollar = [y.strip() for y in degisen.splitlines() if y.strip()]
+    testler = set(etkilenen_testler(ayar, yollar, komut))
+    testler |= {y for y in yollar if re.fullmatch(r"tests/test_[^/]*\.py", y) and (agac / y).is_file()}
+    return secili_komut(ayar, sorted(testler), komut)
 
 
 def _komut_calistir(komut: str, dizin: Path) -> tuple[int, str]:

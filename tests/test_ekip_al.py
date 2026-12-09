@@ -46,6 +46,37 @@ class EkipAlTesti(EkipKurulum):
         self.assertFalse(gorulen[0].exists(), "geçici ağaç silindi")
         self.assertEqual(git(self.kok, "branch", "--list", "yh-sina/*"), "", "geçici dal silindi")
 
+    def test_sina_etkilenen_kipinde_yalniz_bagli_test(self) -> None:
+        """`[ekip] sina = "etkilenen"`: tam takım koşmaz; dalın getirdiği yeni test dosyası seçilir."""
+        k = paket_kodu(kos.sonraki(self.lap)).lower()
+        (self.laptop / "tests").mkdir(exist_ok=True)
+        (self.laptop / "tests" / "test_yeni_lap.py").write_text("import unittest\n", encoding="utf-8")
+        islem._kutu(self.lap, k, "x")
+        ekip_kos.kapat(self.lap, k, k.upper(), "laptop işi", "x")
+        dal = f"yh/laptop/{k}"
+        ayar = self.ayar
+        ayar.ham.setdefault("ekip", {})["sina"] = "etkilenen"
+        komutlar: list[str] = []
+
+        def calistir(komut: str, dizin: Path) -> tuple[int, str]:
+            komutlar.append(komut)
+            return 0, "Ran 1 test in 0.1s\n\nOK\n"
+
+        with mock.patch("yolharitasi.kos._test_komutu", return_value="py -m unittest discover -s tests -t ."):
+            metin = ekip_kos.sina(ayar, dal, calistir)
+        self.assertIn("test geçti", metin)
+        self.assertEqual(len(komutlar), 1)
+        self.assertIn("tests.test_yeni_lap", komutlar[0])
+        self.assertNotIn("discover", komutlar[0])
+
+    def test_sina_kipi_ontanim_tam(self) -> None:
+        ayar = self.ayar
+        self.assertEqual(ekip_kos.sina_kipi(ayar), "tam")
+        ayar.ham.setdefault("ekip", {})["sina"] = "bilinmez"
+        self.assertEqual(ekip_kos.sina_kipi(ayar), "tam")
+        ayar.ham["ekip"]["sina"] = "Etkilenen"
+        self.assertEqual(ekip_kos.sina_kipi(ayar), "etkilenen")
+
     def test_birlestir_ana_dala_alir_notlari_uretir(self) -> None:
         k, dal = self.laptop_isi()
         metin = ekip_kos.birlestir(self.ayar, dal)
