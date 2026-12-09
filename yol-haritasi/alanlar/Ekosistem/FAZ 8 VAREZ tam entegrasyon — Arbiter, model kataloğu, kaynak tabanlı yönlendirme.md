@@ -3,7 +3,6 @@ tur: alan
 kategori: "[[Ekosistem]]"
 kod: EKO-VRZ
 kilometre: "[[FAZ 8 VAREZ tam entegrasyon]]"
-durum: havuz
 ---
 # FAZ 8 VAREZ tam entegrasyon
 
