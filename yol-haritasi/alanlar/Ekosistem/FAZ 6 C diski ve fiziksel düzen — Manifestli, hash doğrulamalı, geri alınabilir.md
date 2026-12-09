@@ -11,7 +11,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
 - [ ] **1** Manifest motoru [id:: eko-dsk-1] ^eko-dsk-1
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium
-  - [ ] **1a** Manifest [id:: eko-dsk-1a] ^eko-dsk-1a
+  - [ ] **1a** Manifest [id:: eko-dsk-1a] [dependsOn:: eko-ckr-1b-3] ^eko-dsk-1a
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - dosyalar:: motor/yolharitasi/eko/tasima.py, tests/test_eko_tasima.py
     - efor:: sonnet-medium
@@ -31,7 +31,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium
   - makine:: ana
-  - [ ] **2a** C:\VAREZ-SIRKET\ [id:: eko-dsk-2a] ^eko-dsk-2a
+  - [ ] **2a** C:\VAREZ-SIRKET\ [id:: eko-dsk-2a] [dependsOn:: eko-ckr-1b-3] ^eko-dsk-2a
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - dosyalar:: docs/TASARIM.md
     - efor:: sonnet-medium
@@ -40,12 +40,12 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium
   - makine:: ana
-  - [ ] **3a** Mutlak yol etkisi [id:: eko-dsk-3a] ^eko-dsk-3a
+  - [ ] **3a** Mutlak yol etkisi [id:: eko-dsk-3a] [dependsOn:: eko-dsk-6a, eko-dsk-7a] ^eko-dsk-3a
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
-  - [ ] **3b** Dalga 1 küçük depolar [id:: eko-dsk-3b] [dependsOn:: eko-dsk-3a] ^eko-dsk-3b
+  - [ ] **3b** Dalga 1 küçük depolar [id:: eko-dsk-3b] [dependsOn:: eko-dsk-3a, eko-dsk-6b] ^eko-dsk-3b
     - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - sade:: kişi onayıyla 2–3 küçük depo; manifest → kopya → hash → test → git log eşit; eski yerinde
@@ -59,7 +59,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
-  - [ ] **3d** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP [id:: eko-dsk-3d] [dependsOn:: eko-dsk-3c] ^eko-dsk-3d
+  - [ ] **3d** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP [id:: eko-dsk-3d] [dependsOn:: eko-dsk-3c, eko-dsk-5b] ^eko-dsk-3d
     - not:: Eksik analizi 2026-12-09: bu depo taşınırken /yh-kos sürücüsü bu klasörden çalışır; taşıma koşu durmuşken, ayrı oturumda kişiyle yapılır. Önce eko/tasima.py ile kuru deneme (manifest) raporu.
     - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
@@ -76,7 +76,8 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium
   - makine:: ana
-  - [ ] **4a** Onaylı temizlik listesi [id:: eko-dsk-4a] ^eko-dsk-4a
+  - kilometre:: [[FAZ 6-C Eski kaynak temizliği]]
+  - [ ] **4a** Onaylı temizlik listesi [id:: eko-dsk-4a] [dependsOn:: eko-dsk-7b] ^eko-dsk-4a
     - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - sade:: doğrulanmış her kaynak için tek tek kişi onayı; otomatik silme yok
@@ -98,3 +99,20 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P3
     - makine:: ana
+- [ ] **6** Gerçek envanter [id:: eko-dsk-6] ^eko-dsk-6
+  - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
+  - efor:: sonnet-medium
+  - [ ] **6a** Masaüstü envanteri yeniden [id:: eko-dsk-6a] [dependsOn:: eko-ckr-1b-3] ^eko-dsk-6a
+    - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
+    - dosyalar:: yol-haritasi/rapor/
+    - efor:: sonnet-medium
+    - karar:: K-0661
+    - oncelik:: P3
+  - [ ] **6b** Proje sınıflaması [id:: eko-dsk-6b] [dependsOn:: eko-dsk-6a, eko-ckr-1d] ^eko-dsk-6b
+    - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
+    - dosyalar:: motor/yolharitasi/eko/katalog.py, yol-haritasi/rapor/
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **7** Silme güvencesi [id:: eko-dsk-7] ^eko-dsk-7
+  - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
+  - efor:: sonnet-medium

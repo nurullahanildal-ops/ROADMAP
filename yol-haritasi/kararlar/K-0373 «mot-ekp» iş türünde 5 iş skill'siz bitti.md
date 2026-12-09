@@ -15,5 +15,5 @@ uygulandi: 2026-12-07
 
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)
-- Maddeler: [[Ekip kipi — her makine GitHub klonundan bağımsız geliştirici — İkinci makine (laptop) ya da başka geliştirici GitHub deposunu#^mot-ekp-12|MOT-EKP-12]]
+- Maddeler: [[Ekip kipi — her makine bağımsız geliştirici#^mot-ekp-12|MOT-EKP-12]]
 <!-- /yh:baglar -->

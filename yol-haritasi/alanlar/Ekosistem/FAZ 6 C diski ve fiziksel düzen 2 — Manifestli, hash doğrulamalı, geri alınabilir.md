@@ -1,0 +1,41 @@
+---
+tur: alan
+kategori: "[[Ekosistem]]"
+kod: EKO-DSK
+kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
+---
+# FAZ 6 C diski ve fiziksel düzen (2. parça)
+
+- [ ] **7a** Yol etkisi sorgusu [id:: eko-dsk-7a] ^eko-dsk-7a
+  - ust:: eko-dsk-7
+  - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
+  - dosyalar:: motor/yolharitasi/eko/etki.py, tests/test_eko_etki.py
+  - efor:: sonnet-medium
+  - oncelik:: P3
+- [ ] **7b** Karantina [id:: eko-dsk-7b] [dependsOn:: eko-dsk-7a, eko-dsk-1b] ^eko-dsk-7b
+  - ust:: eko-dsk-7
+  - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
+  - dosyalar:: motor/yolharitasi/eko/tasima.py, tests/test_eko_tasima.py
+  - efor:: sonnet-medium
+  - oncelik:: P3
+- [ ] **8** Claude kalıntıları [id:: eko-dsk-8] ^eko-dsk-8
+  - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
+  - efor:: sonnet-medium
+  - [ ] **8a** Kalıntı taraması [id:: eko-dsk-8a] ^eko-dsk-8a
+    - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
+    - dosyalar:: motor/yolharitasi/eko/kalinti.py, tests/test_eko_kalinti.py
+    - efor:: sonnet-medium
+    - oncelik:: P3
+  - [ ] **8b** Tek klasöre toplama [id:: eko-dsk-8b] [dependsOn:: eko-dsk-8a] ^eko-dsk-8b
+    - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
+    - dosyalar:: yol-haritasi/rapor/
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **9** Yeni proje yeri [id:: eko-dsk-9] ^eko-dsk-9
+  - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
+  - efor:: sonnet-medium
+  - [ ] **9a** Kök önerisi [id:: eko-dsk-9a] ^eko-dsk-9a
+    - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
+    - dosyalar:: motor/yolharitasi/proje.py, tests/test_proje.py
+    - efor:: sonnet-medium
+    - oncelik:: P3

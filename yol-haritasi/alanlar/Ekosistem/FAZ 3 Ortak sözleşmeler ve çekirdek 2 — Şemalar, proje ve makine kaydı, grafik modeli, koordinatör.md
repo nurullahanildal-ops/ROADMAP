@@ -68,3 +68,38 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - kaynak:: K-0647
   - efor:: sonnet-medium
   - alinti:: motor/yolharitasi/haritaveri.py:918#e83f09bf
+  - oncelik:: P3
+- [ ] **10** Proje hiyerarşisi [id:: eko-ckr-10] ^eko-ckr-10
+  - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
+  - efor:: sonnet-medium
+  - [ ] **10a** Şema bicim 2 [id:: eko-ckr-10a] [dependsOn:: eko-ckr-1b-3] ^eko-ckr-10a
+    - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
+    - sade:: proje kaydına üst proje, tür, görünen ad ve modül eklenir; eski kayıt göçle okunur
+    - dosyalar:: motor/yolharitasi/eko/sema.py, tests/test_eko_sema.py
+    - efor:: sonnet-medium
+    - oncelik:: P3
+  - [ ] **10b** Sınıflama ölçütü [id:: eko-ckr-10b] [dependsOn:: eko-ckr-10a] ^eko-ckr-10b
+    - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
+    - sade:: beş soruyla bir klasörün proje mi modül mü olduğu önerilir
+    - dosyalar:: motor/yolharitasi/eko/katalog.py, tests/test_eko_katalog.py
+    - efor:: sonnet-medium
+    - karar:: K-0665
+    - oncelik:: P3
+- [ ] **11** Şirket haritası [id:: eko-ckr-11] ^eko-ckr-11
+  - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
+  - efor:: sonnet-medium
+  - [ ] **11a** Şirket haritası iskeleti [id:: eko-ckr-11a] ^eko-ckr-11a
+    - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
+    - sade:: şirket haritası açılır; üst iş alt işlere proje ve kimlikle bağlanır
+    - dosyalar:: motor/yolharitasi/eko/sirket.py, tests/test_eko_sirket.py
+    - efor:: sonnet-medium
+    - oncelik:: P3
+  - [ ] **11b** İlerleme toplama [id:: eko-ckr-11b] [dependsOn:: eko-ckr-11a] ^eko-ckr-11b
+    - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
+    - sade:: üst işin ilerlemesi alt haritalardan hesaplanır, kopyalanmaz
+    - dosyalar:: motor/yolharitasi/eko/sirket.py, tests/test_eko_sirket.py
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **12** Motor kaydı [id:: eko-ckr-12] ^eko-ckr-12
+  - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
+  - efor:: sonnet-medium

@@ -11,7 +11,7 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
 - [ ] **1** Beyin modeli [id:: eko-byn-1] ^eko-byn-1
   - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
   - efor:: sonnet-medium
-  - [ ] **1a** Genel beyin [id:: eko-byn-1a] ^eko-byn-1a
+  - [ ] **1a** Genel beyin [id:: eko-byn-1a] [dependsOn:: eko-dsk-2a] ^eko-byn-1a
     - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
     - dosyalar:: eko/beyin/GENEL.md
     - efor:: sonnet-medium
@@ -44,7 +44,7 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - dosyalar:: motor/yolharitasi/eko/yetenek.py, tests/test_eko_yetenek.py
     - efor:: sonnet-medium
     - oncelik:: P1
-  - [ ] **2c** Ajan → beceri eşlemesi [id:: eko-byn-2c] [dependsOn:: eko-byn-2b] ^eko-byn-2c
+  - [ ] **2c** Ajan → beceri eşlemesi [id:: eko-byn-2c] [dependsOn:: eko-byn-2b, eko-byn-5b] ^eko-byn-2c
     - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
     - dosyalar:: motor/yolharitasi/eko/yetenek.py, yol-haritasi/eko/ajanlar.toml, tests/test_eko_yetenek.py
     - efor:: sonnet-medium
@@ -65,3 +65,34 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - dosyalar:: motor/yolharitasi/eko/yetenek.py, tests/test_eko_yetenek.py
     - efor:: sonnet-medium
     - oncelik:: P1
+- [ ] **5** Yetenek kaydı [id:: eko-byn-5] ^eko-byn-5
+  - kaynak:: [[F-0089 Yetenek kataloğu ve yayın]]
+  - efor:: sonnet-medium
+  - [ ] **5a** Yetenek şeması [id:: eko-byn-5a] [dependsOn:: eko-ckr-10a] ^eko-byn-5a
+    - kaynak:: [[F-0089 Yetenek kataloğu ve yayın]]
+    - sade:: yetenek kimliği, sürümü, izinleri ve doğrulama kanıtı tek kayıtta tutulur
+    - dosyalar:: motor/yolharitasi/eko/yetenek.py, tests/test_eko_yetenek.py
+    - efor:: sonnet-medium
+    - karar:: K-0667
+    - oncelik:: P3
+  - [ ] **5b** Yetenek arama [id:: eko-byn-5b] [dependsOn:: eko-byn-5a] ^eko-byn-5b
+    - kaynak:: [[F-0089 Yetenek kataloğu ve yayın]]
+    - sade:: yetenek araması kısa özet döner, istenince makine okur biçimde
+    - dosyalar:: motor/yolharitasi/eko/yetenek.py, motor/yolharitasi/cli.py, tests/test_eko_yetenek.py
+    - efor:: sonnet-medium
+    - oncelik:: P3
+- [ ] **6** Yayın kapısı [id:: eko-byn-6] ^eko-byn-6
+  - kaynak:: [[F-0089 Yetenek kataloğu ve yayın]]
+  - efor:: sonnet-medium
+  - [ ] **6a** Yayımla komutu [id:: eko-byn-6a] ^eko-byn-6a
+    - kaynak:: [[F-0089 Yetenek kataloğu ve yayın]]
+    - sade:: test kanıtı, lisans, izin ve özet olmadan yetenek hazır sayılmaz; ilk yayın kişiye sorulur
+    - dosyalar:: motor/yolharitasi/eko/yetenek.py, tests/test_eko_yetenek_yayin.py
+    - efor:: sonnet-medium
+    - oncelik:: P3
+  - [ ] **6b** Hazır olmayan çağrılmaz [id:: eko-byn-6b] [dependsOn:: eko-byn-6a] ^eko-byn-6b
+    - kaynak:: [[F-0089 Yetenek kataloğu ve yayın]]
+    - sade:: eşleme yalnız hazır ve sürümü uyan yeteneği seçer
+    - dosyalar:: motor/yolharitasi/eko/yetenek.py, tests/test_eko_yetenek_yayin.py
+    - efor:: sonnet-medium
+    - oncelik:: P3

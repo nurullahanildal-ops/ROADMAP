@@ -22,3 +22,79 @@ kod: MOT-KOS
   - kaynak:: YAY-HER-12b kilidi 2026-12-09
   - sade:: Son aşamadaki yarım iş öbür işleri bekletmesin, geri bırakılsın.
   - kanit:: commit d82b0277 · test 3807/3807 (skipped=18) · ruff, mypy temiz
+- [ ] **137a** Sınama durum modeli [id:: mot-kos-137a] [dependsOn:: mot-ekp-21] ^mot-kos-137a
+  - ust:: mot-kos-137
+  - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
+  - sade:: test sonucu beş durumdan biri olur; hiç test seçilmemesi geçti sayılmaz
+  - dosyalar:: motor/yolharitasi/sinama.py, tests/test_sinama.py
+  - efor:: sonnet-medium
+  - oncelik:: P2
+- [ ] **137b** Ref kuyruğu [id:: mot-kos-137b] [dependsOn:: mot-kos-137a] ^mot-kos-137b
+  - ust:: mot-kos-137
+  - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
+  - sade:: her SHA bir kuyruk kaydı; iki makine aynı SHA'yı iki kez almaz; eski SHA bayat sayılır
+  - dosyalar:: motor/yolharitasi/sinama.py, tests/test_sinama_kuyruk.py
+  - efor:: sonnet-medium
+  - oncelik:: P2
+- [ ] **137c** Geçici dalda koşu [id:: mot-kos-137c] [dependsOn:: mot-kos-137b] ^mot-kos-137c
+  - ust:: mot-kos-137
+  - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
+  - sade:: testler sabit SHA'dan açılan geçici dalda koşar, sonra temizlenir
+  - dosyalar:: motor/yolharitasi/sinama.py, tests/test_sinama_kuyruk.py
+  - efor:: sonnet-medium
+  - oncelik:: P3
+- [ ] **137d** Elle commit kuyruğa [id:: mot-kos-137d] [dependsOn:: mot-kos-137c, mot-ekp-23] ^mot-kos-137d
+  - ust:: mot-kos-137
+  - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
+  - sade:: ana dala gelen her commit, elle olsa da, test kuyruğuna girer
+  - dosyalar:: motor/yolharitasi/kos.py, tests/test_sinama_kuyruk.py
+  - efor:: sonnet-medium
+  - oncelik:: P3
+- [ ] **138a** Zincirleme seçici [id:: mot-kos-138a] [dependsOn:: mot-ekp-22] ^mot-kos-138a
+  - ust:: mot-kos-138
+  - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
+  - sade:: değişen dosyayı dolaylı kullanan testler de seçilir; her zaman koşan testler eklenir
+  - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/kesif.py, tests/test_kos_etkilenen.py
+  - efor:: sonnet-medium
+  - karar:: K-0669
+  - oncelik:: P3
+- [ ] **138b** L0–L3 seviyeleri [id:: mot-kos-138b] [dependsOn:: mot-kos-138a] ^mot-kos-138b
+  - ust:: mot-kos-138
+  - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
+  - sade:: hızlı denetim, etkilenen testler, alt sistem, tam takım ayrı seviyeler olur
+  - dosyalar:: motor/yolharitasi/sinama.py, tests/test_sinama.py
+  - efor:: sonnet-medium
+  - oncelik:: P3
+- [ ] **139** Makine profili ve politika [id:: mot-kos-139] ^mot-kos-139
+  - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
+  - efor:: sonnet-medium
+  - [ ] **139a** Ölçülen profil [id:: mot-kos-139a] ^mot-kos-139a
+    - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
+    - sade:: her makinenin işçi sayısına göre test süresi, CPU ve RAM'i ölçülüp kayda yazılır
+    - dosyalar:: motor/yolharitasi/olcum.py, tests/test_olcum.py
+    - efor:: sonnet-medium
+    - oncelik:: P2
+  - [ ] **139b** Sınama politikası [id:: mot-kos-139b] [dependsOn:: mot-kos-139a] ^mot-kos-139b
+    - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
+    - sade:: makine başına sınama seçimi (önce, boşta, hayır) ve yük eşiği koordinatöre girer
+    - dosyalar:: motor/yolharitasi/sinama.py, tests/test_sinama.py
+    - efor:: sonnet-medium
+    - oncelik:: P2
+  - [ ] **139c** test_kos bölme [id:: mot-kos-139c] [dependsOn:: mot-kos-139b] ^mot-kos-139c
+    - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
+    - sade:: en uzun test dosyası (345 sn) test kimliği düzeyinde parçalanır
+    - dosyalar:: tests/test_kos.py
+    - efor:: sonnet-medium
+    - oncelik:: P2
+  - [ ] **139d** Sürücü son PASS SHA'sı [id:: mot-kos-139d] [dependsOn:: mot-kos-139c] ^mot-kos-139d
+    - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
+    - sade:: koşu sürücüsü geliştirme ağacı yerine son geçen SHA'yı çalıştırır
+    - dosyalar:: motor/yolharitasi/kos.py, tests/test_kos_surucu.py
+    - efor:: sonnet-medium
+    - oncelik:: P3
+  - [ ] **139e** Gitea gece tek koşu [id:: mot-kos-139e] [dependsOn:: mot-kos-139d] ^mot-kos-139e
+    - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
+    - sade:: masaüstündeki iki saatte bir tam test gece bire iner; tam takım boştaki makinede koşar
+    - dosyalar:: .gitea/workflows/ci.yml
+    - efor:: sonnet-medium
+    - oncelik:: P3

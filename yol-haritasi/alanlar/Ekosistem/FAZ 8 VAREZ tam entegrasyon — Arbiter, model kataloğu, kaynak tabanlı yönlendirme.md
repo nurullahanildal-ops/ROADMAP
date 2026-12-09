@@ -43,15 +43,16 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
 - [ ] **4** Kaynak tabanlı yönlendirme [id:: eko-vrz-4] [dependsOn:: eko-vrz-2, eko-vrz-3] ^eko-vrz-4
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **4a** Dağıtım [id:: eko-vrz-4a] ^eko-vrz-4a
+  - [ ] **4a** Dağıtım [id:: eko-vrz-4a] [dependsOn:: eko-ckr-3a, eko-vrz-2a] ^eko-vrz-4a
     - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
     - dosyalar:: motor/yolharitasi/eko/koordinator.py, tests/test_eko_koord.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - not:: İkinci dağıtıcı yazılmaz: dağıtım kuralı EKO-CKR-3a'da; bu madde yalnız arbiter görüntüsünü (VRAM, commit belleği) nabza ve koordinatör girdisine katar (K-0655)
 - [ ] **5** Jarvis köprüsü [id:: eko-vrz-5] [dependsOn:: eko-vrz-1] ^eko-vrz-5
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **5a** Jarvis → yh [id:: eko-vrz-5a] ^eko-vrz-5a
+  - [ ] **5a** Jarvis → yh [id:: eko-vrz-5a] [dependsOn:: eko-vrz-7a] ^eko-vrz-5a
     - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
     - dosyalar:: motor/yolharitasi/cli.py
     - efor:: sonnet-medium
@@ -64,3 +65,31 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - dosyalar:: motor/yolharitasi/eko/grafik.py, motor/yolharitasi/eko/koordinator.py, tests/test_eko_koord.py
     - efor:: sonnet-medium
     - oncelik:: P1
+- [ ] **7** Orkestrasyon köprüsü [id:: eko-vrz-7] ^eko-vrz-7
+  - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
+  - efor:: sonnet-medium
+  - [ ] **7a** Durum ucu JSON [id:: eko-vrz-7a] ^eko-vrz-7a
+    - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
+    - sade:: durum sorgusu Varez'in okuyacağı sabit biçimde döner
+    - dosyalar:: motor/yolharitasi/cli.py, tests/test_eko_json.py
+    - efor:: sonnet-medium
+    - karar:: K-0663
+    - oncelik:: P2
+  - [ ] **7b** Üst iş DAG'ı [id:: eko-vrz-7b] [dependsOn:: eko-vrz-7a, eko-ckr-11a] ^eko-vrz-7b
+    - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
+    - sade:: şirket üst işi alt işleri proje haritalarında açar, bağımsız dallar paralel
+    - dosyalar:: motor/yolharitasi/eko/dag.py, tests/test_eko_dag.py
+    - efor:: sonnet-medium
+    - oncelik:: P2
+  - [ ] **7c** Proje yönlendirici [id:: eko-vrz-7c] [dependsOn:: eko-vrz-7b, eko-byn-5b] ^eko-vrz-7c
+    - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
+    - sade:: cümleden aday proje ve yetenek bulunur, belirsizse tek soru
+    - dosyalar:: motor/yolharitasi/eko/yonlendir.py, tests/test_eko_yonlendir.py
+    - efor:: sonnet-medium
+    - oncelik:: P3
+  - [ ] **7d** Senaryo testleri [id:: eko-vrz-7d] [dependsOn:: eko-vrz-7c] ^eko-vrz-7d
+    - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
+    - sade:: Arduino ve çok departman senaryosu kurgu veriyle uçtan uca geçer, motor deposu yazılmaz
+    - dosyalar:: tests/test_eko_senaryo.py
+    - efor:: sonnet-medium
+    - oncelik:: P3

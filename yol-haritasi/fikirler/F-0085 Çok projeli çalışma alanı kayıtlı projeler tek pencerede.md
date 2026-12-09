@@ -1,10 +1,11 @@
 ---
 tur: fikir
 id: F-0085
-durum: arastiriliyor
+durum: reddedildi
 kaynak: kisi
 tarih: 2026-12-09
 boyut: M
+karar: K-0671
 ---
 # F-0085 Çok projeli çalışma alanı: kayıtlı projeler tek pencerede, izin engeli olmadan
 

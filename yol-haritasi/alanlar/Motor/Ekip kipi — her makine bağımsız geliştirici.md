@@ -141,3 +141,15 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
   - karar:: K-0373
   - kanit:: dosya:.claude/skills/mot-ekp/SKILL.md · andığı modül, test ve işlev adları denetlendi · ekip testleri 129/129 OK · CR=0 · skill-creator eval koşulmadı
   - bulunan:: 1/1
+- [ ] **21** Çözüm: ekip al boş test seçimini geçti sayıyor [id:: mot-ekp-21] ^mot-ekp-21
+  - oncelik:: P0
+  - sorun:: S-0161
+- [ ] **22** Çözüm: ekip al seçicisi depo çapı bekçi testlerini atlıyor [id:: mot-ekp-22] ^mot-ekp-22
+  - oncelik:: P0
+  - sorun:: S-0163
+- [ ] **23** Çözüm: Elle commit test kapısından geçmiyor [id:: mot-ekp-23] ^mot-ekp-23
+  - oncelik:: P0
+  - sorun:: S-0165
+- [ ] **24** Çözüm: Bölünmüş üst madde sahipliği alan kilidini tutuyor [id:: mot-ekp-24] ^mot-ekp-24
+  - oncelik:: P0
+  - sorun:: S-0167

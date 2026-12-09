@@ -1,10 +1,11 @@
 ---
 tur: fikir
 id: F-0086
-durum: arastiriliyor
+durum: reddedildi
 kaynak: kisi
 tarih: 2026-12-09
 boyut: M
+karar: K-0673
 ---
 # F-0086 Proje yönlendirici: cümleden doğru projeye, o projenin kuralları ve skill'leriyle
 

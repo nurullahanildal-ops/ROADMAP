@@ -12,7 +12,7 @@ Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ek
   - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
   - efor:: sonnet-medium
   - makine:: ana
-  - [ ] **1a** Gerçek iki makine [id:: eko-dog-1a] ^eko-dog-1a
+  - [ ] **1a** Gerçek iki makine [id:: eko-dog-1a] [dependsOn:: mot-kos-137b] ^eko-dog-1a
     - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
@@ -20,7 +20,7 @@ Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ek
 - [ ] **2** Ekosistem [id:: eko-dog-2] [dependsOn:: eko-dog-1] ^eko-dog-2
   - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
   - efor:: sonnet-medium
-  - [ ] **2a** Proje geçişi, hata etkisi, yinelenmezlik, model ve kaynak [id:: eko-dog-2a] ^eko-dog-2a
+  - [ ] **2a** Proje geçişi, hata etkisi, yinelenmezlik, model ve kaynak [id:: eko-dog-2a] [dependsOn:: eko-vrz-7d] ^eko-dog-2a
     - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
     - sade:: senaryo başına kanıt
     - dosyalar:: yol-haritasi/rapor/
@@ -74,8 +74,10 @@ Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ek
   - efor:: sonnet-medium
   - bulundu:: eko-dog-6a
   - alinti:: yol-haritasi/alanlar/Ekosistem/FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır.md:67#8d590c76
+  - oncelik:: P3
 - [ ] **8** Genel kullanıcı yolu denemesi: eko kapalıyken temiz kurulum [id:: eko-dog-8] ^eko-dog-8
   - kabul:: eko tablosu olmayan geçici projede yh kur ve yh hat ilk adımlar hatasız; çıktıda kişisel yol, makine adı ya da VAREZ geçmez; sonuç rapora yazılır
   - efor:: sonnet-medium
   - kaynak:: K-0649
   - sade:: Şirket ayarı olmayan temiz projede kurulum ve ilk adımlar hatasız yürür
+  - oncelik:: P3

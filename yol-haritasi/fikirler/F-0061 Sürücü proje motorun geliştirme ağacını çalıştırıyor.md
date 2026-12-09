@@ -1,9 +1,10 @@
 ---
 tur: fikir
 id: F-0061
-durum: taslak
+durum: reddedildi
 kaynak: kisi
 tarih: 2026-12-04
+karar: K-0675
 ---
 # F-0061 Sürücü proje motorun geliştirme ağacını çalıştırıyor; yarım motor kodu sürücüye
 

@@ -1,10 +1,13 @@
 ---
 tur: fikir
 id: F-0087
-durum: arastiriliyor
+durum: yerlesti
 kaynak: kisi
 tarih: 2026-12-09
 boyut: L
+merdiven: 2
+dogrulandi: evet
+maddeler: eko-dsk-6, eko-dsk-6a, eko-dsk-6b, eko-dsk-7, eko-dsk-7a, eko-dsk-7b, eko-dsk-8, eko-dsk-8a, eko-dsk-8b, eko-dsk-9, eko-dsk-9a
 ---
 # F-0087 Disk toplama ve silme güvencesi: bütün projeler tek düzende, Claude kalıntıları tek klasörde
 
@@ -73,3 +76,8 @@ alan: EKO-DSK
 ## Etki
 
 Silme korkusu etki sorgusu + karantinayla kalkar; taşıma dalgaları (3a–3e, 4a) bunların üstünden yürür. Bağ: 3a ← 6a, 7a; 3b ← 6b; 4a karantina (7b) üstünden; 7b ← 1b.
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-7a|EKO-DSK-7a]], [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-7b|EKO-DSK-7b]], [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-8a|EKO-DSK-8a]], [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-8b|EKO-DSK-8b]], [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-8|EKO-DSK-8]], [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-9a|EKO-DSK-9a]], [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-9|EKO-DSK-9]], [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-6a|EKO-DSK-6a]], [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-6b|EKO-DSK-6b]], [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-6|EKO-DSK-6]], [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-7|EKO-DSK-7]]
+<!-- /yh:baglar -->
