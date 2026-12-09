@@ -60,6 +60,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P1
   - [ ] **3d** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP [id:: eko-dsk-3d] [dependsOn:: eko-dsk-3c] ^eko-dsk-3d
+    - not:: Eksik analizi 2026-12-09: bu depo taşınırken /yh-kos sürücüsü bu klasörden çalışır; taşıma koşu durmuşken, ayrı oturumda kişiyle yapılır. Önce eko/tasima.py ile kuru deneme (manifest) raporu.
     - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - sade:: en son; Claude hafıza klasörü, hook yolları, eklenti, kos görevleri

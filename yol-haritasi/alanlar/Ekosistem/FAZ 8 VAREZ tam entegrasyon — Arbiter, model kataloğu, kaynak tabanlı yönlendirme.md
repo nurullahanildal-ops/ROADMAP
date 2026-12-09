@@ -12,6 +12,7 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
   - [ ] **1a** Motor fikirleri [id:: eko-vrz-1a] ^eko-vrz-1a
+    - not:: Eksik analizi 2026-12-09: Varez Şirket deposunda .yolharitasi.toml var ama bu haritada [[motor]] kaydı yok (yalnız Doublepc). Önce kayıt; VAREZ deposuna yazan `yh fikir --motor` adımı kişi onayıyla.
     - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
     - dosyalar:: .yolharitasi.toml
     - efor:: sonnet-medium
@@ -20,6 +21,7 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
   - [ ] **2a** Arbiter okuma [id:: eko-vrz-2a] ^eko-vrz-2a
+    - not:: Eksik analizi 2026-12-09: arbiter `varez/resources/arbiter.py` içinde snapshot(), need_for(kind), fits(need, snap) var; Varez kökü ayardan ([[motor]] kok) okunur, sabit yol yok.
     - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
     - dosyalar:: motor/yolharitasi/eko/kaynak.py, tests/test_eko_kaynak.py
     - efor:: sonnet-medium

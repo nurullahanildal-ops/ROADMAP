@@ -64,6 +64,7 @@ Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ek
   - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
   - efor:: sonnet-medium
   - [ ] **6a** Teslim raporu ve ekleme rehberi [id:: eko-dog-6a] ^eko-dog-6a
+    - not:: Eksik analizi 2026-12-09: Ekosistem bitince .yolharitasi.toml [kos] `yalniz = ["EKO"]` satırı silinir (satırın kendi yorumu), FAZ 3–9 kilometre kapıları doğrulanır.
     - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
     - sade:: yeni proje / model / ajan / özellik ekleme adımları (TASARIM §32), son devir
     - dosyalar:: docs/TASARIM.md, yol-haritasi/rapor/
