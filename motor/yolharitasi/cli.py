@@ -400,11 +400,14 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--onay", action="store_true", help="UYARI'yı (aynı alan / ortak dosya / bağımlılık) kişi onayladı: başlat")
     k.add_argument("--kos", action="store_true", help="kokpit Ajan başlat: maddeyi öne al, koşuyu (/yh-kos gibi) başlat")
     k.add_argument("--json", action="store_true")
-    k = alt.add_parser("eko", help="ekosistem: tara [dizin] · saglik git · veri [bölüm] · kapi <makine>")  # EKO-KTL-3c
-    k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi"), nargs="?", default="tara")
+    # EKO-KTL-3c, EKO-CKR-1b-3
+    k = alt.add_parser("eko", help="ekosistem: tara [dizin] · saglik git · veri [bölüm] · kapi <makine> · proje [ad]")
+    k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje"), nargs="?", default="tara")
     k.add_argument("dizin", nargs="?", default="",
                    help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git) · veri: proje|makine|grafik|dosya|cikti|git"
-                   " · kapi: makine adı")
+                   " · kapi: makine adı · proje: kaydedilecek ad (yoksa listeler)")
+    k.add_argument("--aciklama", default="", help="proje: kaydın açıklaması")
+    k.add_argument("--tur", default="", help="proje: kaydın türü")
     k.add_argument("--json", action="store_true", help="makine okur biçim")
     k.add_argument("--ozet", action="store_true", help="yalnız özet istatistik (toplam, işaretçi dağılımı, atlanan)")
     k = alt.add_parser("ders", help="projenin hafızasına ders yaz (BEYİN'e yazılmaz, K-0012)")
@@ -898,6 +901,26 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             veri = _haritaveri.eko_veri(ayar, Harita.yukle(ayar), a.dizin)
             print(_json.dumps(veri, ensure_ascii=False))
             return 0
+        if a.eylem == "proje":  # EKO-CKR-1b-3: ad verilirse kaydeder, sonra (ya da yalnız) listeler
+            from dataclasses import asdict
+
+            from .eko import katalog as _katalog
+
+            dizin = ayar.harita / "eko"
+            if a.dizin:
+                alanlar = {"ad": a.dizin, "tur": a.tur, "aciklama": a.aciklama}
+                yol = _katalog.proje_ekle(dizin, {k: v for k, v in alanlar.items() if v})
+                if not a.json:
+                    print(f"proje kaydedildi: {a.dizin.strip()} ({yol.relative_to(ayar.kok).as_posix()})")
+            elif a.tur or a.aciklama:
+                raise YhHata("yh eko proje <ad> [--tur …] [--aciklama …]")
+            kat = _katalog.projeler(dizin)
+            if a.json:
+                print(_json.dumps({"projeler": [asdict(p) for p in kat.projeler], "hatalar": list(kat.hatalar)},
+                                  ensure_ascii=False))
+            elif not a.dizin or kat.hatalar:
+                print(kat.metin())
+            return 1 if kat.hatalar else 0
         if a.eylem == "kapi":
             import time as _time
 

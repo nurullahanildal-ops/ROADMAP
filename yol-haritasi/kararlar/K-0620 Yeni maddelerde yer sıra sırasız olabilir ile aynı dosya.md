@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-09
 dugum: eko-ckr-1b-3
+uygulandi: 2026-12-09
 ---
 # K-0620 Yeni maddelerde yer / sıra: EKO-CKR-1b-3 sırasız olabilir: EKO-CKR-1c ile aynı dosya (tests/test_eko_katalog.py), aralarında bağ yok (+2 madde daha). Ne yapılsın?
 
