@@ -41,6 +41,7 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - dosyalar:: motor/yolharitasi/eko/katalog.py,tests/test_eko_katalog.py
   - sade:: Kayıtlı projeler listesi okunur; bozuk bir dosya bütün listeyi bozmaz, yalnız uyarı olur
   - karar:: K-0600
+  - oncelik:: P2
 - [ ] **1b-2** Proje kaydı yazma [id:: eko-ckr-1b-2] [dependsOn:: eko-ckr-1b-1] ^eko-ckr-1b-2
   - ust:: eko-ckr-1b
   - kabul:: katalog.proje_ekle doğrulanmış kaydı eko/projeler.toml'a LF ile ekler; geçersiz kayıt ve aynı ad (büyük/küçük harf duyarsız) YhHata verir; tırnak, ters bölü ve satır sonu içeren değer geri okununca aynı çıkar (TOML kaçışı); testler geçer, ruff+mypy temiz
@@ -49,6 +50,7 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - dosyalar:: motor/yolharitasi/eko/katalog.py,tests/test_eko_katalog.py
   - sade:: Yeni proje deftere güvenle eklenir; aynı ad iki kez yazılmaz, bozuk kayıt reddedilir
   - karar:: K-0610
+  - oncelik:: P2
 - [ ] **1b-3** Proje kaydı komutu (yh eko proje) [id:: eko-ckr-1b-3] [dependsOn:: eko-ckr-1b-2] ^eko-ckr-1b-3
   - ust:: eko-ckr-1b
   - kabul:: yh eko proje kayıtları listeler, ad verilirse --aciklama/--tur ile kaydeder; --json {projeler, hatalar} verir; hata varsa çıkış 1; komut düzeyi test (geçici harita) geçer, ruff+mypy temiz
@@ -57,3 +59,4 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - dosyalar:: motor/yolharitasi/cli.py,tests/test_eko_katalog.py
   - sade:: Kişi tek komutla projeleri görür ya da yeni proje kaydeder
   - karar:: K-0620
+  - oncelik:: P2

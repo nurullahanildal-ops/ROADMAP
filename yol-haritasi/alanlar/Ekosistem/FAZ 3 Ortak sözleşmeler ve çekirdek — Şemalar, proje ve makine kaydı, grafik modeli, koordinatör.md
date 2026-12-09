@@ -93,14 +93,15 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 16/16: tests.test_eko_sema_uyari + test_panel_kayit + test_eko_json; dosya: harita/kokpit.js (ekoSemaUyari, EKO_SEMA_BEKLENEN), tests/test_eko_sema_uyari.py
-- [ ] **5** Windows uyumluluk [id:: eko-ckr-5] [dependsOn:: eko-ckr-4] ^eko-ckr-5
+- [x] **5** Windows uyumluluk [id:: eko-ckr-5] [dependsOn:: eko-ckr-4] ^eko-ckr-5
   - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
   - efor:: sonnet-medium
-  - [ ] **5a** Yol testleri [id:: eko-ckr-5a] ^eko-ckr-5a
+  - [x] **5a** Yol testleri [id:: eko-ckr-5a] ^eko-ckr-5a
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - dosyalar:: tests/test_eko_windows.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 9/9: tests.test_eko_windows; ruff temiz; dosya: tests/test_eko_windows.py
 - [ ] **6** Harita ROADMAP'te: kod kökü ile harita kökü ayrılır [id:: eko-ckr-6] ^eko-ckr-6
   - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
   - efor:: sonnet-medium
@@ -122,3 +123,7 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
 - [ ] **7** yh-kur kaydol akışı [id:: eko-ckr-7] [dependsOn:: eko-ckr-6] ^eko-ckr-7
   - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
   - efor:: sonnet-medium
+- [ ] **8** Çözüm: Skill önerisi: «eko-ckr» iş türü tekrarlıyor [id:: eko-ckr-8] ^eko-ckr-8
+  - oncelik:: P2
+  - sorun:: S-0150
+  - karar:: K-0630
