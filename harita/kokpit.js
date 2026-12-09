@@ -371,7 +371,8 @@ function takilmaHtml(sag, son, asama, simdi) {
   var yok = sag.durum === "surec_yok";
   if (asama || (!yok && sag.durum !== "sessiz" && sn < SESSIZ_ESIK)) return "";
   var surec = yok || sag.pidYasiyor === false ? "süreç yaşamıyor" : sag.pidYasiyor ? "süreç yaşıyor" : "süreç durumu bilinmiyor";
-  return '<div class="bekleme takildi" role="alert"><b>⚠ Takılmış olabilir:</b> ' + (sn >= 60 ? Math.floor(sn / 60) + " dk sessiz · " : "") + surec + "</div>";
+  return '<div class="bekleme takildi" role="alert"><b>⚠ Takılmış olabilir:</b> ' + (sn >= 60 ? Math.floor(sn / 60) + " dk sessiz · " : "") + surec +
+    " " + opDugme("denetle", "bu", "", OP_DENETLE[0], OP_DENETLE[1]) + "</div>";
 }
 function asamaHtml(a, simdi) {
   if (!a || !a.metin) return "";
@@ -484,6 +485,11 @@ function opYas(t, simdi) { return t ? '<span class="opyas" data-t="' + Number(t)
 function opSaat(z) { var t = typeof z === "number" ? z * 1000 : Date.parse(String(z || "")); if (!t || isNaN(t)) return ""; var d = new Date(t); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + ":" + ("0" + d.getSeconds()).slice(-2); }
 function opAcik(anahtar) { return OP_ACIK[anahtar] ? " open" : ""; }
 function opMakineAdi(m) { return m === "ana" ? "Masaüstü" : m === "laptop" ? "Laptop" : String(m || "?"); }
+// Kontrol et (denetle): sessiz ajanın süreç ağacına bakar; durmuşsa yuvayı boşaltır, takılmışsa işçiyi kapatır (sürücü
+// yeniden dener), çalışıyorsa dokunmaz. Durumdan bağımsızdır, onay sormaz.
+var OP_DENETLE = ["🔍 Kontrol et", "Ajan durmuş mu, takılmış mı, sessizce mi çalışıyor bakar: süreç yaşıyor mu, alt komut / test sürüyor mu, CPU harcıyor mu. " +
+  "Durmuşsa yuvayı boşaltıp maddeyi kuyruğa alır; uzun süre boşta takılmışsa yalnız işçiyi kapatır (sürücü yeniden dener); çalışıyorsa dokunmaz."];
+function opSorunlu(a) { return a.durum === "sessiz" || a.durum === "surec_yok"; }
 function opDugme(eylem, kapsam, gordugu, ic, baslik, vurgu) {
   return '<button type="button" class="opk" data-eylem="' + esc(eylem) + '" data-kapsam="' + esc(kapsam) + '" data-gordugu="' + esc(gordugu || "") + '"' +
     (vurgu ? ' data-vurgu="' + vurgu + '"' : "") + ' title="' + esc(baslik) + '">' + ic + "</button>";
@@ -535,8 +541,9 @@ function opAjan(a, mk, simdi, canli, taze) {
   var bitti = a.arac_zaman && Number(a.arac_bitti) >= Number(a.arac_zaman);
   var su = a.arac ? '<div class="opsu">' + (bitti ? "Son araç (bitti)" : "Şu an") + ": <b>" + esc(a.arac) + "</b> " + esc(a.ayrinti || "") +
     (a.arac_zaman ? ' <span class="sade">· ' + opYas(a.arac_zaman, simdi) + "</span>" : "") + "</div>" : "";
-  var hata = a.durum === "surec_yok" ? '<div class="ophata">! İşçi süreci yaşamıyor; sürücü yuvayı boşaltacak</div>'
-    : a.durum === "sessiz" ? '<div class="ophata">! ' + Math.floor((a.sessiz_sn || 0) / 60) + " dk araç / olay yok</div>" : "";
+  var den = taze && opSorunlu(a) && (mk.bu || mk.ayrinti) ? " " + opDugme("denetle", mk.makine, mk.durum, OP_DENETLE[0], OP_DENETLE[1]) : "";
+  var hata = a.durum === "surec_yok" ? '<div class="ophata">! İşçi süreci yaşamıyor; sürücü yuvayı boşaltacak' + den + "</div>"
+    : a.durum === "sessiz" ? '<div class="ophata">! ' + Math.floor((a.sessiz_sn || 0) / 60) + " dk araç / olay yok: durmuş, takılmış ya da uzun iş sürüyor olabilir" + den + "</div>" : "";
   var adimlar = (a.adimlar_canli || (a.adimlar || []).map(function (x) { return { saat: opSaat(x.saat), arac: x.arac, ayrinti: x.ayrinti }; }));
   var ad = adimlar.slice(-8).reverse().map(function (x) {
     return '<li><span class="saat">' + esc(x.saat) + "</span> <b>" + esc(x.arac) + "</b> " + esc(x.ayrinti || "") + "</li>";
@@ -593,6 +600,7 @@ function opMakineDugmeleri(mk) {
     if (sv && (mk.ajanlar || []).some(function (a) { return a.durum !== "duraklatiliyor"; }) && d !== "durduruluyor")
       l.push(opDugme("duraklat", ad, d, "⏸ Duraklat", "Bu makinedeki çalışan işler ara kayıtla bırakılır; sürücü durur. Öteki makine etkilenmez"));
     if ((mk.duraklatilan || []).length) l.push(opDugme("devam", ad, d, "▶ Devam ettir", "Duraklatma kalkar; sürücü yoksa başlar"));
+    if (sv && (d === "sorun" || (mk.ajanlar || []).some(opSorunlu))) l.push(opDugme("denetle", ad, d, OP_DENETLE[0], OP_DENETLE[1]));
     if (sv && !mk.dur_istegi) l.push(opDugme("dur", ad, d, "■ Güvenli durdur", "Eldeki iş bitince durur; iş kesilmez (onay sorulur)", "tehlike"));
   }
   return l.join("");
@@ -683,6 +691,7 @@ function opGenelDugmeleri(op) {
   if (ms.some(function (m) { return !sv(m); })) l.push(opDugme("baslat", "hepsi", g.durum, "▶ Başlat", "Koşusu olmayan bütün makinelerde koşuyu başlatır", "birincil"));
   if (ms.some(function (m) { return sv(m) && (m.bu || m.ayrinti) && (m.ajanlar || []).length && m.durum !== "durduruluyor"; })) l.push(opDugme("duraklat", "hepsi", g.durum, "⏸ Duraklat", "Bütün makinelerde çalışan işler ara kayıtla bırakılır (onay sorulur)"));
   if (ms.some(function (m) { return (m.duraklatilan || []).length; })) l.push(opDugme("devam", "hepsi", g.durum, "▶ Devam ettir", "Duraklatılan işler kaldığı yerden sürer"));
+  if (g.durum === "sorun") l.push(opDugme("denetle", "hepsi", g.durum, OP_DENETLE[0], OP_DENETLE[1]));
   if (ms.some(function (m) { return sv(m) && !m.dur_istegi && (m.bu || m.ayrinti); })) l.push(opDugme("dur", "hepsi", g.durum, "■ Tümünü durdur", "Bütün makinelerde eldeki iş bitince durur (onay sorulur)", "tehlike"));
   return l.join("");
 }

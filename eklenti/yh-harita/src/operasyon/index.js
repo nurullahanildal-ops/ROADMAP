@@ -2,7 +2,7 @@
 // ile var olan YH işlemlerine iletir. Saf işlevler (vscode gerekmez); eklenti bağlar, node ile sınanır.
 "use strict";
 
-const EYLEMLER = ["baslat", "dur", "duraklat", "devam"];
+const EYLEMLER = ["baslat", "dur", "duraklat", "devam", "denetle"];
 // Kişinin gördüğü durum (eski durum üzerinden işlem yapılmasın diye motora gider); listede yoksa gönderilmez.
 const DURUMLAR = ["calisiyor", "bosta", "durduruluyor", "duraklatiliyor", "duraklatildi", "durdu", "sorun", "cevrimdisi"];
 const KAPSAM_RE = /^(?:hepsi|[a-z0-9][a-z0-9_-]{0,40})$/;

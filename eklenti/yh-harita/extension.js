@@ -730,7 +730,8 @@ function kenarTakilma(sag, son, asama, simdi) {
   const yok = sag.durum === "surec_yok";
   if (asama || (!yok && sag.durum !== "sessiz" && sn < SESSIZ_ESIK)) return "";
   const surec = yok || sag.pidYasiyor === false ? "süreç yaşamıyor" : sag.pidYasiyor ? "süreç yaşıyor" : "süreç durumu bilinmiyor";
-  return '<div class="uyari" role="alert">⚠ Takılmış olabilir: ' + (sn >= 60 ? Math.floor(sn / 60) + " dk sessiz · " : "") + surec + "</div>";
+  return '<div class="uyari" role="alert">⚠ Takılmış olabilir: ' + (sn >= 60 ? Math.floor(sn / 60) + " dk sessiz · " : "") + surec +
+    ' <button type="button" class="pr" data-komut="denetle" title="Durmuş mu, takılmış mı, sessizce mi çalışıyor bakar; bulguya göre davranır">🔍 Kontrol et</button></div>';
 }
 function kenarAsama(a, simdi) {
   if (!a || !a.metin) return "";
@@ -1113,6 +1114,7 @@ function activate(context, vscode, calistir) {
           const r = sonJson(out);
           const metin = r ? String(r.metin || "") : komutHatasi(err, out, errout);
           if (!r || !r.ok) vscode.window.showWarningMessage("yh: kontrol yapılmadı: " + metin.slice(0, 200));
+          else if (c.eylem === "denetle") vscode.window.showInformationMessage("yh Kontrol et: " + metin.slice(0, 600)); // bant sonucu 8 sn'de silinir
           opSonuc(!!(r && r.ok), metin, { eski: !!(r && r.eski), sonuclar: (r && r.sonuclar) || [] });
           opYen.tetikle(true); canliHafif();
         }, undefined, { sure: UZUN_SURE });
@@ -1422,6 +1424,15 @@ function activate(context, vscode, calistir) {
           if (m && m.komut === "yenile") elleUret(); // bitince kenarYeniden düğmeyi geri getirir (hata olsa da)
           if (m && m.komut === "goster") gosterGonder(m.kod); // kenardaki iş tıkı: harita açılır, işin tanımı gösterilir
           if (m && m.komut === "guncelle") eklentiGuncelle();
+          if (m && m.komut === "denetle") { // takılma uyarısının Kontrol et düğmesi: `yh operasyon kontrol denetle --kapsam bu`
+            const k = kok(), a = k && opKontrolKomutu(k, { eylem: "denetle", kapsam: "bu" });
+            if (a) calistir(k, a, (err, out, errout) => {
+              const r = sonJson(out);
+              if (r && r.ok) vscode.window.showInformationMessage("yh Kontrol et: " + String(r.metin || "").slice(0, 600));
+              else vscode.window.showWarningMessage("yh: Kontrol et yapılamadı: " + (r ? String(r.metin || "") : komutHatasi(err, out, errout)).slice(0, 200));
+              kenarYaz();
+            }, undefined, { sure: UZUN_SURE });
+          }
           const pi = projeIslemi(m, projeler);
           if (pi) projeYap(pi);
         });
