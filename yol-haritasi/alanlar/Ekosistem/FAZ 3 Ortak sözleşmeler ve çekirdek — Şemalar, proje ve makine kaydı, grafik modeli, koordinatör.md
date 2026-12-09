@@ -70,12 +70,13 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: 400 test OK (54 dosya, 1 atlandı), ruff temiz; extension.js 1751→1430 satır; src/komut, src/surum, src/proje, src/ortak/kacis.js ayrıldı, dışa aktarımlar aynı
-  - [ ] **4b** Panel kayıt defteri [id:: eko-ckr-4b] [dependsOn:: eko-ckr-4a] ^eko-ckr-4b
+  - [x] **4b** Panel kayıt defteri [id:: eko-ckr-4b] [dependsOn:: eko-ckr-4a] ^eko-ckr-4b
     - not:: Eksik analizi 2026-12-09: EKO-KPT-2a/2b karşıladı (dock.js sabit panel kimliği, SURUM = 2 yerleşim göçü). Eksik yalnız panel tablosunu tek kayıt defterinde toplamak (kimlik, başlık, şema `panel.v1`); yeni sekme ekleme.
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - dosyalar:: eklenti/yh-harita/src/, harita/kokpit.js
     - efor:: sonnet-low
     - oncelik:: P1
+    - kanit:: test 342/342 (1 atlandı): maddenin 44 test dosyası + yeni tests/test_panel_kayit.py; dosya: harita/kokpit.js panelKayit/panelBul (şema panel.v1)
   - [ ] **4c** 12 sekme kabuğu [id:: eko-ckr-4c] [dependsOn:: eko-ckr-4b] ^eko-ckr-4c
     - not:: Eksik analizi 2026-12-09: EKO-KPT-7a ve EKO-KPT-14 karşıladı: 12 panelin hepsi var, kişi kararıyla (MOT-HRT-55) 6 konu sekmesinde gruplu. 12 ayrı sekme açma; var olanı kanıt göstererek kapat.
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
