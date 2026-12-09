@@ -11,3 +11,8 @@ cozum: eko-ckr-8
 
 - Madde: [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1c|EKO-CKR-1c]]
 - Belirti: 5 iş skill'siz bitti (eşik: 5); aynı tür işe özel skill süreyi kısaltabilir
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-8|EKO-CKR-8]]
+<!-- /yh:baglar -->
