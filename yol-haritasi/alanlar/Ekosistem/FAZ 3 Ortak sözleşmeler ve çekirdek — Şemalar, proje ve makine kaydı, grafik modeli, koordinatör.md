@@ -63,12 +63,13 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
 - [ ] **4** Kokpit modül iskeleti [id:: eko-ckr-4] ^eko-ckr-4
   - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
   - efor:: sonnet-medium
-  - [ ] **4a** extension.js bölünür [id:: eko-ckr-4a] ^eko-ckr-4a
+  - [x] **4a** extension.js bölünür [id:: eko-ckr-4a] ^eko-ckr-4a
     - not:: Eksik analizi 2026-12-09: src/cikti, src/dosya, src/panel FAZ 7'de ayrıldı; kalan iş komut, veri, webview, ekip, proje modüllerini extension.js'ten src/ altına almak. Yalnız test_eklenti*.py koş.
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - dosyalar:: eklenti/yh-harita/extension.js, eklenti/yh-harita/src/, eklenti/yh-harita/package.json
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: 400 test OK (54 dosya, 1 atlandı), ruff temiz; extension.js 1751→1430 satır; src/komut, src/surum, src/proje, src/ortak/kacis.js ayrıldı, dışa aktarımlar aynı
   - [ ] **4b** Panel kayıt defteri [id:: eko-ckr-4b] [dependsOn:: eko-ckr-4a] ^eko-ckr-4b
     - not:: Eksik analizi 2026-12-09: EKO-KPT-2a/2b karşıladı (dock.js sabit panel kimliği, SURUM = 2 yerleşim göçü). Eksik yalnız panel tablosunu tek kayıt defterinde toplamak (kimlik, başlık, şema `panel.v1`); yeni sekme ekleme.
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
