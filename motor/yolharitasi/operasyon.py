@@ -338,9 +338,13 @@ def yerel(ayar: Ayar, saat: Callable[[], float] = time.time, yasiyor: Callable[[
         taze = surucu or simdi - float(c.get("guncelleme") or 0) < SESSIZ_SN
         if not ajanlar and isinstance(m, dict) and not m.get("kapandi") and taze:
             ajanlar.append(_ajan(m, s, simdi, yasiyor, dkl))
+    shalar = kos.sha_oku(ayar)
     for a in ajanlar:
         if git and not a["makine"]:
             a.update(_agac_bilgisi(ayar, a["kod"], a["yer"], ana))
+        if not a["makine"]:  # EKO-KPT-18: kayıtlı başlangıç / bitiş sha; yoksa boş (tahmin edilmez)
+            k = shalar.get(str(a.get("id") or a.get("kod") or "").lower(), {})
+            a["sha_bas"], a["sha_son"] = k.get("bas", ""), k.get("son", "")
     olaylar = _olaylar(ayar)
     son_cikis = _son(olaylar, "kos_sur_bitti")
     asama = c.get("asama") if isinstance(c.get("asama"), dict) else None

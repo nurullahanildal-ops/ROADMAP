@@ -482,6 +482,13 @@ function opOnce(sn) {
 // "N sn önce": sayfa saniyede bir yeniler (.opyas[data-t]); yeniden çizim karşılaştırmasına girmez
 function opYas(t, simdi) { return t ? '<span class="opyas" data-t="' + Number(t) + '">' + opOnce(simdi - Number(t)) + "</span>" : "bilinmiyor"; }
 function opSaat(z) { var t = typeof z === "number" ? z * 1000 : Date.parse(String(z || "")); if (!t || isNaN(t)) return ""; var d = new Date(t); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + ":" + ("0" + d.getSeconds()).slice(-2); }
+// EKO-KPT-18: başlangıç → bitiş sha; bilinmeyen boş kalır ("?" yalnız ekranda, kayda yazılmaz).
+function opAralik(a) {
+  var b = a.sha_bas ? "<code>" + esc(a.sha_bas) + "</code>" : '<span class="sade">?</span>';
+  var s = a.sha_son ? "<code>" + esc(a.sha_son) + "</code>" : '<span class="sade">henüz commit yok</span>';
+  return b + " → " + s;
+}
+
 function opAcik(anahtar) { return OP_ACIK[anahtar] ? " open" : ""; }
 function opMakineAdi(m) { return m === "ana" ? "Masaüstü" : m === "laptop" ? "Laptop" : String(m || "?"); }
 function opDugme(eylem, kapsam, gordugu, ic, baslik, vurgu) {
@@ -545,6 +552,7 @@ function opAjan(a, mk, simdi, canli, taze) {
   var olay = ((mk.olaylar || []).filter(function (o) { return String(o.kod).toLowerCase() === String(a.kod).toLowerCase(); })).slice(-6).reverse();
   var ayr = '<details class="opayr" data-acik="' + esc(anahtar) + '"' + opAcik(anahtar) + "><summary>Ayrıntı</summary>" +
     '<div class="sade">Kaynak: ' + esc(a.kaynak || (mk.bu ? "bu makinenin canlı kaydı (kos_canli.json)" : "eşin nabzı")) + (a.yer ? " · yer " + esc(a.yer) : "") +
+    " · SHA aralığı " + opAralik(a) +
     (a.taban ? " · taban <code>" + esc(a.taban) + "</code> → güncel <code>" + esc(a.sha || "?") + "</code>" : a.sha ? " · başlangıç SHA kaydı yok, güncel <code>" + esc(a.sha) + "</code>" : "") +
     (mk.bu ? " · son sinyal " + opYas(Math.max(a.arac_zaman || 0, a.arac_bitti || 0, a.baslangic || 0), simdi) : " · eşin son nabzı " + opYas(mk.saat, simdi)) + "</div>" +
     (a.test && a.test.komut ? '<div class="sade">Test komutu: <code>' + esc(a.test.komut) + "</code></div>" : "") +

@@ -65,13 +65,14 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - karar:: K-0681
   - oncelik:: P3
   - bulunan:: 0/1
-- [ ] **18** Her iş için başlangıç SHA ve bitiş SHA takibi [id:: eko-kpt-18] ^eko-kpt-18
+- [x] **18** Her iş için başlangıç SHA ve bitiş SHA takibi [id:: eko-kpt-18] ^eko-kpt-18
   - kabul:: Madde başlarken HEAD, bitince commit SHA kaydedilir ve panelde aralık olarak görünür; bilinmeyen SHA boş kalır, tahmin edilmez; iki makine
   - efor:: sonnet-medium
-  - dosyalar:: motor/yolharitasi/operasyon.py, motor/yolharitasi/kos.py, harita/kokpit.js
+  - dosyalar:: motor/yolharitasi/operasyon.py, motor/yolharitasi/kos.py, harita/kokpit.js, motor/yolharitasi/yuva.py
   - sade:: Her işin hangi kod hâlinden başlayıp hangi commit ile bittiği panelde görünür
   - karar:: K-0683
   - oncelik:: P3
+  - kanit:: kos.py sha_basla/sha_bitir/sha_oku, yuva.py, operasyon.py sha_bas/sha_son, kokpit.js opAralik; tests/test_kos_sha_aralik.py + kokpit_operasyon + ajan_cikti + yuva/operasyon testleri 96 test OK; ruff + mypy temiz; listede onceden var 1 hata: test_altsurec_kodlama (test_kos_surucu.py:24)
 - [ ] **19** Yeni Git dalı açılma olaylarının kaydı ve panelde gösterimi [id:: eko-kpt-19] ^eko-kpt-19
   - kabul:: Dal olayı motorun gerçek git dal açma işleminden (ya da ref değişiminden) yazılır, varsayımla üretilmez; panel olay akışında iki makine için görünür; testli
   - efor:: sonnet-medium

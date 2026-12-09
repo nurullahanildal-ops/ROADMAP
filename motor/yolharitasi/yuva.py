@@ -215,6 +215,8 @@ def ac(
         onceki = y.get(str(k))
         simdi = saat()
         ayni = isinstance(onceki, dict) and onceki.get("id") == m.id
+        if not ayni and not makine:
+            kos.sha_basla(ayar, m.id)  # EKO-KPT-18
         y[str(k)] = {
             "yuva": int(k),
             "id": m.id,

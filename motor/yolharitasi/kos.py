@@ -1517,6 +1517,49 @@ def taban_al(ayar: Ayar, kimlik: str) -> None:
     _taban_yaz(ayar, v)
 
 
+SHA_DOSYASI = "kos_sha.json"
+
+
+def sha_oku(ayar: Ayar) -> dict[str, dict[str, str]]:
+    """EKO-KPT-18: madde → `{bas, son}` kısa sha. Dosya yoksa ya da bozuksa boş (tahmin edilmez)."""
+    try:
+        v = json.loads((ayar.durum_dizini / SHA_DOSYASI).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {str(k): {a: str(b) for a, b in x.items() if isinstance(b, str) and b}
+            for k, x in v.items() if isinstance(x, dict)} if isinstance(v, dict) else {}
+
+
+def _sha_yaz(ayar: Ayar, v: dict[str, dict[str, str]]) -> None:
+    with contextlib.suppress(OSError):
+        (ayar.durum_dizini / SHA_DOSYASI).write_text(
+            json.dumps(v, ensure_ascii=False, indent=0) + "\n", encoding="utf-8", newline="\n")
+
+
+def sha_basla(ayar: Ayar, kimlik: str) -> None:
+    """Madde başlarken HEAD (ilk deneme korunur; bitiş sha'sı varsa yeni deneme onu siler). HEAD okunamazsa yazılmaz."""
+    from . import koruma
+
+    v = sha_oku(ayar)
+    if v.get(kimlik, {}).get("bas") and not v[kimlik].get("son"):
+        return
+    rc, cikti = koruma._git(ayar.kok, "rev-parse", "--short", "HEAD")
+    sha = cikti.strip()
+    if rc != 0 or not sha:
+        return
+    v[kimlik] = {"bas": sha}
+    _sha_yaz(ayar, v)
+
+
+def sha_bitir(ayar: Ayar, kimlik: str, sha: str | None) -> None:
+    """Madde commit'i atılınca bitiş sha'sı; commit yoksa (None) boş kalır."""
+    if not sha:
+        return
+    v = sha_oku(ayar)
+    v.setdefault(kimlik, {})["son"] = sha
+    _sha_yaz(ayar, v)
+
+
 CANLI_DOSYASI = "kos_canli.json"
 
 
@@ -1550,6 +1593,8 @@ def canli_madde(ayar: Ayar, m: Madde, model: str, efor: str, yer: str, saat: Cal
     onceki = v.get("madde")
     simdi = saat()
     ayni = isinstance(onceki, dict) and onceki.get("id") == m.id
+    if not ayni:
+        sha_basla(ayar, m.id)  # EKO-KPT-18
     # MOT-HRT-48a: paralelde notu yuvalar yazar, yeni paket ötekilerin adımını silmesin
     if not ayni and not v.get("yuvalar"):
         _adim_notu_ac(ayar, m, model, yer, simdi)
@@ -3441,6 +3486,7 @@ def madde_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh gece")
     sha = koruma.oto_commit(ayar, m, yollar, onek)
     harita_sha = harita_commit(ayar, m, onek)
     sha = sha or harita_sha
+    sha_bitir(ayar, m.id, sha)
     sinama_kuyruguna_ekle(ayar, sha)
     if onek in ("yh gece", "yh kos"):  # MOT-KOS-92: N işte bir tam takım; commit'ten sonra: HEAD işi içerir
         try:
