@@ -120,7 +120,10 @@ def _satir_birlestir(bv: str | None, ov: str, tv: str, a: str) -> str:
     kb, ko, kt = (KUTU_PARCA.match(x[0]) for x in (b, o, t))
     if not (kb and ko and kt):
         raise Cakisma(a)
-    bas = "".join(_satirlar(list(kb.groups()), list(ko.groups()), list(kt.groups()), a))
+    pb, po, pt = (list(x.groups()) for x in (kb, ko, kt))
+    if kutu := _kapanan_kutu(pb[1], po[1], pt[1]):
+        po[1] = pt[1] = kutu
+    bas = "".join(_satirlar(pb, po, pt, a))
     try:
         govde = _satirlar(b[1:], o[1:], t[1:], a)
     except Cakisma:
@@ -147,6 +150,20 @@ def _satirlar(b: list[str], o: list[str], t: list[str], a: str) -> list[str]:
         else:
             raise Cakisma(a)
     return sonuc
+
+
+def _kapanan_kutu(b: str, o: str, t: str) -> str:
+    """Açık maddeyi bir yan kapattı, öbür yan yalnız açık hâller arasında oynadı (`[/]` → `[ ]` geri bırakma): kapanış
+    kazanır (2026-12-09 YAY-HER-12b). Yeniden açma (ata kapalı) ya da iki ayrı kapanış bu kurala girmez. Dönüş: kutu
+    ya da ""."""
+    acik, kapali = " /", "x-"
+    if b not in acik:
+        return ""
+    if o in kapali and t in acik:
+        return o
+    if t in kapali and o in acik:
+        return t
+    return ""
 
 
 def _anahtar_haritasi(satirlar: list[str], a: str) -> dict[str, str]:

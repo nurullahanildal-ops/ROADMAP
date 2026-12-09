@@ -202,6 +202,21 @@ class SurucuBirimTesti(unittest.TestCase):
         biz3 = ata.replace("  - efor:: s\n", "") + "  - oncelik:: P3\n"
         self.assertEqual(birlesim_surucu.birlestir(ata, biz3, onlar, "not"), (onlar.replace("  - efor:: s\n", ""), True))
 
+    def test_geri_birakilan_madde_kapanisla_birlesir(self) -> None:
+        """2026-12-09: koşu son evre maddesini [/] → [ ] geri bıraktı, laptop aynı maddeyi [x] kapattı (YAY-HER-12b)."""
+        ata = "# A\n- [/] **1** bir ^a-1\n  - efor:: s\n"
+        biz = ata.replace("[/]", "[ ]")
+        onlar = ata.replace("[/]", "[x]") + "  - kanit:: test 1/1\n"
+        self.assertEqual(birlesim_surucu.birlestir(ata, biz, onlar, "not"), (onlar, True))
+        self.assertEqual(birlesim_surucu.birlestir(ata, onlar, biz, "not"), (onlar, True), "yön fark etmez")
+        iptal = ata.replace("[/]", "[-]")
+        self.assertFalse(birlesim_surucu.birlestir(ata, iptal, onlar, "not")[1], "iki ayrı kapanış çakışır")
+        kapali = ata.replace("[/]", "[x]")
+        self.assertFalse(
+            birlesim_surucu.birlestir(kapali, kapali.replace("[x]", "[ ]"), kapali.replace("[x]", "[-]"), "not")[1],
+            "yeniden açma kurala girmez",
+        )
+
     def test_ayni_soru_iki_numarayla_tek_soru(self) -> None:
         """2026-12-08 (MOT-BEY-18): iki makine aynı kapı sorusunu S-0130 / S-0131 diye yazdı, laptop dalı birleşmedi."""
         ata = "# A\n- [ ] **1** bir ^a-1\n  - efor:: s\n"
