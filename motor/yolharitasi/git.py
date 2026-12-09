@@ -73,6 +73,21 @@ def _git(kok: Path, *argv: str) -> str | None:
     return _kirp(c, on) if c is not None and on else c
 
 
+def depo_koku(kok: Path) -> Path | None:
+    """Klasörün bağlı olduğu git deposunun kökü (çözülmüş); depo değil / git yok: None."""
+    if shutil.which("git") is None:
+        return None
+    c = (_calistir(kok, ["rev-parse", "--show-toplevel"]) or "").strip()
+    return Path(c).resolve() if c else None
+
+
+def ayri_depo(a: Path, b: Path) -> bool:
+    """İki klasör iki ayrı git deposundaysa True (EKO-CKR-6c: harita ROADMAP deposunda, kod başka depoda).
+    Biri depo değilse ya da aynı depoysa False."""
+    da, db = depo_koku(a), depo_koku(b)
+    return da is not None and db is not None and da != db
+
+
 def dal(kok: Path) -> str:
     """Çalışılan dalın adı; git yok / depo değil / ayrık HEAD: boş."""
     c = _git(kok, "rev-parse", "--abbrev-ref", "HEAD")

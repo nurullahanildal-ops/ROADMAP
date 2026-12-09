@@ -3304,12 +3304,43 @@ def commit_yollari(ayar: Ayar, kimlik: str, degisen: list[str], sil: bool = Fals
     return [y for y in degisen if y in kume]
 
 
+def harita_commit(ayar: Ayar, m: Madde, onek: str = "yh gece") -> str | None:
+    """EKO-CKR-6c: harita kasası kod deposundan ayrı bir depodaysa (`[proje] kod_dizini`), kasadaki değişiklik o depoya
+    ayrı commit olur; kod commit'i kod deposuna gider. Tek depoda ya da iş ağacında None (kod commit'i kasayı alır)."""
+    from . import koruma
+    from .git import ayri_depo, commitlenmemis
+
+    if ayar.is_agaci or ayar.kod_dizini is None or not koruma.acik_mi(ayar):
+        return None
+    if not ayri_depo(ayar.kok, ayar.kod_kok):
+        return None
+    kasa = koruma.kasa_yollari(ayar, commitlenmemis(ayar.kok))
+    yollar = sorted({y for y in kasa if not koruma.gizli_mi(y) and not koruma._disarida(y)})
+    if not yollar:
+        return None
+    rc, hata = koruma._git(ayar.kok, "add", "-A", "--", *yollar)
+    if rc == 0:
+        rc, hata = koruma._git(
+            ayar.kok, "commit", "--no-edit", "--no-verify", "-m", koruma.madde_mesaji(m, onek), "--only", "--", *yollar
+        )
+    from . import olay
+
+    if rc != 0:
+        olay.yaz(ayar.durum_dizini, "kos_commit_hata", id=m.id, hata=f"harita: {hata[:280]}")
+        return None
+    sha = koruma._git(ayar.kok, "rev-parse", "--short", "HEAD")[1].strip()
+    olay.yaz(ayar.durum_dizini, "kos_commit", id=m.id, sha=sha, dosya=len(yollar), onek=onek, depo="harita")
+    return sha
+
+
 def madde_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh gece") -> str | None:
     """Sürücünün madde commit'i (MOT-KOS-13, MOT-KOS-50e): madde sırasında değişen yollar + harita kasası; gizli dosya
     girmez, push yok. Gündüz koşusunda da çalışır (K-0139), açık dala (K-0140). Dönüş kısa sha ya da None."""
     from . import koruma
 
     sha = koruma.oto_commit(ayar, m, yollar, onek)
+    harita_sha = harita_commit(ayar, m, onek)
+    sha = sha or harita_sha
     if onek in ("yh gece", "yh kos"):  # MOT-KOS-92: N işte bir tam takım; commit'ten sonra: HEAD işi içerir
         try:
             tam_takim_turu(ayar, onek == "yh gece", m.id)
