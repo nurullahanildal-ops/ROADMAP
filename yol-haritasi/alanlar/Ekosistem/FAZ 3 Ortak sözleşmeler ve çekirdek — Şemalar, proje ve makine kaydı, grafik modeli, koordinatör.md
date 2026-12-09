@@ -49,6 +49,7 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
   - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
   - efor:: sonnet-medium
   - [ ] **3a** Görev dağıtım kuralı [id:: eko-ckr-3a] ^eko-ckr-3a
+    - not:: Eksik analizi 2026-12-09: makine:: / gerek:: seçimi (EKO-GIT-5a) ve sahiplik.cakisma var; koordinatör bunların üstüne ince kural katmanı, yerine geçmez.
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - dosyalar:: motor/yolharitasi/eko/koordinator.py, motor/yolharitasi/ekip.py, tests/test_eko_koord.py
     - efor:: sonnet-medium
@@ -62,22 +63,26 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
   - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
   - efor:: sonnet-medium
   - [ ] **4a** extension.js bölünür [id:: eko-ckr-4a] ^eko-ckr-4a
+    - not:: Eksik analizi 2026-12-09: src/cikti, src/dosya, src/panel FAZ 7'de ayrıldı; kalan iş komut, veri, webview, ekip, proje modüllerini extension.js'ten src/ altına almak. Yalnız test_eklenti*.py koş.
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - dosyalar:: eklenti/yh-harita/extension.js, eklenti/yh-harita/src/, eklenti/yh-harita/package.json
     - efor:: sonnet-medium
     - oncelik:: P1
   - [ ] **4b** Panel kayıt defteri [id:: eko-ckr-4b] [dependsOn:: eko-ckr-4a] ^eko-ckr-4b
+    - not:: Eksik analizi 2026-12-09: EKO-KPT-2a/2b karşıladı (dock.js sabit panel kimliği, SURUM = 2 yerleşim göçü). Eksik yalnız panel tablosunu tek kayıt defterinde toplamak (kimlik, başlık, şema `panel.v1`); yeni sekme ekleme.
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - dosyalar:: eklenti/yh-harita/src/, harita/kokpit.js
     - efor:: sonnet-low
     - oncelik:: P1
   - [ ] **4c** 12 sekme kabuğu [id:: eko-ckr-4c] [dependsOn:: eko-ckr-4b] ^eko-ckr-4c
+    - not:: Eksik analizi 2026-12-09: EKO-KPT-7a ve EKO-KPT-14 karşıladı: 12 panelin hepsi var, kişi kararıyla (MOT-HRT-55) 6 konu sekmesinde gruplu. 12 ayrı sekme açma; var olanı kanıt göstererek kapat.
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - sade:: Türkçe sekmeler; mevcut paneller yerlerine taşınır
     - dosyalar:: harita/kokpit.js, harita/harita.html
     - efor:: sonnet-medium
     - oncelik:: P1
   - [ ] **4d** Veri sözleşmesi [id:: eko-ckr-4d] [dependsOn:: eko-ckr-4c, eko-ckr-1a] ^eko-ckr-4d
+    - not:: Eksik analizi 2026-12-09: `yh eko veri … --json` (EKO-KPT-8a) `sema: 1` yazıyor. Eksik: kokpit bu sürümü EKO-CKR-1a şema sürümüyle karşılaştırır, fark varsa görünür uyarı.
     - kaynak:: [[F-0075 FAZ 3 Ortak sözleşmeler ve çekirdek şema, katalog]]
     - dosyalar:: eklenti/yh-harita/src/, harita/kokpit.js
     - efor:: sonnet-medium

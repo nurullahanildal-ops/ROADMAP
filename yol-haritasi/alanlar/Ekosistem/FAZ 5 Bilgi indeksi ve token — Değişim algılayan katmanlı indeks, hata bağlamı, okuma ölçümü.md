@@ -12,6 +12,7 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
   - [ ] **1a** Okuma ölçümü [id:: eko-idx-1a] ^eko-idx-1a
+    - not:: Eksik analizi 2026-12-09: olcum.py ve YAY-HER-13 ölçüm yöntemi var; aynı yöntemi kullan (TASARIM §32 Bağlar).
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: motor/yolharitasi/olcum.py, motor/yolharitasi/eko/okuma.py, tests/test_eko_okuma.py
     - efor:: sonnet-medium
