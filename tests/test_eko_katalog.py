@@ -190,6 +190,26 @@ class ProjeKatalogTestleri(unittest.TestCase):
         self.assertTrue(any("proje #2" in h for h in k.hatalar))
         self.assertIn("1 proje kaydı", k.metin())
 
+    def test_gorunen_ad_listede(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "a.toml").write_text(
+                """bicim = 2
+[[proje]]
+ad = "p1"
+tur = "motor"
+gorunen = "Varez Bir"
+[[proje]]
+ad = "p2"
+gorunen = "p2"
+[[proje]]
+ad = "p3"
+""",
+                encoding="utf-8",
+            )
+            k = katalog.projeler(Path(d))
+        self.assertEqual(k.hatalar, ())
+        self.assertEqual(k.metin().splitlines()[1:], ["- p1 — Varez Bir (motor)", "- p2", "- p3"])
+
     def test_klasor_yok_bos(self) -> None:
         k = katalog.projeler(Path("yok-klasor-xyz"))
         self.assertEqual((k.projeler, k.hatalar), ((), ()))

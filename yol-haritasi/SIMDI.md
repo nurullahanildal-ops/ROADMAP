@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %93 (1159 / 1237 yaprak) · güncellendi 2026-12-09T22:51:01+03:00
+yol-haritasi · %93 (1160 / 1237 yaprak) · güncellendi 2026-12-09T22:52:39+03:00
 
 ▶ **[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-7a|EKO-DSK-7a]]** Yol etkisi sorgusu · sırada
   Ekosistem › FAZ 6 C diski ve fiziksel düzen (2. parça) › 7 › 7a
@@ -15,9 +15,9 @@ yol-haritasi · %93 (1159 / 1237 yaprak) · güncellendi 2026-12-09T22:51:01+03:
 5. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-8a|EKO-DSK-8a]] Kalıntı taraması
 6. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-137c|MOT-KOS-137c]] Geçici dalda koşu
 7. [[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-138a|MOT-KOS-138a]] Zincirleme seçici
-8. [[FAZ 3 Ortak sözleşmeler ve çekirdek 3 — harita kökü kod kökünden ayrılır#^eko-ckr-14|EKO-CKR-14]] Proje listesi görünen adı gösterir
-9. [[FAZ 3 Ortak sözleşmeler ve çekirdek 3 — harita kökü kod kökünden ayrılır#^eko-ckr-15|EKO-CKR-15]] Hafif kimlikten harita köküne yönlenme
-10. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-9|EKO-CKR-9]] Sorgu düzeltmesi: Ayarlar görünümündeki 'Koşunun aldığı dallar' satırı yalnız global `[kos] yalniz
+8. [[FAZ 3 Ortak sözleşmeler ve çekirdek 3 — harita kökü kod kökünden ayrılır#^eko-ckr-15|EKO-CKR-15]] Hafif kimlikten harita köküne yönlenme
+9. [[FAZ 3 Ortak sözleşmeler ve çekirdek 3 — harita kökü kod kökünden ayrılır#^eko-ckr-16|EKO-CKR-16]] Yarım hat ayrı kod kökünde çalışır
+10. [[FAZ 3 Ortak sözleşmeler ve çekirdek 3 — harita kökü kod kökünden ayrılır#^eko-ckr-13|EKO-CKR-13]] alt:: alanı bilinen alanlara girsin
 
 ## Kişi kararı bekliyor
 
@@ -27,4 +27,4 @@ yol-haritasi · %93 (1159 / 1237 yaprak) · güncellendi 2026-12-09T22:51:01+03:
 
 - [[S-0171 EKO-CKR-12b Varez ve motor depoları kayda alınır;]] (karar)
 
-Biten / iptal yaprak: 1184
+Biten / iptal yaprak: 1185
