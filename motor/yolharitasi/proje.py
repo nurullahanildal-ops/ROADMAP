@@ -334,17 +334,39 @@ def ekle_satir(d: dict[str, Any]) -> str:
     return s + ("" if d["yh"] else " · hedefte yh kurulu değil: yazmak için önce /yh-kur (kişi onayı)")
 
 
+def _eski_duzen(kok: Path) -> bool:
+    """EKO-CKR-7c: projede tam ayar ve harita klasörü var mı (eski düzen). Hafif kimlik (`[baglanti] harita`) sayılmaz."""
+    try:
+        with (kok / AYAR_ADI).open("rb") as f:
+            ham = tomllib.load(f)
+    except FileNotFoundError:
+        return False
+    except (OSError, tomllib.TOMLDecodeError) as e:
+        raise YhHata(f"{kok / AYAR_ADI} okunamadı: {e}") from e
+    baglanti = ham.get("baglanti")
+    if isinstance(baglanti, dict) and "harita" in baglanti:
+        return False
+    proje_ = ham.get("proje")
+    harita = proje_.get("harita", "yol-haritasi") if isinstance(proje_, dict) else "yol-haritasi"
+    return (kok / str(harita)).is_dir()
+
+
 def kaydol(ayar: Ayar, yol: Path, ad: str = "", tur: str = "", aciklama: str = "") -> dict[str, Any]:
     """EKO-CKR-7a: projeyi ekosistem proje kaydına (`<harita>/eko/projeler.toml`) yazar.
 
     Yalnız bu haritanın kayıt dosyasına yazar; hedef projeye hiçbir şey yazılmaz (kişi onayı gerekir). Kayıtta yol
-    yok, yalnız ad: yol makineye özeldir. Hedef klasör var olmalı.
+    yok, yalnız ad: yol makineye özeldir. Hedef klasör var olmalı. Eski düzenli projede (`_eski_duzen`) YhHata.
     """
     if ayar.salt_okuma:
         raise YhHata("salt okunur ayar: proje kaydolmaz")
     hedef = yol.expanduser().resolve()
     if not hedef.is_dir():
         raise YhHata(f"klasör yok: {hedef}")
+    if hedef != ayar.kok.resolve() and _eski_duzen(hedef):
+        raise YhHata(
+            f"projede tam harita var (eski düzen), kaydedilmedi, hiçbir şey değişmedi: {hedef}. "
+            "Proje olduğu gibi çalışır; haritanın bu depoya geçişi ayrı iştir: FAZ 6 «Harita geçişi» kartı (EKO-DSK-5)"
+        )
     ad = (ad or hedef.name).strip()
     kayit: dict[str, Any] = {"ad": ad}
     if tur.strip():

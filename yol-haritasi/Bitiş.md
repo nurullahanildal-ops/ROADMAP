@@ -1,13 +1,13 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~3 gün (en iyi ~2 gün, kötü ~5 gün).
-Güven: orta (96 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (97 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - ~~FAZ 0 Keşif ve ana plan~~: 45 / 45 madde · bitti (sıra 1, sıralı)
 - ~~FAZ 1 Ortak Git altyapısı~~: 39 / 39 madde · bitti (sıra 2, sıralı)
 - ~~FAZ 2 Laptop katılım kapısı~~: 14 / 14 madde · bitti (sıra 3)
-- FAZ 3 Ortak sözleşmeler ve çekirdek: 27 / 34 madde · kalan ~1 gün (sıra 4, sıralı)
+- FAZ 3 Ortak sözleşmeler ve çekirdek: 35 / 39 madde · kalan ~1 gün (sıra 4, sıralı)
 - FAZ 6 C diski ve fiziksel düzen: 10 / 19 madde · kalan ~1 gün (sıra 4, sıralı)
 - FAZ 4 Ortak beyin ve beceriler: 0 / 12 madde · kalan ~1 gün (sıra 5, sıralı)
 - FAZ 7 Profesyonel kokpit: 24 / 28 madde · kalan ~1 gün (sıra 5)
@@ -25,7 +25,7 @@ gantt
   axisFormat %d.%m
   section FAZ 3 Ortak sözleşmeler ve çekirdek
   FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça) :a0, 2026-12-10, 1d
-  FAZ 3 Ortak sözleşmeler ve çekirdek (3. parça) :a1, 2026-12-10, 1d
+  FAZ 3 Ortak sözleşmeler ve çekirdek (4. parça) :a1, 2026-12-10, 1d
   section FAZ 6 C diski ve fiziksel düzen
   FAZ 6 C diski ve fiziksel düzen :a2, 2026-12-10, 1d
   section FAZ 4 Ortak beyin ve beceriler
@@ -41,4 +41,6 @@ gantt
   FAZ 8 VAREZ tam entegrasyon :a8, after a0 a1 a2 a3 a4 a5 a6, 1d
   section FAZ 9 Ortak doğrulama ve teslim
   FAZ 9 Ortak doğrulama ve teslim :a9, after a0 a1 a2 a3 a4 a5 a6 a7 a8, 1d
+  section Kilometre taşı yok
+  Plan yürütücü (29. parça) :a10, 2026-12-10, 1d
 ```

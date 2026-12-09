@@ -129,7 +129,7 @@ Amaç: Şemalar, proje ve makine kaydı, grafik modeli, koordinatör, kokpit mod
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: test 52/52: tests.test_iki_depo_commit_6c (yeni, 3) + koruma/ayar/kod_kok_6b testleri; ruff temiz; mypy temiz; dosya: motor/yolharitasi/git.py, motor/yolharitasi/kos.py, tests/test_iki_depo_commit_6c.py
-- [ ] **7** yh-kur kaydol akışı [id:: eko-ckr-7] [dependsOn:: eko-ckr-6] ^eko-ckr-7
+- [x] **7** yh-kur kaydol akışı [id:: eko-ckr-7] [dependsOn:: eko-ckr-6] ^eko-ckr-7
   - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
   - efor:: sonnet-medium
 - [x] **8** Çözüm: Skill önerisi: «eko-ckr» iş türü tekrarlıyor [id:: eko-ckr-8] ^eko-ckr-8

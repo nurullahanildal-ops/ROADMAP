@@ -30,13 +30,15 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - oncelik:: P3
   - kanit:: test 293/293 OK (paket listesi + test_dvr_skill, test_yarim_sira, test_baslatici), ruff temiz, mypy temiz; dosya: skills/yh-kur/SKILL.md, tests/test_eklenti.py, tests/test_kur.py
   - bulunan:: 2/2
-- [ ] **7c** Eski düzen uyarısı [id:: eko-ckr-7c] [dependsOn:: eko-ckr-7a] ^eko-ckr-7c
+- [x] **7c** Eski düzen uyarısı [id:: eko-ckr-7c] [dependsOn:: eko-ckr-7a] ^eko-ckr-7c
   - ust:: eko-ckr-7
   - kaynak:: [[F-0082 yh-kur hâlâ projeye tam yh kuruyor]]
   - sade:: projede tam harita varsa kaydol durur ve geçişi (FAZ 6 kartı) söyler; eski proje bozulmaz
   - dosyalar:: motor/yolharitasi/proje.py, tests/test_proje.py
   - efor:: sonnet-medium
   - oncelik:: P3
+  - kanit:: test 24/24 tests/test_proje.py · ruff temiz · mypy temiz · paket listesindeki tek hata önceden var (kodlama denetimi, HEAD 968f6209 kopyasında doğrulandı) · dosya: motor/yolharitasi/proje.py, tests/test_proje.py
+  - bulunan:: 0/1
 - [x] **1b-1** Proje kaydını okuma [id:: eko-ckr-1b-1] ^eko-ckr-1b-1
   - ust:: eko-ckr-1b
   - kabul:: katalog.projeler eko/*.toml içindeki geçerli proje kayıtlarını döndürür; bozuk dosya ya da kayıt istisna atmadan hataya düşer, klasör yoksa boş; metin() özet verir; test_eko_katalog okuma testleri geçer, ruff+mypy temiz
@@ -73,6 +75,7 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - alinti:: motor/yolharitasi/haritaveri.py:918#e83f09bf
   - oncelik:: P3
   - kanit:: test 15/15 tests/test_kokpit_sekmeler.py (+cp1252, satir_sonu_lf, bekci) · ruff/mypy temiz · dosya: motor/yolharitasi/haritaveri.py, tests/test_kokpit_sekmeler.py, .yolharitasi.toml
+  - bulunan:: 0/2
 - [ ] **10** Proje hiyerarşisi [id:: eko-ckr-10] ^eko-ckr-10
   - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
   - efor:: sonnet-medium
