@@ -20,7 +20,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - efor:: sonnet-medium
   - oncelik:: P3
   - kanit:: test 33/33 tests.test_eko_tasima (7 yeni karantina testi; test_altsurec_kodlama'da önceden var olan test_kos_surucu.py:24 hatası), ruff temiz, mypy temiz; dosya: motor/yolharitasi/eko/tasima.py, tests/test_eko_tasima.py
-- [ ] **8** Claude kalıntıları [id:: eko-dsk-8] ^eko-dsk-8
+- [x] **8** Claude kalıntıları [id:: eko-dsk-8] ^eko-dsk-8
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
   - [x] **8a** Kalıntı taraması [id:: eko-dsk-8a] ^eko-dsk-8a
@@ -29,11 +29,12 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 7/7 tests.test_eko_kalinti; ruff temiz; mypy temiz; dosya: motor/yolharitasi/eko/kalinti.py, tests/test_eko_kalinti.py
-  - [ ] **8b** Tek klasöre toplama [id:: eko-dsk-8b] [dependsOn:: eko-dsk-8a] ^eko-dsk-8b
+  - [x] **8b** Tek klasöre toplama [id:: eko-dsk-8b] [dependsOn:: eko-dsk-8a] ^eko-dsk-8b
     - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: ölçüm: 9 aday, 747 KB tarandı (salt okur); dosya: yol-haritasi/rapor/claude-kalinti-toplama.md
 - [ ] **9** Yeni proje yeri [id:: eko-dsk-9] ^eko-dsk-9
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
