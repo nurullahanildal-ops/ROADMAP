@@ -4,6 +4,7 @@ kişi onayıyla ana dala birleşir; üretilen notlar yeniden yazılır, ana kök
 from __future__ import annotations
 
 import io
+import subprocess
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
@@ -224,6 +225,27 @@ class EkipOtoAlTesti(EkipAlTesti):
             satirlar = ekip_kos.oto_al(self.ayar, calistir)
         self.assertTrue(any("elle commit test KIRIK" in s for s in satirlar), satirlar)
         self.assertEqual(git(self.kok, "rev-parse", "origin/main"), uzak)
+
+    def test_yigili_dallarda_uc_once_sinanir(self) -> None:
+        """2026-12-10: laptop dalları üst üste yığılı (her dal öncekini içerir). Alfabe sırasıyla tek tek sınama dal başına
+        ~15 dk sürdü, alttaki kırık commit hepsini kırdı, düzeltmeyi taşıyan uç dal sıraya hiç gelmedi; masaüstü madde
+        alamadı. Önce en çok commit taşıyan uç sınanır; geçerse alttakiler onunla gelir, ayrıca sınanmaz."""
+        self.ac()
+        k1, dal1 = self.laptop_isi()
+        k2, dal2 = self.laptop_isi()
+        git(self.kok, "fetch", "--quiet", "origin")
+        alt = subprocess.run(
+            ["git", "-C", str(self.kok), "merge-base", "--is-ancestor", f"origin/{dal1}", f"origin/{dal2}"],
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(alt.returncode, 0, "kurulum yığılı dal üretmeli")
+        satirlar, gorulen = self.al()
+        self.assertEqual(len(gorulen), 1, satirlar)
+        self.assertTrue(any(f"{dal2} → main birleşti" in s for s in satirlar), satirlar)
+        self.assertEqual(self.harita().madde(k1).kutu, "x")
+        self.assertEqual(self.harita().madde(k2).kutu, "x")
+        self.assertEqual(ekip_kos.dallar(self.ayar), [])
 
     def test_ikinci_denemede_gecen_birlesir(self) -> None:
         self.ac()
