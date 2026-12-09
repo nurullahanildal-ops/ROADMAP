@@ -86,7 +86,7 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
   - secenek:: skill-creator ile ana oturumda baştan üret
   - oneri:: Hazır taslağı ana oturumda `.claude/skills/mot-bas/SKILL.md`'ye kopyala, sonra kapat ve commit et
   - bulunan:: 1/1
-- [?] **166** Çözüm: Skill sağlığı: «mot-bas» eşik aştı [id:: mot-bas-166] ^mot-bas-166
+- [ ] **166** Çözüm: Skill sağlığı: «mot-bas» eşik aştı [id:: mot-bas-166] ^mot-bas-166
   - oncelik:: P2
   - sorun:: S-0160
   - soru:: «mot-bas» skill'i kullanılan işlerde ortalama 1292231 token, skill'siz işlerin 2,0 katı. Bu skill güncellensin mi?
@@ -95,3 +95,4 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
   - secenek:: Bu projede kullanma
   - oneri:: Güncelle: skill-creator eval ile ölç, açıklamayı ve talimatı düzelt
   - soru_makine:: laptop
+  - karar:: K-0640
