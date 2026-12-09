@@ -478,6 +478,39 @@ def _vekil_satirlari(ayar: Ayar, oturum: list[dict[str, Any]], h: Harita) -> lis
     return [f"Vekil   {ozet}"]
 
 
+def oturum_hat_adimlari(ayar: Ayar, h: Harita, son_devir: dict[str, Any] | None, bitenler: list[dict[str, Any]]) -> list[str]:
+    """Son devirden beri zincire yazılan yarım hat adımlarının adları (MOT-BEY-20).
+
+    Adım kendi komutuyla koşunca `hat:: yarim` maddesi kapanmaz, `bitti` olayı da yazılmaz; kart yine de saymalı.
+    Bayat ya da onay bekleyen adım sayılmaz; maddesi bu oturumda `bitti` ile kapanmış adım iki kez sayılmaz."""
+    from . import zincir
+    from .yarim import SIRA
+
+    adimlar = zincir.oku(ayar).get("adimlar") or {}
+    if not adimlar:
+        return []
+    esik = 0.0
+    if son_devir is not None:
+        try:
+            esik = datetime.fromisoformat(str(son_devir.get("zaman", ""))).timestamp()
+        except ValueError:
+            esik = 0.0
+    sayilan = {
+        str(h.maddeler[str(k["id"])].deger("asama") or "").lower()
+        for k in bitenler
+        if h.maddeler[str(k["id"])].deger("hat") == "yarim"
+    }
+    adlar: list[str] = []
+    for kod, _, ad in SIRA:
+        a = adimlar.get(kod)
+        if not isinstance(a, dict) or a.get("bayat") or a.get("onay") == "bekliyor":
+            continue
+        if float(a.get("zaman") or 0) <= esik or kod.lower() in sayilan:
+            continue
+        adlar.append(ad)
+    return adlar
+
+
 def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = True, calisma: Path | str | None = None) -> str:
     """SONRAKİ ADIM kartı. `calisma`: kartın okunduğu dizin (yoksa cwd); proje kökü dışındaysa Yaz `/yh <proje>:<ID>`."""
     with olay.Kilit(ayar.durum_dizini):
@@ -518,7 +551,13 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
                 biten += f" (+{len(bitenler) - 1})"
         else:
             biten = "yok (bu oturumda kapanan madde yok)"
+        if hat_adim := oturum_hat_adimlari(ayar, h, olaylar[son_devir] if son_devir >= 0 else None, bitenler):
+            ek = f"{len(hat_adim)} yarım hat adımı ({', '.join(hat_adim[:4])}{' …' if len(hat_adim) > 4 else ''})"
+            biten = f"{biten} · +{ek}" if bitenler else ek
 
+        from . import onaytur
+
+        tur_ = onaytur.bekleyen_tur(h)
         satirlar = [CIZGI.replace("─" * 14, "SONRAKİ ADIM ", 1).ljust(62, "─"), f"Proje   {proje}", f"Biten   {biten}"]
         yeni_nedenler: list[str] = []
         if geri_alinan:
@@ -538,6 +577,8 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
             else:
                 satirlar.append(f"Sırada  {m.kod} {m.baslik[:70]} · {h.yol_adi(m)}")
             satirlar.append(f"        neden: {_neden(h, m, ters)}")
+            if tur_ is not None and tur_ is not m:  # MOT-BEY-21: kişide bekleyen onay turu varken açık dal önde sayılmaz
+                satirlar.append(f"        önce kişi onayı: {tur_.kod} onay turu bekliyor (bu iş ondan sonra)")
             ef = efor_sec(ayar, h, m)
             calisilan = [
                 h.maddeler[str(k["id"])] for k in oturum if k.get("olay") in ("bitti", "basla") and k.get("id") in h.maddeler
@@ -593,6 +634,8 @@ def kart(ayar: Ayar, baglam: int | None = None, model: str = "", yaz: bool = Tru
             and not bekleme_nedeni(h, x, kapilar=False)
         ]
         senden = []
+        if tur_ is not None:
+            senden.append(f"onay turu bekliyor: {tur_.kod} (cevabın gelmeden ilerlemez)")
         if kosacak:
             km_, is_ = kosacak[0]
             senden.append(f"{len(kosacak)} işi sen koşacaksın (ilk: {km_.kod} {is_[:90]})")
