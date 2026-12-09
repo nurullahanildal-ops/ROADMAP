@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %94 (1178 / 1243 yaprak) · güncellendi 2026-12-09T23:10:39+03:00
+yol-haritasi · %94 (1179 / 1243 yaprak) · güncellendi 2026-12-09T23:19:06+03:00
 
 ▶ **[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-7c|EKO-CKR-7c]]** Eski düzen uyarısı · sırada
   Ekosistem › FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça) › 7 › 7c
@@ -9,15 +9,15 @@ yol-haritasi · %94 (1178 / 1243 yaprak) · güncellendi 2026-12-09T23:10:39+03:
 ## Sırada
 
 1. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-7c|EKO-CKR-7c]] Eski düzen uyarısı
-2. [[Harita 13 — Kendi harita VS Code panelinde (yoksa tarayıcıda) kokpit + yol#^mot-hrt-56|MOT-HRT-56]] Deneme: uzaktan duraklat / devam doğrulama işi (dosya değiştirmez)
-3. [[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-21|EKO-KPT-21]] Ajanın son terminal çıktısını yuva kaydına yaz (panel okumaya hazır)
-4. [[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-17b|EKO-KPT-17b]] Ajan araç sonucunun metnini son N satır halkası olarak kayda yaz
-5. [[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-17c|EKO-KPT-17c]] Canlı koşu panelinde ajanın son terminal çıktısı kutusu
-6. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-9|EKO-CKR-9]] Sorgu düzeltmesi: Ayarlar görünümündeki 'Koşunun aldığı dallar' satırı yalnız global `[kos] yalniz
-7. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-10b|EKO-CKR-10b]] Sınıflama ölçütü
-8. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-11b|EKO-CKR-11b]] İlerleme toplama
-9. [[FAZ 3 Ortak sözleşmeler ve çekirdek 3 — harita kökü kod kökünden ayrılır#^eko-ckr-15|EKO-CKR-15]] Hafif kimlikten harita köküne yönlenme
-10. [[FAZ 3 Ortak sözleşmeler ve çekirdek 3 — harita kökü kod kökünden ayrılır#^eko-ckr-16|EKO-CKR-16]] Yarım hat ayrı kod kökünde çalışır
+2. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-9|EKO-CKR-9]] Sorgu düzeltmesi: Ayarlar görünümündeki 'Koşunun aldığı dallar' satırı yalnız global `[kos] yalniz
+3. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-10b|EKO-CKR-10b]] Sınıflama ölçütü
+4. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-11b|EKO-CKR-11b]] İlerleme toplama
+5. [[FAZ 3 Ortak sözleşmeler ve çekirdek 3 — harita kökü kod kökünden ayrılır#^eko-ckr-15|EKO-CKR-15]] Hafif kimlikten harita köküne yönlenme
+6. [[FAZ 3 Ortak sözleşmeler ve çekirdek 3 — harita kökü kod kökünden ayrılır#^eko-ckr-16|EKO-CKR-16]] Yarım hat ayrı kod kökünde çalışır
+7. [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-18|EKO-KPT-18]] Her iş için başlangıç SHA ve bitiş SHA takibi
+8. [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-19|EKO-KPT-19]] Yeni Git dalı açılma olaylarının kaydı ve panelde gösterimi
+9. [[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-21|EKO-KPT-21]] Ajanın son terminal çıktısını yuva kaydına yaz (panel okumaya hazır)
+10. [[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-17b|EKO-KPT-17b]] Ajan araç sonucunun metnini son N satır halkası olarak kayda yaz
 
 ## Kişi kararı bekliyor
 
@@ -32,4 +32,4 @@ yol-haritasi · %94 (1178 / 1243 yaprak) · güncellendi 2026-12-09T23:10:39+03:
 - [[S-0170 yh kos 2 deneme kapanmadı]] (engel)
 - [[S-0171 EKO-CKR-12b Varez ve motor depoları kayda alınır;]] (karar)
 
-Biten / iptal yaprak: 1203
+Biten / iptal yaprak: 1204

@@ -1,7 +1,7 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~3 gün (en iyi ~3 gün, kötü ~5 gün).
-Güven: orta (94 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (95 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - ~~FAZ 0 Keşif ve ana plan~~: 45 / 45 madde · bitti (sıra 1, sıralı)
@@ -41,6 +41,4 @@ gantt
   FAZ 8 VAREZ tam entegrasyon :a8, after a0 a1 a2 a3 a4 a5 a6, 1d
   section FAZ 9 Ortak doğrulama ve teslim
   FAZ 9 Ortak doğrulama ve teslim :a9, after a0 a1 a2 a3 a4 a5 a6 a7 a8, 1d
-  section Kilometre taşı yok
-  Harita (13. parça) :a10, 2026-12-09, 1d
 ```

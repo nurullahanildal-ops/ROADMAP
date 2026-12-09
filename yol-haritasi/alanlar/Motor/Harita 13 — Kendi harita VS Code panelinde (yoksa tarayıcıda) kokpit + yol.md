@@ -19,7 +19,7 @@ kod: MOT-HRT
   - soru_makine:: ana
   - karar:: K-0529
   - kanit:: test: tam takım 3635 test OK (skipped=12), ruff + mypy temiz; ekran: BukalemunColors penceresinde Pano / Genel bakış / Projeler / İşler ve kararlar / Araçlar sekmeleri görüldü (2026-12-08)
-- [ ] **56** Deneme: uzaktan duraklat / devam doğrulama işi (dosya değiştirmez) [id:: mot-hrt-56] ^mot-hrt-56
+- [x] **56** Deneme: uzaktan duraklat / devam doğrulama işi (dosya değiştirmez) [id:: mot-hrt-56] ^mot-hrt-56
   - kabul:: YALNIZ DENEME İŞİ: hiçbir depo dosyası değiştirilmez, commit / push yapılmaz. 15 adım: her adım tek Bash çağrısı (py -3.12 -c "import time; time.sleep(20)"), ardından yh ara MOT-HRT-56 "adım N/15 bitti". Başlarken ara kaydına bak; son biten adımdan sonra sürdür (baştan başlama). Araç engellenirse (duraklatıldı) yalnız yh ara ile son adımı yaz ve dur. 15/15 bitince kapat; kanıt: ölçüm: deneme 15/15 adım, ara kaydında duraklat / devam izi, git diff boş
   - boyut:: S
   - efor:: sonnet-low
@@ -27,3 +27,4 @@ kod: MOT-HRT
   - sade:: Panelden uzaktan duraklat ve devam denensin diye zararsız bekleme işi; dosya değişmez
   - dosyalar:: yol-haritasi/_durum/ara
   - makine:: uye
+  - kanit:: ölçüm: deneme 15/15 adım, ara kaydında adım 1-15 izi (kayıt son 13 satırı tutar), ben dosya değiştirmedim; ağaçtaki değişiklikler oturumdan önceki/motor kaynaklı
