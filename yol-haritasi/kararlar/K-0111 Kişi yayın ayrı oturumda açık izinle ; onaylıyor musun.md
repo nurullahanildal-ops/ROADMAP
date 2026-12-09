@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-11-28
 dugum: yay-her-1m
+uygulandi: 2026-12-09
 ---
 # K-0111 Kişi: yayın ayrı oturumda açık izinle (K-0093); onaylıyor musun?
 
