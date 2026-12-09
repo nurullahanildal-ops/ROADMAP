@@ -35,3 +35,10 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 224/224 · dosya: motor/yolharitasi/kos.py
+- [x] **35** Önlem: Canlı depoda sınama: eşitlik değil ileri gidiş denetlenir [id:: eko-ksf-35] ^eko-ksf-35
+  - oncelik:: P1
+  - ders:: Canlı depoda sınama eşitlik değil ileri gidiş denetlenir
+  - kaynak:: ders Canlı depoda sınama eşitlik değil ileri gidiş denetlenir
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: önlem 0a15afbe (EKO-KTL-10) ile kodda ve testte: kapı eşitlik yerine merge-base --is-ancestor, birleşme izi ve sınama notu denetler; sınama ortasında commit/itme testi geçer · test 22/22 tests/test_eko_kapi.py · bu maddede yeni kod yazılmadı

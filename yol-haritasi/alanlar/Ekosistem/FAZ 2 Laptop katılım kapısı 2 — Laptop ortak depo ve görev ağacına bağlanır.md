@@ -21,3 +21,4 @@ kilometre: "[[FAZ 2 Laptop katılım kapısı]]"
   - dosyalar:: motor/yolharitasi/eko/kapi.py,tests/test_eko_kapi.py
   - sade:: Kapı kalınca raporda neyin değiştiği görünür, neden aranmaz.
   - bulundu:: eko-ktl-8
+  - oncelik:: P3
