@@ -1,13 +1,20 @@
-"""EKO-CKR-3a: görev dağıtım kuralı — makine uygunluğu, ortak dosya ön denetimi, bağımlılık, faz, entegrasyon."""
+"""EKO-CKR-3a: görev dağıtım kuralı — makine uygunluğu, ortak dosya ön denetimi, bağımlılık, faz, entegrasyon.
+EKO-CKR-3b: proje geçiş kartı."""
 
 from __future__ import annotations
 
+import contextlib
+import io
+import json
 from unittest import mock
 
+from tests import ornek
 from tests.ornek import KasaTesti
-from yolharitasi import ekip, sira
+from yolharitasi import cli, ekip, olay, sira
+from yolharitasi.ayar import yukle
 from yolharitasi.bicim import Madde
-from yolharitasi.eko import koordinator
+from yolharitasi.eko import katalog, koordinator
+from yolharitasi.hata import YhHata
 from yolharitasi.makine import Makine
 
 
@@ -109,3 +116,63 @@ class KoordTesti(KasaTesti):
         for rol, beklenen in (("ana", True), ("", True), ("uye", False)):
             self.rol = rol
             self.assertEqual(koordinator.entegrator_mu(self.ayar), beklenen, rol)
+
+
+class GecisKartiTesti(KasaTesti):
+    def motor_ekle(self, ad: str, kok: str) -> None:
+        t = self.kok / ".yolharitasi.toml"
+        t.write_text(
+            t.read_text(encoding="utf-8") + f'\n[[motor]]\nad = "{ad}"\nkok = "{kok}"\ntakma = ["m"]\n',
+            encoding="utf-8",
+            newline="\n",
+        )
+
+    def kos(self, *argv: str) -> str:
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti):
+            self.assertEqual(cli.main(["--kok", str(self.kok), "eko", "gec", *argv]), 0)
+        return cikti.getvalue()
+
+    def test_bu_projenin_karti_bolumleri_ve_sinir(self) -> None:
+        kart = koordinator.gecis_karti(koordinator.gecis_verisi(self.ayar))
+        for baslik in ("Son durum", "Açık işler", "Son kararlar", "Bağlı dosyalar", "Bağlı projeler", "Son test"):
+            self.assertIn(f"\n{baslik}\n", kart)
+        self.assertIn("- kayıt yok", kart)
+        self.assertLessEqual(len(kart.split("\n")), koordinator.KART_SINIR)
+
+    def test_kayitli_motora_ad_ve_takma_ile_gecis_salt_okur(self) -> None:
+        diger = ornek.kur(self._gecici / "öteki")
+        olay.yaz(yukle(diger).durum_dizini, "kos_tam_takim", sonuc="geçti", sha="abc1234", test=12, basarisiz=0)
+        self.motor_ekle("Oteki", "../öteki")
+        once = {p: p.read_bytes() for p in diger.rglob("*") if p.is_file()}
+        v = koordinator.gecis_verisi(self.ayar, "OTEKI")
+        self.assertEqual(koordinator.gecis_verisi(self.ayar, "m")["ad"], "Oteki")
+        self.assertIn("geçti · 12 test, 0 başarısız · abc1234", koordinator.gecis_karti(v))
+        self.assertIn(f"{self.ayar.ad} (buradan kayıtlı)", v["projeler"])
+        self.assertEqual(once, {p: p.read_bytes() for p in diger.rglob("*") if p.is_file()})
+
+    def test_ortak_etiketli_proje_ve_aciklama(self) -> None:
+        dizin = self.ayar.harita / "eko"
+        katalog.proje_ekle(dizin, {"ad": self.ayar.ad, "aciklama": "ana iş", "etiketler": ["web"]})
+        katalog.proje_ekle(dizin, {"ad": "Komşu", "etiketler": ["web"]})
+        v = koordinator.gecis_verisi(self.ayar)
+        self.assertEqual(v["aciklama"], "ana iş")
+        self.assertIn("Komşu (ortak etiket: web)", v["projeler"])
+
+    def test_uzun_veri_altmis_satiri_asmaz(self) -> None:
+        v = koordinator.gecis_verisi(self.ayar)
+        v["dosyalar"] = [f"d{i}" * 200 for i in range(100)]
+        satirlar = koordinator.gecis_karti(v).split("\n")
+        self.assertEqual(len(satirlar), koordinator.KART_SINIR)
+        self.assertTrue(all(len(x) <= koordinator.SATIR_SINIR for x in satirlar))
+
+    def test_bilinmeyen_ve_klasoru_olmayan_proje(self) -> None:
+        with self.assertRaisesRegex(YhHata, "yolu bilinmiyor"):
+            koordinator.gecis_verisi(self.ayar, "yok")
+        self.motor_ekle("Kayip", "../yok")
+        with self.assertRaisesRegex(YhHata, "yh kurulu değil"):
+            koordinator.gecis_verisi(self.ayar, "Kayip")
+
+    def test_komut_metin_ve_json(self) -> None:
+        self.assertIn("Proje geçiş kartı", self.kos())
+        self.assertEqual(json.loads(self.kos("--json"))["ad"], self.ayar.ad)

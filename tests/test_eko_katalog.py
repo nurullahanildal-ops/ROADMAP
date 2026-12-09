@@ -1,4 +1,4 @@
-"""EKO-CKR-1a: sürümlü şema ve doğrulayıcı; EKO-CKR-1c: makine kaydı."""
+"""EKO-CKR-1a: sürümlü şema ve doğrulayıcı; EKO-CKR-1c: makine kaydı; EKO-CKR-1d: modül yalıtımı."""
 
 from __future__ import annotations
 
@@ -9,9 +9,11 @@ import tempfile
 import tomllib
 import unittest
 from pathlib import Path
+from typing import Any
+from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import cli
+from yolharitasi import cli, olay
 from yolharitasi.eko import katalog, sema
 from yolharitasi.hata import YhHata
 from yolharitasi.makine import Makine
@@ -34,7 +36,7 @@ class SemaTestleri(unittest.TestCase):
 
     def test_bicim_eksik_ve_yanlis(self) -> None:
         self.assertIn("bicim eksik", sema.dogrula({}))
-        self.assertTrue(any("desteklenmiyor" in h for h in sema.dogrula({"bicim": 2})))
+        self.assertTrue(any("desteklenmiyor" in h for h in sema.dogrula({"bicim": 3})))
         self.assertTrue(any("tam sayı" in h for h in sema.dogrula({"bicim": True})))
         self.assertTrue(any("tam sayı" in h for h in sema.dogrula({"bicim": "1"})))
 
@@ -109,7 +111,7 @@ class MakineKatalogTestleri(unittest.TestCase):
         self.assertTrue(any("yinelenen" in h for h in k.hatalar))
 
     def test_bicim_hatasi_raporlanir(self) -> None:
-        k = katalog.belgelerden([("a.toml", {"bicim": 2, "makine": [{"ad": "m"}]})])
+        k = katalog.belgelerden([("a.toml", {"bicim": 3, "makine": [{"ad": "m"}]})])
         self.assertTrue(any("desteklenmiyor" in h for h in k.hatalar))
 
     def test_dizinden_yukle(self) -> None:
@@ -236,3 +238,85 @@ class ProjeEkleTestleri(unittest.TestCase):
             yol = katalog.proje_ekle(Path(d), {"ad": "b"})
             self.assertNotIn(b"\r", yol.read_bytes())
             self.assertEqual(len(katalog.projeler(Path(d)).projeler), 2)
+
+
+class ModulYalitimiTestleri(unittest.TestCase):
+    """EKO-CKR-1d: bozuk kayıt ya da modül hatası tek modülde kalır, olay günlüğüne düşer."""
+
+    def setUp(self) -> None:
+        gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(gecici.cleanup)
+        self.durum = Path(gecici.name) / "_durum"
+        self.durum.mkdir()
+        self.dizin = Path(gecici.name) / "eko"
+        self.dizin.mkdir()
+
+    def _yaz(self, ad: str, veri: bytes) -> None:
+        (self.dizin / ad).write_bytes(veri)
+
+    def _olaylar(self, modul: str) -> list[list[str]]:
+        return [o["hatalar"] for o in olay.oku(self.durum) if o["olay"] == "eko_hata" and o["modul"] == modul]
+
+    def test_bozuk_kodlama_yalniz_o_dosyayi_dusurur(self) -> None:
+        self._yaz("a.toml", b"\xff\xfe\x00")
+        self._yaz("b.toml", b'bicim = 1\n[[makine]]\nad = "m1"\n[[proje]]\nad = "p1"\n')
+        m = katalog.yukle(self.dizin)
+        p = katalog.projeler(self.dizin)
+        self.assertEqual([x.ad for x in m.makineler], ["m1"])
+        self.assertEqual([x.ad for x in p.projeler], ["p1"])
+        self.assertTrue(any("a.toml: okunamadı" in h for h in m.hatalar))
+
+    def test_baska_turun_hatasi_sizmaz(self) -> None:
+        self._yaz("a.toml", b'bicim = 1\n[[proje]]\nrenk = "x"\n[[makine]]\nad = "m1"\n[skill]\nad = "s"\n')
+        self.assertEqual(katalog.yukle(self.dizin).hatalar, ())
+        p = katalog.projeler(self.dizin)
+        self.assertTrue(p.hatalar)
+        self.assertTrue(all("proje #1" in h for h in p.hatalar))
+
+    def test_kendi_tablosu_liste_degilse_gorunur(self) -> None:
+        self._yaz("a.toml", b'bicim = 1\n[makine]\nad = "m1"\n')
+        self.assertTrue(any("kayıt listesi" in h for h in katalog.yukle(self.dizin).hatalar))
+        self.assertEqual(katalog.projeler(self.dizin).hatalar, ())
+
+    def test_beklenmedik_hata_tek_kayitta_kalir(self) -> None:
+        self._yaz("a.toml", b'bicim = 1\n[[proje]]\nad = "patlar"\n[[proje]]\nad = "saglam"\n')
+        asil = katalog._proje
+
+        def kur(ham: dict[str, Any]) -> katalog.ProjeKaydi:
+            if ham["ad"] == "patlar":
+                raise RuntimeError("deneme")
+            return asil(ham)
+
+        with mock.patch.object(katalog, "_proje", kur):
+            p = katalog.projeler(self.dizin)
+        self.assertEqual([x.ad for x in p.projeler], ["saglam"])
+        self.assertTrue(any("RuntimeError" in h for h in p.hatalar))
+
+    def test_olay_gunlugune_bir_kez_duser(self) -> None:
+        self._yaz("a.toml", b"bozuk = [")
+        katalog.projeler(self.dizin)
+        katalog.projeler(self.dizin)
+        self.assertEqual(len(self._olaylar("proje")), 1)
+        self.assertEqual(self._olaylar("makine"), [])
+
+    def test_duzelip_yeniden_bozulan_yine_yazilir(self) -> None:
+        for veri in (b"bozuk = [", b"bicim = 1\n", b"bozuk = ["):
+            self._yaz("a.toml", veri)
+            katalog.yukle(self.dizin)
+        self.assertEqual([bool(h) for h in self._olaylar("makine")], [True, False, True])
+
+    def test_hatasiz_katalog_gunluge_yazmaz(self) -> None:
+        self._yaz("a.toml", b"bicim = 1\n")
+        katalog.yukle(self.dizin)
+        katalog.projeler(self.dizin)
+        self.assertEqual(olay.oku(self.durum), [])
+
+    def test_gunluk_yazilamazsa_katalog_yuklenir(self) -> None:
+        self._yaz("a.toml", b"bozuk = [")
+        with mock.patch.object(olay, "yaz", side_effect=OSError("dolu")):
+            self.assertTrue(katalog.projeler(self.dizin).hatalar)
+
+    def test_bozuk_projeler_dosyasina_ekleme_yh_hatasi(self) -> None:
+        self._yaz("projeler.toml", b"\xff")
+        with self.assertRaises(YhHata):
+            katalog.proje_ekle(self.dizin, {"ad": "p"})
