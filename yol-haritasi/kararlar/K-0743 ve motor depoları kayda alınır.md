@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-09
 dugum: eko-ckr-12b
+uygulandi: 2026-12-09
 ---
 # K-0743 EKO-CKR-12b Varez ve motor depoları kayda alınır; başka depoya yazım kişi onayıyla: bu iş senin onayını istiyor (onay). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 

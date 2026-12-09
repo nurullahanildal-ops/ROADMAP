@@ -15,7 +15,7 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - oncelik:: P3
   - kanit:: dosya: yol-haritasi/eko/projeler.toml · 11 kayıt K-0659 görünen adlarıyla, sema.dogrula 0 hata · test 98/98
   - bulunan:: 1/1
-- [ ] **12b** Motor projeleri kaydı [id:: eko-ckr-12b] [dependsOn:: eko-ckr-12a] ^eko-ckr-12b
+- [x] **12b** Motor projeleri kaydı [id:: eko-ckr-12b] [dependsOn:: eko-ckr-12a] ^eko-ckr-12b
   - ust:: eko-ckr-12
   - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
   - sade:: Varez ve motor depoları kayda alınır; başka depoya yazım kişi onayıyla
@@ -31,6 +31,7 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - oneri:: Evet, yap: Varez ve motor depoları kayda alınır; başka depoya yazım ki…
   - karar:: K-0743
   - onay:: kişi 2026-12-09: Evet, yap: Varez ve motor depoları kayda alınır; başka depoya yazım ki… (panelden, 2026-12-09) (K-0743)
+  - kanit:: test 101/101 tests/test_eko_motor_kaydi_12b.py + test_eko_katalog/grafik/sema/sirket, test_proje, test_kur, test_bekci · ruff/mypy temiz · 9 motor ust=Varez Şirket, grafik 0 hata, Varez sahiptir 9 motor · dosya: yol-haritasi/eko/projeler.toml · dosya: yol-haritasi/eko/grafik.json · dosya: tests/test_eko_motor_kaydi_12b.py
 - [x] **13** alt:: alanı bilinen alanlara girsin [id:: eko-ckr-13] ^eko-ckr-13
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/bicim.py,tests/test_eko_sirket.py
@@ -68,3 +69,4 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - sade:: kurulum rehberi artık proje klasöründen bayraksız komut verilebildiğini söylesin
   - bulundu:: eko-ckr-15
   - karar:: K-0741
+  - oncelik:: P3

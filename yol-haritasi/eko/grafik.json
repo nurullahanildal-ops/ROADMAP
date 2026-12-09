@@ -66,57 +66,57 @@
   {
    "kaynak": "ekosistem:ekosistem",
    "iliski": "sahiptir",
-   "hedef": "proje:Doublepc"
-  },
-  {
-   "kaynak": "ekosistem:ekosistem",
-   "iliski": "sahiptir",
-   "hedef": "proje:GTA 5 FİVEM CLOTHİNG"
-  },
-  {
-   "kaynak": "ekosistem:ekosistem",
-   "iliski": "sahiptir",
-   "hedef": "proje:Varez Modelleme Agent"
-  },
-  {
-   "kaynak": "ekosistem:ekosistem",
-   "iliski": "sahiptir",
-   "hedef": "proje:Varez Robotics"
-  },
-  {
-   "kaynak": "ekosistem:ekosistem",
-   "iliski": "sahiptir",
    "hedef": "proje:Varez Şirket"
   },
   {
    "kaynak": "ekosistem:ekosistem",
    "iliski": "sahiptir",
+   "hedef": "proje:yol-haritasi"
+  },
+  {
+   "kaynak": "proje:Varez Şirket",
+   "iliski": "sahiptir",
+   "hedef": "proje:Doublepc"
+  },
+  {
+   "kaynak": "proje:Varez Şirket",
+   "iliski": "sahiptir",
+   "hedef": "proje:GTA 5 FİVEM CLOTHİNG"
+  },
+  {
+   "kaynak": "proje:Varez Şirket",
+   "iliski": "sahiptir",
+   "hedef": "proje:Varez Modelleme Agent"
+  },
+  {
+   "kaynak": "proje:Varez Şirket",
+   "iliski": "sahiptir",
+   "hedef": "proje:Varez Robotics"
+  },
+  {
+   "kaynak": "proje:Varez Şirket",
+   "iliski": "sahiptir",
    "hedef": "proje:VarezVoiceControl"
   },
   {
-   "kaynak": "ekosistem:ekosistem",
+   "kaynak": "proje:Varez Şirket",
    "iliski": "sahiptir",
    "hedef": "proje:Video editör"
   },
   {
-   "kaynak": "ekosistem:ekosistem",
+   "kaynak": "proje:Varez Şirket",
    "iliski": "sahiptir",
    "hedef": "proje:XR çalışma alanı"
   },
   {
-   "kaynak": "ekosistem:ekosistem",
+   "kaynak": "proje:Varez Şirket",
    "iliski": "sahiptir",
    "hedef": "proje:varez-atolye"
   },
   {
-   "kaynak": "ekosistem:ekosistem",
+   "kaynak": "proje:Varez Şirket",
    "iliski": "sahiptir",
    "hedef": "proje:varez-spatial-interface"
-  },
-  {
-   "kaynak": "ekosistem:ekosistem",
-   "iliski": "sahiptir",
-   "hedef": "proje:yol-haritasi"
   }
  ],
  "hatalar": []

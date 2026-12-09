@@ -107,6 +107,6 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
     - dosyalar:: motor/yolharitasi/eko/sirket.py, tests/test_eko_sirket.py
     - efor:: sonnet-medium
     - oncelik:: P3
-- [ ] **12** Motor kaydı [id:: eko-ckr-12] ^eko-ckr-12
+- [x] **12** Motor kaydı [id:: eko-ckr-12] ^eko-ckr-12
   - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
   - efor:: sonnet-medium
