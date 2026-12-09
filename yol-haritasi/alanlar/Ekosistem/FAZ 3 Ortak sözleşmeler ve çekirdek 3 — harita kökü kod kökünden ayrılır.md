@@ -14,6 +14,7 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - efor:: sonnet-medium
   - oncelik:: P3
   - kanit:: dosya: yol-haritasi/eko/projeler.toml · 11 kayıt K-0659 görünen adlarıyla, sema.dogrula 0 hata · test 98/98
+  - bulunan:: 0/1
 - [ ] **12b** Motor projeleri kaydı [id:: eko-ckr-12b] [dependsOn:: eko-ckr-12a] ^eko-ckr-12b
   - ust:: eko-ckr-12
   - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
