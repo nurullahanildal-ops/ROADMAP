@@ -67,11 +67,12 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - karar:: K-0620
   - oncelik:: P2
   - kanit:: test 1479/1479 (6 atlandı; tests.test_eko_katalog komut testleri dahil), ruff ve mypy temiz; dosya: motor/yolharitasi/cli.py, tests/test_eko_katalog.py
-- [ ] **9** Sorgu düzeltmesi: Ayarlar görünümündeki 'Koşunun aldığı dallar' satırı yalnız global `[kos] yalniz [id:: eko-ckr-9] ^eko-ckr-9
+- [x] **9** Sorgu düzeltmesi: Ayarlar görünümündeki 'Koşunun aldığı dallar' satırı yalnız global `[kos] yalniz [id:: eko-ckr-9] ^eko-ckr-9
   - kaynak:: K-0647
   - efor:: sonnet-medium
   - alinti:: motor/yolharitasi/haritaveri.py:918#e83f09bf
   - oncelik:: P3
+  - kanit:: test 15/15 tests/test_kokpit_sekmeler.py (+cp1252, satir_sonu_lf, bekci) · ruff/mypy temiz · dosya: motor/yolharitasi/haritaveri.py, tests/test_kokpit_sekmeler.py, .yolharitasi.toml
 - [ ] **10** Proje hiyerarşisi [id:: eko-ckr-10] ^eko-ckr-10
   - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
   - efor:: sonnet-medium

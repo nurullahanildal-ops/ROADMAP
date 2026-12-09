@@ -84,6 +84,29 @@ class SekmeVerisi(KasaTesti):
         self.ayar.ham["eko"] = {"gitea_adres": "http://GIZLI"}
         self.assertNotIn("GIZLI", json.dumps(haritaveri.ayarlar(self.ayar)))
 
+    def test_kosu_dallari_makineye_gore(self) -> None:
+        ayar = self.ayar  # her erişim ayarı yeniden okur
+
+        def dallar() -> dict[str, str]:
+            return {s["ad"]: s["deger"] for s in haritaveri.ayarlar(ayar) if s["ad"].startswith("Koşunun")}
+
+        ayar.ham["kos"] = {"yalniz": ["AAA"]}
+        self.assertEqual(dallar(), {"Koşunun aldığı dallar": "AAA"})
+        ayar.ham["kos"]["makine"] = {
+            "bir": {"yalniz": []},
+            "iki": {"yalniz": ["BBB", "CCC"], "bosta_hepsi": True},
+            "uc": {},
+        }
+        self.assertEqual(
+            dallar(),
+            {
+                "Koşunun aldığı dallar (öteki makineler)": "AAA",
+                "Koşunun aldığı dallar (bir)": "hepsi",
+                "Koşunun aldığı dallar (iki)": "BBB, CCC (boş kalınca hepsi)",
+                "Koşunun aldığı dallar (uc)": "AAA",
+            },
+        )
+
     def test_modeller(self) -> None:
         m = haritaveri.modeller(self.ayar)
         self.assertIn(m["varsayilan"], [x["kademe"] for x in m["kademeler"]])

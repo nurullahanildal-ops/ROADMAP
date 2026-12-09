@@ -140,3 +140,4 @@
 - [[Etkilenen test seçimi depo çapı bekçi testlerini atlar]] — ekip al sina etkilenen kipinde dal geçti alıyor, bütün depoyu tarayan test birle
 - [[Bölünmüş üst madde sahipliği öteki makinede alanı kilitliyor]] — Alt maddelere bölünen üst madde sahipli kaldı; öteki makine aynı alanda iş alama
 - [[Karar notuna öteki proje adı yazılınca laptop dalları ekip a]] — ekip al: laptop dalı birleşik hâlde test KIRIK, düşen test_bekci.test_obur_proje
+- [[Sessiz ajan takılmış demek değildir]] — Canlı koşu paneli 10 dk araç/olay gelmeyen ajanı 'sorun var / takılmış olabilir'
