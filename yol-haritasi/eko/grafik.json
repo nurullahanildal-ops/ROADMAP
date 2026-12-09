@@ -1,0 +1,123 @@
+{
+ "bicim": 1,
+ "dugumler": [
+  {
+   "id": "ekosistem:ekosistem",
+   "tur": "ekosistem",
+   "ad": "ekosistem"
+  },
+  {
+   "id": "proje:Doublepc",
+   "tur": "proje",
+   "ad": "Varez Göz"
+  },
+  {
+   "id": "proje:GTA 5 FİVEM CLOTHİNG",
+   "tur": "proje",
+   "ad": "Varez Terzi"
+  },
+  {
+   "id": "proje:Varez Modelleme Agent",
+   "tur": "proje",
+   "ad": "Varez Biçim"
+  },
+  {
+   "id": "proje:Varez Robotics",
+   "tur": "proje",
+   "ad": "Varez Devre"
+  },
+  {
+   "id": "proje:Varez Şirket",
+   "tur": "proje",
+   "ad": "Varez"
+  },
+  {
+   "id": "proje:VarezVoiceControl",
+   "tur": "proje",
+   "ad": "Varez Ses"
+  },
+  {
+   "id": "proje:Video editör",
+   "tur": "proje",
+   "ad": "Varez Kurgu"
+  },
+  {
+   "id": "proje:XR çalışma alanı",
+   "tur": "proje",
+   "ad": "Varez Ufuk"
+  },
+  {
+   "id": "proje:varez-atolye",
+   "tur": "proje",
+   "ad": "Varez Biçim"
+  },
+  {
+   "id": "proje:varez-spatial-interface",
+   "tur": "proje",
+   "ad": "Varez Ufuk"
+  },
+  {
+   "id": "proje:yol-haritasi",
+   "tur": "proje",
+   "ad": "Yol Haritası"
+  }
+ ],
+ "kenarlar": [
+  {
+   "kaynak": "ekosistem:ekosistem",
+   "iliski": "sahiptir",
+   "hedef": "proje:Doublepc"
+  },
+  {
+   "kaynak": "ekosistem:ekosistem",
+   "iliski": "sahiptir",
+   "hedef": "proje:GTA 5 FİVEM CLOTHİNG"
+  },
+  {
+   "kaynak": "ekosistem:ekosistem",
+   "iliski": "sahiptir",
+   "hedef": "proje:Varez Modelleme Agent"
+  },
+  {
+   "kaynak": "ekosistem:ekosistem",
+   "iliski": "sahiptir",
+   "hedef": "proje:Varez Robotics"
+  },
+  {
+   "kaynak": "ekosistem:ekosistem",
+   "iliski": "sahiptir",
+   "hedef": "proje:Varez Şirket"
+  },
+  {
+   "kaynak": "ekosistem:ekosistem",
+   "iliski": "sahiptir",
+   "hedef": "proje:VarezVoiceControl"
+  },
+  {
+   "kaynak": "ekosistem:ekosistem",
+   "iliski": "sahiptir",
+   "hedef": "proje:Video editör"
+  },
+  {
+   "kaynak": "ekosistem:ekosistem",
+   "iliski": "sahiptir",
+   "hedef": "proje:XR çalışma alanı"
+  },
+  {
+   "kaynak": "ekosistem:ekosistem",
+   "iliski": "sahiptir",
+   "hedef": "proje:varez-atolye"
+  },
+  {
+   "kaynak": "ekosistem:ekosistem",
+   "iliski": "sahiptir",
+   "hedef": "proje:varez-spatial-interface"
+  },
+  {
+   "kaynak": "ekosistem:ekosistem",
+   "iliski": "sahiptir",
+   "hedef": "proje:yol-haritasi"
+  }
+ ],
+ "hatalar": []
+}
