@@ -447,6 +447,273 @@ function canliBantHtml(c, su, simdi, v) {
     UZAK_DURUM + kosuCipleri(c.kosu, false, simdi, v) + (bilgi2 ? '<div class="cb-bilgi sade">' + bilgi2 + "</div>" : "") + cizelgeHtml(c.kosu, v) + "</section>";
 }
 
+// Canlı operasyon (iki bilgisayar): `yh operasyon --json` modeli (op) + bu makinenin anlık canliDurum'u (canli).
+// Durum renk + simge + metinle: ✓ yeşil tamam, ◐ sarı çalışıyor, ⏸ sarı duraklatıldı, ! kırmızı hata, ? mavi bekliyor,
+// ○ gri boşta. Eski / bilinmeyen veri aktif ya da başarılı gösterilmez: çevrimdışı eşin ajanları "son bilinen"dir.
+var OP_DURUM = {
+  calisiyor: ["◐", "Çalışıyor", "sari"], bosta: ["○", "Bağlı, iş yürütmüyor", "gri"], durduruluyor: ["◐", "Durduruluyor…", "sari"],
+  duraklatiliyor: ["⏸", "Duraklatılıyor…", "sari"], duraklatildi: ["⏸", "Duraklatıldı", "sari"], durdu: ["○", "Koşu yok", "gri"],
+  sorun: ["!", "Sorun var", "kirmizi"], cevrimdisi: ["!", "Çevrimdışı", "kirmizi"], bilinmiyor: ["?", "Durum bilinmiyor", "mavi"]
+};
+var OP_GENEL = { calisiyor: "Sistem çalışıyor", durduruluyor: "Durduruluyor", duraklatildi: "Duraklatıldı", durdu: "Durduruldu", sorun: "Sorun var" };
+var OP_AJAN = {
+  calisiyor: ["◐", "Çalışıyor", "sari"], duraklatiliyor: ["⏸", "Duraklatılıyor", "sari"], asama: ["◐", "Sürücüde", "sari"],
+  sessiz: ["!", "Takılmış olabilir", "kirmizi"], surec_yok: ["!", "Süreç yok", "kirmizi"]
+};
+var OP_ESIK = 60; // sn: model bundan eskiyse "veri eski" uyarısı
+var OP_FILTRE = "tum", OP_GUNLUK_TUM = false, OP_ACIK = {}, OP_MODEL = null, OP_HATA = null;
+// Sayfa (harita.html) modeli ve son çekim hatasını buraya yazar; yerleşim ve bant aynısını çizer.
+function opModelYap(m, h) { if (m !== undefined) OP_MODEL = m; OP_HATA = h || null; }
+function opFiltreYap(f, tum) { if (f !== undefined && f !== null) OP_FILTRE = String(f); if (tum !== undefined) OP_GUNLUK_TUM = !!tum; }
+if (typeof document !== "undefined") document.addEventListener("toggle", function (e) {
+  var t = /** @type {any} */ (e.target), a = t && t.getAttribute ? t.getAttribute("data-acik") : "";
+  if (a) OP_ACIK[a] = !!t.open;
+}, true);
+
+function opRozet(d, tablo, ek) {
+  var x = (tablo || OP_DURUM)[d] || OP_DURUM.bilinmiyor;
+  return '<span class="oprozet r-' + x[2] + '"><span class="opsim" aria-hidden="true">' + x[0] + "</span>" + esc(x[1]) + (ek ? " · " + ek : "") + "</span>";
+}
+function opOnce(sn) {
+  if (sn === null || sn === undefined || isNaN(Number(sn))) return "bilinmiyor";
+  sn = Math.max(0, Math.floor(Number(sn)));
+  return sn < 60 ? sn + " sn önce" : sn < 3600 ? Math.floor(sn / 60) + " dk önce" : Math.floor(sn / 3600) + " sa " + Math.floor((sn % 3600) / 60) + " dk önce";
+}
+// "N sn önce": sayfa saniyede bir yeniler (.opyas[data-t]); yeniden çizim karşılaştırmasına girmez
+function opYas(t, simdi) { return t ? '<span class="opyas" data-t="' + Number(t) + '">' + opOnce(simdi - Number(t)) + "</span>" : "bilinmiyor"; }
+function opSaat(z) { var t = typeof z === "number" ? z * 1000 : Date.parse(String(z || "")); if (!t || isNaN(t)) return ""; var d = new Date(t); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + ":" + ("0" + d.getSeconds()).slice(-2); }
+function opAcik(anahtar) { return OP_ACIK[anahtar] ? " open" : ""; }
+function opMakineAdi(m) { return m === "ana" ? "Masaüstü" : m === "laptop" ? "Laptop" : String(m || "?"); }
+function opDugme(eylem, kapsam, gordugu, ic, baslik, vurgu) {
+  return '<button type="button" class="opk" data-eylem="' + esc(eylem) + '" data-kapsam="' + esc(kapsam) + '" data-gordugu="' + esc(gordugu || "") + '"' +
+    (vurgu ? ' data-vurgu="' + vurgu + '"' : "") + ' title="' + esc(baslik) + '">' + ic + "</button>";
+}
+function opBar(yuzde) {
+  if (yuzde === null || yuzde === undefined || isNaN(Number(yuzde))) return "";
+  var y = Math.max(0, Math.min(100, Math.round(Number(yuzde))));
+  return '<span class="opbar' + (y >= 85 ? " yuksek" : "") + '" aria-hidden="true"><i style="width:' + y + '%"></i></span>';
+}
+function opKaynak(o) {
+  if (!o) return '<div class="opkaynak sade">CPU / RAM / GPU: ölçüm yok</div>';
+  var gb = function (mb) { return (Number(mb) / 1024).toFixed(1); };
+  var r = o.ram, g = (o.gpu || [])[0], l = [];
+  l.push("CPU " + (o.cpu_yuzde == null ? "ölçüm yok" : "%" + Math.round(o.cpu_yuzde) + opBar(o.cpu_yuzde)));
+  l.push("RAM " + (r ? gb(r.kullanilan_mb) + "/" + gb(r.toplam_mb) + " GB" + opBar(100 * r.kullanilan_mb / r.toplam_mb) : "ölçüm yok"));
+  l.push("GPU " + (g ? (g.yuzde == null ? "ölçüm yok" : "%" + Math.round(g.yuzde) + opBar(g.yuzde)) : "ölçüm yok"));
+  l.push("VRAM " + (g && g.toplam_mb ? gb(g.kullanilan_mb) + "/" + gb(g.toplam_mb) + " GB" + opBar(100 * g.kullanilan_mb / g.toplam_mb) : "ölçüm yok"));
+  return '<div class="opkaynak">' + l.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>";
+}
+// Ajanın testi: çalışmıyorsa açıkça "Test çalışmıyor"; eşin eski motoru bilgi vermiyorsa "bilinmiyor".
+function opTest(t, simdi) {
+  if (!t || t.calisiyor === null || t.calisiyor === undefined) return '<span class="optest r-mavi">? Test durumu bilinmiyor</span>';
+  if (!t.calisiyor) return '<span class="optest r-gri">○ Test çalışmıyor</span>';
+  var ad = t.tur === "denetim" ? "Denetim" : "Test";
+  return '<span class="optest r-sari" title="' + esc(t.komut || "") + '">◐ ' + ad + " çalışıyor: <b>" + esc(t.ad || "") + "</b> · " +
+    '<span class="bsure" data-bas="' + Number(t.baslangic) + '">' + sure(simdi - Number(t.baslangic)) + "</span>" +
+    (t.uzun ? ' <span class="r-kirmizi">! sonuç gelmedi, uzun sürüyor</span>' : "") + "</span>";
+}
+// Bu makinenin ajanına anlık adımlar (canliDurum): model 4 sn'de bir gelir, adımlar her araçta
+function opCanliEk(a, canli) {
+  var c = ((canli || {}).ajanlar || []).filter(function (x) { return String(x.kod).toLowerCase() === String(a.kod).toLowerCase(); })[0];
+  if (!c) return a;
+  var b = {}; Object.keys(a).forEach(function (k) { b[k] = a[k]; });
+  b.adim = c.adim; b.arac = c.arac; b.ayrinti = c.aracAyrinti; b.arac_zaman = c.aracZaman; b.arac_bitti = c.aracBitti;
+  if ((c.adimlar || []).length) b.adimlar_canli = c.adimlar;
+  return b;
+}
+function opAjan(a, mk, simdi, canli, taze) {
+  a = mk.bu ? opCanliEk(a, canli) : a;
+  var anahtar = "ajan:" + mk.makine + ":" + a.kod;
+  var d = taze ? opRozet(a.durum, OP_AJAN, a.durum === "sessiz" && a.sessiz_sn ? Math.floor(a.sessiz_sn / 60) + " dk sessiz" : a.durum === "asama" && a.asama ? esc(a.asama.metin) : "")
+    : '<span class="oprozet r-gri"><span class="opsim">?</span>Son bilinen (veri eski)</span>';
+  var bilgi = [a.yuva ? "yuva " + Number(a.yuva) : "", a.model ? esc(a.model) + (a.efor ? " · " + esc(a.efor) : "") : "",
+    a.hesap ? "hesap " + esc(a.hesap) : "", a.baslangic ? "başladı " + opSaat(a.baslangic) + (taze ? " · süre " + '<span class="bsure" data-bas="' + Number(a.baslangic) + '">' + sure(simdi - a.baslangic) + "</span>" : "") : "",
+    a.adim !== undefined ? Number(a.adim || 0) + " adım" : ""].filter(Boolean).join(" · ");
+  var git = a.dal || a.agac || a.sha ? '<div class="opgit">⎇ <b>' + esc(a.dal || "dal bilinmiyor") + "</b>" + (a.agac ? " · ağaç " + esc(a.agac) : "") +
+    (a.sha ? " · <code>" + esc(a.sha) + "</code>" : "") + "</div>" : '<div class="opgit sade">⎇ dal / ağaç bilgisi yok' + (mk.ayrinti ? "" : " (eşin nabzında ayrıntı yok)") + "</div>";
+  // Araç bittiyse (bitiş ≥ başlangıç) "Şu an" denmez: ajan model düşünmesinde ya da sıradaki adımda.
+  var bitti = a.arac_zaman && Number(a.arac_bitti) >= Number(a.arac_zaman);
+  var su = a.arac ? '<div class="opsu">' + (bitti ? "Son araç (bitti)" : "Şu an") + ": <b>" + esc(a.arac) + "</b> " + esc(a.ayrinti || "") +
+    (a.arac_zaman ? ' <span class="sade">· ' + opYas(a.arac_zaman, simdi) + "</span>" : "") + "</div>" : "";
+  var hata = a.durum === "surec_yok" ? '<div class="ophata">! İşçi süreci yaşamıyor; sürücü yuvayı boşaltacak</div>'
+    : a.durum === "sessiz" ? '<div class="ophata">! ' + Math.floor((a.sessiz_sn || 0) / 60) + " dk araç / olay yok</div>" : "";
+  var adimlar = (a.adimlar_canli || (a.adimlar || []).map(function (x) { return { saat: opSaat(x.saat), arac: x.arac, ayrinti: x.ayrinti }; }));
+  var ad = adimlar.slice(-8).reverse().map(function (x) {
+    return '<li><span class="saat">' + esc(x.saat) + "</span> <b>" + esc(x.arac) + "</b> " + esc(x.ayrinti || "") + "</li>";
+  }).join("");
+  var dkl = mk.bu && taze && a.kod && a.durum !== "duraklatiliyor" ? ' <button type="button" class="duraklat" data-kod="' + esc(a.kod) + '" title="Yalnız bu işi ara kayıtla bırakır; sürücü durur">⏸ İşi duraklat</button>' : "";
+  var olay = ((mk.olaylar || []).filter(function (o) { return String(o.kod).toLowerCase() === String(a.kod).toLowerCase(); })).slice(-6).reverse();
+  var ayr = '<details class="opayr" data-acik="' + esc(anahtar) + '"' + opAcik(anahtar) + "><summary>Ayrıntı</summary>" +
+    '<div class="sade">Kaynak: ' + esc(a.kaynak || (mk.bu ? "bu makinenin canlı kaydı (kos_canli.json)" : "eşin nabzı")) + (a.yer ? " · yer " + esc(a.yer) : "") +
+    (a.taban ? " · taban <code>" + esc(a.taban) + "</code> → güncel <code>" + esc(a.sha || "?") + "</code>" : a.sha ? " · başlangıç SHA kaydı yok, güncel <code>" + esc(a.sha) + "</code>" : "") +
+    (mk.bu ? " · son sinyal " + opYas(Math.max(a.arac_zaman || 0, a.arac_bitti || 0, a.baslangic || 0), simdi) : " · eşin son nabzı " + opYas(mk.saat, simdi)) + "</div>" +
+    (a.test && a.test.komut ? '<div class="sade">Test komutu: <code>' + esc(a.test.komut) + "</code></div>" : "") +
+    (ad ? '<div class="sade">Son adımlar (komut girdisi; terminal çıktısı kaydedilmez):</div><ol class="cb-adim">' + ad + "</ol>" : '<p class="sade">Adım kaydı yok' + (mk.bu ? "" : " (nabız adım halkasını taşımaz)") + ".</p>") +
+    (olay.length ? '<div class="sade">Görev geçmişi:</div><ul class="opolay">' + olay.map(function (o) { return "<li>" + opSaat(o.zaman) + " " + esc(o.metin) + (o.ek ? " · " + esc(o.ek) : "") + "</li>"; }).join("") + "</ul>" : "") +
+    "</details>";
+  return '<div class="opajan a-' + esc(taze ? a.durum : "eski") + '" data-kod="' + esc(a.kod) + '"><div class="opajan-ust">' +
+    ac("madde", a.kod, '<b class="kod">' + esc(a.kod) + "</b>") + ' <span class="cb-ad">' + esc(a.baslik || "") + "</span> " + d + dkl + "</div>" +
+    '<div class="sade">' + bilgi + "</div>" + git + su + "<div>" + opTest(a.test, simdi) + "</div>" + hata + ayr + "</div>";
+}
+function opTestler(mk, simdi) {
+  var t = mk.testler, g = [];
+  var tt = mk.tam_test || {};
+  if (tt.calisiyor) g.push('<span class="r-sari">◐ Tam test (arka plan) çalışıyor · <span class="bsure" data-bas="' + Number(tt.baslangic) + '">' + sure(simdi - Number(tt.baslangic)) + "</span>" + (tt.sha ? " · <code>" + esc(tt.sha) + "</code>" : "") + "</span>");
+  if (!t) return '<div class="optestler sade">' + (g.join(" ") || "Test kaydı yok" + (mk.bu ? "" : " (eşin nabzında ayrıntı yok)")) + "</div>";
+  if (t.tam) {
+    var ok = t.tam.sonuc === "geçti";
+    g.push('<span class="' + (ok ? "r-yesil" : "r-kirmizi") + '">' + (ok ? "✓" : "!") + " Son tam test " + esc(t.tam.sonuc) + "</span> " +
+      (t.tam.test != null ? Number(t.tam.test) + " test, " + Number(t.tam.basarisiz || 0) + " başarısız" : "") + (t.tam.sha ? " · <code>" + esc(t.tam.sha) + "</code>" : "") +
+      ' <span class="sade">' + opSaat(t.tam.zaman) + " · " + esc(t.tam.kapsam) + "</span>");
+  } else g.push('<span class="sade">Son tam test kaydı yok</span>');
+  g.push("Son PASS SHA: " + (t.gecen_sha ? "<code>" + esc(t.gecen_sha) + "</code>" : '<span class="sade">yok</span>'));
+  if (t.dal) {
+    var dok = t.dal.sonuc === "geçti";
+    g.push('<span class="' + (dok ? "r-yesil" : "r-kirmizi") + '">' + (dok ? "✓" : "!") + " Eş dalı sınaması " + esc(t.dal.sonuc) + "</span> " + esc(t.dal.dal) +
+      ' <span class="sade">' + opSaat(t.dal.zaman) + " · " + esc(t.dal.kapsam) + "</span>" + (t.dal.metin ? '<div class="sade" title="' + esc(t.dal.metin) + '">' + esc(t.dal.metin.slice(0, 160)) + "</div>" : ""));
+  }
+  return '<div class="optestler">' + g.map(function (x) { return "<div>" + x + "</div>"; }).join("") + "</div>";
+}
+function opVekil(v) {
+  if (!v) return '<span class="r-mavi">? Vekil bilinmiyor</span>';
+  var d = v.etkin ? '<span class="r-yesil">✓ Vekil açık</span>' : '<span class="r-gri">○ Vekil kapalı</span> <span class="sade">(' + esc(v.neden || "") + ")</span>";
+  var son = v.son ? ' <span class="sade">· son işlem ' + opSaat(v.son.zaman) + (v.son.kod ? " " + esc(v.son.kod) : "") + (v.son.karar ? " (" + esc(v.son.karar) + ")" : "") + "</span>" : ' <span class="sade">· bu kayıtta işlem yok</span>';
+  var h = v.hata ? ' <span class="r-kirmizi">! son hata ' + opSaat(v.hata.zaman) + ": " + esc(v.hata.metin) + "</span>" : "";
+  return d + son + h;
+}
+// Makine kontrolleri: yalnız var olan işlem ve uyan durum. Eşte dur / duraklat / devam yeni motor ister (nabızda op).
+function opMakineDugmeleri(mk) {
+  var d = mk.durum, ad = mk.makine, l = [], sv = (mk.surucu || {}).var;
+  if (d === "cevrimdisi") {
+    if (!mk.bu) l.push(opDugme("baslat", ad, d, "▶ Başlat (açılınca)", "Eşe başlatma isteği: makine açılınca koşu başlar"));
+    return l.join("");
+  }
+  if (!sv) l.push(opDugme("baslat", ad, d, "▶ Başlat", mk.bu ? "yh kos devret --kip gece" : "Eşe başlatma isteği (GitHub/Gitea ref); ~1 dk"));
+  if (mk.bu || mk.ayrinti) {
+    if (sv && (mk.ajanlar || []).some(function (a) { return a.durum !== "duraklatiliyor"; }) && d !== "durduruluyor")
+      l.push(opDugme("duraklat", ad, d, "⏸ Duraklat", "Bu makinedeki çalışan işler ara kayıtla bırakılır; sürücü durur. Öteki makine etkilenmez"));
+    if ((mk.duraklatilan || []).length) l.push(opDugme("devam", ad, d, "▶ Devam ettir", "Duraklatma kalkar; sürücü yoksa başlar"));
+    if (sv && !mk.dur_istegi) l.push(opDugme("dur", ad, d, "■ Güvenli durdur", "Eldeki iş bitince durur; iş kesilmez (onay sorulur)", "tehlike"));
+  }
+  return l.join("");
+}
+function opMakine(mk, simdi, canli) {
+  var taze = !!mk.acik, d = mk.durum || "bilinmiyor";
+  var ajanlar = mk.ajanlar || [];
+  var anahtar = "mk:" + mk.makine;
+  var ust = '<div class="opmk-ust"><span class="opmk-ad">' + esc(opMakineAdi(mk.makine)) + '</span> <span class="sade">' + esc(mk.makine) + (mk.bu ? " · bu bilgisayar" : "") +
+    (mk.rol ? " · " + esc(mk.rol) : "") + "</span> " + opRozet(d, null, taze && ajanlar.length ? ajanlar.length + " ajan" : "") + "</div>";
+  var bag = mk.bu ? "Bağlantı: bu bilgisayar (anlık kayıt)" :
+    (taze ? '<span class="r-yesil">● Çevrimiçi</span>' : '<span class="r-kirmizi">! Çevrimdışı / bağlantı yok</span>') +
+    " · son nabız " + (mk.zaman ? opSaat(mk.zaman) + " (" + opYas(mk.saat, simdi) + ")" : "yok") +
+    (mk.onbellek_yas_sn != null && mk.onbellek_yas_sn > 180 ? ' · <span class="r-sari">eş bilgisi ' + opOnce(mk.onbellek_yas_sn) + " alındı (ekip dinle görevi?)</span>" : "");
+  var uyari = "";
+  if (!taze) uyari += '<div class="opuyari r-kirmizi">! Veri eski: son nabızdan bu yana ' + opOnce(mk.yas_sn).replace(" önce", "") + " geçti. Aşağıdakiler son bilinen durumdur (" + esc((OP_DURUM[mk.son_bilinen_durum] || OP_DURUM.bilinmiyor)[1]) + "); şu an çalıştığı varsayılmaz.</div>";
+  else if (!mk.bu && !mk.ayrinti) uyari += '<div class="opuyari r-mavi">? Eşin motoru eski: nabız yalnız tek görev ve adım taşıyor; dal, test, vekil bilinmiyor. Eş eşitlenince gelir.</div>';
+  if (mk.giden) uyari += '<div class="opuyari r-mavi">⇢ ' + esc(mk.giden.eylem) + " isteği gönderildi " + opSaat(mk.giden.zaman) + "; eş henüz uygulamadı</div>";
+  if (mk.kontrol_son) uyari += '<div class="sade">Son uzak kontrol: ' + esc(mk.kontrol_son.eylem) + " (" + esc(mk.kontrol_son.isteyen) + ") " + opSaat(mk.kontrol_son.zaman) + ": " + esc(mk.kontrol_son.sonuc) + "</div>";
+  if (mk.dur_istegi) uyari += '<div class="opuyari r-sari">◐ Durdurma isteği var: eldeki iş bitince duracak; durduğu doğrulanınca "Koşu yok" yazar</div>';
+  if ((mk.duraklatilan || []).length) uyari += '<div class="opuyari r-sari">⏸ Duraklatılan: ' + mk.duraklatilan.map(function (k) { return ac("madde", k, esc(k)); }).join(", ") + "</div>";
+  var su = mk.surucu || {};
+  var surucu = su.var ? "Sürücü: " + esc(su.kip || "?") + " kipi" + (su.pid ? " · pid " + Number(su.pid) : "") + (su.baslangic ? " · başladı " + opSaat(su.baslangic) : "") +
+    (mk.asama && mk.asama.metin ? " · " + esc(mk.asama.metin) : "") + (mk.bekliyor ? ' · <span class="r-mavi">bekliyor: ' + esc(mk.bekliyor) + "</span>" : "")
+    : "Sürücü yok" + (mk.son_cikis ? ' <span class="sade">· son çıkış ' + opSaat(mk.son_cikis.zaman) + ": " + esc(mk.son_cikis.neden) + "</span>" : "");
+  var ajanHtml = ajanlar.length ? (taze ? "" : '<div class="sade">Son bilinen ajanlar:</div>') + ajanlar.map(function (a) { return opAjan(a, mk, simdi, canli, taze); }).join("")
+    : '<div class="opbos sade">' + (taze && su.var ? "Ajan yok: " + esc((mk.asama && mk.asama.metin) || mk.bekliyor || "sürücü sıradaki işe hazırlanıyor") : taze ? "Ajan çalışmıyor" : "Son bilinen ajan yok") + "</div>";
+  var ayr = '<details class="opayr" data-acik="' + esc(anahtar) + '"' + opAcik(anahtar) + "><summary>Ayrıntıları göster</summary>" +
+    '<div class="sade">Kaynak: ' + (mk.bu ? "kos_canli.json, kos_dur_istegi, duraklat/, olaylar.jsonl, kisi.toml, git" : "nabız ref'i (refs/yh/nabiz/" + esc(mk.makine) + ") → ekip_esler.json") + "</div>" +
+    "<div>Dal <b>" + esc(mk.dal || "bilinmiyor") + "</b>" + (mk.sha ? " · <code>" + esc(mk.sha) + "</code>" : "") + "</div>" +
+    (mk.kosu && mk.kosu.baslangic ? "<div>Bu koşu " + opSaat(mk.kosu.baslangic) + "'den beri: " + (mk.kosu.biten || []).length + " iş bitti, " + Number(mk.kosu.reddedilen || 0) + " kapanış reddedildi, " + Number(mk.kosu.soru || 0) + " soru</div>" : "") +
+    (mk.son_cikis ? '<div class="sade">Son sürücü çıkışı ' + opSaat(mk.son_cikis.zaman) + ": " + esc(mk.son_cikis.neden) + "</div>" : "") +
+    (mk.vekil ? '<div class="sade">Vekil kapsamı: ' + esc(mk.vekil.kapsam || "") + (mk.vekil.model ? " · önerisiz soruda model " + esc(mk.vekil.model) : "") + "</div>" : "") + "</details>";
+  return '<div class="opmk d-' + esc(d) + (mk.bu ? " bu" : "") + '" data-makine="' + esc(mk.makine) + '">' + ust +
+    '<div class="opbag sade">' + bag + "</div>" + uyari + opKaynak(mk.olcum) + '<div class="opsatir">' + surucu + "</div>" +
+    '<div class="opsatir">Vekil: ' + opVekil(mk.vekil) + "</div>" + opTestler(mk, simdi) +
+    '<div class="opajanlar">' + ajanHtml + "</div>" + '<div class="opmk-dugme">' + opMakineDugmeleri(mk) + "</div>" + ayr + "</div>";
+}
+function opIsSatiri(x, ek) {
+  return "<li>" + (x.kod ? ac("madde", x.kod, '<b class="kod">' + esc(x.kod) + "</b>") + " " : "") + esc(x.baslik || "") +
+    ' <span class="sade">' + [x.oncelik ? "#" + Number(x.oncelik) : "", Array.isArray(x.makine) ? (x.makine.length ? "→ " + x.makine.map(opMakineAdi).join(" / ") : "") : x.makine ? "💻 " + esc(opMakineAdi(x.makine)) : "",
+      x.ajan ? "yuva " + esc(x.ajan) : "", x.dal ? "⎇ " + esc(x.dal) : "", x.neden ? esc(x.neden) : "", x.zaman ? opSaat(x.zaman) : ""].filter(Boolean).join(" · ") + "</span>" +
+    (x.cakisma && x.cakisma.length ? ' <span class="r-kirmizi">! iki makinede görüldü: ' + x.cakisma.map(esc).join(", ") + "</span>" : "") + (x.taze === false ? ' <span class="r-gri">(veri eski)</span>' : "") + (ek || "") + "</li>";
+}
+function opListe(baslik, l, toplam, bos) {
+  return '<div class="opkol"><h4>' + esc(baslik) + " (" + Number(toplam == null ? l.length : toplam) + ")</h4>" +
+    (l.length ? '<ul class="opis">' + l.map(function (x) { return opIsSatiri(x); }).join("") + "</ul>" : '<p class="sade">' + esc(bos) + "</p>") + "</div>";
+}
+function opKuyruk(k, simdi) {
+  k = k || {};
+  var test = (k.test || []).map(function (x) { return opIsSatiri(x, " " + opTest(x.test, simdi)); }).join("");
+  var ust = '<div class="opkuyruk">' + opListe("Çalışan işler", k.calisan || [], null, "Çalışan iş yok") +
+    '<div class="opkol"><h4>Test aşamasında (' + (k.test || []).length + ")</h4>" + (test ? '<ul class="opis">' + test + "</ul>" : '<p class="sade">Test çalışmıyor</p>') + "</div>" +
+    opListe("Sırada", (k.sirada || []).slice(0, 6), k.sirada_toplam, "Sırada iş yok") + "</div>";
+  var alt = [["Makine / kaynak bekleyen", k.kaynak, k.kaynak_toplam], ["Bağımlılık bekleyen", k.bagimlilik, k.bagimlilik_toplam],
+    ["Onay bekleyen", k.onay, k.onay_toplam], ["Engelli", k.engelli, k.engelli_toplam], ["Başarısız (24 sa)", k.basarisiz, null],
+    ["[/] ama ajanı görünmeyen", k.sahipsiz, null], ["Son tamamlanan", k.biten, null]].filter(function (x) { return (x[1] || []).length; });
+  var n = alt.reduce(function (t, x) { return t + Number(x[2] == null ? x[1].length : x[2]); }, 0);
+  return ust + (alt.length ? '<details class="opayr" data-acik="kuyruk"' + opAcik("kuyruk") + "><summary>Öteki kuyruklar (" + n + ")</summary>" +
+    '<div class="opkuyruk">' + alt.map(function (x) { return opListe(x[0], x[1], x[2], ""); }).join("") + "</div></details>" : "");
+}
+var OP_FILTRELER = [["tum", "Tümü"], ["ajan", "Ajanlar"], ["test", "Testler"], ["git", "Git"], ["hata", "Hatalar"], ["kontrol", "Kontrol"]];
+function opGunluk(olaylar, makineler) {
+  var f = OP_FILTRELER.slice(0, 1).concat((makineler || []).map(function (m) { return ["mk:" + m.makine, opMakineAdi(m.makine)]; })).concat(OP_FILTRELER.slice(1));
+  var l = (olaylar || []).slice().reverse().filter(function (o) {
+    if (OP_FILTRE === "tum") return true;
+    if (OP_FILTRE.indexOf("mk:") === 0) return o.makine === OP_FILTRE.slice(3);
+    if (OP_FILTRE === "kontrol") return o.tur === "kontrol" || o.tur === "makine" || o.tur === "vekil";
+    if (OP_FILTRE === "ajan") return o.tur === "ajan" || o.tur === "onay";
+    return o.tur === OP_FILTRE;
+  });
+  var gor = OP_GUNLUK_TUM ? l : l.slice(0, 12);
+  var sim = { ajan: "◐", test: "✓", git: "⎇", kontrol: "■", hata: "!", makine: "●", vekil: "✓", onay: "?" };
+  return '<details class="opgunluk" data-acik="gunluk"' + (OP_ACIK.gunluk === false ? "" : " open") + "><summary>Canlı olay günlüğü (" + l.length + ")</summary>" +
+    '<div class="opfiltre" role="group" aria-label="Günlük süzgeci">' + f.map(function (x) {
+      return '<button type="button" class="opfiltre-d" data-filtre="' + esc(x[0]) + '" aria-pressed="' + (OP_FILTRE === x[0]) + '">' + esc(x[1]) + "</button>";
+    }).join("") + "</div>" +
+    (gor.length ? '<ol class="opolay">' + gor.map(function (o) {
+      return '<li class="t-' + esc(o.tur) + '"><span class="saat">' + opSaat(o.zaman) + '</span> <span class="opsim">' + (sim[o.tur] || "·") + "</span> " +
+        '<span class="sade">' + esc(opMakineAdi(o.makine)) + "</span> " + esc(o.metin) + (o.kod ? " · " + ac("madde", o.kod, "<b>" + esc(o.kod) + "</b>") : "") + (o.ek ? ' <span class="sade">· ' + esc(o.ek) + "</span>" : "") + "</li>";
+    }).join("") + "</ol>" : '<p class="sade">Bu süzgeçte olay yok.</p>') +
+    (l.length > 12 ? '<button type="button" class="opgunluk-tum">' + (OP_GUNLUK_TUM ? "Yalnız son 12" : "Daha eski olaylar (" + (l.length - 12) + ")") + "</button>" : "") +
+    '<p class="sade">Eşin olayları nabızla gelir (son ' + 12 + "); eski motor göndermez.</p></details>";
+}
+function opGenelDugmeleri(op) {
+  var ms = (op.makineler || []).filter(function (m) { return m.acik; }), g = op.genel || {}, l = [];
+  var sv = function (m) { return (m.surucu || {}).var; };
+  if (ms.some(function (m) { return !sv(m); })) l.push(opDugme("baslat", "hepsi", g.durum, "▶ Başlat", "Koşusu olmayan bütün makinelerde koşuyu başlatır", "birincil"));
+  if (ms.some(function (m) { return sv(m) && (m.bu || m.ayrinti) && (m.ajanlar || []).length && m.durum !== "durduruluyor"; })) l.push(opDugme("duraklat", "hepsi", g.durum, "⏸ Duraklat", "Bütün makinelerde çalışan işler ara kayıtla bırakılır (onay sorulur)"));
+  if (ms.some(function (m) { return (m.duraklatilan || []).length; })) l.push(opDugme("devam", "hepsi", g.durum, "▶ Devam ettir", "Duraklatılan işler kaldığı yerden sürer"));
+  if (ms.some(function (m) { return sv(m) && !m.dur_istegi && (m.bu || m.ayrinti); })) l.push(opDugme("dur", "hepsi", g.durum, "■ Tümünü durdur", "Bütün makinelerde eldeki iş bitince durur (onay sorulur)", "tehlike"));
+  return l.join("");
+}
+// op: model (yoksa null: eski bant + "yükleniyor"); hata: {metin, son} son çekim hatası; canli: bu makinenin canliDurum'u
+function operasyonHtml(op, canli, simdi, v, hata) {
+  if (!op || !op.genel) {
+    return '<div class="opbekle sade">' + (hata ? '<span class="r-kirmizi">! İki bilgisayar verisi alınamadı: ' + esc(hata.metin || "") + "</span>" : "İki bilgisayar verisi yükleniyor…") + "</div>" +
+      canliBantHtml(canli, ((v || {}).pano || {}).surucu, simdi, v);
+  }
+  var g = op.genel, gd = g.durum || "durdu";
+  var gx = { calisiyor: "sari", durduruluyor: "sari", duraklatildi: "sari", durdu: "gri", sorun: "kirmizi" }[gd] || "mavi";
+  var yas = simdi - Number(op.saat || 0);
+  var veri = '<span class="' + (hata ? "r-kirmizi" : yas > OP_ESIK ? "r-sari" : "sade") + '" title="Model: yh operasyon --json">' +
+    (hata ? "! Yenilenemedi: " + esc(hata.metin || "") + " · son başarılı veri " : "Son veri ") + opSaat(op.saat) + " (" + opYas(op.saat, simdi) + ")" + (yas > OP_ESIK && !hata ? " · veri eski" : "") + "</span>";
+  var cipler = [cip("💻 <b>" + g.cevrimici + "/" + g.makine + "</b> bilgisayar çevrimiçi", g.cevrimici < g.makine ? "uyar" : "ok"),
+    cip("◐ <b>" + g.ajan + "</b> ajan", ""), cip("▶ <b>" + g.is + "</b> iş yürütülüyor", ""), cip("◐ <b>" + g.test + "</b> test", g.test ? "uyar" : ""),
+    cip("○ <b>" + g.sirada + "</b> sırada", ""), cip("✓ <b>" + g.biten + "</b> bitti (bu koşu)", g.biten ? "ok" : ""),
+    cip("! <b>" + g.basarisiz + "</b> başarısız (24 sa)", g.basarisiz ? "hata" : "")].join("");
+  var uyari = (g.eski || []).length ? '<div class="opuyari r-kirmizi">! Verisi eski: ' + g.eski.map(function (m) { return esc(opMakineAdi(m)); }).join(", ") + " (çevrimdışı sayılır, aktif sayıma girmez)</div>" : "";
+  if ((g.ayrintisiz || []).length) uyari += '<div class="opuyari r-mavi">? Ayrıntısız eş: ' + g.ayrintisiz.map(function (m) { return esc(opMakineAdi(m)); }).join(", ") + " (eski motor; uzaktan duraklat / durdur yok)</div>";
+  var dugme = opGenelDugmeleri(op);
+  return '<section class="canlibant opm g-' + esc(gd) + '" aria-live="polite">' +
+    '<div class="cb-ust"><span class="nabiz' + (gd === "calisiyor" || gd === "durduruluyor" ? "" : " sonuk") + '" aria-hidden="true"></span>' +
+    '<div class="cb-baslik"><b class="opbaslik">YH CANLI OPERASYON</b> <span class="oprozet r-' + gx + '"><span class="opsim">' +
+    ({ calisiyor: "◐", durduruluyor: "◐", duraklatildi: "⏸", durdu: "○", sorun: "!" }[gd] || "?") + "</span>" + esc(OP_GENEL[gd] || gd) + "</span></div>" +
+    '<div class="cb-dugmeler">' + dugme + YENILE + "</div></div>" +
+    '<div class="cb-sayac">' + cipler + "</div>" + '<div class="opveri">' + veri + "</div>" + uyari +
+    '<div class="opmakineler">' + (op.makineler || []).map(function (m) { return opMakine(m, simdi, canli); }).join("") + "</div>" +
+    opKuyruk(op.kuyruk, simdi) + opGunluk(op.olaylar, op.makineler) + "</section>";
+}
+
 // Sorun özet şeridi (MOT-KOS-55): veri sorunlar.ozet; `yh sorunlar --ozet` ile aynı sayılar. Kayıt yoksa şerit yok.
 function ozetSeridi(o) {
   if (!o || !o.toplam) return "";
@@ -1339,7 +1606,7 @@ function genelPanel(v) {
 // Beşinci öğe: panelin sekmesi (MOT-HRT-55).
 /** @type {Array<[string, string, number, string, string]>} [kimlik, başlık, varsayılan genişlik %, açıklama, sekme] */
 var PANELLER = [
-  ["canli", "Canlı koşu", 100, "Şu an çalışan ajan: hangi işte, kaç adımda, test bekliyorsa ne kadar sürdüğü.", "pano"],
+  ["canli", "Canlı koşu", 100, "İki bilgisayar: koşu, ajanlar, dal, test, vekil, kuyruk ve olaylar; başlat / duraklat / devam / durdur.", "pano"],
   ["beklenen", "Senden beklenen", 30, "Cevabını ya da onayını bekleyen sorular; cevaplayınca iş sürer.", "pano"],
   ["durum", "Nerede kaldık, sırada ne var", 35, "Son biten iş, şimdi yapılan ve sıradaki beş iş.", "pano"],
   ["sorunlar", "Sorunlar ve dersler", 35, "İşi durduran açık sorunlar; altta geri çevrilen işler ve hatalardan çıkan dersler.", "pano"],
@@ -1495,7 +1762,7 @@ function yerlesimHtml(veri, z, canli) {
   var genel = genelPanel(v);
   var grafik = grafikPanel(v);
   var paneller = [
-    ["canli", '<section class="kutu"><h3>Canlı koşu</h3><div id="canlibant">' + canliBantHtml(canli, p.surucu, simdi, v) + "</div></section>"],
+    ["canli", '<section class="kutu"><h3>Canlı koşu</h3><div id="canlibant">' + operasyonHtml(OP_MODEL, canli, simdi, v, OP_HATA) + "</div></section>"],
   ].concat([
     ["beklenen", kartSar(beklenen(p, v))], ["durum", kartSar(durumPanel(p, v))],
     ["sorunlar", kartSar(sorunPanel(v))],
@@ -1950,12 +2217,16 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { islerPanel: islerPanel, depolarPanel: depolarPanel, bilgiPanel: bilgiPanel, araclarPanel: araclarPanel, modellerPanel: modellerPanel, ayarlarPanel: ayarlarPanel, grafikPanel: grafikPanel, grafikOgeler: grafikOgeler, grafikBaglar: grafikBaglar, grafikSec: grafikSec, grafikAg: grafikAg, grafikUygula: grafikUygula, grafKutuphaneYukle: grafKutuphaneYukle, genelPanel: genelPanel, projelerPanel: projelerPanel, projeSecYap: projeSecYap, vsBag: vsBag, makinelerPanel: makinelerPanel, uzakDugme: uzakDugme, gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, SEKMELER: SEKMELER, panelSekme: panelSekme, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelKayit: panelKayit, panelBul: panelBul, ekoSemaUyari: ekoSemaUyari, EKO_SEMA_BEKLENEN: EKO_SEMA_BEKLENEN, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc, dosyaBagla: dosyaBagla, dosyaAc: dosyaAc, kosuSonu: kosuSonu, maddeHtml: maddeHtml, hatAdi: hatAdi };
+if (typeof module !== "undefined") module.exports = { islerPanel: islerPanel, depolarPanel: depolarPanel, bilgiPanel: bilgiPanel, araclarPanel: araclarPanel, modellerPanel: modellerPanel, ayarlarPanel: ayarlarPanel, grafikPanel: grafikPanel, grafikOgeler: grafikOgeler, grafikBaglar: grafikBaglar, grafikSec: grafikSec, grafikAg: grafikAg, grafikUygula: grafikUygula, grafKutuphaneYukle: grafKutuphaneYukle, genelPanel: genelPanel, projelerPanel: projelerPanel, projeSecYap: projeSecYap, vsBag: vsBag, makinelerPanel: makinelerPanel, uzakDugme: uzakDugme, gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, SEKMELER: SEKMELER, panelSekme: panelSekme, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelKayit: panelKayit, panelBul: panelBul, ekoSemaUyari: ekoSemaUyari, EKO_SEMA_BEKLENEN: EKO_SEMA_BEKLENEN, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, operasyonHtml: operasyonHtml, opModelYap: opModelYap, opFiltreYap: opFiltreYap, opMakine: opMakine, opAjan: opAjan, opTest: opTest, opGunluk: opGunluk, opKuyruk: opKuyruk, opMakineDugmeleri: opMakineDugmeleri, opGenelDugmeleri: opGenelDugmeleri, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc, dosyaBagla: dosyaBagla, dosyaAc: dosyaAc, kosuSonu: kosuSonu, maddeHtml: maddeHtml, hatAdi: hatAdi };
 if (typeof window !== "undefined") {
   // Sayfa betikleri bu adları window üzerinden çağırır; w: tipli olmayan window (yeni genel ad açılmaz).
   (function (w) {
     w.araSonucHtml = araSonucHtml;
     w.canliBantHtml = canliBantHtml;
+    w.operasyonHtml = operasyonHtml;
+    w.opModelYap = opModelYap;
+    w.opFiltreYap = opFiltreYap;
+    w.opOnce = opOnce;
     w.sureYaz = sure;
     w.metroAgacHtml = metroAgacHtml;
     w.maddeAciklamaHtml = maddeAciklamaHtml;

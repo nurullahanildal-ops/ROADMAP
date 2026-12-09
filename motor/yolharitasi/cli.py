@@ -441,6 +441,16 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--kip", choices=("gece", "kos"), default="gece", help="baslat: uzak koşunun kipi (varsayılan gece)")
     k.add_argument("--kur", action="store_true", help="dinle: Windows görevi yh-ekip-dinle (dakikada bir)")
     k.add_argument("--onay", action="store_true", help="dinle --kur: kişi onayı; yoksa yalnız gösterir")
+    k = alt.add_parser(
+        "operasyon",
+        help="canlı operasyon (kokpit Canlı koşu paneli): iki makinenin koşu / ajan / test / vekil durumu (ağa çıkmaz) · "
+        "kontrol baslat|dur|duraklat|devam --kapsam hepsi|MAKINE (var olan işlemler; aynı anda tek kontrol)",
+    )
+    k.add_argument("eylem", nargs="?", default="durum", choices=("durum", "kontrol"))
+    k.add_argument("kontrol", nargs="?", default="", help="kontrol: baslat | dur | duraklat | devam")
+    k.add_argument("--kapsam", default="", help="kontrol: hepsi | makine adı (yoksa bu makine)")
+    k.add_argument("--gordugu", default="", help="kontrol: kişinin gördüğü durum; değiştiyse işlem yapılmaz")
+    k.add_argument("--json", action="store_true")
     k = alt.add_parser("ara", help="canlı madde ara kaydı: yapılan (+ sıradaki adım); madde bitince silinir (MOT-KOS-52a)")
     k.add_argument("id")
     k.add_argument("yapilan")
@@ -1007,6 +1017,27 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 raise YhHata("yh ekip devral <id>")
             sh = ekip.devral(ayar.kok, a.id, a.dal, zorla=a.zorla)
             print(f"devralındı: {sh.id.upper()} · makine {sh.makine} · dal {sh.dal}")
+    elif a.komut == "operasyon":
+        import json as _json
+
+        from . import ekip as _ekip
+        from . import operasyon
+
+        if a.eylem == "kontrol":
+            op_r = operasyon.kontrol(ayar, a.kontrol, a.kapsam or _ekip.makine_adi(ayar.kok), a.gordugu)
+            print(_json.dumps(op_r, ensure_ascii=False) if a.json else op_r["metin"])
+            return 0 if op_r["ok"] else 1
+        op_m = operasyon.model(ayar)
+        if a.json:
+            print(_json.dumps(op_m, ensure_ascii=False))
+        else:
+            op_g = op_m["genel"]
+            print(f"koşu {op_g['durum']} · {op_g['cevrimici']}/{op_g['makine']} bilgisayar çevrimiçi · {op_g['ajan']} ajan · "
+                  f"{op_g['is']} iş · {op_g['test']} test · {op_g['sirada']} sırada")
+            for op_mk in op_m["makineler"]:
+                yas = "" if op_mk.get("bu") else f" · nabız {op_mk.get('yas_sn')} sn önce"
+                print(f"- {op_mk['makine']}: {op_mk['durum']}{yas} · " + (", ".join(
+                    f"{x.get('kod')} ({x.get('dal') or '?'})" for x in op_mk.get("ajanlar") or []) or "ajan yok"))
     elif a.komut == "ara":
         from . import ara
 

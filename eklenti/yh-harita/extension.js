@@ -9,6 +9,7 @@ const { kacis } = require("./src/ortak/kacis");
 const { cevapKomutu, durKomutu, yenileUretKomutu, otoYenileci, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, vekilKomutu, kisiVekil, isteKomutu, IKINCI_KOD, ikinciKomutu, ikinciKarar, planKomutu, planYolu, uzakKomutu, kosBaslatKomutu, eylemKomutu, hesapEtiketi, hesapListe, hesapKomutu, bugunTarih } = require("./src/komut");
 const { SURUM_ILK, SURUM_ARALIK, SURUM_ADI, surumKomutu, guncelleKomutu, surumOzet, otoGuncelleKarar, surumMetni, kenarSurum } = require("./src/surum");
 const { projeKomutu, motorVar, projeOzet, projeIslemi, projeDugmeleri, kenarProjeler, motorBolumu, MOTOR_DINLE } = require("./src/proje");
+const { operasyonKomutu, opKontrolKomutu, opOnay, sonJson, opYenileyici } = require("./src/operasyon");
 
 const DURUM = ["yol-haritasi", "_durum"];
 
@@ -1086,9 +1087,46 @@ function activate(context, vscode, calistir) {
     panelTazele = () => { if (panel === buPanel) htmlKur(); };
     // Canlı bant düğmesinin sonucu (Durdur, Duraklat, Devam, Başlat, Yenile, Vekil): panelde düğmenin yanında yazılır
     const bantSonuc = (ad, ok, metin) => { if (panel) panel.webview.postMessage({ bantsonuc: { ad, ok: !!ok, metin: String(metin || "") } }); };
+    // Canlı operasyon (iki bilgisayar): `yh operasyon --json` modeli. Ağa çıkmaz; eş verisi nabız önbelleğinden.
+    // Çekim hatasında panel son başarılı veriyi "eski" diye gösterir, sahte durum çizmez.
+    let opSonBasarili = 0;
+    const opYen = opYenileyici((bitti) => {
+      calistir(k, operasyonKomutu(k), (err, out, errout) => {
+        const model = err ? null : sonJson(out);
+        if (model && model.genel) opSonBasarili = Date.now();
+        if (panel) panel.webview.postMessage(model && model.genel ? { opmodel: model } : { ophata: { metin: komutHatasi(err, out, errout), son: opSonBasarili } });
+        bitti(model);
+      }, undefined, { sure: 45000 });
+    }, { gorunur: () => !!(panel && panel.visible !== false) });
+    let opKontrolSuruyor = false; // aynı anda tek kontrol: çift tık / ikinci düğme yeni komut açmaz
+    const opSonuc = (ok, metin, ek) => { if (panel) panel.webview.postMessage({ opsonuc: Object.assign({ ok: !!ok, metin: String(metin || "") }, ek || {}) }); };
     if (panel.webview.onDidReceiveMessage) panel.webview.onDidReceiveMessage((m) => {
+      if (m && m.opyenile) { opYen.tetikle(true); return; } // Canlı operasyon: Yenile / ilk açılış
+      if (m && m.opkontrol) { // Canlı operasyon kontrolü: doğrula, gerekiyorsa onay al, `yh operasyon kontrol`
+        const c = m.opkontrol;
+        const ok = opKontrolKomutu(k, c);
+        if (!ok) { opSonuc(false, "Geçersiz kontrol"); return; }
+        if (opKontrolSuruyor) { opSonuc(false, "Önceki kontrol sürüyor; bitince yeniden dene", { yinelenen: true }); return; }
+        opKontrolSuruyor = true;
+        const yap = () => calistir(k, ok, (err, out, errout) => {
+          opKontrolSuruyor = false;
+          const r = sonJson(out);
+          const metin = r ? String(r.metin || "") : komutHatasi(err, out, errout);
+          if (!r || !r.ok) vscode.window.showWarningMessage("yh: kontrol yapılmadı: " + metin.slice(0, 200));
+          opSonuc(!!(r && r.ok), metin, { eski: !!(r && r.eski), sonuclar: (r && r.sonuclar) || [] });
+          opYen.tetikle(true); canliHafif();
+        }, undefined, { sure: UZUN_SURE });
+        const onay = opOnay(c);
+        if (!onay) { yap(); return; }
+        Promise.resolve(vscode.window.showWarningMessage(onay.metin, { modal: true, detail: onay.ayrinti }, onay.dugme)).then((sec) => {
+          if (sec === onay.dugme) yap();
+          else { opKontrolSuruyor = false; opSonuc(false, "Vazgeçildi; hiçbir şey yapılmadı.", { vazgecildi: true }); }
+        }, () => { opKontrolSuruyor = false; opSonuc(false, "Onay penceresi açılamadı."); });
+        return;
+      }
       if (m && m.hazir) { // sayfa betiği yüklendi: ilk ileti kaybolmasın, kenardan bekleyen tık gitsin
         gonder();
+        opYen.tetikle(true);
         if (bekleyenGoster && panel) { panel.webview.postMessage({ goster: bekleyenGoster }); bekleyenGoster = ""; }
         return;
       }
@@ -1216,7 +1254,7 @@ function activate(context, vscode, calistir) {
       }
       if (m && m.yenile) { // aynı üretim sırası: otomatik yenileme sürerken basılırsa ikinci üretim ona eklenir
         // Beklemeden: diskteki son hâl hemen çizilir; `yh uret` (~10 sn) bitince yenisi gelir, sonuç bantta yazılır
-        gonder(); canliHafif();
+        gonder(); canliHafif(); opYen.tetikle(true);
         elleUret(() => { gonder(); canliHafif(); bantSonuc("yenile", !uretHata, uretHata ? "Harita yenilenemedi: " + uretHata : "Harita yenilendi"); });
         return;
       }
@@ -1312,14 +1350,16 @@ function activate(context, vscode, calistir) {
     });
     // kos_canli.json her ajan adımında değişir: tüm veri değil yalnız canlı bant gider (yazılan cevap silinmesin)
     const canliHafif = () => { if (panel) panel.webview.postMessage({ canli: canliKod(k, Date.now() / 1000), canlidurum: canliDurum(k, Date.now() / 1000) }); };
-    const izleyiciler = ["harita.json", "kos_canli.json", "CANLI.md"].map((ad) => {
+    // kos_canli.json her adımda değişir: canlı bant hemen, operasyon modeli en çok 4 sn'de bir (opYenileyici sınırlar)
+    const canliVeOp = () => { canliHafif(); opYen.tetikle(); };
+    const izleyiciler = ["harita.json", "kos_canli.json", "CANLI.md", "ekip_esler.json", "kos_dur_istegi", "duraklat/*.json"].map((ad) => {
       const w = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(k, DURUM.join("/") + "/" + ad));
-      const f = ad === "CANLI.md" ? canliGonder : ad === "kos_canli.json" ? canliHafif : gonder;
+      const f = ad === "CANLI.md" ? canliGonder : ad === "kos_canli.json" ? canliVeOp : ad === "harita.json" ? gonder : () => opYen.tetikle();
       w.onDidChange(f); w.onDidCreate(f); w.onDidDelete(f);
       return w;
     });
-    panel.onDidDispose(() => { izleyiciler.forEach((w) => w.dispose()); panel = null; sonbak = null; });
-    if (panel.onDidChangeViewState) panel.onDidChangeViewState((e) => { if (e && e.webviewPanel && e.webviewPanel.visible) bayatsa(); });
+    panel.onDidDispose(() => { izleyiciler.forEach((w) => w.dispose()); opYen.kapat(); panel = null; sonbak = null; });
+    if (panel.onDidChangeViewState) panel.onDidChangeViewState((e) => { if (e && e.webviewPanel && e.webviewPanel.visible) { bayatsa(); opYen.tetikle(); } });
     gonder();
     bayatsa(); // açılışta disktekini hemen çizer, 30 sn'den eskiyse yeniden üretir
   };
