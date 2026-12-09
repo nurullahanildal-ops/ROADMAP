@@ -3,19 +3,19 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%95 bitti** (1190 / 1250) · FAZ %89 · bitiş ~3 gün
+**%95 bitti** (1191 / 1250) · FAZ %89 · bitiş ~3 gün
 
-**Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · FAZ 3 Ortak sözleşmeler ve çekirdek %89 · FAZ 6 C diski ve fiziksel düzen %55 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 7 Profesyonel kokpit %85 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6-C Eski kaynak temizliği %0 · FAZ 8 VAREZ tam entegrasyon %0 · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %0 · ~~v1.0 Açık sürüm~~
+**Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · FAZ 3 Ortak sözleşmeler ve çekirdek %89 · FAZ 6 C diski ve fiziksel düzen %60 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 7 Profesyonel kokpit %85 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6-C Eski kaynak temizliği %0 · FAZ 8 VAREZ tam entegrasyon %0 · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %0 · ~~v1.0 Açık sürüm~~
 
-▶ **Şimdi:** [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-11|EKO-DSK-11 Geçiş planı komuta bağlansın (yh proje gec --kuru)]] · Ekosistem › FAZ 6 C diski ve fiziksel düzen (2. parça) › 11
-**Sıradaki:** 2. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-10b|EKO-CKR-10b]] · 3. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-11b|EKO-CKR-11b]] · 4. [[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-20|EKO-CKR-20]]
+▶ **Şimdi:** [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-10b|EKO-CKR-10b Sınıflama ölçütü]] · Ekosistem › FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça) › 10 › 10b
+**Sıradaki:** 2. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-11b|EKO-CKR-11b]] · 3. [[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-20|EKO-CKR-20]] · 4. [[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-21|EKO-CKR-21]]
 **Açık sorunlar (1):** [[S-0170 yh kos 2 deneme kapanmadı|S-0170]]
-**Bitiş:** en iyi ~2 gün · olası ~3 gün · kötü ~4 gün · güven orta (99 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~2 gün · olası ~3 gün · kötü ~4 gün · güven orta (100 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Ekosistem %73"]
+  P --> K0["Ekosistem %74"]
   P --> K1["Motor %100"]
   P --> K2["Eklenti %100"]
   P --> K3["Yayın · son evre %100"]
@@ -77,17 +77,17 @@ flowchart TD
 - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör|FAZ 3 Ortak sözleşmeler ve çekirdek]]~~
 - -- **[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör|FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça)]]**
   - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-9|9 Sorgu düzeltmesi: Ayarlar görünümündeki 'Koşunun aldığı dallar' satırı yalnız global `[kos] yalniz]]~~
-  - -- [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-10|10 Proje hiyerarşisi]] · sıra 2
+  - -- [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-10|10 Proje hiyerarşisi]] · sıra 1
     - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-10a|10a Şema bicim 2]]~~
-    - [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-10b|10b Sınıflama ölçütü]] · sıra 2
-  - -- [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-11|11 Şirket haritası]] · sıra 3
+    - ▶ **[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-10b|10b Sınıflama ölçütü]]** · sıra 1
+  - -- [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-11|11 Şirket haritası]] · sıra 2
     - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-11a|11a Şirket haritası iskeleti]]~~
-    - [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-11b|11b İlerleme toplama]] · sıra 3
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-11b|11b İlerleme toplama]] · sıra 2
   - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-12|12 Motor kaydı]]~~
 - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek 3 — harita kökü kod kökünden ayrılır|FAZ 3 Ortak sözleşmeler ve çekirdek (3. parça)]]~~
 - **[[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör|FAZ 3 Ortak sözleşmeler ve çekirdek (4. parça)]]**
-  - [[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-20|20 Ayarlar sızıntı testi boşa geçiyor]] · sıra 4
-  - [[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-21|21 Kuyruk görünümü makine tablosunda dal yazılmamışsa genel kapsamı yok sayıyor]] · sıra 5
+  - [[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-20|20 Ayarlar sızıntı testi boşa geçiyor]] · sıra 3
+  - [[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-21|21 Kuyruk görünümü makine tablosunda dal yazılmamışsa genel kapsamı yok sayıyor]] · sıra 4
 - **[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri|FAZ 4 Ortak beyin ve beceriler]]**
   - [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1|1 Beyin modeli]] · sıra —
     - [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1a|1a Genel beyin]] · sıra —
@@ -142,10 +142,7 @@ flowchart TD
     - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-6b|6b Proje sınıflaması]] · sıra —
   - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-7|7 Silme güvencesi]]~~
   - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-10|10 Çözüm: Skill önerisi: «eko-dsk» iş türü tekrarlıyor]]~~
-- -- **[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir|FAZ 6 C diski ve fiziksel düzen (2. parça)]]**
-  - ~~[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-8|8 Claude kalıntıları]]~~
-  - ~~[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-9|9 Yeni proje yeri]]~~
-  - ▶ **[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-11|11 Geçiş planı komuta bağlansın (yh proje gec --kuru)]]** · sıra 1
+- ~~[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir|FAZ 6 C diski ve fiziksel düzen (2. parça)]]~~
 - ~~[[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren|FAZ 7 Profesyonel kokpit]]~~
 - -- **[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren|FAZ 7 Profesyonel kokpit (2. parça)]]**
   - ~~[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-10|10 Bilgisayarlar paneline bu makinenin ölçümü ve Git ileri / geri sayısı]]~~
@@ -153,15 +150,15 @@ flowchart TD
   - ~~[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-13|13 Dosya Merkezi: uzak dosya makine etiketiyle]]~~
   - ~~[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-14|14 Yeni altı sekme panel yerleşiminde sekme olarak gruplansın, yükseklik yetsin]]~~
   - ~~[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-15|15 Çıktı kartında katalog yolunu proje ayarına yaz]]~~
-  - -- [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-17|17 Canlı koşu panelinde ajanların son terminal çıktısı (gizli değerler maskeli)]] · sıra 8
+  - -- [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-17|17 Canlı koşu panelinde ajanların son terminal çıktısı (gizli değerler maskeli)]] · sıra 7
     - ~~[[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-17a|17a Gizli değer maskesi ve ajan özetinde son N satır (motor)]]~~
-    - ★ [[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-17b|17b Ajan araç sonucunun metnini son N satır halkası olarak kayda yaz]] · sıra 8
-    - ★ [[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-17c|17c Canlı koşu panelinde ajanın son terminal çıktısı kutusu]] · sıra 9
+    - ★ [[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-17b|17b Ajan araç sonucunun metnini son N satır halkası olarak kayda yaz]] · sıra 7
+    - ★ [[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-17c|17c Canlı koşu panelinde ajanın son terminal çıktısı kutusu]] · sıra 8
   - ~~[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-18|18 Her iş için başlangıç SHA ve bitiş SHA takibi]]~~
-  - [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-19|19 Yeni Git dalı açılma olaylarının kaydı ve panelde gösterimi]] · sıra 6
+  - [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-19|19 Yeni Git dalı açılma olaylarının kaydı ve panelde gösterimi]] · sıra 5
 - -- **[[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren|FAZ 7 Profesyonel kokpit (3. parça)]]**
   - ~~[[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-20|20 Laptop nabız aralığını ölçüme dayalı iyileştir]]~~
-  - ★ [[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-21|21 Ajanın son terminal çıktısını yuva kaydına yaz (panel okumaya hazır)]] · sıra 7
+  - ★ [[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-21|21 Ajanın son terminal çıktısını yuva kaydına yaz (panel okumaya hazır)]] · sıra 6
 - **[[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme|FAZ 8 VAREZ tam entegrasyon]]**
   - [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-1|1 VAREZ haritasına devret]] · sıra —
     - [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-1a|1a Motor fikirleri]] · sıra —

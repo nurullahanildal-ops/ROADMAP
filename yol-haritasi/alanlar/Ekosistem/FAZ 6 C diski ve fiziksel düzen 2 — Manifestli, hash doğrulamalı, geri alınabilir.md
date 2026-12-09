@@ -44,9 +44,11 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 22/22 tests.test_proje (5 yeni KokOnerTesti); ruff temiz; mypy temiz; dosya: motor/yolharitasi/proje.py, tests/test_proje.py
-- [ ] **11** Geçiş planı komuta bağlansın (yh proje gec --kuru) [id:: eko-dsk-11] ^eko-dsk-11
+- [x] **11** Geçiş planı komuta bağlansın (yh proje gec --kuru) [id:: eko-dsk-11] ^eko-dsk-11
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/cli.py,tests/test_proje_gecis.py
   - sade:: Eski düzenli projenin geçiş planı tek komutla ekrana basılır, hiçbir şey yazılmaz
   - bulundu:: eko-dsk-5a
   - karar:: K-0750
+  - oncelik:: P3
+  - kanit:: test 41/41 tests.test_proje_gecis tests.test_proje tests.test_cli_esleme; secili liste 1426 testte 6 hata yalniz tests/test_kur.py (git clone safe.directory ortam hatasi), 6 atlanan; ruff/mypy temiz; dosya: motor/yolharitasi/cli.py, tests/test_proje_gecis.py

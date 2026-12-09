@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
+import json
 import shutil
 import unittest
 from pathlib import Path
@@ -10,7 +13,7 @@ from unittest import mock
 from tests import ornek
 from tests.ornek import KasaTesti
 from yolharitasi import ayar as ayar_modulu
-from yolharitasi import proje
+from yolharitasi import cli, proje
 from yolharitasi.ayar import yukle
 from yolharitasi.harita import Harita
 from yolharitasi.hata import YhHata
@@ -34,6 +37,12 @@ class GecisPlaniTesti(KasaTesti):
         yama.start()
         self.addCleanup(yama.stop)
 
+    def _komut(self, *arg: str) -> tuple[int, str, str]:
+        cikti, hata = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(cikti), contextlib.redirect_stderr(hata):
+            kod = cli.main(["--kok", str(self.kok), *arg])
+        return kod, cikti.getvalue(), hata.getvalue()
+
     def _ayara_ekle(self, metin: str) -> None:
         t = self.eski / ".yolharitasi.toml"
         t.write_text(t.read_text(encoding="utf-8") + "\n" + metin, encoding="utf-8", newline="\n")
@@ -51,6 +60,25 @@ class GecisPlaniTesti(KasaTesti):
             sorted(f"yol-haritasi/{y}" for y in _agac(self.eski / "yol-haritasi")),
         )
         self.assertIn("kuru, hiçbir şey yazılmadı", proje.gecis_plani_metni(p))
+
+    def test_komut_plani_basar_ve_yazmaz(self) -> None:
+        once = _agac(self._gecici)
+        kod, cikti, _ = self._komut("proje", "gec", "Eski", "--kuru")
+        self.assertEqual((kod, _agac(self._gecici)), (0, once))
+        self.assertIn("kuru, hiçbir şey yazılmadı", cikti)
+        kod, cikti, _ = self._komut("proje", "gec", "Eski", "--kuru", "--json")
+        self.assertEqual((kod, json.loads(cikti)["ad"]), (0, "Eski"))
+
+    def test_komut_kurusuz_reddedilir_engelde_bir_doner(self) -> None:
+        once = _agac(self._gecici)
+        kod, _, hata = self._komut("proje", "gec", "Eski")
+        self.assertNotEqual(kod, 0)
+        self.assertIn("--kuru", hata)
+        self.assertEqual(_agac(self._gecici), once)
+        with mock.patch.object(ayar_modulu, "DEPO_KOKU", self._gecici / "baska"):
+            kod, cikti, _ = self._komut("proje", "gec", "Eski", "--kuru")
+        self.assertEqual(kod, 1)
+        self.assertIn("ENGEL:", cikti)
 
     def test_plan_uygulaninca_ayni_harita_okunur(self) -> None:
         once = len(Harita.yukle(yukle(self.eski)).maddeler)

@@ -97,7 +97,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 778/778 (bağlı testler + tests/test_proje_gecis.py 5/5 + tests/test_proje.py) · ruff ve mypy temiz · dosya: motor/yolharitasi/proje.py, tests/test_proje_gecis.py · plan kuru, gerçek taşıma yok; komuta bağlama EKO-DSK-11
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [ ] **5b** Onaylı geçiş [id:: eko-dsk-5b] [dependsOn:: eko-dsk-5a] ^eko-dsk-5b
     - kisi:: onay
     - kaynak:: [[F-0083 Eski düzenli projelerin haritası ROADMAP'e taşınır]]
