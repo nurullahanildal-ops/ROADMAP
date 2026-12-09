@@ -193,18 +193,18 @@ def _proje_dosyasi(ayar: Ayar, g: str) -> bool:
 
 def _izlenen(ayar: Ayar) -> list[str] | None:
     """git'in izlediği dosyalar; git deposu değilse None."""
-    if (_git(ayar.kok, "rev-parse", "--is-inside-work-tree") or "").strip() != "true":
+    if (_git(ayar.kod_kok, "rev-parse", "--is-inside-work-tree") or "").strip() != "true":
         return None
-    return [s for s in (_git(ayar.kok, "ls-files") or "").splitlines() if s]
+    return [s for s in (_git(ayar.kod_kok, "ls-files") or "").splitlines() if s]
 
 
 def _mevcut(ayar: Ayar) -> list[str]:
-    kok = ayar.kok
+    kok = ayar.kod_kok
     return sorted(p.relative_to(kok).as_posix() for p in _dosyalar(kok))
 
 
 def _oku(ayar: Ayar, g: str) -> str:
-    p = ayar.kok / g
+    p = ayar.kod_kok / g
     try:
         if p.stat().st_size > DOSYA_SINIR:
             return ""
@@ -307,7 +307,7 @@ def denetle(ayar: Ayar) -> Denetim:
     from .kesif import kod_dosyalari, kod_haritasi
     from .yarim import koddan_kararlar
 
-    kok = ayar.kok
+    kok = ayar.kod_kok
     izlenen = _izlenen(ayar)
     mevcut = [g for g in _mevcut(ayar) if _proje_dosyasi(ayar, g)]
     tum = sorted(set(mevcut) | {g for g in (izlenen or []) if _proje_dosyasi(ayar, g)})

@@ -47,7 +47,7 @@ def _yazi(ayar: Ayar) -> str:
     parca = []
     for ad in YAZI_DOSYALARI:
         with contextlib.suppress(OSError):
-            parca.append((ayar.kok / ad).read_text(encoding="utf-8"))
+            parca.append((ayar.kod_kok / ad).read_text(encoding="utf-8"))
     return "\n".join(parca).lower()
 
 
@@ -72,17 +72,17 @@ def _karar(k: Kalem, profil: Profil, n: int | None, yazi: str, onayli: set[tuple
 
 
 def _altyapi(ayar: Ayar) -> set[str]:
-    pj = _json(ayar.kok / "package.json")
+    pj = _json(ayar.kod_kok / "package.json")
     bagimlilik = {**pj.get("dependencies", {}), **pj.get("devDependencies", {})} if pj else {}
     return {a for a in WEB_ALTYAPI if a in bagimlilik}
 
 
 def _projedeki(ayar: Ayar) -> list[tuple[str, str]]:
     """(tür, ad) çiftleri: proje ayarındaki açık eklentiler, `.mcp.json` sunucuları (kapatılmamış)."""
-    ayarlar = _json(ayar_yolu(ayar.kok))
+    ayarlar = _json(ayar_yolu(ayar.kod_kok))
     sonuc = [("eklenti", ad) for ad, acik in (ayarlar.get("enabledPlugins") or {}).items() if acik is True]
     kapali = set(ayarlar.get("disabledMcpjsonServers") or [])
-    sonuc += [("mcp", ad) for ad in (_json(ayar.kok / ".mcp.json").get("mcpServers") or {}) if ad not in kapali]
+    sonuc += [("mcp", ad) for ad in (_json(ayar.kod_kok / ".mcp.json").get("mcpServers") or {}) if ad not in kapali]
     return sonuc
 
 
@@ -116,8 +116,8 @@ def tara(ayar: Ayar, ev: Path | None = None, dizinler: list[Path] | None = None)
     """
     from .olcum import kayit_dizinleri
 
-    profil = profil_cikar(ayar.kok)
-    kalemler = envanter(ayar.kok, ev)
+    profil = profil_cikar(ayar.kod_kok)
+    kalemler = envanter(ayar.kod_kok, ev)
     sayim = kullanim(kalemler, kayit_dizinleri(ayar) if dizinler is None else dizinler)
     yazi = _yazi(ayar)
     onayli = _onayli(ayar)
@@ -209,7 +209,7 @@ def cevapla(ayar: Ayar, hedef: str, cevap: str) -> str:
     except (ValueError, TypeError) as e:
         raise YhHata("araç önerisi okunamadı (onay kaydı bozuk)") from e
     secim = au.secim_coz(cevap, len(adaylar))
-    sonuc = au.ozet(au.uygula(ayar.kok, adaylar, secim)) if secim else "araç denetimi: hiçbiri kapatılmadı"
+    sonuc = au.ozet(au.uygula(ayar.kod_kok, adaylar, secim)) if secim else "araç denetimi: hiçbiri kapatılmadı"
     onaylanan = [a for i, a in enumerate(adaylar) if i not in secim and ADAY_NOTU in a.neden]
     for a in onaylanan:
         olay.yaz(ayar.durum_dizini, ONAY_OLAYI, tur=a.tur, ad=a.ad, kanit=f"onay turu cevabı: {cevap.strip()}")
