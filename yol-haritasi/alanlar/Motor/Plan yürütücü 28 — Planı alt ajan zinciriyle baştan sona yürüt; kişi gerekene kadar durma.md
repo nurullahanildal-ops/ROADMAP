@@ -75,12 +75,13 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: test 36/36 (8 dosya), ruff+mypy temiz; olcum.py: profil_kaydi/yaz/oku/ozeti/metni/en_iyi_isci, ram_gb; tests/test_olcum.py ProfilTest 3 test
-  - [ ] **139b** Sınama politikası [id:: mot-kos-139b] [dependsOn:: mot-kos-139a] ^mot-kos-139b
+  - [x] **139b** Sınama politikası [id:: mot-kos-139b] [dependsOn:: mot-kos-139a] ^mot-kos-139b
     - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
     - sade:: makine başına sınama seçimi (önce, boşta, hayır) ve yük eşiği koordinatöre girer
     - dosyalar:: motor/yolharitasi/sinama.py, tests/test_sinama.py
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: test_sinama 5/5 geçti; ruff ve mypy temiz; dosya: motor/yolharitasi/sinama.py, tests/test_sinama.py
   - [ ] **139c** test_kos bölme [id:: mot-kos-139c] [dependsOn:: mot-kos-139b] ^mot-kos-139c
     - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
     - sade:: en uzun test dosyası (345 sn) test kimliği düzeyinde parçalanır

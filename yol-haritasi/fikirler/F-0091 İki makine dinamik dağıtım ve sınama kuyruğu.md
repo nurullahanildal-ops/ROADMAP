@@ -8,7 +8,7 @@ merdiven: 3
 boyut: XL
 dogrulandi: hayir
 maddeler: mot-kos-137, mot-kos-137a, mot-kos-137b, mot-kos-137c, mot-kos-137d, mot-kos-138, mot-kos-138a, mot-kos-138b, mot-kos-139, mot-kos-139a, mot-kos-139b, mot-kos-139c, mot-kos-139d, mot-kos-139e
-ilerleme: 1/14
+ilerleme: 2/14
 ---
 # F-0091 İki makine dinamik dağıtım ve sınama kuyruğu
 
