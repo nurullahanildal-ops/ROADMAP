@@ -1636,6 +1636,10 @@ aşarsa `yh kos kaydet` sonuna UYARI satırı yazar ve olaya `tavan` alanını k
   bağlı test yoksa tam takım; sıfır test geçti sayılmaz, `oto_al`
   yalnız koşup geçen dalı birleştirir); `birlestir`: `merge --no-ff`, `yh uret`,
   üretilen notlar commit'lenir.
+- **Elle commit kapısı (S-0165):** ana makine ana dalı itmeden önce (`ana_it`, `oto_al`) bekleyen commit'lere bakar;
+  `yh gece:` / `yh kos` / `yh ekip` önekli olmayan ve harita dışı dosya değiştiren varsa HEAD geçici iş ağacında
+  sınanır (kip `[ekip] sina`, bağlı test yoksa tam takım). Kırıksa itilmez; aynı uç en çok iki kez sınanır, onarım
+  commit'i yeniden sınatır.
 - **Kendiliğinden eşitleme (`[ekip] oto_esitle`, kişi isteği 2026-12-06):** `yh ekip dinle` her turda, bu makinede
   koşu yoksa: ana dal `origin/<ana>`'nın gerisindeyse `--ff-only` ileri sarılır; üye, birleşmiş `yh/<makine>/*` dalında
   boştaysa ana dala döner; ana makine `oto_al`'ı koşu beklemeden de çalıştırır, 10 dakika dokunulmamış harita notlarını

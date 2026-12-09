@@ -63,15 +63,23 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: dosya: motor/yolharitasi/olcum.py, tests/test_olcum.py; test 5/5 (test_olcum), ruff temiz, mypy temiz; kanca ölçümü artık 'araç çıktısı düzeyi, oturum toplamı değil' notunu taşır
-- [ ] **40** Önlem: Skill talimatı paket sözleşmesini tekrarlamamalı, çelişmemeli [id:: eko-ksf-40] ^eko-ksf-40
+- [x] **40** Önlem: Skill talimatı paket sözleşmesini tekrarlamamalı, çelişmemeli [id:: eko-ksf-40] ^eko-ksf-40
   - oncelik:: P1
   - ders:: Skill talimatı paket sözleşmesini tekrarlamamalı, çelişmemel
   - kaynak:: ders Skill talimatı paket sözleşmesini tekrarlamamalı, çelişmemel
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
-- [ ] **41** Önlem: Boş test seçimi geçti sayılmaz [id:: eko-ksf-41] ^eko-ksf-41
+  - kanit:: test 5/5 · dosya: tests/test_skill_sozlesme_eko40.py · ruff ve mypy temiz
+- [x] **41** Önlem: Boş test seçimi geçti sayılmaz [id:: eko-ksf-41] ^eko-ksf-41
   - oncelik:: P1
   - ders:: Boş test seçimi geçti sayılmaz
   - kaynak:: ders Boş test seçimi geçti sayılmaz
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: dosya: tests/test_ekip_al.py · test 32/32 (tests.test_ekip_al + tests.test_altsurec_kodlama); 0 testli elle commit itilmez testi eklendi, ruff ve mypy temiz
+- [ ] **42** Önlem: Etkilenen test seçimi depo çapı bekçi testlerini atlar [id:: eko-ksf-42] ^eko-ksf-42
+  - oncelik:: P1
+  - ders:: Etkilenen test seçimi depo çapı bekçi testlerini atlar
+  - kaynak:: ders Etkilenen test seçimi depo çapı bekçi testlerini atlar
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium

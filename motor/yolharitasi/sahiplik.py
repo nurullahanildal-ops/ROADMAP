@@ -239,7 +239,7 @@ def _uzak_engel(
         x = maddeler.get(s.id)
         if s.id == m.id.lower():
             neden = f"{m.kod} başka makinede sahipli"
-        elif cakisma_onayli or x is None:
+        elif cakisma_onayli or x is None or not x.yaprak:  # bölünmüş üst madde alan / zincir tutmaz (yerel kural gibi)
             continue
         elif zm != m.id.lower() and zincir(x) == zm:
             neden = f"{m.kod} başlatılamaz: {x.kod} ile aynı sıra zinciri ({zm.upper()}), zincir başka makinede"
