@@ -52,6 +52,54 @@ class DevirTesti(KasaTesti):
         k3 = devir.kart(self.ayar, baglam=20, model="sonnet", calisma=self.kok.parent)
         self.assertEqual(satir(k3, "Yaz"), f"/yh {self.kok.resolve().name}:UI-AJN-1b", "başka dizinde 'devam' yerine tam komut")
 
+    def test_biten_yarim_hat_adimlari(self) -> None:
+        """MOT-BEY-20: madde kapanmadan zincire yazılan yarım hat adımları Biten satırında sayılır."""
+        import time
+
+        from yolharitasi import zincir
+
+        devir.kart(self.ayar, baglam=20, model="sonnet")
+        sonra = int(time.time()) + 5
+        v = {
+            "adimlar": {
+                "MOT-BAS-2a": {"zaman": sonra, "bayat": False},
+                "MOT-BAS-2b": {"zaman": sonra, "bayat": False},
+                "MOT-BAS-2d": {"zaman": sonra, "bayat": True},
+                "MOT-BAS-2c": {"zaman": sonra, "bayat": False, "onay": "bekliyor"},
+            }
+        }
+        zincir.yaz(self.ayar, v)
+        k = devir.kart(self.ayar, baglam=20, model="sonnet")
+        self.assertEqual(satir(k, "Biten"), "2 yarım hat adımı (keşif, amaç)", "bayat ve onay bekleyen sayılmaz")
+        islem.basla(self.ayar, "be-ses-2")
+        islem.bitti(self.ayar, "be-ses-2", "test 12/12")
+        zincir.yaz(self.ayar, {"adimlar": {"MOT-BAS-2a": {"zaman": int(time.time()) + 10, "bayat": False}}})
+        k = devir.kart(self.ayar, baglam=20, model="sonnet")
+        self.assertEqual(satir(k, "Biten"), "BE-SES-2 Node yolunu kapat · kanıt test 12/12 · +1 yarım hat adımı (keşif)")
+        zincir.yaz(self.ayar, {"adimlar": {"MOT-BAS-2a": {"zaman": 1, "bayat": False}}})
+        self.assertIn("yok", satir(devir.kart(self.ayar, baglam=20, model="sonnet"), "Biten"), "önceki oturumun adımı sayılmaz")
+
+    def test_onay_turu_bekleyen_sirada_onde(self) -> None:
+        """MOT-BEY-21: kişide bekleyen onay turu varken kart onu öne alır, Senden'in başına yazar."""
+        k = devir.kart(self.ayar, baglam=20, model="sonnet")
+        self.assertNotIn("onay turu", k)
+        kod = islem.ekle(
+            self.ayar,
+            "BE-SES",
+            "Yarım hat: onay turu",
+            alanlar={"hat": "yarim", "asama": onaytur.ASAMA, "bekleyen": "2", "boyut": "S"},
+        )
+        k = devir.kart(self.ayar, baglam=20, model="sonnet")
+        self.assertEqual(satir(k, "Sırada").split()[0], kod.upper(), "sıradaki zaten onay turuysa ek satır yok")
+        self.assertNotIn("önce kişi onayı", k)
+        tur = self.harita().madde(kod)
+        islem.ekle(self.ayar, "BE-SES", "Açık dal işi")
+        with mock.patch.object(onaytur, "bekleyen_tur", return_value=tur), mock.patch.object(devir, "imlec") as im:
+            im.return_value = self.harita().madde("be-ses-2")
+            k = devir.kart(self.ayar, baglam=20, model="sonnet", yaz=False)
+        self.assertIn(f"önce kişi onayı: {tur.kod} onay turu bekliyor", k)
+        self.assertTrue(satir(k, "Senden").startswith(f"onay turu bekliyor: {kod.upper()}"), satir(k, "Senden"))
+
     def test_yaz_tam_komut(self) -> None:
         """EKL-KUR-3e: YENİ kartta Yaz = /yh <ID>; kart proje kökü dışında okunuyorsa /yh <klasör>:<ID>."""
         suzgec.cevap(self.ayar, "ui-ajn-2a", "yalnız çalışan işte")
