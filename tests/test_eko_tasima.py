@@ -1,4 +1,4 @@
-"""EKO-DSK-1a / 1b: taşıma manifesti ve doğrulamalı kopya."""
+"""EKO-DSK-1a / 1b / 1c: taşıma manifesti, doğrulamalı kopya ve bağlantı kapısı."""
 
 from __future__ import annotations
 
@@ -19,6 +19,21 @@ from yolharitasi.hata import YhHata
 def _yaz(yol: Path, veri: bytes) -> None:
     yol.parent.mkdir(parents=True, exist_ok=True)
     yol.write_bytes(veri)
+
+
+def _bagla(bag: Path, asil: Path) -> None:
+    """Windows'ta yetki istemeyen junction, başka yerde symlink."""
+    if os.name == "nt":
+        subprocess.run(["cmd", "/c", "mklink", "/J", str(bag), str(asil)], capture_output=True, check=True)
+    else:
+        bag.symlink_to(asil, target_is_directory=True)
+
+
+def _coz(bag: Path) -> None:
+    if os.name == "nt":
+        os.rmdir(bag)
+    else:
+        bag.unlink()
 
 
 class _Gecici(unittest.TestCase):
@@ -94,11 +109,8 @@ class ManifestTestleri(_Gecici):
         disari = self.ust / "disari"
         _yaz(disari / "gizli.txt", b"x")
         bag = self.kaynak / "bag"
-        if os.name == "nt":
-            subprocess.run(["cmd", "/c", "mklink", "/J", str(bag), str(disari)], capture_output=True, check=True)
-            self.addCleanup(os.rmdir, bag)
-        else:
-            bag.symlink_to(disari, target_is_directory=True)
+        _bagla(bag, disari)
+        self.addCleanup(_coz, bag)
         m = tasima.cikar(self.kaynak, self.hedef)
         self.assertEqual(m.baglantilar, ("bag",))
         self.assertEqual(m.dosya_sayisi, 2)
@@ -201,6 +213,64 @@ class KopyaTestleri(_Gecici):
         with self.assertRaisesRegex(YhHata, "bağlantı"):
             tasima.kopyala(m, self.yedek)
         self.assertFalse(self.yedek.exists())
+
+
+class BaglantiKapisiTestleri(_Gecici):
+    def setUp(self) -> None:
+        super().setUp()
+        self.yedek = self.ust / "yedek" / "proje"
+        self.disari = self.ust / "disari"
+        _yaz(self.disari / "gizli.txt", b"x")
+
+    def _bag(self, bag: Path, asil: Path) -> None:
+        bag.parent.mkdir(parents=True, exist_ok=True)
+        _bagla(bag, asil)
+        self.addCleanup(_coz, bag)
+
+    def _durur(self, m: tasima.Manifest, bag: Path) -> tasima.BaglantiBulundu:
+        with self.assertRaises(tasima.BaglantiBulundu) as c:
+            tasima.kopyala(m, self.yedek)
+        self.assertEqual([y for y, _ in c.exception.baglantilar], [str(bag)])
+        self.assertEqual([p.name for p in self.disari.iterdir()], ["gizli.txt"])
+        return c.exception
+
+    def test_manifestteki_baglanti_durdurur_ve_sorar(self) -> None:
+        bag = self.kaynak / "alt" / "bag"
+        self._bag(bag, self.disari)
+        e = self._durur(tasima.cikar(self.kaynak, self.hedef), bag)
+        self.assertEqual(Path(e.baglantilar[0][1]), self.disari)
+        self.assertIn(str(bag), e.soru)
+        self.assertTrue(e.soru.endswith("?"))
+        self.assertFalse(self.yedek.exists())
+        self.assertFalse(self.hedef.exists())
+
+    def test_manifestten_sonra_eklenen_baglanti(self) -> None:
+        m = tasima.cikar(self.kaynak, self.hedef)
+        self._bag(self.kaynak / "bag", self.disari)
+        self._durur(m, self.kaynak / "bag")
+        self.assertFalse(self.yedek.exists())
+        self.assertFalse(self.hedef.exists())
+
+    def test_hedefin_ust_klasoru_baglanti(self) -> None:
+        m = tasima.cikar(self.kaynak, self.hedef)
+        self._bag(self.hedef.parent, self.disari)
+        self._durur(m, self.hedef.parent)
+        self.assertFalse(self.yedek.exists())
+
+    def test_yedek_baglanti(self) -> None:
+        m = tasima.cikar(self.kaynak, self.hedef)
+        bos = self.ust / "bos"
+        bos.mkdir()
+        self._bag(self.yedek, bos)
+        self._durur(m, self.yedek)
+        self.assertEqual(list(bos.iterdir()), [])
+        self.assertFalse(self.hedef.exists())
+
+    def test_kaynak_baglanti(self) -> None:
+        bag = self.ust / "kisayol"
+        self._bag(bag, self.kaynak)
+        with self.assertRaises(tasima.BaglantiBulundu):
+            tasima.cikar(bag, self.hedef)
 
 
 @unittest.skipIf(shutil.which("git") is None, "git yok")
