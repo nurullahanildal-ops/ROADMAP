@@ -713,6 +713,10 @@ def oto_al(
         liste = dallar(ayar)
     except YhHata as e:
         return [str(e)[:200]]
+    # 2026-12-10: laptop dalları üst üste yığılı. Alfabe sırasıyla her dal ayrı sınanınca (dal başına ~15 dk) alttaki kırık
+    # commit hepsini kırdı, düzeltmeyi taşıyan uç dal sıraya gelmedi, masaüstü saatlerce madde alamadı. En çok commit
+    # taşıyan uç önce sınanır; geçerse alttakiler onunla ana dala girer ve aşağıda atlanır.
+    liste = sorted(liste, key=lambda d: -d.commit)
     from collections import Counter
 
     # yükte zamanlamaya duyarlı test yanlış kırmızı verebilir (MOT-KOS-80): aynı uç commit en çok OTO_AL_DENEME kez sınanır
@@ -735,6 +739,8 @@ def oto_al(
         uc = _git(ayar.kok, "rev-parse", f"{ekip.UZAK}/{d.dal}", zaman=20)[1]
         if (d.dal, uc) in reddedilen:
             continue
+        if uc and _git(ayar.kok, "merge-base", "--is-ancestor", uc, ana, zaman=20)[0] == 0:
+            continue  # daha uçtaki dalın birleşimiyle zaten geldi
         if en_cok and sinanan >= en_cok:
             break
         sinanan += 1
