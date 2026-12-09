@@ -7,7 +7,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
 ---
 # Herkese açık sürüm (5. parça)
 
-- [ ] **12** Gerçek ikinci projede yarım hat baştan sona denenir [id:: yay-her-12] ^yay-her-12
+- [x] **12** Gerçek ikinci projede yarım hat baştan sona denenir [id:: yay-her-12] ^yay-her-12
   - kabul:: yol haritası bitince ikinci projenin kopyasında yh yarim --hepsi kişi gözetiminde; kayıt: sorulan soru sayısı, takılan adım, ilk devir kartı; bulunan hata madde olur
   - efor:: sonnet-medium
   - kisi:: onay
@@ -23,6 +23,7 @@ kaynak: "[[00 Proje Tanıtımı]]"
   - oneri:: Hepsi önerildiği gibi (hepsi)
   - bulunan:: 8/8
   - oncelik:: P3
+  - kanit:: dosya: yol-haritasi/rapor/yarim-hat-gercek-deneme.md · alt maddeler YAY-HER-12a/12b/12c [x]: kopyada hat 20/20, ilk devir kartı, ölçüm: 13 soru, 3 onay turu; bulunan hatalar madde oldu (MOT-BEY-20/21); kişi 2026-12-09: Evet, kopyada bitir
   - [x] **12a** Kopyada onay turu 'hepsi' cevabıyla bitirilir, hat 20/20 tamamlanır, ilk devir kartı alınır [id:: yay-her-12a] [dependsOn:: mot-bas-127] ^yay-her-12a
     - kabul:: Varez Modelleme Agent geçici kopyasında yh yarim --hepsi onay turu K-0191 (hepsi) ile sürer; 20/20 adım geçer ya da takıldığı adım yazılır; ilk devir kartı metni rapora alınır; asıl projede git status değişmez
     - boyut:: M
