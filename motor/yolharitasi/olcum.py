@@ -2,6 +2,10 @@
 
 Salt okuma. Kayıt: `<~/.claude*>/projects/<kök, harf-rakam dışı '-'>/*.jsonl`. Kanca baytı = kancanın bağlama eklediği
 metin (`hook_*` ekleri); aynı metin iki ekte geçerse bir kez sayılır. Token tahmini kaba: bayt / BAYT_TOKEN.
+
+İki düzey (ders: token tasarrufu iki düzeyde ölçülür): bu modül yalnız ARAÇ ÇIKTISI düzeyini (bayt tahmini) ölçer; oturum
+toplamını (usage) ölçmez. Kısa taze oturumda toplamı sabit bağlam belirler, bu yüzden buradaki sayı tek başına "oturum
+şu kadar ucuz" diye yazılmaz; iki sayı ve sınırlarıyla birlikte verilir.
 """
 
 from __future__ import annotations
@@ -17,6 +21,7 @@ from typing import Any
 from .ayar import Ayar
 
 BAYT_TOKEN = 3.5  # Türkçe + kod karışık metinde kaba bayt/token oranı
+DUZEY_NOTU = "(araç çıktısı düzeyi, bayt tahmini; oturum toplamı değil)"
 KANCA_EKLERI = ("hook_success", "hook_additional_context", "hook_system_message")
 
 
@@ -133,6 +138,7 @@ def metin(r: dict[str, Any], en_cok: int = 8) -> str:
     if r["kanca"]:
         kancalar = list(r["kanca"].items())[:en_cok]
         st.append("kanca: " + ", ".join(f"{a} {b} bayt (~{r['kanca_token'][a]} token)" for a, b in kancalar))
+        st.append(DUZEY_NOTU)
     if r["mcp"]:
         st.append("MCP çağrı: " + ", ".join(f"{a} {n}" for a, n in list(r["mcp"].items())[:en_cok]))
     if r["skill"]:

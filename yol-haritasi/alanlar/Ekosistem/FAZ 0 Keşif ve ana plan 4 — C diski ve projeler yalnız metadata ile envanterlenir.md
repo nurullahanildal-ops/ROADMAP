@@ -56,9 +56,10 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: test 33/33: tests/test_evre_ac_kapat.py, test_elle_oturum.py, test_ekip_durum.py; dosya: motor/yolharitasi/kos.py (son evre nedeninde [/] geri bırakılır, ekip sahipliği kalkar, MOT-KOS-136); test_evre_ac_kapat.py kos_geri_birakildi olayını doğrular
-- [ ] **38** Önlem: Token tasarrufu iki düzeyde ölçülür: araç çıktısı ve oturum toplamı [id:: eko-ksf-38] ^eko-ksf-38
+- [x] **38** Önlem: Token tasarrufu iki düzeyde ölçülür: araç çıktısı ve oturum toplamı [id:: eko-ksf-38] ^eko-ksf-38
   - oncelik:: P1
   - ders:: Token tasarrufu iki düzeyde ölçülür araç çıktısı ve oturum t
   - kaynak:: ders Token tasarrufu iki düzeyde ölçülür araç çıktısı ve oturum t
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+  - kanit:: dosya: motor/yolharitasi/olcum.py, tests/test_olcum.py; test 5/5 (test_olcum), ruff temiz, mypy temiz; kanca ölçümü artık 'araç çıktısı düzeyi, oturum toplamı değil' notunu taşır

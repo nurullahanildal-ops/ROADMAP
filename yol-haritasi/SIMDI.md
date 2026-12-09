@@ -1,13 +1,16 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %94 (1117 / 1181 yaprak) · güncellendi 2026-12-09T15:43:44+03:00
+yol-haritasi · %94 (1118 / 1181 yaprak) · güncellendi 2026-12-09T15:44:55+03:00
 
-▶ **[[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-38|EKO-KSF-38]]** Önlem: Token tasarrufu iki düzeyde ölçülür: araç çıktısı ve oturum toplamı · sırada
-  Ekosistem › FAZ 0 Keşif ve ana plan (4. parça) › 38
+▶ **[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-4a|EKO-CKR-4a]]** extension.js bölünür · sırada
+  Ekosistem › FAZ 3 Ortak sözleşmeler ve çekirdek › 4 › 4a
 
 ## Sırada
 
-1. [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-38|EKO-KSF-38]] Önlem: Token tasarrufu iki düzeyde ölçülür: araç çıktısı ve oturum toplamı
+1. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-4a|EKO-CKR-4a]] extension.js bölünür
+2. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1b|EKO-CKR-1b]] Proje kaydı
+3. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1c|EKO-CKR-1c]] Makine kaydı
+4. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-6a|EKO-CKR-6a]] Ayar ayrımı
 
-Biten / iptal yaprak: 1142
+Biten / iptal yaprak: 1143

@@ -65,6 +65,13 @@ class OlcumTest(unittest.TestCase):
         self.assertEqual(r["kanca_token"], {"A": 200})
         self.assertIn("A 700 bayt (~200 token)", olcum.metin(r))
 
+    def test_duzey_notu_oturum_toplami_degil(self):
+        s = SIMDI - timedelta(days=2)
+        d = self._kur([_ek(s, "hook_success", "A", "a" * 70)])
+        self.assertIn(olcum.DUZEY_NOTU, olcum.metin(olcum.olc([d], 30, SIMDI)))
+        self.assertIn("oturum toplamı değil", olcum.DUZEY_NOTU)
+        self.assertNotIn(olcum.DUZEY_NOTU, olcum.metin(olcum.olc([], 30, SIMDI)))
+
     def test_kayit_yok(self):
         r = olcum.olc([], 30, SIMDI)
         self.assertEqual(r["oturum"], 0)
