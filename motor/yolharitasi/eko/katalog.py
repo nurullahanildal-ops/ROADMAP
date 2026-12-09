@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from ..hata import YhHata
 from ..makine import Makine
 from . import sema
 
@@ -158,6 +159,59 @@ def projeler(dizin: Path) -> ProjeKatalogu:
                 continue
             kayitlar[kayit.ad] = kayit
     return ProjeKatalogu(tuple(kayitlar.values()), tuple(hatalar))
+
+
+_KACIS = {"\\": "\\\\", '"': '\\"', "\n": "\\n", "\r": "\\r", "\t": "\\t"}
+
+
+def _toml_metin(d: str) -> str:
+    """TOML temel dizgisi: ters bölü, tırnak ve denetim karakterleri kaçışlanır."""
+    out = []
+    for c in d:
+        if c in _KACIS:
+            out.append(_KACIS[c])
+        elif ord(c) < 0x20 or ord(c) == 0x7F:
+            out.append(f"\\u{ord(c):04x}")
+        else:
+            out.append(c)
+    return '"' + "".join(out) + '"'
+
+
+def _toml_deger(v: Any) -> str:
+    if isinstance(v, list):
+        return "[" + ", ".join(_toml_metin(x) for x in v) + "]"
+    return _toml_metin(v)
+
+
+def proje_ekle(dizin: Path, kayit: dict[str, Any]) -> Path:
+    """Proje kaydını `dizin/projeler.toml` dosyasına LF ile ekler; geçersiz kayıt / aynı ad (harf duyarsız) YhHata."""
+    hata = sema.kayit_dogrula("proje", kayit)
+    if hata:
+        raise YhHata("geçersiz proje kaydı: " + "; ".join(hata))
+    ad = kayit["ad"].strip()
+    if not ad:
+        raise YhHata("geçersiz proje kaydı: ad boş")
+    for p in projeler(dizin).projeler:
+        if p.ad.casefold() == ad.casefold():
+            raise YhHata(f"proje zaten kayıtlı: {p.ad}")
+    yol = dizin / "projeler.toml"
+    onceki = yol.read_bytes().decode("utf-8").replace("\r\n", "\n") if yol.is_file() else ""
+    if not onceki.strip():
+        onceki = f"bicim = {sema.BICIM}\n"
+    elif not onceki.endswith("\n"):
+        onceki += "\n"
+    satirlar = ["", "[[proje]]", f"ad = {_toml_metin(ad)}"]
+    for alan in ("tur", "aciklama", "etiketler", "durum"):
+        if alan in kayit:
+            satirlar.append(f"{alan} = {_toml_deger(kayit[alan])}")
+    yeni = onceki + "\n".join(satirlar) + "\n"
+    try:
+        tomllib.loads(yeni)
+    except tomllib.TOMLDecodeError as e:
+        raise YhHata(f"proje kaydı yazılamadı: {e}") from e
+    dizin.mkdir(parents=True, exist_ok=True)
+    yol.write_bytes(yeni.encode("utf-8"))
+    return yol
 
 
 def birlestir(kat: MakineKatalogu, yerel: Iterable[Makine]) -> tuple[tuple[MakineKaydi, Makine | None], ...]:

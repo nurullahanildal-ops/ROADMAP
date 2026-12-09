@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-09
 dugum: eko-ckr-1b-2
+uygulandi: 2026-12-09
 ---
 # K-0610 Yeni maddelerde yer / sıra: EKO-CKR-1b-2 sırasız olabilir: EKO-CKR-1c ile aynı dosya (motor/yolharitasi/eko/katalog.py), aralarında bağ yok (+1 madde daha). Ne yapılsın?
 

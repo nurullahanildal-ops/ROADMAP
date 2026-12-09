@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 from yolharitasi.eko import katalog, sema
+from yolharitasi.hata import YhHata
 from yolharitasi.makine import Makine
 
 
@@ -145,3 +146,47 @@ class ProjeKatalogTestleri(unittest.TestCase):
         k = katalog.projeler(Path("yok-klasor-xyz"))
         self.assertEqual((k.projeler, k.hatalar), ((), ()))
         self.assertIn("0 proje", k.metin())
+
+
+class ProjeEkleTestleri(unittest.TestCase):
+    def test_ekler_lf_ve_geri_okur(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            yol = katalog.proje_ekle(Path(d), {"ad": "p1", "tur": "oyun", "etiketler": ["a", "b"]})
+            katalog.proje_ekle(Path(d), {"ad": "p2"})
+            self.assertNotIn(b"\r", yol.read_bytes())
+            k = katalog.projeler(Path(d))
+        self.assertEqual(k.hatalar, ())
+        self.assertEqual([p.ad for p in k.projeler], ["p1", "p2"])
+        self.assertEqual(k.projeler[0].etiketler, ("a", "b"))
+
+    def test_gecersiz_kayit(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(YhHata):
+                katalog.proje_ekle(Path(d), {"tur": "adsiz"})
+            with self.assertRaises(YhHata):
+                katalog.proje_ekle(Path(d), {"ad": "  "})
+            self.assertFalse((Path(d) / "projeler.toml").exists())
+
+    def test_ayni_ad_buyuk_kucuk_duyarsiz(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            katalog.proje_ekle(Path(d), {"ad": "Çekirdek"})
+            with self.assertRaises(YhHata):
+                katalog.proje_ekle(Path(d), {"ad": "çekirdek"})
+            with self.assertRaises(YhHata):
+                katalog.proje_ekle(Path(d), {"ad": "ÇEKIRDEK"})
+
+    def test_kacis_gidis_donus(self) -> None:
+        acik = 'tırnak " ters \\ satır\nikinci\r\tson\x01'
+        with tempfile.TemporaryDirectory() as d:
+            katalog.proje_ekle(Path(d), {"ad": "k", "aciklama": acik, "etiketler": [acik]})
+            k = katalog.projeler(Path(d))
+        self.assertEqual(k.hatalar, ())
+        self.assertEqual(k.projeler[0].aciklama, acik)
+        self.assertEqual(k.projeler[0].etiketler, (acik,))
+
+    def test_crlf_dosyaya_ekleme(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "projeler.toml").write_bytes(b'bicim = 1\r\n[[proje]]\r\nad = "a"\r\n')
+            yol = katalog.proje_ekle(Path(d), {"ad": "b"})
+            self.assertNotIn(b"\r", yol.read_bytes())
+            self.assertEqual(len(katalog.projeler(Path(d)).projeler), 2)
