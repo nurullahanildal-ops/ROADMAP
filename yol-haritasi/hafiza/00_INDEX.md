@@ -133,3 +133,5 @@
 - [[Dal birleşmedi engeli yama ana dalda eşdeğerse sahte]] — S-0088: 'MOT-KOS-119 kodu kendi dalında commit'li ama ana dala birleşmedi' engel
 - [[Canlı depoda sınama eşitlik değil ileri gidiş denetlenir]] — Katılım kapısı gece koşusu sürerken kaldı: HEAD, origin/main ya da harita dosyas
 - [[Öteki projede yapılan denemenin sayımı o projenin günlüğünde]] — Deneme kaydında soru sayısı olay günlüğünden istendi; ikinci projenin günlüğü ya
+- [[Token tasarrufu iki düzeyde ölçülür araç çıktısı ve oturum t]] — İkinci projede aynı gün iki gerçek ölçüm: araç çıktısında motorlu 57–66 kat ucuz
+- [[Son evre maddesi  kalınca iki makinenin koşusu kilitlenir]] — İşçi son evre maddesinde (YAY-HER-12b) yeni madde açtı, kapanış kapıya takıldı; 
