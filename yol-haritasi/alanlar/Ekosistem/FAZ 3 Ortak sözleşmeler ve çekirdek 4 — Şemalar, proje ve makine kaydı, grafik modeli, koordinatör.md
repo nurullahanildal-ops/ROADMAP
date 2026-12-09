@@ -11,9 +11,11 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - dosyalar:: tests/test_kokpit_sekmeler.py
   - sade:: gizli adresin ekrana çıkmadığını sınayan test aslında hiçbir şeyi sınamıyor
   - bulundu:: eko-ckr-9
+  - oncelik:: P3
 - [ ] **21** Kuyruk görünümü makine tablosunda dal yazılmamışsa genel kapsamı yok sayıyor [id:: eko-ckr-21] ^eko-ckr-21
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/operasyon.py
   - sade:: dal listesi yazılmamış makine kuyrukta her işi alır gibi görünüyor
   - bulundu:: eko-ckr-9
   - karar:: K-0749
+  - oncelik:: P3

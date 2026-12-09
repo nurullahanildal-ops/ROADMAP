@@ -31,6 +31,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P3
+    - makine:: ana
 - [ ] **9** Yeni proje yeri [id:: eko-dsk-9] ^eko-dsk-9
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
