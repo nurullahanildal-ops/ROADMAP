@@ -8,7 +8,7 @@ Güven: orta (1055 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 
 - ~~FAZ 1 Ortak Git altyapısı~~: 39 / 39 madde · bitti (sıra 2, sıralı)
 - ~~FAZ 2 Laptop katılım kapısı~~: 14 / 14 madde · bitti (sıra 3)
 - ~~FAZ 7 Profesyonel kokpit~~: 21 / 21 madde · bitti (sıra 5)
-- v0.1 Özel yetenek reposu: 30 / 33 madde · kalan ~1 gün (sıra 7)
+- v0.1 Özel yetenek reposu: 31 / 33 madde · kalan ~1 gün (sıra 7)
 - ~~v1.0 Açık sürüm~~: 4 / 4 madde · bitti (sıra 8)
 
 ```mermaid
