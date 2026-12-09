@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 from tests.ornek import KasaTesti
-from yolharitasi import esdongu, is_agaci, islem, kos, olay, yuva
+from yolharitasi import esdongu, is_agaci, is_birlestir, islem, kos, olay, yuva
 from yolharitasi.ayar import Ayar
 
 
@@ -138,6 +138,42 @@ class EsDonguTesti(KasaTesti):
 
         kos._sur(self.a, calistir=seri, azami=1, iz=lambda: "a", bekle=False)
         self.assertEqual(len(cagri), 1)
+
+
+class BirlesimYenidenTesti(EsDonguTesti):
+    """MOT-KOS-134: öbür işçi harita notunu yazarken `git merge` başlamadan düşer; sürücü yeniden dener, iş yinelenmez."""
+
+    test_iki_yuva_ayni_anda_cakisan_beklemede = None  # type: ignore[assignment]
+    test_birlesim_cakismasi_seri_yeniden_dener = None  # type: ignore[assignment]
+    test_paralel_1_eski_yol = None  # type: ignore[assignment]
+
+    def test_gecici_birlesim_hatasi_yeniden_denenir(self) -> None:
+        x = self.ekle("motor/zz_a.py")
+        y = self.ekle("motor/zz_b.py")
+        ozgun = is_birlestir._g
+        dusen: set[str] = set()
+
+        def git(kok: Path, *argv: str) -> tuple[int, str]:
+            if argv[0] == "merge" and argv[-1] not in dusen:  # her dalın ilk birleşimi düşer
+                dusen.add(argv[-1])
+                return 128, "error: short read while indexing Yuva.md; fatal: stash failed"
+            return ozgun(kok, *argv)
+
+        with mock.patch.object(is_birlestir, "_g", git):
+            son = self.calistir()
+        self.assertEqual(len(dusen), 2)
+        self.assertEqual([self.harita().madde(i).kutu for i in (x, y)], ["x", "x"], son)
+        self.assertEqual(sorted(self.kosu.values()), [1, 1])  # iş yeniden yapılmadı
+        self.assertEqual(is_agaci.listele(self.a.kok), [])
+
+    def test_kalici_hata_sinirli_denenir(self) -> None:
+        hata = {"durum": "hata", "neden": "x"}
+        with (
+            mock.patch.object(is_birlestir, "birlestir", return_value=hata) as b,
+            mock.patch.object(esdongu, "BIRLESIM_ARA", 0),
+        ):
+            self.assertEqual(esdongu._birlestir(self.a, "BE-YUV-1"), hata)
+        self.assertEqual(b.call_count, esdongu.BIRLESIM_DENEME)
 
 
 class BirlesmeyenCakismaTesti(EsDonguTesti):
