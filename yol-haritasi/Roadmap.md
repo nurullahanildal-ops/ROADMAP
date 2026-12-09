@@ -3,20 +3,20 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%95 bitti** (1132 / 1186) · FAZ %60 · bitiş ~3 gün
+**%95 bitti** (1133 / 1186) · FAZ %60 · bitiş ~3 gün
 
 **Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · FAZ 3 Ortak sözleşmeler ve çekirdek %60 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · ~~v0.1 Özel yetenek reposu~~ · ~~v1.0 Açık sürüm~~
 
-▶ **Şimdi:** [[Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-166|MOT-BAS-166 Çözüm: Skill sağlığı: «mot-bas» eşik aştı]] · Motor › Başlangıç hattı (1. parça) › 166
-**Sıradaki:** 2. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1b-3|EKO-CKR-1b-3]] · 3. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1d|EKO-CKR-1d]] · 4. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-2a|EKO-CKR-2a]]
-**Açık sorunlar (2):** [[S-0150 Skill önerisi «eko-ckr» iş türü tekrarlıyor|S-0150]] · [[S-0160 Skill sağlığı «mot-bas» eşik aştı|S-0160]]
-**Bitiş:** en iyi ~3 gün · olası ~3 gün · kötü ~5 gün · güven orta (72 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1b-3|EKO-CKR-1b-3 Proje kaydı komutu (yh eko proje)]] · Ekosistem › FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça) › 1 › 1b › 1b-3
+**Sıradaki:** 2. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1d|EKO-CKR-1d]] · 3. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-2a|EKO-CKR-2a]] · 4. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-3a|EKO-CKR-3a]]
+**Açık sorunlar (1):** [[S-0150 Skill önerisi «eko-ckr» iş türü tekrarlıyor|S-0150]]
+**Bitiş:** en iyi ~3 gün · olası ~3 gün · kötü ~5 gün · güven orta (73 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
   P --> K0["Ekosistem %71"]
-  P --> K1["Motor %99"]
+  P --> K1["Motor %100"]
   P --> K2["Eklenti %100"]
   P --> K3["Yayın · son evre %100"]
   M0(["FAZ 0 Keşif ve ana plan ✓"])
@@ -73,28 +73,28 @@ flowchart TD
 - ~~[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır|FAZ 2 Laptop katılım kapısı]]~~
 - ~~[[FAZ 2 Laptop katılım kapısı 2 — Laptop ortak depo ve görev ağacına bağlanır|FAZ 2 Laptop katılım kapısı (2. parça)]]~~
 - -- **[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör|FAZ 3 Ortak sözleşmeler ve çekirdek]]**
-  - -- [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1|1 Katalog çekirdeği]] · sıra 2
+  - -- [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1|1 Katalog çekirdeği]] · sıra 1
     - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1a|1a Sürümlü şema]]~~
-    - -- [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1b|1b Proje kaydı]] · sıra 2
+    - -- [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1b|1b Proje kaydı]] · sıra 1
       - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1b-1|1b-1 Proje kaydını okuma]]~~
       - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1b-2|1b-2 Proje kaydı yazma]]~~
-      - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1b-3|1b-3 Proje kaydı komutu (yh eko proje)]] · sıra 2
+      - ▶ **[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1b-3|1b-3 Proje kaydı komutu (yh eko proje)]]** · sıra 1
     - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1c|1c Makine kaydı]]~~
-    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1d|1d Modül yalıtımı]] · sıra 3
-  - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-2|2 Grafik veri modeli]] · sıra 4
-    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-2a|2a Düğüm ve kenar]] · sıra 4
-    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-2b|2b Etki sorgusu]] · sıra 6
-  - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-3|3 Koordinatör sözleşmesi]] · sıra 5
-    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-3a|3a Görev dağıtım kuralı]] · sıra 5
-    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-3b|3b Proje geçiş kartı]] · sıra 7
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1d|1d Modül yalıtımı]] · sıra 2
+  - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-2|2 Grafik veri modeli]] · sıra 3
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-2a|2a Düğüm ve kenar]] · sıra 3
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-2b|2b Etki sorgusu]] · sıra 5
+  - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-3|3 Koordinatör sözleşmesi]] · sıra 4
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-3a|3a Görev dağıtım kuralı]] · sıra 4
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-3b|3b Proje geçiş kartı]] · sıra 6
   - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-4|4 Kokpit modül iskeleti]]~~
   - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-5|5 Windows uyumluluk]]~~
   - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-6|6 Harita ROADMAP'te: kod kökü ile harita kökü ayrılır]]~~
-  - -- [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-7|7 yh-kur kaydol akışı]] · sıra 8
+  - -- [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-7|7 yh-kur kaydol akışı]] · sıra 7
     - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-7a|7a `yh proje kaydol <yol>`]]~~
-    - [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-7b|7b yh-kur skill'i kaydola döner]] · sıra 8
-    - [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-7c|7c Eski düzen uyarısı]] · sıra 9
-  - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-8|8 Çözüm: Skill önerisi: «eko-ckr» iş türü tekrarlıyor]] · sıra 10
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-7b|7b yh-kur skill'i kaydola döner]] · sıra 7
+    - [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-7c|7c Eski düzen uyarısı]] · sıra 8
+  - ★ [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-8|8 Çözüm: Skill önerisi: «eko-ckr» iş türü tekrarlıyor]] · sıra 9
 - **[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör|FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça)]]**
 - **[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri|FAZ 4 Ortak beyin ve beceriler]]**
   - [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1|1 Beyin modeli]] · sıra —
@@ -174,12 +174,9 @@ flowchart TD
   - [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-6|6 Teslim]] · sıra —
     - [[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-6a|6a Teslim raporu ve ekleme rehberi]] · sıra —
 
-### Motor
+### ~~Motor~~
 
-- -- **[[Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (1. parça)]]**
-  - ~~[[Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-1|1 Y8b Başlangıç hattı: fikirden soy ağacına, plan bitince kod (F-0001)]]~~
-  - ~~[[Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-119|119 Çözüm: Skill önerisi: «mot-bas» iş türü tekrarlıyor]]~~
-  - ▶ **[[Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-166|166 Çözüm: Skill sağlığı: «mot-bas» eşik aştı]]** · sıra 1
+- ~~[[Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (1. parça)]]~~
 - ~~[[Başlangıç hattı 2 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (2. parça)]]~~
 - ~~[[Başlangıç hattı 3 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (3. parça)]]~~
 - ~~[[Başlangıç hattı 4 — Fikirden soy ağacına kadar planı sırayla sorarak kurmak|Başlangıç hattı (4. parça)]]~~

@@ -86,7 +86,7 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
   - secenek:: skill-creator ile ana oturumda baştan üret
   - oneri:: Hazır taslağı ana oturumda `.claude/skills/mot-bas/SKILL.md`'ye kopyala, sonra kapat ve commit et
   - bulunan:: 1/1
-- [ ] **166** Çözüm: Skill sağlığı: «mot-bas» eşik aştı [id:: mot-bas-166] ^mot-bas-166
+- [x] **166** Çözüm: Skill sağlığı: «mot-bas» eşik aştı [id:: mot-bas-166] ^mot-bas-166
   - oncelik:: P2
   - sorun:: S-0160
   - soru:: «mot-bas» skill'i kullanılan işlerde ortalama 1292231 token, skill'siz işlerin 2,0 katı. Bu skill güncellensin mi?
@@ -96,3 +96,5 @@ Amaç: Fikirden soy ağacına: kod yazılmadan önceki her adım sırayla sorula
   - oneri:: Güncelle: skill-creator eval ile ölç, açıklamayı ve talimatı düzelt
   - soru_makine:: laptop
   - karar:: K-0640
+  - dosyalar:: .claude/skills/mot-bas/SKILL.md,tests/e2e/tetik/mot-bas.json,tests/e2e/tetik_olc.py
+  - kanit:: commit 3ebc3f08 · test 59/59 · tetik küme: mot-bas 11+11 biçim uygun · ruff temiz · dosya: tests/e2e/tetik/mot-bas.json · gerçek Claude tetik ölçümü koşulmadı (ağ/jeton, kişi koşar)

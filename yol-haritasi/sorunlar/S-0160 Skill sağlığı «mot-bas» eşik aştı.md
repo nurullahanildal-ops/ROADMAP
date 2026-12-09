@@ -3,9 +3,10 @@ tur: sorun
 id: S-0160
 madde: mot-bas-164
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-09
 cozum: mot-bas-166
+kapanis: 2026-12-09
 ---
 # S-0160 Skill sağlığı: «mot-bas» eşik aştı
 

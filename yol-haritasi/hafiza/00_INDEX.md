@@ -135,3 +135,4 @@
 - [[Öteki projede yapılan denemenin sayımı o projenin günlüğünde]] — Deneme kaydında soru sayısı olay günlüğünden istendi; ikinci projenin günlüğü ya
 - [[Token tasarrufu iki düzeyde ölçülür araç çıktısı ve oturum t]] — İkinci projede aynı gün iki gerçek ölçüm: araç çıktısında motorlu 57–66 kat ucuz
 - [[Son evre maddesi  kalınca iki makinenin koşusu kilitlenir]] — İşçi son evre maddesinde (YAY-HER-12b) yeni madde açtı, kapanış kapıya takıldı; 
+- [[Skill talimatı paket sözleşmesini tekrarlamamalı, çelişmemel]] — mot-bas skill'li işler skill'siz işlerin 2 katı token harcadı (S-0160); SKILL.md
