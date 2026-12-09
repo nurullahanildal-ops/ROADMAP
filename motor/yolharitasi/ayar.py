@@ -143,11 +143,12 @@ class Ayar:
     salt_okuma: bool = False  # okuma komutları durum / önbellek / imleç yazmaz (başka proje, YH_SALT_OKUMA)
     is_agaci: Path | None = None  # MOT-KOS-70b: `.yh-yuva` işaretli iş ağacı kökü; doğruysa `kok` ana kök (kasa) olur
     vekil: bool = False  # kişi düzeyi vekil açık ve proje kapatmamış (MOT-BEY-12a)
+    kod_dizini: Path | None = None  # EKO-CKR-6a: `[proje] kod_dizini`; kod ayrı yerdeyse (harita ROADMAP deposunda) kod kökü
 
     @property
     def kod_kok(self) -> Path:
-        """Kod, doğrulama, git ve yazma sınırı kökü: yuvada iş ağacı, değilse `kok`."""
-        return self.is_agaci or self.kok
+        """Kod, doğrulama, git ve yazma sınırı kökü: yuvada iş ağacı, yoksa `kod_dizini`, o da yoksa `kok`."""
+        return self.is_agaci or self.kod_dizini or self.kok
 
     @property
     def durum_dizini(self) -> Path:
@@ -378,6 +379,8 @@ def yukle(kok: Path | None = None) -> Ayar:
     vekil = not profil and proje_vekil is not False and kisi_vekil()
 
     kasa = kok / str(proje.get("kasa", "."))
+    kod_ham = str(proje.get("kod_dizini", "")).strip()
+    kod_dizini = (kok / Path(kod_ham).expanduser()).resolve() if kod_ham else None  # mutlak yol kok'u ezer
     efor = ham.get("efor", sablon.get("efor", {}))
     if not isinstance(efor, dict):
         raise _efor_hata("tablo olmalı: [efor]")
@@ -406,6 +409,7 @@ def yukle(kok: Path | None = None) -> Ayar:
         salt_okuma=_salt_okuma(kok, agac),
         is_agaci=agac,
         vekil=vekil,
+        kod_dizini=kod_dizini,
     )
 
 
