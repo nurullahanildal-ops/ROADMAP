@@ -10,3 +10,4 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/koruma.py, tests/test_sinama_kuyruk.py
   - sade:: elle kapanışta atılan commit de test kuyruğuna girer
   - bulundu:: mot-kos-137d
+  - oncelik:: P3

@@ -54,6 +54,7 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - oncelik:: P3
   - kanit:: kos.sinama_kuyruguna_ekle: durum dizininde sinama_kuyruk.json, tekrar sha girmez; madde_commit her commit'i kuyruğa yazar. test 64/64 (test_ekip_kos, test_test_secimi_92, test_sinama_kuyruk), ruff+mypy temiz. dosya: motor/yolharitasi/kos.py, tests/test_sinama_kuyruk.py. Elle yh bitti yolu (koruma.elle_commit) kapsam dışı: yeni madde açıldı
+  - bulunan:: 0/1
 - [x] **138a** Zincirleme seçici [id:: mot-kos-138a] [dependsOn:: mot-ekp-22] ^mot-kos-138a
   - ust:: mot-kos-138
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
@@ -63,13 +64,14 @@ kod: MOT-KOS
   - karar:: K-0669
   - oncelik:: P3
   - kanit:: test 20/20 (test_kos_etkilenen + test_test_secimi_92), ruff ve mypy temiz; geniş kos test alt kümesi zaman aşımına uğradı, tamamlanmadı
-- [ ] **138b** L0–L3 seviyeleri [id:: mot-kos-138b] [dependsOn:: mot-kos-138a] ^mot-kos-138b
+- [x] **138b** L0–L3 seviyeleri [id:: mot-kos-138b] [dependsOn:: mot-kos-138a] ^mot-kos-138b
   - ust:: mot-kos-138
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - sade:: hızlı denetim, etkilenen testler, alt sistem, tam takım ayrı seviyeler olur
   - dosyalar:: motor/yolharitasi/sinama.py, tests/test_sinama.py
   - efor:: sonnet-medium
   - oncelik:: P3
+  - kanit:: test 11/11 (test_sinama), ruff ve mypy temiz. dosya: motor/yolharitasi/sinama.py, tests/test_sinama.py
 - [ ] **139** Makine profili ve politika [id:: mot-kos-139] ^mot-kos-139
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - efor:: sonnet-medium

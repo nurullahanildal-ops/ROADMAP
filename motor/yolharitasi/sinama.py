@@ -215,3 +215,52 @@ def gecici_dalda(kok: str | Path, sha: str, makine: str = "m") -> Iterator[Path]
         _git(kok, "branch", "-D", dal)
         with suppress(OSError):
             ust.rmdir()
+
+
+# --- Sınama seviyeleri (MOT-KOS-138b) ---
+# L0 hızlı denetim (lint + tip), L1 etkilenen testler, L2 alt sistem testleri, L3 tam takım.
+# Üst seviye alttakini kapsar (hepsi L0 denetimiyle başlar). Saf karar: süreç koşmaz.
+SEVIYELER = ("L0", "L1", "L2", "L3")
+L0_KOMUTLARI: tuple[tuple[str, ...], ...] = (
+    ("uvx", "ruff", "check", "."),
+    ("uvx", "--python", "3.12", "mypy", "motor"),
+)
+TAM_TAKIM_KOMUTU: tuple[str, ...] = ("py", "-3.12", "-m", "unittest", "discover", "-s", "tests", "-t", ".")
+L2_ESIK = 8  # bu kadar ya da çok etkilenen test -> alt sistem düzeyine çık
+
+
+def seviye_komutlari(
+    seviye: str, etkilenen: list[str] | None = None, alt_sistem: list[str] | None = None,
+) -> list[list[str]]:
+    """Seviyenin koşacağı komutlar. L1 `etkilenen`, L2 `alt_sistem` test modüllerini ister;
+    boş liste verilirse test komutu eklenmez (o zaman sonuç `secilmedi` sayılmalı)."""
+    if seviye not in SEVIYELER:
+        raise ValueError(f"bilinmeyen sınama seviyesi: {seviye!r}")
+    komutlar = [list(k) for k in L0_KOMUTLARI]
+    if seviye == "L1" and etkilenen:
+        komutlar.append(["py", "-3.12", "-m", "unittest", *etkilenen])
+    elif seviye == "L2" and alt_sistem:
+        komutlar.append(["py", "-3.12", "-m", "unittest", *alt_sistem])
+    elif seviye == "L3":
+        komutlar.append(list(TAM_TAKIM_KOMUTU))
+    return komutlar
+
+
+def seviye_sec(degisen: list[str], etkilenen_sayi: int = 0, tam_zorla: bool = False) -> str:
+    """Değişen dosyalardan en düşük yeterli seviye.
+
+    Yalnız belge/not -> L0; kod değişti -> L1; etkilenen çok ya da çekirdek (`__init__`,
+    `sinama.py`, `kos.py` hariç tutulmaz: yalnız `__init__`/ayar dosyası) -> L2; `tam_zorla` -> L3.
+    """
+    if tam_zorla:
+        return "L3"
+    kod = [d for d in degisen if d.replace("\\", "/").endswith((".py", ".toml"))]
+    if not kod:
+        return "L0"
+    cekirdek = any(
+        d.replace("\\", "/").rsplit("/", 1)[-1] in ("__init__.py", "pyproject.toml", ".yolharitasi.toml")
+        for d in kod
+    )
+    if cekirdek or etkilenen_sayi >= L2_ESIK:
+        return "L2"
+    return "L1"

@@ -55,6 +55,6 @@ kod: MOT-KOS
 - [x] **137** Sınama kuyruğu [id:: mot-kos-137] ^mot-kos-137
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - efor:: sonnet-medium
-- [ ] **138** Test seviyeleri [id:: mot-kos-138] ^mot-kos-138
+- [x] **138** Test seviyeleri [id:: mot-kos-138] ^mot-kos-138
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - efor:: sonnet-medium
