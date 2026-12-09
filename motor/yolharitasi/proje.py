@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import re
+import tomllib
 from pathlib import Path
 from typing import Any
 
@@ -358,3 +360,42 @@ def kaydol(ayar: Ayar, yol: Path, ad: str = "", tur: str = "", aciklama: str = "
 def kaydol_satir(d: dict[str, Any]) -> str:
     s = f"proje kaydedildi: {d['ad']}"
     return s + ("" if d["yh"] else " · projede yh kurulu değil: kayıt yeter, haritası için önce /yh-kur (kişi onayı)")
+
+
+# --- EKO-DSK-9a: yeni proje için kök önerisi ---------------------------------------------------------------------
+
+
+def projeler_koku(ayar: Ayar) -> tuple[Path, bool]:
+    """`[eko] projeler_koku` (yoksa sürücü kökünün üst klasörü) ve ayardan gelip gelmediği. Hiçbir yere yazmaz."""
+    try:
+        with (ayar.kok / AYAR_ADI).open("rb") as f:
+            ham = tomllib.load(f).get("eko", {}).get("projeler_koku")
+    except FileNotFoundError:
+        ham = None
+    except (OSError, tomllib.TOMLDecodeError) as e:
+        raise YhHata(f"{AYAR_ADI} okunamadı: {e}") from e
+    if ham is None:
+        return ayar.kok.resolve().parent, False
+    if not isinstance(ham, str) or not ham.strip():
+        raise YhHata("[eko] projeler_koku boş olmayan bir yol olmalı")
+    return Path(ham).expanduser().resolve(), True
+
+
+def kok_oner(ayar: Ayar, ad: str) -> dict[str, Any]:
+    """Yeni projenin kökünü önerir: `<projeler_koku>/<ad>`. Klasör açmaz, kayıt yazmaz (kayıt: `kaydol`, kişi onayıyla).
+
+    Ad tek bir klasör adı olmalı (yol ayracı, `..`, Windows'ta yasak karakter yok). `var`: klasör zaten duruyor mu.
+    """
+    ad = ad.strip()
+    if not ad or ad in (".", "..") or re.search(r'[\\/:*?"<>|]', ad) or ad.endswith((".", " ")):
+        raise YhHata(f"geçersiz proje adı: {ad!r} (tek klasör adı olmalı)")
+    koku, ayardan = projeler_koku(ayar)
+    yol = koku / ad
+    return {"ad": ad, "koku": str(koku), "ayardan": ayardan, "kok": str(yol), "var": yol.exists()}
+
+
+def kok_oner_satir(d: dict[str, Any]) -> str:
+    s = f"önerilen kök: {d['kok']}" + (" · ayardan" if d["ayardan"] else " · ayar yok, projelerin yan yana durduğu yer")
+    if d["var"]:
+        s += " · klasör zaten var: başka ad seç ya da var olanı kaydet"
+    return s
