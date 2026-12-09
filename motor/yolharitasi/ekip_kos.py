@@ -441,8 +441,62 @@ def _bul(ayar: Ayar, dal: str) -> EkipDali:
     raise YhHata(f"ekip al: {dal} bekleyen ekip dalları arasında yok (yh ekip al)")
 
 
-def sina(ayar: Ayar, dal: str, calistir: Callable[[str, Path], tuple[int, str]] | None = None) -> str:
-    """Dal ana dala birleşmiş hâliyle geçici iş ağacında test edilir; ana kök değişmez."""
+BLOK_SATIR = 40  # düşen test başına saklanan en çok satır (MOT-KOS-134)
+OLAY_BLOK = 10  # `ekip_oto_al_red` olayına giren en çok blok (günlük dosyasında hepsi)
+SINA_GUNLUK = "ekip_al_kirik"  # durum dizininde klasör: dal başına son KIRIK sınamanın hata blokları
+_BLOK_BASI = re.compile(r"^(?:FAIL|ERROR): ")
+_BLOK_SONU = re.compile(r"^(?:={70}$|Ran \d+ tests? in |FAILED \(|OK(?: \(|$))")
+
+
+def _kisalt(satirlar: list[str]) -> str:
+    """Başlık ve asıl hata (son satırlar) kalır, ortası atılır."""
+    if len(satirlar) > BLOK_SATIR:
+        bas = 8
+        son = BLOK_SATIR - bas - 1
+        satirlar = [*satirlar[:bas], f"… ({len(satirlar) - bas - son} satır atlandı)", *satirlar[-son:]]
+    return "\n".join(satirlar)
+
+
+def hata_bloklari(cikti: str) -> list[str]:
+    """MOT-KOS-134: test çıktısındaki her FAIL / ERROR bloğu, en çok `BLOK_SATIR` satır. Blok yoksa (çökme, zaman aşımı,
+    unittest dışı araç) çıktının sonu tek blok."""
+    bloklar: list[list[str]] = []
+    acik: list[str] | None = None
+    for s in cikti.splitlines():
+        if _BLOK_BASI.match(s):
+            acik = [s]
+            bloklar.append(acik)
+        elif _BLOK_SONU.match(s):
+            acik = None
+        elif acik is not None:
+            acik.append(s)
+    for b in bloklar:
+        while len(b) > 1 and (not b[-1].strip() or set(b[-1]) == {"-"}):
+            b.pop()
+    if not bloklar and cikti.strip():
+        bloklar = [cikti.strip().splitlines()[-BLOK_SATIR:]]
+    return [_kisalt(b) for b in bloklar]
+
+
+def _kirik_yaz(ayar: Ayar, dal: str, baslik: str, bloklar: list[str]) -> str:
+    """Hata blokları `_durum/ekip_al_kirik/<dal>.log`a yazılır. Döner: dosya adı (yazılamazsa "")."""
+    yol = ayar.durum_dizini / SINA_GUNLUK / (re.sub(r"[^\w.-]+", "-", dal) + ".log")
+    try:
+        yol.parent.mkdir(parents=True, exist_ok=True)
+        yol.write_text("\n\n".join([baslik, *bloklar]) + "\n", encoding="utf-8", newline="\n")
+    except OSError:
+        return ""
+    return f"{SINA_GUNLUK}/{yol.name}"
+
+
+def sina(
+    ayar: Ayar,
+    dal: str,
+    calistir: Callable[[str, Path], tuple[int, str]] | None = None,
+    kirik: dict[str, object] | None = None,
+) -> str:
+    """Dal ana dala birleşmiş hâliyle geçici iş ağacında test edilir; ana kök değişmez. KIRIK sonuçta düşen testlerin hata
+    blokları günlük dosyasına yazılır; `kirik` verilirse `hatalar` ve `gunluk` ona da konur (olay için)."""
     import tempfile
 
     from .kos import _test_komutu, tam_takim_ozeti
@@ -471,7 +525,14 @@ def sina(ayar: Ayar, dal: str, calistir: Callable[[str, Path], tuple[int, str]] 
     oz = tam_takim_ozeti(cikti)
     sonuc = "geçti" if kod == 0 else "KIRIK"
     dusen = f" · düşen: {', '.join(oz['dusen'][:5])}" if oz.get("dusen") else ""
-    return f"ekip al: {dal} birleşik hâlde test {sonuc} · {oz['test']} test, {oz['basarisiz']} başarısız{dusen}"
+    metin = f"ekip al: {dal} birleşik hâlde test {sonuc} · {oz['test']} test, {oz['basarisiz']} başarısız{dusen}"
+    if kod != 0:
+        bloklar = hata_bloklari(cikti)
+        gunluk = _kirik_yaz(ayar, dal, metin, bloklar)
+        if kirik is not None:
+            kirik.update(hatalar=bloklar[:OLAY_BLOK], gunluk=gunluk)
+        metin += f" · ayrıntı: {gunluk}" if gunluk else ""
+    return metin
 
 
 def _komut_calistir(komut: str, dizin: Path) -> tuple[int, str]:
@@ -564,13 +625,14 @@ def oto_al(
         if en_cok and sinanan >= en_cok:
             break
         sinanan += 1
+        kirik: dict[str, object] = {}
         if d.cakisma:
             neden = f"ekip al: {d.dal} çakışıyor ({', '.join(d.cakisma[:5])}); kişiye kaldı"
         else:
-            s = sina(ayar, d.dal, calistir)
+            s = sina(ayar, d.dal, calistir, kirik)
             neden = "" if (" test geçti " in s or "test koşulmadı" in s) else s
         if neden:
-            olay.yaz(ayar.durum_dizini, "ekip_oto_al_red", dal=d.dal, uc=uc, neden=neden[:200])
+            olay.yaz(ayar.durum_dizini, "ekip_oto_al_red", dal=d.dal, uc=uc, neden=neden[:200], **kirik)
             satirlar.append(neden[:200])
             continue
         if dur and dur():

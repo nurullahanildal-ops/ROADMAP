@@ -1,7 +1,7 @@
 # Bitiş
 
-Bugünden son kilometre taşına kalan alanlar. Olası ~1 gün (en iyi ~1 gün, kötü ~2 gün).
-Güven: orta (1042 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Bugünden son kilometre taşına kalan alanlar. Olası ~5 gün (en iyi ~4 gün, kötü ~1 hafta).
+Güven: orta (54 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - FAZ 0 Keşif ve ana plan: 33 / 36 madde · kalan ~1 gün (sıra 1, sıralı)
@@ -23,7 +23,7 @@ gantt
   section FAZ 2 Laptop katılım kapısı
   FAZ 2 Laptop katılım kapısı (2. parça) :a2, 2026-12-09, 1d
   section FAZ 3 Ortak sözleşmeler ve çekirdek
-  FAZ 3 Ortak sözleşmeler ve çekirdek :a3, after a0 a1 a2, 1d
+  FAZ 3 Ortak sözleşmeler ve çekirdek :a3, after a0 a1 a2, 2d
   FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça) :a4, after a0 a1 a2 a3, 1d
   section FAZ 4 Ortak beyin ve beceriler
   FAZ 4 Ortak beyin ve beceriler :a5, after a0 a1 a2 a3 a4, 1d
@@ -41,5 +41,4 @@ gantt
   Herkese açık sürüm :a11, 2026-12-09, 1d
   section Kilometre taşı yok
   Plan yürütücü (23. parça) :a12, 2026-12-09, 1d
-  Plan yürütücü (27. parça) :a13, 2026-12-09, 1d
 ```

@@ -570,3 +570,51 @@ class SurekliOtoAlTest(EkipKurulum):
         oto_al_ev = [o for o in olaylar if o.get("olay") == "kos_ekip_oto_al"]
         self.assertEqual(len(oto_al_ev), 1)
         self.assertTrue(any("birleşti" in s for s in oto_al_ev[0].get("satirlar", [])))
+
+
+class KirikGunlukTesti(EkipKurulum):
+    """MOT-KOS-134: `ekip al` KIRIK olunca düşen testlerin hata satırları hem olayda hem günlük dosyasında kalır."""
+
+    AYRAC = "=" * 70
+    CIZGI = "-" * 70
+
+    def blok(self, tur: str, ad: str, satirlar: list[str]) -> list[str]:
+        return [self.AYRAC, f"{tur}: {ad} (tests.t.T.{ad})", self.CIZGI, *satirlar, ""]
+
+    def cikti(self) -> str:
+        uzun = ["Traceback (most recent call last):", *(f"  ara satır {i}" for i in range(100)), "ValueError: asıl neden"]
+        return "\n".join([
+            "..FE.",
+            *self.blok("FAIL", "test_a", ["Traceback (most recent call last):", "AssertionError: 1 != 2"]),
+            *self.blok("ERROR", "test_b", uzun),
+            self.CIZGI, "Ran 5 tests in 0.1s", "", "FAILED (failures=1, errors=1)", "sonraki modülün satırı",
+        ])
+
+    def test_hata_bloklari(self) -> None:
+        a, b = ekip_kos.hata_bloklari(self.cikti())
+        self.assertTrue(a.startswith("FAIL: test_a"), a)
+        self.assertTrue(a.endswith("AssertionError: 1 != 2"), a)
+        self.assertEqual(len(b.splitlines()), ekip_kos.BLOK_SATIR)
+        self.assertTrue(b.startswith("ERROR: test_b"), b)
+        self.assertTrue(b.endswith("ValueError: asıl neden"), b)
+        self.assertEqual(ekip_kos.hata_bloklari("zaman aşımı (1800 sn)"), ["zaman aşımı (1800 sn)"])
+        self.assertEqual(ekip_kos.hata_bloklari(""), [])
+
+    def test_oto_al_kirik_olaya_ve_dosyaya_yazar(self) -> None:
+        from yolharitasi import olay
+
+        k = paket_kodu(kos.sonraki(self.lap)).lower()
+        (self.laptop / "is.txt").write_text("iş\n", encoding="utf-8")
+        islem._kutu(self.lap, k, "x")
+        ekip_kos.kapat(self.lap, k, k.upper(), "deneme", "x")
+        with (
+            mock.patch.object(ekip_kos, "oto_al_acik", return_value=True),
+            mock.patch.object(kos, "_test_komutu", return_value="py -m unittest"),
+        ):
+            satirlar = ekip_kos.oto_al(self.ayar, lambda _k, _d: (1, self.cikti()))
+        self.assertTrue(any("KIRIK" in s for s in satirlar), satirlar)
+        o = next(x for x in olay.oku(self.ayar.durum_dizini) if x["olay"] == "ekip_oto_al_red")
+        self.assertEqual([h.split()[1] for h in o["hatalar"]], ["test_a", "test_b"])
+        metin = (self.ayar.durum_dizini / o["gunluk"]).read_text(encoding="utf-8")
+        for parca in (f"yh/laptop/{k}", "AssertionError: 1 != 2", "ValueError: asıl neden"):
+            self.assertIn(parca, metin)

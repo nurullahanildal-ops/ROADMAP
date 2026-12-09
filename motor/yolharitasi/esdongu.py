@@ -19,10 +19,12 @@ from __future__ import annotations
 import contextlib
 import re
 import subprocess
+import time
 from collections.abc import Callable
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from . import ayar as ayar_modulu
 from . import is_agaci, is_birlestir, kos, paralel_sinama, yuva
@@ -112,6 +114,22 @@ def _eski_dal_sil(kok: Path, kod: str) -> None:
     is_agaci.kapat(kok, kod, dal_koru=True)
     if _dal_var(kok, kod) and not is_agaci.yol(kok, kod).exists():
         _g(kok, "branch", "-q", "-D", is_agaci.dal(kod))
+
+
+BIRLESIM_DENEME = 5
+BIRLESIM_ARA = 0.2  # sn; bekleme her denemede bu kadar uzar
+
+
+def _birlestir(ayar: Ayar, kod: str) -> dict[str, Any]:
+    """MOT-KOS-134: `git merge` başlamadan önce kirli izlenen dosyaların kopyasını alır (`stash create`). Öbür yuvanın işçisi
+    o an harita notunu yazıyorsa git yarım dosya okur (`short read while indexing … stash failed`) ve birleşim hiç başlamaz.
+    `hata` durumunda ağaç ve dal yerindedir: kısa arayla yeniden denenir, biten iş boşa seriye dönmez."""
+    for i in range(1, BIRLESIM_DENEME):
+        r = is_birlestir.birlestir(ayar, kod)
+        if r["durum"] != "hata":
+            return r
+        time.sleep(BIRLESIM_ARA * i)
+    return is_birlestir.birlestir(ayar, kod)
 
 
 def _agac_commit(wt: Path, kod: str) -> bool:
@@ -318,8 +336,11 @@ class Dongu:
                 _bosalt(ayar, m.id)
                 kapandi = False
             else:
-                r = is_birlestir.birlestir(ayar, m.kod)
-                olay.yaz(ayar.durum_dizini, "kos_birlestir", id=m.id, durum=r["durum"], yuva=is_.yuva)
+                r = _birlestir(ayar, m.kod)
+                olay.yaz(
+                    ayar.durum_dizini, "kos_birlestir", id=m.id, durum=r["durum"], yuva=is_.yuva,
+                    **({"neden": r.get("neden")} if r["durum"] == "hata" else {}),
+                )
                 if r["durum"] in ("cakisma", "kirildi", "hata"):
                     self.seri.add(m.kod)
                     _bosalt(ayar, m.id)  # iş ana dala girmedi: madde bitmiş sayılmaz; deneme olarak kaydedilir
