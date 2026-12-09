@@ -3,24 +3,22 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%99 bitti** (1091 / 1101) · FAZ %91 · bitiş ~5 gün
+**%99 bitti** (1101 / 1106) · FAZ %92 · bitiş ~5 gün
 
-**Kilometre taşları:** FAZ 0 Keşif ve ana plan %91 · FAZ 1 Ortak Git altyapısı %97 · FAZ 2 Laptop katılım kapısı %91 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %90 · v1.0 Açık sürüm %75
+**Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · FAZ 2 Laptop katılım kapısı %92 · FAZ 3 Ortak sözleşmeler ve çekirdek %0 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6 C diski ve fiziksel düzen %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 8 VAREZ tam entegrasyon %0 · FAZ 9 Ortak doğrulama ve teslim %0 · v0.1 Özel yetenek reposu %90 · v1.0 Açık sürüm %75
 
-▶ **Şimdi:** [[FAZ 0 Keşif ve ana plan 4 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-31|EKO-KSF-31 Önlem: Eklenti testinde kendiliğinden komut gerçek yh komutunu koşar]] · Ekosistem › FAZ 0 Keşif ve ana plan (4. parça) › 31
-**Sıradaki:** 1. [[FAZ 2 Laptop katılım kapısı 2 — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-8|EKO-KTL-8]]
-**Açık sorunlar (1):** [[S-0088 yh kos teşhis (bağımlılık) MOT-KOS-119 kodu kendi|S-0088]]
-**Bitiş:** en iyi ~4 gün · olası ~5 gün · kötü ~1 hafta · güven orta (54 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[FAZ 2 Laptop katılım kapısı 2 — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-8|EKO-KTL-8 Kilometre sınaması kaldı: FAZ 2 Laptop katılım kapısı — sınama komutu geçmedi: kanıt dosyası: yol-haritasi/rapor/eko-kapi-laptop.md]] · Ekosistem › FAZ 2 Laptop katılım kapısı (2. parça) › 8
+**Bitiş:** en iyi ~4 gün · olası ~5 gün · kötü ~7 gün · güven orta (55 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Ekosistem %95"]
-  P --> K1["Motor %99"]
+  P --> K0["Ekosistem %99"]
+  P --> K1["Motor %100"]
   P --> K2["Eklenti %100"]
   P --> K3["Yayın · son evre %89"]
-  M0(["FAZ 0 Keşif ve ana plan"])
-  M1(["FAZ 1 Ortak Git altyapısı"])
+  M0(["FAZ 0 Keşif ve ana plan ✓"])
+  M1(["FAZ 1 Ortak Git altyapısı ✓"])
   M0 --> M1
   M2(["FAZ 2 Laptop katılım kapısı"])
   M1 --> M2
@@ -71,8 +69,7 @@ flowchart TD
 - ~~[[FAZ 1 Ortak Git altyapısı 3 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı (3. parça)]]~~
 - ~~[[FAZ 1 Ortak Git altyapısı 4 — Masaüstünde LAN'a özel Gitea, sağlayıcı adaptörü|FAZ 1 Ortak Git altyapısı (4. parça)]]~~
 - ~~[[FAZ 2 Laptop katılım kapısı — Laptop ortak depo ve görev ağacına bağlanır|FAZ 2 Laptop katılım kapısı]]~~
-- **[[FAZ 2 Laptop katılım kapısı 2 — Laptop ortak depo ve görev ağacına bağlanır|FAZ 2 Laptop katılım kapısı (2. parça)]]**
-  - [[FAZ 2 Laptop katılım kapısı 2 — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-8|8 Kilometre sınaması kaldı: FAZ 2 Laptop katılım kapısı — sınama komutu geçmedi: kanıt dosyası: yol-haritasi/rapor/eko-kapi-laptop.md]] · sıra 1
+- ~~[[FAZ 2 Laptop katılım kapısı 2 — Laptop ortak depo ve görev ağacına bağlanır|FAZ 2 Laptop katılım kapısı (2. parça)]]~~
 - **[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör|FAZ 3 Ortak sözleşmeler ve çekirdek]]**
   - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1|1 Katalog çekirdeği]] · sıra —
     - [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-1a|1a Sürümlü şema]] · sıra —
@@ -256,6 +253,7 @@ flowchart TD
 - ~~[[Plan yürütücü 25 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (25. parça)]]~~
 - ~~[[Plan yürütücü 26 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (26. parça)]]~~
 - ~~[[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (27. parça)]]~~
+- ~~[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (28. parça)]]~~
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~

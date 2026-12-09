@@ -618,3 +618,35 @@ class KirikGunlukTesti(EkipKurulum):
         metin = (self.ayar.durum_dizini / o["gunluk"]).read_text(encoding="utf-8")
         for parca in (f"yh/laptop/{k}", "AssertionError: 1 != 2", "ValueError: asıl neden"):
             self.assertIn(parca, metin)
+
+
+class OtoAlAsamaTesti(EkipKurulum):
+    """MOT-KOS-135: ekip dalı sınanırken sürücü canlı kayda aşama yazar (panel takılma sanmaz), bitince kaldırır."""
+
+    def test_sinama_surerken_asama_var_sonra_yok(self) -> None:
+        k = paket_kodu(kos.sonraki(self.lap)).lower()
+        (self.laptop / "is.txt").write_text("iş\n", encoding="utf-8")
+        islem._kutu(self.lap, k, "x")
+        ekip_kos.kapat(self.lap, k, k.upper(), "deneme", "x")
+        kos._canli_kaydet(self.ayar, {"surucu": {"pid": os.getpid()}}, 1000.0)
+        gorulen: dict[str, Any] = {}
+
+        def calistir(_komut: str, _dizin: Path) -> tuple[int, str]:
+            v = kos.canli_oku(self.ayar)
+            gorulen["asama"] = v.get("asama")
+            gorulen["metin"] = kos.canli_metni(self.ayar, saat=lambda: float(v["asama"]["baslangic"]) + 300)  # type: ignore[index]
+            return 0, "Ran 1 test in 0.1s\n\nOK"
+
+        with (
+            mock.patch.object(ekip_kos, "oto_al_acik", return_value=True),
+            mock.patch.object(kos, "_test_komutu", return_value="py -m unittest"),
+        ):
+            satirlar = ekip_kos.oto_al(self.ayar, calistir)
+        dal = f"yh/laptop/{k}"
+        a = gorulen["asama"]
+        self.assertIsInstance(a, dict)
+        self.assertEqual(a["metin"], f"ekip dalı sınanıyor: {dal}")
+        self.assertIsInstance(a["baslangic"], float)
+        self.assertIn(f"ekip dalı sınanıyor: {dal} 5 dk", gorulen["metin"])
+        self.assertTrue(any("birleşti" in s for s in satirlar), satirlar)
+        self.assertNotIn("asama", kos.canli_oku(self.ayar))

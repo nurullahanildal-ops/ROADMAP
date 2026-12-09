@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-09
 dugum: mot-kos-135
+uygulandi: 2026-12-09
 ---
 # K-0577 Yeni maddelerde yer / sıra: MOT-KOS-135 sırasız olabilir: MOT-KOS-134 ile aynı dosya (motor/yolharitasi/ekip_kos.py), aralarında bağ yok. Ne yapılsın?
 
