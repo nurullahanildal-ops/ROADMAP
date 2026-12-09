@@ -5,7 +5,7 @@
 Kişi yeni bir projeye başlarken ya da yarım projede kaybolmuşken ona yol gösterir. Doğru planı kurar, doğru analizi yapar,
 doğru soruyu sorar. Dosyaları düzenler, projenin ana haritasını gösterir; kişi uyurken plan ilerler. Bir konuda ayrıntılı plan
 çıkarır, benzerlerini bularak proje mimarisine yardım eder. Büyük yarım projelerde yol gösterir ve token tasarrufu sağlar.
-Projeyle ilgili araştırma yaparak fikri geliştirir. Bir dış ajan da yh'yi sürebilir; sorular kişinin telefonuna gider.
+Projeyle ilgili araştırma yaparak fikri geliştirir. Bir dış ajan da yh'yi sürebilir; sorular kişinin telefonuna gider. Birden çok projeyi tek çalışma alanında toplar: kayıtlı projeler izin engeli olmadan gezilir, kokpitten seçilir; bir asistan (ör. Varez) bu kayıtla işi doğru projeye, o projenin kuralları ve skill'leriyle yönlendirir.
 
 Claude Code için bir skill ve motor. Yeni sohbette `/yh` yaz; Claude kaldığın yeri söyler, sıradaki işi alır, kanıtla kapatır
 ve sonunda ne yapacağını yazan SONRAKİ ADIM kartını verir. Harita düz md notlarında durur; durumu motor tutar, Claude notları
