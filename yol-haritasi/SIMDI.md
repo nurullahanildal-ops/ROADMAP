@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %93 (1148 / 1229 yaprak) · güncellendi 2026-12-09T21:40:40+03:00
+yol-haritasi · %93 (1149 / 1229 yaprak) · güncellendi 2026-12-09T21:42:22+03:00
 
-▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-1b|EKO-DSK-1b]]** Doğrula-kopyala-karşılaştır · sırada
-  Ekosistem › FAZ 6 C diski ve fiziksel düzen › 1 › 1b
+▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-1c|EKO-DSK-1c]]** Junction / symlink kapısı · sırada
+  Ekosistem › FAZ 6 C diski ve fiziksel düzen › 1 › 1c
 
 ## Sırada
 
-1. [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-1b|EKO-DSK-1b]] Doğrula-kopyala-karşılaştır
+1. [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-1c|EKO-DSK-1c]] Junction / symlink kapısı
 2. [[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-3a|EKO-CKR-3a]] Görev dağıtım kuralı
 3. [[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-10a|EKO-CKR-10a]] Şema bicim 2
 4. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-7a|EKO-DSK-7a]] Yol etkisi sorgusu
@@ -23,4 +23,4 @@ yol-haritasi · %93 (1148 / 1229 yaprak) · güncellendi 2026-12-09T21:40:40+03:
 
 - [[S-0150 Skill önerisi «eko-ckr» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 1173
+Biten / iptal yaprak: 1174

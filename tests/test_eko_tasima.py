@@ -1,4 +1,4 @@
-"""EKO-DSK-1a: taşıma manifesti."""
+"""EKO-DSK-1a / 1b: taşıma manifesti ve doğrulamalı kopya."""
 
 from __future__ import annotations
 
@@ -8,7 +8,9 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
+from unittest import mock
 
 from yolharitasi.eko import tasima
 from yolharitasi.hata import YhHata
@@ -121,6 +123,84 @@ class ManifestTestleri(_Gecici):
             _yaz(yol, veri)
             with self.subTest(veri=veri), self.assertRaises(YhHata):
                 tasima.oku(yol)
+
+
+class KopyaTestleri(_Gecici):
+    def setUp(self) -> None:
+        super().setUp()
+        self.yedek = self.ust / "yedek" / "proje"
+
+    def test_yedek_ve_hedef_esit_kaynak_durur(self) -> None:
+        (self.kaynak / "bos").mkdir()
+        _yaz(self.kaynak / "ayar.txt", f"yol={self.kaynak}\n".encode())
+        os.utime(self.kaynak / "a.txt", (1_000_000_000, 1_000_000_000))
+        disari = self.ust / "settings.json"
+        _yaz(disari, f"{self.kaynak.as_posix()}\n".encode())
+        m = tasima.cikar(self.kaynak, self.hedef, ek=[disari])
+        k = tasima.kopyala(m, self.yedek)
+        for kok in (self.kaynak, self.hedef, self.yedek):
+            self.assertEqual(tasima.agac(kok).sha256, m.agac_sha256)
+        self.assertEqual(int((self.hedef / "a.txt").stat().st_mtime), 1_000_000_000)
+        self.assertEqual(
+            k.yol_onerileri,
+            (
+                f"{self.hedef / 'ayar.txt'}:1: {self.kaynak} yerine {self.hedef}",
+                f"{disari}:1: {self.kaynak} yerine {self.hedef}",
+            ),
+        )
+        self.assertEqual(k.geri_alma, m.geri_alma)
+        self.assertEqual((self.hedef / "ayar.txt").read_bytes(), (self.kaynak / "ayar.txt").read_bytes())
+
+    def test_uzun_yol(self) -> None:
+        goreli = "/".join(["k" * 60] * 5) + "/u.txt"
+        uzun = Path(tasima._uzun(self.kaynak / goreli))
+        _yaz(uzun, b"uzun")
+        self.addCleanup(lambda: [shutil.rmtree(tasima._uzun(p), ignore_errors=True) for p in self.ust.iterdir()])
+        m = tasima.cikar(self.kaynak, self.hedef)
+        tasima.kopyala(m, self.yedek)
+        self.assertIn(goreli, [d.yol for d in tasima.agac(self.hedef).dosyalar])
+
+    def test_manifestten_sonra_degisen_kaynak_kopyalanmaz(self) -> None:
+        m = tasima.cikar(self.kaynak, self.hedef)
+        _yaz(self.kaynak / "a.txt", b"iki\n")
+        with self.assertRaisesRegex(YhHata, "farklı: a.txt"):
+            tasima.kopyala(m, self.yedek)
+        self.assertFalse(self.hedef.exists())
+        self.assertFalse(self.yedek.exists())
+
+    def test_dolu_hedef_ya_da_yedek_ezilmez(self) -> None:
+        m = tasima.cikar(self.kaynak, self.hedef)
+        for dolu in (self.hedef, self.yedek):
+            _yaz(dolu / "var.txt", b"x")
+            with self.subTest(dolu=dolu), self.assertRaisesRegex(YhHata, "boş değil"):
+                tasima.kopyala(m, self.yedek)
+            self.assertEqual([p.name for p in dolu.iterdir()], ["var.txt"])
+            shutil.rmtree(dolu)
+
+    def test_ic_ice_yedek(self) -> None:
+        m = tasima.cikar(self.kaynak, self.hedef)
+        for yedek in (self.kaynak / "y", self.hedef, self.hedef / "y", self.ust):
+            with self.subTest(yedek=yedek), self.assertRaisesRegex(YhHata, "iç içe"):
+                tasima.kopyala(m, yedek)
+
+    def test_bozuk_kopya_yakalanir(self) -> None:
+        m = tasima.cikar(self.kaynak, self.hedef)
+        asil = tasima._robocopy
+
+        def bozan(kaynak: Path, hedef: Path) -> None:
+            asil(kaynak, hedef)
+            if hedef == self.hedef:
+                _yaz(hedef / "a.txt", b"boz\n")
+
+        with mock.patch.object(tasima, "_robocopy", bozan), self.assertRaisesRegex(YhHata, "hedef manifestle"):
+            tasima.kopyala(m, self.yedek)
+        self.assertEqual(tasima.agac(self.kaynak).sha256, m.agac_sha256)
+
+    def test_baglantili_manifest_kopyalanmaz(self) -> None:
+        m = replace(tasima.cikar(self.kaynak, self.hedef), baglantilar=("bag",))
+        with self.assertRaisesRegex(YhHata, "bağlantı"):
+            tasima.kopyala(m, self.yedek)
+        self.assertFalse(self.yedek.exists())
 
 
 @unittest.skipIf(shutil.which("git") is None, "git yok")

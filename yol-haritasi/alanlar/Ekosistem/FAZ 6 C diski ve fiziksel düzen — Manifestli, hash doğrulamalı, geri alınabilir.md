@@ -17,11 +17,12 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: dosya: motor/yolharitasi/eko/tasima.py; dosya: tests/test_eko_tasima.py; test 18/18
-  - [ ] **1b** Doğrula-kopyala-karşılaştır [id:: eko-dsk-1b] [dependsOn:: eko-dsk-1a] ^eko-dsk-1b
+  - [x] **1b** Doğrula-kopyala-karşılaştır [id:: eko-dsk-1b] [dependsOn:: eko-dsk-1a] ^eko-dsk-1b
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - dosyalar:: motor/yolharitasi/eko/tasima.py, tests/test_eko_tasima.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 29/29; dosya: motor/yolharitasi/eko/tasima.py; dosya: tests/test_eko_tasima.py; ruff ve mypy temiz
   - [ ] **1c** Junction / symlink kapısı [id:: eko-dsk-1c] [dependsOn:: eko-dsk-1b] ^eko-dsk-1c
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - sade:: bulunursa durur, kişiye sorar
