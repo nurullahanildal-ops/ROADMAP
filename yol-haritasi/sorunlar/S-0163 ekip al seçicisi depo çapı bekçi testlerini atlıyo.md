@@ -3,9 +3,10 @@ tur: sorun
 id: S-0163
 madde: mot-ekp-17
 sorun_turu: hata
-durum: acik
+durum: kapali
 tarih: 2026-12-09
 cozum: mot-ekp-22
+kapanis: 2026-12-09
 ---
 # S-0163 ekip al seçicisi depo çapı bekçi testlerini atlıyor
 

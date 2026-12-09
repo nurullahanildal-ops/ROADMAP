@@ -145,9 +145,10 @@ Amaç: İkinci makine (laptop) ya da başka geliştirici GitHub deposunu klonlay
   - oncelik:: P0
   - sorun:: S-0161
   - kanit:: test 70/70 (test_ekip_al, test_ekip_kos, test_ekip_esit, test_altsurec_kodlama) · ruff/mypy temiz · dosya: motor/yolharitasi/ekip_kos.py
-- [ ] **22** Çözüm: ekip al seçicisi depo çapı bekçi testlerini atlıyor [id:: mot-ekp-22] ^mot-ekp-22
+- [x] **22** Çözüm: ekip al seçicisi depo çapı bekçi testlerini atlıyor [id:: mot-ekp-22] ^mot-ekp-22
   - oncelik:: P0
   - sorun:: S-0163
+  - kanit:: test 100/100 (test_ekip_al, test_ekip_kos, test_ekip_esit, test_test_secimi_92, test_ayar) · ruff/mypy temiz · bekçi listesi 59/60, tek hata önceden var (test_bekci, K-0659) · dosya: motor/yolharitasi/ekip_kos.py
 - [ ] **23** Çözüm: Elle commit test kapısından geçmiyor [id:: mot-ekp-23] ^mot-ekp-23
   - oncelik:: P0
   - sorun:: S-0165

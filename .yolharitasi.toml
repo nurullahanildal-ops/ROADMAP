@@ -49,6 +49,29 @@ planlar = "docs/*.md"
 oto_al = true
 # Kişi isteği 2026-12-09 ("gereksiz tam test koşma"): laptop dalı yalnız değiştirdiği dosyalara bağlı testlerle sınanır.
 sina = "etkilenen"
+# Bütün depoyu tarayan bekçi testleri import bağıyla seçilemez, her dalda koşar (S-0163; toplam ~20 sn).
+# Yeni bekçi testi yazılınca buraya eklenir.
+her_zaman = [
+  "tests/test_acik_stdin.py",
+  "tests/test_altsurec_kodlama.py",
+  "tests/test_altsurec_temp.py",
+  "tests/test_baslatici_kipi.py",
+  "tests/test_bekci.py",
+  "tests/test_cp1252_giris.py",
+  "tests/test_ice_aktarma_dongu.py",
+  "tests/test_kaynak_kontrol_karakteri_89.py",
+  "tests/test_komut_tek_kaynak.py",
+  "tests/test_miras_onlem_118.py",
+  "tests/test_pid_canli_108.py",
+  "tests/test_powershell_regex_onlem_150.py",
+  "tests/test_readme.py",
+  "tests/test_sablon_ust_duzey.py",
+  "tests/test_satir_sonu_lf.py",
+  "tests/test_ssh_secim_onlem_152.py",
+  "tests/test_sure_siniri_onlem.py",
+  "tests/test_surum_taban_101.py",
+  "tests/test_tarayici_korumasi_115.py",
+]
 # Kişi isteği 2026-12-06: iki makine `ekip dinle` turunda (dakikada bir) kendiliğinden eşitlenir: geride kalan ana dal
 # ileri sarılır, laptop birleşmiş iş dalından ana dala döner; masaüstü koşu yokken de laptop dallarını alır,
 # 10 dk dokunulmamış harita notlarını commit'leyip iter (ekip_esit.py).

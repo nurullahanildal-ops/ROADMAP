@@ -69,3 +69,9 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - kaynak:: ders Skill talimatı paket sözleşmesini tekrarlamamalı, çelişmemel
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
+- [ ] **41** Önlem: Boş test seçimi geçti sayılmaz [id:: eko-ksf-41] ^eko-ksf-41
+  - oncelik:: P1
+  - ders:: Boş test seçimi geçti sayılmaz
+  - kaynak:: ders Boş test seçimi geçti sayılmaz
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium

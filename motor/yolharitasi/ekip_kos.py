@@ -560,14 +560,23 @@ def sina_kipi(ayar: Ayar) -> str:
 
 def etkilenen_komut(ayar: Ayar, agac: Path, komut: str) -> str | None:
     """Birleşik geçici ağaçta dalın değiştirdiği yollara bağlı testleri koşan komut; bağlı test yoksa None. Dalın getirdiği
-    yeni test dosyası (ana kökte henüz yok) doğrudan seçilir."""
+    yeni test dosyası (ana kökte henüz yok) doğrudan seçilir. Bağlı test varsa `her_zaman` bekçileri de eklenir."""
     from .kos import etkilenen_testler, secili_komut
 
     _, degisen, _ = _git(agac, "diff", "--name-only", "--no-renames", f"{ana_dal(ayar)}...HEAD", zaman=60)
     yollar = [y.strip() for y in degisen.splitlines() if y.strip()]
     testler = set(etkilenen_testler(ayar, yollar, komut))
     testler |= {y for y in yollar if re.fullmatch(r"tests/test_[^/]*\.py", y) and (agac / y).is_file()}
+    if testler:  # boş seçim bekçilerle dolmaz: tam takıma düşer (S-0161)
+        testler |= {y for y in her_zaman(ayar) if (agac / y).is_file()}
     return secili_komut(ayar, sorted(testler), komut)
+
+
+def her_zaman(ayar: Ayar) -> list[str]:
+    """`[ekip] her_zaman`: etkilenen kipinde her dalda koşan test dosyaları (köke göreli). Bütün depoyu tarayan bekçi
+    testi değişen dosyayı import etmez, bağdan seçilemez (S-0163)."""
+    v = ayar.ham.get("ekip", {}).get("her_zaman", [])
+    return [str(y).strip().replace("\\", "/") for y in v] if isinstance(v, list) else []
 
 
 def _komut_calistir(komut: str, dizin: Path) -> tuple[int, str]:
