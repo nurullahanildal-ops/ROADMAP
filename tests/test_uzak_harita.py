@@ -4,13 +4,17 @@ from __future__ import annotations
 
 import contextlib
 import io
+import os
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
+from yolharitasi import ayar as ayar_modulu
 from yolharitasi import cli, git, kos
 from yolharitasi.ayar import yukle
+from yolharitasi.hata import YhHata
 
 
 def _g(dizin: Path, *a: str) -> str:
@@ -75,6 +79,69 @@ class UzakHaritaUcTanUca(unittest.TestCase):
         self.assertTrue(kos.harita_commit(ayar, _M(), "yh gece"))  # type: ignore[arg-type]
         self.assertNotIn("Roadmap.md", _g(self.harita, "status", "--porcelain"))
         self.assertEqual(_g(self.kod, "status", "--porcelain").split(), ["M", "uygulama.py"])
+
+
+class HafifKimlik(unittest.TestCase):
+    """EKO-CKR-15: proje klasöründeki hafif kimlik, yh deposundaki harita köküne yönlendirir."""
+
+    def setUp(self) -> None:
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        ana = Path(t.name).resolve()
+        self.depo, self.proje = ana / "depo", ana / "proje"
+        self.harita = self.depo / "projeler" / "t"
+        self.harita.mkdir(parents=True)
+        (self.proje / "alt").mkdir(parents=True)
+        (self.harita / ".yolharitasi.toml").write_text(
+            '[proje]\nad = "t"\nkod = "T"\nkod_dizini = "../../../proje"\n', encoding="utf-8"
+        )
+        self._kimlik("projeler/t")
+        yama = mock.patch.object(ayar_modulu, "DEPO_KOKU", self.depo)
+        yama.start()
+        self.addCleanup(yama.stop)
+        ortam = mock.patch.dict(os.environ)
+        ortam.start()
+        self.addCleanup(ortam.stop)
+        os.environ.pop("YH_KOK", None)
+        os.environ.pop("YH_SALT_OKUMA", None)
+
+    def _kimlik(self, harita: str) -> None:
+        (self.proje / ".yolharitasi.toml").write_text(
+            f'[proje]\nad = "t"\nkod = "T"\n[baglanti]\nharita = "{harita}"\n', encoding="utf-8"
+        )
+
+    def test_kok_verilince_haritaya_gider(self) -> None:
+        ayar = yukle(self.proje)
+        self.assertEqual(ayar.kok, self.harita)
+        self.assertEqual(ayar.kod_kok, self.proje)
+        self.assertFalse(ayar.salt_okuma)
+
+    def test_proje_alt_klasorunden_bayraksiz(self) -> None:
+        with contextlib.chdir(self.proje / "alt"):
+            ayar = yukle()
+        self.assertEqual(ayar.kok, self.harita)
+        self.assertFalse(ayar.salt_okuma)
+
+    def test_yh_kok_harita_iken_projeden_yazilir(self) -> None:
+        os.environ["YH_KOK"] = str(self.harita)
+        with contextlib.chdir(self.proje):
+            self.assertFalse(yukle().salt_okuma)
+
+    def test_depo_disi_yol_reddedilir(self) -> None:
+        for kotu in ("../proje", self.harita.as_posix() + "/../../../proje", "", "."):
+            self._kimlik(kotu)
+            with self.assertRaisesRegex(YhHata, "yh deposunun içinde"):
+                yukle(self.proje)
+
+    def test_harita_yoksa_acik_hata(self) -> None:
+        self._kimlik("projeler/yok")
+        with self.assertRaisesRegex(YhHata, "bağlı harita yok"):
+            yukle(self.proje)
+
+    def test_zincir_reddedilir(self) -> None:
+        (self.harita / ".yolharitasi.toml").write_text('[baglanti]\nharita = "projeler/t"\n', encoding="utf-8")
+        with self.assertRaisesRegex(YhHata, "da hafif kimlik"):
+            yukle(self.proje)
 
 
 if __name__ == "__main__":
