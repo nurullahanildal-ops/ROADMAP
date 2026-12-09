@@ -4,7 +4,7 @@ import re
 import unittest
 
 from tests.ornek import KasaTesti
-from yolharitasi import beyin, devir, evre, olay
+from yolharitasi import beyin, devir, evre, kos, olay
 from yolharitasi.hata import YhHata
 from yolharitasi.sira import bekleme_nedeni, son_evre_bekleyenler
 
@@ -59,6 +59,17 @@ class EvreAcKapatTesti(KasaTesti):
         kart = devir.kart(self.ayar, yaz=False)
         self.assertIn("son evre bekliyor: 1 iş", kart)
         self.assertIn("yh evre ac son", kart)
+
+    def test_yuruyen_son_evre_maddesi_kosuyu_kilitlemez(self) -> None:
+        # 2026-12-09: işçi son evre maddesinde (YAY-HER-12b) yeni madde açtı, kapanış kapıya takıldı; `[/]` kalan madde
+        # her seçimde dönüp iki makinenin koşusunu "son evre: proje bitmedi" diye bekletti, açılan maddeler yürümedi
+        self.not_yaz(SES, self.not_metni(SES).replace("- [ ] **6** Yayın", "- [/] **6** Yayın"))
+        self.assertEqual(self.harita().madde("be-ses-6").kutu, "/")
+        p = kos.sonraki(self.ayar)
+        self.assertNotIn("son evre", p)
+        self.assertEqual(self.harita().madde("be-ses-6").kutu, " ")
+        birakilan = [o for o in olay.oku(self.ayar.durum_dizini) if o.get("olay") == "kos_geri_birakildi"]
+        self.assertEqual(birakilan[-1]["id"], "be-ses-6")
 
 
 if __name__ == "__main__":

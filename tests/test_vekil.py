@@ -276,6 +276,26 @@ class EkipVekilTesti(_Ev, EkipKurulum):
         self.assertTrue((self.kok / "elle.txt").is_file())
         self.assertEqual(git(self.kok, "rev-parse", "HEAD"), git(self.kok, "rev-parse", "origin/main"), "itildi")
 
+    def test_bosta_ana_kirli_harita_notuyla_alir(self) -> None:
+        # ders 2026-12-09: elle kapanıştan kalan not uzakta da değişince merge "would be overwritten" diye reddetti,
+        # ana makine eşitlenemeden bekledi
+        not_ = self.ayar.harita / "elle.md"
+        not_.write_text("a\nb\nc\n", encoding="utf-8")
+        git(self.kok, "add", "-A")
+        git(self.kok, "commit", "--quiet", "-m", "not")
+        git(self.kok, "push", "--quiet", "origin", "main")
+        git(self.laptop, "fetch", "--quiet", "origin")
+        git(self.laptop, "checkout", "--quiet", "-B", "elle", "origin/main")
+        uzak = self.laptop / not_.relative_to(self.kok)
+        uzak.write_text("a\nb\nc\nd\n", encoding="utf-8")
+        git(self.laptop, "commit", "--quiet", "-am", "uzak not")
+        git(self.laptop, "push", "--quiet", "origin", "elle:main")
+        not_.write_text("A\nb\nc\n", encoding="utf-8")
+        self.assertTrue(ekip_kos.bosta_esitle(self.ayar))
+        self.assertEqual(not_.read_text(encoding="utf-8"), "A\nb\nc\nd\n")
+        self.assertEqual(git(self.kok, "rev-parse", "HEAD"), git(self.kok, "rev-parse", "origin/main"), "itildi")
+        self.assertEqual(ekip_kos.kirli_yollar(self.kok), [])
+
     def test_kapanmadi_beklerken_elle_kapanan_madde_gorulur(self) -> None:
         # ders: sürücü "2 deneme kapanmadı" beklerken madde başka oturumda kapatılıp itilmişti
         git(self.laptop, "fetch", "--quiet", "origin")
