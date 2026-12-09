@@ -12,7 +12,9 @@ from pathlib import Path
 
 from tests.test_eklenti_bant_islem import EXT, NODE, node, surum
 
-OKUYAN = {"surum", "uret", "proje", "eko"}  # `uret` yalnız verilen kökün türetilmiş dosyalarını yazar
+# `uret` yalnız verilen kökün türetilmiş dosyalarını yazar; `operasyon` (Canlı koşu modeli) yalnız okur. Kontrolü
+# (`operasyon kontrol`) ayrı sayılır: kendiliğinden çağrılırsa test düşer.
+OKUYAN = {"surum", "uret", "proje", "eko", "operasyon"}
 
 BETIK = r"""
 let kuyruk=[],no=0;const kur=(f)=>{kuyruk.push({id:++no,f});return{id:no,unref(){}}};
@@ -31,7 +33,9 @@ window:{createStatusBarItem:()=>({show(){},hide(){}}),showWarningMessage(){},sho
   createWebviewPanel:()=>({reveal(){},onDidDispose(){},onDidChangeViewState(){},webview:web()})},
 commands:{registerCommand:(a,f)=>{kom[a]=f;return{dispose(){}}},executeCommand(){}}};
 if(s.kip)vscode.ExtensionMode={Production:1,Development:2,Test:3};
-const calistir=(k,a,cb)=>{const i=a.indexOf("yolharitasi")+1;cagri.push(a[i]==="--kok"?a[i+2]:a[i]);
+const calistir=(k,a,cb)=>{const i=a.indexOf("yolharitasi")+1;
+const j=a[i]==="--kok"?i+2:i;const op=a[j]==="operasyon"&&a[j+1]==="kontrol";
+cagri.push(a[j]+(op?" kontrol":""));
   cb(null,a.includes("surum")?s.surum:"","")};
 ext.activate({subscriptions:[],extensionMode:s.kip,workspaceState:{get(){},update(){}}},vscode,calistir);
 bosalt();

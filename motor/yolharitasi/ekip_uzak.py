@@ -13,6 +13,10 @@
 
 İstek yalnız kip taşır (`gece` | `kos`); komut taşımaz: uzaktan keyfi komut çalışmaz. Ref biçimi `ekip.py` sahipliğiyle
 aynı: boş ağaçlı commit, iletisi JSON.
+
+Kontrol isteği (kokpit Canlı koşu paneli): `refs/yh/kontrol/<hedef>` yalnız `dur` | `duraklat` | `devam` taşır; hedef
+`operasyon.uzak_uygula` ile var olan işlemi uygular (`kos dur --kisi`, `yh duraklat`, `yh devam`). Başlatma isteğinden ayrı
+ref: eski motor bu ref'i okumaz, "dur" isteğini başlatma sanmaz. Nabız `op` bölümünü (`operasyon.nabiz_ozeti`) taşır.
 """
 
 from __future__ import annotations
@@ -33,6 +37,7 @@ from .ayar import Ayar
 from .hata import YhHata
 
 ISTEK = "refs/yh/istek/"
+KONTROL = "refs/yh/kontrol/"
 NABIZ = "refs/yh/nabiz/"
 KIPLER = ("gece", "kos")
 NABIZ_SN = 600  # durum değişmese de bu sürede bir nabız itilir
@@ -107,9 +112,33 @@ def istek_gonder(kok: Path, hedef: str, kip: str = "gece") -> tuple[bool, str]:
     return True, f"{hedef}: başlatma isteği gönderildi (kip {kip}); makine açıksa ~1 dakikada başlar{ek}"
 
 
-def _tuket(kok: Path, ad: str, sha: str) -> bool:
+def kontrol_gonder(kok: Path, hedef: str, eylem: str) -> tuple[bool, str]:
+    """Hedef makineye kontrol isteği (`dur` | `duraklat` | `devam`). Bekleyen istek varsa üstüne yazılmaz (çift basış
+    ikinci istek açmaz). Döner: (gönderildi mi, kişiye metin)."""
+    from . import ekip_kos, operasyon
+
+    if not ekip_kos.rol(kok):
+        return False, "ekip kipi kapalı (yh ekip kip ana|uye)"
+    if eylem not in operasyon.UZAK_EYLEMLER:
+        raise YhHata(f"ekip kontrol: eylem {eylem!r} yok ({' | '.join(operasyon.UZAK_EYLEMLER)})")
+    hedef, biz = _makine(hedef), ekip.makine_adi(kok)
+    if hedef == biz:
+        return False, f"{hedef} bu makine; kontrol burada uygulanır"
+    ref = KONTROL + hedef
+    var = _refler(kok, KONTROL)
+    if hedef in var:
+        o = _oku(kok, KONTROL, {hedef: var[hedef]})[hedef]
+        return False, f"{hedef}: bekleyen kontrol isteği var ({o.get('eylem', '?')}, {o.get('zaman', '?')}); eş henüz almadı"
+    sha = _commit(kok, {"isteyen": biz, "eylem": eylem, "zaman": _zaman()})
+    kod, cikti, e = ekip._git(kok, "push", "--quiet", f"--force-with-lease={ref}:", ekip.UZAK, f"{sha}:{ref}")
+    if kod != 0:
+        return False, f"{hedef}: istek gönderilemedi: {(e or cikti)[:200]}"
+    return True, f"{hedef}: {eylem} isteği gönderildi; eş ~1 dakikada uygular, sonucu nabzıyla gelir"
+
+
+def _tuket(kok: Path, ad: str, sha: str, onek: str = ISTEK) -> bool:
     """İsteği siler; yalnız okunan istekse (arada değiştiyse başkası tüketmiş / yenisi gelmiş sayılır)."""
-    ref = ISTEK + ad
+    ref = onek + ad
     return ekip._git(kok, "push", "--quiet", f"--force-with-lease={ref}:{sha}", ekip.UZAK, f":{ref}")[0] == 0
 
 
@@ -149,12 +178,17 @@ def _bekliyor(ayar: Ayar, kosu: bool) -> str:
 def _nabiz(ayar: Ayar, kosu: bool, kip: str, saat: Callable[[], float]) -> str:
     """Nabzı gerekiyorsa iter: durum (koşu, kip, rol, yürüyen madde) değiştiyse ya da `NABIZ_SN` geçtiyse.
     Adım sayısı ve ölçüm durum sayılmaz (her turda itilmesin); madde değişince ya da süre dolunca gider."""
-    from . import ekip_kos, haritaveri
+    from . import ekip_kos, haritaveri, operasyon
 
     kok, biz = ayar.kok, ekip.makine_adi(ayar.kok)
     yol = ayar.durum_dizini / SON_NABIZ
     madde, adim = _yuruyen(ayar, kosu)
-    durum = {"kosu": kosu, "kip": kip, "rol": ekip_kos.rol(kok), "madde": madde, "bekliyor": _bekliyor(ayar, kosu)}
+    try:
+        op: dict[str, Any] | None = operasyon.nabiz_ozeti(ayar, saat)
+    except Exception:  # noqa: BLE001  ayrıntı üretilemese de nabız gider (panel "ayrıntı yok" yazar)
+        op = None
+    durum = {"kosu": kosu, "kip": kip, "rol": ekip_kos.rol(kok), "madde": madde, "bekliyor": _bekliyor(ayar, kosu),
+             **({"op": operasyon.nabiz_imzasi(op)} if op else {})}
     try:
         once = json.loads(yol.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -162,7 +196,9 @@ def _nabiz(ayar: Ayar, kosu: bool, kip: str, saat: Callable[[], float]) -> str:
     if once.get("durum") == durum and saat() - float(once.get("saat") or 0) < NABIZ_SN:
         return ""
     ref = NABIZ + biz
-    sha = _commit(kok, {**durum, "adim": adim, "olcum": haritaveri.olcum_al(), "makine": biz, "zaman": _zaman()})
+    veri = {k: v for k, v in durum.items() if k != "op"}
+    sha = _commit(kok, {**veri, "adim": adim, "olcum": haritaveri.olcum_al(), "makine": biz, "zaman": _zaman(),
+                        **({"op": op} if op else {})})
     kod, _, e = ekip._git(kok, "push", "--quiet", "--force", ekip.UZAK, f"{sha}:{ref}")  # yalnız kendi nabız ref'i
     if kod != 0:
         return f"nabız itilemedi: {e[:120]}"
@@ -186,6 +222,7 @@ def _esleri_yaz(ayar: Ayar, saat: Callable[[], float]) -> dict[str, dict[str, An
             "rol": v.get("rol") or "", "madde": v.get("madde") or "", "adim": int(v.get("adim") or 0),
             "bekliyor": str(v.get("bekliyor") or ""),
             "olcum": v["olcum"] if isinstance(v.get("olcum"), dict) else None,  # eski motorun nabzında yok
+            "op": v["op"] if isinstance(v.get("op"), dict) else None,  # ayrıntı (operasyon.nabiz_ozeti); eski motorda yok
             "acik": yas < CEVRIMICI_SN,
         }
     yol = ayar.durum_dizini / ESLER
@@ -245,6 +282,12 @@ def _es_ozu(es: dict[str, dict[str, Any]]) -> list[tuple[Any, ...]]:
 BEKCI_AZAMI = 10000  # `yh kos devret` varsayılanı: kişi durdurana kadar
 
 
+def _devret(ayar: Ayar, kip: str) -> str:
+    from . import kos
+
+    return kos.devret(ayar, azami=BEKCI_AZAMI, kip=kip)
+
+
 def bekci_acik(ayar: Ayar) -> bool:
     """`ekip dinle` turu bekçilik de yapar mı (`[kos] bekci`, varsayılan açık). Bekçi yalnız gece koşusunu, kişi kararı
     istemeyen çıkıştan sonra (çökme, limit, tur sınırı) ve hazır iş varken yeniden başlatır; kişinin durdurduğu koşu durur."""
@@ -280,6 +323,14 @@ def dinle(
                     cikti = (baslat or (lambda a, k: kos.devret(a, kip=k)))(ayar, str(kip))
                     parca.append(f"istek ({o.get('isteyen', '?')}): {cikti.splitlines()[0][:160] if cikti else 'başlatıldı'}")
                 olay.yaz(ayar.durum_dizini, "ekip_uzak_istek", isteyen=o.get("isteyen"), kip=kip, sonuc=parca[-1][:200])
+        kvar = _refler(ayar.kok, KONTROL)
+        if biz in kvar:  # panelden kontrol (dur / duraklat / devam): bekçiden önce, durdurulan koşu diriltilmesin
+            from . import operasyon
+
+            o = _oku(ayar.kok, KONTROL, {biz: kvar[biz]})[biz]
+            if _tuket(ayar.kok, biz, kvar[biz], KONTROL):
+                parca.append(operasyon.uzak_uygula(ayar, str(o.get("eylem") or ""), str(o.get("isteyen") or "?"),
+                                                   saat, lambda a: (baslat or _devret)(a, "gece")))
         try:
             cevaplar = ekip_cevap.al(ayar)  # öteki makineden iletilen kişi cevapları (bekçiden önce: yeni iş açabilir)
         except Exception as e:  # noqa: BLE001  cevap hatası nabzı ve isteği bozmaz
@@ -294,7 +345,14 @@ def dinle(
         if n := _nabiz(ayar, kosu, kip_s, saat):
             parca.append(n)
         es_once = esler(ayar.kok, ayar.harita, saat)
+        try:  # önbellekte yazıldığı andaki `acik` (esler() onu şimdiki saate göre yeniden hesaplar)
+            ham_once = json.loads((ayar.durum_dizini / ESLER).read_text(encoding="utf-8")).get("esler") or {}
+        except (OSError, ValueError, AttributeError):
+            ham_once = {}
         es = _esleri_yaz(ayar, saat)
+        for ad, es_v in es.items():  # eş bağlandı / bağlantısı kesildi (panel günlüğü)
+            if isinstance(ham_once.get(ad), dict) and bool(ham_once[ad].get("acik")) != bool(es_v.get("acik")):
+                olay.yaz(ayar.durum_dizini, "ekip_es_degisti", makine=ad, acik=bool(es_v.get("acik")))
         degisti = _getir(ayar) | (_es_ozu(es) != _es_ozu(es_once)) | bool(cevaplar)
         if not kosu and ekip_esit.acik(ayar):
             try:
