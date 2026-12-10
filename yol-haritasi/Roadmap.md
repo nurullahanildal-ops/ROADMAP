@@ -3,23 +3,23 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%95 bitti** (1208 / 1269) · FAZ %97 · bitiş ~3 gün
+**%95 bitti** (1215 / 1273) · FAZ %97 · bitiş ~3 gün
 
-**Kilometre taşları:** FAZ 0 Keşif ve ana plan %97 · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · FAZ 3 Ortak sözleşmeler ve çekirdek %97 · FAZ 6 C diski ve fiziksel düzen %56 · FAZ 4 Ortak beyin ve beceriler %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6-C Eski kaynak temizliği %0 · FAZ 8 VAREZ tam entegrasyon %0 · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %0 · ~~v1.0 Açık sürüm~~
+**Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · FAZ 3 Ortak sözleşmeler ve çekirdek %97 · FAZ 6 C diski ve fiziksel düzen %64 · FAZ 4 Ortak beyin ve beceriler %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6-C Eski kaynak temizliği %0 · FAZ 8 VAREZ tam entegrasyon %0 · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %0 · ~~v1.0 Açık sürüm~~
 
-▶ **Şimdi:** [[FAZ 0 Keşif ve ana plan 5 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-45|EKO-KSF-45 Önlem: Depo daha uzun yola taşınınca uzun ref okunamaz (git log eşit değil)]] · Ekosistem › FAZ 0 Keşif ve ana plan (5. parça) › 45
-**Sıradaki:** 1. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-13|EKO-DSK-13]] · 2. [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-25|MOT-SRG-25]]
+▶ **Şimdi:** [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-16|EKO-DSK-16 Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor]] · Ekosistem › FAZ 6 C diski ve fiziksel düzen › 16
+**Sıradaki:** 2. [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3c|EKO-DSK-3c]] · 3. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-13|EKO-DSK-13]] · 4. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-14|EKO-DSK-14]]
 **Açık sorunlar (2):** [[S-0190 Ajan terminal çıktısı nabızla herkese açık depoya|S-0190]] · [[S-0191 Doublepc geçişi dizüstünde kayıt bekliyor|S-0191]]
-**Bitiş:** en iyi ~2 gün · olası ~3 gün · kötü ~5 gün · güven orta (109 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~2 gün · olası ~3 gün · kötü ~4 gün · güven orta (110 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Ekosistem %75"]
+  P --> K0["Ekosistem %77"]
   P --> K1["Motor %99"]
   P --> K2["Eklenti %100"]
   P --> K3["Yayın · son evre %100"]
-  M0(["FAZ 0 Keşif ve ana plan"])
+  M0(["FAZ 0 Keşif ve ana plan ✓"])
   M1(["FAZ 1 Ortak Git altyapısı ✓"])
   M0 --> M1
   M2(["FAZ 2 Laptop katılım kapısı ✓"])
@@ -78,11 +78,7 @@ flowchart TD
 - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör|FAZ 3 Ortak sözleşmeler ve çekirdek]]~~
 - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek 2 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör|FAZ 3 Ortak sözleşmeler ve çekirdek (2. parça)]]~~
 - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek 3 — harita kökü kod kökünden ayrılır|FAZ 3 Ortak sözleşmeler ve çekirdek (3. parça)]]~~
-- -- **[[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör|FAZ 3 Ortak sözleşmeler ve çekirdek (4. parça)]]**
-  - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-20|20 Ayarlar sızıntı testi boşa geçiyor]]~~
-  - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-21|21 Kuyruk görünümü makine tablosunda dal yazılmamışsa genel kapsamı yok sayıyor]]~~
-  - ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-22|22 Sınıflama komutu (yh eko proje sinifla)]]~~
-  - [[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-23|23 Sorgu düzeltmesi: Motorun YÜKSEK bulgusu ('K-0100 ile K-0649 aynı konuda farklı cevap') yanlış ala]] · sıra —
+- ~~[[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör|FAZ 3 Ortak sözleşmeler ve çekirdek (4. parça)]]~~
 - **[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri|FAZ 4 Ortak beyin ve beceriler]]**
   - [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1|1 Beyin modeli]] · sıra —
     - [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1a|1a Genel beyin]] · sıra —
@@ -121,12 +117,12 @@ flowchart TD
 - -- **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir|FAZ 6 C diski ve fiziksel düzen]]**
   - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-1|1 Manifest motoru]]~~
   - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-2|2 Çalışma merkezi iskeleti]]~~
-  - -- [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3|3 Onaylı taşıma dalgaları]] · sıra —
+  - -- [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3|3 Onaylı taşıma dalgaları]] · sıra 2
     - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3a|3a Mutlak yol etkisi]]~~
     - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3b|3b Dalga 1 küçük depolar]]~~
-    - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3c|3c Dalga 2 Varez Şirket → 01-VAREZ-MOTORU]] · sıra —
+    - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3c|3c Dalga 2 Varez Şirket → 01-VAREZ-MOTORU]] · sıra 2
     - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|3d Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP]] · sıra —
-    - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3e|3e Ortak varlıklar ve referanslar]] · sıra —
+    - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3e|3e Ortak varlıklar ve referanslar]]~~
   - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-4|4 Eski kaynak]] · sıra —
     - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-4a|4a Onaylı temizlik listesi]] · sıra —
   - -- [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-5|5 Harita geçişi]] · sıra —
@@ -135,23 +131,25 @@ flowchart TD
   - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-6|6 Gerçek envanter]]~~
   - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-7|7 Silme güvencesi]]~~
   - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-10|10 Çözüm: Skill önerisi: «eko-dsk» iş türü tekrarlıyor]]~~
-  - [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-16|16 Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor]] · sıra —
+  - ▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-16|16 Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor]]** · sıra 1
+  - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-25|25 Çözüm: yh kos teşhis (hata): kişinin "elle oturuma izin veriyorum" cevabını motor elle oturum diye tanımıyor, madde ağsız alt a]]~~
 - -- **[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir|FAZ 6 C diski ve fiziksel düzen (2. parça)]]**
   - ~~[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-8|8 Claude kalıntıları]]~~
   - ~~[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-9|9 Yeni proje yeri]]~~
   - ~~[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-11|11 Geçiş planı komuta bağlansın (yh proje gec --kuru)]]~~
-  - [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-12|12 Birleştir: GTA 5 FİVEM CLOTHİNG FiveM-Dev içine (B4)]] · sıra —
-  - [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-13|13 Birleştir: ETERNALCOM içeriği VarezEternalcom'a (B1)]] · sıra 1
-  - [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-14|14 Birleştir: iki yerel LLM sunucusu tek servis klasöründe (B2)]] · sıra —
-  - [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-15|15 Doublepc origin uzak adresi Gitea'ya (B5)]] · sıra —
+  - ~~[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-12|12 Birleştir: GTA 5 FİVEM CLOTHİNG FiveM-Dev içine (B4)]]~~
+  - [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-13|13 Birleştir: ETERNALCOM içeriği VarezEternalcom'a (B1)]] · sıra 3
+  - [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-14|14 Birleştir: iki yerel LLM sunucusu tek servis klasöründe (B2)]] · sıra 4
+  - [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-15|15 Doublepc origin uzak adresi Gitea'ya (B5)]] · sıra 5
   - ~~[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-17|17 Dalga 2: kısayollu ve kirli depolar (3b-2)]]~~
   - [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-18|18 Karantina 7 gün sonra kişi onayıyla silinir (2026-12-17)]] · sıra —
-  - [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-19|19 VAREZ günlük yedeğine döndürme kuralı ve yedek yeri]] · sıra —
+  - ~~[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-19|19 VAREZ günlük yedeğine döndürme kuralı ve yedek yeri]]~~
 - -- **[[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir|FAZ 6 C diski ve fiziksel düzen (3. parça)]]**
   - ~~[[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-20|20 Yedeksiz depoları Gitea'ya it ve git bundle yedeği al]]~~
   - [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-21|21 Taşıma yedeği kopyalarını sil, manifestler kalsın (19 GB)]] · sıra —
   - [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-22|22 FAZ 6 kapanış denetimi: geri alma denemesi, eski yol taraması]] · sıra —
   - [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-23|23 Gitea'da LFS sunucusunu aç, FiveM-Dev LFS nesnelerini it]] · sıra —
+  - [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-24|24 İnceleme kopyasını (REVIEW-EXPORT) 90-YEDEKLER altına taşı]] · sıra 6
 - ~~[[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren|FAZ 7 Profesyonel kokpit]]~~
 - -- **[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren|FAZ 7 Profesyonel kokpit (2. parça)]]**
   - ~~[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-10|10 Bilgisayarlar paneline bu makinenin ölçümü ve Git ileri / geri sayısı]]~~
@@ -282,17 +280,16 @@ flowchart TD
 - ~~[[Plan yürütücü 26 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (26. parça)]]~~
 - ~~[[Plan yürütücü 27 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (27. parça)]]~~
 - ~~[[Plan yürütücü 28 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (28. parça)]]~~
-- ~~[[Plan yürütücü 29 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (29. parça)]]~~
+- -- **[[Plan yürütücü 29 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma|Plan yürütücü (29. parça)]]**
+  - ~~[[Plan yürütücü 29 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-140|140 Elle yh bitti commit'i de sınama kuyruğuna girsin]]~~
+  - ~~[[Plan yürütücü 29 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-141|141 Sürücü SHA testinde kodlama belirtimi eksik]]~~
+  - ~~[[Plan yürütücü 29 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-142|142 Vekil makine / sahiplik sorularını kritik say, cevaplamasın]]~~
+  - [[Plan yürütücü 29 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-143|143 Panel cevabı 'elle oturuma izin veriyorum' olan madde işçiye değil ana oturuma gitsin]] · sıra 7
 - ~~[[Sinir ağı — Bir iş bitince bütün notlar ve durum dosyaları senkron; madde|Sinir ağı]]~~
 - ~~[[Sorgu — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu]]~~
 - ~~[[Sorgu 2 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (2. parça)]]~~
 - ~~[[Sorgu 3 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (3. parça)]]~~
-- -- **[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (4. parça)]]**
-  - ~~[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-20|20 Teşhis bulgusu sorgula kaydına girsin: teshis merceği süzgeçte, kanıt olaylar.jsonl satırı; teşhis özeti satır numarası versin, test_yh_soru_uctan_uca expectedFailure kalksın]]~~
-  - ~~[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-22|22 /yh-soru talimatı motorla uyuşmuyor: süzgeç düğümsüz teşhis sorusunu reddediyor, bulgu 'baslik' değil 'ozet' istiyor]]~~
-  - ~~[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-23|23 Sorgu taraması şablon sorularında kimliği farklı kararları çelişki saymasın; düzen kaydı kaynağı kisi olmasın]]~~
-  - ~~[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-24|24 Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm. K-0409 ile K-0411 birbiriyle çe]]~~
-  - [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-25|25 Karar dosya adında anılan karar / madde kimlikleri düşmesin]] · sıra 2
+- ~~[[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor|Sorgu (4. parça)]]~~
 - ~~[[Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı]]~~
 - ~~[[Verim ve güvence 2 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (2. parça)]]~~
 - ~~[[Verim ve güvence 3 — 2026-11-30 denetimi (ECC + kod kalitesi) sonrası R-01..R-20 test|Verim ve güvence — ölçüm, bağlam yükü, test güvenliği, sağlayıcı sınırı (3. parça)]]~~

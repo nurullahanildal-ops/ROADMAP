@@ -1,14 +1,14 @@
 # Bitiş
 
-Bugünden son kilometre taşına kalan alanlar. Olası ~3 gün (en iyi ~2 gün, kötü ~5 gün).
-Güven: orta (109 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Bugünden son kilometre taşına kalan alanlar. Olası ~3 gün (en iyi ~2 gün, kötü ~4 gün).
+Güven: orta (110 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
-- FAZ 0 Keşif ve ana plan: 47 / 48 madde · kalan ~1 gün (sıra 1, sıralı)
+- ~~FAZ 0 Keşif ve ana plan~~: 48 / 48 madde · bitti (sıra 1, sıralı)
 - ~~FAZ 1 Ortak Git altyapısı~~: 39 / 39 madde · bitti (sıra 2, sıralı)
 - ~~FAZ 2 Laptop katılım kapısı~~: 14 / 14 madde · bitti (sıra 3)
-- FAZ 3 Ortak sözleşmeler ve çekirdek: 40 / 41 madde · kalan ~1 gün (sıra 4, sıralı)
-- FAZ 6 C diski ve fiziksel düzen: 18 / 32 madde · kalan ~1 gün (sıra 4, sıralı)
+- FAZ 3 Ortak sözleşmeler ve çekirdek: 41 / 42 madde · kalan ~1 gün (sıra 4, sıralı)
+- FAZ 6 C diski ve fiziksel düzen: 22 / 34 madde · kalan ~1 gün (sıra 4, sıralı)
 - FAZ 4 Ortak beyin ve beceriler: 0 / 12 madde · kalan ~1 gün (sıra 5, sıralı)
 - ~~FAZ 7 Profesyonel kokpit~~: 27 / 27 madde · bitti (sıra 5)
 - FAZ 5 Bilgi indeksi ve token: 0 / 10 madde · kalan ~1 gün (sıra 6, sıralı)
@@ -23,24 +23,22 @@ gantt
   title Bitiş tahmini
   dateFormat YYYY-MM-DD
   axisFormat %d.%m
-  section FAZ 0 Keşif ve ana plan
-  FAZ 0 Keşif ve ana plan (5. parça) :a0, 2026-12-10, 1d
   section FAZ 3 Ortak sözleşmeler ve çekirdek
-  FAZ 3 Ortak sözleşmeler ve çekirdek (4. parça) :a1, after a0, 1d
+  FAZ 3 Ortak sözleşmeler ve çekirdek (4. parça) :a0, 2026-12-10, 1d
   section FAZ 6 C diski ve fiziksel düzen
-  FAZ 6 C diski ve fiziksel düzen :a2, after a0, 1d
-  FAZ 6 C diski ve fiziksel düzen (2. parça) :a3, after a0 a2, 1d
-  FAZ 6 C diski ve fiziksel düzen (3. parça) :a4, after a0 a2 a3, 1d
+  FAZ 6 C diski ve fiziksel düzen :a1, 2026-12-10, 1d
+  FAZ 6 C diski ve fiziksel düzen (2. parça) :a2, after a1, 1d
+  FAZ 6 C diski ve fiziksel düzen (3. parça) :a3, after a1 a2, 1d
   section FAZ 4 Ortak beyin ve beceriler
-  FAZ 4 Ortak beyin ve beceriler :a5, after a0 a1 a2 a3 a4, 1d
+  FAZ 4 Ortak beyin ve beceriler :a4, after a0 a1 a2 a3, 1d
   section FAZ 5 Bilgi indeksi ve token
-  FAZ 5 Bilgi indeksi ve token :a6, after a0 a1 a2 a3 a4 a5, 1d
+  FAZ 5 Bilgi indeksi ve token :a5, after a0 a1 a2 a3 a4, 1d
   section FAZ 6-C Eski kaynak temizliği
-  FAZ 6 C diski ve fiziksel düzen :a7, after a0 a1 a2 a3 a4 a5 a6, 1d
+  FAZ 6 C diski ve fiziksel düzen :a6, after a0 a1 a2 a3 a4 a5, 1d
   section FAZ 8 VAREZ tam entegrasyon
-  FAZ 8 VAREZ tam entegrasyon :a8, after a0 a1 a2 a3 a4 a5 a6, 1d
+  FAZ 8 VAREZ tam entegrasyon :a7, after a0 a1 a2 a3 a4 a5, 1d
   section FAZ 9 Ortak doğrulama ve teslim
-  FAZ 9 Ortak doğrulama ve teslim :a9, after a0 a1 a2 a3 a4 a5 a6 a7 a8, 1d
+  FAZ 9 Ortak doğrulama ve teslim :a8, after a0 a1 a2 a3 a4 a5 a6 a7, 1d
   section Kilometre taşı yok
-  Sorgu (4. parça) :a10, 2026-12-10, 1d
+  Plan yürütücü (29. parça) :a9, 2026-12-10, 1d
 ```

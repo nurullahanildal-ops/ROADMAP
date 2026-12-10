@@ -44,10 +44,21 @@ class AdUretimiTesti(unittest.TestCase):
         )
         self.assertEqual(ad, "K-0026 Kişi onayı bekliyor — Alt ajan kuralları hazır gelir")
 
+    def test_karar_adinda_anilan_kimlikler_kalir(self) -> None:
+        ad = adlandir.karar_adi("K-0771", "K-0100 kararı ile K-0649 kararı aynı konuda ('sorgu') farklı cevap?")
+        self.assertEqual(ad, "K-0771 K-0100 kararı ile K-0649 kararı aynı konuda ('sorgu') farklı cevap")
+        ad = adlandir.karar_adi("K-0767", "EKO-KPT-21 maddesi ('Ajanın çıktısını kayda yaz') ile EKO-KPT-17b maddesi aynı işi")
+        self.assertTrue(ad.startswith("K-0767 EKO-KPT-21 maddesi ('Ajanın çıktısını kayda yaz')"), ad)
+
+    def test_kesilen_alintinin_yetim_tirnagi_kalmaz(self) -> None:
+        self.assertEqual(adlandir.kes("Motor bulgusu 'iki karar aynı konuda farklı cevap veriyor' yanlış", 40), "Motor bulgusu")
+        self.assertEqual(adlandir.kes("K-0100'ü sınayan 'sorgu'yu koru", 70), "K-0100'ü sınayan 'sorgu'yu koru")
+
     def test_ad_sorunu(self) -> None:
         from pathlib import Path
 
-        self.assertIsNotNone(adlandir.ad_sorunu(Path("K-0001 MOT-KOS-4 kişi onayı.md")))
+        self.assertIsNotNone(adlandir.ad_sorunu(Path("F-0001 MOT-KOS-4 kişi onayı.md")))
+        self.assertIsNone(adlandir.ad_sorunu(Path("K-0001 K-0100 kararı ile MOT-KOS-4 aynı.md")))
         self.assertIsNotNone(adlandir.ad_sorunu(Path("K-0001 Ad (yarım.md")))
         self.assertIsNone(adlandir.ad_sorunu(Path("K-0001 Düz Türkçe ad.md")))
 

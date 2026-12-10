@@ -1,7 +1,8 @@
 """Not dosya adları (MOT-HRT-10): işin amacı adda okunur, kod bilmeyen de bulur.
 
 - Alan notu: `<hat> — <amaç cümlesi>`; parça notu: `<hat> <n> — <amaç>`.
-- Karar / fikir notu: `K-0026 <düz Türkçe soru>` / `F-0012 <düz Türkçe başlık>` (başta yalnız kimlik; madde kodu adda yok).
+- Karar / fikir notu: `K-0026 <düz Türkçe soru>` / `F-0012 <düz Türkçe başlık>` (başta kimlik).
+  Karar adında soruda anılan kimlikler kalır (silinince ad boşalır, MOT-SRG-25); fikir ve alan adında madde kodu yok.
 - Kesme kelime sınırında; sonda yarım parantez, bağlaç ya da noktalama kalmaz; yol Windows sınırı içinde.
 - Yeniden adlandırma tek yoldan geçer (`yh adlandir`): `git mv` (geçmiş korunur), `[[bağlantı]]` ve yol metni güncelleme.
 """
@@ -28,10 +29,11 @@ AD_RE = re.compile(r"^(?P<hat>.*?)(?: (?P<n>\d+))?(?: — (?P<amac>.*))?$")
 LINK_RE = re.compile(r"\[\[([^\]|#]*)((?:#[^\]|]*)?)((?:\|[^\]]*)?)\]\]")
 
 
-def temizle(metin: str) -> str:
-    """Kodları ve dosya adında geçmeyen karakterleri at; boşlukları sıkıştır."""
+def temizle(metin: str, kod_kalsin: bool = False) -> str:
+    """Kodları (`kod_kalsin` değilse) ve dosya adında geçmeyen karakterleri at; boşlukları sıkıştır."""
     t = re.sub(r"\([^()]*§[^()]*\)", " ", metin)  # (TASARIM §16 Y1) gibi belge göndermeleri
-    t = KOD_RE.sub(" ", t)
+    if not kod_kalsin:
+        t = KOD_RE.sub(" ", t)
     t = re.sub(r"[?!](?=\s|$)", ".", t)  # soru işareti cümle sonu sayılır, adda kalmaz
     t = GECERSIZ.sub(" ", t)
     t = re.sub(r"\(\s*\)", " ", t)
@@ -67,6 +69,9 @@ def kes(metin: str, sinir: int = AD_SINIRI) -> str:
         son = t.rsplit(" ", 1)
         if len(son) == 2 and (son[1].casefold() in BAGLAC or son[1][:1] in "'\""):
             t = son[0]
+        acik = list(re.finditer(r"(?<!\w)['‘“]", t))
+        if acik and not re.search("['’”]", t[acik[-1].end() :]):  # kesilen alıntının yetim tırnağı
+            t = t[: acik[-1].start()]
         if t == onceki:
             return t
 
@@ -113,7 +118,7 @@ def karar_adi(kimlik: str, soru: str, madde_basligi: str = "") -> str:
     if ONAY_RE.match(soru) and madde_basligi:
         govde = f"Kişi onayı bekliyor — {kes(temizle(madde_basligi), 45)}"
     else:
-        govde = kes(temizle(soru))
+        govde = kes(temizle(soru, kod_kalsin=True))
     return f"{kimlik} {govde}".strip()
 
 
@@ -244,7 +249,7 @@ def tekil(ayar: Ayar, eski_ad: str, yeni_ad: str) -> dict[str, int]:
         adaylar = [n.yol]
     if len(adaylar) > 1:
         raise YhHata(f"ad belirsiz: {ad}")
-    yeni = temizle(yeni_ad.removesuffix(".md"))
+    yeni = temizle(yeni_ad.removesuffix(".md"), kod_kalsin=adaylar[0].stem.startswith("K-"))
     if not yeni:
         raise YhHata("yeni ad boş")
     return uygula(ayar, [Tasima(adaylar[0], adaylar[0].with_name(f"{yeni}.md"))])
@@ -252,6 +257,7 @@ def tekil(ayar: Ayar, eski_ad: str, yeni_ad: str) -> dict[str, int]:
 
 def toplu_plan(ayar: Ayar) -> list[Tasima]:
     """Var olan alan / karar / fikir notlarının yeni adları (yalnız adı değişenler)."""
+    from .bilgi import _kimliksiz
     from .harita import Harita
 
     plan: list[Tasima] = []
@@ -274,11 +280,11 @@ def toplu_plan(ayar: Ayar) -> list[Tasima]:
         om = ONAY_RE.match(soru)
         if om:
             mb = madde_basligi(ayar, om[1])
-        plan.append(Tasima(y, y.with_name(f"{karar_adi(kimlik, soru, mb)}.md")))
+        plan.append(Tasima(y, y.with_name(f"{_kimliksiz(ayar, karar_adi(kimlik, soru, mb))}.md")))
     fd = ayar.harita / "fikirler"
     for y in sorted(fd.glob("F-*.md")) if fd.is_dir() else []:
         kimlik = not_ayristir(y).on_str("id") or y.stem.split(" ", 1)[0]
-        plan.append(Tasima(y, y.with_name(f"{fikir_adi(kimlik, _baslik_govde(y, kimlik))}.md")))
+        plan.append(Tasima(y, y.with_name(f"{_kimliksiz(ayar, fikir_adi(kimlik, _baslik_govde(y, kimlik)))}.md")))
     return [t for t in plan if t.eski != t.yeni]
 
 
@@ -289,7 +295,7 @@ def ad_sorunu(yol: Path) -> str | None:
     """Kurala aykırı not adı için kısa neden; temizse None. Alan notları alan, `K-`/`F-` kararlar/fikirler için."""
     s = yol.stem
     govde = re.sub(r"^[KFS]-\d{3,4} ", "", s)
-    if KOD_RE.search(govde):
+    if not s.startswith("K-") and KOD_RE.search(govde):
         return "adda madde kodu var"
     if s.count("(") != s.count(")"):
         return "adda yarım parantez var"
