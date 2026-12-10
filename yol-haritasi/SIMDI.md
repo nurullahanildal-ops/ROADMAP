@@ -1,21 +1,19 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (1242 / 1291 yaprak) · güncellendi 2026-12-10T23:49:14+03:00
+yol-haritasi · %96 (1243 / 1292 yaprak) · güncellendi 2026-12-10T23:51:54+03:00
 
-▶ **[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1a|EKO-BYN-1a]]** Genel beyin · sırada
-  Ekosistem › FAZ 4 Ortak beyin ve beceriler › 1 › 1a
+▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|EKO-DSK-3d]]** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP · sırada
+  Ekosistem › FAZ 6 C diski ve fiziksel düzen › 3 › 3d
 
 ## Sırada
 
-1. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1a|EKO-BYN-1a]] Genel beyin
+1. [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|EKO-DSK-3d]] Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP
 2. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-2a|EKO-BYN-2a]] Envanter
-3. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-5a|EKO-BYN-5a]] Yetenek şeması
-4. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-6a|EKO-BYN-6a]] Yayımla komutu
-
-## Kişi kararı bekliyor
-
-- [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|EKO-DSK-3d]] Doublepc'nin yol haritası onaylı geçişle bu depoya kopyalandı (175 dosya, henüz kaydedilmedi). Bu depo internette herkese açık; harita ev ağı, cihazlar ve uzaktan kontrol kurulumu ayrıntıları içeriyor. Kopya ne olsun?
+3. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1b|EKO-BYN-1b]] Proje beyni şablonu ve denetim
+4. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-5a|EKO-BYN-5a]] Yetenek şeması
+5. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-6a|EKO-BYN-6a]] Yayımla komutu
+6. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7|EKO-BYN-7]] Kap CLAUDE.md genel beyni içe aktarsın
 
 ## Engelli
 
@@ -29,4 +27,4 @@ yol-haritasi · %96 (1242 / 1291 yaprak) · güncellendi 2026-12-10T23:49:14+03:
 - [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202]] (dis)
 - [[S-0213 Depo taşıma koşu dururken, depo dışından açılan ot]] (dis)
 
-Biten / iptal yaprak: 1271
+Biten / iptal yaprak: 1272
