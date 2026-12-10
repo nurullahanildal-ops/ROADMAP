@@ -1,10 +1,7 @@
 # Hafıza dersleri
 
-
 Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde).
 
-- [[Koşu commit'i yeni dosyayı atlayabiliyor; temiz klonda motor]] — harita_sayfa.py ve 12 test dosyası hiç commit'lenmemişti; HEAD cli/gorunum/kanca
-- [[Testler yalnız yerel Python sürümünde koşunca alt sürüm kırı]] — py -3.11 ile test_amac ERROR: rmtree() got an unexpected keyword argument 'onexc
 - [[Tekrar eden ret testler geçmemiş]] — TASLAK: 3 kez: testler geçmemiş (ilk 2026-11-27, son 2026-11-28). Örnek maddeler: mot-ko
 - [[Açık stdin denemesi communicate ile yapılmaz]] — input bekleyen test, stdin=PIPE ile çalıştırınca geçti; terminalde takılıyordu
 - [[Alt süreç çıktısı testte stdout None geliyor]] — capture_output + text ile çalışan test bir kabukta geçiyor, ötekinde r.stdout No
@@ -121,3 +118,4 @@ Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde
 - [[Sessiz ajan takılmış demek değildir]] — Canlı koşu paneli 10 dk araç/olay gelmeyen ajanı 'sorun var / takılmış olabilir'
 - [[Masaüstü işi laptopa gitti, masaüstü saatlerce madde almadı]] — Masaüstü gece koşusu saatlerce madde almadı; laptop masaüstü C: envanterini (eko
 - [[Depo daha uzun yola taşınınca uzun ref okunamaz (git log eşi]] — Kopya hash'i eşit ama kopyada git log --all boş / 'bad object refs/codex/...' uy
+- [[Bitmiş faza madde eklemek faz kapısını yeniden kilitler]] — yh bitti / basla: 'faz kapısı: FAZ 1 ... bitmedi (39 / 40)'; az önce eklenen mad

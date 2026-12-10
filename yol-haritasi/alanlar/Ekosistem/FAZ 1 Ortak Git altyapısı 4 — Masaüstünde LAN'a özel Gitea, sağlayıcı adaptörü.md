@@ -54,3 +54,13 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - bulundu:: eko-dsk-6b
   - karar:: K-0775
   - iptal:: yanlış faz: FAZ 1 kapısını yeniden açtı; EKO-DSK altına taşındı
+- [-] **31** Gitea'da LFS sunucusunu aç, FiveM-Dev LFS nesnelerini it [id:: eko-git-31] ^eko-git-31
+  - efor:: sonnet-low
+  - oncelik:: P2
+  - kisi:: onay
+  - dosyalar:: yol-haritasi/rapor/
+  - sade:: Büyük dosya eklentisi olan depo da ortak Git sunucusunda tam yedeklenir
+  - kuyruk:: sonra
+  - bulundu:: eko-dsk-20
+  - karar:: K-0803
+  - iptal:: yanlış faz: kapanmış FAZ 1 kapısını açtı; EKO-DSK altına taşındı

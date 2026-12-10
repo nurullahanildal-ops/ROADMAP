@@ -95,6 +95,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0791
   - onay:: kişi 2026-12-10: 'Evet, yeniden kur' (junction) + 'Şimdi devam et' (AskUserQuestion)
   - kanit:: commit 45da35b4 16cb5164 34fccd8c / test 36/36 tests.test_eko_tasima, ruff/mypy temiz / ölçüm: 10 depo kopyalandı, ağaç sha256 eşit, git log --all eşit (1 depoda core.longpaths ile), 29 junction yeniden kuruldu, 12 eski yer karantinada; kişi: 2026-12-10 onay; dosya: yol-haritasi/rapor/c-diski-duzen-plani.md
+  - bulunan:: 0/3
 - [ ] **18** Karantina 7 gün sonra kişi onayıyla silinir (2026-12-17) [id:: eko-dsk-18] ^eko-dsk-18
   - efor:: sonnet-low
   - oncelik:: P2

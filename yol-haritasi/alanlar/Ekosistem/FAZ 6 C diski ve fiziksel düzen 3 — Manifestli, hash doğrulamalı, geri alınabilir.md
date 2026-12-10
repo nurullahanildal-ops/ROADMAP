@@ -6,7 +6,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
 ---
 # FAZ 6 C diski ve fiziksel düzen (3. parça)
 
-- [ ] **20** Yedeksiz depoları Gitea'ya it ve git bundle yedeği al [id:: eko-dsk-20] ^eko-dsk-20
+- [x] **20** Yedeksiz depoları Gitea'ya it ve git bundle yedeği al [id:: eko-dsk-20] ^eko-dsk-20
   - efor:: sonnet-medium
   - oncelik:: P0
   - kisi:: onay
@@ -15,6 +15,8 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-17
   - karar:: K-0797
+  - onay:: kişi 2026-12-10: 'Yedeği al' (Gitea push + bundle sorusuna cevap, sohbet)
+  - kanit:: ölçüm: 10 depo Gitea'da özel depo, dallar yerel ile eşit; 10 bundle git bundle verify tamam; FiveM LFS 56 nesne zip sha256 eşit; kişi: 2026-12-10 'Yedeği al'; dosya: yol-haritasi/rapor/yedeksiz-depolar-yedegi.md
 - [ ] **21** Taşıma yedeği kopyalarını sil, manifestler kalsın (19 GB) [id:: eko-dsk-21] [dependsOn:: eko-dsk-20] ^eko-dsk-21
   - efor:: sonnet-low
   - oncelik:: P1
@@ -32,3 +34,12 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-17
   - karar:: K-0801
+- [ ] **23** Gitea'da LFS sunucusunu aç, FiveM-Dev LFS nesnelerini it [id:: eko-dsk-23] ^eko-dsk-23
+  - efor:: sonnet-low
+  - oncelik:: P2
+  - kisi:: onay
+  - dosyalar:: yol-haritasi/rapor/
+  - sade:: Büyük dosya eklentisi olan depo da ortak Git sunucusunda tam yedeklenir
+  - kuyruk:: sonra
+  - bulundu:: eko-dsk-20
+  - karar:: K-0805
