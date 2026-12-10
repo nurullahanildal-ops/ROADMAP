@@ -58,6 +58,7 @@ her_zaman = [
   "tests/test_baslatici_kipi.py",
   "tests/test_bekci.py",
   "tests/test_bekci_listesi_eko42.py",
+  "tests/test_makine_alan_ksf43.py",
   "tests/test_cp1252_giris.py",
   "tests/test_ice_aktarma_dongu.py",
   "tests/test_kaynak_kontrol_karakteri_89.py",
