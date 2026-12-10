@@ -15,9 +15,10 @@ from typing import Any
 
 from . import olay
 from .ayar import AYAR_ADI, Ayar
+from .envanter import _junction_mi
 from .git import _git as git_
 from .git import onek
-from .katman import ATLA, GIZLI_DESEN, _dosyalar, _oku_json, _yaz_json, karma, onbellek_dizini, profil, sablon_oner
+from .katman import ATLA, GIZLI_DESEN, _oku_json, _yaz_json, karma, onbellek_dizini, profil, sablon_oner
 from .kur_git import kesif_satirlari
 
 KOD_UZANTI = (".py", ".ts", ".tsx", ".js", ".mjs")
@@ -58,13 +59,31 @@ def gecici_ayar(kok: Path) -> Ayar:
 
 
 def _alt_klasorler(d: Path) -> list[Path]:
-    """Gizli ve atlanan klasörler ile bağlantılar dışındaki alt klasörler."""
+    """Gizli ve atlanan klasörler ile bağlantılar (junction dahil) dışındaki alt klasörler."""
     try:
         return sorted(
-            x for x in d.iterdir() if x.is_dir() and not x.is_symlink() and x.name not in ATLA and not x.name.startswith(".")
+            x for x in d.iterdir() if x.is_dir() and not _junction_mi(x) and x.name not in ATLA and not x.name.startswith(".")
         )
     except OSError:
         return []
+
+
+def _dosyalar(kok: Path, sinir: int = 20000) -> list[Path]:
+    """`katman._dosyalar` gibi, ama junction ve sembolik bağ klasörlerine girmez (kök dışına çıkılmaz)."""
+    sonuc: list[Path] = []
+    yigin = [kok]
+    while yigin and len(sonuc) < sinir:
+        try:
+            for p in yigin.pop().iterdir():
+                if p.name in ATLA or p.name.startswith(".") and p.is_dir():
+                    continue
+                if not p.is_dir():
+                    sonuc.append(p)
+                elif not _junction_mi(p):
+                    yigin.append(p)
+        except OSError:
+            continue
+    return sonuc
 
 
 def plan_dosyalari(kok: Path) -> list[Path]:
@@ -89,7 +108,7 @@ def plan_klasorleri(kok: Path) -> list[tuple[Path, list[Path]]]:
     for d in (kok, *_alt_klasorler(kok)):
         for ad in PLAN_KLASORLERI:
             k = d / ad
-            if not k.is_dir() or k.is_symlink():
+            if not k.is_dir() or _junction_mi(k):
                 continue
             md = sorted(p for p in _dosyalar(k, 2000) if p.suffix.lower() == ".md" and not GIZLI_DESEN.search(p.name))
             if md:
@@ -367,8 +386,8 @@ def kesif(kok: Path) -> str:
     )
     kurallar = [k for k in KURAL_DOSYALARI if (kok / k).exists()]
     st.append(f"**Ajan kuralları:** {', '.join(kurallar) or '—'}")
-    adaylar = [kok, *(x for x in kok.iterdir() if x.is_dir() and x.name not in ATLA)]
-    adaylar += [y for x in adaylar[1:] for y in x.iterdir() if y.is_dir() and y.name not in ATLA]
+    adaylar = [kok, *(x for x in kok.iterdir() if x.is_dir() and x.name not in ATLA and not _junction_mi(x))]
+    adaylar += [y for x in adaylar[1:] for y in x.iterdir() if y.is_dir() and y.name not in ATLA and not _junction_mi(y)]
     kasa = [(x.relative_to(kok).as_posix() or ".") for x in adaylar if (x / ".obsidian").is_dir()][:3]
     gizli = [x.relative_to(kok).as_posix() for x in hepsi if GIZLI_DESEN.search(x.name)][:8]
     st.append(
