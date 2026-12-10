@@ -3,14 +3,14 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%95 bitti** (1224 / 1281) · FAZ %73 · bitiş ~1 gün
+**%95 bitti** (1225 / 1282) · FAZ %73 · bitiş ~1 gün
 
 **Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~ · FAZ 6 C diski ve fiziksel düzen %73 · FAZ 4 Ortak beyin ve beceriler %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6-C Eski kaynak temizliği %0 · FAZ 8 VAREZ tam entegrasyon %0 · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %0 · ~~v1.0 Açık sürüm~~
 
 ▶ **Şimdi:** [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-16|EKO-DSK-16 Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor]] · Ekosistem › FAZ 6 C diski ve fiziksel düzen › 16
 **Sıradaki:** 2. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-13|EKO-DSK-13]] · 3. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-15|EKO-DSK-15]] · 4. [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-26|EKO-DSK-26]]
 **Açık sorunlar (3):** [[S-0190 Ajan terminal çıktısı nabızla herkese açık depoya|S-0190]] · [[S-0191 Doublepc geçişi dizüstünde kayıt bekliyor|S-0191]] · [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor|S-0203]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (1077 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (1078 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -149,11 +149,12 @@ flowchart TD
   - ~~[[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-21|21 Taşıma yedeği kopyalarını sil, manifestler kalsın (19 GB)]]~~
   - ★ [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-22|22 FAZ 6 kapanış denetimi: geri alma denemesi, eski yol taraması]] · sıra —
   - ~~[[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-23|23 Gitea'da LFS sunucusunu aç, FiveM-Dev LFS nesnelerini it]]~~
-  - ★ [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-24|24 İnceleme kopyasını (REVIEW-EXPORT) 90-YEDEKLER altına taşı]] · sıra 5
+  - ~~[[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-24|24 İnceleme kopyasını (REVIEW-EXPORT) 90-YEDEKLER altına taşı]]~~
   - ★ [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-26|26 Masaüstü kısayolları eski proje yollarını gösteriyor (Atölye, Voice Control)]] · sıra 4
   - ★ [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-27|27 VAREZ yerel commit'lerini uzak depoya it (219 commit)]] · sıra —
   - ★ [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-28|28 C kökü artıklarını karantinaya al ve sil (sınıflama sonrası)]] · sıra —
   - ~~[[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-29|29 VarezSecrets güvenlik kontrolü: erişim izni ve OneDrive eşitlemesi]]~~
+  - ★ [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-30|30 Eski inceleme kopyasını C kökünden kaldır (kişi onayıyla)]] · sıra 5
 - ~~[[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren|FAZ 7 Profesyonel kokpit]]~~
 - -- **[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren|FAZ 7 Profesyonel kokpit (2. parça)]]**
   - ~~[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-10|10 Bilgisayarlar paneline bu makinenin ölçümü ve Git ileri / geri sayısı]]~~

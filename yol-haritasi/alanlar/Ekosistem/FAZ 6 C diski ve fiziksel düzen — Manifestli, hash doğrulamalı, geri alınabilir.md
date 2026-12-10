@@ -93,7 +93,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: ölçüm: 5 yer ölçüldü (_ORTAK 85, FiveM references 1063, kök klasörler 4+4+4 dosya), hiçbir dosya taşınmadı; dosya: yol-haritasi/rapor/ortak-varliklar-referanslar.md
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [ ] **4** Eski kaynak [id:: eko-dsk-4] [dependsOn:: eko-dsk-3] ^eko-dsk-4
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium
