@@ -546,7 +546,7 @@ class EkipCevapTesti(EkipKurulum):
 
 
 class SurekliOtoAlTest(EkipKurulum):
-    """MOT-EKP-17: sürekli koşu her commit'ten sonra oto_al çağırır."""
+    """MOT-EKP-17 (2026-12-10 kişi kararıyla değişti): commit'ten sonra dal sınanmaz; dal boşta beklerken alınır."""
 
     def test_surekli_kosu_committen_sonra_laptop_dalini_alir(self) -> None:
         from yolharitasi import olay as olay_mod

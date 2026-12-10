@@ -595,6 +595,10 @@ def sina(
     oz = tam_takim_ozeti(cikti)
     if kod == 0 and not oz["test"] and re.search(r"^Ran 0 tests|no tests ran", cikti, re.M):
         return f"ekip al: {dal} temiz birleşir; 0 test koştu, test koşulmadı{ek}"
+    if kod != 0 and anada_da_duser(ayar, komut, oz, calistir):
+        # 2026-12-10: ana dalda zaten düşen bekçi testi her laptop dalını KIRIK saydırdı, hiçbiri birleşmedi
+        ek += f" · düşen test ana dalda da düşüyor (dalın suçu değil): {', '.join(oz['dusen'][:5])}"
+        kod = 0
     sonuc = "geçti" if kod == 0 else "KIRIK"
     dusen = f" · düşen: {', '.join(oz['dusen'][:5])}" if oz.get("dusen") else ""
     metin = f"ekip al: {dal} birleşik hâlde test {sonuc} · {oz['test']} test, {oz['basarisiz']} başarısız{dusen}{ek}"
@@ -605,6 +609,32 @@ def sina(
             kirik.update(hatalar=bloklar[:OLAY_BLOK], gunluk=gunluk)
         metin += f" · ayrıntı: {gunluk}" if gunluk else ""
     return metin
+
+
+def anada_da_duser(
+    ayar: Ayar,
+    komut: str,
+    oz: dict[str, object],
+    calistir: Callable[[str, Path], tuple[int, str]] | None = None,
+) -> bool:
+    """Birleşik ağaçta düşen testlerin hepsi ana dalın kendisinde de düşüyor mu? Yalnız o testler (unittest kimliğiyle)
+    ana dalın geçici ağacında koşar; birkaç saniye. Düşen adların tamamı bilinmiyorsa (sayı > ad) ya da komut unittest
+    değilse False: dal KIRIK kalır."""
+    from .kos import _unittest_bicimi, tam_takim_ozeti
+
+    ham = oz.get("dusen")
+    adlar = [str(a) for a in ham] if isinstance(ham, list) else []
+    basarisiz = oz.get("basarisiz")
+    u = _unittest_bicimi(komut)
+    if not adlar or not u or not isinstance(basarisiz, int) or basarisiz != len(adlar):
+        return False
+    kimlik = [m.group(1) for a in adlar if (m := re.search(r"\(([\w.]+)\)", a))]
+    if len(kimlik) != len(adlar):
+        return False
+    with _gecici_agac(ayar, ana_dal(ayar)) as agac:
+        kod, cikti = (calistir or _komut_calistir)(f"{u[0]} {' '.join(kimlik)}", agac)
+    ana = tam_takim_ozeti(cikti)
+    return kod != 0 and set(ana["dusen"]) >= set(adlar)
 
 
 SINA_KIPLERI = ("tam", "etkilenen")
