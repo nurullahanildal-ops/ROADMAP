@@ -1,5 +1,6 @@
 # Hafıza dersleri
 
+
 Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde).
 
 - [[Tekrar eden ret testler geçmemiş]] — TASLAK: 3 kez: testler geçmemiş (ilk 2026-11-27, son 2026-11-28). Örnek maddeler: mot-ko
@@ -119,3 +120,4 @@ Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde
 - [[Masaüstü işi laptopa gitti, masaüstü saatlerce madde almadı]] — Masaüstü gece koşusu saatlerce madde almadı; laptop masaüstü C: envanterini (eko
 - [[Depo daha uzun yola taşınınca uzun ref okunamaz (git log eşi]] — Kopya hash'i eşit ama kopyada git log --all boş / 'bad object refs/codex/...' uy
 - [[Bitmiş faza madde eklemek faz kapısını yeniden kilitler]] — yh bitti / basla: 'faz kapısı: FAZ 1 ... bitmedi (39 / 40)'; az önce eklenen mad
+- [[Koşu sürerken laptop dalı sınamak masaüstünü işsiz bırakır]] — Masaüstü sürücü canlı, durum 'ekip dalı sınanıyor' 10+ dk, madde başlamıyor; lap

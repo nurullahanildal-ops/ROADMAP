@@ -48,6 +48,23 @@ class _Gecici(unittest.TestCase):
 
 
 class ManifestTestleri(_Gecici):
+    @unittest.skipUnless(os.name == "nt", "260 karakter sınırı Windows'a özgü")
+    def test_uzun_git_yolu_riski(self) -> None:
+        subprocess.run(["git", "init", "-q", str(self.kaynak)], capture_output=True, check=True)
+        git = ["git", "-C", str(self.kaynak), "config", "core.longpaths"]
+        subprocess.run([*git, "false"], check=True)
+        ref = ".git/refs/codex/" + "r" * 40
+        _yaz(self.kaynak / ref, b"x\n")
+        derin = self.ust / ("h" * max(1, 260 - len(str(self.ust / "p" / ref))))
+
+        def uzun(hedef: Path) -> list[str]:
+            return [r for r in tasima.cikar(self.kaynak, hedef).riskler if "core.longpaths" in r]
+
+        self.assertEqual(uzun(self.hedef), [])
+        self.assertEqual(len(uzun(derin / "p")), 1)
+        subprocess.run([*git, "true"], check=True)
+        self.assertEqual(uzun(derin / "p"), [])
+
     def test_alanlar(self) -> None:
         m = tasima.cikar(self.kaynak, self.hedef, zaman="2026-01-01T00:00:00+00:00")
         self.assertEqual((m.proje, m.kaynak, m.hedef), ("proje", str(self.kaynak), str(self.hedef)))

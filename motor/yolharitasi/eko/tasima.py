@@ -284,7 +284,20 @@ def referanslar(kaynak: Path, dosyalar: Iterable[Dosya], ek: Iterable[Path] = ()
     return tuple(bulunan)
 
 
-def _riskler(a: Agac, g: GitDurumu, refs: tuple[Referans, ...], hedef: Path) -> tuple[str, ...]:
+def _uzun_git_yolu(a: Agac, kaynak: Path, hedef: Path) -> int:
+    """Hedefte 260 karakteri aşacak `.git` dosyası sayısı; `core.longpaths` açıksa 0.
+
+    Kopya özeti eşit çıkar ama git uzun ref'i okuyamaz (`git log --all` boş, `bad object refs/…`).
+    """
+    if os.name != "nt":
+        return 0
+    sayi = sum(1 for d in a.dosyalar if ".git" in d.yol.split("/")[:-1] and len(str(hedef / d.yol)) >= 260)
+    if sayi and (_git(kaynak, "config", "--get", "core.longpaths") or "").strip() == "true":
+        return 0
+    return sayi
+
+
+def _riskler(a: Agac, g: GitDurumu, refs: tuple[Referans, ...], kaynak: Path, hedef: Path) -> tuple[str, ...]:
     r: list[str] = []
     if a.baglantilar:
         r.append(f"{len(a.baglantilar)} bağlantı (symlink / junction): izlenmedi, taşımadan önce kişiye sorulur")
@@ -305,6 +318,12 @@ def _riskler(a: Agac, g: GitDurumu, refs: tuple[Referans, ...], hedef: Path) -> 
             r.append(f"{g.zula} zula (stash) kaydı")
         if g.is_agaci:
             r.append("bağlı git iş ağacı: mutlak yol tutar, taşıma sonrası `git worktree repair` gerekir")
+    uzun = _uzun_git_yolu(a, kaynak, hedef)
+    if uzun:
+        r.append(
+            f"hedefte {uzun} git yolu 260 karakteri aşıyor: kopyada `git config core.longpaths true`, "
+            "sonra `git log --all` eşitliğini sına"
+        )
     if refs:
         on = "en az " if len(refs) >= REFERANS_SINIRI else ""
         r.append(f"{on}{len(refs)} mutlak yol referansı: taşıma sonrası düzeltilmeli")
@@ -346,7 +365,7 @@ def cikar(kaynak: Path, hedef: Path, proje: str = "", ek: Iterable[Path] = (), z
         okunamayan=a.okunamayan,
         git=g,
         referanslar=refs,
-        riskler=_riskler(a, g, refs, hedef),
+        riskler=_riskler(a, g, refs, kaynak, hedef),
         geri_alma=_geri_alma(kaynak, hedef, a.sha256),
     )
 
