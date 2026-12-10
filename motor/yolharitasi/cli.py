@@ -407,13 +407,16 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser(
         "eko",
         help="ekosistem: tara [dizin] · saglik git · veri [bölüm] · kapi <makine> · proje [ad] · gec [proje]"
-        " · etki <düğüm>",
+        " · etki <düğüm> · proje sinifla <klasör>",
     )
     k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec", "etki"), nargs="?", default="tara")
     k.add_argument("dizin", nargs="?", default="",
                    help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git) · veri: proje|makine|grafik|dosya|cikti|git"
                    " · kapi: makine adı · proje: kaydedilecek ad (yoksa listeler) · gec: proje adı (yoksa bu proje)"
                    " · etki: düğüm (tür:ad ya da tek anlamlı ad)")
+    k.add_argument("hedef", nargs="?", default="", help="proje sinifla: sınıflanacak klasör (salt okur, kaydetmez)")
+    k.add_argument("--cevap", action="append", default=[], metavar="SORU=evet|hayir",
+                   help="proje sinifla: klasörden anlaşılamayan soruyu cevapla (harita, git, bagimsiz, test, sahiplik)")
     k.add_argument("--aciklama", default="", help="proje: kaydın açıklaması")
     k.add_argument("--tur", default="", help="proje: kaydın türü")
     k.add_argument("--json", action="store_true", help="makine okur biçim")
@@ -926,6 +929,9 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
     elif a.komut == "eko":
         import json as _json
 
+        sinifla = a.eylem == "proje" and a.dizin == "sinifla"
+        if not sinifla and (a.hedef or a.cevap):
+            raise YhHata("klasör yolu ve --cevap yalnız: yh eko proje sinifla <klasör> [--cevap soru=evet|hayir]")
         if a.eylem == "veri":  # her zaman JSON: kokpit okur
             from . import haritaveri as _haritaveri
             veri = _haritaveri.eko_veri(ayar, Harita.yukle(ayar), a.dizin)
@@ -953,6 +959,18 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
             from .eko import katalog as _katalog
 
+            if sinifla:  # EKO-CKR-22: yalnız öneri, kayda yazmaz
+                if not a.hedef or a.tur or a.aciklama:
+                    raise YhHata("yh eko proje sinifla <klasör> [--cevap soru=evet|hayir] [--json]")
+                cevaplar = {}
+                for cift in a.cevap:
+                    soru, _, deger = cift.partition("=")
+                    if deger not in ("evet", "hayir", "hayır"):
+                        raise YhHata(f"--cevap biçimi soru=evet|hayir: {cift}")
+                    cevaplar[soru] = deger == "evet"
+                s = _katalog.siniflandir(Path(a.hedef), cevaplar)
+                print(_json.dumps(asdict(s), ensure_ascii=False) if a.json else s.metin())
+                return 0
             dizin = ayar.harita / "eko"
             if a.dizin:
                 alanlar = {"ad": a.dizin, "tur": a.tur, "aciklama": a.aciklama}
