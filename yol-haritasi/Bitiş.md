@@ -8,7 +8,7 @@ Güven: orta (1077 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 
 - ~~FAZ 1 Ortak Git altyapısı~~: 39 / 39 madde · bitti (sıra 2, sıralı)
 - ~~FAZ 2 Laptop katılım kapısı~~: 14 / 14 madde · bitti (sıra 3)
 - FAZ 3 Ortak sözleşmeler ve çekirdek: 41 / 42 madde · kalan ~1 gün (sıra 4, sıralı)
-- FAZ 6 C diski ve fiziksel düzen: 21 / 34 madde · kalan ~1 gün (sıra 4, sıralı)
+- FAZ 6 C diski ve fiziksel düzen: 22 / 34 madde · kalan ~1 gün (sıra 4, sıralı)
 - FAZ 4 Ortak beyin ve beceriler: 0 / 12 madde · kalan ~1 gün (sıra 5, sıralı)
 - ~~FAZ 7 Profesyonel kokpit~~: 27 / 27 madde · bitti (sıra 5)
 - FAZ 5 Bilgi indeksi ve token: 0 / 10 madde · kalan ~1 gün (sıra 6, sıralı)

@@ -68,13 +68,16 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - dosyalar:: yol-haritasi/rapor/
   - sade:: Aynı projenin iki klasörü birleşir; git'li olan kalır, öteki karantinaya gider
   - bulundu:: eko-dsk-6b
-  - karar:: K-0815
+  - karar:: K-0819
   - onay:: kişi 2026-12-10 panelden: onay
-  - soru:: ETERNALCOM taşınsın mı, hedef depoya commit atılsın mı?
+  - soru:: ETERNALCOM taşıması ve VarezEternalcom commit'i nasıl yapılsın?
   - sorun:: S-0193
-  - secenek:: Bir kez izin ver; ajan klasörü motorun hash doğrulamalı karantina işleviyle taşısın, kayda satır eklesin ve hedef depoya tek commit atsın
-  - secenek:: Taşımayı ve commit'i sen elle yap, ajan sonra doğrulayıp kapatsın
-  - oneri:: Bir kez izin ver; ajan klasörü motorun hash doğrulamalı karantina işleviyle taşısın, kayda satır eklesin ve hedef depoya tek commit atsın
+  - sorun:: S-0199
+  - sorun:: S-0201
+  - secenek:: Başındayken açtığın oturumda "ETERNALCOM'u taşı, VarezEternalcom'a commit at" yaz; ajan hash'i yeniden doğrulasın, klasörü düz yeniden adlandırmayla karantinaya taşısın, kayda satır yazsın, tek commit atsın
+  - secenek:: Klasörü elle C:\VAREZ_BACKUPS\karantina\2026-12-10\ altına taşı, commit'i de elle at; ajan sonra doğrulayıp kapatsın
+  - oneri:: Başındayken açtığın oturumda "ETERNALCOM'u taşı, VarezEternalcom'a commit at" yaz; ajan hash'i yeniden doğrulasın, klasörü düz yeniden adlandırmayla karantinaya taşısın, kayda satır yazsın, tek commit atsın
+  - oturum:: elle
 - [ ] **14** Birleştir: iki yerel LLM sunucusu tek servis klasöründe (B2) [id:: eko-dsk-14] [dependsOn:: eko-dsk-3e] ^eko-dsk-14
   - efor:: sonnet-medium
   - oncelik:: P2
