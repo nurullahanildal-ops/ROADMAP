@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import io
 import json
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -113,6 +115,38 @@ class AkisTesti(unittest.TestCase):
     def test_metinsiz_ya_da_terminal_disi_sonuc_yazilmaz(self) -> None:
         self._kos(_akis("Read", "dosya içeriği") + _akis("Bash", None, "t2"))
         self.assertNotIn("cikti", cast("dict[str, Any]", kos.canli_oku(self.ayar).get("surucu") or {}))
+
+
+KOKPIT = Path(__file__).resolve().parents[1] / "harita" / "kokpit.js"
+
+
+@unittest.skipUnless(shutil.which("node"), "node yok")
+class PanelTesti(unittest.TestCase):
+    def _html(self, ajan: dict[str, Any], bu: bool) -> str:
+        mk = {"makine": "m", "bu": bu, "ayrinti": True, "saat": 90}
+        betik = (
+            f"const k=require({json.dumps(KOKPIT.as_posix())});"
+            f"process.stdout.write(k.opAjan({json.dumps(ajan)},{json.dumps(mk)},100,null,true))"
+        )
+        r = subprocess.run(["node", "-e", betik], capture_output=True, text=True, encoding="utf-8", check=True)
+        return r.stdout
+
+    def test_cikti_ayrintida_kacisli_ve_kaydirilabilir(self) -> None:
+        for bu in (True, False):
+            with self.subTest(bu=bu):
+                html = self._html({"kod": "A-1", "durum": "calisiyor", "cikti": ["<b>x</b>", "son satır"]}, bu)
+                ayrinti = html[html.index('<details class="opayr"') : html.index("</details>")]
+                self.assertIn("&lt;b&gt;x&lt;/b&gt;\nson satır</pre>", ayrinti)
+                self.assertNotIn("<b>x</b>", html)
+                self.assertIn("overflow:auto", ayrinti)
+                self.assertNotIn("kayıt yok", ayrinti)
+
+    def test_cikti_yoksa_kayit_yok(self) -> None:
+        for ek in ({}, {"cikti": []}, {"cikti": None}):
+            with self.subTest(ek=ek):
+                html = self._html({"kod": "A-1", "durum": "calisiyor", **ek}, False)
+                self.assertIn("Son terminal çıktısı: kayıt yok.", html)
+                self.assertNotIn("<pre", html)
 
 
 if __name__ == "__main__":

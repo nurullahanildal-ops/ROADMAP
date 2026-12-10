@@ -3,14 +3,13 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%95 bitti** (1200 / 1252) · FAZ %60 · bitiş ~3 gün
+**%95 bitti** (1201 / 1252) · FAZ %60 · bitiş ~3 gün
 
-**Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~ · FAZ 6 C diski ve fiziksel düzen %60 · FAZ 4 Ortak beyin ve beceriler %0 · FAZ 7 Profesyonel kokpit %96 · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6-C Eski kaynak temizliği %0 · FAZ 8 VAREZ tam entegrasyon %0 · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %0 · ~~v1.0 Açık sürüm~~
+**Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~ · FAZ 6 C diski ve fiziksel düzen %60 · FAZ 4 Ortak beyin ve beceriler %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6-C Eski kaynak temizliği %0 · FAZ 8 VAREZ tam entegrasyon %0 · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %0 · ~~v1.0 Açık sürüm~~
 
 ▶ **Şimdi:** [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-5b|EKO-DSK-5b Onaylı geçiş]] · Ekosistem › FAZ 6 C diski ve fiziksel düzen › 5 › 5b
-**Sıradaki:** 2. [[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-17c|EKO-KPT-17c]]
 **Açık sorunlar (2):** [[S-0170 yh kos 2 deneme kapanmadı|S-0170]] · [[S-0190 Ajan terminal çıktısı nabızla herkese açık depoya|S-0190]]
-**Bitiş:** en iyi ~2 gün · olası ~3 gün · kötü ~4 gün · güven orta (107 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~2 gün · olası ~3 gün · kötü ~4 gün · güven orta (108 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -30,7 +29,7 @@ flowchart TD
   M3 --> M4
   M5(["FAZ 4 Ortak beyin ve beceriler"])
   M4 --> M5
-  M6(["FAZ 7 Profesyonel kokpit"])
+  M6(["FAZ 7 Profesyonel kokpit ✓"])
   M5 --> M6
   M7(["FAZ 5 Bilgi indeksi ve token"])
   M6 --> M7
@@ -141,10 +140,10 @@ flowchart TD
   - ~~[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-13|13 Dosya Merkezi: uzak dosya makine etiketiyle]]~~
   - ~~[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-14|14 Yeni altı sekme panel yerleşiminde sekme olarak gruplansın, yükseklik yetsin]]~~
   - ~~[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-15|15 Çıktı kartında katalog yolunu proje ayarına yaz]]~~
-  - -- [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-17|17 Canlı koşu panelinde ajanların son terminal çıktısı (gizli değerler maskeli)]] · sıra 2
+  - -- [[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-17|17 Canlı koşu panelinde ajanların son terminal çıktısı (gizli değerler maskeli)]] · sıra —
     - ~~[[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-17a|17a Gizli değer maskesi ve ajan özetinde son N satır (motor)]]~~
     - ~~[[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-17b|17b Ajan araç sonucunun metnini son N satır halkası olarak kayda yaz]]~~
-    - ★ [[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-17c|17c Canlı koşu panelinde ajanın son terminal çıktısı kutusu]] · sıra 2
+    - ~~[[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-17c|17c Canlı koşu panelinde ajanın son terminal çıktısı kutusu]]~~
   - ~~[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-18|18 Her iş için başlangıç SHA ve bitiş SHA takibi]]~~
   - ~~[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-19|19 Yeni Git dalı açılma olaylarının kaydı ve panelde gösterimi]]~~
 - ~~[[FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren|FAZ 7 Profesyonel kokpit (3. parça)]]~~

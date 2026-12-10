@@ -534,6 +534,12 @@ function opCanliEk(a, canli) {
   if ((c.adimlar || []).length) b.adimlar_canli = c.adimlar;
   return b;
 }
+// Ajanın son terminal çıktısı (motor maskeler); kayıt yoksa uydurulmaz, açıkça "yok" yazılır.
+function opCikti(c) {
+  var l = (Array.isArray(c) ? c : []).map(String).filter(Boolean);
+  if (!l.length) return '<div class="sade">Son terminal çıktısı: kayıt yok.</div>';
+  return '<div class="sade">Son terminal çıktısı (gizli değerler maskeli):</div><pre class="opcikti" style="margin:2px 0;padding:4px 6px;max-height:14em;overflow:auto;font-size:11.5px;white-space:pre-wrap;word-break:break-all;background:color-mix(in srgb,var(--yh-fg) 6%,transparent);border-radius:4px">' + l.map(esc).join("\n") + "</pre>";
+}
 function opAjan(a, mk, simdi, canli, taze) {
   a = mk.bu ? opCanliEk(a, canli) : a;
   var anahtar = "ajan:" + mk.makine + ":" + a.kod;
@@ -563,7 +569,8 @@ function opAjan(a, mk, simdi, canli, taze) {
     (a.taban ? " · taban <code>" + esc(a.taban) + "</code> → güncel <code>" + esc(a.sha || "?") + "</code>" : a.sha ? " · başlangıç SHA kaydı yok, güncel <code>" + esc(a.sha) + "</code>" : "") +
     (mk.bu ? " · son sinyal " + opYas(Math.max(a.arac_zaman || 0, a.arac_bitti || 0, a.baslangic || 0), simdi) : " · eşin son nabzı " + opYas(mk.saat, simdi)) + "</div>" +
     (a.test && a.test.komut ? '<div class="sade">Test komutu: <code>' + esc(a.test.komut) + "</code></div>" : "") +
-    (ad ? '<div class="sade">Son adımlar (komut girdisi; terminal çıktısı kaydedilmez):</div><ol class="cb-adim">' + ad + "</ol>" : '<p class="sade">Adım kaydı yok' + (mk.bu ? "" : " (nabız adım halkasını taşımaz)") + ".</p>") +
+    opCikti(a.cikti) +
+    (ad ? '<div class="sade">Son adımlar (komut girdisi):</div><ol class="cb-adim">' + ad + "</ol>" : '<p class="sade">Adım kaydı yok' + (mk.bu ? "" : " (nabız adım halkasını taşımaz)") + ".</p>") +
     (olay.length ? '<div class="sade">Görev geçmişi:</div><ul class="opolay">' + olay.map(function (o) { return "<li>" + opSaat(o.zaman) + " " + esc(o.metin) + (o.ek ? " · " + esc(o.ek) : "") + "</li>"; }).join("") + "</ul>" : "") +
     "</details>";
   return '<div class="opajan a-' + esc(taze ? a.durum : "eski") + '" data-kod="' + esc(a.kod) + '"><div class="opajan-ust">' +

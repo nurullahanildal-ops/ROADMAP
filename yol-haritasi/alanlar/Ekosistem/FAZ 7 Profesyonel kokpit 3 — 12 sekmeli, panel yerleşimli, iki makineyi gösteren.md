@@ -41,12 +41,13 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - karar:: K-0730
   - oncelik:: P3
   - kanit:: test 2298/2298 geçti, 13 atlandı (etkilenen testler); tests/test_ajan_cikti.py 11/11 (akıştan halkaya, tek sürücü ve yuva, ajan özeti); ruff temiz; mypy 182 dosya temiz; motor kodu EKO-KPT-21 ile zaten yerinde (kos.py, yuva.py), bu işte yalnız tek sürücü kaydı -> ajan özeti testi eklendi; yalnız terminal araçlarının sonucu kayda girer (okunan dosya içeriği girmez); dosya: tests/test_ajan_cikti.py
-- [ ] **17c** Canlı koşu panelinde ajanın son terminal çıktısı kutusu [id:: eko-kpt-17c] [dependsOn:: eko-kpt-17a] ^eko-kpt-17c
+- [x] **17c** Canlı koşu panelinde ajanın son terminal çıktısı kutusu [id:: eko-kpt-17c] [dependsOn:: eko-kpt-17a] ^eko-kpt-17c
   - ust:: eko-kpt-17
   - kabul:: Her ajanın açılır ayrıntısında son terminal çıktısı kaçışlı ve kaydırılabilir kutuda görünür; iki makinenin ajanlarında da (eş nabızla gelen) çıkar; çıktı yoksa 'kayıt yok' yazar, uydurulmaz; tests/test_ajan_cikti.py PanelTesti geçer (taslak çalışma ağacında var: doğrula)
   - boyut:: S
   - efor:: sonnet-medium
-  - dosyalar:: harita/kokpit.js
+  - dosyalar:: harita/kokpit.js, tests/test_ajan_cikti.py
   - sade:: Panelde her ajanın son ekran çıktısı görünür, yoksa yok diye yazar
   - karar:: K-0740
   - oncelik:: P3
+  - kanit:: tests/test_ajan_cikti.py PanelTesti dahil, paket test listesi + test_ajan_cikti: 366 test OK (2 atlandı); uvx ruff check . temiz; mypy motor: 182 dosyada sorun yok; dosya: harita/kokpit.js (opCikti)
