@@ -43,10 +43,11 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - efor:: sonnet-medium
   - kilometre:: [[FAZ 6 C diski ve fiziksel düzen]]
   - kanit:: ölçüm: py -3.12 -m unittest tests.test_eko_tasima 38/38 OK; ruff ve mypy (182 dosya) temiz; dosya: motor/yolharitasi/eko/tasima.py, tests/test_eko_tasima.py
-- [ ] **48** Önlem: VAREZ taşınınca sürüm kapısı düşer [id:: eko-ksf-48] ^eko-ksf-48
+- [x] **48** Önlem: VAREZ taşınınca sürüm kapısı düşer [id:: eko-ksf-48] ^eko-ksf-48
   - oncelik:: P1
   - ders:: VAREZ taşınınca sürüm kapısı düşer
   - kaynak:: ders VAREZ taşınınca sürüm kapısı düşer
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kilometre:: [[FAZ 6 C diski ve fiziksel düzen]]
+  - kanit:: dosya: motor/yolharitasi/eko/tasima.py; test: tests/test_eko_tasima.py yeni test_surum_kapisi_riski, tests.test_eko_tasima+etki+guvenlik_talimat+dosya_kimlik 62/62; ruff ve mypy temiz
