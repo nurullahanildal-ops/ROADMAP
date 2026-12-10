@@ -572,7 +572,7 @@ def cevap(
 ) -> dict[str, Any]:
     """Kişinin cevabı: karar notu olur, madde [?] -> [ ], açık `karar` sorunu kapanır. `kaynak` vekil ise (MOT-BEY-13)
     yalnız bu madde açılır; kişi kapısı açılmaz (`kapi_cevabi_uygula` yalnız kişi kararına bakar)."""
-    from .islem import _sorun_kapat
+    from .islem import _sorun_kapat, engelleyen
     from .sira import elle_oturum_mu
 
     if kaynak == "kisi" and (uzak := _sahibine_ilet(ayar, kimlik, cevap_metni, kapsam, konu, kutu_kimlik)):
@@ -601,10 +601,16 @@ def cevap(
             # bekle / hayır / ret: karar kaydı yazılır, madde [?] kalır, açık engel sorunu kapanmaz (MOT-CEK-12)
             olay.yaz(ayar.durum_dizini, "cevap", id=m.id, karar=k.id, ret=True)
             return {"karar": k.id, "madde": m.kod, "kapanan_sorun": [], "ayni_soru": [], "acildi": False}
+        engelli: set[str] = set()
         for mid in [m.id, *ayni]:
-            mm = Harita.yukle(ayar).madde(mid)
+            hh = Harita.yukle(ayar)
+            mm = hh.madde(mid)
+            # MOT-KOS-145: açık dış / engel sorunu varken karar cevabı maddeyi koşuya geri açmaz
+            if any(s.durum == "acik" and s.madde == mid and s.tur != "karar" and engelleyen(s)
+                   for s in hh.sorunlar.values()):
+                engelli.add(mid)
             alan_yaz(mm.alan.satirlar, mm, "karar", k.id)
-            kutu_degistir(mm.alan.satirlar, mm, " ")
+            kutu_degistir(mm.alan.satirlar, mm, "!" if mid in engelli else " ")
             not_yaz(mm.alan.yol, mm.alan.satirlar)
             if elle_oturum_mu(cevap_metni):  # MOT-KOS-128e: işi kişi yapacak; kutu açılsa da sürücü almaz
                 mm = Harita.yukle(ayar).madde(mid)  # üstteki yazma satır numaralarını kaydırdı
@@ -621,6 +627,8 @@ def cevap(
     _kutuyu_kapat(ayar, m.kod, cevap_metni, kutu_kimlik)  # kutudan gelen cevap kendi kaydını kendisi kapatır
     kapi_cevabi_uygula(ayar, {m.id, *ayni})
     sonuc: dict[str, Any] = {"karar": k.id, "madde": m.kod, "kapanan_sorun": kapanan, "ayni_soru": kodlar}
+    if m.id in engelli:
+        sonuc["acildi"] = False
     from . import onaytur
 
     if m.deger("hat") == "yarim" and m.deger("asama") == onaytur.ASAMA:

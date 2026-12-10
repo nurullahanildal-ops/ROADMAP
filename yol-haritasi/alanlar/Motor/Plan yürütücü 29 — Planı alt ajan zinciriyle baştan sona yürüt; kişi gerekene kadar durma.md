@@ -35,3 +35,12 @@ kod: MOT-KOS
   - bulundu:: eko-dsk-16
   - oncelik:: P3
   - kanit:: test 79/79 tests/test_kos.py, test_ana_oturum_127, test_sira, test_elle_oturum, test_kos_surekli_128 · ruff/mypy temiz · düzeltme zaten a8532723 (EKO-DSK-25), burada panel cevabı testi eklendi · dosya: tests/test_kos.py · 260 dosyalık liste süre sınırında durdu, sonuç alınmadı
+- [x] **145** Karar cevabı açık dış sorunu olan maddeyi koşuya geri açıyor [id:: mot-kos-145] ^mot-kos-145
+  - kabul:: cevap açık dis/engel sorunu varken kutuyu boşaltmaz; 'kuyruktan çıkarılsın … birlikte yapılsın' ve 'koşu durdurulup' elle_oturum_mu True
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - dosyalar:: motor/yolharitasi/suzgec.py,motor/yolharitasi/sira.py
+  - sade:: Kişi 'koşu durunca birlikte yapalım' deyince iş yine koşuya giriyor, boşa token yakıyor
+  - kuyruk:: sonra
+  - bulundu:: eko-dsk-3d
+  - kanit:: test 3240/3240 (13 atlandı) bağlı liste + tests/test_cevap_engel_145.py · son satır kırımından sonra test 72/72 · ruff/mypy temiz · dosya: motor/yolharitasi/suzgec.py

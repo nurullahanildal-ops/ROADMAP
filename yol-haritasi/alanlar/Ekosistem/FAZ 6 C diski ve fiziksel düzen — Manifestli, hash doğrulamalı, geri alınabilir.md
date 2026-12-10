@@ -89,13 +89,15 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - onay:: kişi 2026-12-10 önceden: onay (panelden, 2026-12-10) (K-0841)
     - sorun:: S-0213
     - bekle:: kişi: koşuyu durdurup bu depo dışından açılan oturumda rapordaki 'Taşıma günü sırası'nı yürütmek; önce ROADMAP herkese açık depo kararı (projeler/Doublepc)
-    - soru:: Doublepc'nin yol haritası onaylı geçişle bu depoya kopyalandı (175 dosya, henüz kaydedilmedi). Bu depo internette herkese açık; harita ev ağı, cihazlar ve uzaktan kontrol kurulumu ayrıntıları içeriyor. Kopya ne olsun?
-    - secenek:: Kopya bu depoya hiç kaydedilmesin; şirket haritaları ileride ayrı, yalnız bizim görebildiğimiz depoya gider
-    - secenek:: Kopya bu herkese açık depoya kaydedilsin
-    - secenek:: Geçiş geri alınsın: Doublepc eski yerinden kullanılsın, kopya karantinaya
-    - oneri:: Kopya bu depoya hiç kaydedilmesin; şirket haritaları ileride ayrı, yalnız bizim görebildiğimiz depoya gider
+    - soru:: Depo taşıma işi koşu kuyruğundan çıkarılıp ayrı bir oturumda birlikte mi yapılsın?
     - soru_makine:: ana
-    - karar:: K-0865
+    - karar:: K-0869
+    - sorun:: S-0215
+    - secenek:: Kuyruktan çıkarılsın, uygun bir günde koşu durdurulup birlikte yapılsın
+    - secenek:: Koşu şimdi durdurulsun, taşıma hemen yapılsın
+    - oneri:: Kuyruktan çıkarılsın, uygun bir günde koşu durdurulup birlikte yapılsın
+    - oturum:: elle
+    - bulunan:: 1/1
   - [x] **3e** Ortak varlıklar ve referanslar [id:: eko-dsk-3e] [dependsOn:: eko-dsk-3b] ^eko-dsk-3e
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - dosyalar:: yol-haritasi/rapor/
