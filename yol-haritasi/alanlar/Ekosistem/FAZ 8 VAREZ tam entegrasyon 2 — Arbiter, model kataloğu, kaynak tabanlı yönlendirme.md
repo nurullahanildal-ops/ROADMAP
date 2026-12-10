@@ -12,3 +12,4 @@ kilometre: "[[FAZ 8 VAREZ tam entegrasyon]]"
   - sade:: Öteki model klasörleri de taransın diye ayara eklenir.
   - kuyruk:: sonra
   - bulundu:: eko-vrz-3a
+  - oncelik:: P3

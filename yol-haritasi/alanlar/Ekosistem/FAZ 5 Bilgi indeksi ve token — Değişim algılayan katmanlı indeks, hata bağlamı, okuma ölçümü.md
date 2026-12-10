@@ -11,12 +11,14 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
 - [ ] **1** Taban ölçüm [id:: eko-idx-1] ^eko-idx-1
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
-  - [ ] **1a** Okuma ölçümü [id:: eko-idx-1a] ^eko-idx-1a
+  - [x] **1a** Okuma ölçümü [id:: eko-idx-1a] ^eko-idx-1a
     - not:: Eksik analizi 2026-12-09: olcum.py ve YAY-HER-13 ölçüm yöntemi var; aynı yöntemi kullan (TASARIM §32 Bağlar).
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: motor/yolharitasi/olcum.py, motor/yolharitasi/eko/okuma.py, tests/test_eko_okuma.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 2648/2648 (15 atlandı; etkilenen liste + test_eko_okuma); test_eko_okuma 6/6; ruff temiz; mypy motor 188 dosya temiz; dosya: motor/yolharitasi/eko/okuma.py, motor/yolharitasi/olcum.py, tests/test_eko_okuma.py; kanca bağlaması EKO-IDX-6
+    - bulunan:: 0/1
   - [ ] **1b** Taban [id:: eko-idx-1b] [dependsOn:: eko-idx-1a] ^eko-idx-1b
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: yol-haritasi/rapor/
@@ -83,3 +85,9 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
+- [ ] **6** Okuma günlüğü kancasını bağla (PostToolUse) [id:: eko-idx-6] ^eko-idx-6
+  - efor:: sonnet-medium
+  - dosyalar:: hooks/hooks.json,hooks/yh_kanca.py
+  - sade:: Okuma ölçümü her araçtan sonra kendiliğinden çalışsın; taban ölçümden önce gerekli
+  - kuyruk:: sonra
+  - bulundu:: eko-idx-1a
