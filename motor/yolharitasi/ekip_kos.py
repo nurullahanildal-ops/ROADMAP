@@ -589,6 +589,8 @@ def sina(
             secili = etkilenen_komut(ayar, agac, komut)
             if secili is None:  # sıfır test geçti sayılmaz (S-0161): tam takıma düşülür
                 ek = " · bağlı test yok, tam takım koştu"
+            elif secili == komut:
+                ek = " · seçim komut satırına sığmadı, tam takım koştu"
             else:
                 komut = secili
         kod, cikti = (calistir or _komut_calistir)(komut, agac)
@@ -659,7 +661,15 @@ def etkilenen_komut(ayar: Ayar, agac: Path, komut: str, yollar: list[str] | None
     testler |= {y for y in yollar if re.fullmatch(r"tests/test_[^/]*\.py", y) and (agac / y).is_file()}
     if testler:  # boş seçim bekçilerle dolmaz: tam takıma düşer (S-0161)
         testler |= {y for y in her_zaman(ayar) if (agac / y).is_file()}
-    return secili_komut(ayar, sorted(testler), komut)
+    secili = secili_komut(ayar, sorted(testler), komut)
+    if secili is not None and len(secili) > KOMUT_SINIRI:
+        # 2026-12-10: yüzlerce modüllük seçim cmd.exe'de "The command line is too long." verdi, 0 test KIRIK sayıldı;
+        # laptop dalları hiç alınmadı, iki makinenin koşusu durdu. Sığmayan seçim tam takımdır (zaten çoğu takım).
+        return komut
+    return secili
+
+
+KOMUT_SINIRI = 7000  # cmd.exe komut satırı sınırı 8191; ortam ve kabuk payı için altında kalınır
 
 
 def her_zaman(ayar: Ayar) -> list[str]:
