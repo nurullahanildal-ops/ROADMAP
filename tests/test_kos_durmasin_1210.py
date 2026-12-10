@@ -237,6 +237,27 @@ class MerkezUzakTesti(EkipKurulum):
         self.assertEqual(git(self.uzak, "rev-parse", "main"), git(self.kok, "rev-parse", "HEAD"))
 
 
+class KapsamBittiMetniTesti(EkipKurulum):
+    def test_odunc_acik_makinede_plan_bitti_neyin_beklendigini_soyler(self) -> None:
+        toml = self.kok / ".yolharitasi.toml"
+        toml.write_text(toml.read_text(encoding="utf-8") + '\n[kos.makine.laptop]\nyalniz = ["GUV"]\nbosta_hepsi = true\n',
+                        encoding="utf-8", newline="\n")
+        yol = self.kok / "yol-haritasi" / "alanlar" / "Güvenlik ve onay" / "Onay akışı.md"
+        yol.write_text(yol.read_text(encoding="utf-8").replace("- [ ] **1**", "- [x] **1**"), encoding="utf-8", newline="\n")
+        git(self.kok, "add", "-A")
+        git(self.kok, "commit", "--quiet", "-m", "ayar")
+        git(self.kok, "push", "--quiet", "origin", "main")
+        git(self.laptop, "pull", "--quiet", "origin", "main")
+        sira._makine_ad.cache_clear()
+        self.addCleanup(sira._makine_ad.cache_clear)
+        lap = self.lap
+        with mock.patch.object(kos, "_odunc_sec", lambda a, h, u, isaretle: (h, None)), \
+                mock.patch.object(kos, "_bekleyen_soru", lambda h: 0):  # örnek kasadaki soru bu testin konusu değil
+            p = kos.sonraki(lap)
+        self.assertTrue(p.startswith("DUR plan bitti (bu makinenin kapsamı); ödünç alınacak hazır iş yok"), p)
+        self.assertIn("kalan:", p)
+
+
 class UyeHazirlikTesti(EkipKurulum):
     def test_uye_butun_harita_yazmaz(self) -> None:
         with mock.patch.object(hazirla, "sorunlari_planla", side_effect=AssertionError("üye yazmamalı")), \
