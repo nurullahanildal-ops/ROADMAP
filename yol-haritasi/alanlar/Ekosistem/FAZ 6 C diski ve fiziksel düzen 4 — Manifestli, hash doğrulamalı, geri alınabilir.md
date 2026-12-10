@@ -25,3 +25,4 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kisi:: onay
   - kabul:: En erken 2026-12-17. Yalnız rapordaki 10 karantina klasörü ve kayıtları silinir; öncesinde kayıtlara göre sha256 yeniden doğrulanır, kişi onayı alınır. Aynı dizindeki öteki karantinalara dokunulmaz.
   - onay:: kişi 2026-12-10 panelden: onay
+  - oncelik:: P3

@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (1227 / 1282 yaprak) · güncellendi 2026-12-10T21:00:44+03:00
+yol-haritasi · %95 (1234 / 1288 yaprak) · güncellendi 2026-12-10T21:29:19+03:00
 
 ▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-16|EKO-DSK-16]]** Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor · sırada
   Ekosistem › FAZ 6 C diski ve fiziksel düzen › 16
@@ -9,14 +9,10 @@ yol-haritasi · %95 (1227 / 1282 yaprak) · güncellendi 2026-12-10T21:00:44+03:
 ## Sırada
 
 1. [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-16|EKO-DSK-16]] Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor
-2. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-13|EKO-DSK-13]] Birleştir: ETERNALCOM içeriği VarezEternalcom'a (B1)
-3. [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-30|EKO-DSK-30]] Eski inceleme kopyasını C kökünden kaldır (kişi onayıyla)
-4. [[Sorgu 5 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-26|MOT-SRG-26]] Sorgu kapanış engeli: düzeltme alıntılanan satırın dışındaysa madde kapanamıyor
-
-## Kişi onayı bekliyor (kapı)
-
-- [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-27|EKO-DSK-27]] VAREZ yerel commit'lerini uzak depoya it (219 commit) · kapı: kişi (onay)
-- [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-28|EKO-DSK-28]] C kökü artıklarını karantinaya al ve sil (sınıflama sonrası) · kapı: kişi (onay)
+2. [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-27|EKO-DSK-27]] VAREZ yerel commit'lerini uzak depoya it (219 commit)
+3. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-13|EKO-DSK-13]] Birleştir: ETERNALCOM içeriği VarezEternalcom'a (B1)
+4. [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-30|EKO-DSK-30]] Eski inceleme kopyasını C kökünden kaldır (kişi onayıyla)
+5. [[FAZ 6 C diski ve fiziksel düzen 4 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-33|EKO-DSK-33]] C kökü karantinasını kesin sil (2026-12-17 sonrası, ayrı onay)
 
 ## Engelli
 
@@ -29,4 +25,4 @@ yol-haritasi · %95 (1227 / 1282 yaprak) · güncellendi 2026-12-10T21:00:44+03:
 - [[S-0191 Doublepc geçişi dizüstünde kayıt bekliyor]] (engel)
 - [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor]] (dis)
 
-Biten / iptal yaprak: 1256
+Biten / iptal yaprak: 1263
