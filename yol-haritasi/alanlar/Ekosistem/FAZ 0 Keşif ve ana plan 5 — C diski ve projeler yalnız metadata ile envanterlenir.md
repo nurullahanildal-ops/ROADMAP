@@ -75,3 +75,11 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - efor:: sonnet-medium
   - kilometre:: [[FAZ 6 C diski ve fiziksel düzen]]
   - kanit:: motor/yolharitasi/olcum.py: skill_sagligi token eşiği ortalama yerine ortanca (ortanca_token); test tests.test_skill_saglik_64a 9/9 (yeni: test_tek_uzun_is_token_esigini_asmaz); ruff ve mypy temiz; docs/TASARIM.md güncellendi
+- [x] **52** Önlem: Koşu hazır iş varken boşta: sessiz koruma ve makineler arası alan kilidi [id:: eko-ksf-52] ^eko-ksf-52
+  - oncelik:: P1
+  - ders:: Koşu hazır iş varken boşta sessiz koruma ve makineler arası
+  - kaynak:: ders Koşu hazır iş varken boşta sessiz koruma ve makineler arası
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
+  - kanit:: commit 05066d8e (engel_iz sebep kaydı, makineler arası çakışma dosya bilgisiyle, bosta_faz_ac); dosya: tests/test_koruma_engel.py; test 60/60 (test_koruma_engel, test_bosta_faz, test_uzak_cakisma_dosya, test_ekip_al, test_ekip_esit); ruff ve mypy temiz
