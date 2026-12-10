@@ -18,7 +18,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - onay:: kişi 2026-12-10: 'Yedeği al' (Gitea push + bundle sorusuna cevap, sohbet)
   - kanit:: ölçüm: 10 depo Gitea'da özel depo, dallar yerel ile eşit; 10 bundle git bundle verify tamam; FiveM LFS 56 nesne zip sha256 eşit; kişi: 2026-12-10 'Yedeği al'; dosya: yol-haritasi/rapor/yedeksiz-depolar-yedegi.md
   - bulunan:: 0/1
-- [ ] **21** Taşıma yedeği kopyalarını sil, manifestler kalsın (19 GB) [id:: eko-dsk-21] [dependsOn:: eko-dsk-20] ^eko-dsk-21
+- [?] **21** Taşıma yedeği kopyalarını sil, manifestler kalsın (19 GB) [id:: eko-dsk-21] [dependsOn:: eko-dsk-20] ^eko-dsk-21
   - efor:: sonnet-low
   - oncelik:: P1
   - kisi:: onay
@@ -28,6 +28,12 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - bulundu:: eko-dsk-17
   - karar:: K-0799
   - onay:: kişi 2026-12-10 panelden: onay
+  - soru:: Taşıma yedeğinde 4 klasör (FiveM-Dev, kayseri sitesi, VarezIntercomApp, Video editör; yaklaşık 16 GB) kısayol bağlantısı içeriyor. İçerikleri karantinayla birebir aynı. Bağlantıların kendisi kaldırılıp (hedeflerine dokunmadan) bu kopyalar da silinsin mi?
+  - secenek:: Sil, hedeflere dokunma
+  - secenek:: Karantina bitene kadar kalsın
+  - oneri:: Sil, hedeflere dokunma
+  - soru_makine:: ana
+  - bulunan:: 0/1
 - [ ] **22** FAZ 6 kapanış denetimi: geri alma denemesi, eski yol taraması [id:: eko-dsk-22] [dependsOn:: eko-dsk-3d, eko-dsk-4a, eko-dsk-14, eko-dsk-15] ^eko-dsk-22
   - efor:: sonnet-medium
   - oncelik:: P1
@@ -70,3 +76,21 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-3c
   - karar:: K-0825
+- [ ] **28** C kökü artıklarını karantinaya al ve sil (sınıflama sonrası) [id:: eko-dsk-28] ^eko-dsk-28
+  - kabul:: C kökü artıklarını sınıflama maddesi bitmeden başlamaz. Yalnız ajanın gereksiz dediği ve kişinin onayladığı klasörler: sha256 manifestli taşıma C:\VAREZ_BACKUPS\karantina\<tarih>\ altına, geri alma komutu yazılı; 7 gün sonra ayrı onayla kesin silme. Gerekli çıkanlar yerinde kalır ya da hedef klasöre taşınır.
+  - efor:: sonnet-medium
+  - oncelik:: P3
+  - kisi:: onay
+  - dosyalar:: yol-haritasi/rapor/
+  - sade:: Gereksiz bulunan C kökü klasörleri önce karantinaya alınır, bir hafta sonra onayla silinir
+  - kuyruk:: sonra
+  - bulundu:: eko-dsk-21
+  - karar:: K-0827
+- [ ] **29** VarezSecrets güvenlik kontrolü: erişim izni ve OneDrive eşitlemesi [id:: eko-dsk-29] ^eko-dsk-29
+  - kabul:: İçerik hiçbir ajan tarafından okunmaz. Kişi C:\VarezSecrets için ACL (yalnız kendi kullanıcısı) ve OneDrive/yedek eşitlemesi dışında olduğunu kontrol eder; ajan yalnız icacls çıktısı ve klasör meta verisini rapora yazar. VAREZ DECISIONS.md S7 güvenlik işiyle bağlanır.
+  - efor:: sonnet-low
+  - oncelik:: P2
+  - kisi:: el
+  - dosyalar:: yol-haritasi/rapor/
+  - sade:: Gizli anahtar klasörünün yalnız sana açık olduğu ve buluta gitmediği kontrol edilir
+  - karar:: K-0829

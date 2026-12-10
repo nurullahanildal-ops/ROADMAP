@@ -158,7 +158,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: ölçüm: 23 proje + 6 işaretsiz klasör sınıflandı, hedef yer ve dalga atandı; silme adayı 12 kalem ≈27 GB (kanıtlı, kişi onaylayacak), birleştirme notu 5; katalog.py değişmedi; dosya: yol-haritasi/rapor/c-diski-duzen-plani.md
-    - bulunan:: 1/4
+    - bulunan:: 2/4
 - [x] **7** Silme güvencesi [id:: eko-dsk-7] ^eko-dsk-7
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium

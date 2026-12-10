@@ -78,7 +78,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - secenek:: Klasörü elle C:\VAREZ_BACKUPS\karantina\2026-12-10\ altına taşı, commit'i de elle at; ajan sonra doğrulayıp kapatsın
   - oneri:: Başındayken açtığın oturumda "ETERNALCOM'u taşı, VarezEternalcom'a commit at" yaz; ajan hash'i yeniden doğrulasın, klasörü düz yeniden adlandırmayla karantinaya taşısın, kayda satır yazsın, tek commit atsın
   - oturum:: elle
-- [ ] **14** Birleştir: iki yerel LLM sunucusu tek servis klasöründe (B2) [id:: eko-dsk-14] [dependsOn:: eko-dsk-3e] ^eko-dsk-14
+- [x] **14** Birleştir: iki yerel LLM sunucusu tek servis klasöründe (B2) [id:: eko-dsk-14] [dependsOn:: eko-dsk-3e] ^eko-dsk-14
   - efor:: sonnet-medium
   - oncelik:: P2
   - kisi:: onay
@@ -87,6 +87,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - bulundu:: eko-dsk-6b
   - karar:: K-0779
   - onay:: kişi 2026-12-10 panelden: onay
+  - kanit:: dosya: yol-haritasi/rapor/birlestirme-b2-llm.md · ölçüm: Gemma kopyasında sha256 eşit 2/2 dosya; eski klasör adı değişikken 1234 sohbet cevabı + 768 boyut embed, 8091 Qwen4 listelendi
 - [ ] **15** Doublepc origin uzak adresi Gitea'ya (B5) [id:: eko-dsk-15] [dependsOn:: eko-dsk-16] ^eko-dsk-15
   - efor:: sonnet-low
   - oncelik:: P3
@@ -106,7 +107,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - onay:: kişi 2026-12-10: 'Evet, yeniden kur' (junction) + 'Şimdi devam et' (AskUserQuestion)
   - kanit:: commit 45da35b4 16cb5164 34fccd8c / test 36/36 tests.test_eko_tasima, ruff/mypy temiz / ölçüm: 10 depo kopyalandı, ağaç sha256 eşit, git log --all eşit (1 depoda core.longpaths ile), 29 junction yeniden kuruldu, 12 eski yer karantinada; kişi: 2026-12-10 onay; dosya: yol-haritasi/rapor/c-diski-duzen-plani.md
   - bulunan:: 1/3
-- [ ] **18** Karantina 7 gün sonra kişi onayıyla silinir (2026-12-17) [id:: eko-dsk-18] ^eko-dsk-18
+- [!] **18** Karantina 7 gün sonra kişi onayıyla silinir (2026-12-17) [id:: eko-dsk-18] ^eko-dsk-18
   - efor:: sonnet-low
   - oncelik:: P2
   - kisi:: onay
@@ -116,6 +117,8 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - bulundu:: eko-dsk-4a
   - karar:: K-0793
   - onay:: kişi 2026-12-10 panelden: onay
+  - sorun:: S-0203
+  - bekle:: 2026-12-17 sonrası: kaydı klasörlerle karşılaştır, kişiden silme onayı al; sonra yh kapat
 - [x] **19** VAREZ günlük yedeğine döndürme kuralı ve yedek yeri [id:: eko-dsk-19] ^eko-dsk-19
   - efor:: sonnet-medium
   - oncelik:: P0
