@@ -36,4 +36,4 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - oncelik:: P3
   - dosyalar:: motor/yolharitasi/sorgu_tara.py,tests/test_sorgu_tara.py
   - kanit:: test 28/28 tests/test_sorgu_tara.py tests/test_sorgu_uygula.py · ruff/mypy temiz · dosya: motor/yolharitasi/sorgu_tara.py · dosya: tests/test_sorgu_tara.py · çelişki süzgeci karar kimliklerini (K-nnnn) de karşılaştırır; K-0100/K-0649 regresyon testi + aynı kimliğe farklı cevap hâlâ çelişki testi; alıntılanan :48 satırına tuzak notu
-  - bulunan:: 0/1
+  - bulunan:: 1/1

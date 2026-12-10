@@ -130,3 +130,31 @@ class YedekAlanTesti(KasaTesti):
         self.assertEqual(sorgu_uygula.yedek_alan(self.ayar, self.harita(), b), "UI-AJN")
         self.dosya_ekle(ses, "^be-ses-2\n", "^be-ses-2\n  - dosyalar:: .yolharitasi.toml\n")
         self.assertEqual(sorgu_uygula.yedek_alan(self.ayar, self.harita(), b), "BE-SES")
+
+
+class BaskaSatirKapanisTesti(KasaTesti):
+    """Düzeltme alıntılanan dosyanın başka satırındaysa madde kapanabilir (MOT-SRG-26)."""
+
+    def kur(self) -> str:
+        (self.kok / "kod.py").write_text("tuzak = 1\nduzeltildi = 2\n\n", encoding="utf-8", newline="\n")
+        (self.kok / "test_kod.py").write_text("x\n", encoding="utf-8", newline="\n")
+        sorgu.yaz(self.ayar, {"bulgular": [{"ozet": "x", "kanit": "kod.py:1", "madde": "be-ses-2"}]})
+        return sorgu_uygula.alinti_izi(self.ayar, "kod.py:1")
+
+    def engel(self, kanit: str) -> str:
+        return sorgu_uygula.kapanis_engeli(self.ayar, "be-ses-2", self.kur(), kanit)
+
+    def test_baska_satir_kapatir(self) -> None:
+        self.assertEqual(self.engel("test 3/3 · düzeltme: kod.py:2 · dosya: test_kod.py"), "")
+
+    def test_eksik_ya_da_sahte_kanit_kapatmaz(self) -> None:
+        for kanit in (
+            "test 3/3 · dosya: kod.py · dosya: test_kod.py",  # satır gösterilmedi
+            "test 3/3 · düzeltme: kod.py:1 · dosya: test_kod.py",  # alıntılanan satırın kendisi
+            "test 3/3 · düzeltme: kod.py:3 · dosya: test_kod.py",  # boş satır
+            "test 3/3 · düzeltme: kod.py:9 · dosya: test_kod.py",  # olmayan satır
+            "test 3/3 · düzeltme: test_kod.py:1 · dosya: test_kod.py",  # başka dosya
+            "test 2/3 · düzeltme: kod.py:2 · dosya: test_kod.py",
+            "test 3/3 · düzeltme: kod.py:2",
+        ):
+            self.assertIn("K-0202", self.engel(kanit), kanit)
