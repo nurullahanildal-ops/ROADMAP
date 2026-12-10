@@ -500,38 +500,63 @@ def birlestir(ayar: Ayar, kimlik: str, alinti: str, no: str) -> str:
     return "birleşti, yeniden açıldı"
 
 
+def _testli_kanit(ayar: Ayar, kanit: str) -> tuple[list[str], list[str]] | None:
+    """Kanıt tam geçen `test n/n` taşıyorsa `dosya:` ile gösterilen var olan (öteki, test) dosyaları; yoksa None."""
+    sayilar = re.findall(r"\btest\s+(\d+)\s*/\s*(\d+)", kanit, re.IGNORECASE)
+    if not sayilar or any(a != b or int(b) == 0 for a, b in sayilar):
+        return None
+    yollar = [y.replace("\\", "/").rstrip(".,;)") for y in re.findall(r"dosya:\s*([^\s,;]+)", kanit)]
+    var = [y for y in yollar if _satirlar(ayar, y) is not None]
+    testler = [y for y in var if y.rsplit("/", 1)[-1].startswith("test_")]
+    return [y for y in var if y not in testler], testler
+
+
 def yanlis_bulgu_kaniti(ayar: Ayar, kanit: str, alinti: str) -> bool:
     """K-0425: bulgu yanlışsa gösterdiği doğru satır değişmez. Kanıt bunu açıkça söyler (`bulgu yanlış`), tam geçen
     `test n/n` verir ve var olan iki dosya gösterir: alıntılanandan başka bir düzeltme dosyası ile onun testi."""
-    if not re.search(r"bulgu yanlış", kanit, re.IGNORECASE):
-        return False
-    sayilar = re.findall(r"\btest\s+(\d+)\s*/\s*(\d+)", kanit, re.IGNORECASE)
-    if not sayilar or any(a != b or int(b) == 0 for a, b in sayilar):
+    dosyalar = _testli_kanit(ayar, kanit)
+    if dosyalar is None or not re.search(r"bulgu yanlış", kanit, re.IGNORECASE):
         return False
     alintilanan = alinti.rsplit("#", 1)[0].rsplit(":", 1)[0]
-    yollar = [y.replace("\\", "/").rstrip(".,;)") for y in re.findall(r"dosya:\s*([^\s,;]+)", kanit)]
-    var = [y for y in yollar if y != alintilanan and _satirlar(ayar, y) is not None]
-    testler = [y for y in var if y.rsplit("/", 1)[-1].startswith("test_")]
-    return bool(testler) and len(var) > len(testler)
+    return bool(dosyalar[1]) and any(y != alintilanan for y in dosyalar[0])
+
+
+def baska_satir_kaniti(ayar: Ayar, kanit: str, alinti: str) -> bool:
+    """MOT-SRG-26: hata alıntılanan dosyanın başka satırında düzeltildi. Kanıt o satırı `düzeltme: <yol>:<satır>` diye
+    gösterir (alıntılanan dosyada, dolu, alıntıdan farklı), tam geçen `test n/n` ve `dosya: <testi>` verir."""
+    dosyalar = _testli_kanit(ayar, kanit)
+    am = _ALINTI.match(alinti)
+    if dosyalar is None or not dosyalar[1] or am is None:
+        return False
+    satirlar = _satirlar(ayar, am[1]) or []
+    for yol, no in re.findall(r"düzeltme:\s*([^\s,;]+):(\d+)", kanit, re.IGNORECASE):
+        n = int(no)
+        if yol.replace("\\", "/") != am[1] or not 1 <= n <= len(satirlar):
+            continue
+        if satirlar[n - 1].strip() and _satir_izi(satirlar[n - 1]) != am[3]:
+            return True
+    return False
 
 
 def kapanis_engeli(ayar: Ayar, kimlik: str, alinti: str, kanit: str = "") -> str:
     """Düzeltme maddesi kapanabilir mi (K-0202): alıntılanan satır aynen duruyor VE bulgu son taramada hâlâ bu maddeye
     bağlıysa hayır. Engel yoksa boş. `.jsonl` olay günlüğü alıntısı muaf (K-0246): günlük yalnız eklenir, eski satır
-    hiç değişmez; kaynak düzelse de alıntı durur ve madde sonsuza dek kapanamazdı. Yanlış bulgu da muaf (K-0425)."""
+    hiç değişmez; kaynak düzelse de alıntı durur ve madde sonsuza dek kapanamazdı. Yanlış bulgu da muaf (K-0425);
+    aynı dosyanın başka satırındaki düzeltme de (MOT-SRG-26)."""
     if not alinti or alinti.rsplit("#", 1)[0].rsplit(":", 1)[0].lower().endswith(".jsonl"):
         return ""
     if not alinti_duruyor(ayar, alinti):
         return ""
     if not any(str(b.get("madde", "")).lower() == kimlik.lower() for b in sorgu.oku(ayar).get("bulgular", [])):
         return ""
-    if yanlis_bulgu_kaniti(ayar, kanit, alinti):
+    if yanlis_bulgu_kaniti(ayar, kanit, alinti) or baska_satir_kaniti(ayar, kanit, alinti):
         return ""
     yer = alinti.rsplit("#", 1)[0]
     return (
         f"alıntılanan kaynak satır değişmedi ({yer}) ve bulgu son taramada duruyor; "
         "kaynağı düzelt ya da yeniden tara (yh sorgula), sonra kapat (K-0202); "
-        "bulgu yanlışsa kanıta `bulgu yanlış`, `test n/n`, `dosya: <düzeltme>`, `dosya: <testi>` yaz (K-0425)"
+        "bulgu yanlışsa kanıta `bulgu yanlış`, `test n/n`, `dosya: <düzeltme>`, `dosya: <testi>` yaz (K-0425); "
+        "düzeltme aynı dosyanın başka satırındaysa `düzeltme: <yol>:<satır>`, `test n/n`, `dosya: <testi>` yaz"
     )
 
 

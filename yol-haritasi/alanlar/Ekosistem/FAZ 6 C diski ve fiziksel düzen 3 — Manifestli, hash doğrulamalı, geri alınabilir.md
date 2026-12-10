@@ -93,6 +93,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - secenek:: Bekle: şimdi yapma, madde beklesin
   - secenek:: Hayır: bu eylem yapılmasın
   - oneri:: Bekle: şimdi yapma, madde beklesin
+  - onay:: kişi 2026-12-10 panelden: onay
 - [x] **28** C kökü artıklarını karantinaya al ve sil (sınıflama sonrası) [id:: eko-dsk-28] [dependsOn:: eko-dsk-32] ^eko-dsk-28
   - kabul:: C kökü artıklarını sınıflama maddesi bitmeden başlamaz. Yalnız ajanın gereksiz dediği ve kişinin onayladığı klasörler: sha256 manifestli taşıma C:\VAREZ_BACKUPS\karantina\<tarih>\ altına, geri alma komutu yazılı; 7 gün sonra ayrı onayla kesin silme. Gerekli çıkanlar yerinde kalır ya da hedef klasöre taşınır.
   - efor:: sonnet-medium
@@ -123,5 +124,10 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - sade:: Kopya doğrulandı; eski klasör ancak kişi onaylarsa kaldırılır
   - kuyruk:: sonra
   - bulundu:: eko-dsk-24
-  - karar:: K-0851
+  - karar:: K-0859
   - oncelik:: P3
+  - soru:: C diskinin ana klasöründeki eski inceleme kopyası kalıcı olarak silinsin mi? Aynısı şirket klasörünün yedekler bölümünde duruyor, ayrıca bir yedeği daha var; bugün karşılaştırdım, fark yok. Silme geri alınamadığı için sana soruyorum; onaylıyor musun?
+  - secenek:: Eski kopyayı sil
+  - secenek:: Şimdilik dursun
+  - oneri:: Eski kopyayı sil
+  - soru_makine:: ana

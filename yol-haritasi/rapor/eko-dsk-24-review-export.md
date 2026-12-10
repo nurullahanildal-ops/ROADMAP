@@ -17,3 +17,8 @@ Karar: K-0849 (vekil cevabı): kopyala, hash doğrula, eski yerin silinmesi ayr�
 - `90-YEDEKLER\README.md` güncellendi.
 
 Geri alma: yeni kopya ve yedek kaldırılır; eski yer değişmedi.
+
+## EKO-DSK-30 (2026-12-10)
+
+- Salt okunur karşılaştırma: eski yer ve yeni kopya 1957 dosya, 23 963 196 bayt; `diff -rq` fark vermedi; ikisinde HEAD `be9e614`.
+- Eski yer silinmedi. Silme kişi onayını bekliyor (`yh sor`).
