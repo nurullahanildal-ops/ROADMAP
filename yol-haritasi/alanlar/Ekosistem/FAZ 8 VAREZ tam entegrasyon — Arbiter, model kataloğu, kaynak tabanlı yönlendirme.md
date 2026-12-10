@@ -34,11 +34,12 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
 - [ ] **3** Model kataloğu [id:: eko-vrz-3] [dependsOn:: eko-vrz-1] ^eko-vrz-3
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **3a** Tarayıcı [id:: eko-vrz-3a] ^eko-vrz-3a
+  - [x] **3a** Tarayıcı [id:: eko-vrz-3a] ^eko-vrz-3a
     - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
     - dosyalar:: motor/yolharitasi/eko/model.py, tests/test_eko_model.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: dosya: motor/yolharitasi/eko/model.py, tests/test_eko_model.py · test 8/8 (test_eko_model + test_altsurec_kodlama) · ruff ve mypy temiz · gerçek makinede ölçüm: 2 LM Studio modeli, 0 hata; Ollama manifesti yok, ek klasör ayarı henüz boş
   - [ ] **3b** Katalog ve yineleme [id:: eko-vrz-3b] [dependsOn:: eko-vrz-3a] ^eko-vrz-3b
     - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
     - dosyalar:: motor/yolharitasi/eko/model.py, yol-haritasi/eko/modeller.toml, tests/test_eko_model.py
