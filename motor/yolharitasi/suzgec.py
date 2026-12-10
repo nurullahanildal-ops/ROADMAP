@@ -105,10 +105,16 @@ def _her_zaman_sor(ayar: Ayar, soru: str, tur: str) -> str | None:
 
 
 VEKIL = "vekil"
-# MOT-BEY-12b: kişiye yalnız amaç / kapsam, para / hesap / dışa yayın, gizli bilgi ve geri alınamaz silme sorusu gider
+# MOT-BEY-12b: kişiye yalnız amaç / kapsam, para / hesap / dışa yayın, gizli bilgi, geri alınamaz silme ve makine sorusu gider
 KRITIK_TURLER = (*DIS_EYLEM_TURLERI, "indirme", "skill_kurulum", "amac", "sablon")
+# MOT-KOS-142: işin hangi bilgisayarda yürüyeceği kişinin kararıdır (K-0765)
+MAKINE_SOZCUKLERI = (
+    "makine_alan", "makine::", "makine sınır", "sahipli", "hangi makine", "hangi bilgisayar",
+    "masaüstüne", "masaüstünde", "laptopa", "laptopta", "laptopun",
+)
 KRITIK_SOZCUKLER = (
     *TAM_OTONOM_SOR,
+    *MAKINE_SOZCUKLERI,
     "projenin amac", "amacı değiş", "amaç dışı", "kapsamı değiş", "kapsam dışına",
     # izin denetiminin durdurduğu işe ajanın kendi önerisi onay sayılmaz (MOT-BEY-13)
     "izin denetimi", "izin ver", "açık izin", "gözetimi",

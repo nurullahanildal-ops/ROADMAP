@@ -19,10 +19,11 @@ kod: MOT-KOS
   - bulundu:: eko-ckr-7c
   - oncelik:: P3
   - kanit:: test 4/4 tests.test_altsurec_kodlama tests.test_kos_surucu · dosya: tests/test_kos_surucu.py · ruff/mypy temiz
-- [ ] **142** Vekil makine / sahiplik sorularını kritik say, cevaplamasın [id:: mot-kos-142] ^mot-kos-142
+- [x] **142** Vekil makine / sahiplik sorularını kritik say, cevaplamasın [id:: mot-kos-142] ^mot-kos-142
   - efor:: sonnet-medium
   - kaynak:: K-0765
   - dosyalar:: motor/yolharitasi/suzgec.py,motor/yolharitasi/vekil.py
   - kabul:: Makine / sahiplik / hangi bilgisayar sorusu (makine_alan, makine::, sahiplik) süzgeçte kritik sayılır; vekil cevaplamaz, kişiye kalır; regresyon testi K-0751 sorusuyla
   - sade:: Hangi bilgisayarın hangi işi yapacağı sorusunu vekil değil kişi cevaplar
   - oncelik:: P3
+  - kanit:: test 2367/2367 (13 atlandı; tests/test_vekil.py yeni 2 test, K-0751 sorusuyla) · dosya: motor/yolharitasi/suzgec.py · ruff/mypy temiz
