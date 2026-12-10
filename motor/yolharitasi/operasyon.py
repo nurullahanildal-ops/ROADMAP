@@ -413,10 +413,14 @@ def yerel(ayar: Ayar, saat: Callable[[], float] = time.time, yasiyor: Callable[[
 
 def nabiz_ozeti(ayar: Ayar, saat: Callable[[], float] = time.time) -> dict[str, Any]:
     """Eşe nabızla giden ayrıntı (`op`): ajanlar (adım halkası olmadan), test, vekil, kontrol işaretleri, son olaylar.
-    Ölçüm nabzın kendi alanında gider."""
+    Ölçüm nabzın kendi alanında gider. Ajanın terminal çıktısı (`cikti`) öntanımlı boş gider (S-0190)."""
     y = yerel(ayar, saat, olcum=False)
+    # `[ekip] nabiz_cikti = true`: çıktı da uzağa gider. Maske her sırrı tanımaz; açık depoda açma.
+    cikti_tasi = ayar.ham.get("ekip", {}).get("nabiz_cikti") is True
     for a in y["ajanlar"]:
         a.pop("adimlar", None)
+        if not cikti_tasi:
+            a["cikti"] = []
     return {k: y[k] for k in (
         "durum", "bekliyor", "surucu", "asama", "dur_istegi", "duraklatilan", "ajanlar", "tam_test", "testler", "vekil",
         "dal", "sha", "kosu", "son_cikis", "kontrol_son",

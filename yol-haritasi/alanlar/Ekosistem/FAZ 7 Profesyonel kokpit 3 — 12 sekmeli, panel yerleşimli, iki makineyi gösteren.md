@@ -57,7 +57,7 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - bulundu:: eko-kpt-21
   - alinti:: yol-haritasi/alanlar/Ekosistem/FAZ 7 Profesyonel kokpit 3 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren.md:17#285f0234
   - iptal:: yapıldı: EKO-KPT-21 iptal edildi (K-0767)
-- [ ] **23** Çözüm: nabız ajan terminal çıktısını herkese açık uzağa taşımasın (S-0190) [id:: eko-kpt-23] ^eko-kpt-23
+- [x] **23** Çözüm: nabız ajan terminal çıktısını herkese açık uzağa taşımasın (S-0190) [id:: eko-kpt-23] ^eko-kpt-23
   - kabul:: Nabız özetinde ajan çıktısı (cikti) öntanımlı boş gider; yalnız [ekip] nabiz_cikti = true ayarıyla taşınır, ayar yorumunda 'açık depoda açma' yazar; yerel panel kendi makinesinin çıktısını göstermeyi sürdürür; test: öntanımlı nabızda cikti boş, ayarla dolu, maske yine uygulanır; S-0190 kapanır
   - efor:: sonnet-medium
   - oncelik:: P0
@@ -65,3 +65,4 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - sade:: Ajanların ekran çıktısı herkese açık depoya gitmez; isteyen ayarla açar
   - bulundu:: eko-kpt-17
   - kilometre:: [[FAZ 5 Bilgi indeksi ve token]]
+  - kanit:: nabız özetinde cikti öntanımlı boş, yalnız [ekip] nabiz_cikti = true ile maskeli dolu; yerel() çıktısı değişmedi; dosya: motor/yolharitasi/operasyon.py, tests/test_ajan_cikti.py; test 241/241 (1 atlandı), ruff temiz, mypy 184 dosya temiz

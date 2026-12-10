@@ -64,7 +64,7 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - sade:: Panelde her ajanın son ekran çıktısı görünür; şifre, anahtar gibi gizli değerler gizlenir
   - karar:: K-0681
   - oncelik:: P3
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **18** Her iş için başlangıç SHA ve bitiş SHA takibi [id:: eko-kpt-18] ^eko-kpt-18
   - kabul:: Madde başlarken HEAD, bitince commit SHA kaydedilir ve panelde aralık olarak görünür; bilinmeyen SHA boş kalır, tahmin edilmez; iki makine
   - efor:: sonnet-medium
