@@ -75,6 +75,7 @@ $VERI_KOK        = "$KURULUM_KOK\veri"
 $SQLITE_DB       = "$VERI_KOK\gitea.db"
 $DEPO_KOK        = "$VERI_KOK\repos"
 $LOG_DIZIN       = "$KURULUM_KOK\log"
+$LFS_KOK         = "$VERI_KOK\lfs"
 $HTTP_PORT       = 3000
 $SSH_PORT        = 2222
 $LAN_IP          = Eko-Deger $LanIp 'lan_ip' $IP_DESENI   # laptop'un baglandigi adres
@@ -149,7 +150,7 @@ if ($Kur) {
 
 # ── 1. Dizinler ───────────────────────────────────────────────────────────────
 Yaz White "`n1. Olusturulacak dizinler:"
-foreach ($d in @($KURULUM_KOK, $CONF_DIZIN, $VERI_KOK, $DEPO_KOK, $LOG_DIZIN)) {
+foreach ($d in @($KURULUM_KOK, $CONF_DIZIN, $VERI_KOK, $DEPO_KOK, $LFS_KOK, $LOG_DIZIN)) {
     Yaz Gray "     $d"
     Adim "mkdir $d" { New-Item -ItemType Directory -Force -Path $d | Out-Null }
 }
@@ -218,6 +219,7 @@ SSH_DOMAIN         = $LAN_IP
 DOMAIN             = $LAN_IP
 ROOT_URL           = http://${LAN_IP}:$HTTP_PORT/
 DISABLE_SSH        = false
+LFS_START_SERVER   = true
 
 [database]
 DB_TYPE = sqlite3
@@ -225,6 +227,9 @@ PATH    = $SQLITE_DB
 
 [repository]
 ROOT = $DEPO_KOK
+
+[lfs]
+PATH = $LFS_KOK
 
 [log]
 MODE      = file

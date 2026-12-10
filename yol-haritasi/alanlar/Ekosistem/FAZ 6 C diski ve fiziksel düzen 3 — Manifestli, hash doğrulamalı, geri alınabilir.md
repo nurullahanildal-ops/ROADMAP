@@ -54,6 +54,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0805
   - onay:: kişi 2026-12-10 panelden: onay
   - kanit:: ölçüm: git lfs push 56/56 nesne; Gitea'dan geri çekim 56 nesne, sha256 bozuk 0, git lfs fsck OK · dosya: yol-haritasi/rapor/yedeksiz-depolar-yedegi.md
+  - bulunan:: 1/1
 - [ ] **24** İnceleme kopyasını (REVIEW-EXPORT) 90-YEDEKLER altına taşı [id:: eko-dsk-24] ^eko-dsk-24
   - efor:: sonnet-medium
   - dosyalar:: yol-haritasi/rapor/
