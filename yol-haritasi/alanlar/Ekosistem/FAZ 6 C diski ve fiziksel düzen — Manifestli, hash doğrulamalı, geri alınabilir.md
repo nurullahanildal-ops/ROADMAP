@@ -113,7 +113,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - oneri:: Evet, yap: Onaylı geçiş
     - karar:: K-0761
     - onay:: kişi 2026-12-10: Evet, yap: Onaylı geçiş (panelden, 2026-12-10) (K-0761)
-- [ ] **6** Gerçek envanter [id:: eko-dsk-6] ^eko-dsk-6
+- [x] **6** Gerçek envanter [id:: eko-dsk-6] ^eko-dsk-6
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
   - makine:: ana
@@ -125,11 +125,12 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - oncelik:: P3
     - sorun:: S-0170
     - kanit:: ölçüm: masaüstünde yh eko tara C:/ 23 proje, 3 atlanan, C: 102 GB boş; model/önbellek boyutları du ile; dosya: yol-haritasi/rapor/masaustu-envanteri-yeniden.md
-  - [ ] **6b** Proje sınıflaması [id:: eko-dsk-6b] [dependsOn:: eko-dsk-6a, eko-ckr-1d] ^eko-dsk-6b
+  - [x] **6b** Proje sınıflaması [id:: eko-dsk-6b] [dependsOn:: eko-dsk-6a, eko-ckr-1d] ^eko-dsk-6b
     - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
     - dosyalar:: motor/yolharitasi/eko/katalog.py, yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: ölçüm: 23 proje + 6 işaretsiz klasör sınıflandı, hedef yer ve dalga atandı; silme adayı 12 kalem ≈27 GB (kanıtlı, kişi onaylayacak), birleştirme notu 5; katalog.py değişmedi; dosya: yol-haritasi/rapor/c-diski-duzen-plani.md
 - [x] **7** Silme güvencesi [id:: eko-dsk-7] ^eko-dsk-7
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
