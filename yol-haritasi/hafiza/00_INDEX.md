@@ -1,11 +1,7 @@
 # Hafıza dersleri
 
-
 Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde).
 
-- [[Paket kuralı motorda olmayan komutu öğütledi]] — istek soru maddesi kapanmadı; yh ayarla X secenek hata: alan listesinde yok
-- [[Kapı fonksiyonuna harita taraması eklemek sıralamayı kareye]] — test_2000_madde ölçek testi 2.0 sn sınırını aştı (2.07 sn), başka test kırılmadı
-- [[Panelde tıklanan soru listeden düşmüyor, seçenekler birikiyo]] — Kişi haritada cevaba tıklıyor, soru Senden beklenen'de kalıyor; aynı soruya dört
 - [[Tekrar eden sorun yh kos deneme kapanmadı]] — 3 kez: yh kos: deneme kapanmadı (ilk 2026-11-28, son 2026-11-28). Örnek maddeler
 - [[Bölme turu iki kez kaydedilince sahte 2 deneme sorunu açılıy]] — Bölme BÖLÜNDÜ dedikten saniyeler sonra aynı madde için kos_deneme ve 'yh kos: 2 
 - [[Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak]] — Koşudan sonra haritada biten maddeler, kod ve olay kayıtları yok; çalışma ağacı 
@@ -121,3 +117,5 @@ Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde
 - [[VAREZ taşınınca sürüm kapısı düşer]] — taşımadan sonra ops start: night ve voice 'release gate unevaluated: the code ch
 - [[ekip al seçili test komutu cmd.exe sınırını aştı]] — ekip_oto_al_red: '0 test, 0 başarısız', hata 'The command line is too long.'; la
 - [[takılı iç onarım tavanda yer tuttu, koşu durdu]] — iki makinede 'sırada hazır madde yok (N açık yaprak kapı / bekleme arkasında)', 
+- [[Koşu ileri commit'i git ihlali sanıp duruyordu]] — Laptop sürücüsü 'DUR git ihlali: işçisi sırasında HEAD hareket etti: commit: yh 
+- [[Not birleşim sürücüsü tekrar eden anahtarda laptop dalını ki]] — oto_al laptop dalını (yh/laptop/mot-kos-143) 'FAZ 6 C diski ... 3.md' notunda ça
