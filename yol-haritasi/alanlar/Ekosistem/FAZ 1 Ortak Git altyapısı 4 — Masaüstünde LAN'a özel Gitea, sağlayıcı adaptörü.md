@@ -47,3 +47,10 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - karar:: K-0433
   - oncelik:: P3
   - kanit:: test 1231/1231 (2 atlandı) · ruff/mypy temiz · dosya: araclar/gitea/dump.ps1 · dump.ps1 kuru çalışma klasörü ayardan okudu; kurulu görev değişmedi, yenisi için kişi dump.ps1 -Kur uygulayacak
+- [-] **30** Doublepc origin uzak adresi Gitea'ya (B5) [id:: eko-git-30] ^eko-git-30
+  - efor:: sonnet-low
+  - oncelik:: P3
+  - sade:: Doublepc deposu artık dizüstünün klasörünü değil ortak Git sunucusunu gösterir
+  - bulundu:: eko-dsk-6b
+  - karar:: K-0775
+  - iptal:: yanlış faz: FAZ 1 kapısını yeniden açtı; EKO-DSK altına taşındı

@@ -8,7 +8,8 @@ boyut: L
 merdiven: 2
 dogrulandi: evet
 maddeler: eko-dsk-6, eko-dsk-6a, eko-dsk-6b, eko-dsk-7, eko-dsk-7a, eko-dsk-7b, eko-dsk-8, eko-dsk-8a, eko-dsk-8b, eko-dsk-9, eko-dsk-9a
-ilerleme: 9/11
+ilerleme: 11/11
+uygulandi: 2026-12-10
 ---
 # F-0087 Disk toplama ve silme güvencesi: bütün projeler tek düzende, Claude kalıntıları tek klasörde
 

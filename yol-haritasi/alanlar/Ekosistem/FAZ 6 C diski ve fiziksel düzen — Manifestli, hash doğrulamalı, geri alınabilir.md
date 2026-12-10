@@ -44,11 +44,12 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium
   - makine:: ana
-  - [ ] **3a** Mutlak yol etkisi [id:: eko-dsk-3a] [dependsOn:: eko-dsk-6a, eko-dsk-7a] ^eko-dsk-3a
+  - [x] **3a** Mutlak yol etkisi [id:: eko-dsk-3a] [dependsOn:: eko-dsk-6a, eko-dsk-7a] ^eko-dsk-3a
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: ölçüm: 14 kaynak için tasima.cikar kuru manifest (kaynak değişmedi); risksiz dalga 2 küçük depo, 4 depoda junction, 3 projede Claude ayar dosyası referansı; dosya: yol-haritasi/rapor/mutlak-yol-etkisi.md
   - [ ] **3b** Dalga 1 küçük depolar [id:: eko-dsk-3b] [dependsOn:: eko-dsk-3a, eko-dsk-6b] ^eko-dsk-3b
     - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
@@ -131,6 +132,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: ölçüm: 23 proje + 6 işaretsiz klasör sınıflandı, hedef yer ve dalga atandı; silme adayı 12 kalem ≈27 GB (kanıtlı, kişi onaylayacak), birleştirme notu 5; katalog.py değişmedi; dosya: yol-haritasi/rapor/c-diski-duzen-plani.md
+    - bulunan:: 0/3
 - [x] **7** Silme güvencesi [id:: eko-dsk-7] ^eko-dsk-7
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
