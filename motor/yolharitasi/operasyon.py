@@ -147,7 +147,10 @@ def _ajan(y: dict[str, Any], s: dict[str, Any] | None, simdi: float, yasiyor: Ca
     asama = y.get("asama") if isinstance(y.get("asama"), dict) else None
     pid = int(y.get("pid") or 0)
     pid_var = yasiyor(pid) if pid else None
-    son = max(baslangic, arac_zaman, arac_bitti)
+    # Sürücünün işçi nabzı (30 sn, 2026-12-10): uzun test / komutta araç gelmese de ajan sessiz sayılmaz
+    nabiz = float(y.get("nabiz") or (s or {}).get("nabiz") or 0)
+    etkinlik = str(y.get("etkinlik") or (s or {}).get("etkinlik") or "")
+    son = max(baslangic, arac_zaman, arac_bitti, nabiz)
     kod = str(y.get("kod") or y.get("id") or "")
     if kod.lower() in duraklatilan:
         durum = "duraklatiliyor"
@@ -165,7 +168,7 @@ def _ajan(y: dict[str, Any], s: dict[str, Any] | None, simdi: float, yasiyor: Ca
         "baslik": str(y.get("baslik") or ""), "model": str(y.get("model") or ""), "efor": str(y.get("efor") or ""),
         "hesap": str(y.get("hesap") or ""), "yer": str(y.get("yer") or ""), "makine": str(y.get("makine") or ""),
         "baslangic": baslangic, "adim": int(y.get("adim") or 0), "arac": arac, "ayrinti": _kisa(ayrinti),
-        "arac_zaman": arac_zaman, "arac_bitti": arac_bitti, "durum": durum,
+        "arac_zaman": arac_zaman, "arac_bitti": arac_bitti, "nabiz": nabiz, "etkinlik": _kisa(etkinlik), "durum": durum,
         "sessiz_sn": int(simdi - son) if son else 0, "pid": pid, "pid_yasiyor": pid_var,
         "asama": {"ad": str(asama.get("ad") or ""), "metin": str(asama.get("metin") or "")} if asama else None,
         "test": test_durumu(arac, ayrinti, arac_zaman, arac_bitti, simdi),

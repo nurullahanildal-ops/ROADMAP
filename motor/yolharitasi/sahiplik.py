@@ -172,14 +172,37 @@ def _makine_siniri(m: Madde, ayar: Ayar | None = None) -> str | None:
         if v:
             return v.strip()
         cur = cur.ust
-    tablo = ayar.ham.get("kos", {}).get("makine_alan") if ayar is not None else None
+    kos_ayar = ayar.ham.get("kos", {}) if ayar is not None else {}
+    tablo = kos_ayar.get("makine_alan")
     if isinstance(tablo, dict) and m.not_ is not None:
         kod = m.alan.kod.upper()
         for onek, rol in sorted(tablo.items(), key=lambda x: -len(str(x[0]))):
             o = str(onek).upper()
             if rol and (kod == o or kod.startswith(o + "-")):
                 return str(rol).strip()
+    # `[kos] makine_faz`: faz (kilometre) adı öneki makineye bağlı (kişi kuralı 2026-12-10: "FAZ 6 gibi yalnız
+    # masaüstünde yapılacak iş laptopa gitmez"). Alan kodu bilinmeyen yeni notta da geçerli.
+    faz = kos_ayar.get("makine_faz")
+    if isinstance(faz, dict) and m.not_ is not None:
+        km = _kilometre_adi(m).casefold()
+        for onek, rol in sorted(faz.items(), key=lambda x: -len(str(x[0]))):
+            o = str(onek).strip().casefold()
+            if rol and o and (km == o or km.startswith((o + " ", o + "-"))):
+                return str(rol).strip()
     return None
+
+
+def _kilometre_adi(m: Madde) -> str:
+    """Maddenin faz (kilometre) adı; `Harita.kilometre` ile aynı kural, harita yüklemeden."""
+    from .bicim import link_adi
+
+    cur: Madde | None = m
+    while cur is not None:
+        v = cur.deger("kilometre")
+        if v:
+            return link_adi(v).strip()
+        cur = cur.ust
+    return link_adi(m.alan.on_str("kilometre")).strip()
 
 
 def engel(
@@ -238,20 +261,22 @@ def _uzak_engel(
     cakisma_onayli: bool,
 ) -> str | None:
     """Başka makinelerin sahiplikleri. Bu makineninkiler yerel `[/]` kuralıyla zaten sayılır; yerel haritada olmayan
-    maddenin alanı / dosyaları bilinmez, yalnız kimliği karşılaştırılır."""
+    maddenin alanı / dosyaları bilinmez, yalnız kimliği karşılaştırılır.
+
+    Kişi kararı 2026-12-10 ("illa bir sıra olmasına gerek yok; müsait olan madde alınabilsin"): sıra zinciri (K-0323)
+    makineler arasında kilit değil, yalnız sahibine öncelik verir (`sec`). Kalan kilitler gerçek çakışmayı önler: aynı
+    madde, bağımlılık, aynı alan notu (yeni madde numarası iki makinede çakışmasın), aynı dosya."""
     biz = ekip.makine_adi(ayar.kok)
     maddeler = {x.id.lower(): x for x in h.maddeler.values()}
-    zm, gerek = zincir(m), bagimlilar(h, m)
+    gerek = bagimlilar(h, m)
     for s in uzak:
         if s.makine == biz or s.terk == "madde":
             continue
         x = maddeler.get(s.id)
         if s.id == m.id.lower():
             neden = f"{m.kod} başka makinede sahipli"
-        elif cakisma_onayli or x is None or not x.yaprak:  # bölünmüş üst madde alan / zincir tutmaz (yerel kural gibi)
+        elif cakisma_onayli or x is None or not x.yaprak:  # bölünmüş üst madde alan tutmaz (yerel kural gibi)
             continue
-        elif zm != m.id.lower() and zincir(x) == zm:
-            neden = f"{m.kod} başlatılamaz: {x.kod} ile aynı sıra zinciri ({zm.upper()}), zincir başka makinede"
         elif s.id in gerek:
             neden = f"{m.kod} başlatılamaz: {x.kod} işine bağlı, o iş başka makinede"
         elif s.terk:  # öteki makinede koşu yok: aynı alan / dosya bu makineyi bekletmez

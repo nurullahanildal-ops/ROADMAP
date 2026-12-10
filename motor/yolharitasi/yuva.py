@@ -291,6 +291,7 @@ ASAMALAR = {
     "tam_test": "tam test koşuyor",
     "limit": "limit bekleniyor",
     "bosta": "yeni iş ya da cevap bekliyor",
+    "ekip_al": "laptop dalı alınıyor (sınama)",
 }
 
 

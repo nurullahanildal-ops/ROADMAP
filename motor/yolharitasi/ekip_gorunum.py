@@ -40,11 +40,11 @@ def kaynaklar(ayar: Ayar) -> list[str]:
     """Ortak görünümün uzak ref'leri: `origin/<ana>` + ana dala girmemiş ekip dalları (yerel izleme ref'lerinden)."""
     from . import ekip, ekip_kos
 
-    ana = f"{ekip.UZAK}/{ekip_kos.ana_dal(ayar)}"
+    ana = f"{ekip.uzak_adi(ayar.kok)}/{ekip_kos.ana_dal(ayar)}"
     if not _git(ayar, "rev-parse", "--verify", "--quiet", ana).strip():
         return []
     dallar = _git(ayar, "for-each-ref", f"--no-merged={ana}", "--format=%(refname:short)",
-                  f"refs/remotes/{ekip.UZAK}/yh/*/*").split()
+                  f"refs/remotes/{ekip.uzak_adi(ayar.kok)}/yh/*/*").split()
     return [ana, *dallar]
 
 

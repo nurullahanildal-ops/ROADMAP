@@ -38,8 +38,22 @@ SECIM_DENEME = 5
 AG_ZAMANI = 120
 
 
-def _git(kok: Path, *argv: str, zaman: int = AG_ZAMANI) -> tuple[int, str, str]:
-    return _git_calistir(kok, *argv, zaman=zaman)
+def _git(kok: Path, *argv: str, zaman: int = AG_ZAMANI, ortam: dict[str, str] | None = None) -> tuple[int, str, str]:
+    return _git_calistir(kok, *argv, zaman=zaman, ek_ortam=ortam)
+
+
+_MADDE_KONU = re.compile(r"^yh (?:ekip|gece|kos|elle)(?: al)?: ([A-Za-z]+-[A-Za-z]+-[0-9A-Za-z-]+)")
+
+
+def birlesim_ortami(kok: Path, aralik: str, ana_yan: str, dal: str = "") -> dict[str, str]:
+    """Not birleştirme sürücüsüne (`birlesim_surucu._tercih`) ana dalın hangi yan olduğu ve dalın kendi maddeleri
+    (dal adı + aralıktaki `yh ekip|gece|kos|elle: KOD` commit'leri). 2026-12-10: iki makinenin aynı maddeye ayrı yazısı
+    laptop dalını "elle çöz" diye kilitliyordu; artık dalın maddesinde dal, öbür birimde ana dal kazanır."""
+    kodlar = {dal.rsplit("/", 1)[1].lower()} if dal.count("/") >= 2 else set()
+    for konu in _git(kok, "log", "--format=%s", aralik, zaman=30)[1].splitlines():
+        if m := _MADDE_KONU.match(konu):
+            kodlar.add(m.group(1).lower())
+    return {"YH_BIRLESIM_ANA": ana_yan, "YH_BIRLESIM_DAL_MADDE": ",".join(sorted(kodlar))}
 
 
 def rol(kok: Path) -> str:
@@ -54,8 +68,8 @@ def rol_yaz(kok: Path, yeni: str) -> str:
         return "ekip kipi kapalı: koşu eskisi gibi"
     if yeni not in ROLLER:
         raise YhHata(f"ekip kipi: ana | uye | kapali (verilen: {yeni})")
-    if _git(kok, "remote", "get-url", ekip.UZAK, zaman=20)[0] != 0:
-        raise YhHata(f"ekip kipi için `{ekip.UZAK}` uzak deposu gerekir (git remote add {ekip.UZAK} <url>)")
+    if _git(kok, "remote", "get-url", ekip.uzak_adi(kok), zaman=20)[0] != 0:
+        raise YhHata(f"ekip kipi için `{ekip.uzak_adi(kok)}` uzak deposu gerekir (git remote add {ekip.uzak_adi(kok)} <url>)")
     _git(kok, "config", "--local", ANAHTAR, yeni, zaman=20)
     from . import ayar as ayar_modulu
     from . import kurulum, uretilen
@@ -79,7 +93,7 @@ def ana_dal(ayar: Ayar) -> str:
 
 
 def _uzak_ana(ayar: Ayar) -> str:
-    return f"{ekip.UZAK}/{ana_dal(ayar)}"
+    return f"{ekip.uzak_adi(ayar.kok)}/{ana_dal(ayar)}"
 
 
 def kapali_mi(ayar: Ayar, id_: str, ref: str = "") -> bool:
@@ -109,9 +123,9 @@ def temizle(ayar: Ayar, liste: list[ekip.Sahiplik]) -> tuple[list[ekip.Sahiplik]
 
 def hazirla(ayar: Ayar) -> tuple[list[ekip.Sahiplik], str]:
     """Seçim öncesi: fetch + temizlik + uzak sahiplik listesi. Döner: (liste, DUR nedeni ya da "")."""
-    kod, _, e = _git(ayar.kok, "fetch", "--quiet", "--prune", ekip.UZAK)
+    kod, _, e = _git(ayar.kok, "fetch", "--quiet", "--prune", ekip.uzak_adi(ayar.kok))
     if kod != 0:
-        return [], f"ekip: `git fetch {ekip.UZAK}` olmadı, sahiplik doğrulanamaz: {e[:160]}"
+        return [], f"ekip: `git fetch {ekip.uzak_adi(ayar.kok)}` olmadı, sahiplik doğrulanamaz: {e[:160]}"
     try:
         liste = ekip.liste(ayar.kok)
     except YhHata as e2:
@@ -247,8 +261,11 @@ def dal_ac(ayar: Ayar, id_: str) -> str:
 
 
 def _birlestir(kok: Path, uzak: str, sakli: bool, yer: str) -> None:
-    """`uzak` HEAD'e birleşir. Çakışmada birleştirme geri alınır, saklanan geri konur, `YhHata` çakışan dosyaları söyler."""
-    kod, c, e = _git(kok, "merge", "--quiet", "--no-edit", uzak, zaman=120)
+    """`uzak` HEAD'e birleşir. Çakışmada birleştirme geri alınır, saklanan geri konur, `YhHata` çakışan dosyaları söyler.
+    Üye dalına ana dal birleşir: not çakışmasında ana dal kazanır, dalın kendi maddesinde dal (`birlesim_ortami`)."""
+    dal = _git(kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1]
+    ortam = birlesim_ortami(kok, f"{uzak}..HEAD", "onlar", dal)
+    kod, c, e = _git(kok, "merge", "--quiet", "--no-edit", uzak, zaman=120, ortam=ortam)
     if kod == 0:
         return
     # Çakışan dosyalar stdout'a düşer; stderr çoğu kez boş (laptop 2026-12-06: "(çakışma): ; elle çöz").
@@ -286,7 +303,7 @@ def bosta_esitle(ayar: Ayar) -> bool:
         if r == "ana":
             s, hata = _ana_bosta_al(ayar)
         else:
-            kod, _, e = _git(ayar.kok, "fetch", "--quiet", ekip.UZAK)
+            kod, _, e = _git(ayar.kok, "fetch", "--quiet", ekip.uzak_adi(ayar.kok))
             s, hata = (uye_esitle(ayar), "") if kod == 0 else ("", f"fetch olmadı: {e}")
     except YhHata as e2:
         s, hata = "", str(e2)
@@ -301,10 +318,10 @@ def _ana_bosta_al(ayar: Ayar) -> tuple[str, str]:
     kok, ana = ayar.kok, ana_dal(ayar)
     if _git(kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1] != ana:
         return "", ""
-    kod, _, e = _git(kok, "fetch", "--quiet", ekip.UZAK, ana)
+    kod, _, e = _git(kok, "fetch", "--quiet", ekip.uzak_adi(ayar.kok), ana)
     if kod != 0:
         return "", f"fetch olmadı: {e}"
-    if _git(kok, "merge-base", "--is-ancestor", f"{ekip.UZAK}/{ana}", "HEAD", zaman=30)[0] == 0:
+    if _git(kok, "merge-base", "--is-ancestor", f"{ekip.uzak_adi(ayar.kok)}/{ana}", "HEAD", zaman=30)[0] == 0:
         return "", ""
     kirli = kirli_yollar(kok)
     if kirli:  # yalnız harita notu (`bosta_esitle` baktı): uzak aynı notu değiştirdiyse merge yerel değişikliği reddeder
@@ -323,7 +340,7 @@ SINANMIS_ONEK = ("yh gece:", "yh kos", "yh ekip")
 
 def elle_yollar(ayar: Ayar) -> list[str]:
     """Ana dalda itilmeyi bekleyen elle commit'lerin harita dışı yolları."""
-    aralik = f"{ekip.UZAK}/{ana_dal(ayar)}..HEAD"
+    aralik = f"{ekip.uzak_adi(ayar.kok)}/{ana_dal(ayar)}..HEAD"
     _, out, _ = _git(ayar.kok, "-c", "core.quotepath=false", "log", "--first-parent", "--no-merges", "--no-renames",
                      "--name-only", "--format=%x01%s", aralik, zaman=60)
     yollar: set[str] = set()
@@ -374,10 +391,10 @@ def ana_it(ayar: Ayar, calistir: Callable[[str, Path], tuple[int, str]] | None =
     kok, ana = ayar.kok, ana_dal(ayar)
     if _git(kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1] != ana:
         return ""
-    kod, _, e = _git(kok, "fetch", "--quiet", ekip.UZAK, ana)
+    kod, _, e = _git(kok, "fetch", "--quiet", ekip.uzak_adi(ayar.kok), ana)
     if kod != 0:
         return f"ekip: fetch olmadı, itilmedi: {e[:160]}"
-    uzak = f"{ekip.UZAK}/{ana}"
+    uzak = f"{ekip.uzak_adi(ayar.kok)}/{ana}"
     if _git(kok, "merge-base", "--is-ancestor", uzak, "HEAD", zaman=30)[0] != 0:
         kod, c, e = _git(kok, "merge", "--quiet", "--no-edit", uzak, zaman=120)
         if kod != 0:
@@ -387,13 +404,16 @@ def ana_it(ayar: Ayar, calistir: Callable[[str, Path], tuple[int, str]] | None =
             return f"ekip: {uzak} birleşmedi (çakışma), itilmedi: {ayrinti[:160]}"
     if neden := elle_kapi(ayar, calistir):
         return neden
-    kod, _, e = _git(kok, "push", "--quiet", ekip.UZAK, f"{ana}:{ana}")
-    return f"ekip: {ana} itildi" if kod == 0 else f"ekip: {ana} itilemedi: {e[:160]}"
+    kod, _, e = _git(kok, "push", "--quiet", ekip.uzak_adi(ayar.kok), f"{ana}:{ana}")
+    if kod != 0:
+        return f"ekip: {ana} itilemedi: {e[:160]}"
+    ayna = ekip.ayna_it(kok, f"{ana}:{ana}")  # merkez GitHub ise Gitea da güncel kalsın (olmazsa koşu aksamaz)
+    return f"ekip: {ana} itildi" + (f" · {ayna}" if ayna else "")
 
 
 def _pr_ac(ayar: Ayar, dal: str, baslik: str, govde: str) -> str:
     saglayici = saglayici_olustur(saglayici_oku(ayar.kok))
-    return saglayici.pr_ac(ayar.kok, ekip.UZAK, ana_dal(ayar), dal, baslik, govde)
+    return saglayici.pr_ac(ayar.kok, ekip.uzak_adi(ayar.kok), ana_dal(ayar), dal, baslik, govde)
 
 
 def kapat(ayar: Ayar, id_: str, kod: str, baslik: str, kutu: str) -> list[str]:
@@ -421,10 +441,12 @@ def kapat(ayar: Ayar, id_: str, kod: str, baslik: str, kutu: str) -> list[str]:
         if k != 0:
             return [f"ekip: {kod} commit olmadı: {e[:200]}"]
         satirlar.append(f"ekip: {kod} commit'lendi ({dal})")
-    k, _, e = _git(ayar.kok, "push", "--quiet", "-u", ekip.UZAK, f"{dal}:{dal}")
+    k, _, e = _git(ayar.kok, "push", "--quiet", "-u", ekip.uzak_adi(ayar.kok), f"{dal}:{dal}")
     if k != 0:
-        return [*satirlar, f"ekip: {dal} itilemedi: {e[:200]}; sonra: git push -u {ekip.UZAK} {dal}"]
+        return [*satirlar, f"ekip: {dal} itilemedi: {e[:200]}; sonra: git push -u {ekip.uzak_adi(ayar.kok)} {dal}"]
     satirlar.append(f"ekip: {dal} itildi")
+    if ayna := ekip.ayna_it(ayar.kok, f"{dal}:{dal}"):
+        satirlar.append(f"ekip: {ayna}")
     govde = f"yh ekip kipi: {kod} {baslik}\n\nMakine: {ekip.makine_adi(ayar.kok)}. Ana makinede `yh ekip al` sınar."
     satirlar.append("ekip: " + _pr_ac(ayar, dal, f"{kod} {baslik}", govde))
     return satirlar
@@ -446,18 +468,20 @@ class EkipDali:
 def dallar(ayar: Ayar, getir: bool = True) -> list[EkipDali]:
     """`origin/yh/*/*` dallarından ana dala henüz girmemiş olanlar."""
     if getir:
-        kod, _, e = _git(ayar.kok, "fetch", "--quiet", "--prune", ekip.UZAK)
+        kod, _, e = _git(ayar.kok, "fetch", "--quiet", "--prune", ekip.uzak_adi(ayar.kok))
         if kod != 0:
-            raise YhHata(f"ekip al: `git fetch {ekip.UZAK}` olmadı: {e[:160]}")
+            raise YhHata(f"ekip al: `git fetch {ekip.uzak_adi(ayar.kok)}` olmadı: {e[:160]}")
     ana = ana_dal(ayar)
-    _, cikti, _ = _git(ayar.kok, "for-each-ref", "--format=%(refname:short)", f"refs/remotes/{ekip.UZAK}/yh/*/*")
+    _, cikti, _ = _git(ayar.kok, "for-each-ref", "--format=%(refname:short)", f"refs/remotes/{ekip.uzak_adi(ayar.kok)}/yh/*/*")
     sonuc = []
     for ref in cikti.splitlines():
         sayi = _git(ayar.kok, "rev-list", "--count", f"{ana}..{ref}", zaman=30)[1]
         if not sayi.isdigit() or int(sayi) == 0:
             continue
         son = _git(ayar.kok, "log", "-1", "--format=%s", ref, zaman=30)[1]
-        kod, agac, _ = _git(ayar.kok, "merge-tree", "--write-tree", "--name-only", "--no-messages", ana, ref, zaman=60)
+        ortam = birlesim_ortami(ayar.kok, f"{ana}..{ref}", "biz", ref.split("/", 1)[1])
+        kod, agac, _ = _git(ayar.kok, "merge-tree", "--write-tree", "--name-only", "--no-messages", ana, ref, zaman=60,
+                            ortam=ortam)
         cakisma = agac.splitlines()[1:] if kod == 1 else ([] if kod == 0 else ["(sınanamadı)"])
         sonuc.append(EkipDali(ref.split("/", 1)[1], int(sayi), son, cakisma))
     if sonuc:
@@ -468,7 +492,7 @@ def dallar(ayar: Ayar, getir: bool = True) -> list[EkipDali]:
 def _pr_ekle(ayar: Ayar, liste: list[EkipDali]) -> None:
     """Sağlayıcının açık PR listesi dallara işlenir. Liste okunamazsa dallar yine gösterilir."""
     try:
-        prler = saglayici_olustur(saglayici_oku(ayar.kok)).acik_prler(ayar.kok, ekip.UZAK, ana_dal(ayar))
+        prler = saglayici_olustur(saglayici_oku(ayar.kok)).acik_prler(ayar.kok, ekip.uzak_adi(ayar.kok), ana_dal(ayar))
     except YhHata as hata:
         for d in liste:
             d.pr = f"okunamadı ({str(hata)[:100]})"
@@ -581,7 +605,9 @@ def sina(
     if not komut:
         return f"ekip al: {dal} temiz birleşir; `[tarif] test` yok, test koşulmadı"
     with _gecici_agac(ayar, ana_dal(ayar)) as agac:
-        kod, _, e = _git(agac, "merge", "--quiet", "--no-edit", f"{ekip.UZAK}/{dal}", zaman=300)
+        ref = f"{ekip.uzak_adi(ayar.kok)}/{dal}"
+        ortam = birlesim_ortami(agac, f"HEAD..{ref}", "biz", dal)
+        kod, _, e = _git(agac, "merge", "--quiet", "--no-edit", ref, zaman=300, ortam=ortam)
         if kod != 0:
             return f"ekip al: {dal} geçici ağaçta birleşmedi: {e[:200]}"
         ek = ""
@@ -706,7 +732,9 @@ def birlestir(ayar: Ayar, dal: str) -> str:
     d = _bul(ayar, dal)
     if d.cakisma:
         raise YhHata(f"ekip al: {dal} çakışıyor ({', '.join(d.cakisma[:5])}); birleştirilmedi")
-    kod, _, e = _git(ayar.kok, "merge", "--quiet", "--no-ff", "-m", f"yh ekip al: {dal}", f"{ekip.UZAK}/{dal}", zaman=300)
+    ref = f"{ekip.uzak_adi(ayar.kok)}/{dal}"
+    ortam = birlesim_ortami(ayar.kok, f"HEAD..{ref}", "biz", dal)
+    kod, _, e = _git(ayar.kok, "merge", "--quiet", "--no-ff", "-m", f"yh ekip al: {dal}", ref, zaman=300, ortam=ortam)
     if kod != 0:
         _git(ayar.kok, "merge", "--abort", zaman=60)
         raise YhHata(f"ekip al: {dal} birleşmedi, geri alındı: {e[:200]}")
@@ -800,7 +828,7 @@ def oto_al(
         if kisi_dur():
             satirlar.append("ekip al: durdu (kişi durdurma istedi)")
             break
-        uc = _git(ayar.kok, "rev-parse", f"{ekip.UZAK}/{d.dal}", zaman=20)[1]
+        uc = _git(ayar.kok, "rev-parse", f"{ekip.uzak_adi(ayar.kok)}/{d.dal}", zaman=20)[1]
         if (d.dal, uc) in reddedilen:
             continue
         if uc and _git(ayar.kok, "merge-base", "--is-ancestor", uc, ana, zaman=20)[0] == 0:
@@ -847,7 +875,9 @@ def oto_al(
             olay.yaz(ayar.durum_dizini, "ekip_oto_al", dal=d.dal, uc=uc, itildi=False)
             break
         with yuva.asama(ayar, f"ekip dalı itiliyor: {d.dal}"):
-            kod, _, hata = _git(ayar.kok, "push", "--quiet", ekip.UZAK, f"{ana}:{ana}", zaman=120)
+            kod, _, hata = _git(ayar.kok, "push", "--quiet", ekip.uzak_adi(ayar.kok), f"{ana}:{ana}", zaman=120)
         satirlar.append(f"ekip al: {ana} itildi" if kod == 0 else f"ekip al: {ana} itilemedi: {hata[:160]}")
+        if kod == 0 and (ayna := ekip.ayna_it(ayar.kok, f"{ana}:{ana}")):
+            satirlar.append(f"ekip al: {ayna}")
         olay.yaz(ayar.durum_dizini, "ekip_oto_al", dal=d.dal, uc=uc, itildi=kod == 0)
     return satirlar

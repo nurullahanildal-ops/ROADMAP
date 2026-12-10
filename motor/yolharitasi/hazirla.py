@@ -235,9 +235,16 @@ def metin(planlar: list[Plan]) -> str:
 def baslangic(ayar: Ayar) -> str:
     """Kos başı hazırlık (62d): sorunları, dersleri maddeye çevir, dış hatırlatmayı ver, sonra `sira duzenle`.
 
-    Çıktı tek satır; açılan madde de düzenlenen madde de yoksa boş. Hata koşuyu durdurmaz."""
-    from . import onemsira
+    Çıktı tek satır; açılan madde de düzenlenen madde de yoksa boş. Hata koşuyu durdurmaz.
 
+    Ekipte üye makine (laptop) bu bütün-harita yazılarını yapmaz: 2026-12-10'da laptop her yeniden başlayışta masaüstü
+    alanlarının notlarına `oncelik::` yazıyor, aynı ders / sorundan ikinci madde açıyordu; madde dalı ana dala not
+    çakışmasıyla birleşmiyor, iki makine de bekliyordu. Tek yazar ana makinedir; üye sonucu ana dal üstünden alır."""
+    from . import ekip_kos, onemsira
+
+    if ekip_kos.rol(ayar.kok) == "uye":
+        dis = dis_satiri(ayar)
+        return f"hazırlık: {dis}" if dis else ""
     try:
         s = sorunlari_planla(ayar)
         d = dersleri_planla(ayar)

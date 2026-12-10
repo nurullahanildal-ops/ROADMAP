@@ -55,7 +55,7 @@ def gonder(ayar: Ayar, kimlik: str, kod: str, soru: str, cevap: str, hedef: str,
     sha = ekip_uzak._commit(ayar.kok, {"soru": soru, "cevap": cevap, "kapsam": kapsam, "konu": konu,
                                        "gonderen": ekip.makine_adi(ayar.kok), "zaman": zaman})
     ref = onek + kimlik
-    kod_, cikti, e = ekip._git(ayar.kok, "push", "--quiet", f"--force-with-lease={ref}:", ekip.UZAK, f"{sha}:{ref}")
+    kod_, cikti, e = ekip._git(ayar.kok, "push", "--quiet", f"--force-with-lease={ref}:", ekip.uzak_adi(ayar.kok), f"{sha}:{ref}")
     # origin iki adrese itiyorsa ayna hatası da sıfırdan farklı döner: okunan adrese ulaştıysa iletilmiştir
     if kod_ != 0 and ekip_uzak._refler(ayar.kok, onek).get(kimlik) != sha:
         raise YhHata(f"{kod}: cevap {hedef} makinesine iletilemedi: {(e or cikti)[:160]}")
@@ -97,7 +97,7 @@ def al(ayar: Ayar) -> list[str]:
                 olay.yaz(ayar.durum_dizini, "ekip_cevap_al", id=kimlik, ref=sha, gonderen=o.get("gonderen"), sonuc=sonuc)
                 satir.append(f"cevap {kimlik} ({o.get('gonderen', '?')}): {sonuc}")
             ref = onek + kimlik
-            ekip._git(ayar.kok, "push", "--quiet", f"--force-with-lease={ref}:{sha}", ekip.UZAK, f":{ref}")
+            ekip._git(ayar.kok, "push", "--quiet", f"--force-with-lease={ref}:{sha}", ekip.uzak_adi(ayar.kok), f":{ref}")
     if g := giden(ayar):  # sahibin kararı eşitlemeyle geldi: kayıt düşer (aynı soru ileride yeniden sorulabilir)
         h = Harita.yukle(ayar)
         kalan = {k: v for k, v in g.items() if k in h.maddeler and h.maddeler[k].kutu == "?"}

@@ -13,6 +13,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from collections.abc import Callable, Iterator
 from datetime import datetime
@@ -223,6 +224,49 @@ def denemeler(ayar: Ayar, kimlik: str) -> int:
 
 def _dur(neden: str) -> str:
     return f"DUR {neden}"
+
+
+_OZET_SINIFLARI = (
+    ("bekliyor: kapsam dışı", "kapsam dışı"),
+    ("bekliyor: duraklatıldı", "duraklatıldı"),
+    ("bekliyor:", "bağımlılık"),
+    ("faz kapısı", "faz kapısı"),
+    ("kapı: kişi", "kişi kapısı"),
+    ("kapı:", "kapı"),
+    ("son evre", "son evre"),
+    ("durum [!]", "engel [!]"),
+    ("durum [?]", "soru [?]"),
+    ("üstü", "üstü kapalı"),
+)
+
+
+def bekleme_ozeti(h: Harita, sinir: int = 5) -> str:
+    """Hazır olmayan açık yaprakların neden özeti (2026-12-10: panel "bekliyor" derken neyi beklediği görünmüyordu):
+    "35 bağımlılık · 12 faz kapısı (FAZ 6 …) · 3 kişi kapısı (EKO-DSK-13, …)". Kapsam bu makinenin `[kos] yalniz`ı."""
+    from .sira import bekleme_nedeni, dalda_mi, havuzda, kapsam
+
+    dallar = kapsam(h)
+    say: dict[str, list[str]] = {}
+    fazlar: set[str] = set()
+    for x in h.maddeler.values():
+        if not x.yaprak or h.etkin(x) in BITMIS or havuzda(h, x) or not dalda_mi(h, x, dallar):
+            continue
+        n = bekleme_nedeni(h, x, otomatik=True)
+        if not n:
+            continue
+        ad = next((a for on, a in _OZET_SINIFLARI if n.startswith(on)), "öteki")
+        if ad == "faz kapısı" and (fm := re.match(r"faz kapısı: (.+?) bitmedi", n)):
+            fazlar.add(fm.group(1))
+        say.setdefault(ad, []).append(x.kod)
+    parca = []
+    for ad, kodlar in sorted(say.items(), key=lambda t: -len(t[1]))[:sinir]:
+        ek = ""
+        if ad == "faz kapısı" and fazlar:
+            ek = f" ({', '.join(sorted(fazlar))[:60]})"
+        elif ad in ("kişi kapısı", "engel [!]", "soru [?]", "kapı", "duraklatıldı"):
+            ek = f" ({', '.join(kodlar[:3])}{', …' if len(kodlar) > 3 else ''})"
+        parca.append(f"{len(kodlar)} {ad}{ek}")
+    return " · ".join(parca)
 
 
 def _atlanan_sayi(h: Harita) -> int:
@@ -1770,27 +1814,96 @@ def canli_yer(ayar: Ayar, yer: str, saat: Callable[[], float] = time.time) -> No
 
 def canli_arac(ayar: Ayar, arac: str, saat: Callable[[], float] = time.time, ayrinti: str = "") -> None:
     """Sürücü: alt oturumun son aracı + zamanı (stream-json `tool_use`); maddenin adım sayısı artar, adım notuna satır."""
-    v = canli_oku(ayar)
-    simdi = saat()
-    s = v.get("surucu")
-    v["surucu"] = {**(s if isinstance(s, dict) else {"pid": os.getpid()}), "arac": arac, "arac_zaman": simdi, "ayrinti": ayrinti}
-    m = v.get("madde")
-    if isinstance(m, dict) and not m.get("kapandi"):
-        m["adim"] = int(m.get("adim") or 0) + 1
-        _adim_notu_ekle(ayar, f"- {_saat(simdi)} **{arac}**" + (f" · {ayrinti}" if ayrinti else ""))
-    _canli_kaydet(ayar, v, simdi)
+    from . import yuva
+
+    with yuva._KILIT:  # işçi nabzı başka iş parçacığından yazar (`isci_nabzi`)
+        v = canli_oku(ayar)
+        simdi = saat()
+        s = v.get("surucu")
+        eski = {k: x for k, x in s.items() if k != "etkinlik"} if isinstance(s, dict) else {"pid": os.getpid()}
+        v["surucu"] = {**eski, "arac": arac, "arac_zaman": simdi, "ayrinti": ayrinti}
+        m = v.get("madde")
+        if isinstance(m, dict) and not m.get("kapandi"):
+            m["adim"] = int(m.get("adim") or 0) + 1
+            _adim_notu_ekle(ayar, f"- {_saat(simdi)} **{arac}**" + (f" · {ayrinti}" if ayrinti else ""))
+        _canli_kaydet(ayar, v, simdi)
 
 
 def canli_arac_bitti(ayar: Ayar, saat: Callable[[], float] = time.time, cikti: list[str] | None = None) -> None:
     """Sürücü: son aracın sonucu geldi (`arac_bitti`). Panel bununla "test çalışıyor, N dk" beklemesini kapatır."""
-    v = canli_oku(ayar)
-    s = v.get("surucu")
-    if not isinstance(s, dict) or not s.get("arac"):
-        return
-    simdi = saat()
-    s["arac_bitti"] = simdi
-    cikti_ekle(s, cikti or [])
-    _canli_kaydet(ayar, v, simdi)
+    from . import yuva
+
+    with yuva._KILIT:
+        v = canli_oku(ayar)
+        s = v.get("surucu")
+        if not isinstance(s, dict) or not s.get("arac"):
+            return
+        simdi = saat()
+        s["arac_bitti"] = simdi
+        s.pop("etkinlik", None)
+        cikti_ekle(s, cikti or [])
+        _canli_kaydet(ayar, v, simdi)
+
+
+NABIZ_SN = 30  # işçi nabzı: süreç ağacına bu aralıkla bakılır
+
+
+def canli_nabiz(ayar: Ayar, k: int | None = None, etkinlik: str = "", saat: Callable[[], float] = time.time) -> None:
+    """Sürücü yaşıyor ve iş sürüyor: canlı kayıtta `nabiz` (+ işçinin o an ne yaptığı, `etkinlik`) tazelenir. Panel
+    sessizliği son araç / nabızdan sayar; uzun test ya da bekleyiş "takılmış olabilir" görünmez (2026-12-10 kişi isteği:
+    "uzun madde yapımında canlı koşu panelinde sessizlik olmasın"). Sürücü kaydı yoksa (sohbet, test) dokunulmaz."""
+    from . import yuva
+
+    with yuva._KILIT:
+        v = canli_oku(ayar)
+        s = v.get("surucu")
+        if not isinstance(s, dict) or (s.get("pid") and int(s.get("pid") or 0) != os.getpid()):
+            return
+        hedef: object = s
+        if k is not None:
+            yv = v.get("yuvalar")
+            hedef = yv.get(str(k)) if isinstance(yv, dict) else None
+        if not isinstance(hedef, dict):
+            return
+        simdi = saat()
+        hedef["nabiz"] = simdi
+        if etkinlik:
+            hedef["etkinlik"] = etkinlik[:160]
+        else:
+            hedef.pop("etkinlik", None)
+        _canli_kaydet(ayar, v, simdi)
+
+
+_YARDIMCI_SUREC = ("conhost.exe", "claude", "claude.exe", "node", "node.exe", "cmd.exe", "bash.exe", "sh.exe")
+
+
+def isci_etkinligi(pid: int, onceki_cpu: float | None) -> tuple[bool, str, float | None]:
+    """İşçi süreç ağacı çalışıyor mu: (etkin, ne yaptığı, ağacın CPU toplamı). Ağaçta komut (test, git, python) varsa
+    ya da CPU harcanıyorsa etkin; ağaç boşta ve komutsuzsa model cevabı bekleniyor olabilir (etkin değil: gerçekten
+    takılan işçi panelde yine "sessiz" görünür)."""
+    from . import ajan_denetle
+
+    agac = ajan_denetle.agac(ajan_denetle.surecler(), pid)
+    if not agac:
+        return False, "", None
+    cpu = sum(c for x in agac if (c := ajan_denetle.cpu_sn(x[0])) is not None)
+    komutlar = sorted({x[2] for x in agac[1:] if x[2].lower() not in _YARDIMCI_SUREC})
+    harcadi = onceki_cpu is not None and cpu - onceki_cpu >= ajan_denetle.CPU_ESIK
+    if komutlar:
+        return True, "komut sürüyor: " + ", ".join(komutlar)[:120], cpu
+    return harcadi, "model çalışıyor" if harcadi else "", cpu
+
+
+def isci_nabzi(ayar: Ayar, pid: int, bitti: threading.Event, k: int | None = None, aralik: float = NABIZ_SN) -> None:
+    """`claude_calistir`ın yan iş parçacığı: işçi bitene dek `aralik`ta bir ağaca bakar, etkinse nabız yazar."""
+    onceki: float | None = None
+    while not bitti.wait(aralik):
+        try:
+            etkin, ne, onceki = isci_etkinligi(pid, onceki)
+            if etkin:
+                canli_nabiz(ayar, k, ne)
+        except Exception:  # noqa: BLE001,S112  gösterge: nabız yazılamasa da işçi aksamaz
+            continue
 
 
 def canli_bitir(ayar: Ayar, neden: str = "sürücü durdu", saat: Callable[[], float] = time.time) -> None:
@@ -2095,6 +2208,9 @@ def _sonraki(
         odunc = m is not None
         oturum_engeli = None if odunc else oturum_engeli
     if oturum_engeli:
+        if "başka makinede" in oturum_engeli:  # sıradaki tek uygun iş öbür makinede: neden ve kalanlar görünsün
+            ozet = bekleme_ozeti(h)
+            return _dur("bu makineye hazır iş yok: " + oturum_engeli + (f" · kalan: {ozet}" if ozet else ""))
         return _dur(oturum_engeli + _engel_eki(oturum_engeli))
     if m is None:
         soru = _bekleyen_soru(h)
@@ -2108,7 +2224,10 @@ def _sonraki(
         atlanan = _atlanan_sayi(h)
         if soru:
             return _dur(f"kişi: {soru} soru bekliyor · {atlanan} madde atlandı (yh sor bekleyen_sorular)")
-        return _dur("plan bitti" if not acik else f"sırada hazır madde yok ({acik} açık yaprak kapı / bekleme arkasında)")
+        if not acik:
+            return _dur("plan bitti")
+        ozet = bekleme_ozeti(h)
+        return _dur(f"sırada hazır madde yok ({acik} açık yaprak kapı / bekleme arkasında)" + (f" · {ozet}" if ozet else ""))
     with genis_kapsam(odunc):
         neden = kapi(h, m, otomatik=True) or bekleme_nedeni(h, m, otomatik=True)
     if neden and baslat and m.kutu == "/" and neden.startswith("bekliyor:"):
@@ -2139,12 +2258,13 @@ def _sonraki(
         except YhHata as hata_s:
             return _dur(str(hata_s)[:240])
         return _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla, ekip_deneme + 1)
-    son_evre = bool(neden and neden.startswith("son evre:"))
-    if (neden == ELLE_KAPI or son_evre) and m.kutu == "/" and ekip_deneme + 1 < ekip_kos.SECIM_DENEME:
+    if neden and baslat and m.kutu == "/" and ekip_deneme + 1 < ekip_kos.SECIM_DENEME:
         # 2026-12-07: `[/]` kalmış elle oturumlu madde her seçimde dönüp gece koşusunu DUR ile bitiriyor, alanını (ekipte
         # öbür makineyi de) kilitliyordu. Seçim kişinin canlı oturumundaki işi zaten atlar; buraya gelen sahipsiz ya da
         # bizimdir: geri bırak, sahipliği kaldır, sıra başka maddeyle sürsün. Madde elle oturuma kalır.
         # 2026-12-09: son evre maddesi de (işçi yeni madde açınca kapısı kapandı) aynı biçimde iki makineyi bekletti.
+        # 2026-12-10 (kişi: "engelde durmasın"): kapısı kapalı her `[/]` madde (kişi onayı, faz kapısı, duraklatılan)
+        # aynı yoldan bırakılır; kişi kapısındaki madde sonraki seçimde soruya (`[?]`) döner, koşu başka işle sürer.
         from . import olay
 
         islem._kutu(ayar, m.id, " ")
@@ -2185,7 +2305,25 @@ def _sonraki(
     if denemeler(ayar, m.id) >= DENEME_SINIRI:
         tdurum, _ = teshis_durumu(ayar, m.id)
         if tdurum == "yapildi":
-            return _dur(f"{m.kod}: {DENEME_SINIRI} deneme kapanmadı (yh sorunlar)")
+            # 2026-12-10 (kişi: "engelde durmasın"): teşhisi yapılmış ama yine seçilen madde makineyi DUR döngüsünde
+            # kilitliyordu. Madde `[!]` olur (sorun açık), sıra başka maddeyle sürer.
+            if not baslat or ekip_deneme + 1 >= ekip_kos.SECIM_DENEME:
+                return _dur(f"{m.kod}: {DENEME_SINIRI} deneme kapanmadı (yh sorunlar)")
+            from . import olay
+
+            if m.kutu != "!":
+                with contextlib.suppress(YhHata, OSError):
+                    islem.sorun(
+                        ayar, m.id, f"yh kos: {DENEME_SINIRI} deneme kapanmadı", "engel",
+                        belirti="teşhis yapıldı, madde yine seçildi; koşu bu maddeyi atlayıp sürdü",
+                    )
+            olay.yaz(ayar.durum_dizini, "kos_engel_atla", id=m.id, neden=f"{DENEME_SINIRI} deneme kapanmadı, teşhis yapıldı")
+            if ekip_rol:
+                from . import ekip
+
+                with contextlib.suppress(YhHata):
+                    ekip.birak(ayar.kok, m.id)
+            return _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla, ekip_deneme + 1)
         if not tdurum:  # MOT-KOS-43: DUR yerine teşhis turu; aynı paketin yinelenmesi yeni olay yazmaz
             from . import olay
 
@@ -3195,8 +3333,6 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
     else:
         ortam = oturum_ortami(hesap_sec(ayar))
     ortam = hedef_ortami(ortam)
-    import threading
-
     try:
         p = subprocess.Popen(  # noqa: S603
             komut,
@@ -3232,6 +3368,7 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
     threading.Thread(target=girdi, daemon=True).start()
     bitti = threading.Event()
     threading.Thread(target=duraklat_bekcisi, args=(ayar, p, bitti), daemon=True).start()  # MOT-HRT-37c
+    threading.Thread(target=isci_nabzi, args=(ayar, p.pid, bitti, yuva), daemon=True).start()  # panel sessiz kalmasın
     satirlar: list[str] = []
     terminal: set[str] = set()  # EKO-KPT-21: sonucu beklenen terminal çağrıları
     assert p.stdout is not None
@@ -3805,6 +3942,8 @@ def _sur(
     dal = gece_dali(ayar, saat) if dal_ac else None
     canli_surucu(ayar, os.getpid(), saat, kip)
     ilk_iz = iz()
+    # 2026-12-10: boşta / ekip bekleyişi kör 5 dk değil; cevap, yeni iş, öbür makinenin bitirdiği iş gelince hemen uyanır
+    bekle_uyku = uyanik_uyku(ayar, uyku, dur=lambda: iz() != ilk_iz) if uyku is time.sleep else uyku
     from . import denetci
 
     acilis_n, acilis_neden = denetci.acilis_genisligi(ayar)  # MOT-KOS-93d: sınama geçmeden ikinci yuva açılmaz
@@ -3844,10 +3983,10 @@ def _sur(
             if isaret.exists() and _kisi_isareti(isaret):
                 break
             if ekip_beklenen < EKIP_BEKLE_AZAMI_SN and ekip_bekler_mi(ayar, p):
-                ekip_bekle(ayar, p, uyku, dur=lambda: iz() != ilk_iz)
+                ekip_bekle(ayar, p, bekle_uyku, dur=lambda: iz() != ilk_iz)
                 ekip_beklenen += EKIP_BEKLE_SN
             else:
-                bosta_neden = bosta_bekle(ayar, p, uyku, bosta_neden, dur=lambda: iz() != ilk_iz)
+                bosta_neden = bosta_bekle(ayar, p, bekle_uyku, bosta_neden, dur=lambda: iz() != ilk_iz)
             if iz() != ilk_iz:
                 break  # motor kodu değişti (elle commit ya da birleşen ekip dalı): aşağıda yeni süreçte yeniden başlar
             if tazele is not None:
@@ -3879,6 +4018,10 @@ def _sur(
         h = Harita.yukle(ayar)
         m = next((x for x in h.maddeler.values() if x.kod == kod), None)
         if m is None:
+            if surekli:  # 2026-12-10: harita o an yeniden yazılıyor olabilir; koşu durmaz, kısa bekleyip yeniden seçer
+                olay.yaz(ayar.durum_dizini, "kos_paket_yok", kod=kod or p[:80])
+                uyku(KISA_BEKLE_SN)
+                continue
             sonuc = _dur(f"paket maddesi bulunamadı: {kod}")
             break
         model, efor = tekrar.get(m.id, (model, efor))
@@ -3897,10 +4040,16 @@ def _sur(
         isci_dosya = {*(yazi_kaydi(ayar, m.id) or []), *_bildirilen(m)}  # başka oturumun ilgisiz commit'i durdurmaz
         if ihlal := koruma.ihlal_izi(ayar, git_once, isci_dosya):  # MOT-KOS-50b: kanca kaçırırsa da dur, kayıt yapma
             olay.yaz(ayar.durum_dizini, "kos_git_ihlal", id=m.id, iz=ihlal, ref=koruma_ref)
-            sonuc = _dur(
-                f"git ihlali: {m.kod} işçisi sırasında {ihlal}; madde [/] kalır, çalışma ağacının önceki hâli "
+            metin = (
+                f"git ihlali: {m.kod} işçisi sırasında {ihlal}; çalışma ağacının önceki hâli "
                 f"{koruma_ref or 'yok (ağaç temizdi)'} adıyla duruyor; geri dönüş kişiye sorulur"
             )
+            if surekli:  # 2026-12-10 kişi isteği "koşu engelde durmasın": madde `[!]` + sorun, sıra sürer
+                ihlal_atla(ayar, m, metin)
+                yuva.asama_sil(ayar, "kayit", saat)
+                _bildir(ayar, bildir, "yh: git ihlali, madde atlandı", f"{m.kod}: {ihlal[:120]}")
+                continue
+            sonuc = _dur(metin.replace("; çalışma", "; madde [/] kalır, çalışma", 1))
             break
         limit_yaz(ayar, limit_ayikla(cikti), saat())
         dolu = limit_doldu(ayar, saat())
@@ -3926,6 +4075,9 @@ def _sur(
         if duraklat.duraklatildi_mi(ayar, m.id):  # MOT-HRT-37c: duraklatılan işçi deneme sayılmaz, kayıt yapılmaz, sürücü durur
             canli_temizle(ayar)
             olay.yaz(ayar.durum_dizini, "kos_duraklat", id=m.id, madde=m.kod)
+            if surekli:  # 2026-12-10: Duraklat yalnız o maddeyi bekletir; koşu öteki işlerle sürer (devam edince sıraya döner)
+                yuva.asama_sil(ayar, "kayit", saat)
+                continue
             sonuc = _dur(f"duraklatıldı: {m.kod} (madde [/] kalır; yh devam {m.kod})")
             break
         # kaydet tabanı siler: önce al
@@ -4279,6 +4431,124 @@ def _devir_karti(ayar: Ayar) -> None:
 
 EKIP_BEKLE_SN = 300
 EKIP_BEKLE_AZAMI_SN = 12 * 3600
+KISA_BEKLE_SN = 15  # uyanık bekleyişin adımı: yeni iş / cevap / Durdur bu kadar sürede görülür
+UZAK_BAKIS_SN = 60  # uyanık bekleyişte uzak (ekip merkezi) ref'lerine bakma aralığı
+# Bekleyen sürücüyü erken uyandıran olaylar: kişinin cevabı, yeni / biten / açılan iş, panel isteği, kuyruk.
+UYANDIRAN = frozenset({
+    "cevap", "karar", "onden_cevap", "kapi_onay", "ekle", "bitti", "iptal", "sorun_kapandi", "yeniden_acildi", "devam",
+    "istek_ekle", "istek_madde", "kos_kuyruk_ekle", "ajan_baslat", "fikir_yerlesti", "plan", "faz_tasindi", "kisi_commit",
+})
+
+
+class Uyandirici:
+    """Uyanık bekleyişin değişiklik sezicisi (2026-12-10 kişi isteği: koşu boşta 5 dk kör beklemesin). Yerelde: olay
+    günlüğüne eklenen `UYANDIRAN` olay, alan notlarının değişmesi (kişi Obsidian'da kutu işaretledi). Ekipte
+    `UZAK_BAKIS_SN`'de bir: ekip merkezinin ana dalı ve sahiplik ref'leri (öbür makine işi bitirdi / bıraktı)."""
+
+    def __init__(self, ayar: Ayar, saat: Callable[[], float] = time.time) -> None:
+        self.ayar, self.saat = ayar, saat
+        self.yol = ayar.durum_dizini / "olaylar.jsonl"
+        self.konum = self._boy()
+        self.notlar = self._not_imzasi()
+        self.uzak_zaman = saat()
+        self.uzak = self._uzak_imzasi() if self._ekipte() else ""
+
+    def _boy(self) -> int:
+        try:
+            return self.yol.stat().st_size
+        except OSError:
+            return 0
+
+    def _ekipte(self) -> bool:
+        from . import ekip_kos
+
+        try:
+            return bool(ekip_kos.rol(self.ayar.kok))
+        except Exception:  # noqa: BLE001
+            return False
+
+    def _not_imzasi(self) -> tuple[int, float]:
+        d = self.ayar.harita / "alanlar"
+        try:
+            zamanlar = [p.stat().st_mtime for p in d.rglob("*.md")]
+        except OSError:
+            return (0, 0.0)
+        return (len(zamanlar), max(zamanlar, default=0.0))
+
+    def _uzak_imzasi(self) -> str:
+        from . import ekip
+
+        try:
+            uzak = ekip.uzak_adi(self.ayar.kok)
+            kod, cikti, _ = ekip._git(self.ayar.kok, "ls-remote", uzak, "refs/heads/*", ekip.ONEK + "*")
+        except Exception:  # noqa: BLE001  ağ yoksa uzak bakış yalnız susar
+            return self.uzak if hasattr(self, "uzak") else ""
+        return cikti if kod == 0 else (self.uzak if hasattr(self, "uzak") else "")
+
+    def _yeni_olay(self) -> bool:
+        boy = self._boy()
+        if boy == self.konum:
+            return False
+        if boy < self.konum:  # günlük arşivlendi / kısaldı
+            self.konum = boy
+            return True
+        try:
+            with self.yol.open("rb") as f:
+                f.seek(self.konum)
+                ek = f.read(boy - self.konum)
+        except OSError:
+            return False
+        self.konum = boy
+        for satir in ek.decode("utf-8", errors="replace").splitlines():
+            try:
+                k = json.loads(satir)
+            except ValueError:
+                continue
+            if isinstance(k, dict) and k.get("olay") in UYANDIRAN:
+                return True
+        return False
+
+    def degisti(self) -> str:
+        """Bekleyiş bitmeli mi: neden ("" = değişiklik yok)."""
+        if self._yeni_olay():
+            return "olay"
+        n = self._not_imzasi()
+        if n != self.notlar:
+            self.notlar = n
+            return "not"
+        if self.uzak and self.saat() - self.uzak_zaman >= UZAK_BAKIS_SN:
+            self.uzak_zaman = self.saat()
+            u = self._uzak_imzasi()
+            if u and u != self.uzak:
+                self.uzak = u
+                return "uzak"
+        return ""
+
+
+def uyanik_uyku(
+    ayar: Ayar, uyku: Callable[[float], None], dur: Callable[[], bool] | None = None, adim: float = KISA_BEKLE_SN,
+) -> Callable[[float], None]:
+    """Sürücünün boşta / ekip bekleyişi için uyku: `KISA_BEKLE_SN` adımlarla uyur; kişinin Durdur'u, motor kodu
+    değişimi ya da `Uyandirici` değişikliği görünce erken döner (sonraki seçim hemen olur). Panel bekleyiş boyunca
+    canlı kaydın `nabiz`ını tazeler: sürücü sessiz sanılmaz."""
+    def bekle(sn: float) -> None:
+        u = Uyandirici(ayar)
+        kalan = float(sn)
+        while kalan > 0:
+            t = min(adim, kalan)
+            uyku(t)
+            kalan -= t
+            canli_nabiz(ayar)
+            if (dur and dur()) or dur_isareti(ayar).exists():
+                return
+            if neden := u.degisti():
+                with contextlib.suppress(OSError):
+                    from . import olay
+
+                    olay.yaz(ayar.durum_dizini, "kos_uyandi", neden=neden)
+                return
+
+    return bekle
 
 
 def ekip_bekler_mi(ayar: Ayar, p: str) -> bool:
@@ -4300,6 +4570,21 @@ def ekip_bekler_mi(ayar: Ayar, p: str) -> bool:
     return any(s.makine != biz and not ekip.bayat(s) for s in liste)
 
 
+def _oto_al(ayar: Ayar, dur: Callable[[], bool] | None) -> list[str]:
+    """Bekleyişte ekip dallarını al (yalnız ana makinede iş yapar). Sınama sürerken panel "laptop dalı alınıyor" görür:
+    2026-12-10'a dek bu ~15 dk'lık iş canlı kayda yazılmıyor, panel "takılmış olabilir" diyordu. Hata bekleyişi bozmaz."""
+    from . import ekip_kos, olay, yuva
+
+    try:
+        with yuva.asama(ayar, "ekip_al"):
+            alinan = ekip_kos.oto_al(ayar, dur=dur)
+    except Exception as e:  # noqa: BLE001  oto al hatası bekleyişi bozmaz
+        alinan = [f"ekip oto al hatası: {type(e).__name__}: {e}"[:200]]
+    if alinan:
+        olay.yaz(ayar.durum_dizini, "kos_ekip_oto_al", satirlar=alinan[:10])
+    return alinan
+
+
 def ekip_bekle(
     ayar: Ayar, p: str, uyku: Callable[[float], None], dur: Callable[[], bool] | None = None
 ) -> None:
@@ -4309,12 +4594,7 @@ def ekip_bekle(
     "1 soru bekliyor" nedenini gösterdi. `dur()` doğruysa (motor kodu değişti) sıradaki dal sınanmaz, uyunmaz."""
     from . import ekip_kos, olay
 
-    try:
-        alinan = ekip_kos.oto_al(ayar, dur=dur)
-    except Exception as e:  # noqa: BLE001  oto al hatası bekleyişi bozmaz
-        alinan = [f"ekip oto al hatası: {type(e).__name__}: {e}"[:200]]
-    if alinan:
-        olay.yaz(ayar.durum_dizini, "kos_ekip_oto_al", satirlar=alinan[:10])
+    alinan = _oto_al(ayar, dur)
     if dur and dur():
         return
     if any("birleşti" in s for s in alinan) or ekip_kos.bosta_esitle(ayar):
@@ -4340,6 +4620,22 @@ def bosta_bekler_mi(p: str) -> bool:
     """Kişi isteği 2026-12-07 (MOT-KOS-128a): gece kipi kişi durdurana kadar sürer. Soru bekliyor, sorgu, hazır iş yok,
     başka oturumdaki madde gibi `DUR` çıkışlarında sürücü kapanmaz; bekler, yeniden seçer. Limit kendi yolunda bekler."""
     return p.startswith("DUR") and not p.startswith("DUR limit") and not any(s in p for s in SERT_DUR)
+
+
+def ihlal_atla(ayar: Ayar, m: Madde, metin: str) -> None:
+    """Git ihlali sürekli koşuyu durdurmaz (2026-12-10 kişi isteği): madde `[!]` olur, sorun geri dönüşü kişiye sorar
+    (çalışma ağacının önceki hâli koruma ref'inde), ekipte sahiplik bırakılır; sıra başka maddeyle sürer."""
+    from . import ekip, ekip_kos, islem, olay
+
+    try:
+        if Harita.yukle(ayar).madde(m.id).kutu != "!":
+            islem.sorun(ayar, m.id, f"{m.kod}: git ihlali, işçi sırasında ağaç değişti", "engel", belirti=metin[:600])
+    except (YhHata, OSError) as e:
+        olay.yaz(ayar.durum_dizini, "kos_ihlal_sorun_hata", id=m.id, neden=f"{type(e).__name__}: {e}"[:200])
+    if ekip_kos.rol(ayar.kok):
+        with contextlib.suppress(YhHata):
+            ekip.birak(ayar.kok, m.id)
+    olay.yaz(ayar.durum_dizini, "kos_engel_atla", id=m.id, neden=metin[:200])
 
 
 def engelde_surer(ayar: Ayar, kimlik: str, k: str) -> bool:
@@ -4368,12 +4664,7 @@ def bosta_bekle(
     if neden != onceki:
         olay.yaz(ayar.durum_dizini, "kos_bosta_bekle", neden=neden, sn=EKIP_BEKLE_SN)
     if ekip_kos.rol(ayar.kok):
-        try:
-            alinan = ekip_kos.oto_al(ayar, dur=dur)
-        except Exception as e:  # noqa: BLE001  oto al hatası bekleyişi bozmaz
-            alinan = [f"ekip oto al hatası: {type(e).__name__}: {e}"[:200]]
-        if alinan:
-            olay.yaz(ayar.durum_dizini, "kos_ekip_oto_al", satirlar=alinan[:10])
+        alinan = _oto_al(ayar, dur)
         if dur and dur():
             return neden
         if any("birleşti" in s for s in alinan) or ekip_kos.bosta_esitle(ayar):

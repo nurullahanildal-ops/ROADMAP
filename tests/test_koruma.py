@@ -286,6 +286,8 @@ class NoktaVeIzTesti(GitDepoTesti):
         self.assertIsNone(koruma.ihlal_izi(self.ayar, once))  # MOT-EKP-3b kapanışı (üye madde dalı)
         a.write_text("baska\n", encoding="utf-8")
         git(self.kok, "commit", "-q", "-am", "işçi kendi commit'i")
+        self.assertIsNone(koruma.ihlal_izi(self.ayar, once))  # 2026-12-10: düz ileri commit iş silmez, koşu sürer
+        git(self.kok, "reset", "-q", "--hard", "HEAD~1")
         self.assertIn("HEAD hareket etti", str(koruma.ihlal_izi(self.ayar, once)))
 
     def test_yan_oturumun_ilgisiz_commiti_ihlal_degil(self) -> None:
@@ -297,13 +299,23 @@ class NoktaVeIzTesti(GitDepoTesti):
         git(self.kok, "commit", "-q", "-m", "yh: 1 ders")  # kişinin sohbeti araya commit attı
         self.assertIsNone(koruma.ihlal_izi(self.ayar, once, {"a.txt"}))
         self.assertTrue(any(k.get("olay") == "kos_yan_commit" for k in olay.oku(self.ayar.durum_dizini)))
-        self.assertIn("HEAD hareket etti", str(koruma.ihlal_izi(self.ayar, once)), "işçi dosyası bilinmiyorsa eskisi gibi")
+        self.assertIsNone(koruma.ihlal_izi(self.ayar, once), "işçi dosyası bilinmese de düz ileri commit ihlal değil")
+        self.assertTrue(any(k.get("olay") == "kos_ileri_commit" for k in olay.oku(self.ayar.durum_dizini)))
 
-    def test_isci_dosyasina_dokunan_commit_ihlal(self) -> None:
+    def test_isci_dosyasina_dokunan_ileri_commit_kosuyu_durdurmaz(self) -> None:
+        # 2026-12-10 (laptop MOT-KOS-144): başka oturum maddeyi kapatıp commit'ledi; iş silinmedi, koşu durmamalı
         a = self.izli()
         once = koruma.git_durumu(self.ayar)
         a.write_text("işçi commit'i\n", encoding="utf-8")
         git(self.kok, "commit", "-q", "-am", "işçi kendi commit'i")
+        self.assertIsNone(koruma.ihlal_izi(self.ayar, once, {"a.txt"}))
+        self.assertTrue(any(k.get("olay") == "kos_ileri_commit" for k in olay.oku(self.ayar.durum_dizini)))
+
+    def test_amend_ileri_sayilmaz(self) -> None:
+        a = self.izli()
+        once = koruma.git_durumu(self.ayar)
+        a.write_text("değişti\n", encoding="utf-8")
+        git(self.kok, "commit", "-q", "--amend", "-am", "üstüne yazıldı")
         self.assertIn("HEAD hareket etti", str(koruma.ihlal_izi(self.ayar, once, {"a.txt"})))
 
     def test_geri_reset_yan_commit_sayilmaz(self) -> None:
