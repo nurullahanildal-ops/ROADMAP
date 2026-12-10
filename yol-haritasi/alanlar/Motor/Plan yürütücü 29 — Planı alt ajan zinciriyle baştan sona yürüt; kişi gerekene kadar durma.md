@@ -26,3 +26,9 @@ kod: MOT-KOS
   - kabul:: Makine / sahiplik / hangi bilgisayar sorusu (makine_alan, makine::, sahiplik) süzgeçte kritik sayılır; vekil cevaplamaz, kişiye kalır; regresyon testi K-0751 sorusuyla
   - sade:: Hangi bilgisayarın hangi işi yapacağı sorusunu vekil değil kişi cevaplar
   - oncelik:: P3
+- [ ] **143** Panel cevabı 'elle oturuma izin veriyorum' olan madde işçiye değil ana oturuma gitsin [id:: mot-kos-143] ^mot-kos-143
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py
+  - sade:: Elle oturuma izin verilen iş ağsız işçiye gidiyor ve yapılamadan dönüyor.
+  - kuyruk:: sonra
+  - bulundu:: eko-dsk-16

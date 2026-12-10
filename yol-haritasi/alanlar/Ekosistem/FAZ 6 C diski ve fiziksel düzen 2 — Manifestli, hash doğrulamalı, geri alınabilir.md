@@ -68,8 +68,13 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - dosyalar:: yol-haritasi/rapor/
   - sade:: Aynı projenin iki klasörü birleşir; git'li olan kalır, öteki karantinaya gider
   - bulundu:: eko-dsk-6b
-  - karar:: K-0777
+  - karar:: K-0815
   - onay:: kişi 2026-12-10 panelden: onay
+  - soru:: ETERNALCOM taşınsın mı, hedef depoya commit atılsın mı?
+  - sorun:: S-0193
+  - secenek:: Bir kez izin ver; ajan klasörü motorun hash doğrulamalı karantina işleviyle taşısın, kayda satır eklesin ve hedef depoya tek commit atsın
+  - secenek:: Taşımayı ve commit'i sen elle yap, ajan sonra doğrulayıp kapatsın
+  - oneri:: Bir kez izin ver; ajan klasörü motorun hash doğrulamalı karantina işleviyle taşısın, kayda satır eklesin ve hedef depoya tek commit atsın
 - [ ] **14** Birleştir: iki yerel LLM sunucusu tek servis klasöründe (B2) [id:: eko-dsk-14] [dependsOn:: eko-dsk-3e] ^eko-dsk-14
   - efor:: sonnet-medium
   - oncelik:: P2
@@ -78,6 +83,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - sade:: İki yerel model sunucusu aynı klasörde durur ve tek betikle başlar
   - bulundu:: eko-dsk-6b
   - karar:: K-0779
+  - onay:: kişi 2026-12-10 panelden: onay
 - [ ] **15** Doublepc origin uzak adresi Gitea'ya (B5) [id:: eko-dsk-15] [dependsOn:: eko-dsk-16] ^eko-dsk-15
   - efor:: sonnet-low
   - oncelik:: P3
@@ -106,11 +112,17 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-4a
   - karar:: K-0793
-- [ ] **19** VAREZ günlük yedeğine döndürme kuralı ve yedek yeri [id:: eko-dsk-19] ^eko-dsk-19
+- [x] **19** VAREZ günlük yedeğine döndürme kuralı ve yedek yeri [id:: eko-dsk-19] ^eko-dsk-19
   - efor:: sonnet-medium
   - oncelik:: P0
   - dosyalar:: yol-haritasi/rapor/
   - sade:: VAREZ her gün aldığı yedeklerin eskilerini kendisi siler, disk dolmaz
   - kuyruk:: sonra
   - bulundu:: eko-dsk-3c
-  - karar:: K-0795
+  - karar:: K-0813
+  - soru:: VAREZ her gün aldığı yedeklerin eskilerini silmiyor, disk doluyor. Düzeltmeyi hazırladım ve denedim: son 7 gün ile her ayın ilk yedeği kalacak, ötekiler silinecek, yedekler de tek bir yedek klasörüne taşınacak. VAREZ ayrı bir proje olduğu için ona dokunmadan sana soruyorum. Uygulayayım mı?
+  - secenek:: Uygula, VAREZ projesine işle
+  - secenek:: Dokunma, hazır düzeltme raporda beklesin
+  - oneri:: Uygula, VAREZ projesine işle
+  - soru_makine:: ana
+  - kanit:: test 196/196 (1 atlandı) VAREZ tests: security_backup, ops, security_core · ruff temiz · ölçüm: 10 zip hash eşit taşındı · dosya: yol-haritasi/rapor/varez-yedek-dondurme.md · VAREZ commit edilmedi

@@ -68,7 +68,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [ ] **3d** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP [id:: eko-dsk-3d] [dependsOn:: eko-dsk-3c, eko-dsk-5b, eko-dsk-3e, eko-dsk-13, eko-dsk-12] ^eko-dsk-3d
     - not:: Eksik analizi 2026-12-09: bu depo taşınırken /yh-kos sürücüsü bu klasörden çalışır; taşıma koşu durmuşken, ayrı oturumda kişiyle yapılır. Önce eko/tasima.py ile kuru deneme (manifest) raporu.
     - kisi:: onay
@@ -158,7 +158,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
   - sorun:: S-0180
   - karar:: K-0700
   - kanit:: dosya: .claude/skills/eko-dsk/SKILL.md
-- [?] **16** Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor [id:: eko-dsk-16] ^eko-dsk-16
+- [!] **16** Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor [id:: eko-dsk-16] [dependsOn:: eko-dsk-25] ^eko-dsk-16
   - oncelik:: P0
   - sorun:: S-0191
   - soru:: Doublepc geçişi dizüstündeki kaydı bekliyor; masaüstü kopyası hâlâ kaydedilmemiş. Dizüstündeki Doublepc değişikliklerini kim kaydedip eşitlesin?
@@ -167,3 +167,9 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
   - secenek:: Doublepc geçişi ertelensin, şimdilik yerinde kalsın
   - oneri:: Dizüstünde ayrı bir oturum açıp ben kaydedip eşitlerim
   - soru_makine:: ana
+  - karar:: K-0811
+  - sorun:: S-0195
+  - bulunan:: 0/1
+- [ ] **25** Çözüm: yh kos teşhis (hata): kişinin "elle oturuma izin veriyorum" cevabını motor elle oturum diye tanımıyor, madde ağsız alt a [id:: eko-dsk-25] ^eko-dsk-25
+  - oncelik:: P0
+  - sorun:: S-0195
