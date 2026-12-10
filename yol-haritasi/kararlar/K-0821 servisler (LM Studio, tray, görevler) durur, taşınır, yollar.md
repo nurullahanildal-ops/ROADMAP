@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-10
 dugum: eko-dsk-3c
+uygulandi: 2026-12-10
 ---
 # K-0821 EKO-DSK-3c servisler (LM Studio, tray, görevler) durur, taşınır, yollar, test, başlatılır: bu iş senin onayını istiyor (onay). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 

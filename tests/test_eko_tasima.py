@@ -108,6 +108,16 @@ class ManifestTestleri(_Gecici):
         )
         self.assertTrue(any("4 mutlak yol referansı" in r for r in m.riskler))
 
+    def test_surum_kapisi_riski(self) -> None:
+        def riskli() -> bool:
+            return any("sürüm kapısı izi" in r for r in tasima.cikar(self.kaynak, self.hedef).riskler)
+
+        _yaz(self.kaynak / "node_modules" / "m.py", b"config_digest = 1\n")
+        _yaz(self.kaynak / "not.txt", b"release gate\n")
+        self.assertFalse(riskli())
+        _yaz(self.kaynak / "ops.py", b"x = 'release gate unevaluated'\n")
+        self.assertTrue(riskli())
+
     def test_dolu_hedef_risk(self) -> None:
         _yaz(self.hedef / "var.txt", b"x")
         self.assertIn("hedef boş değil", tasima.cikar(self.kaynak, self.hedef).riskler)
@@ -459,6 +469,14 @@ class KarantinaTestleri(_Gecici):
         with self.assertRaisesRegex(YhHata, "karantina manifestle uyuşmuyor"):
             tasima.karantinadan_geri_al(self.m, k)
         self.assertFalse(self.kaynak.exists())
+
+    def test_klasor_izleme_tanitici_ipucu(self) -> None:
+        # Ders: WinError 5, Gezgin izleme tanıtıcısı; "aynı disk" yanıltmasın.
+        hata = PermissionError(13, "Erişim engellendi")
+        with mock.patch("os.rename", side_effect=hata), self.assertRaisesRegex(YhHata, "Gezgin") as h:
+            tasima.karantinaya_al(self.m, self.hedef, self.kar)
+        self.assertNotIn("aynı diskte", str(h.exception))
+        self.assertTrue(self.kaynak.is_dir())
 
     def test_tasima_hatasi_yhhata(self) -> None:
         with mock.patch("os.rename", side_effect=OSError("başka disk")), self.assertRaisesRegex(YhHata, "taşınamadı"):

@@ -33,3 +33,4 @@ kod: MOT-KOS
   - sade:: Elle oturuma izin verilen iş ağsız işçiye gidiyor ve yapılamadan dönüyor.
   - kuyruk:: sonra
   - bulundu:: eko-dsk-16
+  - oncelik:: P3

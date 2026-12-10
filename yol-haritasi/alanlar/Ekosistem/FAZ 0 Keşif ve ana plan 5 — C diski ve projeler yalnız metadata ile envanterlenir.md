@@ -35,3 +35,19 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - efor:: sonnet-medium
   - kilometre:: [[FAZ 3 Ortak sözleşmeler ve çekirdek]]
   - kanit:: commit f13a48e8; test 54/54 (tests.test_ekip_sina_onceden, test_ekip_kos, test_ekip_esit); ruff temiz; mypy 182 dosya temiz
+- [x] **47** Önlem: Klasör ad değiştirme WinError 5: Gezgin izleme tanıtıcısı [id:: eko-ksf-47] ^eko-ksf-47
+  - oncelik:: P1
+  - ders:: Klasör ad değiştirme WinError 5 Gezgin izleme tanıtıcısı
+  - kaynak:: ders Klasör ad değiştirme WinError 5 Gezgin izleme tanıtıcısı
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 6 C diski ve fiziksel düzen]]
+  - kanit:: ölçüm: py -3.12 -m unittest tests.test_eko_tasima 38/38 OK; ruff ve mypy (182 dosya) temiz; dosya: motor/yolharitasi/eko/tasima.py, tests/test_eko_tasima.py
+- [x] **48** Önlem: VAREZ taşınınca sürüm kapısı düşer [id:: eko-ksf-48] ^eko-ksf-48
+  - oncelik:: P1
+  - ders:: VAREZ taşınınca sürüm kapısı düşer
+  - kaynak:: ders VAREZ taşınınca sürüm kapısı düşer
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 6 C diski ve fiziksel düzen]]
+  - kanit:: dosya: motor/yolharitasi/eko/tasima.py; test: tests/test_eko_tasima.py yeni test_surum_kapisi_riski, tests.test_eko_tasima+etki+guvenlik_talimat+dosya_kimlik 62/62; ruff ve mypy temiz

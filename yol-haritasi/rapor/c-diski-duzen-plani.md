@@ -143,3 +143,15 @@ taşıma, en son temizlik ve kapanış. Her `kisi:: onay` maddesi başlamadan so
 | 10 | EKO-DSK-22 | Kapanış denetimi: geri alma denemesi, eski yol taraması, kökte `.git` yok | kilometre "Bitti" ölçütü | hepsi |
 
 Kişinin elle yapacağı: VS Code ve Claude'da eski yoldan açık proje pencerelerini kapatıp yeni yerden açmak.
+
+## 9. Taşıma yedeği silme (EKO-DSK-21, 2026-12-10, yarım)
+
+- 12 yedek klasörü karantinadaki eşiyle dosya dosya (yol, boyut, sha256) karşılaştırıldı: 12'si birebir aynı.
+- Silinen 8: Onur BukalemunColors, Quest3-Workspace, Varez Modelleme Agent, Varez Robotics, varez-atolye,
+  varez-spatial-interface, VarezEternalcom, VarezVoiceControl. Boş alan 99 GB'dan 102 GB'a çıktı.
+- Bağlantı (junction / symlink) bulunduğu için duran 4: FiveM-Dev, kayseri lojistik web site, VarezIntercomApp,
+  Video editör. Kişiye soruldu.
+- `Varez Şirket` yedeğine dokunulmadı (karantinada eşi yok). Manifestlerin hepsi duruyor.
+- Kişi onayı (K-0831: sil, hedeflere dokunma): kalan 4 yedek karantinayla yeniden dosya dosya (yol, boyut, sha256)
+  karşılaştırıldı (31465, 162818, 14929, 31255 dosya; fark 0), 29 bağlantı kaldırıldı, 4 klasör silindi. Yedek dışındaki
+  bağlantı hedeflerinden kaybolan yok. Boş alan 113 GB. 12 yedeğin hepsi silindi.

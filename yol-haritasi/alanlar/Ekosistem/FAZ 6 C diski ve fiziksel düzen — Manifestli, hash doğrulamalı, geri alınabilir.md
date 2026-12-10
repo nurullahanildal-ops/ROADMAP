@@ -61,14 +61,14 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - onay:: kişi 2026-12-10: Onaylıyorum (sohbet, AskUserQuestion)
     - kanit:: ölçüm: 2 depo kopyalandı (29 + 1349 dosya), ağaç sha256 kaynak/yedek/hedef eşit, git log eşit, kirli 0, araç yeni yerden çalıştı; kişi: 2026-12-10 onay; dosya: yol-haritasi/rapor/dalga-1-kucuk-depolar.md
     - bulunan:: 1/1
-  - [ ] **3c** Dalga 2 Varez Şirket → 01-VAREZ-MOTORU [id:: eko-dsk-3c] [dependsOn:: eko-dsk-3b, eko-dsk-20, eko-dsk-19] ^eko-dsk-3c
+  - [x] **3c** Dalga 2 Varez Şirket → 01-VAREZ-MOTORU [id:: eko-dsk-3c] [dependsOn:: eko-dsk-3b, eko-dsk-20, eko-dsk-19] ^eko-dsk-3c
     - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - sade:: servisler (LM Studio, tray, görevler) durur, taşınır, yollar, test, başlatılır
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
-    - bulunan:: 1/1
+    - bulunan:: 1/3
     - soru:: EKO-DSK-3c servisler (LM Studio, tray, görevler) durur, taşınır, yollar, test, başlatılır: bu iş senin onayını istiyor (onay). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
     - sorun:: S-0197
     - secenek:: Evet, yap: servisler (LM Studio, tray, görevler) durur, taşınır, yolla…
@@ -77,6 +77,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - oneri:: Evet, yap: servisler (LM Studio, tray, görevler) durur, taşınır, yolla…
     - karar:: K-0821
     - onay:: kişi 2026-12-10: Evet, yap: servisler (LM Studio, tray, görevler) durur, taşınır, yolla… (panelden, 2026-12-10) (K-0821)
+    - kanit:: ölçüm: 49354 dosya 3,95 GB, ağaç sha256 kaynak/yedek/hedef üçünde eşit, git log/status/HEAD eşit, 3 görev + 3 kısayol yeni yola, 5 birim yeni yerden çalışıyor (ops health 0 hata, ops gate OK 7/7 SAME); test 59/59 VAREZ tests.test_security_backup+test_ops_supervisor yeni yerde; kişi: K-0821 onay; ad değiştirme Gezgin tanıtıcısına takıldı, doğrulamalı kopya yapıldı, eski klasör duruyor, push yok (EKO-DSK-27); dosya: yol-haritasi/rapor/dalga-2-varez-motoru.md
   - [ ] **3d** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP [id:: eko-dsk-3d] [dependsOn:: eko-dsk-3c, eko-dsk-5b, eko-dsk-3e, eko-dsk-13, eko-dsk-12] ^eko-dsk-3d
     - not:: Eksik analizi 2026-12-09: bu depo taşınırken /yh-kos sürücüsü bu klasörden çalışır; taşıma koşu durmuşken, ayrı oturumda kişiyle yapılır. Önce eko/tasima.py ile kuru deneme (manifest) raporu.
     - kisi:: onay
@@ -157,7 +158,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: ölçüm: 23 proje + 6 işaretsiz klasör sınıflandı, hedef yer ve dalga atandı; silme adayı 12 kalem ≈27 GB (kanıtlı, kişi onaylayacak), birleştirme notu 5; katalog.py değişmedi; dosya: yol-haritasi/rapor/c-diski-duzen-plani.md
-    - bulunan:: 1/4
+    - bulunan:: 2/4
 - [x] **7** Silme güvencesi [id:: eko-dsk-7] ^eko-dsk-7
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
@@ -178,6 +179,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
   - karar:: K-0811
   - sorun:: S-0195
   - bulunan:: 0/1
+  - oturum:: elle
 - [x] **25** Çözüm: yh kos teşhis (hata): kişinin "elle oturuma izin veriyorum" cevabını motor elle oturum diye tanımıyor, madde ağsız alt a [id:: eko-dsk-25] ^eko-dsk-25
   - oncelik:: P0
   - sorun:: S-0195

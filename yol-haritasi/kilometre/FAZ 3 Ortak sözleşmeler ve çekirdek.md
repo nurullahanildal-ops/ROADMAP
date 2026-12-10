@@ -3,7 +3,7 @@ tur: kilometre
 sira: 4
 kapi: sirali
 dogrulama: py -3.12 -m unittest discover -s tests -t . -p "test_eko_*.py"
-ilerleme: 41/42
+ilerleme: 42/42
 durum: dogrulama
 ---
 # FAZ 3 Ortak sözleşmeler ve çekirdek

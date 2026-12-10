@@ -34,6 +34,16 @@ class SorguTaraTesti(KasaTesti):
         bilgi.karar_yaz(self.ayar, soru.format("YAY-HER-2"), "bağı koru", kapsam="proje", konu="bayat-bag")
         self.assertEqual(sorgu_tara.tara(self.ayar, self.harita())["sayim"]["A"], 0)
 
+    def test_sablon_soru_farkli_karar_celiski_degil_A(self) -> None:
+        # K-0100 / K-0649 çifti: aynı şablon soru farklı kararı sınıyor
+        soru = "{} kararı proje çapında ama deneme / ölçüm izi yok?"
+        bilgi.karar_yaz(self.ayar, soru.format("K-0071"), "ölç", kapsam="proje", konu="sorgu")
+        bilgi.karar_yaz(self.ayar, soru.format("K-0403"), "gerek yok", kapsam="proje", konu="sorgu")
+        self.assertEqual(sorgu_tara.tara(self.ayar, self.harita())["sayim"]["A"], 0)
+        # aynı karar kimliğine farklı cevap hâlâ çelişki: süzgeç gerçek çelişkiyi yutmaz
+        bilgi.karar_yaz(self.ayar, soru.format("K-0071"), "gerek yok", kapsam="proje", konu="sorgu")
+        self.assertEqual(sorgu_tara.tara(self.ayar, self.harita())["sayim"]["A"], 1)
+
     def test_riskli_karar_I(self) -> None:
         k = bilgi.karar_yaz(self.ayar, "Veritabanı?", "sqlite", kapsam="proje")
         self.assertEqual(sorgu_tara.tara(self.ayar, self.harita())["sayim"]["I"], 0)  # anılmayan karar riskli değil

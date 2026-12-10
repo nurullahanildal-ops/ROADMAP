@@ -36,6 +36,8 @@ TARAMA_SINIRI = 1 << 20  # referans aramasında bundan büyük dosya okunmaz
 REFERANS_SINIRI = 200
 BAGLANTI_ETIKETI = 0xA0000003  # Windows junction (IO_REPARSE_TAG_MOUNT_POINT)
 TARANMAYAN = frozenset({".git", "node_modules", "__pycache__", ".venv", "venv"})
+# ayar özetine mutlak yol giren sürüm kapısının izi: yol değişince kayıtlı onay geçersizleşir
+KAPI_IZI = re.compile(r"config_digest|release[ _-]gate", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -284,6 +286,15 @@ def referanslar(kaynak: Path, dosyalar: Iterable[Dosya], ek: Iterable[Path] = ()
     return tuple(bulunan)
 
 
+def _surum_kapisi(kaynak: Path, dosyalar: Iterable[Dosya]) -> str:
+    """Sürüm kapısı izi taşıyan ilk Python dosyası; yoksa boş."""
+    for d in dosyalar:
+        py = d.yol.endswith(".py") and not TARANMAYAN & set(d.yol.split("/")[:-1])
+        if py and any(KAPI_IZI.search(s) for s in _satirlar(kaynak / d.yol)):
+            return d.yol
+    return ""
+
+
 def _uzun_git_yolu(a: Agac, kaynak: Path, hedef: Path) -> int:
     """Hedefte 260 karakteri aşacak `.git` dosyası sayısı; `core.longpaths` açıksa 0.
 
@@ -327,6 +338,12 @@ def _riskler(a: Agac, g: GitDurumu, refs: tuple[Referans, ...], kaynak: Path, he
     if refs:
         on = "en az " if len(refs) >= REFERANS_SINIRI else ""
         r.append(f"{on}{len(refs)} mutlak yol referansı: taşıma sonrası düzeltilmeli")
+    kapi = _surum_kapisi(kaynak, a.dosyalar)
+    if kapi:
+        r.append(
+            f"sürüm kapısı izi ({kapi}): yol değişince kayıtlı onay düşebilir, servisler bekler; "
+            "taşıma sonrası yeni yerde kapıyı yeniden koş (ör. `ops gate`) ve servis durumunu sına"
+        )
     return tuple(r)
 
 
@@ -551,6 +568,13 @@ def _tasi(eski: Path, yeni: Path) -> None:
     yeni.parent.mkdir(parents=True, exist_ok=True)
     try:
         os.rename(_uzun(eski), _uzun(yeni))
+    except PermissionError as e:
+        # Ders (WinError 5): Gezgin alt klasörde izleme tanıtıcısı tutar; Restart Manager bunu göstermez.
+        raise YhHata(
+            f"taşınamadı, klasör kullanımda: {eski} → {yeni} ({e}). Bir süreç (çoğu kez Gezgin) içindeki bir klasörü "
+            "izliyor olabilir; dosya kilidi görünmez. O klasörü gösteren pencereleri kapatıp yeniden deneyin; olmazsa "
+            "taşımadan bırakın: doğrulanmış kopya hazır, eski klasör yerinde kalabilir. Gezgini yeniden başlatmak izin ister."
+        ) from None
     except OSError as e:
         raise YhHata(f"taşınamadı (karantina aynı diskte olmalı): {eski} → {yeni} ({e})") from None
 

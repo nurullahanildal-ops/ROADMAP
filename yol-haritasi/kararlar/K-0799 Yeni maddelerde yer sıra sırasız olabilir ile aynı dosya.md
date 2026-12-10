@@ -12,8 +12,3 @@ dugum: eko-dsk-21
 - Cevap: Maddeler böyle kalsın
 - Seçenekler: Maddeler böyle kalsın | Bulgudaki taşıma / sıra düzeltmesi yapılsın
 - Gerekçe: vekil: kritik değil, önerilen seçenek uygulandı
-
-<!-- yh:baglar -->
-## Bağlar (yh üretti)
-- Maddeler: [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-21|EKO-DSK-21]]
-<!-- /yh:baglar -->
