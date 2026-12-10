@@ -391,6 +391,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--tur", default="", help="kaydol: proje türü")
     k.add_argument("--aciklama", default="", help="kaydol: kısa açıklama")
     k.add_argument("--kuru", action="store_true", help="gec: geçiş planını bas, hiçbir şey yazma")
+    k.add_argument("--uygula", action="store_true", help="gec: kişi onaylı gerçek geçiş (eski harita yerinde kalır)")
     k = alt.add_parser("varsayim", help="varsayım: ekle <metin> --test … | sonuc V-NNNN dogrulandi|curudu --kanit … | liste")
     k.add_argument("eylem", choices=("ekle", "sonuc", "liste"))
     k.add_argument("arg", nargs="*", default=[], help="ekle: metin · sonuc: V-NNNN dogrulandi|curudu")
@@ -873,12 +874,16 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
             print(_json.dumps(d, ensure_ascii=False) if a.json else proje.coz_satir(d))
             return 0 if d["durum"] == "bulundu" else 1
-        if a.eylem == "gec":  # EKO-DSK-11: harita geçiş planı; yalnız kuru kip, hiçbir yere yazmaz
-            if len(a.metin) != 1 or not a.kuru:
-                raise YhHata("yh proje gec <ad> --kuru (yalnız plan; gerçek geçiş bu komutta yok)")
-            p = proje.gecis_plani(ayar, a.metin[0])
+        if a.eylem == "gec":  # EKO-DSK-11 kuru plan; EKO-DSK-5b --uygula kişi onaylı gerçek geçiş
+            if len(a.metin) != 1 or a.kuru == a.uygula:
+                raise YhHata("yh proje gec <ad> --kuru (yalnız plan) | --uygula (kişi onaylı geçiş)")
             import json as _json
 
+            if a.uygula:
+                gr = proje.gecis_uygula(ayar, a.metin[0])
+                print(_json.dumps(gr, ensure_ascii=False) if a.json else proje.gecis_sonuc_metni(gr))
+                return 0
+            p = proje.gecis_plani(ayar, a.metin[0])
             print(_json.dumps(p, ensure_ascii=False) if a.json else proje.gecis_plani_metni(p))
             return 1 if p["engeller"] else 0
         if a.eylem == "tara":  # MOT-PRJ-1b: alt klasörlerin git / CLAUDE.md / yh durumu; hiçbir yere yazmaz

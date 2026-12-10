@@ -109,6 +109,43 @@ class GecisPlaniTesti(KasaTesti):
         self.assertEqual(len(p["engeller"]), 2)
         self.assertIn("ENGEL:", proje.gecis_plani_metni(p))
 
+    def test_uygula_tasir_hash_ve_madde_esit_eski_harita_kalir(self) -> None:
+        eski_harita = _agac(self.eski / "yol-haritasi")
+        eski_ayar = (self.eski / ".yolharitasi.toml").read_bytes()
+        once = len(Harita.yukle(yukle(self.eski)).maddeler)
+        kod, cikti, _ = self._komut("proje", "gec", "Eski", "--uygula")
+        self.assertEqual(kod, 0)
+        self.assertIn("hash eşit", cikti)
+        hedef = self.kok / "projeler" / "Eski"
+        self.assertEqual(_agac(hedef / "yol-haritasi"), eski_harita)
+        self.assertEqual(_agac(self.eski / "yol-haritasi"), eski_harita)
+        self.assertEqual((self.eski / proje.GECIS_YEDEK).read_bytes(), eski_ayar)
+        self.assertIn("[baglanti]", (self.eski / ".yolharitasi.toml").read_text(encoding="utf-8"))
+        self.assertEqual((hedef / ".gitignore").read_text(encoding="utf-8"), "yol-haritasi/_durum/\n")
+        a = yukle(self.eski)
+        self.assertEqual((a.kok, len(Harita.yukle(a).maddeler)), (hedef, once))
+        with self.assertRaises(YhHata):  # ikinci kez: artık eski düzen değil
+            proje.gecis_uygula(self.ayar, "Eski")
+
+    def test_uygula_hash_bozulursa_geri_alir(self) -> None:
+        once = _agac(self._gecici)
+        p = proje.gecis_plani(self.ayar, "Eski")
+        p["dosyalar"][0]["sha256"] = "0" * 64
+        with mock.patch.object(proje, "gecis_plani", return_value=p), self.assertRaises(YhHata) as h:
+            proje.gecis_uygula(self.ayar, "Eski")
+        self.assertIn("hash", str(h.exception))
+        self.assertEqual(_agac(self._gecici), once)
+        self.assertFalse((self.kok / "projeler" / "Eski").exists())
+
+    def test_uygula_engelde_hic_yazmaz_ve_kuru_ile_birlikte_reddedilir(self) -> None:
+        once = _agac(self._gecici)
+        with mock.patch.object(ayar_modulu, "DEPO_KOKU", self._gecici / "baska"), self.assertRaises(YhHata):
+            proje.gecis_uygula(self.ayar, "Eski")
+        kod, _, hata = self._komut("proje", "gec", "Eski", "--kuru", "--uygula")
+        self.assertNotEqual(kod, 0)
+        self.assertIn("--uygula", hata)
+        self.assertEqual(_agac(self._gecici), once)
+
     def test_eski_duzen_olmayan_ve_surucu_reddedilir(self) -> None:
         with self.assertRaises(YhHata):
             proje.gecis_plani(self.ayar, self.ayar.ad)

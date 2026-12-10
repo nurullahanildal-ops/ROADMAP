@@ -546,3 +546,78 @@ def gecis_plani_metni(p: dict[str, Any]) -> str:
     s += [f"ENGEL: {x}" for x in p["engeller"]]
     s += [f"uyarı: {x}" for x in p["uyarilar"]]
     return "\n".join(s)
+
+
+GECIS_YEDEK = ".yolharitasi.toml.gecis-yedek"
+
+
+def gecis_uygula(ayar: Ayar, ad: str) -> dict[str, Any]:
+    """EKO-DSK-5b: kişi onaylı geçiş. Plan → yedek → kopya → hash → ayar → madde sayısı eşit; hata olursa geri alır.
+
+    Projedeki eski harita klasörü yerinde kalır (silme ayrı kişi onayı, EKO-DSK-4a). Projenin ayarı önce
+    `GECIS_YEDEK` adıyla yedeklenir, sonra hafif kimliğe (`[baglanti] harita`) döner. Kod ve git geçmişi değişmez.
+    """
+    import hashlib
+    import shutil
+
+    from .eko.tasima import _uzun
+
+    p = gecis_plani(ayar, ad)
+    if p["engeller"]:
+        raise YhHata("geçiş yapılamaz: " + "; ".join(p["engeller"]))
+    kok, hedef = Path(p["kaynak"]), Path(p["hedef"])
+    once = p["madde"]
+    ayar_yolu, yedek = kok / AYAR_ADI, kok / GECIS_YEDEK
+    if yedek.exists():
+        raise YhHata(f"önceki geçiş yedeği duruyor, önce elle bakılmalı: {yedek}")
+    eski_metin = ayar_yolu.read_bytes()
+    hedef_vardi = hedef.exists()
+    try:
+        for d in p["dosyalar"]:
+            kaynak, varis = kok / d["yol"], hedef / d["yol"]
+            varis.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(_uzun(kaynak), _uzun(varis))
+            h = hashlib.sha256()
+            with open(_uzun(varis), "rb") as f:
+                for parca in iter(lambda: f.read(1 << 20), b""):
+                    h.update(parca)
+            if h.hexdigest() != d["sha256"]:
+                raise YhHata(f"hash eşit değil: {d['yol']}")
+        (hedef / AYAR_ADI).write_text(p["yeni_ayar"], encoding="utf-8", newline="\n")
+        harita_adi = p["klasorler"][0]
+        (hedef / ".gitignore").write_text(f"{harita_adi}/_durum/\n", encoding="utf-8", newline="\n")
+        yedek.write_bytes(eski_metin)
+        ayar_yolu.write_text(p["hafif_ayar"], encoding="utf-8", newline="\n")
+        m = hedef_motor(ayar, ad)
+        sonra = durum(m).get("toplam") if m else None
+        if sonra != once:
+            raise YhHata(f"madde sayısı eşit değil: önce {once}, sonra {sonra}")
+    except BaseException:
+        ayar_yolu.write_bytes(eski_metin)
+        yedek.unlink(missing_ok=True)
+        if not hedef_vardi:
+            shutil.rmtree(_uzun(hedef), ignore_errors=True)
+        raise
+    return {
+        "ad": p["ad"],
+        "kaynak": str(kok),
+        "hedef": str(hedef),
+        "dosya": len(p["dosyalar"]),
+        "boyut": p["boyut"],
+        "madde": once,
+        "yedek": str(yedek),
+        "eski_harita": [str(kok / k) for k in p["klasorler"]],
+        "uyarilar": p["uyarilar"],
+    }
+
+
+def gecis_sonuc_metni(r: dict[str, Any]) -> str:
+    return "\n".join(
+        [
+            f"harita geçti: {r['ad']} → {r['hedef']}",
+            f"{r['dosya']} dosya · {r['boyut']} bayt · hash eşit · {r['madde']} madde eşit",
+            f"eski ayar yedeği: {r['yedek']}",
+            "eski harita yerinde kaldı (silme ayrı kişi onayı): " + ", ".join(r["eski_harita"]),
+            *(f"uyarı: {x}" for x in r["uyarilar"]),
+        ]
+    )
