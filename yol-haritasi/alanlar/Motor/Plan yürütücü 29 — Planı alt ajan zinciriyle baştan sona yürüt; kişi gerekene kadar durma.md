@@ -27,3 +27,9 @@ kod: MOT-KOS
   - sade:: Hangi bilgisayarın hangi işi yapacağı sorusunu vekil değil kişi cevaplar
   - oncelik:: P3
   - kanit:: test 2367/2367 (13 atlandı; tests/test_vekil.py yeni 2 test, K-0751 sorusuyla) · dosya: motor/yolharitasi/suzgec.py · ruff/mypy temiz
+- [ ] **143** Panel cevabı 'elle oturuma izin veriyorum' olan madde işçiye değil ana oturuma gitsin [id:: mot-kos-143] ^mot-kos-143
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/kos.py,tests/test_kos.py
+  - sade:: Elle oturuma izin verilen iş ağsız işçiye gidiyor ve yapılamadan dönüyor.
+  - kuyruk:: sonra
+  - bulundu:: eko-dsk-16

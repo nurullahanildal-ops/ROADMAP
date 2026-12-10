@@ -27,6 +27,8 @@ _ELLE_OTURUM = re.compile(r"\bayri(?:\s+[\w'’-]+){0,3}?\s+oturum")
 _ELLE_KOSU_DISI = re.compile(r"\bkosu(?:nun)?\s+disinda\b|\bacik\s+(?:[\w'’-]+\s+)?oturumda\b")
 # "ben uygularım / kartı ben yaparım" (MOT-KOS-128e, K-0423): "ben" + en çok 2 kelime + birinci tekil iş fiili
 _ELLE_BEN = re.compile(r"\bben(?:\s+[\w'’-]+){0,2}?\s+(?:uygula|yap|kos|kur|halled|calistir)(?!m[ae])\w*[iu]m\b")
+# "elle oturuma izin veriyorum / elle oturumda yap" (S-0195, K-0811); "izin vermiyorum", "elle oturuma gerek yok" sayılmaz
+_ELLE_ELLE = re.compile(r"\belle\s+oturum(?:da\b|a\s+izin\s+ver(?!m[aei]))")
 _ONAY_ONEK = re.compile(r"^\s*kisi\s+\d{4}-\d{2}-\d{2}(?:\s+panelden)?\s*:?\s*")
 
 
@@ -49,7 +51,7 @@ def elle_oturum_mu(metin: str) -> bool:
     gözetimsiz sürücüden (kos) dışarıda tutuyor mu
     (S-0032, MOT-KOS-128e)."""
     s = sade(metin)
-    return any(iz in s for iz in _ELLE_IZ) or any(k.search(s) for k in (_ELLE_OTURUM, _ELLE_KOSU_DISI, _ELLE_BEN))
+    return any(iz in s for iz in _ELLE_IZ) or any(k.search(s) for k in (_ELLE_OTURUM, _ELLE_KOSU_DISI, _ELLE_BEN, _ELLE_ELLE))
 
 
 def _onay_cevabi(v: str) -> str:

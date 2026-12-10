@@ -2,8 +2,6 @@
 
 Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde).
 
-- [[Tekrar eden ret testler geçmemiş]] — TASLAK: 3 kez: testler geçmemiş (ilk 2026-11-27, son 2026-11-28). Örnek maddeler: mot-ko
-- [[Açık stdin denemesi communicate ile yapılmaz]] — input bekleyen test, stdin=PIPE ile çalıştırınca geçti; terminalde takılıyordu
 - [[Alt süreç çıktısı testte stdout None geliyor]] — capture_output + text ile çalışan test bir kabukta geçiyor, ötekinde r.stdout No
 - [[Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu]] — Yeni sohbette Edit / Write kancası 'X başka sohbette sürüyor' diye reddetti; X z
 - [[Kişinin görseli varken ajan varsayımı düzeni değiştirmez]] — F-0015 maket tek sayfa (kartlar + ortada yol haritası) idi; uygulanan panel metr
@@ -119,3 +117,5 @@ Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde
 - [[Masaüstü işi laptopa gitti, masaüstü saatlerce madde almadı]] — Masaüstü gece koşusu saatlerce madde almadı; laptop masaüstü C: envanterini (eko
 - [[Depo daha uzun yola taşınınca uzun ref okunamaz (git log eşi]] — Kopya hash'i eşit ama kopyada git log --all boş / 'bad object refs/codex/...' uy
 - [[Bitmiş faza madde eklemek faz kapısını yeniden kilitler]] — yh bitti / basla: 'faz kapısı: FAZ 1 ... bitmedi (39 / 40)'; az önce eklenen mad
+- [[Koşu sürerken laptop dalı sınamak masaüstünü işsiz bırakır]] — Masaüstü sürücü canlı, durum 'ekip dalı sınanıyor' 10+ dk, madde başlamıyor; lap
+- [[Kişi cevabındaki elle oturum ifadesi tanınmayınca madde ağsı]] — Elle oturuma izin veriyorum cevabından sonra madde alt ajana veriliyor, her dene

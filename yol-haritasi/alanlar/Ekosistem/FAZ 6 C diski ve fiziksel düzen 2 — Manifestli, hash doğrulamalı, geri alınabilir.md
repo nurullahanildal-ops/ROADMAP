@@ -53,13 +53,14 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0750
   - oncelik:: P3
   - kanit:: test 41/41 tests.test_proje_gecis tests.test_proje tests.test_cli_esleme; secili liste 1426 testte 6 hata yalniz tests/test_kur.py (git clone safe.directory ortam hatasi), 6 atlanan; ruff/mypy temiz; dosya: motor/yolharitasi/cli.py, tests/test_proje_gecis.py
-- [ ] **12** Birleştir: GTA 5 FİVEM CLOTHİNG FiveM-Dev içine (B4) [id:: eko-dsk-12] [dependsOn:: eko-dsk-3b, eko-dsk-20] ^eko-dsk-12
+- [x] **12** Birleştir: GTA 5 FİVEM CLOTHİNG FiveM-Dev içine (B4) [id:: eko-dsk-12] [dependsOn:: eko-dsk-3b, eko-dsk-20] ^eko-dsk-12
   - efor:: sonnet-medium
   - oncelik:: P2
   - dosyalar:: yol-haritasi/rapor/
   - sade:: İki FiveM klasörü tek proje klasöründe toplanır
   - bulundu:: eko-dsk-6b
-  - karar:: K-0773
+  - karar:: K-0809
+  - kanit:: ölçüm: 1 dosya clothing klasörüne kopyalandı (11928 bayt), kaynak/hedef sha256 eşit; öteki kurulum notu hedefte birebir aynıydı; kaynak yerinde; dosya: yol-haritasi/rapor/birlestirme-b4-fivem-giyim.md
 - [ ] **13** Birleştir: ETERNALCOM içeriği VarezEternalcom'a (B1) [id:: eko-dsk-13] [dependsOn:: eko-dsk-3a, eko-dsk-20] ^eko-dsk-13
   - efor:: sonnet-medium
   - oncelik:: P2
@@ -67,8 +68,16 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - dosyalar:: yol-haritasi/rapor/
   - sade:: Aynı projenin iki klasörü birleşir; git'li olan kalır, öteki karantinaya gider
   - bulundu:: eko-dsk-6b
-  - karar:: K-0777
+  - karar:: K-0819
   - onay:: kişi 2026-12-10 panelden: onay
+  - soru:: ETERNALCOM taşıması ve VarezEternalcom commit'i nasıl yapılsın?
+  - sorun:: S-0193
+  - sorun:: S-0199
+  - sorun:: S-0201
+  - secenek:: Başındayken açtığın oturumda "ETERNALCOM'u taşı, VarezEternalcom'a commit at" yaz; ajan hash'i yeniden doğrulasın, klasörü düz yeniden adlandırmayla karantinaya taşısın, kayda satır yazsın, tek commit atsın
+  - secenek:: Klasörü elle C:\VAREZ_BACKUPS\karantina\2026-12-10\ altına taşı, commit'i de elle at; ajan sonra doğrulayıp kapatsın
+  - oneri:: Başındayken açtığın oturumda "ETERNALCOM'u taşı, VarezEternalcom'a commit at" yaz; ajan hash'i yeniden doğrulasın, klasörü düz yeniden adlandırmayla karantinaya taşısın, kayda satır yazsın, tek commit atsın
+  - oturum:: elle
 - [ ] **14** Birleştir: iki yerel LLM sunucusu tek servis klasöründe (B2) [id:: eko-dsk-14] [dependsOn:: eko-dsk-3e] ^eko-dsk-14
   - efor:: sonnet-medium
   - oncelik:: P2
@@ -77,6 +86,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - sade:: İki yerel model sunucusu aynı klasörde durur ve tek betikle başlar
   - bulundu:: eko-dsk-6b
   - karar:: K-0779
+  - onay:: kişi 2026-12-10 panelden: onay
 - [ ] **15** Doublepc origin uzak adresi Gitea'ya (B5) [id:: eko-dsk-15] [dependsOn:: eko-dsk-16] ^eko-dsk-15
   - efor:: sonnet-low
   - oncelik:: P3
@@ -105,11 +115,17 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-4a
   - karar:: K-0793
-- [ ] **19** VAREZ günlük yedeğine döndürme kuralı ve yedek yeri [id:: eko-dsk-19] ^eko-dsk-19
+- [x] **19** VAREZ günlük yedeğine döndürme kuralı ve yedek yeri [id:: eko-dsk-19] ^eko-dsk-19
   - efor:: sonnet-medium
   - oncelik:: P0
   - dosyalar:: yol-haritasi/rapor/
   - sade:: VAREZ her gün aldığı yedeklerin eskilerini kendisi siler, disk dolmaz
   - kuyruk:: sonra
   - bulundu:: eko-dsk-3c
-  - karar:: K-0795
+  - karar:: K-0813
+  - soru:: VAREZ her gün aldığı yedeklerin eskilerini silmiyor, disk doluyor. Düzeltmeyi hazırladım ve denedim: son 7 gün ile her ayın ilk yedeği kalacak, ötekiler silinecek, yedekler de tek bir yedek klasörüne taşınacak. VAREZ ayrı bir proje olduğu için ona dokunmadan sana soruyorum. Uygulayayım mı?
+  - secenek:: Uygula, VAREZ projesine işle
+  - secenek:: Dokunma, hazır düzeltme raporda beklesin
+  - oneri:: Uygula, VAREZ projesine işle
+  - soru_makine:: ana
+  - kanit:: test 196/196 (1 atlandı) VAREZ tests: security_backup, ops, security_core · ruff temiz · ölçüm: 10 zip hash eşit taşındı · dosya: yol-haritasi/rapor/varez-yedek-dondurme.md · VAREZ commit edilmedi

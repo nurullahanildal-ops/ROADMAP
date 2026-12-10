@@ -47,6 +47,15 @@ class ElleOturumKalibiTesti(unittest.TestCase):
         self.assertFalse(elle_oturum_mu("Koşu dışındaki dosyalara dokunma"))
         self.assertFalse(elle_oturum_mu("Açık kalan oturum kapansın"))
 
+    def test_elle_oturuma_izin(self) -> None:
+        # S-0195, K-0811 cevabı: madde ağsız alt ajana gidip her seferinde kapanmıyordu
+        k0811 = "Elle oturuma izin veriyorum: masaüstünden dizüstüne bağlanıp kaydetsin (panelden, 2026-12-10)"
+        self.assertTrue(elle_oturum_mu(k0811))
+        self.assertTrue(elle_oturum_mu("kişi 2026-12-10: " + k0811))
+        self.assertTrue(elle_oturum_mu("Bunu elle oturumda yapalım"))
+        self.assertFalse(elle_oturum_mu("Elle oturuma izin vermiyorum, gece yap"))
+        self.assertFalse(elle_oturum_mu("Elle oturuma gerek yok"))
+
 
 class SiraTesti(KasaTesti):
     def kimlikler(self, otomatik: bool = False) -> list[str]:

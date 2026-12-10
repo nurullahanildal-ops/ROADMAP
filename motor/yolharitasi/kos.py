@@ -270,8 +270,10 @@ _KARAR_ANA = re.compile(r"\bana oturum(?:da)?\b[^.;]*\b(?:yürüt|yap|koş)(?!ma
 
 
 def karar_ana_oturum(ayar: Ayar, m: Madde) -> bool:
-    """EKO-KTL-6: maddeye uygulanan son kararın cevabı işi ana oturuma veriyor ("ana oturum … yürütsün")."""
+    """EKO-KTL-6: maddeye uygulanan son kararın cevabı işi ana oturuma veriyor ("ana oturum … yürütsün") ya da
+    elle oturum istiyor (S-0195: kalıp tanınmadan önce verilmiş cevapta `oturum:: elle` yazılmamış olabilir)."""
     from .bilgi import klasor
+    from .sira import elle_oturum_mu
 
     kid = (m.alanlar.get("karar") or [""])[-1].strip().upper()
     if not re.fullmatch(r"K-\d+", kid):
@@ -279,7 +281,7 @@ def karar_ana_oturum(ayar: Ayar, m: Madde) -> bool:
     for yol in klasor(ayar, "karar").glob(f"{kid} *.md"):
         for satir in yol.read_text(encoding="utf-8").splitlines():
             if satir.startswith("- Cevap:"):
-                return bool(_KARAR_ANA.search(satir))
+                return bool(_KARAR_ANA.search(satir)) or elle_oturum_mu(satir.removeprefix("- Cevap:"))
     return False
 
 
