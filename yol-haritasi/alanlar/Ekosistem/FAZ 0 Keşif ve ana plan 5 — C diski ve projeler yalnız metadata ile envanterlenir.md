@@ -67,3 +67,11 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - efor:: sonnet-medium
   - kilometre:: [[FAZ 6 C diski ve fiziksel düzen]]
   - kanit:: commit 6835bdc9 (motor/yolharitasi/ic_onarim.py: takili — takılı madde iç onarım tavanında yer tutmaz); test tests.test_ic_onarim_90 6/6; ruff ve mypy temiz
+- [x] **51** Önlem: Skill token ortalaması tek uzun işten şişebilir [id:: eko-ksf-51] ^eko-ksf-51
+  - oncelik:: P1
+  - ders:: Skill token ortalaması tek uzun işten şişebilir
+  - kaynak:: ders Skill token ortalaması tek uzun işten şişebilir
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 6 C diski ve fiziksel düzen]]
+  - kanit:: motor/yolharitasi/olcum.py: skill_sagligi token eşiği ortalama yerine ortanca (ortanca_token); test tests.test_skill_saglik_64a 9/9 (yeni: test_tek_uzun_is_token_esigini_asmaz); ruff ve mypy temiz; docs/TASARIM.md güncellendi

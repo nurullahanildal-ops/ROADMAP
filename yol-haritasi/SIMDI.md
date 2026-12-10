@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (1235 / 1288 yaprak) · güncellendi 2026-12-10T22:54:48+03:00
+yol-haritasi · %95 (1236 / 1289 yaprak) · güncellendi 2026-12-10T22:57:19+03:00
 
 ▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-16|EKO-DSK-16]]** Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor · sırada
   Ekosistem › FAZ 6 C diski ve fiziksel düzen › 16
@@ -25,4 +25,4 @@ yol-haritasi · %95 (1235 / 1288 yaprak) · güncellendi 2026-12-10T22:54:48+03:
 - [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor]] (dis)
 - [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202]] (dis)
 
-Biten / iptal yaprak: 1264
+Biten / iptal yaprak: 1265

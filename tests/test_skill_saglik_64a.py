@@ -29,7 +29,7 @@ class SkillSagligiHesap(unittest.TestCase):
             {"olay": "kos_kaydet", "id": "a-6", "sonuc": "soru", "skill": ["kotu"]},  # soru sonuç sayılmaz
         ]
         s = olcum.skill_sagligi(kayit)
-        self.assertEqual(s["kotu"], {"deneme": 3, "basarisiz": 2, "oran": 0.67, "ort_token": 4000, "madde": "a-2"})
+        self.assertEqual(s["kotu"], {"deneme": 3, "basarisiz": 2, "oran": 0.67, "ortanca_token": 4000, "madde": "a-2"})
         self.assertEqual(s["iyi"]["deneme"], 2)
         self.assertEqual(s[olcum.SKILLSIZ]["deneme"], 1)
         self.assertNotIn("?", s)
@@ -50,6 +50,13 @@ class SkillSagligiHesap(unittest.TestCase):
         (ad, neden), *_ = olcum.esik_asanlar(olcum.skill_sagligi(kayit))
         self.assertEqual(ad, "agir")
         self.assertIn("2,5 katı", neden)
+
+    def test_tek_uzun_is_token_esigini_asmaz(self) -> None:
+        kayit = [_deneme(f"t-{i}", True, [], 500) for i in range(3)]
+        kayit += [_deneme(f"s-{i}", True, ["x"], n) for i, n in enumerate((4700, 350, 500, 700))]
+        s = olcum.skill_sagligi(kayit)
+        self.assertEqual(s["x"]["ortanca_token"], 600)
+        self.assertEqual(olcum.esik_asanlar(s), [])
 
     def test_soru_olayi_sayaci_sifirlar(self) -> None:
         kayit = [_deneme(f"a-{i}", False, ["x"]) for i in range(3)]

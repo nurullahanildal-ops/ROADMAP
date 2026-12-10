@@ -16,6 +16,7 @@ import re
 from collections import Counter
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from statistics import median
 from typing import Any
 
 from .ayar import Ayar
@@ -150,7 +151,7 @@ def metin(r: dict[str, Any], en_cok: int = 8) -> str:
 
 SKILL_EN_AZ = 3  # skill başına en az bu kadar sonuçlu deneme yoksa eşik bakılmaz
 SKILL_ORAN_ESIGI = 0.5  # kapanmayan deneme oranı bu değere ulaşınca kişiye sorulur
-SKILL_TOKEN_KATI = 2.0  # ortalama token, skill'siz denemelerin ortalamasının bu katına ulaşınca kişiye sorulur
+SKILL_TOKEN_KATI = 2.0  # ortanca token, skill'siz denemelerin ortancasının bu katına ulaşınca kişiye sorulur
 SKILLSIZ = "(skill yok)"
 SORU_OLAYI = "skill_soru"
 SKILL_SECENEKLERI = (
@@ -170,7 +171,7 @@ def _basari(k: dict[str, Any]) -> bool | None:
 
 
 def skill_sagligi(kayit: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
-    """Olay günlüğündeki koşu denemeleri skill başına: `deneme`, `basarisiz`, `oran`, `ort_token`, `madde` (son başarısız,
+    """Olay günlüğündeki koşu denemeleri skill başına: `deneme`, `basarisiz`, `oran`, `ortanca_token`, `madde` (son başarısız,
     yoksa son madde kimliği). Denemenin `skill` alanı (işçi oturumunda çağrılan skill adları) sonucuyla birleşir; boş liste
     skill'siz denemedir ve `SKILLSIZ` anahtarında taban olur, alanı olmayan eski olay sayılmaz. `skill_soru` olayı o skill'in
     sayacını sıfırlar: soru sorulduktan sonra yalnız yeni denemeler sayılır."""
@@ -198,7 +199,7 @@ def skill_sagligi(kayit: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
             "deneme": d["deneme"],
             "basarisiz": d["basarisiz"],
             "oran": round(d["basarisiz"] / d["deneme"], 2),
-            "ort_token": round(sum(d["token"]) / len(d["token"])) if d["token"] else None,
+            "ortanca_token": round(median(d["token"])) if d["token"] else None,
             "madde": d["basarisiz_madde"] or d["madde"],
         }
         for ad, d in ham.items()
@@ -207,9 +208,9 @@ def skill_sagligi(kayit: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
 
 def esik_asanlar(saglik: dict[str, dict[str, Any]]) -> list[tuple[str, str]]:
     """Eşiği aşan skill'ler ve düz neden: en az `SKILL_EN_AZ` deneme ve kapanmayan oranı ≥ `SKILL_ORAN_ESIGI` ya da
-    ortalama token ≥ skill'siz taban × `SKILL_TOKEN_KATI` (taban da en az `SKILL_EN_AZ` deneme ister)."""
+    ortanca token ≥ skill'siz taban × `SKILL_TOKEN_KATI` (taban da en az `SKILL_EN_AZ` deneme ister)."""
     taban = saglik.get(SKILLSIZ)
-    taban_token = taban["ort_token"] if taban and taban["deneme"] >= SKILL_EN_AZ else None
+    taban_token = taban["ortanca_token"] if taban and taban["deneme"] >= SKILL_EN_AZ else None
     sonuc = []
     for ad, d in sorted(saglik.items()):
         if ad == SKILLSIZ or d["deneme"] < SKILL_EN_AZ:
@@ -217,21 +218,21 @@ def esik_asanlar(saglik: dict[str, dict[str, Any]]) -> list[tuple[str, str]]:
         neden = []
         if d["oran"] >= SKILL_ORAN_ESIGI:
             neden.append(f"{d['deneme']} denemenin {d['basarisiz']}'i kapanmadı")
-        if taban_token and d["ort_token"] and d["ort_token"] >= SKILL_TOKEN_KATI * taban_token:
-            kat = f"{d['ort_token'] / taban_token:.1f}".replace(".", ",")
-            neden.append(f"ortalama {d['ort_token']} token, skill'siz işlerin {kat} katı")
+        if taban_token and d["ortanca_token"] and d["ortanca_token"] >= SKILL_TOKEN_KATI * taban_token:
+            kat = f"{d['ortanca_token'] / taban_token:.1f}".replace(".", ",")
+            neden.append(f"ortanca {d['ortanca_token']} token, skill'siz işlerin {kat} katı")
         if neden:
             sonuc.append((ad, "; ".join(neden)))
     return sonuc
 
 
 def skill_metni(saglik: dict[str, dict[str, Any]], en_cok: int = 8) -> str:
-    """`yh kos olcum` için kısa döküm: skill başına deneme, kapanmayan, ortalama token."""
+    """`yh kos olcum` için kısa döküm: skill başına deneme, kapanmayan, ortanca token."""
     if not saglik:
         return ""
     sirali = sorted(saglik.items(), key=lambda x: (x[0] == SKILLSIZ, -x[1]["oran"], x[0]))[:en_cok]
     return "skill sağlığı: " + ", ".join(
-        f"{a} {d['basarisiz']}/{d['deneme']} kapanmadı" + (f" ~{d['ort_token']} token" if d["ort_token"] else "")
+        f"{a} {d['basarisiz']}/{d['deneme']} kapanmadı" + (f" ~{d['ortanca_token']} token" if d["ortanca_token"] else "")
         for a, d in sirali
     )
 
