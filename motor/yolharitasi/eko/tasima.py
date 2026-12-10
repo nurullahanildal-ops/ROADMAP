@@ -11,6 +11,9 @@ listelenir. Makine adı, adres, port ya da kişisel yol sabiti yok: kaynak, hede
 
 Bağlantı kapısı: kaynakta, hedefte, yedekte ya da bunların üst klasörlerinde symlink / junction görülürse iş
 `BaglantiBulundu` ile durur ve kişiye sorulur. Kapıyı atlayan bir seçenek yoktur.
+
+Kopyasız karantina (`artik_karantinaya_al`): hedefi olmayan artık klasör ya da tek dosya, manifest kaydı yazılıp aynı
+diskte yeniden adlandırılır; `artik_geri_al` kayıttan eski yerine döndürür.
 """
 
 from __future__ import annotations
@@ -563,7 +566,7 @@ class Karantina:
     geri_alma: tuple[str, ...]
 
 
-def _tasi(eski: Path, yeni: Path) -> None:
+def _tasi(eski: Path, yeni: Path, kalan: str = "doğrulanmış kopya hazır, eski klasör yerinde kalabilir") -> None:
     """Yalnız yeniden adlandırma (aynı disk): kopya + silme yok, ara hâl yok, ya hep ya hiç."""
     yeni.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -573,7 +576,7 @@ def _tasi(eski: Path, yeni: Path) -> None:
         raise YhHata(
             f"taşınamadı, klasör kullanımda: {eski} → {yeni} ({e}). Bir süreç (çoğu kez Gezgin) içindeki bir klasörü "
             "izliyor olabilir; dosya kilidi görünmez. O klasörü gösteren pencereleri kapatıp yeniden deneyin; olmazsa "
-            "taşımadan bırakın: doğrulanmış kopya hazır, eski klasör yerinde kalabilir. Gezgini yeniden başlatmak izin ister."
+            f"taşımadan bırakın: {kalan}. Gezgini yeniden başlatmak izin ister."
         ) from None
     except OSError as e:
         raise YhHata(f"taşınamadı (karantina aynı diskte olmalı): {eski} → {yeni} ({e})") from None
@@ -633,3 +636,111 @@ def karantinadan_geri_al(m: Manifest, k: Karantina, baglanti_onayi: bool = False
     _dogrula(m, yer, "karantina", izinli)
     _tasi(yer, kaynak)
     _dogrula(m, kaynak, "geri alınan kaynak", izinli)
+
+
+@dataclass(frozen=True)
+class Artik:
+    """Kopyasız karantina kaydı: taşımadan önce diske yazılır, geri alma yalnız buna bakar."""
+
+    kaynak: str  # eski yer
+    yer: str  # karantinadaki yeni yer; adı kaynakla aynı
+    zaman: str
+    tek_dosya: bool
+    boyut: int
+    agac_sha256: str
+    dosyalar: tuple[Dosya, ...]
+    bos_klasorler: tuple[str, ...]
+    baglantilar: tuple[str, ...]
+    bicim: int = BICIM
+
+
+def _artik_agaci(yol: Path) -> Agac:
+    """`agac`; tek dosyada o dosyanın kendisi."""
+    if not os.path.isfile(_uzun(yol)):
+        return agac(yol)
+    try:
+        sha, boyut = _sha256(_uzun(yol))
+    except OSError:
+        return Agac((), (), (), (yol.name,))
+    return Agac((Dosya(yol.name, boyut, sha),), (), (), ())
+
+
+def _artik_dogrula(k: Artik, yol: Path, ad: str, izinli: frozenset[str]) -> None:
+    if not (os.path.isfile if k.tek_dosya else os.path.isdir)(_uzun(yol)):
+        raise YhHata(f"{ad} yok ya da türü değişmiş: {yol}")
+    a = _artik_agaci(yol)
+    _kapi(yol / y for y in a.baglantilar if y not in izinli)
+    if a.okunamayan or a.sha256 != k.agac_sha256 or a.baglantilar != k.baglantilar:
+        raise YhHata(f"{ad} manifestle uyuşmuyor: {yol}")
+
+
+def artik_karantinaya_al(yol: Path, karantina_kok: Path, zaman: str = "", baglanti_onayi: bool = False) -> Path:
+    """Klasörü ya da tek dosyayı kopyalamadan `karantina_kok/<ad>-<zaman>/<ad>` yapar; kayıt yolunu döndürür.
+
+    Kayıt (`<ad>-<zaman>.json`) taşımadan önce yazılır: iş yarıda kesilse de eski yer bellidir. Silme yok, aynı disk
+    şart. Sürücü kökü, okunamayan yol, iç içe karantina ve onaysız bağlantı işi durdurur.
+    """
+    kaynak, kok = Path(os.path.abspath(yol)), Path(os.path.abspath(karantina_kok))
+    zaman = zaman or datetime.now().astimezone().isoformat(timespec="seconds")
+    ad = f"{kaynak.name}-" + re.sub(r"\D", "", zaman[:19])
+    kayit, yer = kok / f"{ad}.json", kok / ad / kaynak.name
+    _kapi(_zincir(kaynak, yer))
+    if kaynak.parent == kaynak:
+        raise YhHata(f"sürücü kökü karantinaya alınamaz: {kaynak}")
+    tek = os.path.isfile(_uzun(kaynak))
+    if not tek and not os.path.isdir(_uzun(kaynak)):
+        raise YhHata(f"kaynak yok: {kaynak}")
+    gercek, varis = kaynak.resolve(), kok.resolve()
+    if varis.is_relative_to(gercek) or gercek.is_relative_to(varis):
+        raise YhHata(f"karantina kaynakla iç içe olamaz: {kok}")
+    if os.path.lexists(_uzun(kok / ad)) or os.path.lexists(_uzun(kayit)):
+        raise YhHata(f"karantina yeri dolu: {kok / ad}")
+    a = _artik_agaci(kaynak)
+    if not baglanti_onayi:
+        _kapi(kaynak / y for y in a.baglantilar)
+    if a.okunamayan:
+        raise YhHata(f"okunamayan yol var, manifest eksik kalır: {kaynak} · {a.okunamayan[:5]}")
+    k = Artik(
+        str(kaynak), str(yer), zaman, tek, sum(d.boyut for d in a.dosyalar), a.sha256,
+        a.dosyalar, a.bos_klasorler, a.baglantilar,
+    )  # fmt: skip
+    kok.mkdir(parents=True, exist_ok=True)
+    with open(_uzun(kayit), "x", encoding="utf-8", newline="\n") as f:
+        json.dump(asdict(k), f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    try:
+        _tasi(kaynak, yer, "kaynak yerinde duruyor")
+    except YhHata:
+        os.remove(_uzun(kayit))  # taşınmadı: bu çağrının yazdığı kayıt yanıltmasın
+        raise
+    _artik_dogrula(k, yer, "karantina", frozenset(k.baglantilar))
+    return kayit
+
+
+def artik_oku(kayit: Path) -> Artik:
+    try:
+        ham: dict[str, Any] = json.loads(kayit.read_text(encoding="utf-8"))
+        if ham.get("bicim") != BICIM:
+            raise YhHata(f"karantina kaydı biçimi tanınmıyor: {kayit}")
+        ham["dosyalar"] = tuple(Dosya(**d) for d in ham["dosyalar"])
+        for alan in ("bos_klasorler", "baglantilar"):
+            ham[alan] = tuple(ham[alan])
+        return Artik(**ham)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        raise YhHata(f"karantina kaydı okunamadı: {kayit} ({e})") from None
+
+
+def artik_geri_al(kayit: Path) -> Path:
+    """Kayıttaki öğeyi doğrulayıp eski yerine döndürür. Eski yer doluysa ya da içerik değişmişse `YhHata`.
+
+    Kayıt silinmez. Karantinaya onayla taşınmış bağlantılar kayıtta yazılıdır, onlar için yeniden onay istenmez.
+    """
+    k = artik_oku(kayit)
+    yer, kaynak = Path(k.yer), Path(k.kaynak)
+    _kapi(_zincir(yer, kaynak))
+    if os.path.lexists(_uzun(kaynak)):
+        raise YhHata(f"eski yer dolu: {kaynak}")
+    _artik_dogrula(k, yer, "karantina", frozenset(k.baglantilar))
+    _tasi(yer, kaynak, "öğe karantinada duruyor")
+    _artik_dogrula(k, kaynak, "geri alınan kaynak", frozenset(k.baglantilar))
+    return kaynak

@@ -93,7 +93,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - secenek:: Bekle: şimdi yapma, madde beklesin
   - secenek:: Hayır: bu eylem yapılmasın
   - oneri:: Bekle: şimdi yapma, madde beklesin
-- [ ] **28** C kökü artıklarını karantinaya al ve sil (sınıflama sonrası) [id:: eko-dsk-28] ^eko-dsk-28
+- [ ] **28** C kökü artıklarını karantinaya al ve sil (sınıflama sonrası) [id:: eko-dsk-28] [dependsOn:: eko-dsk-32] ^eko-dsk-28
   - kabul:: C kökü artıklarını sınıflama maddesi bitmeden başlamaz. Yalnız ajanın gereksiz dediği ve kişinin onayladığı klasörler: sha256 manifestli taşıma C:\VAREZ_BACKUPS\karantina\<tarih>\ altına, geri alma komutu yazılı; 7 gün sonra ayrı onayla kesin silme. Gerekli çıkanlar yerinde kalır ya da hedef klasöre taşınır.
   - efor:: sonnet-medium
   - oncelik:: P3
@@ -102,8 +102,10 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - sade:: Gereksiz bulunan C kökü klasörleri önce karantinaya alınır, bir hafta sonra onayla silinir
   - kuyruk:: sonra
   - bulundu:: eko-dsk-21
-  - karar:: K-0827
+  - karar:: K-0855
   - onay:: kişi 2026-12-10 panelden: onay
+  - sorun:: S-0207
+  - bulunan:: 1/1
 - [x] **29** VarezSecrets güvenlik kontrolü: erişim izni ve OneDrive eşitlemesi [id:: eko-dsk-29] ^eko-dsk-29
   - kabul:: İçerik hiçbir ajan tarafından okunmaz. Kişi C:\VarezSecrets için ACL (yalnız kendi kullanıcısı) ve OneDrive/yedek eşitlemesi dışında olduğunu kontrol eder; ajan yalnız icacls çıktısı ve klasör meta verisini rapora yazar. VAREZ DECISIONS.md S7 güvenlik işiyle bağlanır.
   - efor:: sonnet-low

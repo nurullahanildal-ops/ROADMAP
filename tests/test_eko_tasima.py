@@ -397,9 +397,6 @@ class GitDurumuTestleri(_Gecici):
         self.assertFalse(tasima.git_durumu(self.kaynak / "alt").depo)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class KarantinaTestleri(_Gecici):
     def setUp(self) -> None:
@@ -482,3 +479,83 @@ class KarantinaTestleri(_Gecici):
         with mock.patch("os.rename", side_effect=OSError("başka disk")), self.assertRaisesRegex(YhHata, "taşınamadı"):
             tasima.karantinaya_al(self.m, self.hedef, self.kar)
         self.assertTrue(self.kaynak.is_dir())
+
+
+class ArtikTestleri(_Gecici):
+    def setUp(self) -> None:
+        super().setUp()
+        self.kar = self.ust / "karantina"
+        self.zaman = "2026-01-02T03:04:05+00:00"
+
+    def test_klasor_kopyasiz_gider_ve_geri_gelir(self) -> None:
+        (self.kaynak / "bos").mkdir()
+        once = tasima.agac(self.kaynak).sha256
+        with mock.patch.object(tasima, "_robocopy", side_effect=AssertionError("kopya yok")):
+            kayit = tasima.artik_karantinaya_al(self.kaynak, self.kar, zaman=self.zaman)
+        k = tasima.artik_oku(kayit)
+        self.assertEqual(kayit, self.kar / "proje-20260102030405.json")
+        self.assertEqual(Path(k.yer), self.kar / "proje-20260102030405" / "proje")
+        self.assertEqual((k.tek_dosya, k.boyut, k.agac_sha256), (False, 7, once))
+        self.assertFalse(self.kaynak.exists())
+        self.assertEqual(tasima.artik_geri_al(kayit), self.kaynak)
+        self.assertEqual(tasima.agac(self.kaynak).sha256, once)
+        self.assertTrue(kayit.exists())
+
+    def test_tek_dosya(self) -> None:
+        dosya = self.ust / "mylog.log"
+        _yaz(dosya, b"gunluk\n")
+        kayit = tasima.artik_karantinaya_al(dosya, self.kar)
+        k = tasima.artik_oku(kayit)
+        self.assertTrue(k.tek_dosya)
+        self.assertEqual(k.dosyalar[0].sha256, hashlib.sha256(b"gunluk\n").hexdigest())
+        self.assertFalse(dosya.exists())
+        tasima.artik_geri_al(kayit)
+        self.assertEqual(dosya.read_bytes(), b"gunluk\n")
+
+    def test_geri_alma_dolu_yer_ve_degisen_icerik(self) -> None:
+        kayit = tasima.artik_karantinaya_al(self.kaynak, self.kar)
+        self.kaynak.mkdir()
+        with self.assertRaisesRegex(YhHata, "eski yer dolu"):
+            tasima.artik_geri_al(kayit)
+        self.kaynak.rmdir()
+        _yaz(Path(tasima.artik_oku(kayit).yer) / "a.txt", b"degisti")
+        with self.assertRaisesRegex(YhHata, "karantina manifestle uyuşmuyor"):
+            tasima.artik_geri_al(kayit)
+        self.assertFalse(self.kaynak.exists())
+
+    def test_reddedilenler(self) -> None:
+        for yol, kar, ileti in (
+            (self.ust / "yok", self.kar, "kaynak yok"),
+            (self.kaynak, self.kaynak / "k", "iç içe"),
+            (self.kaynak, self.ust, "iç içe"),
+            (Path(self.ust.anchor), self.kar, "sürücü kökü"),
+        ):
+            with self.subTest(ileti=ileti), self.assertRaisesRegex(YhHata, ileti):
+                tasima.artik_karantinaya_al(yol, kar)
+        self.assertTrue((self.kaynak / "a.txt").exists())
+        self.assertFalse(self.kar.exists())
+
+    def test_tasima_hatasinda_kayit_kalmaz(self) -> None:
+        with mock.patch("os.rename", side_effect=OSError("başka disk")), self.assertRaisesRegex(YhHata, "taşınamadı"):
+            tasima.artik_karantinaya_al(self.kaynak, self.kar, zaman=self.zaman)
+        self.assertEqual(list(self.kar.glob("*.json")), [])
+        self.assertTrue(self.kaynak.is_dir())
+
+    def test_baglanti_onaysiz_durur(self) -> None:
+        disari = self.ust / "disari"
+        _yaz(disari / "gizli.txt", b"x")
+        bag = self.kaynak / "bag"
+        _bagla(bag, disari)
+        with self.assertRaises(tasima.BaglantiBulundu):
+            tasima.artik_karantinaya_al(self.kaynak, self.kar)
+        self.assertTrue(self.kaynak.is_dir())
+        kayit = tasima.artik_karantinaya_al(self.kaynak, self.kar, baglanti_onayi=True)
+        tasima.artik_geri_al(kayit)
+        self.addCleanup(_coz, bag)
+        self.assertEqual(Path(tasima._nereye(bag)), disari)
+        self.assertEqual([p.name for p in disari.iterdir()], ["gizli.txt"])
+
+
+
+if __name__ == "__main__":
+    unittest.main()
