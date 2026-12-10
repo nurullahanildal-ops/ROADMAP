@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (1200 / 1263 yaprak) · güncellendi 2026-12-10T16:17:06+03:00
+yol-haritasi · %95 (1201 / 1263 yaprak) · güncellendi 2026-12-10T16:17:32+03:00
 
 ▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-16|EKO-DSK-16]]** Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor · sırada
   Ekosistem › FAZ 6 C diski ve fiziksel düzen › 16
@@ -31,4 +31,4 @@ yol-haritasi · %95 (1200 / 1263 yaprak) · güncellendi 2026-12-10T16:17:06+03:
 
 - [[S-0191 Doublepc geçişi dizüstünde kayıt bekliyor]] (engel)
 
-Biten / iptal yaprak: 1228
+Biten / iptal yaprak: 1229

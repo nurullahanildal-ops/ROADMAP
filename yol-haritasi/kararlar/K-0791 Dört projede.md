@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-10
 dugum: eko-dsk-17
+uygulandi: 2026-12-10
 ---
 # K-0791 Dört projede (video editörü, Kayseri lojistik sitesi, FiveM, intercom uygulaması) klasör kısayolları var. Hepsi projenin kendi içindeki bir klasörü gösteriyor, yalnız FiveM'in ikisi oyunun önbelleğini gösteriyor. Kopyada bu kısayollar atlanıp yeni yerde aynı hedeflere yeniden kurulsun mu?
 

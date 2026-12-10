@@ -60,6 +60,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - karar:: K-0783
     - onay:: kişi 2026-12-10: Onaylıyorum (sohbet, AskUserQuestion)
     - kanit:: ölçüm: 2 depo kopyalandı (29 + 1349 dosya), ağaç sha256 kaynak/yedek/hedef eşit, git log eşit, kirli 0, araç yeni yerden çalıştı; kişi: 2026-12-10 onay; dosya: yol-haritasi/rapor/dalga-1-kucuk-depolar.md
+    - bulunan:: 1/1
   - [ ] **3c** Dalga 2 Varez Şirket → 01-VAREZ-MOTORU [id:: eko-dsk-3c] [dependsOn:: eko-dsk-3b] ^eko-dsk-3c
     - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
@@ -67,6 +68,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - bulunan:: 0/1
   - [ ] **3d** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP [id:: eko-dsk-3d] [dependsOn:: eko-dsk-3c, eko-dsk-5b] ^eko-dsk-3d
     - not:: Eksik analizi 2026-12-09: bu depo taşınırken /yh-kos sürücüsü bu klasörden çalışır; taşıma koşu durmuşken, ayrı oturumda kişiyle yapılır. Önce eko/tasima.py ile kuru deneme (manifest) raporu.
     - kisi:: onay
@@ -100,6 +102,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - soru_makine:: ana
     - karar:: K-0787
     - onay:: kişi 2026-12-10: Hepsini sil, S1-S12 (sohbet, AskUserQuestion)
+    - bulunan:: 0/1
 - [ ] **5** Harita geçişi [id:: eko-dsk-5] [dependsOn:: eko-dsk-1, eko-ckr-7] ^eko-dsk-5
   - kaynak:: [[F-0083 Eski düzenli projelerin haritası ROADMAP'e taşınır]]
   - efor:: sonnet-medium
