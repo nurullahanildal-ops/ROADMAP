@@ -185,3 +185,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
   - oncelik:: P0
   - sorun:: S-0195
   - kanit:: test 45/45 tests/test_sira.py, test_elle_oturum.py, test_ana_oturum_127.py, test_kos_surekli_128.py · ruff/mypy temiz · dosya: motor/yolharitasi/sira.py
+- [x] **31** Çözüm: yh kos teşhis (hata): madde `tur:: dis_eylem` taşımıyor. Push kancası yalnız bu türde ve onaylı maddede kişi onayını kul [id:: eko-dsk-31] ^eko-dsk-31
+  - oncelik:: P0
+  - sorun:: S-0205
+  - kanit:: test 70/70 tests/test_eko_dsk_31.py ve süzgeç / dış eylem testleri · ruff/mypy temiz · EKO-DSK-27 yeniden soruldu (tur, hedef yazıldı, eski onay silindi); push yapılmadı, kişi onaylayacak

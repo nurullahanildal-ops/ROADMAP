@@ -3,15 +3,14 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%95 bitti** (1228 / 1284) · FAZ %77 · bitiş ~1 gün
+**%95 bitti** (1229 / 1285) · FAZ %77 · bitiş ~1 gün
 
 **Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~ · FAZ 6 C diski ve fiziksel düzen %77 · FAZ 4 Ortak beyin ve beceriler %0 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 5 Bilgi indeksi ve token %0 · FAZ 6-C Eski kaynak temizliği %0 · FAZ 8 VAREZ tam entegrasyon %0 · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %0 · ~~v1.0 Açık sürüm~~
 
 ▶ **Şimdi:** [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-16|EKO-DSK-16 Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor]] · Ekosistem › FAZ 6 C diski ve fiziksel düzen › 16
 **Sıradaki:** 2. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-13|EKO-DSK-13]] · 3. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-15|EKO-DSK-15]] · 4. [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-28|EKO-DSK-28]]
-**Bekleyen sorular (1):** [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-27|EKO-DSK-27]]
 **Açık sorunlar (3):** [[S-0190 Ajan terminal çıktısı nabızla herkese açık depoya|S-0190]] · [[S-0191 Doublepc geçişi dizüstünde kayıt bekliyor|S-0191]] · [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor|S-0203]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (1070 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~2 gün · güven orta (1071 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -134,6 +133,7 @@ flowchart TD
   - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-10|10 Çözüm: Skill önerisi: «eko-dsk» iş türü tekrarlıyor]]~~
   - ▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-16|16 Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor]]** · sıra 1
   - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-25|25 Çözüm: yh kos teşhis (hata): kişinin "elle oturuma izin veriyorum" cevabını motor elle oturum diye tanımıyor, madde ağsız alt a]]~~
+  - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-31|31 Çözüm: yh kos teşhis (hata): madde `tur:: dis_eylem` taşımıyor. Push kancası yalnız bu türde ve onaylı maddede kişi onayını kul]]~~
 - -- **[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir|FAZ 6 C diski ve fiziksel düzen (2. parça)]]**
   - ~~[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-8|8 Claude kalıntıları]]~~
   - ~~[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-9|9 Yeni proje yeri]]~~
@@ -152,7 +152,7 @@ flowchart TD
   - ~~[[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-23|23 Gitea'da LFS sunucusunu aç, FiveM-Dev LFS nesnelerini it]]~~
   - ~~[[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-24|24 İnceleme kopyasını (REVIEW-EXPORT) 90-YEDEKLER altına taşı]]~~
   - ~~[[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-26|26 Masaüstü kısayolları eski proje yollarını gösteriyor (Atölye, Voice Control)]]~~
-  - ❓ [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-27|27 VAREZ yerel commit'lerini uzak depoya it (219 commit)]]
+  - ★ [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-27|27 VAREZ yerel commit'lerini uzak depoya it (219 commit)]] · sıra —
   - ★ [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-28|28 C kökü artıklarını karantinaya al ve sil (sınıflama sonrası)]] · sıra 4
   - ~~[[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-29|29 VarezSecrets güvenlik kontrolü: erişim izni ve OneDrive eşitlemesi]]~~
   - ★ [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-30|30 Eski inceleme kopyasını C kökünden kaldır (kişi onayıyla)]] · sıra 5

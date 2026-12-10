@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (1228 / 1284 yaprak) · güncellendi 2026-12-10T20:42:43+03:00
+yol-haritasi · %95 (1229 / 1285 yaprak) · güncellendi 2026-12-10T20:46:56+03:00
 
 ▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-16|EKO-DSK-16]]** Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor · sırada
   Ekosistem › FAZ 6 C diski ve fiziksel düzen › 16
@@ -15,9 +15,9 @@ yol-haritasi · %95 (1228 / 1284 yaprak) · güncellendi 2026-12-10T20:42:43+03:
 5. [[Plan yürütücü 29 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-143|MOT-KOS-143]] Panel cevabı 'elle oturuma izin veriyorum' olan madde işçiye değil ana oturuma gitsin
 6. [[Sorgu 5 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-26|MOT-SRG-26]] Sorgu kapanış engeli: düzeltme alıntılanan satırın dışındaysa madde kapanamıyor
 
-## Kişi kararı bekliyor
+## Kişi onayı bekliyor (kapı)
 
-- [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-27|EKO-DSK-27]] VAREZ motorunun son 205 kaydı yalnız bu bilgisayarda duruyor; disk bozulursa kaybolur. Bunları GitHub'daki kapalı (yalnız sana açık) VAREZ deposuna gönderelim mi? Gizli anahtar taraması temiz çıktı. Gönderme işi senin onayını istiyor; onaylıyor musun?
+- [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-27|EKO-DSK-27]] VAREZ yerel commit'lerini uzak depoya it (219 commit) · kapı: kişi (onay)
 
 ## Engelli
 
@@ -30,4 +30,4 @@ yol-haritasi · %95 (1228 / 1284 yaprak) · güncellendi 2026-12-10T20:42:43+03:
 - [[S-0191 Doublepc geçişi dizüstünde kayıt bekliyor]] (engel)
 - [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor]] (dis)
 
-Biten / iptal yaprak: 1257
+Biten / iptal yaprak: 1258
