@@ -13,13 +13,14 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - bulundu:: eko-ckr-9
   - oncelik:: P3
   - kanit:: test 8/8 tests/test_altsurec_kodlama.py tests/test_kokpit_sekmeler.py · sızıntı taklidinde test düşüyor · ruff/mypy temiz · dosya: tests/test_kokpit_sekmeler.py
-- [ ] **21** Kuyruk görünümü makine tablosunda dal yazılmamışsa genel kapsamı yok sayıyor [id:: eko-ckr-21] ^eko-ckr-21
+- [x] **21** Kuyruk görünümü makine tablosunda dal yazılmamışsa genel kapsamı yok sayıyor [id:: eko-ckr-21] ^eko-ckr-21
   - efor:: sonnet-medium
-  - dosyalar:: motor/yolharitasi/operasyon.py
+  - dosyalar:: motor/yolharitasi/operasyon.py, tests/test_kapsam_makine.py
   - sade:: dal listesi yazılmamış makine kuyrukta her işi alır gibi görünüyor
   - bulundu:: eko-ckr-9
   - karar:: K-0749
   - oncelik:: P3
+  - kanit:: test 59/59 tests/test_kapsam_makine.py tests/test_ajan_cikti.py tests/test_ajan_denetle.py tests/test_altsurec_kodlama.py tests/test_operasyon.py · ruff/mypy temiz · dosya: motor/yolharitasi/operasyon.py, tests/test_kapsam_makine.py
 - [ ] **22** Sınıflama komutu (yh eko proje sinifla) [id:: eko-ckr-22] ^eko-ckr-22
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/cli.py,tests/test_eko_katalog.py

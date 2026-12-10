@@ -482,11 +482,13 @@ def esler(ayar: Ayar, saat: Callable[[], float] = time.time) -> tuple[list[dict[
 
 
 def _makine_kapsami(ayar: Ayar) -> dict[str, list[str]]:
-    """`[kos.makine.<ad>] yalniz`: makine → alabildiği dal kodları (boş = hepsi)."""
-    t = ayar.ham.get("kos", {}).get("makine", {})
+    """`[kos.makine.<ad>] yalniz`: makine → alabildiği dal kodları (boş = hepsi).
+    Tabloda `yalniz` yazılmamışsa `[kos] yalniz` geçerlidir (sira.kapsam)."""
+    kos = ayar.ham.get("kos", {})
+    t = kos.get("makine", {})
     s: dict[str, list[str]] = {}
     for ad, v in (t.items() if isinstance(t, dict) else []):
-        y = v.get("yalniz", []) if isinstance(v, dict) else []
+        y = v.get("yalniz", kos.get("yalniz", [])) if isinstance(v, dict) else kos.get("yalniz", [])
         y = [y] if isinstance(y, str) else y
         s[str(ad)] = [str(x).strip().upper() for x in y if str(x).strip()] if isinstance(y, list) else []
     return s

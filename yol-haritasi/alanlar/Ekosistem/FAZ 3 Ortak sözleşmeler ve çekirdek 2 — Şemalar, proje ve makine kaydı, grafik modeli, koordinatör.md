@@ -75,7 +75,7 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
   - alinti:: motor/yolharitasi/haritaveri.py:918#e83f09bf
   - oncelik:: P3
   - kanit:: test 15/15 tests/test_kokpit_sekmeler.py (+cp1252, satir_sonu_lf, bekci) · ruff/mypy temiz · dosya: motor/yolharitasi/haritaveri.py, tests/test_kokpit_sekmeler.py, .yolharitasi.toml
-  - bulunan:: 1/2
+  - bulunan:: 2/2
 - [x] **10** Proje hiyerarşisi [id:: eko-ckr-10] ^eko-ckr-10
   - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
   - efor:: sonnet-medium
