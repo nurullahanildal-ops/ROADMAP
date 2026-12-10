@@ -52,6 +52,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-20
   - karar:: K-0805
+  - onay:: kişi 2026-12-10 panelden: onay
 - [ ] **24** İnceleme kopyasını (REVIEW-EXPORT) 90-YEDEKLER altına taşı [id:: eko-dsk-24] ^eko-dsk-24
   - efor:: sonnet-medium
   - dosyalar:: yol-haritasi/rapor/
@@ -95,3 +96,4 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - dosyalar:: yol-haritasi/rapor/
   - sade:: Gizli anahtar klasörünün yalnız sana açık olduğu ve buluta gitmediği kontrol edilir
   - karar:: K-0829
+  - onay:: kişi 2026-12-10 panelden: onay
