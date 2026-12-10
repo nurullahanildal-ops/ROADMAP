@@ -71,3 +71,4 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-23
   - kilometre:: [[FAZ 6 C diski ve fiziksel düzen]]
+  - oncelik:: P3
