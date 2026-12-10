@@ -61,7 +61,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - onay:: kişi 2026-12-10: Onaylıyorum (sohbet, AskUserQuestion)
     - kanit:: ölçüm: 2 depo kopyalandı (29 + 1349 dosya), ağaç sha256 kaynak/yedek/hedef eşit, git log eşit, kirli 0, araç yeni yerden çalıştı; kişi: 2026-12-10 onay; dosya: yol-haritasi/rapor/dalga-1-kucuk-depolar.md
     - bulunan:: 1/1
-  - [ ] **3c** Dalga 2 Varez Şirket → 01-VAREZ-MOTORU [id:: eko-dsk-3c] [dependsOn:: eko-dsk-3b] ^eko-dsk-3c
+  - [ ] **3c** Dalga 2 Varez Şirket → 01-VAREZ-MOTORU [id:: eko-dsk-3c] [dependsOn:: eko-dsk-3b, eko-dsk-20, eko-dsk-19] ^eko-dsk-3c
     - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - sade:: servisler (LM Studio, tray, görevler) durur, taşınır, yollar, test, başlatılır
@@ -69,7 +69,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P1
     - bulunan:: 0/1
-  - [ ] **3d** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP [id:: eko-dsk-3d] [dependsOn:: eko-dsk-3c, eko-dsk-5b] ^eko-dsk-3d
+  - [ ] **3d** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP [id:: eko-dsk-3d] [dependsOn:: eko-dsk-3c, eko-dsk-5b, eko-dsk-3e, eko-dsk-13, eko-dsk-12] ^eko-dsk-3d
     - not:: Eksik analizi 2026-12-09: bu depo taşınırken /yh-kos sürücüsü bu klasörden çalışır; taşıma koşu durmuşken, ayrı oturumda kişiyle yapılır. Önce eko/tasima.py ile kuru deneme (manifest) raporu.
     - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
@@ -87,7 +87,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
   - efor:: sonnet-medium
   - makine:: ana
   - kilometre:: [[FAZ 6-C Eski kaynak temizliği]]
-  - [ ] **4a** Onaylı temizlik listesi [id:: eko-dsk-4a] [dependsOn:: eko-dsk-7b] ^eko-dsk-4a
+  - [ ] **4a** Onaylı temizlik listesi [id:: eko-dsk-4a] [dependsOn:: eko-dsk-7b, eko-dsk-18] ^eko-dsk-4a
     - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - sade:: doğrulanmış her kaynak için tek tek kişi onayı; otomatik silme yok

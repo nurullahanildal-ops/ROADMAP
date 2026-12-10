@@ -1,0 +1,34 @@
+---
+tur: alan
+kategori: "[[Ekosistem]]"
+kod: EKO-DSK
+kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
+---
+# FAZ 6 C diski ve fiziksel düzen (3. parça)
+
+- [ ] **20** Yedeksiz depoları Gitea'ya it ve git bundle yedeği al [id:: eko-dsk-20] ^eko-dsk-20
+  - efor:: sonnet-medium
+  - oncelik:: P0
+  - kisi:: onay
+  - dosyalar:: yol-haritasi/rapor/
+  - sade:: Uzak kopyası olmayan proje geçmişleri ortak Git sunucusuna ve yedek dosyasına alınır
+  - kuyruk:: sonra
+  - bulundu:: eko-dsk-17
+  - karar:: K-0797
+- [ ] **21** Taşıma yedeği kopyalarını sil, manifestler kalsın (19 GB) [id:: eko-dsk-21] [dependsOn:: eko-dsk-20] ^eko-dsk-21
+  - efor:: sonnet-low
+  - oncelik:: P1
+  - kisi:: onay
+  - dosyalar:: yol-haritasi/rapor/
+  - sade:: Karantinayla aynı olan fazla yedek kopyalar silinir, disk açılır
+  - kuyruk:: sonra
+  - bulundu:: eko-dsk-17
+  - karar:: K-0799
+- [ ] **22** FAZ 6 kapanış denetimi: geri alma denemesi, eski yol taraması [id:: eko-dsk-22] [dependsOn:: eko-dsk-3d, eko-dsk-4a, eko-dsk-14, eko-dsk-15] ^eko-dsk-22
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - dosyalar:: yol-haritasi/rapor/
+  - sade:: Taşıma bitince her şeyin yeni yerden çalıştığı ve geri dönülebildiği sınanır
+  - kuyruk:: sonra
+  - bulundu:: eko-dsk-17
+  - karar:: K-0801

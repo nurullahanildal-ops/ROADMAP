@@ -123,3 +123,23 @@ S15 yarım: `npm cache clean` önbelleği boşalttı ama 3,0 GB'ın asıl sahibi
 Taşınan her proje şu an üç yerde: yeni yer (02-PROJELER), karantina (19 GB) ve taşıma yedeği
 `C:\VAREZ_BACKUPS\tasima\2026-12-10\` (19 GB). Karantina ve yedek birebir aynı içerik. Öneri: yedek kopyalar şimdi
 silinsin (manifestler kalsın), karantina 2026-12-17'de (EKO-DSK-18). Kişi onayı bekliyor.
+
+## 8. Kalan iş sırası (2026-12-10, kişi isteği: önce sırala, sonra plan)
+
+Sıra ilkesi: önce geri dönüşü olmayan riski kapat (yedeksiz geçmiş), sonra diski dolduran kaynağı durdur, sonra büyük
+taşıma, en son temizlik ve kapanış. Her `kisi:: onay` maddesi başlamadan sorulur.
+
+| Sıra | Madde | Ne | Neden bu sırada | Bekler |
+|---|---|---|---|---|
+| 1 | EKO-DSK-20 | Yedeksiz depolar Gitea'ya + `git bundle` | 205 + 101 + 60 commit tek diskte; disk giderse geri gelmez | kişi onayı (dışarıya yazma) |
+| 2 | EKO-DSK-21 | Taşıma yedeği kopyaları silinir (19 GB) | karantinayla aynı; uzak yedekten sonra güvenli | 1 + kişi onayı |
+| 3 | EKO-DSK-19 | VAREZ yedek döndürme + yedek yeri | günde +1,4 GB; taşınacak klasörü küçültür | — |
+| 4 | EKO-DSK-3c | Varez Şirket → `01-VAREZ-MOTORU` (yerinde taşıma, ~30 dk kesinti) | en büyük ve canlı proje; 1 ve 3 olmadan riskli | 1, 3 + kişinin seçtiği pencere |
+| 5 | EKO-DSK-16 → 5b → 15 | Doublepc: dizüstünde kaydet, haritayı ROADMAP'e geçir, uzak adres Gitea | asıl kaynak dizüstü | dizüstü |
+| 6 | EKO-DSK-13, 12 | Birleştirme: ETERNALCOM → VarezEternalcom, GTA giyim → FiveM-Dev | aynı işin iki klasörü | 1 + kişi onayı (13) |
+| 7 | EKO-DSK-3e → 14 | Ortak varlıklar; iki LLM sunucusu tek `80-SERVIS\llm` | 4'ten sonra VAREZ ayarı yeni yerde | 3b |
+| 8 | EKO-DSK-18 → 4a | Karantina silme, eski kaynak temizliği | 7 günlük bekleme 2026-12-17'de dolar | tarih + kişi onayı |
+| 9 | EKO-DSK-3d | ROADMAP → `00-YOL-HARITASI\ROADMAP` | sürücü bu depo; koşu durmuşken ayrı oturum | 3c, 5b, 3e, 12, 13 |
+| 10 | EKO-DSK-22 | Kapanış denetimi: geri alma denemesi, eski yol taraması, kökte `.git` yok | kilometre "Bitti" ölçütü | hepsi |
+
+Kişinin elle yapacağı: VS Code ve Claude'da eski yoldan açık proje pencerelerini kapatıp yeni yerden açmak.

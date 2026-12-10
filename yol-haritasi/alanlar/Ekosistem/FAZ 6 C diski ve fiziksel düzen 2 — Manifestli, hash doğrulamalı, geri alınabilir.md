@@ -53,14 +53,14 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0750
   - oncelik:: P3
   - kanit:: test 41/41 tests.test_proje_gecis tests.test_proje tests.test_cli_esleme; secili liste 1426 testte 6 hata yalniz tests/test_kur.py (git clone safe.directory ortam hatasi), 6 atlanan; ruff/mypy temiz; dosya: motor/yolharitasi/cli.py, tests/test_proje_gecis.py
-- [ ] **12** Birleştir: GTA 5 FİVEM CLOTHİNG FiveM-Dev içine (B4) [id:: eko-dsk-12] [dependsOn:: eko-dsk-3b] ^eko-dsk-12
+- [ ] **12** Birleştir: GTA 5 FİVEM CLOTHİNG FiveM-Dev içine (B4) [id:: eko-dsk-12] [dependsOn:: eko-dsk-3b, eko-dsk-20] ^eko-dsk-12
   - efor:: sonnet-medium
   - oncelik:: P2
   - dosyalar:: yol-haritasi/rapor/
   - sade:: İki FiveM klasörü tek proje klasöründe toplanır
   - bulundu:: eko-dsk-6b
   - karar:: K-0773
-- [ ] **13** Birleştir: ETERNALCOM içeriği VarezEternalcom'a (B1) [id:: eko-dsk-13] [dependsOn:: eko-dsk-3a] ^eko-dsk-13
+- [ ] **13** Birleştir: ETERNALCOM içeriği VarezEternalcom'a (B1) [id:: eko-dsk-13] [dependsOn:: eko-dsk-3a, eko-dsk-20] ^eko-dsk-13
   - efor:: sonnet-medium
   - oncelik:: P2
   - kisi:: onay
@@ -77,7 +77,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - sade:: İki yerel model sunucusu aynı klasörde durur ve tek betikle başlar
   - bulundu:: eko-dsk-6b
   - karar:: K-0779
-- [ ] **15** Doublepc origin uzak adresi Gitea'ya (B5) [id:: eko-dsk-15] ^eko-dsk-15
+- [ ] **15** Doublepc origin uzak adresi Gitea'ya (B5) [id:: eko-dsk-15] [dependsOn:: eko-dsk-16] ^eko-dsk-15
   - efor:: sonnet-low
   - oncelik:: P3
   - dosyalar:: yol-haritasi/rapor/
@@ -106,7 +106,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0793
 - [ ] **19** VAREZ günlük yedeğine döndürme kuralı ve yedek yeri [id:: eko-dsk-19] ^eko-dsk-19
   - efor:: sonnet-medium
-  - oncelik:: P1
+  - oncelik:: P0
   - dosyalar:: yol-haritasi/rapor/
   - sade:: VAREZ her gün aldığı yedeklerin eskilerini kendisi siler, disk dolmaz
   - kuyruk:: sonra
