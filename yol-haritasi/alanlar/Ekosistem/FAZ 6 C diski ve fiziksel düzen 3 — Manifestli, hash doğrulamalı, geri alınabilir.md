@@ -64,7 +64,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0849
   - oncelik:: P3
   - kanit:: dosya: yol-haritasi/rapor/eko-dsk-24-review-export.md · ölçüm: 1957 dosya, kaynak, yedek ve hedef ağaç özeti eşit; K-0849: eski yer silinmedi
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **26** Masaüstü kısayolları eski proje yollarını gösteriyor (Atölye, Voice Control) [id:: eko-dsk-26] ^eko-dsk-26
   - efor:: sonnet-medium
   - oncelik:: P2

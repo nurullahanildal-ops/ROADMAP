@@ -61,7 +61,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - bulundu:: eko-dsk-6b
   - karar:: K-0809
   - kanit:: ölçüm: 1 dosya clothing klasörüne kopyalandı (11928 bayt), kaynak/hedef sha256 eşit; öteki kurulum notu hedefte birebir aynıydı; kaynak yerinde; dosya: yol-haritasi/rapor/birlestirme-b4-fivem-giyim.md
-- [ ] **13** Birleştir: ETERNALCOM içeriği VarezEternalcom'a (B1) [id:: eko-dsk-13] [dependsOn:: eko-dsk-3a, eko-dsk-20] ^eko-dsk-13
+- [x] **13** Birleştir: ETERNALCOM içeriği VarezEternalcom'a (B1) [id:: eko-dsk-13] [dependsOn:: eko-dsk-3a, eko-dsk-20] ^eko-dsk-13
   - efor:: sonnet-medium
   - oncelik:: P2
   - kisi:: onay
@@ -78,6 +78,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - secenek:: Klasörü elle C:\VAREZ_BACKUPS\karantina\2026-12-10\ altına taşı, commit'i de elle at; ajan sonra doğrulayıp kapatsın
   - oneri:: Başındayken açtığın oturumda "ETERNALCOM'u taşı, VarezEternalcom'a commit at" yaz; ajan hash'i yeniden doğrulasın, klasörü düz yeniden adlandırmayla karantinaya taşısın, kayda satır yazsın, tek commit atsın
   - oturum:: elle
+  - kanit:: kişi: panel onayı + K-0819 · ölçüm: 35589 dosya sha256 yeniden doğrulandı (35579 eşit, 10 açıklanmış fark, 0 eksik); ETERNALCOM manifestli karantinada (C:\VAREZ_BACKUPS\karantina\2026-12-10\ETERNALCOM-20261210233926.json, taşıma sonrası doğrulama geçti); VarezEternalcom deposunda 99 dosyalık tek kayıt (push yok), ağaç temiz; Claude hafızası 2 dosya yeni proje anahtarına kopyalandı
 - [x] **14** Birleştir: iki yerel LLM sunucusu tek servis klasöründe (B2) [id:: eko-dsk-14] [dependsOn:: eko-dsk-3e] ^eko-dsk-14
   - efor:: sonnet-medium
   - oncelik:: P2

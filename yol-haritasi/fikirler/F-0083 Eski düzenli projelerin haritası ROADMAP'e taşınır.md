@@ -8,7 +8,8 @@ boyut: M
 merdiven: 1
 dogrulandi: evet
 maddeler: eko-dsk-5, eko-dsk-5a, eko-dsk-5b
-ilerleme: 1/3
+ilerleme: 3/3
+uygulandi: 2026-12-10
 ---
 # F-0083 Eski düzenli projelerin haritası ROADMAP'e taşınır
 

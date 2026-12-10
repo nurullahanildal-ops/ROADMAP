@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-10
 dugum: eko-dsk-5b
+uygulandi: 2026-12-10
 ---
 # K-0785 Doublepc'nin yol haritası bu depoya taşınacak. Ama masaüstündeki kopyada kaydedilmemiş 22 harita değişikliği var ve projenin asıl kaynağı dizüstü. Şimdi mi taşıyalım, yoksa önce dizüstünde kaydedip eşitleyelim mi?
 

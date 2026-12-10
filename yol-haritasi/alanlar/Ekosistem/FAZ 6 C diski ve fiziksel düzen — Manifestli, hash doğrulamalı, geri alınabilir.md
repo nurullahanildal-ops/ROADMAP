@@ -115,7 +115,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - karar:: K-0787
     - onay:: kişi 2026-12-10: Hepsini sil, S1-S12 (sohbet, AskUserQuestion)
     - bulunan:: 0/1
-- [ ] **5** Harita geçişi [id:: eko-dsk-5] [dependsOn:: eko-dsk-1, eko-ckr-7] ^eko-dsk-5
+- [x] **5** Harita geçişi [id:: eko-dsk-5] [dependsOn:: eko-dsk-1, eko-ckr-7] ^eko-dsk-5
   - kaynak:: [[F-0083 Eski düzenli projelerin haritası ROADMAP'e taşınır]]
   - efor:: sonnet-medium
   - [x] **5a** Geçiş planı [id:: eko-dsk-5a] ^eko-dsk-5a
@@ -125,7 +125,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - oncelik:: P3
     - kanit:: test 778/778 (bağlı testler + tests/test_proje_gecis.py 5/5 + tests/test_proje.py) · ruff ve mypy temiz · dosya: motor/yolharitasi/proje.py, tests/test_proje_gecis.py · plan kuru, gerçek taşıma yok; komuta bağlama EKO-DSK-11
     - bulunan:: 1/1
-  - [ ] **5b** Onaylı geçiş [id:: eko-dsk-5b] [dependsOn:: eko-dsk-5a, eko-dsk-16] ^eko-dsk-5b
+  - [x] **5b** Onaylı geçiş [id:: eko-dsk-5b] [dependsOn:: eko-dsk-5a, eko-dsk-16] ^eko-dsk-5b
     - kisi:: onay
     - kaynak:: [[F-0083 Eski düzenli projelerin haritası ROADMAP'e taşınır]]
     - dosyalar:: motor/yolharitasi/proje.py, tests/test_proje_gecis.py
@@ -141,6 +141,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - karar:: K-0785
     - onay:: kişi 2026-12-10: Evet, yap: Onaylı geçiş (panelden, 2026-12-10) (K-0761)
     - sorun:: S-0191
+    - kanit:: test 788/788 (eko-dsk-5b listesi, tests/test_proje_gecis.py dahil) · ruff ve mypy temiz · commit 97b17caa · kişi onaylı geçiş uygulandı (K-0761): yh proje gec Doublepc --uygula → 173 dosya, 1039090 bayt, sha256 eşit, ölçüm 116 madde önce = 116 madde sonra · dosya: projeler/Doublepc/.yolharitasi.toml · Doublepc'de hafif kimlik + .yolharitasi.toml.gecis-yedek; eski harita yerinde (silme ayrı onay)
 - [x] **6** Gerçek envanter [id:: eko-dsk-6] ^eko-dsk-6
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
