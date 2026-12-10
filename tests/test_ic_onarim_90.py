@@ -94,6 +94,32 @@ class IcOnarimTesti(KasaTesti):
         self.assertIsNone(bekleme_nedeni(h, h.madde(dorduncu.id)))
         self.assertEqual(bekleme_nedeni(h, h.madde(besinci.id)), ic_onarim.NEDEN)
 
+    def test_takili_kuyruk_basi_yer_tutmaz(self) -> None:
+        """2026-12-10: tavandaki boş yeri kişi onayı / [!] bekleyen kuyruk başı tuttu; hazır madde sıraya giremedi."""
+        self.tavan_yaz(3)  # açık iç onarım: 2 ve 4; üçüncü yer aşağıda dolar
+        adlar = ("Doldurucu kırık", "Kişi onaylı kırık", "Hazır kırık", "Sonraki kırık")
+        for ad in adlar:
+            self.cli("ekle", "BE-MOT", ad, "--bulundu", "be-mot-1", "--sade", "Yolda bulunan küçük bir kırık onarılır.")
+        bul = {m.baslik: m for m in self.harita().maddeler.values()}
+        self.assertTrue(all(ic_onarim.kuyrukta(bul[a]) for a in adlar[1:]))
+        islem.iptal(self.ayar, "be-mot-2", "test")  # bir yer açılır
+        kisi = bul["Kişi onaylı kırık"]
+        islem._alan(self.ayar, kisi.id, "kisi", "onay")
+        h = self.harita()
+        self.assertEqual(bekleme_nedeni(h, h.madde(kisi.id), otomatik=True), "kapı: kişi (onay)")
+        self.assertIsNone(bekleme_nedeni(h, h.madde(bul["Hazır kırık"].id), otomatik=True))  # boş yer ona geçer
+        self.assertEqual(bekleme_nedeni(h, h.madde(bul["Sonraki kırık"].id), otomatik=True), ic_onarim.NEDEN)
+
+    def test_takili_aktif_yer_tutmaz(self) -> None:
+        self.tavan_yaz(2)  # açık iç onarım: 2 ve 4, tavan dolu
+        self.cli("ekle", "BE-MOT", "Arka kırık", "--bulundu", "be-mot-1", "--sade", "Yolda bulunan küçük bir kırık onarılır.")
+        arka = next(m for m in self.harita().maddeler.values() if m.baslik == "Arka kırık")
+        self.assertTrue(ic_onarim.kuyrukta(arka))
+        self.assertEqual(bekleme_nedeni(self.harita(), arka, otomatik=True), ic_onarim.NEDEN)
+        islem._alan(self.ayar, "be-mot-2", "kisi", "elle")  # aktif iç onarım kişiye takıldı: yer açılır
+        h = self.harita()
+        self.assertIsNone(bekleme_nedeni(h, h.madde(arka.id), otomatik=True))
+
     def test_ontanim_tavan_bes(self) -> None:
         self.assertEqual(ic_onarim.tavan(self.ayar), ic_onarim.TAVAN)
         self.assertEqual(ic_onarim.TAVAN, 5)
