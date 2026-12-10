@@ -71,14 +71,23 @@ Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ek
     - efor:: sonnet-medium
     - oncelik:: P1
     - bulunan:: 0/1
-- [ ] **7** Sorgu düzeltmesi: FAZ 9 teslim planı (EKO-DOG-6a), Ekosistem bitince global `[kos] yalniz = ["EKO" [id:: eko-dog-7] ^eko-dog-7
+- [ ] **7** Teslimde genel yalniz satırı silinince koşunun hangi alanları alacağını sına [id:: eko-dog-7] ^eko-dog-7
   - efor:: sonnet-medium
   - bulundu:: eko-dog-6a
+  - kaynak:: K-0769
   - alinti:: yol-haritasi/alanlar/Ekosistem/FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır.md:67#8d590c76
   - oncelik:: P3
+  - bulunan:: 0/1
 - [ ] **8** Genel kullanıcı yolu denemesi: eko kapalıyken temiz kurulum [id:: eko-dog-8] ^eko-dog-8
   - kabul:: eko tablosu olmayan geçici projede yh kur ve yh hat ilk adımlar hatasız; çıktıda kişisel yol, makine adı ya da VAREZ geçmez; sonuç rapora yazılır
   - efor:: sonnet-medium
   - kaynak:: K-0649
   - sade:: Şirket ayarı olmayan temiz projede kurulum ve ilk adımlar hatasız yürür
   - oncelik:: P3
+- [ ] **9** Sorgu düzeltmesi maddesinin başlığı alıntı ya da parantez ortasında kesilmesin [id:: eko-dog-9] ^eko-dog-9
+  - efor:: sonnet-medium
+  - bulundu:: eko-dog-7
+  - kaynak:: K-0769
+  - dosyalar:: motor/yolharitasi/sorgu_uygula.py
+  - kabul:: "Sorgu düzeltmesi:" başlığı 80 karakterde kesilirken açık ters tırnak, köşeli ya da normal parantez bırakmaz; kelime sınırında keser; test K-0769 örneğiyle
+  - alinti:: yol-haritasi/alanlar/Ekosistem/FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır.md:74#618745c9

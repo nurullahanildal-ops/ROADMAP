@@ -28,3 +28,7 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - bulundu:: eko-ckr-10b
   - karar:: K-0760
   - oncelik:: P3
+- [ ] **23** Sorgu düzeltmesi: Motorun YÜKSEK bulgusu ('K-0100 ile K-0649 aynı konuda farklı cevap') yanlış ala [id:: eko-ckr-23] ^eko-ckr-23
+  - kaynak:: K-0763
+  - efor:: sonnet-medium
+  - alinti:: motor/yolharitasi/sorgu_tara.py:48#711f17d9
