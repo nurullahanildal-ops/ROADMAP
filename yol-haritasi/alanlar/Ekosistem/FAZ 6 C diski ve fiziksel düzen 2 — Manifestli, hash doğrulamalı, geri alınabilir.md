@@ -88,13 +88,14 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0779
   - onay:: kişi 2026-12-10 panelden: onay
   - kanit:: dosya: yol-haritasi/rapor/birlestirme-b2-llm.md · ölçüm: Gemma kopyasında sha256 eşit 2/2 dosya; eski klasör adı değişikken 1234 sohbet cevabı + 768 boyut embed, 8091 Qwen4 listelendi
-- [ ] **15** Doublepc origin uzak adresi Gitea'ya (B5) [id:: eko-dsk-15] [dependsOn:: eko-dsk-16] ^eko-dsk-15
+- [x] **15** Doublepc origin uzak adresi Gitea'ya (B5) [id:: eko-dsk-15] [dependsOn:: eko-dsk-16] ^eko-dsk-15
   - efor:: sonnet-low
   - oncelik:: P3
   - dosyalar:: yol-haritasi/rapor/
   - sade:: Doublepc deposu dizüstünün klasörü yerine ortak Git sunucusunu gösterir
   - bulundu:: eko-dsk-6b
   - karar:: K-0781
+  - kanit:: ölçüm: masaüstü Doublepc'de 2 uzak: origin = git@gitea:varez/doublepc.git (eski adı gitea), laptop = dizüstü eşitlemesi; dal üst akışı origin/faz1-kablo-deskflow, fetch geçti, HEAD origin ucuyla aynı; dizüstü klasörünü gösteren origin 0
 - [x] **17** Dalga 2: kısayollu ve kirli depolar (3b-2) [id:: eko-dsk-17] ^eko-dsk-17
   - efor:: sonnet-medium
   - oncelik:: P1
