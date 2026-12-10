@@ -1,7 +1,7 @@
 # C kökü artıkları: sınıflama ve onay listesi (EKO-DSK-28)
 
-Tarih: 2026-12-10. Durum: **yarım**. Yalnız okundu; hiçbir şey taşınmadı, silinmedi. Taşıma kişinin klasör listesini
-onaylamasını bekliyor (maddedeki `onay` satırı klasör adı içermiyor).
+Tarih: 2026-12-10. Durum: **A listesi karantinada (10/11)**, kesin silme bekliyor. `C:\mylog.log` yerinde kaldı (yönetici izni ister).
+B ve C listelerine dokunulmadı.
 
 Ölçüm: dosya dosya boyut ve son değişiklik tarihi. Kullanım denetimi: Windows hizmetleri, zamanlanmış görevler ve çalışan
 süreçlerin komut satırlarında `C:\<ad>\` araması: **hiçbiri çıkmadı** (yalnız o anki durum). Ayrıca `C:\VAREZ-SIRKET\`
@@ -65,3 +65,47 @@ gerçek dosya taşımasını yasaklıyor: bu yüzden taşıma yapılmadı. Kişi
 artıkları için kopya yok, `C:\mylog.log` de tek dosya. Bu yüzden onaydan sonra da doğrudan çağrılamaz. Gereken:
 kopyasız karantina (manifest çıkar, aynı diskte yeniden adlandır, karantinada yeniden doğrula, tek dosyayı da al).
 Bu kod işi ayrı madde olmalı; bu madde ona ve kişi onayına bağlı.
+
+## Karantina yapıldı (2026-12-10 20:55)
+
+Onay: kişi 2026-12-10 panelden maddeyi onayladı; kapsam K-0855 cevabı "Yalnız A listesi". Araç:
+`tasima.artik_karantinaya_al` (EKO-DSK-32): kopyasız, aynı diskte yeniden adlandırma; taşımadan önce sha256 kaydı
+yazılır, taşımadan sonra karantinadaki her dosya yeniden doğrulanır. Taşıma öncesi her öğenin son değişiklik tarihi
+ölçümle aynıydı.
+
+Yer: `C:\VAREZ_BACKUPS\karantina\2026-12-10\<ad>-<zaman>\<ad>`, kayıt yanında `<ad>-<zaman>.json`.
+
+| Öğe | Kayıt | Dosya | Bayt |
+|---|---|---|---|
+| `C:\AHCache` | `AHCache-20261210205517.json` | 0 | 0 |
+| `C:\LocalAI` | `LocalAI-20261210205517.json` | 0 | 0 |
+| `C:\stk` | `stk-20261210205517.json` | 0 | 0 |
+| `C:\yhw` | `yhw-20261210205517.json` | 3 | 255 572 |
+| `C:\.live` | `.live-20261210205527.json` | 84 | 23 594 457 |
+| `C:\out` | `out-20261210205527.json` | 7 | 3 737 860 |
+| `C:\projects` | `projects-20261210205528.json` | 4 | 2 107 684 |
+| `C:\reference` | `reference-20261210205528.json` | 4 | 2 055 191 |
+| `C:\references` | `references-20261210205528.json` | 4 | 1 680 706 |
+| `C:\renders` | `renders-20261210205528.json` | 6 | 5 543 466 |
+
+Toplam 112 dosya, 38 974 936 bayt. Kaynak yolların hiçbiri artık yok (denetlendi).
+
+**Taşınamayan:** `C:\mylog.log` (194 bayt). `WinError 5`: dosyada "Yüksek zorunlu düzey" etiketi var, normal kullanıcı
+yazamaz. Yerinde kaldı; araç yarım kaydı ve boş klasörü geri aldı. Taşımak için yönetici PowerShell gerekir; değeri
+194 bayt, ayrı iş açılmadı.
+
+### Geri alma
+
+Tek öğe (örnek `out`; kayıt adını tablodan değiştir):
+
+```
+cd C:\Projeler\yol-haritasi
+$env:PYTHONPATH="motor"; py -3.12 -c "from pathlib import Path; from yolharitasi.eko.tasima import artik_geri_al; print(artik_geri_al(Path(r'C:\VAREZ_BACKUPS\karantina\2026-12-10\out-20261210205527.json')))"
+```
+
+`artik_geri_al` önce karantinadaki dosyaları kayda göre doğrular, sonra eski yerine taşır; eski yer doluysa durur.
+
+### Kesin silme
+
+En erken 2026-12-17, ayrı kişi onayıyla: yalnız yukarıdaki 10 `<ad>-<zaman>` klasörü ve kayıtları. Aynı dizindeki öteki
+karantinalar (`FiveM-Dev-…`, `Quest3-Workspace-…` vb.) bu maddenin değil.

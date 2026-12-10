@@ -33,7 +33,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - secenek:: Karantina bitene kadar kalsın
   - oneri:: Sil, hedeflere dokunma
   - soru_makine:: ana
-  - bulunan:: 0/1
+  - bulunan:: 1/1
   - kanit:: dosya: yol-haritasi/rapor/c-diski-duzen-plani.md (§9) · ölçüm: 12 yedek klasörü silindi, sha256 farkı 0, boş alan 99 GB'dan 113 GB'a
 - [ ] **22** FAZ 6 kapanış denetimi: geri alma denemesi, eski yol taraması [id:: eko-dsk-22] [dependsOn:: eko-dsk-3d, eko-dsk-4a, eko-dsk-14, eko-dsk-15] ^eko-dsk-22
   - efor:: sonnet-medium
@@ -93,7 +93,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - secenek:: Bekle: şimdi yapma, madde beklesin
   - secenek:: Hayır: bu eylem yapılmasın
   - oneri:: Bekle: şimdi yapma, madde beklesin
-- [ ] **28** C kökü artıklarını karantinaya al ve sil (sınıflama sonrası) [id:: eko-dsk-28] [dependsOn:: eko-dsk-32] ^eko-dsk-28
+- [x] **28** C kökü artıklarını karantinaya al ve sil (sınıflama sonrası) [id:: eko-dsk-28] [dependsOn:: eko-dsk-32] ^eko-dsk-28
   - kabul:: C kökü artıklarını sınıflama maddesi bitmeden başlamaz. Yalnız ajanın gereksiz dediği ve kişinin onayladığı klasörler: sha256 manifestli taşıma C:\VAREZ_BACKUPS\karantina\<tarih>\ altına, geri alma komutu yazılı; 7 gün sonra ayrı onayla kesin silme. Gerekli çıkanlar yerinde kalır ya da hedef klasöre taşınır.
   - efor:: sonnet-medium
   - oncelik:: P3
@@ -105,7 +105,8 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0855
   - onay:: kişi 2026-12-10 panelden: onay
   - sorun:: S-0207
-  - bulunan:: 1/1
+  - bulunan:: 1/2
+  - kanit:: dosya: yol-haritasi/rapor/eko-dsk-28-c-koku-artiklari.md · ölçüm: 10 öğe karantinada, 112 dosya, 38974936 bayt, C:\VAREZ_BACKUPS\karantina\2026-12-10, sha256 kaydı ve geri alma komutu raporda · test 45/45 tests/test_eko_tasima.py · C:\mylog.log yönetici izni ister, yerinde · kesin silme EKO-DSK-33, kişi onaylayacak
 - [x] **29** VarezSecrets güvenlik kontrolü: erişim izni ve OneDrive eşitlemesi [id:: eko-dsk-29] ^eko-dsk-29
   - kabul:: İçerik hiçbir ajan tarafından okunmaz. Kişi C:\VarezSecrets için ACL (yalnız kendi kullanıcısı) ve OneDrive/yedek eşitlemesi dışında olduğunu kontrol eder; ajan yalnız icacls çıktısı ve klasör meta verisini rapora yazar. VAREZ DECISIONS.md S7 güvenlik işiyle bağlanır.
   - efor:: sonnet-low
