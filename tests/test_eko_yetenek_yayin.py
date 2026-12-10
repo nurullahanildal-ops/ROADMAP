@@ -1,0 +1,174 @@
+"""EKO-BYN-6a: yetenek yayın kapısı."""
+
+from __future__ import annotations
+
+import tempfile
+import tomllib
+import unittest
+from pathlib import Path
+
+from yolharitasi.bilgi import Karar
+from yolharitasi.eko import katalog, yetenek
+from yolharitasi.hata import YhHata
+
+ADAY = {
+    "id": '"plan.ozet"',
+    "proje": '"motor"',
+    "tur": '"skill"',
+    "surum": '"1.0.0"',
+    "sha256": f'"{"a" * 64}"',
+    "lisans": '"MIT"',
+    "durum": '"deneysel"',
+    "izin": '{ oku = ["docs"], yaz = [], ag = false, dis_eylem = false }',
+    "dogrulama": '{ durum = "gecti", kanit = "test 3/3", sha = "abc1234", tarih = 2026-12-11 }',
+    "bagimlilik": '[{ id = "temel", surum = ">=1.0.0" }]',
+}
+
+
+def _git(*argv: str) -> tuple[int, str, str]:
+    return (0 if argv[-1] == "abc1234^{commit}" else 128), "", ""
+
+
+def _karar(kaynak: str = "kisi", soru: str = "'plan.ozet' yeteneği", cevap: str = yetenek.ONAY_CEVABI) -> Karar:
+    return Karar("K-0001", Path("K-0001.md"), soru, cevap, "madde", "", "", kaynak, "2026-12-11")
+
+
+class Yayin(unittest.TestCase):
+    def setUp(self) -> None:
+        gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(gecici.cleanup)
+        self.dizin = Path(gecici.name)
+        (self.dizin / yetenek.YAYIN_DIZINI).mkdir()
+
+    def _aday(self, **degisen: str | None) -> None:
+        alanlar = {**ADAY, **degisen}
+        metin = "".join(f"{a} = {d}\n" for a, d in alanlar.items() if d is not None)
+        (self.dizin / yetenek.YAYIN_DIZINI / "plan.ozet.toml").write_text(metin, encoding="utf-8")
+
+    def _yayimla(self, surum: str = "1.0.0", karar: Karar | None = None) -> Path:
+        return yetenek.yayimla(self.dizin, "plan.ozet", surum, _git, [karar or _karar()], "K-0001")
+
+    def _yayimlanan(self) -> list[str]:
+        return sorted(y.name for y in (self.dizin / "yayin" / "yayimlanan").glob("*"))
+
+    def test_kosullar_tamsa_hazir_yazilir(self) -> None:
+        self._aday()
+
+        hedef = self._yayimla()
+
+        kayit = tomllib.loads(hedef.read_bytes().decode("utf-8"))
+        self.assertEqual(kayit["durum"], "hazir")
+        self.assertEqual(yetenek.yetenek_dogrula(kayit), [])
+        self.assertEqual(kayit["bagimlilik"], [{"id": "temel", "surum": ">=1.0.0"}])
+        self.assertEqual(katalog.yukle(self.dizin).hatalar, ())
+
+    def test_eksik_kosul_reddedilir(self) -> None:
+        kanitsiz = '{ durum = "yok" }'
+        kaldi = ADAY["dogrulama"].replace("gecti", "kaldi")
+        commitsiz = ADAY["dogrulama"].replace("abc1234", "def5678")
+        for alan, deger in (
+            ("lisans", None),
+            ("sha256", None),
+            ("izin", None),
+            ("dogrulama", None),
+            ("dogrulama", kanitsiz),
+            ("dogrulama", kaldi),
+            ("dogrulama", commitsiz),
+            ("durum", '"devre-disi"'),
+            ("id", '"baska"'),
+        ):
+            with self.subTest(alan=alan, deger=deger):
+                self._aday(**{alan: deger})
+                with self.assertRaisesRegex(YhHata, "yayımlanmadı"):
+                    self._yayimla()
+                self.assertEqual(self._yayimlanan(), [])
+
+    def test_ilk_yayin_yalniz_kisinin_onayiyla(self) -> None:
+        self._aday()
+        for karar in (
+            _karar(kaynak="vekil"),
+            _karar(kaynak="operator"),
+            _karar(soru="'baska' yeteneği"),
+            _karar(cevap="Hayır, bekle"),
+        ):
+            with self.subTest(karar=karar), self.assertRaisesRegex(YhHata, "kişi onayı"):
+                self._yayimla(karar=karar)
+        with self.assertRaisesRegex(YhHata, "kişi onayı"):
+            yetenek.yayimla(self.dizin, "plan.ozet", "1.0.0", _git)
+        self.assertEqual(self._yayimlanan(), [])
+
+    def test_sonraki_surum_onaysiz_ayni_surum_degismez(self) -> None:
+        self._aday()
+        self._yayimla()
+        with self.assertRaisesRegex(YhHata, "zaten yayımlanmış"):
+            self._yayimla()
+        self._aday(surum='"1.1.0"')
+
+        yetenek.yayimla(self.dizin, "plan.ozet", "1.1.0", _git)
+
+        self.assertEqual(self._yayimlanan(), ["plan.ozet@1.0.0.toml", "plan.ozet@1.1.0.toml"])
+
+    def test_surum_ve_kimlik_denetlenir(self) -> None:
+        self._aday()
+        with self.assertRaisesRegex(YhHata, "uyuşmuyor"):
+            self._yayimla("2.0.0")
+        with self.assertRaisesRegex(YhHata, "semver"):
+            self._yayimla("1.0")
+        with self.assertRaisesRegex(YhHata, "kimliği"):
+            yetenek.yayimla(self.dizin, "../kacak", "1.0.0", _git)
+
+class Secim(unittest.TestCase):
+    """EKO-BYN-6b: yalnız hazır ve sürümü uyan yetenek seçilir."""
+
+    def setUp(self) -> None:
+        gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(gecici.cleanup)
+        self.dizin = Path(gecici.name)
+        (self.dizin / "yayin" / "yayimlanan").mkdir(parents=True)
+
+    def _kayit(self, surum: str, durum: str = "hazir", ad: str = "", klasor: str = "yayin/yayimlanan") -> None:
+        alanlar = {**ADAY, "surum": f'"{surum}"', "durum": f'"{durum}"'}
+        metin = "".join(f"{a} = {d}\n" for a, d in alanlar.items())
+        (self.dizin / klasor / (ad or f"plan.ozet@{surum}.toml")).write_text(metin, encoding="utf-8")
+
+    def _secilen(self, aralik: str = "") -> str | None:
+        kayit = yetenek.sec(self.dizin, "plan.ozet", aralik)
+        return kayit and kayit["surum"]
+
+    def test_aralikta_en_yuksek_surum(self) -> None:
+        for surum in ("0.2.0", "0.2.5", "0.3.0", "1.2.0", "1.10.0", "2.0.0-rc.1"):
+            self._kayit(surum)
+        for aralik, beklenen in (
+            ("", "1.10.0"),
+            (">=1.0.0,<2.0.0", "1.10.0"),
+            ("<1.10.0", "1.2.0"),
+            ("^0.2.0", "0.2.5"),
+            ("~1.2.0", "1.2.0"),
+            ("^1.2.0", "1.10.0"),
+            ("0.3.0", "0.3.0"),
+            (">=2.0.0-rc.1", "2.0.0-rc.1"),
+            (">=2.0.0", None),
+        ):
+            with self.subTest(aralik=aralik):
+                self.assertEqual(self._secilen(aralik), beklenen)
+
+    def test_hazir_olmayan_secilmez(self) -> None:
+        self._kayit("1.0.0")
+        for surum, durum in (("1.1.0", "taslak"), ("1.2.0", "deneysel"), ("1.3.0", "devre-disi")):
+            self._kayit(surum, durum)
+        self._kayit("1.4.0", ad="plan.ozet@9.9.9.toml")  # dosya adı tutmuyor
+        self._kayit("1.5.0", ad="plan.ozet.toml", klasor="yayin")  # aday
+        (self.dizin / "yayin" / "yayimlanan" / "plan.ozet@1.6.0.toml").write_text("bozuk =", encoding="utf-8")
+
+        self.assertEqual(self._secilen(), "1.0.0")
+        self.assertIsNone(self._secilen(">1.0.0"))
+
+    def test_bozuk_istek_reddedilir(self) -> None:
+        with self.assertRaisesRegex(YhHata, "sürüm aralığı"):
+            self._secilen("en yeni")
+        with self.assertRaisesRegex(YhHata, "kimliği"):
+            yetenek.sec(self.dizin, "../kacak")
+
+
+if __name__ == "__main__":
+    unittest.main()
