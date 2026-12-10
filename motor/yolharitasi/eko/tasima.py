@@ -551,6 +551,13 @@ def _tasi(eski: Path, yeni: Path) -> None:
     yeni.parent.mkdir(parents=True, exist_ok=True)
     try:
         os.rename(_uzun(eski), _uzun(yeni))
+    except PermissionError as e:
+        # Ders (WinError 5): Gezgin alt klasörde izleme tanıtıcısı tutar; Restart Manager bunu göstermez.
+        raise YhHata(
+            f"taşınamadı, klasör kullanımda: {eski} → {yeni} ({e}). Bir süreç (çoğu kez Gezgin) içindeki bir klasörü "
+            "izliyor olabilir; dosya kilidi görünmez. O klasörü gösteren pencereleri kapatıp yeniden deneyin; olmazsa "
+            "taşımadan bırakın: doğrulanmış kopya hazır, eski klasör yerinde kalabilir. Gezgini yeniden başlatmak izin ister."
+        ) from None
     except OSError as e:
         raise YhHata(f"taşınamadı (karantina aynı diskte olmalı): {eski} → {yeni} ({e})") from None
 

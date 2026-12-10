@@ -460,6 +460,14 @@ class KarantinaTestleri(_Gecici):
             tasima.karantinadan_geri_al(self.m, k)
         self.assertFalse(self.kaynak.exists())
 
+    def test_klasor_izleme_tanitici_ipucu(self) -> None:
+        # Ders: WinError 5, Gezgin izleme tanıtıcısı; "aynı disk" yanıltmasın.
+        hata = PermissionError(13, "Erişim engellendi")
+        with mock.patch("os.rename", side_effect=hata), self.assertRaisesRegex(YhHata, "Gezgin") as h:
+            tasima.karantinaya_al(self.m, self.hedef, self.kar)
+        self.assertNotIn("aynı diskte", str(h.exception))
+        self.assertTrue(self.kaynak.is_dir())
+
     def test_tasima_hatasi_yhhata(self) -> None:
         with mock.patch("os.rename", side_effect=OSError("başka disk")), self.assertRaisesRegex(YhHata, "taşınamadı"):
             tasima.karantinaya_al(self.m, self.hedef, self.kar)
