@@ -118,7 +118,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0847
   - onay:: kişi 2026-12-10 panelden: onay
   - kanit:: dosya: yol-haritasi/rapor/eko-dsk-29-varezsecrets.md · icacls: yalnız USER+SYSTEM+Administrators, devralma kapalı, OneDrive dışında · içerik okunmadı · yedek programı sorusu kişiye değil vekile soruldu (K-0847 OTONOM), kişi doğrulamadı
-- [ ] **30** Eski inceleme kopyasını C kökünden kaldır (kişi onayıyla) [id:: eko-dsk-30] ^eko-dsk-30
+- [x] **30** Eski inceleme kopyasını C kökünden kaldır (kişi onayıyla) [id:: eko-dsk-30] ^eko-dsk-30
   - efor:: sonnet-medium
   - dosyalar:: yol-haritasi/rapor/eko-dsk-24-review-export.md
   - sade:: Kopya doğrulandı; eski klasör ancak kişi onaylarsa kaldırılır
@@ -133,3 +133,4 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - secenek:: Şimdilik dursun, madde ertelensin
   - oneri:: Komutu ben koşarım, sonra madde kapansın
   - oturum:: elle
+  - kanit:: kişi: K-0861 komutu kendisi koştu · ölçüm: C:\VAREZ-SIRKET-REVIEW-EXPORT klasörü 0 (yok), doğrulanmış kopya rapor eko-dsk-24-review-export.md'de
