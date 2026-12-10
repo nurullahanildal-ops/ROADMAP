@@ -65,10 +65,43 @@ def dolu(h: Harita) -> bool:
     return aktif + len(bekleyen) >= tavan(h.ayar)
 
 
+def takili(h: Harita, m: Madde) -> bool:
+    """Madde kendi nedeniyle ilerleyemiyor: kutu `[!]` / `[?]` / `[-]`, üstü takılı, bitmemiş bağımlılık ya da kişi
+    kapısı. Böyle madde koşucunun emeğini tutmaz; tavanda yer de tutmaz."""
+    from .sira import kapi
+
+    if m.kutu not in " /" or any(a.kutu in "?!-" for a in h.atalar(m)):
+        return True
+    for x in [m, *h.atalar(m)]:
+        for d in x.bagimli:
+            dm = h.maddeler.get(d)
+            if dm is None or h.etkin(dm) not in BITMIS:
+                return True
+    return kapi(h, m, otomatik=True) is not None
+
+
+def _serbest(h: Harita) -> list[str]:
+    """Kuyruktan sıraya girebilecekler: takılı olmayan kuyruk maddeleri, harita sırasıyla, ilerleyebilen aktif iç
+    onarımdan arta kalan boş yer kadar. 2026-12-10: boş 3 yeri `[!]`, bağımlılık ve kişi onayı bekleyen üç kuyruk başı
+    tuttu; arkadaki 4 hazır madde sıraya giremedi, iki makinenin koşusu "hazır madde yok" diye durdu."""
+    onbellek: list[str] | None = getattr(h, "_ic_onarim_serbest", None)
+    if onbellek is not None:
+        return onbellek
+    calisan = sum(
+        1 for m in h.maddeler.values() if mi(m) and _acik(h, m) and not (kuyrukta(m) and m.kutu != "/") and not takili(h, m)
+    )
+    _, bekleyen = durum(h)
+    ilerler = [i for i in bekleyen if not takili(h, h.maddeler[i])]
+    sonuc = ilerler[: max(0, tavan(h.ayar) - calisan)]
+    h._ic_onarim_serbest = sonuc  # type: ignore[attr-defined]
+    return sonuc
+
+
 def bekler(h: Harita, m: Madde) -> bool:
-    """Kuyruktaki madde henüz sıraya giremez: önündeki boş yer (tavan - aktif) kadar kuyruk başı serbest kalır."""
+    """Kuyruktaki madde henüz sıraya giremez: ilerleyebilen aktif iç onarımdan arta kalan boş yer kadar, takılı olmayan
+    kuyruk başı serbest kalır. Takılı madde burada beklemez: kendi nedeni (kapı, bağımlılık, durum) görünür."""
     if not kuyrukta(m) or m.kutu == "/" or not mi(m):
         return False
-    aktif, bekleyen = durum(h)
-    bos = max(0, tavan(h.ayar) - aktif)
-    return m.id not in bekleyen[:bos]
+    if takili(h, m):
+        return False
+    return m.id not in _serbest(h)
