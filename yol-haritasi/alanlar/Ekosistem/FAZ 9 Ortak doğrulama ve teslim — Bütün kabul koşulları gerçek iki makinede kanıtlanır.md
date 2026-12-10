@@ -35,6 +35,7 @@ Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ek
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - onay:: kişi 2026-12-10 önceden: onay (panelden, 2026-12-10) (K-0845)
 - [ ] **4** Bilgi ve token [id:: eko-dog-4] [dependsOn:: eko-dog-1] ^eko-dog-4
   - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
   - efor:: sonnet-medium
