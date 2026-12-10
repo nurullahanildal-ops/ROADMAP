@@ -31,15 +31,16 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - sade:: Ekran çıktısındaki şifre ve anahtarlar gizlenir, her ajanın son satırları hazırlanır
   - karar:: K-0720
   - kanit:: test 7/7 tests/test_ajan_cikti.py (MaskeTesti+CiktiTesti); 12 dosyalık takım 124 test, tek hata önceden var (test_kos_surucu.py:24 text=True kodlama, benim dosyam değil); ruff temiz; mypy 181 dosya temiz; dosya: motor/yolharitasi/gizlilik.py, motor/yolharitasi/operasyon.py
-- [ ] **17b** Ajan araç sonucunun metnini son N satır halkası olarak kayda yaz [id:: eko-kpt-17b] [dependsOn:: eko-kpt-17a] ^eko-kpt-17b
+- [x] **17b** Ajan araç sonucunun metnini son N satır halkası olarak kayda yaz [id:: eko-kpt-17b] [dependsOn:: eko-kpt-17a] ^eko-kpt-17b
   - ust:: eko-kpt-17
   - kabul:: Akış okuyucusu araç sonucu gelince sonucun metnini (tool_result içeriği) alır; tek sürücüde ve yuvada ajan kaydına son N satır halkası olarak, yazarken maskeli düşer; ajan özeti bu alanı okur (tek sürücü kaydı dahil); sonuç metni yoksa alan boş kalır, uydurulmaz; tests/test_ajan_cikti.py içinde akıştan halkaya testi geçer
   - boyut:: M
   - efor:: sonnet-medium
-  - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/yuva.py
+  - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/yuva.py, tests/test_ajan_cikti.py
   - sade:: Ajan bir iş bitirince ekrana düşen sonucun son satırları kayda yazılır
   - karar:: K-0730
   - oncelik:: P3
+  - kanit:: test 2298/2298 geçti, 13 atlandı (etkilenen testler); tests/test_ajan_cikti.py 11/11 (akıştan halkaya, tek sürücü ve yuva, ajan özeti); ruff temiz; mypy 182 dosya temiz; motor kodu EKO-KPT-21 ile zaten yerinde (kos.py, yuva.py), bu işte yalnız tek sürücü kaydı -> ajan özeti testi eklendi; yalnız terminal araçlarının sonucu kayda girer (okunan dosya içeriği girmez); dosya: tests/test_ajan_cikti.py
 - [ ] **17c** Canlı koşu panelinde ajanın son terminal çıktısı kutusu [id:: eko-kpt-17c] [dependsOn:: eko-kpt-17a] ^eko-kpt-17c
   - ust:: eko-kpt-17
   - kabul:: Her ajanın açılır ayrıntısında son terminal çıktısı kaçışlı ve kaydırılabilir kutuda görünür; iki makinenin ajanlarında da (eş nabızla gelen) çıkar; çıktı yoksa 'kayıt yok' yazar, uydurulmaz; tests/test_ajan_cikti.py PanelTesti geçer (taslak çalışma ağacında var: doğrula)

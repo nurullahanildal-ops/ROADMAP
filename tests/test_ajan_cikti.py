@@ -97,6 +97,13 @@ class AkisTesti(unittest.TestCase):
         self.assertEqual(len(cikti), operasyon.CIKTI_SATIR)
         self.assertEqual(cikti[-2:], ["satır 29", f"TOKEN={GIZLI}"])
 
+    def test_tek_surucu_kaydi_ajan_ozetine_duser(self) -> None:
+        kos._canli_kaydet(self.ayar, {"madde": {"id": "x-1", "kod": "X-1"}}, 1.0)
+        self._kos(_akis("Bash", "bir\npassword=hunter2x"))
+        v = kos.canli_oku(self.ayar)
+        a = operasyon._ajan(v["madde"], cast("dict[str, Any]", v["surucu"]), 100.0, lambda p: True, set())
+        self.assertEqual(a["cikti"], ["bir", f"password={GIZLI}"])
+
     def test_yuva_akistan_halkaya(self) -> None:
         kos._canli_kaydet(self.ayar, {"yuvalar": {"2": {"yuva": 2, "kod": "X-1"}}}, 1.0)
         govde = [{"type": "text", "text": "bir"}]

@@ -3,8 +3,8 @@ tur: kilometre
 sira: 5
 kapi: serbest
 dogrulama: py -3.12 -m unittest discover -s tests -t . -p "test_eklenti*.py"
-ilerleme: 26/28
-durum: bitti
+ilerleme: 27/28
+durum: dogrulama
 ---
 # FAZ 7 Profesyonel kokpit
 
