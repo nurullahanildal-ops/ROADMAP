@@ -191,7 +191,7 @@ _OLAY: dict[str, tuple[str, str]] = {
     "sorun": ("hata", "sorun kaydedildi"), "ekip_uzak_istek": ("kontrol", "uzaktan başlatma isteği"),
     "ekip_kontrol": ("kontrol", "uzaktan kontrol uygulandı"), "op_kontrol": ("kontrol", "panelden kontrol"),
     "ekip_es_degisti": ("makine", "eş makine"), "kos_teshis": ("hata", "takılma teşhis edildi"),
-    "op_denetle": ("kontrol", "Kontrol et"),
+    "op_denetle": ("kontrol", "Kontrol et"), "dal_acildi": ("git", "yeni dal açıldı"),
 }
 
 
@@ -223,10 +223,16 @@ def olay_satiri(o: dict[str, Any], makine: str) -> dict[str, Any] | None:
             karar, f"kontrol edildi: {karar}")
         tur = "hata" if karar in ("takildi", "durmus") else "kontrol"
         ek = _kisa(o.get("neden"), 140)
+    elif ad == "dal_acildi":
+        ek = _kisa(o.get("dal"), 80)
     elif ad == "kos_deneme" and o.get("sonuc") not in (None, "kapanmadi"):
         return None
     kod = str(o.get("madde") or o.get("id") or "")  # kimlik küçük harf; model haritadan gerçek koda çevirir
-    return {"zaman": str(o.get("zaman") or ""), "tur": tur, "metin": metin, "ek": ek, "kod": kod, "makine": makine}
+    if ad == "dal_acildi":  # madde dalı (`yh/is/<KOD>`, `yh/<makine>/<kod>`) olayı maddesine bağlanır
+        d = re.fullmatch(r"yh/(?!elle/)[^/]+/([A-Za-z]+(?:-[A-Za-z]+)*-\d+[a-z]?)", str(o.get("dal") or ""))
+        kod = d[1] if d else ""
+    zaman = str(o.get("acildi") or o.get("zaman") or "")
+    return {"zaman": zaman, "tur": tur, "metin": metin, "ek": ek, "kod": kod, "makine": makine}
 
 
 def _olaylar(ayar: Ayar) -> list[dict[str, Any]]:

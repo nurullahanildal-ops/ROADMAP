@@ -73,10 +73,11 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - karar:: K-0683
   - oncelik:: P3
   - kanit:: kos.py sha_basla/sha_bitir/sha_oku, yuva.py, operasyon.py sha_bas/sha_son, kokpit.js opAralik; tests/test_kos_sha_aralik.py + kokpit_operasyon + ajan_cikti + yuva/operasyon testleri 96 test OK; ruff + mypy temiz; listede onceden var 1 hata: test_altsurec_kodlama (test_kos_surucu.py:24)
-- [ ] **19** Yeni Git dalı açılma olaylarının kaydı ve panelde gösterimi [id:: eko-kpt-19] ^eko-kpt-19
+- [x] **19** Yeni Git dalı açılma olaylarının kaydı ve panelde gösterimi [id:: eko-kpt-19] ^eko-kpt-19
   - kabul:: Dal olayı motorun gerçek git dal açma işleminden (ya da ref değişiminden) yazılır, varsayımla üretilmez; panel olay akışında iki makine için görünür; testli
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/operasyon.py, motor/yolharitasi/kos.py, harita/kokpit.js
   - sade:: Yeni bir iş dalı açıldığında olay olarak kaydedilir ve panelde görünür
   - karar:: K-0685
   - oncelik:: P3
+  - kanit:: test 2547/2547 (13 atlandı), ruff ve mypy temiz; dosya: motor/yolharitasi/kos.py, motor/yolharitasi/operasyon.py, tests/test_kokpit_dal_olayi.py; olay git ref günlüğünden yazılır, kokpit.js mevcut akış iki makine için gösteriyor (node testli)

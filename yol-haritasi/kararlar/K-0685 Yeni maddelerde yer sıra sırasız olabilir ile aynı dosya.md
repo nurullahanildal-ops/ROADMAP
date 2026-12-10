@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-09
 dugum: eko-kpt-19
+uygulandi: 2026-12-10
 ---
 # K-0685 Yeni maddelerde yer / sıra: EKO-KPT-19 sırasız olabilir: EKO-KPT-17 ile aynı dosya (motor/yolharitasi/operasyon.py), aralarında bağ yok (+1 madde daha). Ne yapılsın?
 
