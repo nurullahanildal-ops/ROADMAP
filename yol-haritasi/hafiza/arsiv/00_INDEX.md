@@ -34,3 +34,4 @@
 - [[Kişinin görseli varken ajan varsayımı düzeni değiştirmez]] — F-0015 maket tek sayfa (kartlar + ortada yol haritası) idi; uygulanan panel metr
 - [[Paket kuralı motorda olmayan komutu öğütledi]] — istek soru maddesi kapanmadı; yh ayarla X secenek hata: alan listesinde yok
 - [[Kapı fonksiyonuna harita taraması eklemek sıralamayı kareye]] — test_2000_madde ölçek testi 2.0 sn sınırını aştı (2.07 sn), başka test kırılmadı
+- [[Panelde tıklanan soru listeden düşmüyor, seçenekler birikiyo]] — Kişi haritada cevaba tıklıyor, soru Senden beklenen'de kalıyor; aynı soruya dört
