@@ -44,3 +44,10 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-20
   - karar:: K-0805
+- [ ] **24** İnceleme kopyasını (REVIEW-EXPORT) 90-YEDEKLER altına taşı [id:: eko-dsk-24] ^eko-dsk-24
+  - efor:: sonnet-medium
+  - dosyalar:: yol-haritasi/rapor/
+  - sade:: C kökündeki inceleme kopyası kişi onayıyla düzenli klasöre taşınır
+  - kuyruk:: sonra
+  - bulundu:: eko-dsk-3e
+  - karar:: K-0807

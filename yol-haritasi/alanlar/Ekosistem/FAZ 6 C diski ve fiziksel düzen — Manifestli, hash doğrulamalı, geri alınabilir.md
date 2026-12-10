@@ -77,11 +77,13 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
-  - [ ] **3e** Ortak varlıklar ve referanslar [id:: eko-dsk-3e] [dependsOn:: eko-dsk-3b] ^eko-dsk-3e
+  - [x] **3e** Ortak varlıklar ve referanslar [id:: eko-dsk-3e] [dependsOn:: eko-dsk-3b] ^eko-dsk-3e
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: ölçüm: 5 yer ölçüldü (_ORTAK 85, FiveM references 1063, kök klasörler 4+4+4 dosya), hiçbir dosya taşınmadı; dosya: yol-haritasi/rapor/ortak-varliklar-referanslar.md
+    - bulunan:: 0/1
 - [ ] **4** Eski kaynak [id:: eko-dsk-4] [dependsOn:: eko-dsk-3] ^eko-dsk-4
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium
@@ -156,6 +158,12 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
   - sorun:: S-0180
   - karar:: K-0700
   - kanit:: dosya: .claude/skills/eko-dsk/SKILL.md
-- [ ] **16** Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor [id:: eko-dsk-16] ^eko-dsk-16
+- [?] **16** Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor [id:: eko-dsk-16] ^eko-dsk-16
   - oncelik:: P0
   - sorun:: S-0191
+  - soru:: Doublepc geçişi dizüstündeki kaydı bekliyor; masaüstü kopyası hâlâ kaydedilmemiş. Dizüstündeki Doublepc değişikliklerini kim kaydedip eşitlesin?
+  - secenek:: Dizüstünde ayrı bir oturum açıp ben kaydedip eşitlerim
+  - secenek:: Elle oturuma izin veriyorum: masaüstünden dizüstüne bağlanıp kaydetsin
+  - secenek:: Doublepc geçişi ertelensin, şimdilik yerinde kalsın
+  - oneri:: Dizüstünde ayrı bir oturum açıp ben kaydedip eşitlerim
+  - soru_makine:: ana
