@@ -8,15 +8,18 @@ kilometre: "[[FAZ 8 VAREZ tam entegrasyon]]"
 
 Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü, çapraz proje sorun · Kısıt (K-0403): eko kodu isteğe bağlı, makine adı / adres / port / kişisel yol sabiti yok, ayardan okunur; yalnız maddeye bağlı testleri koş, tam takım yok.
 
-- [ ] **1** VAREZ haritasına devret [id:: eko-vrz-1] ^eko-vrz-1
+- [x] **1** VAREZ haritasına devret [id:: eko-vrz-1] ^eko-vrz-1
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **1a** Motor fikirleri [id:: eko-vrz-1a] ^eko-vrz-1a
+  - [x] **1a** Motor fikirleri [id:: eko-vrz-1a] ^eko-vrz-1a
     - not:: Eksik analizi 2026-12-09: Varez Şirket deposunda .yolharitasi.toml var ama bu haritada [[motor]] kaydı yok (yalnız Doublepc). Önce kayıt; VAREZ deposuna yazan `yh fikir --motor` adımı kişi onayıyla.
     - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
     - dosyalar:: .yolharitasi.toml
     - efor:: sonnet-medium
     - oncelik:: P1
+    - karar:: K-0875
+    - kanit:: dosya: .yolharitasi.toml ([[motor]] VAREZ, kök ../Varez Şirket; yh proje liste %47 214/447); test 1409/1409 (2 atlandı); VAREZ deposuna yazılmadı, fikir yazımı kişi onaylı yeni maddede
+    - bulunan:: 0/1
 - [ ] **2** Kaynak adaptörü [id:: eko-vrz-2] [dependsOn:: eko-vrz-1] ^eko-vrz-2
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
@@ -93,3 +96,12 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - dosyalar:: tests/test_eko_senaryo.py
     - efor:: sonnet-medium
     - oncelik:: P3
+- [ ] **8** VAREZ haritasına Jarvis ve model kataloğu fikirlerini yaz [id:: eko-vrz-8] ^eko-vrz-8
+  - kabul:: Kişi onayıyla yh fikir --motor varez iki kez koşar (Jarvis proje listesi; model kataloğu birleşimi); K-0875 vekil cevabıdır, kişi onayı değildir.
+  - efor:: sonnet-medium
+  - kisi:: onay
+  - dosyalar:: yol-haritasi/fikirler/F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü.md
+  - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
+  - sade:: Onayın olursa iki yeni fikir Varez'in kendi iş listesine yazılacak.
+  - bulundu:: eko-vrz-1a
+  - karar:: K-0877

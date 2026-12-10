@@ -160,3 +160,8 @@ oto = true
 [[motor]]
 ad = "Doublepc"
 kok = "../Doublepc"
+
+[[motor]]
+ad = "VAREZ"
+kok = "../Varez Şirket"
+takma = ["Varez Şirket"]
