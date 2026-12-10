@@ -29,8 +29,11 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - karar:: K-0760
   - oncelik:: P3
   - kanit:: test 58/58 tests/test_eko_katalog.py, test_argparse_311, test_cli_esleme · ruff/mypy temiz · geniş liste 1435 test: 6 hata yalnız kurulum testlerinde (git 'dubious ownership', ortam; değişiklikten bağımsız), 6 atlanan · dosya: motor/yolharitasi/cli.py, tests/test_eko_katalog.py
-- [ ] **23** Sorgu düzeltmesi: Motorun YÜKSEK bulgusu ('K-0100 ile K-0649 aynı konuda farklı cevap') yanlış ala [id:: eko-ckr-23] ^eko-ckr-23
+- [x] **23** Sorgu düzeltmesi: Motorun YÜKSEK bulgusu ('K-0100 ile K-0649 aynı konuda farklı cevap') yanlış ala [id:: eko-ckr-23] ^eko-ckr-23
   - kaynak:: K-0763
   - efor:: sonnet-medium
   - alinti:: motor/yolharitasi/sorgu_tara.py:48#711f17d9
   - oncelik:: P3
+  - dosyalar:: motor/yolharitasi/sorgu_tara.py,tests/test_sorgu_tara.py
+  - kanit:: test 28/28 tests/test_sorgu_tara.py tests/test_sorgu_uygula.py · ruff/mypy temiz · dosya: motor/yolharitasi/sorgu_tara.py · dosya: tests/test_sorgu_tara.py · çelişki süzgeci karar kimliklerini (K-nnnn) de karşılaştırır; K-0100/K-0649 regresyon testi + aynı kimliğe farklı cevap hâlâ çelişki testi; alıntılanan :48 satırına tuzak notu
+  - bulunan:: 0/1

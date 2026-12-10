@@ -18,7 +18,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - onay:: kişi 2026-12-10: 'Yedeği al' (Gitea push + bundle sorusuna cevap, sohbet)
   - kanit:: ölçüm: 10 depo Gitea'da özel depo, dallar yerel ile eşit; 10 bundle git bundle verify tamam; FiveM LFS 56 nesne zip sha256 eşit; kişi: 2026-12-10 'Yedeği al'; dosya: yol-haritasi/rapor/yedeksiz-depolar-yedegi.md
   - bulunan:: 0/1
-- [?] **21** Taşıma yedeği kopyalarını sil, manifestler kalsın (19 GB) [id:: eko-dsk-21] [dependsOn:: eko-dsk-20] ^eko-dsk-21
+- [ ] **21** Taşıma yedeği kopyalarını sil, manifestler kalsın (19 GB) [id:: eko-dsk-21] [dependsOn:: eko-dsk-20] ^eko-dsk-21
   - efor:: sonnet-low
   - oncelik:: P1
   - kisi:: onay
@@ -26,7 +26,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - sade:: Karantinayla aynı olan fazla yedek kopyalar silinir, disk açılır
   - kuyruk:: sonra
   - bulundu:: eko-dsk-17
-  - karar:: K-0799
+  - karar:: K-0831
   - onay:: kişi 2026-12-10 panelden: onay
   - soru:: Taşıma yedeğinde 4 klasör (FiveM-Dev, kayseri sitesi, VarezIntercomApp, Video editör; yaklaşık 16 GB) kısayol bağlantısı içeriyor. İçerikleri karantinayla birebir aynı. Bağlantıların kendisi kaldırılıp (hedeflerine dokunmadan) bu kopyalar da silinsin mi?
   - secenek:: Sil, hedeflere dokunma

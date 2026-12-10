@@ -45,7 +45,8 @@ L_FARK = 0.35  # ve kendi alanından en az bu kadar yüksek olmalı ("belirgin d
 L_ORTAK = 4  # en az bu kadar ortak kök; daha kısa metin yargılanmaz
 L_BUYUK = 15  # alanda her bu kadar madde için sözcüğün geçmesi gereken madde sayısı bir artar
 _YOL = re.compile(r"`((?:[\w.\-]+/)+[\w.\-]+\.(?:py|md|json|toml|jsonl))`")
-_MADDE_KOD = re.compile(r"\b([A-Z]{2,5}-[A-Z]{2,5}-\d+[a-z]?)\b")
+_MADDE_KOD = re.compile(r"\b([A-Z]{2,5}-[A-Z]{2,5}-\d+[a-z]?)\b")  # karar kimliği (K-nnnn) buna uymaz: _KARAR_KOD
+_KARAR_KOD = re.compile(r"\bK-\d{4}\b")
 # vb / vs yalnız küçük harf: "VS Code" kısaltması belirsiz sözcük değil
 _BELIRSIZ = re.compile(r"\b(uygun|iyi|hızlı|kolay|düzgün|gerekirse|ve benzeri)\b|(?-i:\b(?:vb|vs)\b\.?)", re.IGNORECASE)
 _TESTLI = re.compile(r"\(test\b")  # "(test)" ya da "(test: …)"
@@ -125,6 +126,12 @@ def _benzerlik(a: str, b: str) -> float:
     return len(x & y) / len(x | y) if x | y else 0.0
 
 
+def _anilan_kimlikler(k: bilgi.Karar) -> set[str]:
+    """Kararın soru ve cevabında andığı madde ve karar kimlikleri."""
+    t = k.soru + " " + k.cevap
+    return set(_MADDE_KOD.findall(t)) | set(_KARAR_KOD.findall(t))
+
+
 def gecis_a(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str, Any]]:
     """Aynı düğümde aynı soruya (konu etiketi ortak, soru metni benzer) farklı cevap veren iki karar."""
     sonuc: list[dict[str, Any]] = []
@@ -139,8 +146,8 @@ def gecis_a(ayar: Ayar, h: Harita, kararlar: list[bilgi.Karar]) -> list[dict[str
                     continue
                 if x.id in y.cevap + y.soru or y.id in x.cevap + x.soru:  # biri ötekine atıf yapıyorsa yerine geçmiştir
                     continue
-                # Şablon soru: her iki kayıtta andığı madde kimlikleri farklıysa ayrı iş örneği, çelişki değil
-                if set(_MADDE_KOD.findall(x.soru + " " + x.cevap)) != set(_MADDE_KOD.findall(y.soru + " " + y.cevap)):
+                # Şablon soru: her iki kayıtta andığı madde / karar kimlikleri farklıysa ayrı iş örneği, çelişki değil
+                if _anilan_kimlikler(x) != _anilan_kimlikler(y):
                     continue
                 sonuc.append(_b("A", "YÜKSEK", f"{x.id} ile {y.id} aynı konuda ('{konu}') farklı cevap", _karar_kanit(ayar, y)))
     return sonuc
