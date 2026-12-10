@@ -14,13 +14,14 @@ kilometre: "[[FAZ 7 Profesyonel kokpit]]"
   - karar:: K-0687
   - oncelik:: P3
   - kanit:: test 59/59 (ekip_uzak, ekip_gorunum, operasyon); ruff + mypy temiz; ölçüm: ayrıntı üretimi 0,25 sn, yük 3,5 KB, uzak ref sorgusu 0,46 sn; aktif koşuda nabız 50 sn (tur 60 sn, 60 titreşimle her ikinci turu atlatırdı), boşta 600 sn; dosya: motor/yolharitasi/ekip_uzak.py, tests/test_ekip_gorunum.py
-- [ ] **21** Ajanın son terminal çıktısını yuva kaydına yaz (panel okumaya hazır) [id:: eko-kpt-21] ^eko-kpt-21
+- [x] **21** Ajanın son terminal çıktısını yuva kaydına yaz (panel okumaya hazır) [id:: eko-kpt-21] ^eko-kpt-21
   - efor:: sonnet-medium
-  - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/yuva.py
+  - dosyalar:: motor/yolharitasi/kos.py, motor/yolharitasi/yuva.py, tests/test_ajan_cikti.py
   - sade:: Panel çıktıyı gösterebiliyor ama koşu çıktıyı henüz kaydetmiyor; kaydı eklenecek.
   - bulundu:: eko-kpt-17
   - karar:: K-0710
   - oncelik:: P3
+  - kanit:: test 2297/2297 geçti, 13 atlandı (etkilenen testler + tests/test_ajan_cikti.py); ruff temiz; mypy 182 dosya temiz; dosya: motor/yolharitasi/kos.py, motor/yolharitasi/yuva.py, tests/test_ajan_cikti.py
 - [x] **17a** Gizli değer maskesi ve ajan özetinde son N satır (motor) [id:: eko-kpt-17a] ^eko-kpt-17a
   - ust:: eko-kpt-17
   - kabul:: Token / anahtar / şifre / Bearer / URL parolası / özel anahtar desenleri [gizli] olur, sıradan metin değişmez; ajan özetinde son N dolu satır maskeli, kayıt yoksa boş liste; eşten gelen çıktı yeniden süzülür; nabız özeti çıktıyı eşe taşır; tests/test_ajan_cikti.py MaskeTesti + CiktiTesti geçer, ruff ve mypy temiz (taslak çalışma ağacında var: doğrula, eksiği tamamla)

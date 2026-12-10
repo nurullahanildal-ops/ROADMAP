@@ -1598,6 +1598,8 @@ def canli_madde(ayar: Ayar, m: Madde, model: str, efor: str, yer: str, saat: Cal
     # MOT-HRT-48a: paralelde notu yuvalar yazar, yeni paket ötekilerin adımını silmesin
     if not ayni and not v.get("yuvalar"):
         _adim_notu_ac(ayar, m, model, yer, simdi)
+    if not ayni and isinstance(s := v.get("surucu"), dict):
+        s.pop("cikti", None)  # EKO-KPT-21: önceki maddenin terminal çıktısı yenisine görünmesin
     v["madde"] = {
         "id": m.id,
         "kod": m.kod,
@@ -1777,7 +1779,7 @@ def canli_arac(ayar: Ayar, arac: str, saat: Callable[[], float] = time.time, ayr
     _canli_kaydet(ayar, v, simdi)
 
 
-def canli_arac_bitti(ayar: Ayar, saat: Callable[[], float] = time.time) -> None:
+def canli_arac_bitti(ayar: Ayar, saat: Callable[[], float] = time.time, cikti: list[str] | None = None) -> None:
     """Sürücü: son aracın sonucu geldi (`arac_bitti`). Panel bununla "test çalışıyor, N dk" beklemesini kapatır."""
     v = canli_oku(ayar)
     s = v.get("surucu")
@@ -1785,6 +1787,7 @@ def canli_arac_bitti(ayar: Ayar, saat: Callable[[], float] = time.time) -> None:
         return
     simdi = saat()
     s["arac_bitti"] = simdi
+    cikti_ekle(s, cikti or [])
     _canli_kaydet(ayar, v, simdi)
 
 
@@ -3228,6 +3231,7 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
     bitti = threading.Event()
     threading.Thread(target=duraklat_bekcisi, args=(ayar, p, bitti), daemon=True).start()  # MOT-HRT-37c
     satirlar: list[str] = []
+    terminal: set[str] = set()  # EKO-KPT-21: sonucu beklenen terminal çağrıları
     assert p.stdout is not None
     for satir in p.stdout:  # canlı: her araç çağrısı kos_canli.json'a
         satirlar.append(satir)
@@ -3238,13 +3242,14 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
                 from . import yuva as yuva_modeli
 
                 yuva_modeli.arac(ayar, yuva, arac, ayrinti)
+        cikti = _satir_ciktisi(satir, terminal)
         if _satir_sonuc_mu(satir):
             if yuva is None:
-                canli_arac_bitti(ayar)
+                canli_arac_bitti(ayar, cikti=cikti)
             else:
                 from . import yuva as yuva_modeli
 
-                yuva_modeli.arac_bitti(ayar, yuva)
+                yuva_modeli.arac_bitti(ayar, yuva, cikti=cikti)
     p.stdout.close()
     rc = p.wait()
     bitti.set()
@@ -3304,6 +3309,52 @@ def _satir_sonuc_mu(satir: str) -> bool:
         return False
     icerik = o.get("message", {}).get("content") if isinstance(o, dict) and o.get("type") == "user" else None
     return isinstance(icerik, list) and any(isinstance(c, dict) and c.get("type") == "tool_result" for c in icerik)
+
+
+TERMINAL_ARACLARI = ("Bash", "PowerShell")
+
+
+def _satir_ciktisi(satir: str, terminal: set[str]) -> list[str]:
+    """EKO-KPT-21: stream-json satırındaki terminal çıktısı (son dolu satırlar, maskeli). `assistant` satırındaki terminal
+    çağrılarının kimliği `terminal`e eklenir; yalnız onların `tool_result` metni alınır (okunan dosya içeriği kayda girmez).
+    Başka satırda ya da metinsiz sonuçta boş liste."""
+    t = satir.strip()
+    if not t.startswith("{") or '"tool_' not in t:
+        return []
+    try:
+        o = json.loads(t)
+        icerik = o["message"]["content"]
+    except (ValueError, KeyError, TypeError):
+        return []
+    parca: list[str] = []
+    for c in icerik if isinstance(icerik, list) else []:
+        if not isinstance(c, dict):
+            continue
+        if c.get("type") == "tool_use" and c.get("name") in TERMINAL_ARACLARI:
+            terminal.add(str(c.get("id")))
+        elif c.get("type") == "tool_result" and str(c.get("tool_use_id")) in terminal:
+            terminal.discard(str(c.get("tool_use_id")))
+            govde = c.get("content")
+            if isinstance(govde, str):
+                parca.append(govde)
+            elif isinstance(govde, list):
+                parca += [str(x.get("text") or "") for x in govde if isinstance(x, dict) and x.get("type") == "text"]
+    if not parca:
+        return []
+    from .gizlilik import gizli_maskele
+    from .operasyon import cikti_satirlari
+
+    return cikti_satirlari(gizli_maskele("\n".join(parca)))  # önce bütün metin: çok satırlı özel anahtar
+
+
+def cikti_ekle(kayit: dict[str, object], yeni: list[str]) -> None:
+    """Ajan kaydındaki çıktı halkası: son `operasyon.CIKTI_SATIR` satır kalır; yeni satır yoksa kayda dokunmaz."""
+    if not yeni:
+        return
+    from .operasyon import CIKTI_SATIR
+
+    eski = kayit.get("cikti")
+    kayit["cikti"] = [*(eski if isinstance(eski, list) else []), *yeni][-CIKTI_SATIR:]
 
 
 def _sonuc_metni(cikti: str) -> str:

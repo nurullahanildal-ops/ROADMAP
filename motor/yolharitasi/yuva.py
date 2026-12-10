@@ -233,6 +233,10 @@ def ac(
             "surucu_pid": os.getpid(),  # MOT-KOS-93b: yuvanın sahibi süreç; ölürse sağlık turu yuvayı boşaltır
             "adimlar": list(onceki.get("adimlar") or []) if ayni and isinstance(onceki, dict) else [],
         }
+        if ayni and isinstance(onceki, dict) and onceki.get("cikti"):
+            y[str(k)]["cikti"] = onceki["cikti"]
+        if isinstance(s := v.get("surucu"), dict):
+            s.pop("cikti", None)  # EKO-KPT-21: tek sürücüden kalan çıktı yuvaya görünmesin
         if ayni and isinstance(onceki, dict) and onceki.get("pid"):
             y[str(k)]["pid"] = onceki["pid"]
         kos._canli_kaydet(ayar, v, simdi)
@@ -267,13 +271,16 @@ def arac(ayar: Ayar, k: int, ad: str, ayrinti: str = "", saat: Callable[[], floa
         _not_yaz(ayar, _yuvalar(v))
 
 
-def arac_bitti(ayar: Ayar, k: int, saat: Callable[[], float] = time.time) -> None:
+def arac_bitti(
+    ayar: Ayar, k: int, saat: Callable[[], float] = time.time, cikti: list[str] | None = None
+) -> None:
     with _KILIT:
         v = kos.canli_oku(ayar)
         yk = _yuvalar(v).get(str(k))
         if isinstance(yk, dict) and yk.get("arac"):
             simdi = saat()
             yk["arac_bitti"] = simdi
+            kos.cikti_ekle(yk, cikti or [])  # EKO-KPT-21
             kos._canli_kaydet(ayar, v, simdi)
 
 

@@ -2,9 +2,17 @@
 
 from __future__ import annotations
 
+import io
+import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from typing import Any, cast
+from unittest import mock
 
-from yolharitasi import operasyon
+from yolharitasi import kos, operasyon, yuva
+from yolharitasi.ayar import Ayar
 from yolharitasi.gizlilik import GIZLI, gizli_maskele
 
 
@@ -53,6 +61,51 @@ class CiktiTesti(unittest.TestCase):
         e = {"makine": "m", "acik": True, "zaman": "", "op": {"ajanlar": [{"kod": "A-1", "cikti": ["password=hunter2x"]}]}}
         g = operasyon.es(e, 100.0, 100.0)
         self.assertEqual(g["ajanlar"][0]["cikti"], [f"password={GIZLI}"])
+
+
+def _akis(arac: str, govde: Any, kimlik: str = "t1") -> list[str]:
+    cagri = {"type": "tool_use", "id": kimlik, "name": arac, "input": {}}
+    sonuc = {"type": "tool_result", "tool_use_id": kimlik, "content": govde}
+    return [
+        json.dumps({"type": "assistant", "message": {"content": [cagri]}}) + "\n",
+        json.dumps({"type": "user", "message": {"content": [sonuc]}}) + "\n",
+    ]
+
+
+class AkisTesti(unittest.TestCase):
+    def setUp(self) -> None:
+        gecici = TemporaryDirectory()
+        self.addCleanup(gecici.cleanup)
+        kok = Path(gecici.name)
+        self.ayar = cast(Ayar, SimpleNamespace(durum_dizini=kok, kod_kok=kok, kok=kok, ham={}))
+
+    def _kos(self, satirlar: list[str], k: int | None = None) -> None:
+        p = mock.Mock(stdin=mock.Mock(), stdout=io.StringIO("".join(satirlar)), pid=1)
+        p.wait.return_value = 0
+        yamalar: dict[str, Any] = {
+            "claude_komutu": ["claude"], "oturum_komutu": ["claude"], "hesap_sec": None, "oturum_ortami": {},
+            "hedef_ortami": {}, "duraklat_bekcisi": None,
+        }
+        taklit = {ad: mock.Mock(return_value=d) for ad, d in yamalar.items()}
+        with mock.patch.object(kos.subprocess, "Popen", return_value=p), mock.patch.multiple(kos, **taklit):
+            kos.claude_calistir(self.ayar, "istem", "sonnet", "medium", k)
+
+    def test_tek_surucu_akistan_halkaya(self) -> None:
+        uzun = "\n".join(f"satır {i}" for i in range(30)) + "\n\nTOKEN=abc123xyz"
+        self._kos(_akis("Bash", uzun))
+        cikti = cast("dict[str, Any]", kos.canli_oku(self.ayar)["surucu"])["cikti"]
+        self.assertEqual(len(cikti), operasyon.CIKTI_SATIR)
+        self.assertEqual(cikti[-2:], ["satır 29", f"TOKEN={GIZLI}"])
+
+    def test_yuva_akistan_halkaya(self) -> None:
+        kos._canli_kaydet(self.ayar, {"yuvalar": {"2": {"yuva": 2, "kod": "X-1"}}}, 1.0)
+        govde = [{"type": "text", "text": "bir"}]
+        self._kos(_akis("PowerShell", govde) + _akis("Bash", "iki", "t2"), 2)
+        self.assertEqual(yuva.liste(self.ayar)[0]["cikti"], ["bir", "iki"])
+
+    def test_metinsiz_ya_da_terminal_disi_sonuc_yazilmaz(self) -> None:
+        self._kos(_akis("Read", "dosya içeriği") + _akis("Bash", None, "t2"))
+        self.assertNotIn("cikti", cast("dict[str, Any]", kos.canli_oku(self.ayar).get("surucu") or {}))
 
 
 if __name__ == "__main__":
