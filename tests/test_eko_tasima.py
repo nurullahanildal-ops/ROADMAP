@@ -266,6 +266,37 @@ class BaglantiKapisiTestleri(_Gecici):
         self.assertEqual(list(bos.iterdir()), [])
         self.assertFalse(self.hedef.exists())
 
+    def _onayli_kur(self) -> tuple[Path, Path]:
+        _yaz(self.kaynak / "skills" / "x" / "s.md", b"s\n")
+        ic, dis = self.kaynak / ".claude" / "x", self.kaynak / "cache"
+        self._bag(ic, self.kaynak / "skills" / "x")
+        self._bag(dis, self.disari)
+        return ic, dis
+
+    def test_onayli_baglanti_yeniden_kurulur(self) -> None:
+        self._onayli_kur()
+        m = tasima.cikar(self.kaynak, self.hedef)
+        self.assertEqual(m.baglantilar, (".claude/x", "cache"))
+        k = tasima.kopyala(m, self.yedek, baglanti_onayi=True)
+        for kok in (self.hedef, self.yedek):
+            for y in m.baglantilar:
+                self.addCleanup(_coz, kok / y)
+            self.assertEqual(Path(tasima._nereye(kok / ".claude" / "x")), kok / "skills" / "x")
+            self.assertEqual(Path(tasima._nereye(kok / "cache")), self.disari)
+            self.assertEqual((kok / ".claude" / "x" / "s.md").read_bytes(), b"s\n")
+        self.assertEqual(dict(k.baglantilar), {".claude/x": str(self.hedef / "skills" / "x"), "cache": str(self.disari)})
+        self.assertEqual(Path(tasima._nereye(self.kaynak / ".claude" / "x")), self.kaynak / "skills" / "x")
+        self.assertEqual(tasima.agac(self.kaynak).sha256, m.agac_sha256)
+        self.assertEqual([p.name for p in self.disari.iterdir()], ["gizli.txt"])
+
+    def test_onay_yalniz_manifestteki_baglantiyi_serbest_birakir(self) -> None:
+        self._onayli_kur()
+        m = tasima.cikar(self.kaynak, self.hedef)
+        self._bag(self.kaynak / "yeni", self.disari)
+        with self.assertRaises(tasima.BaglantiBulundu):
+            tasima.kopyala(m, self.yedek, baglanti_onayi=True)
+        self.assertFalse(self.hedef.exists())
+
     def test_kaynak_baglanti(self) -> None:
         bag = self.ust / "kisayol"
         self._bag(bag, self.kaynak)

@@ -387,6 +387,7 @@ class Kopya:
     agac_sha256: str  # kaynak, yedek ve hedefte aynı
     yol_onerileri: tuple[str, ...]  # yalnız öneri; dosyalara dokunulmaz
     geri_alma: tuple[str, ...]
+    baglantilar: tuple[tuple[str, str], ...] = ()  # kişi onayıyla yeniden kurulan (yol, yeni hedef)
 
 
 def fark(m: Manifest, a: Agac) -> tuple[str, ...]:
@@ -403,10 +404,12 @@ def fark(m: Manifest, a: Agac) -> tuple[str, ...]:
     return tuple(f)
 
 
-def _dogrula(m: Manifest, kok: Path, ad: str) -> None:
+def _dogrula(m: Manifest, kok: Path, ad: str, izinli: frozenset[str] = frozenset()) -> None:
     a = agac(kok)
-    _kapi(kok / y for y in a.baglantilar)
-    f = fark(m, a)
+    _kapi(kok / y for y in a.baglantilar if y not in izinli)
+    if izinli and set(a.baglantilar) != izinli:
+        raise YhHata(f"{ad} bağlantıları manifestle uyuşmuyor: {kok} · eksik: {sorted(izinli - set(a.baglantilar))[:5]}")
+    f = tuple(x for x in fark(m, a) if x.removeprefix("bağlantı: ") not in izinli)
     if f:
         fazlasi = f" (+{len(f) - 5})" if len(f) > 5 else ""
         raise YhHata(f"{ad} manifestle uyuşmuyor: {kok} · " + " · ".join(f[:5]) + fazlasi)
@@ -439,16 +442,52 @@ def _yol_onerileri(m: Manifest) -> tuple[str, ...]:
     return tuple(oneriler)
 
 
-def kopyala(m: Manifest, yedek: Path) -> Kopya:
+def _baglanti_kur(bag: Path, isaret: Path) -> None:
+    """Klasör bağlantısı: Windows'ta yetki istemeyen junction, başka yerde symlink."""
+    if os.name == "nt":
+        import _winapi
+
+        _winapi.CreateJunction(str(isaret), str(bag))
+    else:
+        os.symlink(isaret, bag, target_is_directory=True)
+
+
+def _baglantilari_kur(m: Manifest, kok: Path) -> tuple[tuple[str, str], ...]:
+    """Manifestteki bağlantıları `kok` altında yeniden kurar. Kaynağın içini gösteren bağlantı `kok`'un içini,
+    dışarıyı gösteren aynı yeri gösterir. Yalnız klasör bağlantısı; hedefi olmayan ya da dosya bağlantısı `YhHata`."""
+    kaynak = Path(m.kaynak)
+    kurulan: list[tuple[str, str]] = []
+    for y in m.baglantilar:
+        eski = _nereye(kaynak / y)
+        if eski == "?":
+            raise YhHata(f"bağlantının hedefi okunamadı: {kaynak / y}")
+        e = Path(eski)
+        yeni = kok / e.relative_to(kaynak) if e.is_relative_to(kaynak) else e
+        if not yeni.is_dir():
+            raise YhHata(f"bağlantı yalnız var olan klasöre kurulur: {y} → {yeni}")
+        bag = kok / y
+        if _baglanti_mi(bag):  # copytree symlink'i olduğu gibi kopyalar: eski hedefi göstermesin
+            bag.unlink() if os.name != "nt" else os.rmdir(bag)
+        if os.path.lexists(_uzun(bag)):
+            raise YhHata(f"bağlantının yerinde başka bir şey var: {bag}")
+        bag.parent.mkdir(parents=True, exist_ok=True)
+        _baglanti_kur(bag, yeni)
+        kurulan.append((y, str(yeni)))
+    return tuple(kurulan)
+
+
+def kopyala(m: Manifest, yedek: Path, baglanti_onayi: bool = False) -> Kopya:
     """Yedek alır, hedefe kopyalar, ikisini de özetle karşılaştırır. Kaynak silinmez ve değiştirilmez.
 
     Kopyadan önce `YhHata`: kaynak manifestten sonra değişmiş, okunamayan yol var, yedek ya da hedef dolu, ya da
     kaynak / hedef / yedek iç içe. Kopya sırasında kaynak değişirse de `YhHata`. Bağlantı görülürse (manifestte,
-    diskte ya da üç yolun üst klasörlerinde) `BaglantiBulundu`.
+    diskte ya da üç yolun üst klasörlerinde) `BaglantiBulundu`. `baglanti_onayi` (kişi kararı) yalnız manifestteki
+    bağlantıları serbest bırakır: kopyada atlanır, yedekte ve hedefte yeniden kurulur (`_baglantilari_kur`).
     """
     kaynak, hedef = Path(m.kaynak), Path(m.hedef)
     yedek = Path(os.path.abspath(yedek))
-    _kapi([*_zincir(kaynak, hedef, yedek), *(kaynak / y for y in m.baglantilar)])
+    izinli = frozenset(m.baglantilar) if baglanti_onayi else frozenset()
+    _kapi([*_zincir(kaynak, hedef, yedek), *(kaynak / y for y in m.baglantilar if y not in izinli)])
     if not kaynak.is_dir():
         raise YhHata(f"kaynak klasör yok: {kaynak}")
     if m.okunamayan:
@@ -462,13 +501,16 @@ def kopyala(m: Manifest, yedek: Path) -> Kopya:
         s = _uzun(yol)
         if os.path.exists(s) and (not os.path.isdir(s) or os.listdir(s)):
             raise YhHata(f"{ad} boş değil: {yol}")
-    _dogrula(m, kaynak, "kaynak")
+    _dogrula(m, kaynak, "kaynak", izinli)
     _robocopy(kaynak, yedek)
-    _dogrula(m, yedek, "yedek")
+    if izinli:
+        _baglantilari_kur(m, yedek)
+    _dogrula(m, yedek, "yedek", izinli)
     _robocopy(kaynak, hedef)
-    _dogrula(m, hedef, "hedef")
-    _dogrula(m, kaynak, "kaynak")
-    return Kopya(str(kaynak), str(hedef), str(yedek), m.agac_sha256, _yol_onerileri(m), m.geri_alma)
+    kurulan = _baglantilari_kur(m, hedef) if izinli else ()
+    _dogrula(m, hedef, "hedef", izinli)
+    _dogrula(m, kaynak, "kaynak", izinli)
+    return Kopya(str(kaynak), str(hedef), str(yedek), m.agac_sha256, _yol_onerileri(m), m.geri_alma, kurulan)
 
 
 @dataclass(frozen=True)
