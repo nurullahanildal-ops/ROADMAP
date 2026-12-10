@@ -55,15 +55,17 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - onay:: kişi 2026-12-10 panelden: onay
   - kanit:: ölçüm: git lfs push 56/56 nesne; Gitea'dan geri çekim 56 nesne, sha256 bozuk 0, git lfs fsck OK · dosya: yol-haritasi/rapor/yedeksiz-depolar-yedegi.md
   - bulunan:: 1/1
-- [ ] **24** İnceleme kopyasını (REVIEW-EXPORT) 90-YEDEKLER altına taşı [id:: eko-dsk-24] ^eko-dsk-24
+- [x] **24** İnceleme kopyasını (REVIEW-EXPORT) 90-YEDEKLER altına taşı [id:: eko-dsk-24] ^eko-dsk-24
   - efor:: sonnet-medium
   - dosyalar:: yol-haritasi/rapor/
   - sade:: C kökündeki inceleme kopyası kişi onayıyla düzenli klasöre taşınır
   - kuyruk:: sonra
   - bulundu:: eko-dsk-3e
-  - karar:: K-0807
+  - karar:: K-0849
   - oncelik:: P3
-- [ ] **26** Masaüstü kısayolları eski proje yollarını gösteriyor (Atölye, Voice Control) [id:: eko-dsk-26] ^eko-dsk-26
+  - kanit:: dosya: yol-haritasi/rapor/eko-dsk-24-review-export.md · ölçüm: 1957 dosya, kaynak, yedek ve hedef ağaç özeti eşit; K-0849: eski yer silinmedi
+  - bulunan:: 0/1
+- [x] **26** Masaüstü kısayolları eski proje yollarını gösteriyor (Atölye, Voice Control) [id:: eko-dsk-26] ^eko-dsk-26
   - efor:: sonnet-medium
   - oncelik:: P2
   - dosyalar:: yol-haritasi/rapor/
@@ -71,6 +73,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-3c
   - karar:: K-0823
+  - kanit:: dosya: yol-haritasi/rapor/eko-dsk-26-kisayollar.md · ölçüm: 2 kısayol güncellendi, 2/2 yeni hedef diskte var
 - [ ] **27** VAREZ yerel commit'lerini uzak depoya it (219 commit) [id:: eko-dsk-27] ^eko-dsk-27
   - efor:: sonnet-medium
   - oncelik:: P1
@@ -100,3 +103,10 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0847
   - onay:: kişi 2026-12-10 panelden: onay
   - kanit:: dosya: yol-haritasi/rapor/eko-dsk-29-varezsecrets.md · icacls: yalnız USER+SYSTEM+Administrators, devralma kapalı, OneDrive dışında · içerik okunmadı · yedek programı sorusu kişiye değil vekile soruldu (K-0847 OTONOM), kişi doğrulamadı
+- [ ] **30** Eski inceleme kopyasını C kökünden kaldır (kişi onayıyla) [id:: eko-dsk-30] ^eko-dsk-30
+  - efor:: sonnet-medium
+  - dosyalar:: yol-haritasi/rapor/eko-dsk-24-review-export.md
+  - sade:: Kopya doğrulandı; eski klasör ancak kişi onaylarsa kaldırılır
+  - kuyruk:: sonra
+  - bulundu:: eko-dsk-24
+  - karar:: K-0851

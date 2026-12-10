@@ -68,7 +68,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
-    - bulunan:: 1/3
+    - bulunan:: 2/3
     - soru:: EKO-DSK-3c servisler (LM Studio, tray, görevler) durur, taşınır, yollar, test, başlatılır: bu iş senin onayını istiyor (onay). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
     - sorun:: S-0197
     - secenek:: Evet, yap: servisler (LM Studio, tray, görevler) durur, taşınır, yolla…
@@ -93,7 +93,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: ölçüm: 5 yer ölçüldü (_ORTAK 85, FiveM references 1063, kök klasörler 4+4+4 dosya), hiçbir dosya taşınmadı; dosya: yol-haritasi/rapor/ortak-varliklar-referanslar.md
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [ ] **4** Eski kaynak [id:: eko-dsk-4] [dependsOn:: eko-dsk-3] ^eko-dsk-4
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium

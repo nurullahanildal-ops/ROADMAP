@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (1223 / 1281 yaprak) · güncellendi 2026-12-10T19:15:13+03:00
+yol-haritasi · %95 (1226 / 1282 yaprak) · güncellendi 2026-12-10T20:06:05+03:00
 
 ▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-16|EKO-DSK-16]]** Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor · sırada
   Ekosistem › FAZ 6 C diski ve fiziksel düzen › 16
@@ -10,8 +10,10 @@ yol-haritasi · %95 (1223 / 1281 yaprak) · güncellendi 2026-12-10T19:15:13+03:
 
 1. [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-16|EKO-DSK-16]] Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor
 2. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-13|EKO-DSK-13]] Birleştir: ETERNALCOM içeriği VarezEternalcom'a (B1)
-3. [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-29|EKO-DSK-29]] VarezSecrets güvenlik kontrolü: erişim izni ve OneDrive eşitlemesi
-4. [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-24|EKO-DSK-24]] İnceleme kopyasını (REVIEW-EXPORT) 90-YEDEKLER altına taşı
+
+## Kişi onayı bekliyor (kapı)
+
+- [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-27|EKO-DSK-27]] VAREZ yerel commit'lerini uzak depoya it (219 commit) · kapı: kişi (onay)
 
 ## Engelli
 
@@ -24,4 +26,4 @@ yol-haritasi · %95 (1223 / 1281 yaprak) · güncellendi 2026-12-10T19:15:13+03:
 - [[S-0191 Doublepc geçişi dizüstünde kayıt bekliyor]] (engel)
 - [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor]] (dis)
 
-Biten / iptal yaprak: 1252
+Biten / iptal yaprak: 1255
