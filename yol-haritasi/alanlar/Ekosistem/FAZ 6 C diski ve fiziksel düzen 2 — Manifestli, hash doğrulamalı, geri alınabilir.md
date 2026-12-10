@@ -84,3 +84,31 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - sade:: Doublepc deposu dizüstünün klasörü yerine ortak Git sunucusunu gösterir
   - bulundu:: eko-dsk-6b
   - karar:: K-0781
+- [x] **17** Dalga 2: kısayollu ve kirli depolar (3b-2) [id:: eko-dsk-17] ^eko-dsk-17
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - kisi:: onay
+  - dosyalar:: yol-haritasi/rapor/
+  - sade:: Kalan proje klasörleri yeni yere kopyalanır, içlerindeki kısayollar yeniden kurulur
+  - kuyruk:: sonra
+  - bulundu:: eko-dsk-3b
+  - karar:: K-0791
+  - onay:: kişi 2026-12-10: 'Evet, yeniden kur' (junction) + 'Şimdi devam et' (AskUserQuestion)
+  - kanit:: commit 45da35b4 16cb5164 34fccd8c / test 36/36 tests.test_eko_tasima, ruff/mypy temiz / ölçüm: 10 depo kopyalandı, ağaç sha256 eşit, git log --all eşit (1 depoda core.longpaths ile), 29 junction yeniden kuruldu, 12 eski yer karantinada; kişi: 2026-12-10 onay; dosya: yol-haritasi/rapor/c-diski-duzen-plani.md
+- [ ] **18** Karantina 7 gün sonra kişi onayıyla silinir (2026-12-17) [id:: eko-dsk-18] ^eko-dsk-18
+  - efor:: sonnet-low
+  - oncelik:: P2
+  - kisi:: onay
+  - dosyalar:: yol-haritasi/rapor/
+  - sade:: Eski proje klasörleri bir hafta bekler, sorun çıkmazsa onayınla silinir
+  - kuyruk:: sonra
+  - bulundu:: eko-dsk-4a
+  - karar:: K-0793
+- [ ] **19** VAREZ günlük yedeğine döndürme kuralı ve yedek yeri [id:: eko-dsk-19] ^eko-dsk-19
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - dosyalar:: yol-haritasi/rapor/
+  - sade:: VAREZ her gün aldığı yedeklerin eskilerini kendisi siler, disk dolmaz
+  - kuyruk:: sonra
+  - bulundu:: eko-dsk-3c
+  - karar:: K-0795

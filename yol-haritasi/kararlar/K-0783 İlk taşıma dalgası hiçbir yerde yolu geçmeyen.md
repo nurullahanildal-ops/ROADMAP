@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-10
 dugum: eko-dsk-3b
+uygulandi: 2026-12-10
 ---
 # K-0783 İlk taşıma dalgası: hiçbir yerde yolu geçmeyen, temiz iki küçük depo (atölye ve [öteki proje] çalışma alanı) yeni şirket klasörüne kopyalansın mı? Eskisi yerinde kalır, doğrulama yapılır.
 

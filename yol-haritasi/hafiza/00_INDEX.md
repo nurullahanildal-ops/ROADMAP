@@ -1,5 +1,6 @@
 # Hafıza dersleri
 
+
 Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde).
 
 - [[Koşu commit'i yeni dosyayı atlayabiliyor; temiz klonda motor]] — harita_sayfa.py ve 12 test dosyası hiç commit'lenmemişti; HEAD cli/gorunum/kanca
@@ -119,3 +120,4 @@ Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde
 - [[Karar notuna öteki proje adı yazılınca laptop dalları ekip a]] — ekip al: laptop dalı birleşik hâlde test KIRIK, düşen test_bekci.test_obur_proje
 - [[Sessiz ajan takılmış demek değildir]] — Canlı koşu paneli 10 dk araç/olay gelmeyen ajanı 'sorun var / takılmış olabilir'
 - [[Masaüstü işi laptopa gitti, masaüstü saatlerce madde almadı]] — Masaüstü gece koşusu saatlerce madde almadı; laptop masaüstü C: envanterini (eko
+- [[Depo daha uzun yola taşınınca uzun ref okunamaz (git log eşi]] — Kopya hash'i eşit ama kopyada git log --all boş / 'bad object refs/codex/...' uy

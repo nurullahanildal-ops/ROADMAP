@@ -81,3 +81,35 @@ olabilir), `C:\tmp\turkey-260701.osm.pbf` ve `varez-android12-valhalla-tiles.tar
 6. 3c: Varez Şirket (servisler ve zamanlanmış görevler durur).
 7. 3d: ROADMAP, en son, koşu durmuşken.
 8. 4a: eski kaynaklar için tek tek onaylı temizlik.
+
+## 5. Durum 2026-12-10 akşam
+
+- Kopyalanan 14 proje `C:\VAREZ-SIRKET\02-PROJELER\` altında. Eski yerlerden 12'si karantinada:
+  `C:\VAREZ_BACKUPS\karantina\2026-12-10\` (kayıt: `karantina-kaydi.json`). Geri alma: `tasima.karantinadan_geri_al`.
+  **Karantina süresi 7 gün (2026-12-17)**; sonra silme yine ayrı kişi onayı (EKO-DSK-4a).
+- Claude hafıza klasörleri 7 projede yeni yol adıyla kopyalandı (iki hesap).
+- Kopyada bilerek düzeltilen dosyalar: Varez Robotics `.memory/*.md`, Onur `.claude/settings.local.json`, `.netlify/netlify.toml`,
+  Modelleme Agent `.mcp.json` (MCP sunucuları yeni yerden başladı), VarezIntercomApp `.git/config` (`core.longpaths`).
+- Yerinde kalanlar: Doublepc (S-0191, dizüstü), ETERNALCOM (B1), GTA 5 FİVEM CLOTHİNG (B4), Varez Şirket (3c planı:
+  `yol-haritasi/planlar/EKO-DSK-3c-…`), yol-haritasi + yh-op (3d).
+
+## 6. İkinci silme listesi (kişi onayı bekliyor)
+
+Ölçüm 2026-12-10. Asıl yer kaplayan projeler değil: projelerdeki derleme klasörleri toplam yalnız 3,1 GB.
+
+| # | Ne | Boyut | Kanıt | Geri gelir mi |
+|---|---|---|---|---|
+| S13 | VAREZ günlük yedekleri: son 7 gün + her ayın ilki kalır (10 zip), 54 zip silinir | 22,7 GB | `backup.py`'de silme kuralı yok, günde +1,4 GB | hayır (kalan 10 yeter) |
+| S14 | Android emülatörü `VarezApi33Profile` + yalnız onun kullandığı `aosp_atd` sistem görüntüsü | 7,3 GB | son kullanım 2026-09-03, hiçbir betikte adı yok | SDK'dan yeniden indirilir |
+| S15 | npm önbelleği (`npm cache clean --force`) | 3,1 GB | yalnız önbellek | gerektikçe iner |
+| S16 | Projelerdeki `__pycache__`, `.mypy_cache`, `.pytest_cache`, `.ruff_cache` | ~0,1 GB | araç önbelleği | kendiliğinden |
+| S17 | `C:\tmp` küçükler: `commandlinetools-win-*.zip` (SDK kurulu), `valhalla-aar-inspect`, `valhalla-mobile-unstripped-*.so`, `varez-cph2125-release.apks` | 0,5 GB | inceleme / ara çıktı | yeniden üretilir |
+
+Toplam ≈ 33 GB.
+
+Listeye bilerek alınmayanlar (karar sende): `node_modules` / `dist` / `.gradle` / `build` (2,9 GB; yeniden kurulum ağ ister),
+`VarezApi33PlayRecipient` emülatörü (5,2 GB; iki cihazlı arama testi için olabilir), `~\.cache\codex-runtimes` (2,2 GB),
+`C:\tmp\varez-valhalla-mobile-build` + harita verisi (9 GB), VarezIntercomApp `artifacts\runs` (1,3 GB),
+`~\.cache\huggingface` (11 GB, ses modelleri kullanılıyor), başlangıçta açılan Ollama (model yok, kaldırılabilir).
+
+Kalıcı düzeltme (madde): VAREZ yedeğine döndürme kuralı ve yedek yeri `C:\VAREZ_BACKUPS\varez`.
