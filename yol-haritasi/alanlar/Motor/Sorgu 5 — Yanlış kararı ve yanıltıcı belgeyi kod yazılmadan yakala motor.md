@@ -12,3 +12,4 @@ kod: MOT-SRG
   - kuyruk:: sonra
   - bulundu:: eko-ckr-23
   - karar:: K-0833
+  - oncelik:: P3

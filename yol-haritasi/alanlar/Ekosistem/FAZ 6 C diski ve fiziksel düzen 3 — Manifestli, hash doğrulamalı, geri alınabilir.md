@@ -18,7 +18,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - onay:: kişi 2026-12-10: 'Yedeği al' (Gitea push + bundle sorusuna cevap, sohbet)
   - kanit:: ölçüm: 10 depo Gitea'da özel depo, dallar yerel ile eşit; 10 bundle git bundle verify tamam; FiveM LFS 56 nesne zip sha256 eşit; kişi: 2026-12-10 'Yedeği al'; dosya: yol-haritasi/rapor/yedeksiz-depolar-yedegi.md
   - bulunan:: 0/1
-- [ ] **21** Taşıma yedeği kopyalarını sil, manifestler kalsın (19 GB) [id:: eko-dsk-21] [dependsOn:: eko-dsk-20] ^eko-dsk-21
+- [x] **21** Taşıma yedeği kopyalarını sil, manifestler kalsın (19 GB) [id:: eko-dsk-21] [dependsOn:: eko-dsk-20] ^eko-dsk-21
   - efor:: sonnet-low
   - oncelik:: P1
   - kisi:: onay
@@ -34,6 +34,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - oneri:: Sil, hedeflere dokunma
   - soru_makine:: ana
   - bulunan:: 0/1
+  - kanit:: dosya: yol-haritasi/rapor/c-diski-duzen-plani.md (§9) · ölçüm: 12 yedek klasörü silindi, sha256 farkı 0, boş alan 99 GB'dan 113 GB'a
 - [ ] **22** FAZ 6 kapanış denetimi: geri alma denemesi, eski yol taraması [id:: eko-dsk-22] [dependsOn:: eko-dsk-3d, eko-dsk-4a, eko-dsk-14, eko-dsk-15] ^eko-dsk-22
   - efor:: sonnet-medium
   - oncelik:: P1
