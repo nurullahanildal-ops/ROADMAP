@@ -408,13 +408,15 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser(
         "eko",
         help="ekosistem: tara [dizin] · saglik git · veri [bölüm] · kapi <makine> · proje [ad] · gec [proje]"
-        " · etki <düğüm> · proje sinifla <klasör>",
+        " · etki <düğüm> · proje sinifla <klasör> · beyin denetle|sablon",
     )
-    k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec", "etki"), nargs="?", default="tara")
+    k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec", "etki", "beyin"),
+                   nargs="?", default="tara")
     k.add_argument("dizin", nargs="?", default="",
                    help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git) · veri: proje|makine|grafik|dosya|cikti|git"
                    " · kapi: makine adı · proje: kaydedilecek ad (yoksa listeler) · gec: proje adı (yoksa bu proje)"
-                   " · etki: düğüm (tür:ad ya da tek anlamlı ad)")
+                   " · etki: düğüm (tür:ad ya da tek anlamlı ad)"
+                   " · beyin: denetle (kayıtlı projelerin CLAUDE.md raporu, yazmaz) | sablon")
     k.add_argument("hedef", nargs="?", default="", help="proje sinifla: sınıflanacak klasör (salt okur, kaydetmez)")
     k.add_argument("--cevap", action="append", default=[], metavar="SORU=evet|hayir",
                    help="proje sinifla: klasörden anlaşılamayan soruyu cevapla (harita, git, bagimsiz, test, sahiplik)")
@@ -959,6 +961,17 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 raise YhHata(str(e)) from e
             print(_json.dumps(etki, ensure_ascii=False) if a.json else _grafik.etki_metni(etki))
             return 0
+        if a.eylem == "beyin":  # EKO-BYN-1b: salt okunur
+            from .eko import beyin as _eko_beyin
+
+            if a.dizin == "sablon":
+                print(_eko_beyin.sablon(), end="")
+                return 0
+            if a.dizin != "denetle":
+                raise YhHata("yh eko beyin denetle [--json] | sablon")
+            rapor_b = _eko_beyin.denetle(ayar)
+            print(_json.dumps(rapor_b.sozluk(), ensure_ascii=False) if a.json else rapor_b.metin())
+            return 0 if rapor_b.temiz else 1
         if a.eylem == "proje":  # EKO-CKR-1b-3: ad verilirse kaydeder, sonra (ya da yalnız) listeler
             from dataclasses import asdict
 
