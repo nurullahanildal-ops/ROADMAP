@@ -125,7 +125,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - oncelik:: P3
     - kanit:: test 778/778 (bağlı testler + tests/test_proje_gecis.py 5/5 + tests/test_proje.py) · ruff ve mypy temiz · dosya: motor/yolharitasi/proje.py, tests/test_proje_gecis.py · plan kuru, gerçek taşıma yok; komuta bağlama EKO-DSK-11
     - bulunan:: 1/1
-  - [!] **5b** Onaylı geçiş [id:: eko-dsk-5b] [dependsOn:: eko-dsk-5a, eko-dsk-16] ^eko-dsk-5b
+  - [ ] **5b** Onaylı geçiş [id:: eko-dsk-5b] [dependsOn:: eko-dsk-5a, eko-dsk-16] ^eko-dsk-5b
     - kisi:: onay
     - kaynak:: [[F-0083 Eski düzenli projelerin haritası ROADMAP'e taşınır]]
     - dosyalar:: motor/yolharitasi/proje.py, tests/test_proje_gecis.py
@@ -168,7 +168,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
   - sorun:: S-0180
   - karar:: K-0700
   - kanit:: dosya: .claude/skills/eko-dsk/SKILL.md
-- [ ] **16** Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor [id:: eko-dsk-16] [dependsOn:: eko-dsk-25] ^eko-dsk-16
+- [x] **16** Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor [id:: eko-dsk-16] [dependsOn:: eko-dsk-25] ^eko-dsk-16
   - oncelik:: P0
   - sorun:: S-0191
   - soru:: Doublepc geçişi dizüstündeki kaydı bekliyor; masaüstü kopyası hâlâ kaydedilmemiş. Dizüstündeki Doublepc değişikliklerini kim kaydedip eşitlesin?
@@ -181,6 +181,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
   - sorun:: S-0195
   - bulunan:: 1/1
   - oturum:: elle
+  - kanit:: kişi: K-0811 elle oturum izni · ölçüm: Doublepc dizüstünde olaylar.jsonl kaydedildi, masaüstünde 21 üretilmiş harita notu kaydedildi, iki yan birleştirildi (olaylar.jsonl birleşimi, json geçerli); gitea ve dizüstüne normal push; üç kopya aynı uçta, dizüstü ağacı temiz
 - [x] **25** Çözüm: yh kos teşhis (hata): kişinin "elle oturuma izin veriyorum" cevabını motor elle oturum diye tanımıyor, madde ağsız alt a [id:: eko-dsk-25] ^eko-dsk-25
   - oncelik:: P0
   - sorun:: S-0195
