@@ -59,10 +59,11 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - efor:: sonnet-medium
   - kilometre:: [[FAZ 6 C diski ve fiziksel düzen]]
   - kanit:: commit 4e06e6fd (motor/yolharitasi/ekip_kos.py: KOMUT_SINIRI aşılınca tam takım), commit 290bdfeb (araç hatası redi sınıra sayılmaz); test tests.test_ekip_al 38/38; ruff ve mypy temiz
-- [ ] **50** Önlem: takılı iç onarım tavanda yer tuttu, koşu durdu [id:: eko-ksf-50] ^eko-ksf-50
+- [x] **50** Önlem: takılı iç onarım tavanda yer tuttu, koşu durdu [id:: eko-ksf-50] ^eko-ksf-50
   - oncelik:: P1
   - ders:: takılı iç onarım tavanda yer tuttu, koşu durdu
   - kaynak:: ders takılı iç onarım tavanda yer tuttu, koşu durdu
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kilometre:: [[FAZ 6 C diski ve fiziksel düzen]]
+  - kanit:: commit 6835bdc9 (motor/yolharitasi/ic_onarim.py: takili — takılı madde iç onarım tavanında yer tutmaz); test tests.test_ic_onarim_90 6/6; ruff ve mypy temiz
