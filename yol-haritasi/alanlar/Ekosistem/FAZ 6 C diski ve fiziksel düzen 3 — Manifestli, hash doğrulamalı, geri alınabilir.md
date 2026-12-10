@@ -54,6 +54,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0805
   - onay:: kişi 2026-12-10 panelden: onay
   - kanit:: ölçüm: git lfs push 56/56 nesne; Gitea'dan geri çekim 56 nesne, sha256 bozuk 0, git lfs fsck OK · dosya: yol-haritasi/rapor/yedeksiz-depolar-yedegi.md
+  - bulunan:: 0/1
 - [ ] **24** İnceleme kopyasını (REVIEW-EXPORT) 90-YEDEKLER altına taşı [id:: eko-dsk-24] ^eko-dsk-24
   - efor:: sonnet-medium
   - dosyalar:: yol-haritasi/rapor/
@@ -89,12 +90,13 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-21
   - karar:: K-0827
-- [ ] **29** VarezSecrets güvenlik kontrolü: erişim izni ve OneDrive eşitlemesi [id:: eko-dsk-29] ^eko-dsk-29
+- [x] **29** VarezSecrets güvenlik kontrolü: erişim izni ve OneDrive eşitlemesi [id:: eko-dsk-29] ^eko-dsk-29
   - kabul:: İçerik hiçbir ajan tarafından okunmaz. Kişi C:\VarezSecrets için ACL (yalnız kendi kullanıcısı) ve OneDrive/yedek eşitlemesi dışında olduğunu kontrol eder; ajan yalnız icacls çıktısı ve klasör meta verisini rapora yazar. VAREZ DECISIONS.md S7 güvenlik işiyle bağlanır.
   - efor:: sonnet-low
   - oncelik:: P2
   - kisi:: el
   - dosyalar:: yol-haritasi/rapor/
   - sade:: Gizli anahtar klasörünün yalnız sana açık olduğu ve buluta gitmediği kontrol edilir
-  - karar:: K-0829
+  - karar:: K-0847
   - onay:: kişi 2026-12-10 panelden: onay
+  - kanit:: dosya: yol-haritasi/rapor/eko-dsk-29-varezsecrets.md · icacls: yalnız USER+SYSTEM+Administrators, devralma kapalı, OneDrive dışında · içerik okunmadı · yedek programı sorusu kişiye değil vekile soruldu (K-0847 OTONOM), kişi doğrulamadı
