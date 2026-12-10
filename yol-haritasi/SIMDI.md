@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (1233 / 1287 yaprak) · güncellendi 2026-12-10T22:05:27+03:00
+yol-haritasi · %95 (1235 / 1288 yaprak) · güncellendi 2026-12-10T22:54:48+03:00
 
 ▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-16|EKO-DSK-16]]** Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor · sırada
   Ekosistem › FAZ 6 C diski ve fiziksel düzen › 16
@@ -11,7 +11,6 @@ yol-haritasi · %95 (1233 / 1287 yaprak) · güncellendi 2026-12-10T22:05:27+03:
 1. [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-16|EKO-DSK-16]] Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor
 2. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-13|EKO-DSK-13]] Birleştir: ETERNALCOM içeriği VarezEternalcom'a (B1)
 3. [[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-30|EKO-DSK-30]] Eski inceleme kopyasını C kökünden kaldır (kişi onayıyla)
-4. [[Plan yürütücü 29 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-143|MOT-KOS-143]] Panel cevabı 'elle oturuma izin veriyorum' olan madde işçiye değil ana oturuma gitsin
 
 ## Engelli
 
@@ -26,4 +25,4 @@ yol-haritasi · %95 (1233 / 1287 yaprak) · güncellendi 2026-12-10T22:05:27+03:
 - [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor]] (dis)
 - [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202]] (dis)
 
-Biten / iptal yaprak: 1262
+Biten / iptal yaprak: 1264
