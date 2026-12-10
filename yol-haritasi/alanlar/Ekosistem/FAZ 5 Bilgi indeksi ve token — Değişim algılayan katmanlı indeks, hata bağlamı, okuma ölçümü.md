@@ -33,12 +33,13 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
     - oncelik:: P1
     - not:: İndeks kökü ayardan: [eko] indeks_koku (öntanım C:\VAREZ-SIRKET\04-INDEKS, makineye özel); ~/.yolharitasi/onbellek kullanılmaz (K-0655, F-0077/F-0078 çelişkisi)
     - kanit:: py -3.12 -m unittest tests.test_eko_indeks: 8/8; tests.test_altsurec_kodlama: 1/1; ruff temiz; mypy motor 185 dosya temiz; dosya: motor/yolharitasi/eko/indeks.py, tests/test_eko_indeks.py
-  - [ ] **2b** Artımlı [id:: eko-idx-2b] [dependsOn:: eko-idx-2a] ^eko-idx-2b
+  - [x] **2b** Artımlı [id:: eko-idx-2b] [dependsOn:: eko-idx-2a] ^eko-idx-2b
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - sade:: git diff --name-only + mtime / boyut; değişmeyen dosya okunmaz (test)
     - dosyalar:: motor/yolharitasi/eko/indeks.py, tests/test_eko_indeks.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 13/13 (tests.test_altsurec_kodlama tests.test_eko_indeks); ruff ve mypy temiz; dosya: motor/yolharitasi/eko/indeks.py, tests/test_eko_indeks.py (test_degismeyen_dosya_okunmaz)
   - [ ] **2c** Modül ve import haritası [id:: eko-idx-2c] [dependsOn:: eko-idx-2b] ^eko-idx-2c
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - sade:: Python ast, JS import / require, toml / json referansları → grafik kenarı

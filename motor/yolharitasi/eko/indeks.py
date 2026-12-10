@@ -1,7 +1,8 @@
-"""EKO-IDX-2a: ilk indeks — bir proje ağacının metadata / hash dökümü sqlite3'e yazılır.
+"""EKO-IDX-2a / 2b: artımlı indeks — bir proje ağacının metadata / hash dökümü sqlite3'e yazılır.
 
 İndeks makineye özeldir ve git'e girmez; kökü `.yolharitasi.toml` `[eko] indeks_koku` verir.
 Sembolik bağ ve junction izlenmez, böylece tarama kökün dışına çıkamaz. İçerik saklanmaz, yalnız özeti.
+Sonraki taramada boyutu ve mtime'ı aynı olup git'in değişmiş saymadığı dosya açılmaz, eski kaydı taşınır.
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ import os
 import re
 import sqlite3
 import stat
+import subprocess
 import tomllib
 from collections.abc import Iterator
 from contextlib import closing
@@ -34,6 +36,7 @@ class Sonuc(NamedTuple):
     dosya: int
     bayt: int
     atlanan: tuple[str, ...]  # okunamayan yollar ve izlenmeyen bağlar, köke göreli
+    okunan: int  # içeriği bu taramada okunan dosya
 
 
 def indeks_koku(kok: Path) -> Path:
@@ -105,19 +108,61 @@ def _kayit(yol: Path) -> tuple[int, int, str]:
     return boyut, mtime, ozet.hexdigest()
 
 
+def _git_degisen(kok: Path) -> set[str]:
+    """`git diff --name-only HEAD`, köke göreli. Depo ya da git yoksa boş: karar mtime / boyuta kalır."""
+    try:
+        r = subprocess.run(
+            ["git", "--no-optional-locks", "-c", "core.fsmonitor=false", "-C", str(kok),
+             "diff", "--name-only", "--no-renames", "--relative", "-z", "HEAD", "--"],
+            capture_output=True,
+            check=False,
+        )  # fmt: skip
+    except OSError:
+        return set()
+    if r.returncode != 0:
+        return set()
+    return set(r.stdout.decode("utf-8", "replace").split("\0")) - {""}
+
+
+def _eski(db: Path) -> dict[str, tuple[int, int, str]]:
+    """Önceki taramanın kayıtları; indeks yoksa, bozuksa ya da şeması farklıysa boş (tam tarama)."""
+    if not db.is_file():
+        return {}
+    try:
+        with closing(sqlite3.connect(db)) as bag:
+            if bag.execute("PRAGMA user_version").fetchone()[0] != SEMA_SURUMU:
+                return {}
+            return {s[0]: (s[1], s[2], s[3]) for s in bag.execute("SELECT yol, boyut, mtime_ns, sha256 FROM dosya")}
+    except sqlite3.Error:
+        return {}
+
+
 def indeksle(kok: Path) -> Sonuc:
-    """`kok` ağacını baştan tarar ve indeksi tek işlemde yeniler; yarıda kalırsa eski indeks durur."""
+    """`kok` ağacını tarar, yalnız değişeni okur ve indeksi tek işlemde yeniler; yarıda kalırsa eskisi durur."""
     kok = kok.resolve()
     if not kok.is_dir():
         raise YhHata(f"klasör yok: {kok}")
     db = db_yolu(kok)
     atlanan: list[str] = []
     satirlar: list[tuple[str, int, int, str]] = []
+    eski = _eski(db)
+    degisen = _git_degisen(kok) if eski else set()
+    okunan = 0
     for yol in _gez(kok, db.parent.resolve(), atlanan):
         goreli = yol.relative_to(kok).as_posix()
         try:
             goreli.encode("utf-8")
-            satirlar.append((goreli, *_kayit(yol)))
+            kayit = eski.get(goreli)
+            if kayit is not None and goreli not in degisen:
+                st = yol.stat()
+                if (st.st_size, st.st_mtime_ns) != kayit[:2]:
+                    kayit = None
+            else:
+                kayit = None
+            if kayit is None:
+                kayit = _kayit(yol)
+                okunan += 1
+            satirlar.append((goreli, *kayit))
         except (OSError, UnicodeEncodeError):
             atlanan.append(goreli)
     try:
@@ -133,4 +178,4 @@ def indeksle(kok: Path) -> Sonuc:
             bag.execute(f"PRAGMA user_version = {SEMA_SURUMU}")
     except (OSError, sqlite3.Error) as e:
         raise YhHata(f"indeks yazılamadı: {db}: {e}") from e
-    return Sonuc(db, len(satirlar), sum(s[1] for s in satirlar), tuple(atlanan))
+    return Sonuc(db, len(satirlar), sum(s[1] for s in satirlar), tuple(atlanan), okunan)

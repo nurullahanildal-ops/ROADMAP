@@ -1,15 +1,17 @@
-"""EKO-IDX-2a: ilk metadata / hash indeksi."""
+"""EKO-IDX-2a / 2b: metadata / hash indeksi ve artımlı tarama."""
 
 from __future__ import annotations
 
 import hashlib
 import os
+import shutil
 import sqlite3
 import subprocess
 import tempfile
 import unittest
 from contextlib import closing
 from pathlib import Path
+from unittest import mock
 
 from yolharitasi.eko import indeks
 from yolharitasi.hata import YhHata
@@ -37,6 +39,61 @@ class IndeksTest(unittest.TestCase):
     def _satirlar(self, db: Path) -> dict[str, tuple[int, int, str]]:
         with closing(sqlite3.connect(db)) as bag:
             return {s[0]: (s[1], s[2], s[3]) for s in bag.execute("SELECT * FROM dosya")}
+
+    def _okunanlar(self) -> tuple[indeks.Sonuc, set[str]]:
+        with mock.patch.object(indeks, "_kayit", wraps=indeks._kayit) as casus:
+            sonuc = indeks.indeksle(self.kok)
+        okunan = {c.args[0].relative_to(self.kok).as_posix() for c in casus.call_args_list}
+        self.assertEqual(sonuc.okunan, len(okunan))
+        return sonuc, okunan
+
+    def _git(self, *argv: str) -> None:
+        sabit = ["-c", "user.name=t", "-c", "user.email=t@t", "-c", "core.autocrlf=false", "-c", "commit.gpgsign=false"]
+        subprocess.run(["git", "-C", str(self.kok), *sabit, *argv], check=True, capture_output=True)
+
+    def test_degismeyen_dosya_okunmaz(self) -> None:
+        self._yaz("a.txt", "bir")
+        self._yaz("b.txt", "iki")
+        ilk, okunan = self._okunanlar()
+        self.assertEqual(okunan, {".yolharitasi.toml", "a.txt", "b.txt"})
+        once = self._satirlar(ilk.db)
+        sonuc, okunan = self._okunanlar()
+        self.assertEqual(okunan, set())
+        self.assertEqual(self._satirlar(sonuc.db), once)
+        self.assertEqual((sonuc.dosya, sonuc.bayt), (ilk.dosya, ilk.bayt))
+
+    def test_boyutu_ya_da_mtime_degisen_ve_yeni_dosya_okunur(self) -> None:
+        a = self._yaz("a.txt", "bir")
+        b = self._yaz("b.txt", "iki")
+        indeks.indeksle(self.kok)
+        eski = a.stat().st_mtime_ns
+        a.write_bytes(b"uzadi")
+        os.utime(a, ns=(eski, eski))
+        os.utime(b, ns=(eski + 10**9, eski + 10**9))
+        self._yaz("c.txt", "yeni")
+        sonuc, okunan = self._okunanlar()
+        self.assertEqual(okunan, {"a.txt", "b.txt", "c.txt"})
+        self.assertEqual(self._satirlar(sonuc.db)["a.txt"][2], hashlib.sha256(b"uzadi").hexdigest())
+
+    @unittest.skipUnless(shutil.which("git"), "git yok")
+    def test_gitin_degismis_saydigi_ayni_boyut_ve_mtime_ile_okunur(self) -> None:
+        yol = self._yaz("alt/ğ.txt", "aaa")
+        os.utime(yol, ns=(10**18, 10**18))
+        self._git("init", "-q")
+        self._git("add", "-A")
+        self._git("commit", "-q", "-m", "ilk")
+        for metin in ("bbb", "ccc"):
+            yol.write_bytes(metin.encode())
+            os.utime(yol, ns=(11 * 10**17, 11 * 10**17))
+            sonuc, okunan = self._okunanlar()
+        self.assertEqual(okunan, {"alt/ğ.txt"})
+        self.assertEqual(self._satirlar(sonuc.db)["alt/ğ.txt"][2], hashlib.sha256(b"ccc").hexdigest())
+
+    def test_farkli_semali_indeks_bastan_okunur(self) -> None:
+        db = indeks.indeksle(self.kok).db
+        with closing(sqlite3.connect(db)) as bag:
+            bag.execute("PRAGMA user_version = 99")
+        self.assertEqual(self._okunanlar()[1], {".yolharitasi.toml"})
 
     def test_metadata_ve_ozet(self) -> None:
         yol = self._yaz("alt/ğ.py", "x = 1\n")
