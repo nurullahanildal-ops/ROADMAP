@@ -240,12 +240,13 @@ _OZET_SINIFLARI = (
 )
 
 
-def bekleme_ozeti(h: Harita, sinir: int = 5) -> str:
+def bekleme_ozeti(h: Harita, sinir: int = 5, hepsi: bool = False) -> str:
     """Hazır olmayan açık yaprakların neden özeti (2026-12-10: panel "bekliyor" derken neyi beklediği görünmüyordu):
-    "35 bağımlılık · 12 faz kapısı (FAZ 6 …) · 3 kişi kapısı (EKO-DSK-13, …)". Kapsam bu makinenin `[kos] yalniz`ı."""
+    "35 bağımlılık · 12 faz kapısı (FAZ 6 …) · 3 kişi kapısı (EKO-DSK-13, …)". Kapsam bu makinenin `[kos] yalniz`ı;
+    `hepsi`: bütün proje (ödünç alan makine kendi kapsamı bitince)."""
     from .sira import bekleme_nedeni, dalda_mi, havuzda, kapsam
 
-    dallar = kapsam(h)
+    dallar = [] if hepsi else kapsam(h)
     say: dict[str, list[str]] = {}
     fazlar: set[str] = set()
     for x in h.maddeler.values():
@@ -2225,6 +2226,15 @@ def _sonraki(
         if soru:
             return _dur(f"kişi: {soru} soru bekliyor · {atlanan} madde atlandı (yh sor bekleyen_sorular)")
         if not acik:
+            from .sira import genis_kapsam, odunc_acik
+
+            if odunc_acik(h):
+                # 2026-12-10: laptop yalnız kendi kapsamı bittiği için "plan bitti" yazıyordu; kişi koşu bitti sandı.
+                # Ödünç de bir şey bulamadı: bütün projede neyin beklendiği görünsün (sürücü uyanık bekler).
+                with genis_kapsam():
+                    ozet = bekleme_ozeti(h, hepsi=True)
+                metin = "plan bitti (bu makinenin kapsamı); ödünç alınacak hazır iş yok"
+                return _dur(metin + (f" · kalan: {ozet}" if ozet else ""))
             return _dur("plan bitti")
         ozet = bekleme_ozeti(h)
         return _dur(f"sırada hazır madde yok ({acik} açık yaprak kapı / bekleme arkasında)" + (f" · {ozet}" if ozet else ""))
