@@ -64,3 +64,10 @@ kilometre: "[[FAZ 1 Ortak Git altyapısı]]"
   - bulundu:: eko-dsk-20
   - karar:: K-0803
   - iptal:: yanlış faz: kapanmış FAZ 1 kapısını açtı; EKO-DSK altına taşındı
+- [ ] **32** kur.ps1 yeni kurulumda LFS sunucusunu da açsın [id:: eko-git-32] ^eko-git-32
+  - efor:: sonnet-medium
+  - dosyalar:: araclar/gitea/kur.ps1,tests/test_gitea_kur.py
+  - sade:: Sunucu baştan kurulursa büyük dosya desteği kendiliğinden açık gelsin
+  - kuyruk:: sonra
+  - bulundu:: eko-dsk-23
+  - kilometre:: [[FAZ 6 C diski ve fiziksel düzen]]

@@ -17,7 +17,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0797
   - onay:: kişi 2026-12-10: 'Yedeği al' (Gitea push + bundle sorusuna cevap, sohbet)
   - kanit:: ölçüm: 10 depo Gitea'da özel depo, dallar yerel ile eşit; 10 bundle git bundle verify tamam; FiveM LFS 56 nesne zip sha256 eşit; kişi: 2026-12-10 'Yedeği al'; dosya: yol-haritasi/rapor/yedeksiz-depolar-yedegi.md
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **21** Taşıma yedeği kopyalarını sil, manifestler kalsın (19 GB) [id:: eko-dsk-21] [dependsOn:: eko-dsk-20] ^eko-dsk-21
   - efor:: sonnet-low
   - oncelik:: P1
@@ -43,7 +43,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-17
   - karar:: K-0801
-- [ ] **23** Gitea'da LFS sunucusunu aç, FiveM-Dev LFS nesnelerini it [id:: eko-dsk-23] ^eko-dsk-23
+- [x] **23** Gitea'da LFS sunucusunu aç, FiveM-Dev LFS nesnelerini it [id:: eko-dsk-23] ^eko-dsk-23
   - efor:: sonnet-low
   - oncelik:: P2
   - kisi:: onay
@@ -52,6 +52,8 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-20
   - karar:: K-0805
+  - onay:: kişi 2026-12-10 panelden: onay
+  - kanit:: ölçüm: git lfs push 56/56 nesne; Gitea'dan geri çekim 56 nesne, sha256 bozuk 0, git lfs fsck OK · dosya: yol-haritasi/rapor/yedeksiz-depolar-yedegi.md
 - [ ] **24** İnceleme kopyasını (REVIEW-EXPORT) 90-YEDEKLER altına taşı [id:: eko-dsk-24] ^eko-dsk-24
   - efor:: sonnet-medium
   - dosyalar:: yol-haritasi/rapor/
@@ -95,3 +97,4 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - dosyalar:: yol-haritasi/rapor/
   - sade:: Gizli anahtar klasörünün yalnız sana açık olduğu ve buluta gitmediği kontrol edilir
   - karar:: K-0829
+  - onay:: kişi 2026-12-10 panelden: onay

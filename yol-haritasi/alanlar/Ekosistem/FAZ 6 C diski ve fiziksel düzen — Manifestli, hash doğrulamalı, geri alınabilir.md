@@ -86,6 +86,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - onay:: kişi 2026-12-10 önceden: onay (panelden, 2026-12-10) (K-0841)
   - [x] **3e** Ortak varlıklar ve referanslar [id:: eko-dsk-3e] [dependsOn:: eko-dsk-3b] ^eko-dsk-3e
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - dosyalar:: yol-haritasi/rapor/
