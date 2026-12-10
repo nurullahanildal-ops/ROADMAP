@@ -109,3 +109,14 @@ Amaç: Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar dur
   - oncelik:: P0
   - sorun:: S-0063
   - kanit:: test 3/3 düşen üç test (tests/test_sorgu_uygula.py, tests/test_sorgu_taze.py, tests/test_uctan_uca_paralel_72b.py) çalışma ağacında geçiyor; HEAD kopyasında 3 düşüyor: düzeltmeler commit'siz (dosya: motor/yolharitasi/sorgu_uygula.py · dosya: motor/yolharitasi/cli.py · dosya: motor/yolharitasi/kos.py), sürücü commit'leyince kapanır · ruff/mypy temiz
+- [x] **144** Çözüm: Skill sağlığı: «mot-kos» eşik aştı [id:: mot-kos-144] ^mot-kos-144
+  - oncelik:: P2
+  - sorun:: S-0210
+  - soru:: «mot-kos» skill'i kullanılan işlerde ortalama 1922461 token, skill'siz işlerin 4,5 katı. Bu skill güncellensin mi?
+  - secenek:: Güncelle: skill-creator eval ile ölç, açıklamayı ve talimatı düzelt
+  - secenek:: Olduğu gibi kalsın
+  - secenek:: Bu projede kullanma
+  - oneri:: Güncelle: skill-creator eval ile ölç, açıklamayı ve talimatı düzelt
+  - soru_makine:: laptop
+  - karar:: K-0860
+  - kanit:: test 21/21 tests/test_tetik_eval.py tests/test_belge_test_kurali_94.py · dosya: tests/e2e/tetik/mot-kos.json · tetik küme: mot-kos 11+13 biçim uygun · ölçüm skill metni 4017 → 2945 bayt · ruff/mypy temiz · gerçek Claude tetik ölçümü koşulmadı (ağ/jeton, kişi koşar)

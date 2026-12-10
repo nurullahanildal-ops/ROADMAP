@@ -179,7 +179,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
   - soru_makine:: ana
   - karar:: K-0811
   - sorun:: S-0195
-  - bulunan:: 0/1
+  - bulunan:: 1/1
   - oturum:: elle
 - [x] **25** Çözüm: yh kos teşhis (hata): kişinin "elle oturuma izin veriyorum" cevabını motor elle oturum diye tanımıyor, madde ağsız alt a [id:: eko-dsk-25] ^eko-dsk-25
   - oncelik:: P0

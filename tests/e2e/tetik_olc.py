@@ -44,6 +44,7 @@ KAYNAK = {
     "eko-git": ".claude/skills/eko-git/SKILL.md",
     "mot-bas": ".claude/skills/mot-bas/SKILL.md",
     "mot-bey": ".claude/skills/mot-bey/SKILL.md",
+    "mot-kos": ".claude/skills/mot-kos/SKILL.md",
     "yh": "skills/yh/SKILL.md",
     "yh-fikir": "commands/yh-fikir.md",
     "yh-kos": "commands/yh-kos.md",
