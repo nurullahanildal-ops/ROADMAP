@@ -131,6 +131,15 @@ class TestGiteaKurBetik(unittest.TestCase):
             self.assertIn(satir, self.icerik)
         self.assertNotIn('DOMAIN             = localhost', self.icerik)
 
+    def test_yeni_kurulumda_lfs_acik(self):
+        # EKO-GIT-32: LFS sunucusu yeni app.ini'de açık; nesneler veri klasöründe
+        bas = self.icerik.index('$APP_INI = @"')
+        app_ini = self.icerik[bas:self.icerik.index('$ayarlar = [ordered]')]
+        server = app_ini[app_ini.index('[server]'):app_ini.index('[database]')]
+        self.assertIn('LFS_START_SERVER   = true', server)
+        self.assertIn('[lfs]\nPATH = $LFS_KOK', app_ini)
+        self.assertIn('$LFS_KOK         = "$VERI_KOK\\lfs"', self.icerik)
+
     @unittest.skipUnless(shutil.which('powershell'), 'powershell yok')
     def test_kurulu_app_ini_gizli_anahtar_korunur(self):
         # Yalniz islev kosulur; betigin geri kalani calismaz
