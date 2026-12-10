@@ -458,3 +458,20 @@ class BayrakOlayTesti(KosTabani):
         kos.kaydet(self.ayar, self.bir, "durum: bitti")
         k = [o for o in olay.oku(self.ayar.durum_dizini) if o.get("olay") == "kos_kaydet"][-1]
         self.assertNotIn("bayrak", k)
+
+
+class PanelElleOturumTesti(KosTabani):
+    """MOT-KOS-143: panelde "elle oturuma izin veriyorum" denen madde ağsız işçiye gitmez."""
+
+    CEVAP = "Elle oturuma izin veriyorum: masaüstünden dizüstüne bağlanıp kaydetsin (panelden, 2026-12-10)"
+
+    def test_cevap_maddeyi_ana_oturuma_verir(self) -> None:
+        from yolharitasi import bilgi
+
+        k = bilgi.karar_yaz(self.ayar, "Kaydı kim eşitlesin?", self.CEVAP, "madde", self.bir)
+        islem._alan(self.ayar, self.bir, "karar", k.id)  # `oturum:: elle` yazılmamış eski cevap
+        kod = self.kod(self.bir)
+        self.assertEqual(kos.yurut(self.ayar, self.bir, "opus"), f"{kod} {kos.ANA_SSH}")
+        p = kos.sonraki(self.ayar, gozetimsiz=True, baglam_denetle=False)
+        self.assertNotIn(f"PAKET {kod}\n", p)
+        self.assertEqual(self.harita().madde(self.bir).deger("oturum"), "elle")

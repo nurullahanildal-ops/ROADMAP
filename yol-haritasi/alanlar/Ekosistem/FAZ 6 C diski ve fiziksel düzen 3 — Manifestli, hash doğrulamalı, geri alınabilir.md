@@ -110,3 +110,4 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-24
   - karar:: K-0851
+  - oncelik:: P3
