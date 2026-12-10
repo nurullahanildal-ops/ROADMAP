@@ -115,6 +115,34 @@ class VekilGecisTesti(_Ev, KasaTesti):
         self.assertNotEqual(self.harita().madde(ID).kutu, "?")
 
 
+class VekilMakineSorusuTesti(_Ev, KasaTesti):
+    """MOT-KOS-142: işin hangi bilgisayarda yürüyeceğini vekil seçmez (K-0751, K-0765)."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.ev_kur()
+        vekil.ac()
+
+    def test_makine_sorusu_kisiye_kalir(self) -> None:
+        secenekler = ("yalnız diske dokunan maddeler", "bütün FAZ 6 alanı")
+        soru_koy(self.ayar, "Masaüstüne bağlanacak FAZ 6 kapsamı ne olsun?", secenekler, secenekler[0])
+        r = vekil.gecis(self.ayar)
+        self.assertEqual(r["cevaplanan"], [])
+        self.assertIn("kritik: masaüstüne", [n for _, n in r["kalan"]])
+        self.assertEqual(bilgi.kararlar(self.ayar), [])
+
+    def test_makine_ve_sahiplik_terimleri_kritik(self) -> None:
+        for soru in (
+            "Makine sınırı eksikliği nasıl çözülsün?",
+            "Laptopun tuttuğu sahipliği bırakalım mı?",
+            "Bu alan hangi bilgisayarda yürüsün?",
+            "makine_alan tablosuna alan eklensin mi?",
+            "Maddeye makine:: yazılsın mı?",
+        ):
+            self.assertIsNotNone(suzgec.kritik(self.ayar, soru), soru)
+        self.assertIsNone(suzgec.kritik(self.ayar, "Liste kaç gün tutulsun?"))
+
+
 class SahteModel:
     """Katman 2 taklidi: istemleri toplar, verilen cevabı ve token sayısını döner."""
 
