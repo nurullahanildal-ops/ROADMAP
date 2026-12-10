@@ -64,7 +64,8 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0849
   - oncelik:: P3
   - kanit:: dosya: yol-haritasi/rapor/eko-dsk-24-review-export.md · ölçüm: 1957 dosya, kaynak, yedek ve hedef ağaç özeti eşit; K-0849: eski yer silinmedi
-- [ ] **26** Masaüstü kısayolları eski proje yollarını gösteriyor (Atölye, Voice Control) [id:: eko-dsk-26] ^eko-dsk-26
+  - bulunan:: 0/1
+- [x] **26** Masaüstü kısayolları eski proje yollarını gösteriyor (Atölye, Voice Control) [id:: eko-dsk-26] ^eko-dsk-26
   - efor:: sonnet-medium
   - oncelik:: P2
   - dosyalar:: yol-haritasi/rapor/
@@ -72,6 +73,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-3c
   - karar:: K-0823
+  - kanit:: dosya: yol-haritasi/rapor/eko-dsk-26-kisayollar.md · ölçüm: 2 kısayol güncellendi, 2/2 yeni hedef diskte var
 - [ ] **27** VAREZ yerel commit'lerini uzak depoya it (219 commit) [id:: eko-dsk-27] ^eko-dsk-27
   - efor:: sonnet-medium
   - oncelik:: P1
