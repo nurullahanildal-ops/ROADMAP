@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (1251 / 1295 yaprak) · güncellendi 2026-12-11T01:31:14+03:00
+yol-haritasi · %96 (1252 / 1296 yaprak) · güncellendi 2026-12-11T01:32:54+03:00
 
 ▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|EKO-DSK-3d]]** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP · sırada
   Ekosistem › FAZ 6 C diski ve fiziksel düzen › 3 › 3d
@@ -26,4 +26,4 @@ yol-haritasi · %96 (1251 / 1295 yaprak) · güncellendi 2026-12-11T01:31:14+03:
 - [[S-0213 Depo taşıma koşu dururken, depo dışından açılan ot]] (dis)
 - [[S-0217 Doublepc harita kopyası herkese açık depoda izsiz]] (guvenlik)
 
-Biten / iptal yaprak: 1280
+Biten / iptal yaprak: 1281

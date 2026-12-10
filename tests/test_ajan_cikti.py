@@ -90,6 +90,21 @@ class NabizTesti(unittest.TestCase):
         nabiz, _ = self._nabiz({"ekip": {"nabiz_cikti": True}})
         self.assertEqual(nabiz, ["gizli olmayan satır", f"password={GIZLI}"])
 
+    def test_listede_olmayan_ajan_alani_uzaga_gitmez(self) -> None:
+        ajan = operasyon._ajan({"kod": "X-1"}, None, 100.0, lambda p: True, set()) | {"yeni_alan": "yerel veri"}
+        yerel = dict.fromkeys((
+            "durum", "bekliyor", "surucu", "asama", "dur_istegi", "duraklatilan", "tam_test", "testler", "vekil",
+            "dal", "sha", "kosu", "son_cikis", "kontrol_son",
+        )) | {"olaylar": [], "ajanlar": [ajan]}
+        with mock.patch.object(operasyon, "yerel", return_value=yerel):
+            giden = operasyon.nabiz_ozeti(self._ayar({}))["ajanlar"][0]
+        self.assertEqual(set(giden), operasyon.NABIZ_AJAN_ALANLARI | {"cikti"})
+
+    def test_her_ajan_alani_icin_karar_verilmis(self) -> None:
+        # Yeni alan eklendiyse: uzağa gidecekse NABIZ_AJAN_ALANLARI'na, gitmeyecekse buradaki yerel kümeye yaz.
+        alanlar = set(operasyon._ajan({"kod": "X-1"}, None, 100.0, lambda p: True, set()))
+        self.assertEqual(alanlar, operasyon.NABIZ_AJAN_ALANLARI | {"cikti", "adimlar"})
+
 
 def _akis(arac: str, govde: Any, kimlik: str = "t1") -> list[str]:
     cagri = {"type": "tool_use", "id": kimlik, "name": arac, "input": {}}

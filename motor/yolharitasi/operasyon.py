@@ -411,20 +411,25 @@ def yerel(ayar: Ayar, saat: Callable[[], float] = time.time, yasiyor: Callable[[
     }
 
 
+# Eşe giden ajan alanları. `_ajan`'a eklenen alan burada yoksa uzağa gitmez (öntanımlı boş, S-0190).
+NABIZ_AJAN_ALANLARI = frozenset((
+    "yuva", "kod", "id", "baslik", "model", "efor", "hesap", "yer", "makine", "baslangic", "adim", "arac", "ayrinti",
+    "arac_zaman", "arac_bitti", "nabiz", "etkinlik", "durum", "sessiz_sn", "pid", "pid_yasiyor", "asama", "test",
+))
+
+
 def nabiz_ozeti(ayar: Ayar, saat: Callable[[], float] = time.time) -> dict[str, Any]:
-    """Eşe nabızla giden ayrıntı (`op`): ajanlar (adım halkası olmadan), test, vekil, kontrol işaretleri, son olaylar.
-    Ölçüm nabzın kendi alanında gider. Ajanın terminal çıktısı (`cikti`) öntanımlı boş gider (S-0190)."""
+    """Eşe nabızla giden ayrıntı (`op`): ajanlar (yalnız `NABIZ_AJAN_ALANLARI`), test, vekil, kontrol işaretleri, son
+    olaylar. Ölçüm nabzın kendi alanında gider. Ajanın terminal çıktısı (`cikti`) öntanımlı boş gider (S-0190)."""
     y = yerel(ayar, saat, olcum=False)
     # `[ekip] nabiz_cikti = true`: çıktı da uzağa gider. Maske her sırrı tanımaz; açık depoda açma.
     cikti_tasi = ayar.ham.get("ekip", {}).get("nabiz_cikti") is True
-    for a in y["ajanlar"]:
-        a.pop("adimlar", None)
-        if not cikti_tasi:
-            a["cikti"] = []
+    ajanlar = [{k: v for k, v in a.items() if k in NABIZ_AJAN_ALANLARI} | {"cikti": a["cikti"] if cikti_tasi else []}
+               for a in y["ajanlar"]]
     return {k: y[k] for k in (
         "durum", "bekliyor", "surucu", "asama", "dur_istegi", "duraklatilan", "ajanlar", "tam_test", "testler", "vekil",
         "dal", "sha", "kosu", "son_cikis", "kontrol_son",
-    )} | {"surum": SURUM, "olaylar": y["olaylar"][-NABIZ_OLAY:]}
+    )} | {"ajanlar": ajanlar, "surum": SURUM, "olaylar": y["olaylar"][-NABIZ_OLAY:]}
 
 
 def nabiz_imzasi(op: dict[str, Any]) -> dict[str, Any]:
