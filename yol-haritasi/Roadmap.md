@@ -10,7 +10,7 @@ Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 ▶ **Şimdi:** [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|EKO-DSK-3d Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP]] · Ekosistem › FAZ 6 C diski ve fiziksel düzen › 3 › 3d
 **Sıradaki:** 2. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-2a|EKO-BYN-2a]] · 3. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1b|EKO-BYN-1b]] · 4. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-2b|EKO-BYN-2b]]
 **Açık sorunlar (5):** [[S-0190 Ajan terminal çıktısı nabızla herkese açık depoya|S-0190]] · [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor|S-0203]] · [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202|S-0211]] · [[S-0213 Depo taşıma koşu dururken, depo dışından açılan ot|S-0213]] · [[S-0217 Doublepc harita kopyası herkese açık depoda izsiz|S-0217]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (1053 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (1049 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -97,8 +97,8 @@ flowchart TD
     - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-5b|5b Yetenek arama]] · sıra 8
   - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-6|6 Yayın kapısı]] · sıra 11
     - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-6a|6a Yayımla komutu]] · sıra 11
-    - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-6b|6b Hazır olmayan çağrılmaz]] · sıra 13
-  - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7|7 Kap CLAUDE.md genel beyni içe aktarsın]] · sıra 12
+    - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-6b|6b Hazır olmayan çağrılmaz]] · sıra 12
+  - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7|7 Kap CLAUDE.md genel beyni içe aktarsın]] · sıra 13
 - **[[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü|FAZ 5 Bilgi indeksi ve token]]**
   - ★ [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-1|1 Taban ölçüm]] · sıra —
     - ★ [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-1a|1a Okuma ölçümü]] · sıra —

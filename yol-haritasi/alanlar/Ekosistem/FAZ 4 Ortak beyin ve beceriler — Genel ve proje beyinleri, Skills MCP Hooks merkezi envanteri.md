@@ -105,3 +105,4 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
   - sade:: Çalışma merkezinin talimat dosyası genel beyni tek satırla çağırır
   - bulundu:: eko-byn-1a
   - karar:: K-0867
+  - oncelik:: P3
