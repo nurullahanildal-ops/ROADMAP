@@ -27,10 +27,11 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: motor/yolharitasi/eko/tasima.py _uzun_git_yolu: taşıma manifesti, hedefte 260 karakteri aşan .git yolu varsa core.longpaths uyarısını riske yazar; tests/test_eko_tasima.py + tests/test_toplama_uygula.py 51/51 test OK, ruff temiz, mypy motor temiz
-- [ ] **46** Önlem: Koşu sürerken laptop dalı sınamak masaüstünü işsiz bırakır [id:: eko-ksf-46] ^eko-ksf-46
+- [x] **46** Önlem: Koşu sürerken laptop dalı sınamak masaüstünü işsiz bırakır [id:: eko-ksf-46] ^eko-ksf-46
   - oncelik:: P1
   - ders:: Koşu sürerken laptop dalı sınamak masaüstünü işsiz bırakır
   - kaynak:: ders Koşu sürerken laptop dalı sınamak masaüstünü işsiz bırakır
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kilometre:: [[FAZ 3 Ortak sözleşmeler ve çekirdek]]
+  - kanit:: commit f13a48e8; test 54/54 (tests.test_ekip_sina_onceden, test_ekip_kos, test_ekip_esit); ruff temiz; mypy 182 dosya temiz
