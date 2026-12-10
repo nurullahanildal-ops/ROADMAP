@@ -113,3 +113,13 @@ Listeye bilerek alınmayanlar (karar sende): `node_modules` / `dist` / `.gradle`
 `~\.cache\huggingface` (11 GB, ses modelleri kullanılıyor), başlangıçta açılan Ollama (model yok, kaldırılabilir).
 
 Kalıcı düzeltme (madde): VAREZ yedeğine döndürme kuralı ve yedek yeri `C:\VAREZ_BACKUPS\varez`.
+
+Uygulandı 2026-12-10 (kişi: hepsini sil): 213 yol, 31,2 GB silindi; boş alan 111 GB. VAREZ yedeklerinden 10 zip kaldı.
+S15 yarım: `npm cache clean` önbelleği boşalttı ama 3,0 GB'ın asıl sahibi `_npx` (npx ile çalışan MCP sunucularının paketleri,
+şu an kullanımda); silinmedi, silinirse sunucular bir sonraki açılışta ağdan yeniden indirir.
+
+## 7. Üç kopya kalıyor (sonraki karar)
+
+Taşınan her proje şu an üç yerde: yeni yer (02-PROJELER), karantina (19 GB) ve taşıma yedeği
+`C:\VAREZ_BACKUPS\tasima\2026-12-10\` (19 GB). Karantina ve yedek birebir aynı içerik. Öneri: yedek kopyalar şimdi
+silinsin (manifestler kalsın), karantina 2026-12-17'de (EKO-DSK-18). Kişi onayı bekliyor.
