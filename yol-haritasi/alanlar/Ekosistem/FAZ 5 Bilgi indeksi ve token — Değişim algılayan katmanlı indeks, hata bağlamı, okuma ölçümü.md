@@ -26,12 +26,13 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
 - [ ] **2** Metadata / hash indeksi [id:: eko-idx-2] ^eko-idx-2
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
-  - [ ] **2a** İlk indeks [id:: eko-idx-2a] [dependsOn:: eko-dsk-2a] ^eko-idx-2a
+  - [x] **2a** İlk indeks [id:: eko-idx-2a] [dependsOn:: eko-dsk-2a] ^eko-idx-2a
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: motor/yolharitasi/eko/indeks.py, tests/test_eko_indeks.py
     - efor:: sonnet-medium
     - oncelik:: P1
     - not:: İndeks kökü ayardan: [eko] indeks_koku (öntanım C:\VAREZ-SIRKET\04-INDEKS, makineye özel); ~/.yolharitasi/onbellek kullanılmaz (K-0655, F-0077/F-0078 çelişkisi)
+    - kanit:: py -3.12 -m unittest tests.test_eko_indeks: 8/8; tests.test_altsurec_kodlama: 1/1; ruff temiz; mypy motor 185 dosya temiz; dosya: motor/yolharitasi/eko/indeks.py, tests/test_eko_indeks.py
   - [ ] **2b** Artımlı [id:: eko-idx-2b] [dependsOn:: eko-idx-2a] ^eko-idx-2b
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - sade:: git diff --name-only + mtime / boyut; değişmeyen dosya okunmaz (test)
