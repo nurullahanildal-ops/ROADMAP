@@ -38,21 +38,24 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - oncelik:: P2
   - kanit:: test 22/22 (test_sinama_kuyruk, test_sinama, test_guvenlik_sinama_139); ruff temiz; mypy temiz; dosya: motor/yolharitasi/sinama.py, tests/test_sinama_kuyruk.py
-- [ ] **137c** Geçici dalda koşu [id:: mot-kos-137c] [dependsOn:: mot-kos-137b] ^mot-kos-137c
+- [x] **137c** Geçici dalda koşu [id:: mot-kos-137c] [dependsOn:: mot-kos-137b] ^mot-kos-137c
   - ust:: mot-kos-137
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - sade:: testler sabit SHA'dan açılan geçici dalda koşar, sonra temizlenir
   - dosyalar:: motor/yolharitasi/sinama.py, tests/test_sinama_kuyruk.py
   - efor:: sonnet-medium
   - oncelik:: P3
-- [ ] **137d** Elle commit kuyruğa [id:: mot-kos-137d] [dependsOn:: mot-kos-137c, mot-ekp-23] ^mot-kos-137d
+  - kanit:: test 20/20, ruff temiz, mypy temiz; dosya: motor/yolharitasi/sinama.py, tests/test_sinama_kuyruk.py
+- [x] **137d** Elle commit kuyruğa [id:: mot-kos-137d] [dependsOn:: mot-kos-137c, mot-ekp-23] ^mot-kos-137d
   - ust:: mot-kos-137
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - sade:: ana dala gelen her commit, elle olsa da, test kuyruğuna girer
   - dosyalar:: motor/yolharitasi/kos.py, tests/test_sinama_kuyruk.py
   - efor:: sonnet-medium
   - oncelik:: P3
-- [ ] **138a** Zincirleme seçici [id:: mot-kos-138a] [dependsOn:: mot-ekp-22] ^mot-kos-138a
+  - kanit:: kos.sinama_kuyruguna_ekle: durum dizininde sinama_kuyruk.json, tekrar sha girmez; madde_commit her commit'i kuyruğa yazar. test 64/64 (test_ekip_kos, test_test_secimi_92, test_sinama_kuyruk), ruff+mypy temiz. dosya: motor/yolharitasi/kos.py, tests/test_sinama_kuyruk.py. Elle yh bitti yolu (koruma.elle_commit) kapsam dışı: yeni madde açıldı
+  - bulunan:: 1/1
+- [x] **138a** Zincirleme seçici [id:: mot-kos-138a] [dependsOn:: mot-ekp-22] ^mot-kos-138a
   - ust:: mot-kos-138
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - sade:: değişen dosyayı dolaylı kullanan testler de seçilir; her zaman koşan testler eklenir
@@ -60,14 +63,16 @@ kod: MOT-KOS
   - efor:: sonnet-medium
   - karar:: K-0669
   - oncelik:: P3
-- [ ] **138b** L0–L3 seviyeleri [id:: mot-kos-138b] [dependsOn:: mot-kos-138a] ^mot-kos-138b
+  - kanit:: test 20/20 (test_kos_etkilenen + test_test_secimi_92), ruff ve mypy temiz; geniş kos test alt kümesi zaman aşımına uğradı, tamamlanmadı
+- [x] **138b** L0–L3 seviyeleri [id:: mot-kos-138b] [dependsOn:: mot-kos-138a] ^mot-kos-138b
   - ust:: mot-kos-138
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - sade:: hızlı denetim, etkilenen testler, alt sistem, tam takım ayrı seviyeler olur
   - dosyalar:: motor/yolharitasi/sinama.py, tests/test_sinama.py
   - efor:: sonnet-medium
   - oncelik:: P3
-- [ ] **139** Makine profili ve politika [id:: mot-kos-139] ^mot-kos-139
+  - kanit:: test 11/11 (test_sinama), ruff ve mypy temiz. dosya: motor/yolharitasi/sinama.py, tests/test_sinama.py
+- [x] **139** Makine profili ve politika [id:: mot-kos-139] ^mot-kos-139
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - efor:: sonnet-medium
   - [x] **139a** Ölçülen profil [id:: mot-kos-139a] ^mot-kos-139a
@@ -84,21 +89,24 @@ kod: MOT-KOS
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: test_sinama 5/5 geçti; ruff ve mypy temiz; dosya: motor/yolharitasi/sinama.py, tests/test_sinama.py
-  - [ ] **139c** test_kos bölme [id:: mot-kos-139c] [dependsOn:: mot-kos-139b] ^mot-kos-139c
+  - [x] **139c** test_kos bölme [id:: mot-kos-139c] [dependsOn:: mot-kos-139b] ^mot-kos-139c
     - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
     - sade:: en uzun test dosyası (345 sn) test kimliği düzeyinde parçalanır
-    - dosyalar:: tests/test_kos.py
+    - dosyalar:: tests/test_kos.py, tests/kos_taban.py
     - efor:: sonnet-medium
     - oncelik:: P2
-  - [ ] **139d** Sürücü son PASS SHA'sı [id:: mot-kos-139d] [dependsOn:: mot-kos-139c] ^mot-kos-139d
+    - kanit:: test: test_kos 4 dosyaya bölündü (test_kos, _b, _c, _d), 103 test, hepsi geçti (OK); ruff temiz; mypy temiz; dosya: tests/test_kos.py, tests/test_kos_b.py, tests/test_kos_c.py, tests/test_kos_d.py, tests/kos_taban.py
+  - [x] **139d** Sürücü son PASS SHA'sı [id:: mot-kos-139d] [dependsOn:: mot-kos-139c] ^mot-kos-139d
     - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
     - sade:: koşu sürücüsü geliştirme ağacı yerine son geçen SHA'yı çalıştırır
     - dosyalar:: motor/yolharitasi/kos.py, tests/test_kos_surucu.py
     - efor:: sonnet-medium
     - oncelik:: P3
-  - [ ] **139e** Gitea gece tek koşu [id:: mot-kos-139e] [dependsOn:: mot-kos-139d] ^mot-kos-139e
+    - kanit:: test_kos_surucu 3/3 + test_kos, _b, _c, _d geçti; ruff temiz; mypy temiz; kos.py: son_pass_yaz/son_pass_sha, tam takım geçince SHA kaydı; dosya: motor/yolharitasi/kos.py, tests/test_kos_surucu.py
+  - [x] **139e** Gitea gece tek koşu [id:: mot-kos-139e] [dependsOn:: mot-kos-139d] ^mot-kos-139e
     - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
     - sade:: masaüstündeki iki saatte bir tam test gece bire iner; tam takım boştaki makinede koşar
-    - dosyalar:: .gitea/workflows/ci.yml
+    - dosyalar:: .gitea/workflows/ci.yml, tests/test_gitea_ci.py
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 13/13: tests.test_gitea_ci tests.test_ci_kirmizi

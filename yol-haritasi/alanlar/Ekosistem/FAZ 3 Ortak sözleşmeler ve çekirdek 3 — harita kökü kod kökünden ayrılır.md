@@ -47,6 +47,7 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - bulundu:: eko-ckr-12a
   - karar:: K-0691
   - kanit:: test 93/93 tests/test_eko_katalog.py ve ilgili eko testleri · ruff/mypy temiz · dosya: motor/yolharitasi/eko/katalog.py · dosya: tests/test_eko_katalog.py
+  - oncelik:: P3
 - [x] **15** Hafif kimlikten harita köküne yönlenme [id:: eko-ckr-15] ^eko-ckr-15
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/ayar.py,tests/test_uzak_harita.py

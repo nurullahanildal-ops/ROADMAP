@@ -215,6 +215,20 @@ class ProjeKaydolTesti(KasaTesti):
         with self.assertRaises(YhHata):
             proje.kaydol(self.ayar, self._gecici / "yok")
 
+    def test_tam_harita_varsa_durur_gecisi_soyler(self) -> None:
+        ayar_dosyasi = self.hedef / ".yolharitasi.toml"
+        ayar_dosyasi.write_text('[proje]\nad = "Eski"\nharita = "plan"\n', encoding="utf-8")
+        (self.hedef / "plan").mkdir()
+        once = ayar_dosyasi.read_bytes()
+        with self.assertRaisesRegex(YhHata, "FAZ 6"):
+            proje.kaydol(self.ayar, self.hedef)
+        self.assertFalse((self.ayar.harita / "eko" / "projeler.toml").exists(), "kayıt yazılmaz")
+        self.assertEqual(ayar_dosyasi.read_bytes(), once, "eski proje bozulmaz")
+
+    def test_hafif_kimlik_kaydolur(self) -> None:
+        (self.hedef / ".yolharitasi.toml").write_text('[baglanti]\nharita = "projeler/yeni"\n', encoding="utf-8")
+        self.assertTrue(proje.kaydol(self.ayar, self.hedef)["yh"])
+
     def test_cli(self) -> None:
         cikti = io.StringIO()
         with contextlib.redirect_stdout(cikti):
@@ -225,3 +239,40 @@ class ProjeKaydolTesti(KasaTesti):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class KokOnerTesti(KasaTesti):
+    def _ayar_yaz(self, ek: str) -> None:
+        d = self.kok / ".yolharitasi.toml"
+        d.write_text(d.read_text(encoding="utf-8") + "\n" + ek, encoding="utf-8", newline="\n")
+
+    def test_ayar_yoksa_ust_klasor(self) -> None:
+        d = proje.kok_oner(self.ayar, "yeni")
+        self.assertFalse(d["ayardan"])
+        self.assertEqual(Path(d["kok"]), self.kok.resolve().parent / "yeni")
+        self.assertFalse(d["var"])
+
+    def test_ayardan_projeler_koku(self) -> None:
+        hedef = self._gecici / "projeler"
+        self._ayar_yaz(f'[eko]\nprojeler_koku = "{hedef.as_posix()}"\n')
+        d = proje.kok_oner(self.ayar, " yeni ")
+        self.assertTrue(d["ayardan"])
+        self.assertEqual(Path(d["kok"]), hedef.resolve() / "yeni")
+        self.assertFalse(hedef.exists(), "öneri klasör açmaz")
+        self.assertIn("ayardan", proje.kok_oner_satir(d))
+
+    def test_var_olan_klasor_isaretlenir(self) -> None:
+        (self.kok.parent / "mevcut").mkdir(exist_ok=True)
+        d = proje.kok_oner(self.ayar, "mevcut")
+        self.assertTrue(d["var"])
+        self.assertIn("zaten var", proje.kok_oner_satir(d))
+
+    def test_gecersiz_ad(self) -> None:
+        for kotu in ("", "..", "a/b", "a\\b", "x:y", "son."):
+            with self.assertRaises(YhHata, msg=kotu):
+                proje.kok_oner(self.ayar, kotu)
+
+    def test_bos_ayar_degeri_hata(self) -> None:
+        self._ayar_yaz('[eko]\nprojeler_koku = ""\n')
+        with self.assertRaises(YhHata):
+            proje.kok_oner(self.ayar, "yeni")

@@ -40,7 +40,11 @@ ISTEK = "refs/yh/istek/"
 KONTROL = "refs/yh/kontrol/"
 NABIZ = "refs/yh/nabiz/"
 KIPLER = ("gece", "kos")
-NABIZ_SN = 600  # durum değişmese de bu sürede bir nabız itilir
+NABIZ_SN = 600  # boşta: durum değişmese de bu sürede bir nabız itilir
+# Aktif koşuda aralık kısa: panel eşin ilerleyişini (adım, ölçüm, ajan) taze görür. Ölçüm (2026-12-09, laptop): ayrıntı
+# üretimi ~0,25 sn, yük ~3,5 KB, uzak ref sorgusu ~0,45 sn, sistem yükü ihmal edilir; `ekip dinle` zaten dakikada bir
+# ağa çıkar. Tur 60 sn olduğundan 60 sn eşiği titreşimle her ikinci turu atlatırdı: 50 sn seçildi (her tur nabız).
+NABIZ_AKTIF_SN = 50
 CEVRIMICI_SN = NABIZ_SN + 180  # nabzı bundan yeni makine "açık" sayılır (durum değişmezse nabız NABIZ_SN'de bir gelir)
 ESLER = "ekip_esler.json"
 SON_NABIZ = "ekip_nabiz.json"
@@ -176,7 +180,8 @@ def _bekliyor(ayar: Ayar, kosu: bool) -> str:
 
 
 def _nabiz(ayar: Ayar, kosu: bool, kip: str, saat: Callable[[], float]) -> str:
-    """Nabzı gerekiyorsa iter: durum (koşu, kip, rol, yürüyen madde) değiştiyse ya da `NABIZ_SN` geçtiyse.
+    """Nabzı gerekiyorsa iter: durum (koşu, kip, rol, yürüyen madde) değiştiyse ya da aralık geçtiyse
+    (koşu varken `NABIZ_AKTIF_SN`, boşta `NABIZ_SN`).
     Adım sayısı ve ölçüm durum sayılmaz (her turda itilmesin); madde değişince ya da süre dolunca gider."""
     from . import ekip_kos, haritaveri, operasyon
 
@@ -193,7 +198,8 @@ def _nabiz(ayar: Ayar, kosu: bool, kip: str, saat: Callable[[], float]) -> str:
         once = json.loads(yol.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         once = {}
-    if once.get("durum") == durum and saat() - float(once.get("saat") or 0) < NABIZ_SN:
+    aralik = NABIZ_AKTIF_SN if kosu else NABIZ_SN
+    if once.get("durum") == durum and saat() - float(once.get("saat") or 0) < aralik:
         return ""
     ref = NABIZ + biz
     veri = {k: v for k, v in durum.items() if k != "op"}

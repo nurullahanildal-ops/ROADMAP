@@ -91,11 +91,13 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
 - [ ] **5** Harita geçişi [id:: eko-dsk-5] [dependsOn:: eko-dsk-1, eko-ckr-7] ^eko-dsk-5
   - kaynak:: [[F-0083 Eski düzenli projelerin haritası ROADMAP'e taşınır]]
   - efor:: sonnet-medium
-  - [ ] **5a** Geçiş planı [id:: eko-dsk-5a] ^eko-dsk-5a
+  - [x] **5a** Geçiş planı [id:: eko-dsk-5a] ^eko-dsk-5a
     - kaynak:: [[F-0083 Eski düzenli projelerin haritası ROADMAP'e taşınır]]
     - dosyalar:: motor/yolharitasi/proje.py, tests/test_proje_gecis.py
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 778/778 (bağlı testler + tests/test_proje_gecis.py 5/5 + tests/test_proje.py) · ruff ve mypy temiz · dosya: motor/yolharitasi/proje.py, tests/test_proje_gecis.py · plan kuru, gerçek taşıma yok; komuta bağlama EKO-DSK-11
+    - bulunan:: 1/1
   - [ ] **5b** Onaylı geçiş [id:: eko-dsk-5b] [dependsOn:: eko-dsk-5a] ^eko-dsk-5b
     - kisi:: onay
     - kaynak:: [[F-0083 Eski düzenli projelerin haritası ROADMAP'e taşınır]]
@@ -107,17 +109,23 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
   - makine:: ana
-  - [ ] **6a** Masaüstü envanteri yeniden [id:: eko-dsk-6a] [dependsOn:: eko-ckr-1b-3] ^eko-dsk-6a
+  - [!] **6a** Masaüstü envanteri yeniden [id:: eko-dsk-6a] [dependsOn:: eko-ckr-1b-3] ^eko-dsk-6a
     - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - karar:: K-0661
     - oncelik:: P3
+    - sorun:: S-0170
   - [ ] **6b** Proje sınıflaması [id:: eko-dsk-6b] [dependsOn:: eko-dsk-6a, eko-ckr-1d] ^eko-dsk-6b
     - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
     - dosyalar:: motor/yolharitasi/eko/katalog.py, yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P3
-- [ ] **7** Silme güvencesi [id:: eko-dsk-7] ^eko-dsk-7
+- [x] **7** Silme güvencesi [id:: eko-dsk-7] ^eko-dsk-7
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
+- [x] **10** Çözüm: Skill önerisi: «eko-dsk» iş türü tekrarlıyor [id:: eko-dsk-10] ^eko-dsk-10
+  - oncelik:: P2
+  - sorun:: S-0180
+  - karar:: K-0700
+  - kanit:: dosya: .claude/skills/eko-dsk/SKILL.md

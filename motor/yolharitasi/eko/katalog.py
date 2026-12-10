@@ -5,6 +5,7 @@ Kayıtta yalnız makinenin rolü, işletim sistemi ve yetenekleri durur; SSH hed
 değerler kişinin `~/.yolharitasi/makineler.toml` dosyasında kalır (`makine.py`); `birlestir` ikisini ada göre eşler.
 Bozuk dosya ya da kayıt yalnız kendini düşürür, kalan kayıtlar yüklenir (istisna atılmaz, `hatalar`a yazılır).
 EKO-CKR-1d: bir türün bozuk kaydı öteki türün kataloğuna sızmaz; hatalar olay günlüğüne `eko_hata` olarak düşer.
+EKO-CKR-10b: `siniflandir` beş soruyla (F-0088) bir klasör için proje / modül önerir; salt okur, kayda yazmaz.
 Makine adı, adres, port ya da kişisel yol sabiti yok.
 """
 
@@ -17,6 +18,7 @@ from pathlib import Path
 from typing import Any, TypeVar
 
 from .. import olay
+from ..ayar import AYAR_ADI
 from ..hata import YhHata
 from ..makine import Makine
 from . import sema
@@ -267,3 +269,59 @@ def birlestir(kat: MakineKatalogu, yerel: Iterable[Makine]) -> tuple[tuple[Makin
     """Her katalog kaydını, aynı adlı yerel makine ayarıyla eşler (yoksa None: bu makinede tanımsız)."""
     ada = {m.ad: m for m in yerel}
     return tuple((k, ada.get(k.ad)) for k in kat.makineler)
+
+
+SORULAR = {
+    "harita": "ayrı haritası var mı?",
+    "git": "ayrı git deposu mu?",
+    "bagimsiz": "tek başına kurulup kullanılabiliyor mu?",
+    "test": "kendi testi var mı?",
+    "sahiplik": "ayrı sahibi var mı?",
+}
+PROJE_ESIGI = 3  # F-0088: beş sorudan en az üçü evet = proje
+_PAKET_DOSYALARI = ("pyproject.toml", "setup.py", "package.json", "Cargo.toml", "go.mod", "pom.xml")
+_SAHIP_DOSYALARI = ("CODEOWNERS", ".github/CODEOWNERS", "docs/CODEOWNERS")
+_TEST_DIZINLERI = ("tests", "test", "__tests__")
+
+
+@dataclass(frozen=True)
+class Siniflama:
+    oneri: str  # "proje" | "modul" | "belirsiz"
+    cevaplar: dict[str, bool | None]  # None: klasörden anlaşılamadı
+
+    def metin(self) -> str:
+        evet = sum(c is True for c in self.cevaplar.values())
+        ad = {"proje": "proje", "modul": "modül", "belirsiz": "belirsiz (cevapsız sorular sonucu değiştirir)"}
+        satirlar = [f"öneri: {ad[self.oneri]} · {evet}/{len(SORULAR)} evet"]
+        cevap = {True: "evet", False: "hayır", None: "bilinmiyor"}
+        satirlar.extend(f"- {SORULAR[k]} {cevap[v]}" for k, v in self.cevaplar.items())
+        return "\n".join(satirlar)
+
+
+def _tahmin(yol: Path) -> dict[str, bool | None]:
+    """Klasördeki izlerden cevap. İz yokluğu bağımsız kullanım ve sahiplikte "hayır" sayılmaz (None)."""
+    return {
+        "harita": (yol / AYAR_ADI).is_file(),
+        "git": (yol / ".git").exists(),  # iş ağacı ve alt modülde `.git` dosyadır
+        "bagimsiz": True if any((yol / d).is_file() for d in _PAKET_DOSYALARI) else None,
+        "test": any((yol / d).is_dir() and any((yol / d).iterdir()) for d in _TEST_DIZINLERI),
+        "sahiplik": True if any((yol / d).is_file() for d in _SAHIP_DOSYALARI) else None,
+    }
+
+
+def siniflandir(yol: Path, cevaplar: dict[str, bool] | None = None) -> Siniflama:
+    """Klasör proje mi modül mü: izlerden tahmin, verilen `cevaplar` tahmini ezer. Yalnız öneridir."""
+    bilinmeyen_soru = sorted(set(cevaplar or {}) - set(SORULAR))
+    if bilinmeyen_soru:
+        raise YhHata(f"bilinmeyen sınıflama sorusu: {', '.join(bilinmeyen_soru)} (geçerli: {', '.join(SORULAR)})")
+    if not yol.is_dir():
+        raise YhHata(f"klasör yok: {yol.name}")
+    try:
+        sonuc = _tahmin(yol)
+    except OSError as e:
+        raise YhHata(f"klasör okunamadı: {yol.name} ({type(e).__name__})") from e
+    sonuc.update(cevaplar or {})
+    evet = sum(c is True for c in sonuc.values())
+    acik = sum(c is None for c in sonuc.values())
+    oneri = "proje" if evet >= PROJE_ESIGI else "modul" if evet + acik < PROJE_ESIGI else "belirsiz"
+    return Siniflama(oneri, sonuc)

@@ -379,17 +379,18 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--yeni", default="", help="durum: kuyrukta | yapılıyor | çözüldü")
     k.add_argument("--kanit", default="")
     k.add_argument("--madde", default="")
-    k = alt.add_parser("proje", help="çok proje: liste | coz <metin> | tara [klasör] | ekle <yol> | kaydol <yol>")
-    k.add_argument("eylem", choices=("liste", "coz", "tara", "ekle", "kaydol"), nargs="?", default="liste")
+    k = alt.add_parser("proje", help="çok proje: liste | coz | tara | ekle <yol> | kaydol <yol> | gec <ad> --kuru")
+    k.add_argument("eylem", choices=("liste", "coz", "tara", "ekle", "kaydol", "gec"), nargs="?", default="liste")
     k.add_argument(
         "metin", nargs="*", default=[],
-        help="coz: hedef motoru bulunacak metin (MOT-PRJ-2d) · tara: klasör (yoksa sürücünün üst klasörü) · ekle: yol",
+        help="coz: hedef motoru bulunacak metin (MOT-PRJ-2d) · tara: klasör (yoksa sürücünün üstü) · ekle: yol · gec: ad",
     )
     k.add_argument("--json", action="store_true", help="makine okur biçim")
     k.add_argument("--ad", default="", help="ekle: motor adı (yoksa klasör adı)")
     k.add_argument("--takma", action="append", default=[], help="ekle: takma ad (birden çok kez verilebilir)")
     k.add_argument("--tur", default="", help="kaydol: proje türü")
     k.add_argument("--aciklama", default="", help="kaydol: kısa açıklama")
+    k.add_argument("--kuru", action="store_true", help="gec: geçiş planını bas, hiçbir şey yazma")
     k = alt.add_parser("varsayim", help="varsayım: ekle <metin> --test … | sonuc V-NNNN dogrulandi|curudu --kanit … | liste")
     k.add_argument("eylem", choices=("ekle", "sonuc", "liste"))
     k.add_argument("arg", nargs="*", default=[], help="ekle: metin · sonuc: V-NNNN dogrulandi|curudu")
@@ -872,6 +873,14 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
             print(_json.dumps(d, ensure_ascii=False) if a.json else proje.coz_satir(d))
             return 0 if d["durum"] == "bulundu" else 1
+        if a.eylem == "gec":  # EKO-DSK-11: harita geçiş planı; yalnız kuru kip, hiçbir yere yazmaz
+            if len(a.metin) != 1 or not a.kuru:
+                raise YhHata("yh proje gec <ad> --kuru (yalnız plan; gerçek geçiş bu komutta yok)")
+            p = proje.gecis_plani(ayar, a.metin[0])
+            import json as _json
+
+            print(_json.dumps(p, ensure_ascii=False) if a.json else proje.gecis_plani_metni(p))
+            return 1 if p["engeller"] else 0
         if a.eylem == "tara":  # MOT-PRJ-1b: alt klasörlerin git / CLAUDE.md / yh durumu; hiçbir yere yazmaz
             if len(a.metin) > 1:
                 raise YhHata("yh proje tara [klasör]")

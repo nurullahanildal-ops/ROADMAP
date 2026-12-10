@@ -660,6 +660,9 @@ def elle_commit(ayar: Ayar, m: Madde) -> dict[str, Any] | None:
     kod = {y for y in kume if not gizli_mi(y) and (y in kayit or any(y == d or y.startswith(d + "/") for d in izinli))}
     yollar = sorted(kod | {y for y in kasa_yollari(ayar, degisen) if y in kume})
     sha = oto_commit(ayar, m, yollar, "yh elle") if yollar else None
+    if sha:  # MOT-KOS-140: elle kapanış commit'i de sınama kuyruğuna girer
+        with contextlib.suppress(Exception):
+            kos.sinama_kuyruguna_ekle(ayar, sha)
     kalan = len(kume - set(yollar))  # sahipsiz + gizli: commit'e girmedi, hatırlatılır
     return {"sha": sha, "dosya": len(yollar), "kod": len(kod), "kalan": kalan}
 

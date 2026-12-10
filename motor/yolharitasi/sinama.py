@@ -6,7 +6,12 @@ değilse beklet. `hayir`: bu makine sınamaz.
 """
 from __future__ import annotations
 
+import subprocess
+import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager, suppress
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 POLITIKALAR = ("once", "bosta", "hayir")
@@ -171,3 +176,91 @@ class SinamaKuyrugu:
                 raise ValueError(f"bilinmeyen kuyruk durumu: {k.get('durum')!r}")
             kuyruk._kayit[sha] = {"durum": k["durum"], "makine": k.get("makine")}
         return kuyruk
+
+
+# --- Geçici dalda koşu (MOT-KOS-137c) ---
+# Sınama sabit bir SHA'dan açılan geçici dal + iş ağacında koşar; bitince (hata olsa da)
+# ağaç ve dal silinir. Ana ağaca, indekse ve stash'e dokunulmaz.
+class GeciciDalHata(RuntimeError):
+    pass
+
+
+def _git(kok: Path, *arg: str) -> tuple[int, str]:
+    p = subprocess.run(
+        ["git", "-C", str(kok), *arg], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300
+    )
+    return p.returncode, (p.stdout + p.stderr).strip()
+
+
+@contextmanager
+def gecici_dalda(kok: str | Path, sha: str, makine: str = "m") -> Iterator[Path]:
+    """`sha`'dan geçici dal açar, iş ağacının yolunu verir; çıkışta ağacı ve dalı temizler."""
+    if not sha or not isinstance(sha, str) or sha.startswith("-"):
+        raise ValueError("SHA geçersiz")
+    kok = Path(kok)
+    dal = f"yh/sinama/{makine}-{sha[:12]}"
+    ust = Path(tempfile.mkdtemp(prefix="yh-sinama-"))
+    agac = ust / "agac"
+    kod, cikti = _git(kok, "worktree", "add", "--quiet", "-b", dal, str(agac), sha)
+    if kod != 0:
+        _git(kok, "branch", "-D", dal)
+        with suppress(OSError):
+            ust.rmdir()
+        raise GeciciDalHata(f"geçici dal açılamadı: {cikti[:200]}")
+    try:
+        yield agac
+    finally:
+        _git(kok, "worktree", "remove", "--force", str(agac))
+        _git(kok, "worktree", "prune")
+        _git(kok, "branch", "-D", dal)
+        with suppress(OSError):
+            ust.rmdir()
+
+
+# --- Sınama seviyeleri (MOT-KOS-138b) ---
+# L0 hızlı denetim (lint + tip), L1 etkilenen testler, L2 alt sistem testleri, L3 tam takım.
+# Üst seviye alttakini kapsar (hepsi L0 denetimiyle başlar). Saf karar: süreç koşmaz.
+SEVIYELER = ("L0", "L1", "L2", "L3")
+L0_KOMUTLARI: tuple[tuple[str, ...], ...] = (
+    ("uvx", "ruff", "check", "."),
+    ("uvx", "--python", "3.12", "mypy", "motor"),
+)
+TAM_TAKIM_KOMUTU: tuple[str, ...] = ("py", "-3.12", "-m", "unittest", "discover", "-s", "tests", "-t", ".")
+L2_ESIK = 8  # bu kadar ya da çok etkilenen test -> alt sistem düzeyine çık
+
+
+def seviye_komutlari(
+    seviye: str, etkilenen: list[str] | None = None, alt_sistem: list[str] | None = None,
+) -> list[list[str]]:
+    """Seviyenin koşacağı komutlar. L1 `etkilenen`, L2 `alt_sistem` test modüllerini ister;
+    boş liste verilirse test komutu eklenmez (o zaman sonuç `secilmedi` sayılmalı)."""
+    if seviye not in SEVIYELER:
+        raise ValueError(f"bilinmeyen sınama seviyesi: {seviye!r}")
+    komutlar = [list(k) for k in L0_KOMUTLARI]
+    if seviye == "L1" and etkilenen:
+        komutlar.append(["py", "-3.12", "-m", "unittest", *etkilenen])
+    elif seviye == "L2" and alt_sistem:
+        komutlar.append(["py", "-3.12", "-m", "unittest", *alt_sistem])
+    elif seviye == "L3":
+        komutlar.append(list(TAM_TAKIM_KOMUTU))
+    return komutlar
+
+
+def seviye_sec(degisen: list[str], etkilenen_sayi: int = 0, tam_zorla: bool = False) -> str:
+    """Değişen dosyalardan en düşük yeterli seviye.
+
+    Yalnız belge/not -> L0; kod değişti -> L1; etkilenen çok ya da çekirdek (`__init__`,
+    `sinama.py`, `kos.py` hariç tutulmaz: yalnız `__init__`/ayar dosyası) -> L2; `tam_zorla` -> L3.
+    """
+    if tam_zorla:
+        return "L3"
+    kod = [d for d in degisen if d.replace("\\", "/").endswith((".py", ".toml"))]
+    if not kod:
+        return "L0"
+    cekirdek = any(
+        d.replace("\\", "/").rsplit("/", 1)[-1] in ("__init__.py", "pyproject.toml", ".yolharitasi.toml")
+        for d in kod
+    )
+    if cekirdek or etkilenen_sayi >= L2_ESIK:
+        return "L2"
+    return "L1"

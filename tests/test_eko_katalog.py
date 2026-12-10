@@ -173,6 +173,55 @@ class ProjeKomutTestleri(KasaTesti):
         self.assertEqual(self.calistir()[0], 1)
 
 
+class SiniflamaTestleri(unittest.TestCase):
+    def setUp(self) -> None:
+        gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(gecici.cleanup)
+        self.kok = Path(gecici.name)
+
+    def _dosya(self, ad: str) -> None:
+        yol = self.kok / ad
+        yol.parent.mkdir(parents=True, exist_ok=True)
+        yol.write_bytes(b"")
+
+    def test_bos_klasor_modul(self) -> None:
+        s = katalog.siniflandir(self.kok)
+        self.assertEqual(
+            s.cevaplar, {"harita": False, "git": False, "bagimsiz": None, "test": False, "sahiplik": None}
+        )
+        self.assertEqual(s.oneri, "modul")
+
+    def test_uc_evet_proje(self) -> None:
+        for ad in (".yolharitasi.toml", ".git", "tests/test_a.py"):
+            self._dosya(ad)
+        s = katalog.siniflandir(self.kok)
+        self.assertEqual(s.oneri, "proje")
+        self.assertIn("3/5 evet", s.metin())
+
+    def test_acik_sorular_sonucu_degistirirse_belirsiz(self) -> None:
+        self._dosya(".git")
+        self.assertEqual(katalog.siniflandir(self.kok).oneri, "belirsiz")
+        self.assertEqual(katalog.siniflandir(self.kok, {"bagimsiz": True, "sahiplik": True}).oneri, "proje")
+        self.assertEqual(katalog.siniflandir(self.kok, {"bagimsiz": False}).oneri, "modul")
+
+    def test_paket_ve_sahip_dosyasi_evet_sayilir(self) -> None:
+        self._dosya("package.json")
+        self._dosya(".github/CODEOWNERS")
+        c = katalog.siniflandir(self.kok).cevaplar
+        self.assertTrue(c["bagimsiz"])
+        self.assertTrue(c["sahiplik"])
+
+    def test_bos_test_klasoru_sayilmaz(self) -> None:
+        (self.kok / "tests").mkdir()
+        self.assertFalse(katalog.siniflandir(self.kok).cevaplar["test"])
+
+    def test_bilinmeyen_soru_ve_olmayan_klasor(self) -> None:
+        with self.assertRaises(YhHata):
+            katalog.siniflandir(self.kok, {"renk": True})
+        with self.assertRaises(YhHata):
+            katalog.siniflandir(self.kok / "yok")
+
+
 if __name__ == "__main__":
     unittest.main()
 

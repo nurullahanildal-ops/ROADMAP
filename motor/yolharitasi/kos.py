@@ -779,9 +779,44 @@ def _bagli_mi(metin: str, yol: str) -> bool:
     return False
 
 
-def etkilenen_testler(ayar: Ayar, yollar: list[str], komut: str = "") -> list[str]:
+ZINCIR_DERINLIGI = 2  # değişen modülü dolaylı kullanan modül kaç halka öteye kadar izlenir (0 = yalnız doğrudan)
+HER_ZAMAN_TESTLER = ("tests/test_altsurec_kodlama.py",)  # .py değişince listede hep olan testler
+_KAYNAK_ATLA = {".git", ".venv", "venv", "node_modules", "__pycache__", ".yh-is", ".yolharitasi", ".claude"}
+
+
+def _dolayli_kaynaklar(kok: Path, testler: set[Path], py_yollar: list[str], derinlik: int) -> list[str]:
+    """MOT-KOS-138a: değişen modülü içe aktaran kaynak modüller, `derinlik` halka boyunca (zincir). Test dosyaları
+    hariç; dönen yollar köke göreli, değişenlerin kendisi dışında."""
+    if derinlik <= 0 or not py_yollar:
+        return []
+    kaynaklar: dict[str, str] = {}
+    for p in kok.rglob("*.py"):
+        if _KAYNAK_ATLA & set(p.relative_to(kok).parts) or p in testler:
+            continue
+        try:
+            kaynaklar[p.relative_to(kok).as_posix()] = p.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+    gorulen = set(py_yollar)
+    sinir = list(py_yollar)
+    bulunan: list[str] = []
+    for _ in range(derinlik):
+        yeni = [
+            g for g, metin in kaynaklar.items()
+            if g not in gorulen and any(_bagli_mi(metin, y) for y in sinir)
+        ]
+        if not yeni:
+            break
+        gorulen.update(yeni)
+        bulunan.extend(yeni)
+        sinir = yeni
+    return sorted(bulunan)
+
+
+def etkilenen_testler(ayar: Ayar, yollar: list[str], komut: str = "", derinlik: int = ZINCIR_DERINLIGI) -> list[str]:
     """Değişen (ya da değişecek) yollara bağlı test dosyaları, köke göreli. Dizin ve olmayan yol atlanır; test dosyası
-    kendisi listededir. Test komutu tanınmıyorsa (unittest discover / pytest değil) boş."""
+    kendisi listededir. Dolaylı bağ: değişeni kullanan modülü kullanan testler de (`derinlik` halka). Test komutu
+    tanınmıyorsa (unittest discover / pytest değil) boş."""
     komut = komut or _test_komutu(ayar)
     testler = _test_dosyalari(ayar, komut)
     kok = ayar.kod_kok
@@ -809,9 +844,19 @@ def etkilenen_testler(ayar: Ayar, yollar: list[str], komut: str = "") -> list[st
                 continue
             if any(_bagli_mi(metin, y) for y in adaylar):
                 secili.add(g)
-    _TARAYICI = "tests/test_altsurec_kodlama.py"
-    if py_dosya_var and _TARAYICI in goreli.values() and _TARAYICI not in secili:
-        secili.add(_TARAYICI)
+        dolayli = _dolayli_kaynaklar(kok, set(testler), [y for y in adaylar if y.endswith(".py")], derinlik)
+        if dolayli:
+            for t, g in goreli.items():
+                if g in secili:
+                    continue
+                try:
+                    metin = t.read_text(encoding="utf-8", errors="replace")
+                except OSError:
+                    continue
+                if any(_bagli_mi(metin, y) for y in dolayli):
+                    secili.add(g)
+    if py_dosya_var:
+        secili.update(h for h in HER_ZAMAN_TESTLER if h in goreli.values())
     return sorted(secili)
 
 
@@ -915,6 +960,33 @@ def tam_takim_her(ayar: Ayar) -> int:
 
 def _tam_takim_kaydi(ayar: Ayar) -> Path:
     return ayar.kok / ".yolharitasi" / TAM_TAKIM_DOSYASI
+
+
+def _son_pass_dosyasi(ayar: Ayar) -> Path:
+    return ayar.kok / ".yolharitasi" / "son-pass.json"
+
+
+def son_pass_yaz(ayar: Ayar, sha: str) -> None:
+    """Tam takım geçince SHA kaydedilir (MOT-KOS-139d)."""
+    if not sha:
+        return
+    d = _son_pass_dosyasi(ayar)
+    d.parent.mkdir(parents=True, exist_ok=True)
+    d.write_text(json.dumps({"sha": sha}), encoding="utf-8")
+
+
+def son_pass_sha(ayar: Ayar) -> str | None:
+    """Son geçen SHA; HEAD'in atası değilse (ya da yoksa) None: sürücü o zaman HEAD'e döner."""
+    from .koruma import _git
+
+    try:
+        sha = str(json.loads(_son_pass_dosyasi(ayar).read_text(encoding="utf-8")).get("sha") or "")
+    except (OSError, ValueError, AttributeError):
+        return None
+    if not sha:
+        return None
+    rc, _ = _git(ayar.kod_kok, "merge-base", "--is-ancestor", sha, "HEAD", zaman=30)
+    return sha if rc == 0 else None
 
 
 def tam_takim_sayaci(ayar: Ayar, olaylar: list[dict[str, Any]] | None = None) -> int:
@@ -1284,6 +1356,8 @@ def tam_takim_denetle(
     if artik:
         sonuc.update(artik=len(artik), artik_ornek=artik[:5])
     olay.yaz(ayar.durum_dizini, "kos_tam_takim", **sonuc)
+    if sonuc["sonuc"] == "geçti":
+        son_pass_yaz(ayar, str(sonuc.get("sha") or ""))
     _git(ayar.kod_kok, "worktree", "remove", "--force", str(k.get("hedef")), zaman=120)
     _git(ayar.kod_kok, "worktree", "prune", zaman=60)
     gecici_sil(str(k.get("gecici")))
@@ -1443,6 +1517,49 @@ def taban_al(ayar: Ayar, kimlik: str) -> None:
     _taban_yaz(ayar, v)
 
 
+SHA_DOSYASI = "kos_sha.json"
+
+
+def sha_oku(ayar: Ayar) -> dict[str, dict[str, str]]:
+    """EKO-KPT-18: madde → `{bas, son}` kısa sha. Dosya yoksa ya da bozuksa boş (tahmin edilmez)."""
+    try:
+        v = json.loads((ayar.durum_dizini / SHA_DOSYASI).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {str(k): {a: str(b) for a, b in x.items() if isinstance(b, str) and b}
+            for k, x in v.items() if isinstance(x, dict)} if isinstance(v, dict) else {}
+
+
+def _sha_yaz(ayar: Ayar, v: dict[str, dict[str, str]]) -> None:
+    with contextlib.suppress(OSError):
+        (ayar.durum_dizini / SHA_DOSYASI).write_text(
+            json.dumps(v, ensure_ascii=False, indent=0) + "\n", encoding="utf-8", newline="\n")
+
+
+def sha_basla(ayar: Ayar, kimlik: str) -> None:
+    """Madde başlarken HEAD (ilk deneme korunur; bitiş sha'sı varsa yeni deneme onu siler). HEAD okunamazsa yazılmaz."""
+    from . import koruma
+
+    v = sha_oku(ayar)
+    if v.get(kimlik, {}).get("bas") and not v[kimlik].get("son"):
+        return
+    rc, cikti = koruma._git(ayar.kok, "rev-parse", "--short", "HEAD")
+    sha = cikti.strip()
+    if rc != 0 or not sha:
+        return
+    v[kimlik] = {"bas": sha}
+    _sha_yaz(ayar, v)
+
+
+def sha_bitir(ayar: Ayar, kimlik: str, sha: str | None) -> None:
+    """Madde commit'i atılınca bitiş sha'sı; commit yoksa (None) boş kalır."""
+    if not sha:
+        return
+    v = sha_oku(ayar)
+    v.setdefault(kimlik, {})["son"] = sha
+    _sha_yaz(ayar, v)
+
+
 CANLI_DOSYASI = "kos_canli.json"
 
 
@@ -1476,6 +1593,8 @@ def canli_madde(ayar: Ayar, m: Madde, model: str, efor: str, yer: str, saat: Cal
     onceki = v.get("madde")
     simdi = saat()
     ayni = isinstance(onceki, dict) and onceki.get("id") == m.id
+    if not ayni:
+        sha_basla(ayar, m.id)  # EKO-KPT-18
     # MOT-HRT-48a: paralelde notu yuvalar yazar, yeni paket ötekilerin adımını silmesin
     if not ayni and not v.get("yuvalar"):
         _adim_notu_ac(ayar, m, model, yer, simdi)
@@ -3333,6 +3452,32 @@ def harita_commit(ayar: Ayar, m: Madde, onek: str = "yh gece") -> str | None:
     return sha
 
 
+def sinama_kuyruguna_ekle(ayar: Ayar, sha: str | None) -> bool:
+    """MOT-KOS-137d: ana dala gelen her commit (elle olsa da) sınama kuyruğuna girir. Kuyruk durum dizininde
+    `sinama_kuyruk.json` dosyasında durur; aynı sha ikinci kez eklenmez. Hata sürücüyü durdurmaz (False)."""
+    if not sha:
+        return False
+    from . import olay
+    from .sinama import SinamaKuyrugu
+
+    dosya = ayar.durum_dizini / "sinama_kuyruk.json"
+    try:
+        try:
+            k = SinamaKuyrugu.dict_ten(json.loads(dosya.read_text(encoding="utf-8")))
+        except FileNotFoundError:
+            k = SinamaKuyrugu()
+        eklendi = k.ekle(sha)
+        if eklendi:
+            dosya.parent.mkdir(parents=True, exist_ok=True)
+            dosya.write_text(json.dumps(k.dict_e(), ensure_ascii=False, indent=0) + "\n", encoding="utf-8", newline="\n")
+            olay.yaz(ayar.durum_dizini, "sinama_kuyruk_ekle", sha=sha)
+        return eklendi
+    except (OSError, ValueError, KeyError, AttributeError) as e:
+        with contextlib.suppress(Exception):
+            olay.yaz(ayar.durum_dizini, "sinama_kuyruk_hata", sha=sha, neden=f"{type(e).__name__}: {e}"[:200])
+        return False
+
+
 def madde_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh gece") -> str | None:
     """Sürücünün madde commit'i (MOT-KOS-13, MOT-KOS-50e): madde sırasında değişen yollar + harita kasası; gizli dosya
     girmez, push yok. Gündüz koşusunda da çalışır (K-0139), açık dala (K-0140). Dönüş kısa sha ya da None."""
@@ -3341,6 +3486,8 @@ def madde_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh gece")
     sha = koruma.oto_commit(ayar, m, yollar, onek)
     harita_sha = harita_commit(ayar, m, onek)
     sha = sha or harita_sha
+    sha_bitir(ayar, m.id, sha)
+    sinama_kuyruguna_ekle(ayar, sha)
     if onek in ("yh gece", "yh kos"):  # MOT-KOS-92: N işte bir tam takım; commit'ten sonra: HEAD işi içerir
         try:
             tam_takim_turu(ayar, onek == "yh gece", m.id)

@@ -91,6 +91,15 @@ class EkipGorunumTesti(EkipKurulum):
         self.assertEqual((es["laptop"]["madde"], es["laptop"]["adim"], es["laptop"]["acik"]), ("UI-AJN-1b", 4, True))
         self.assertGreater(ekip_uzak.CEVRIMICI_SN, ekip_uzak.NABIZ_SN, "nabız aralığında eş kapalı görünmez")
 
+    def test_nabiz_aktifte_kisa_bostada_uzun_aralik(self) -> None:
+        self.lap.durum_dizini.mkdir(parents=True, exist_ok=True)
+        t = time.time()
+        self.assertEqual(ekip_uzak._nabiz(self.lap, True, "gece", lambda: t), "nabız")
+        self.assertEqual(ekip_uzak._nabiz(self.lap, True, "gece", lambda: t + ekip_uzak.NABIZ_AKTIF_SN - 5), "")
+        self.assertEqual(ekip_uzak._nabiz(self.lap, True, "gece", lambda: t + ekip_uzak.NABIZ_AKTIF_SN + 1), "nabız")
+        self.assertTrue(30 <= ekip_uzak.NABIZ_AKTIF_SN <= 60)
+        self.assertLess(ekip_uzak.NABIZ_AKTIF_SN, ekip_uzak.NABIZ_SN)
+
     def test_dinle_uzak_degisince_paneli_tazeler(self) -> None:
         self._laptopta_bitir("yh/laptop/x")
         git(self.kok, "update-ref", "-d", "refs/remotes/origin/yh/laptop/x")  # ana henüz getirmedi

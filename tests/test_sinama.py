@@ -1,6 +1,17 @@
 import unittest
 
-from yolharitasi.sinama import DURUMLAR, SinamaAyar, ayar_oku, durum_belirle, gecti_mi, karar_ver, sinayici_sec
+from yolharitasi.sinama import (
+    DURUMLAR,
+    SEVIYELER,
+    SinamaAyar,
+    ayar_oku,
+    durum_belirle,
+    gecti_mi,
+    karar_ver,
+    seviye_komutlari,
+    seviye_sec,
+    sinayici_sec,
+)
 
 
 class SinamaPolitikasi(unittest.TestCase):
@@ -57,6 +68,29 @@ class SinamaDurumu(unittest.TestCase):
             self.assertFalse(gecti_mi(d))
         with self.assertRaises(ValueError):
             gecti_mi("x")
+
+
+class SinamaSeviyeleri(unittest.TestCase):
+    def test_dort_seviye_l0_hep_var(self) -> None:
+        self.assertEqual(SEVIYELER, ("L0", "L1", "L2", "L3"))
+        for sv in SEVIYELER:
+            self.assertEqual(seviye_komutlari(sv, ["t.a"], ["t.b"])[0][:2], ["uvx", "ruff"])
+
+    def test_komut_icerigi(self) -> None:
+        self.assertEqual(len(seviye_komutlari("L0")), 2)
+        self.assertIn("t.a", seviye_komutlari("L1", ["t.a"], ["t.b"])[-1])
+        self.assertIn("t.b", seviye_komutlari("L2", ["t.a"], ["t.b"])[-1])
+        self.assertIn("discover", seviye_komutlari("L3")[-1])
+        self.assertEqual(len(seviye_komutlari("L1", [])), 2)  # test yok: komut eklenmez
+        with self.assertRaises(ValueError):
+            seviye_komutlari("L9")
+
+    def test_seviye_sec(self) -> None:
+        self.assertEqual(seviye_sec(["notlar/a.md"]), "L0")
+        self.assertEqual(seviye_sec(["motor/yolharitasi/kos.py"], 3), "L1")
+        self.assertEqual(seviye_sec(["motor/yolharitasi/kos.py"], 8), "L2")
+        self.assertEqual(seviye_sec([r"motor\yolharitasi\__init__.py"]), "L2")
+        self.assertEqual(seviye_sec([], tam_zorla=True), "L3")
 
 
 if __name__ == "__main__":

@@ -52,9 +52,9 @@ kod: MOT-KOS
   - kaynak:: 2026-12-09 ana oturum: ekip al eko-ktl-4a / mot-ekp-6b / mot-kos-132 bu testle reddedildi, ayrıntı kaybolmuştu
   - sade:: Ekip dalı testte kırılınca nedeni kaybolmasın; ara sıra yanlış alarm veren test düzelsin
   - kanit:: test 243/243 etkilenen 19 modül (2'si atlandı) · havuzla 5 tur 71c+77a+esdongu_bosalt_87 (modül başına 4 kopya): test 380/380, 0 kırmızı · neden: öbür işçi notu yazarken git merge 'short read … stash failed'; birleşim artık yeniden deneniyor · dosya: motor/yolharitasi/esdongu.py · dosya: motor/yolharitasi/ekip_kos.py · dosya: tests/test_ekip_kos.py · dosya: tests/test_esdongu_71c.py · ruff/mypy temiz
-- [ ] **137** Sınama kuyruğu [id:: mot-kos-137] ^mot-kos-137
+- [x] **137** Sınama kuyruğu [id:: mot-kos-137] ^mot-kos-137
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - efor:: sonnet-medium
-- [ ] **138** Test seviyeleri [id:: mot-kos-138] ^mot-kos-138
+- [x] **138** Test seviyeleri [id:: mot-kos-138] ^mot-kos-138
   - kaynak:: [[F-0091 İki makine dinamik dağıtım ve sınama kuyruğu]]
   - efor:: sonnet-medium

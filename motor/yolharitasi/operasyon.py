@@ -121,6 +121,21 @@ def _agac_bilgisi(ayar: Ayar, kod: str, yer: str, ana_dal: str) -> dict[str, str
     return {"agac": agac, "dal": dal, "sha": sha, "taban": taban}
 
 
+CIKTI_SATIR = 20  # ajan özetinde son N dolu çıktı satırı
+
+
+def cikti_satirlari(ham: Any, n: int = CIKTI_SATIR) -> list[str]:
+    """Kayıttaki çıktı (liste ya da metin) → son `n` dolu satır, gizli değerler maskeli. Kayıt yoksa boş liste."""
+    from .gizlilik import gizli_maskele
+
+    if isinstance(ham, str):
+        ham = ham.splitlines()
+    if not isinstance(ham, list):
+        return []
+    satirlar = [gizli_maskele(str(x).rstrip()) for x in ham if str(x).strip()]
+    return [_kisa(x, 300) for x in satirlar[-n:]] if n > 0 else []
+
+
 def _ajan(y: dict[str, Any], s: dict[str, Any] | None, simdi: float, yasiyor: Callable[[int], bool],
           duraklatilan: set[str]) -> dict[str, Any]:
     """Yuva (ya da tek madde + sürücü aracı) kaydından ajan özeti."""
@@ -154,6 +169,7 @@ def _ajan(y: dict[str, Any], s: dict[str, Any] | None, simdi: float, yasiyor: Ca
         "sessiz_sn": int(simdi - son) if son else 0, "pid": pid, "pid_yasiyor": pid_var,
         "asama": {"ad": str(asama.get("ad") or ""), "metin": str(asama.get("metin") or "")} if asama else None,
         "test": test_durumu(arac, ayrinti, arac_zaman, arac_bitti, simdi),
+        "cikti": cikti_satirlari(y.get("cikti") or (s or {}).get("cikti")),
         "adimlar": [{"saat": float(a.get("saat") or 0), "arac": str(a.get("arac") or ""),
                      "ayrinti": _kisa(a.get("ayrinti"), 200)} for a in adimlar[-8:]],
     }
@@ -330,9 +346,13 @@ def yerel(ayar: Ayar, saat: Callable[[], float] = time.time, yasiyor: Callable[[
         taze = surucu or simdi - float(c.get("guncelleme") or 0) < SESSIZ_SN
         if not ajanlar and isinstance(m, dict) and not m.get("kapandi") and taze:
             ajanlar.append(_ajan(m, s, simdi, yasiyor, dkl))
+    shalar = kos.sha_oku(ayar)
     for a in ajanlar:
         if git and not a["makine"]:
             a.update(_agac_bilgisi(ayar, a["kod"], a["yer"], ana))
+        if not a["makine"]:  # EKO-KPT-18: kayıtlı başlangıç / bitiş sha; yoksa boş (tahmin edilmez)
+            k = shalar.get(str(a.get("id") or a.get("kod") or "").lower(), {})
+            a["sha_bas"], a["sha_son"] = k.get("bas", ""), k.get("son", "")
     olaylar = _olaylar(ayar)
     son_cikis = _son(olaylar, "kos_sur_bitti")
     asama = c.get("asama") if isinstance(c.get("asama"), dict) else None
@@ -439,6 +459,7 @@ def es(e: dict[str, Any], simdi: float, onbellek_saat: float) -> dict[str, Any]:
         })
     for a in g.get("ajanlar") or []:
         a.setdefault("makine", "")
+        a["cikti"] = cikti_satirlari(a.get("cikti"))  # eşten gelen çıktı yeniden süzülür
     if not acik:
         g["son_bilinen_durum"] = g.get("durum")
         g["durum"] = "cevrimdisi"
@@ -461,11 +482,13 @@ def esler(ayar: Ayar, saat: Callable[[], float] = time.time) -> tuple[list[dict[
 
 
 def _makine_kapsami(ayar: Ayar) -> dict[str, list[str]]:
-    """`[kos.makine.<ad>] yalniz`: makine → alabildiği dal kodları (boş = hepsi)."""
-    t = ayar.ham.get("kos", {}).get("makine", {})
+    """`[kos.makine.<ad>] yalniz`: makine → alabildiği dal kodları (boş = hepsi).
+    Tabloda `yalniz` yazılmamışsa `[kos] yalniz` geçerlidir (sira.kapsam)."""
+    kos = ayar.ham.get("kos", {})
+    t = kos.get("makine", {})
     s: dict[str, list[str]] = {}
     for ad, v in (t.items() if isinstance(t, dict) else []):
-        y = v.get("yalniz", []) if isinstance(v, dict) else []
+        y = v.get("yalniz", kos.get("yalniz", [])) if isinstance(v, dict) else kos.get("yalniz", [])
         y = [y] if isinstance(y, str) else y
         s[str(ad)] = [str(x).strip().upper() for x in y if str(x).strip()] if isinstance(y, list) else []
     return s

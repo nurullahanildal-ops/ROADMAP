@@ -1,4 +1,4 @@
-"""EKO-DSK-1a / 1b / 1c: taşıma manifesti, doğrulamalı kopya ve bağlantı kapısı."""
+"""EKO-DSK-1a / 1b / 1c / 7b: taşıma manifesti, doğrulamalı kopya, bağlantı kapısı ve karantina."""
 
 from __future__ import annotations
 
@@ -310,3 +310,78 @@ class GitDurumuTestleri(_Gecici):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class KarantinaTestleri(_Gecici):
+    def setUp(self) -> None:
+        super().setUp()
+        self.yedek = self.ust / "yedek"
+        self.kar = self.ust / "karantina"
+        self.m = tasima.cikar(self.kaynak, self.hedef, zaman="2026-01-02T03:04:05+00:00")
+        tasima.kopyala(self.m, self.yedek)
+
+    def test_tasir_ve_siler_degil(self) -> None:
+        k = tasima.karantinaya_al(self.m, self.hedef, self.kar)
+        self.assertFalse(self.kaynak.exists())
+        self.assertEqual(Path(k.yer), self.kar / "proje-20260102030405")
+        self.assertEqual(tasima.agac(Path(k.yer)).sha256, self.m.agac_sha256)
+        self.assertEqual(k.agac_sha256, self.m.agac_sha256)
+        self.assertIn("kişi onayıyla", k.geri_alma[1])
+        self.assertTrue((self.hedef / "a.txt").exists())
+
+    def test_geri_al(self) -> None:
+        k = tasima.karantinaya_al(self.m, self.hedef, self.kar)
+        tasima.karantinadan_geri_al(self.m, k)
+        self.assertFalse(Path(k.yer).exists())
+        self.assertEqual(tasima.agac(self.kaynak).sha256, self.m.agac_sha256)
+
+    def test_kopya_yok_ya_da_bozuksa_dokunmaz(self) -> None:
+        _yaz(self.hedef / "a.txt", b"bozuk")
+        with self.assertRaisesRegex(YhHata, "hedef kopya manifestle uyuşmuyor"):
+            tasima.karantinaya_al(self.m, self.hedef, self.kar)
+        shutil.rmtree(self.hedef)
+        with self.assertRaises(YhHata):
+            tasima.karantinaya_al(self.m, self.hedef, self.kar)
+        self.assertEqual(tasima.agac(self.kaynak).sha256, self.m.agac_sha256)
+        self.assertFalse(self.kar.exists())
+
+    def test_degisen_kaynak_alinmaz(self) -> None:
+        _yaz(self.kaynak / "a.txt", b"iki\n")
+        with self.assertRaisesRegex(YhHata, "kaynak manifestle uyuşmuyor"):
+            tasima.karantinaya_al(self.m, self.hedef, self.kar)
+        self.assertTrue((self.kaynak / "a.txt").exists())
+
+    def test_ic_ice_ve_dolu_yer(self) -> None:
+        for kar in (self.kaynak / "k", self.ust):
+            with self.subTest(kar=kar), self.assertRaisesRegex(YhHata, "iç içe"):
+                tasima.karantinaya_al(self.m, self.hedef, kar)
+        _yaz(self.kar / "proje-20260102030405" / "x", b"x")
+        with self.assertRaisesRegex(YhHata, "karantina yeri dolu"):
+            tasima.karantinaya_al(self.m, self.hedef, self.kar)
+        self.assertTrue(self.kaynak.is_dir())
+
+    def test_baglanti_durdurur(self) -> None:
+        gercek = self.ust / "gercek"
+        gercek.mkdir()
+        bag = self.ust / "bag"
+        _bagla(bag, gercek)
+        self.addCleanup(_coz, bag)
+        with self.assertRaises(tasima.BaglantiBulundu):
+            tasima.karantinaya_al(self.m, self.hedef, bag / "kar")
+        self.assertTrue(self.kaynak.is_dir())
+
+    def test_geri_alma_dolu_yer_ve_degisen_klasor(self) -> None:
+        k = tasima.karantinaya_al(self.m, self.hedef, self.kar)
+        self.kaynak.mkdir()
+        with self.assertRaisesRegex(YhHata, "eski yer dolu"):
+            tasima.karantinadan_geri_al(self.m, k)
+        self.kaynak.rmdir()
+        _yaz(Path(k.yer) / "a.txt", b"degisti")
+        with self.assertRaisesRegex(YhHata, "karantina manifestle uyuşmuyor"):
+            tasima.karantinadan_geri_al(self.m, k)
+        self.assertFalse(self.kaynak.exists())
+
+    def test_tasima_hatasi_yhhata(self) -> None:
+        with mock.patch("os.rename", side_effect=OSError("başka disk")), self.assertRaisesRegex(YhHata, "taşınamadı"):
+            tasima.karantinaya_al(self.m, self.hedef, self.kar)
+        self.assertTrue(self.kaynak.is_dir())
