@@ -63,7 +63,7 @@ def _commit(kok: Path, veri: dict[str, Any]) -> str:
 def _refler(kok: Path, onek: str) -> dict[str, str]:
     """Ad → uzaktaki commit (`onek` altındaki ref'ler)."""
     s: dict[str, str] = {}
-    for satir in ekip._zorunlu(kok, "ls-remote", ekip.UZAK, onek + "*").splitlines():
+    for satir in ekip._zorunlu(kok, "ls-remote", ekip.uzak_adi(kok), onek + "*").splitlines():
         sha, _, ref = satir.partition("\t")
         if ref.startswith(onek):
             s[ref[len(onek) :]] = sha
@@ -73,7 +73,7 @@ def _refler(kok: Path, onek: str) -> dict[str, str]:
 def _oku(kok: Path, onek: str, refler: dict[str, str]) -> dict[str, dict[str, Any]]:
     eksik = [onek + k for k, sha in refler.items() if ekip._git(kok, "cat-file", "-e", sha)[0] != 0]
     if eksik:
-        ekip._zorunlu(kok, "fetch", "--quiet", "--no-tags", "--no-write-fetch-head", ekip.UZAK, *eksik)
+        ekip._zorunlu(kok, "fetch", "--quiet", "--no-tags", "--no-write-fetch-head", ekip.uzak_adi(kok), *eksik)
     s: dict[str, dict[str, Any]] = {}
     for ad, sha in refler.items():
         try:
@@ -108,7 +108,7 @@ def istek_gonder(kok: Path, hedef: str, kip: str = "gece") -> tuple[bool, str]:
         o = _oku(kok, ISTEK, {hedef: var[hedef]})[hedef]
         return False, f"{hedef}: bekleyen istek var ({o.get('isteyen', '?')}, {o.get('zaman', '?')}); makine açılınca başlar"
     sha = _commit(kok, {"isteyen": biz, "kip": kip, "zaman": _zaman()})
-    kod, cikti, e = ekip._git(kok, "push", "--quiet", f"--force-with-lease={ref}:", ekip.UZAK, f"{sha}:{ref}")
+    kod, cikti, e = ekip._git(kok, "push", "--quiet", f"--force-with-lease={ref}:", ekip.uzak_adi(kok), f"{sha}:{ref}")
     if kod != 0:
         return False, f"{hedef}: istek gönderilemedi: {(e or cikti)[:200]}"
     es = esler(kok).get(hedef)
@@ -134,7 +134,7 @@ def kontrol_gonder(kok: Path, hedef: str, eylem: str) -> tuple[bool, str]:
         o = _oku(kok, KONTROL, {hedef: var[hedef]})[hedef]
         return False, f"{hedef}: bekleyen kontrol isteği var ({o.get('eylem', '?')}, {o.get('zaman', '?')}); eş henüz almadı"
     sha = _commit(kok, {"isteyen": biz, "eylem": eylem, "zaman": _zaman()})
-    kod, cikti, e = ekip._git(kok, "push", "--quiet", f"--force-with-lease={ref}:", ekip.UZAK, f"{sha}:{ref}")
+    kod, cikti, e = ekip._git(kok, "push", "--quiet", f"--force-with-lease={ref}:", ekip.uzak_adi(kok), f"{sha}:{ref}")
     if kod != 0:
         return False, f"{hedef}: istek gönderilemedi: {(e or cikti)[:200]}"
     return True, f"{hedef}: {eylem} isteği gönderildi; eş ~1 dakikada uygular, sonucu nabzıyla gelir"
@@ -143,7 +143,7 @@ def kontrol_gonder(kok: Path, hedef: str, eylem: str) -> tuple[bool, str]:
 def _tuket(kok: Path, ad: str, sha: str, onek: str = ISTEK) -> bool:
     """İsteği siler; yalnız okunan istekse (arada değiştiyse başkası tüketmiş / yenisi gelmiş sayılır)."""
     ref = onek + ad
-    return ekip._git(kok, "push", "--quiet", f"--force-with-lease={ref}:{sha}", ekip.UZAK, f":{ref}")[0] == 0
+    return ekip._git(kok, "push", "--quiet", f"--force-with-lease={ref}:{sha}", ekip.uzak_adi(kok), f":{ref}")[0] == 0
 
 
 def _kosu(ayar: Ayar, canli: Callable[[int], bool]) -> tuple[bool, str]:
@@ -205,7 +205,7 @@ def _nabiz(ayar: Ayar, kosu: bool, kip: str, saat: Callable[[], float]) -> str:
     veri = {k: v for k, v in durum.items() if k != "op"}
     sha = _commit(kok, {**veri, "adim": adim, "olcum": haritaveri.olcum_al(), "makine": biz, "zaman": _zaman(),
                         **({"op": op} if op else {})})
-    kod, _, e = ekip._git(kok, "push", "--quiet", "--force", ekip.UZAK, f"{sha}:{ref}")  # yalnız kendi nabız ref'i
+    kod, _, e = ekip._git(kok, "push", "--quiet", "--force", ekip.uzak_adi(ayar.kok), f"{sha}:{ref}")  # yalnız kendi nabız ref'i
     if kod != 0:
         return f"nabız itilemedi: {e[:120]}"
     yol.parent.mkdir(parents=True, exist_ok=True)
@@ -257,13 +257,13 @@ def esler(kok: Path, harita: Path | None = None, saat: Callable[[], float] = tim
 
 
 def _uzak_dallar(kok: Path) -> str:
-    return ekip._git(kok, "for-each-ref", "--format=%(objectname) %(refname)", f"refs/remotes/{ekip.UZAK}/")[1]
+    return ekip._git(kok, "for-each-ref", "--format=%(objectname) %(refname)", f"refs/remotes/{ekip.uzak_adi(kok)}/")[1]
 
 
 def _getir(ayar: Ayar) -> bool:
     """Uzak dalları getirir (ana dal + ekip dalları; ağdaki tek iş budur, GitHub'da ücretsiz). Değişti mi?"""
     once = _uzak_dallar(ayar.kok)
-    kod, _, e = ekip._git(ayar.kok, "fetch", "--quiet", "--prune", ekip.UZAK)
+    kod, _, e = ekip._git(ayar.kok, "fetch", "--quiet", "--prune", ekip.uzak_adi(ayar.kok))
     if kod != 0:
         raise YhHata(f"fetch: {e[:120]}")
     return _uzak_dallar(ayar.kok) != once

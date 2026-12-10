@@ -433,9 +433,32 @@ def bekleme_nedeni(h: Harita, m: Madde, otomatik: bool = False, kapilar: bool = 
                 return f"bilinmeyen bağımlılık: {d}"
             if h.etkin(dm) not in BITMIS:
                 return f"bekliyor: {dm.kod}"
+    if m.id in _duraklatilanlar(h):
+        # 2026-12-10: koşu duraklatmada artık durmuyor (öteki işlerle sürer); duraklatılan madde `yh devam`a kadar seçilmez
+        return f"bekliyor: duraklatıldı (yh devam {m.kod})"
     if kapilar:
         return kapi(h, m, otomatik)
     return None
+
+
+def _duraklatilanlar(h: Harita) -> frozenset[str]:
+    """Duraklatma işareti olan madde kimlikleri; harita başına bir dizin okuması (her madde için stat yok)."""
+    onbellek = getattr(h, "_duraklat_onbellek", None)
+    if isinstance(onbellek, frozenset):
+        return onbellek
+    from . import duraklat
+
+    kimlikler: set[str] = set()
+    with contextlib.suppress(OSError):
+        d = duraklat.isaret_dizini(h.ayar)
+        if d.is_dir():
+            adlar = {f.stem for f in d.glob("*.json")}
+            if adlar:
+                kimlikler = {k for k in h.maddeler if duraklat.isaret_yolu(h.ayar, k).stem in adlar}
+    sonuc = frozenset(kimlikler)
+    with contextlib.suppress(AttributeError):
+        h._duraklat_onbellek = sonuc  # type: ignore[attr-defined]
+    return sonuc
 
 
 def acilanlar(h: Harita, m: Madde, ters: dict[str, list[str]]) -> list[Madde]:

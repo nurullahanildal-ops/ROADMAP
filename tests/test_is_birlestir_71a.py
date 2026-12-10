@@ -101,6 +101,8 @@ class BirlestirTesti(unittest.TestCase):
         (self.kok / "c.txt").write_text("c\n", encoding="utf-8")
         g(self.kok, "add", ".")
         g(self.kok, "commit", "-qm", "elle")
+        self.assertIsNone(koruma.ihlal_izi(self.ayar, once))  # düz ileri commit (2026-12-10) ihlal değil
+        g(self.kok, "reset", "-q", "--hard", "HEAD~1")
         self.assertIsNotNone(koruma.ihlal_izi(self.ayar, once))
 
     def test_dal_yok_ve_bos(self) -> None:

@@ -181,6 +181,8 @@ function saglikOzet(son, pid, asama, simdi, yasiyor) {
 }
 function ajanOzet(y, simdi, yasiyor) {
   const baslangic = Number(y.baslangic) || 0, aracZaman = Number(y.arac_zaman) || 0, aracBitti = Number(y.arac_bitti) || 0;
+  // nabiz: sürücünün işçi süreç ağacına bakışı (30 sn); uzun test / komut sürerken araç gelmese de ajan sessiz sayılmaz
+  const nabiz = Number(y.nabiz) || 0;
   const asama = asamaOzet(y.asama);
   return {
     yuva: Number(y.yuva) || 0,
@@ -197,10 +199,12 @@ function ajanOzet(y, simdi, yasiyor) {
     aracAyrinti: String(y.ayrinti || ""),
     aracZaman,
     aracBitti,
+    nabiz,
+    etkinlik: String(y.etkinlik || ""),
     adimlar: (Array.isArray(y.adimlar) ? y.adimlar : []).filter((a) => a && typeof a === "object")
       .map((a) => ({ saat: saatMetni(a.saat), zaman: Number(a.saat) || 0, arac: String(a.arac || ""), ayrinti: String(a.ayrinti || "") })),
     asama,
-    saglik: saglikOzet(Math.max(baslangic, aracZaman, aracBitti), Number(y.pid) || 0, asama, simdi, yasiyor),
+    saglik: saglikOzet(Math.max(baslangic, aracZaman, aracBitti, nabiz), Number(y.pid) || 0, asama, simdi, yasiyor),
   };
 }
 
@@ -256,6 +260,7 @@ function canliDurum(kok, simdi, yasiyor) {
     ajanlar = [ajanOzet(Object.assign({}, m, {
       baslik: m.baslik || (bas ? (sat[2] || "").trim() : ""), adim: m.adim != null ? m.adim : adimlar.length,
       arac: s && s.arac, ayrinti: s && s.ayrinti, arac_zaman: (s && s.arac_zaman) || t, arac_bitti: s && s.arac_bitti,
+      nabiz: s && s.nabiz, etkinlik: s && s.etkinlik,
       adimlar: [], pid: 0,
     }), simdi, yasiyor)];
     ajanlar[0].adimlar = adimlar.slice(-8).map((a) => Object.assign({ zaman: 0 }, a));
@@ -267,7 +272,7 @@ function canliDurum(kok, simdi, yasiyor) {
   if (canli) {
     const kotu = ajanlar.find((a) => a.saglik.durum === "surec_yok") || ajanlar.find((a) => a.saglik.durum === "sessiz");
     if (ajanlar.length) saglik = Object.assign({ kod: (kotu || ajanlar[0]).kod }, (kotu || ajanlar[0]).saglik);
-    else saglik = Object.assign({ kod: "" }, saglikOzet(Math.max(t, Number(s && s.arac_zaman) || 0), Number(s && s.pid) || 0, asama, simdi, yasiyor));
+    else saglik = Object.assign({ kod: "" }, saglikOzet(Math.max(t, Number(s && s.arac_zaman) || 0, Number(s && s.nabiz) || 0), Number(s && s.pid) || 0, asama, simdi, yasiyor));
   }
   const sonuc = {
     canli,
@@ -749,11 +754,12 @@ function kenarAjan(a, simdi, genel) {
     ilkOncesi ? "" : (a.adim || 0) + " adım"].filter(Boolean).join(" · ");
   const son = a.arac ? "<div>son: <b>" + kacis(a.arac) + "</b>" + (a.aracAyrinti ? " " + kacis(a.aracAyrinti) : "") +
     (a.aracZaman ? " · " + sureMetni(simdi - a.aracZaman) + " önce" : "") + "</div>" : "";
+  const etk = a.etkinlik ? '<div class="sade">şu an: ' + kacis(a.etkinlik) + "</div>" : "";
   const bekle = ilkOncesi ? '<div class="sade">Adım bekleniyor… ' + kacis(asama ? asama.metin : "ajan başlatıldı, ilk araç henüz gelmedi") + "</div>" : "";
   const ayniAsama = asama && genel && asama.metin === genel.metin;
   return '<div class="ajan"><div class="canli"><span class="nabiz"></span><b>' + kacis(a.kod) + "</b> " + kacis(a.baslik || "") + '</div><div class="sade">' + kacis(bilgi) + "</div>" +
-    (ilkOncesi || ayniAsama ? "" : kenarAsama(asama, simdi)) + son +
-    kenarTakilma(a.saglik, Math.max(a.baslangic || 0, a.aracZaman || 0, a.aracBitti || 0), asama, simdi) +
+    (ilkOncesi || ayniAsama ? "" : kenarAsama(asama, simdi)) + son + etk +
+    kenarTakilma(a.saglik, Math.max(a.baslangic || 0, a.aracZaman || 0, a.aracBitti || 0, a.nabiz || 0), asama, simdi) +
     (kenarAdimlar(a.adimlar) || bekle) + "</div>";
 }
 function kenarCanli(c, su, simdi) {

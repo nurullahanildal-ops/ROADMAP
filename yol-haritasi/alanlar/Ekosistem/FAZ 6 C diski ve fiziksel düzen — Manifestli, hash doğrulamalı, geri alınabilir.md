@@ -68,7 +68,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
-    - bulunan:: 2/3
+    - bulunan:: 3/3
     - soru:: EKO-DSK-3c servisler (LM Studio, tray, görevler) durur, taşınır, yollar, test, başlatılır: bu iş senin onayını istiyor (onay). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
     - sorun:: S-0197
     - secenek:: Evet, yap: servisler (LM Studio, tray, görevler) durur, taşınır, yolla…

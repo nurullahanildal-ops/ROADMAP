@@ -191,9 +191,10 @@ class SiraZinciriTesti(EkipKurulum):
         h = Harita.yukle(self.ayar)
         return sahiplik.engel(self.ayar, h, h.madde(id_), "ana-oturum", uzak=ekip.liste(self.kok))
 
-    def test_zincir_kardesi_ve_devami_oteki_makineye_kapali(self) -> None:
-        self.assertIn("aynı sıra zinciri (UI-ZNC-1)", self.engel("ui-znc-1b") or "")
-        self.assertIn("aynı sıra zinciri", self.engel("ui-znc-1c") or "")  # `ust::` ile başka notta
+    def test_zincir_makineler_arasi_kilit_degil(self) -> None:
+        # Kişi kararı 2026-12-10: sıra zinciri öbür makineyi bekletmez; aynı alan notu yine kilit (numara çakışmasın)
+        self.assertIn("aynı alan", self.engel("ui-znc-1b") or "")
+        self.assertIsNone(self.engel("ui-znc-1c"))  # `ust::` ile başka notta: yalnız zincir, kilit yok
 
     def test_bagimli_is_oteki_makineye_kapali(self) -> None:
         self.assertIn("işine bağlı", self.engel("guv-znc-6") or "")

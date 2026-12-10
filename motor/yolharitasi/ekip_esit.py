@@ -59,7 +59,7 @@ def _ortada(kok: Path) -> bool:
 
 
 def _ileri_sar(kok: Path, ana: str) -> str:
-    uzak = f"{ekip.UZAK}/{ana}"
+    uzak = f"{ekip.uzak_adi(kok)}/{ana}"
     bas, son = _sha(kok, "HEAD"), _sha(kok, uzak)
     if not son or bas == son or not _ata_mi(kok, "HEAD", uzak):
         return ""
@@ -74,7 +74,7 @@ def _uye_ana_dala(kok: Path, ana: str) -> str:
     dal = _g(kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1]
     if not dal.startswith(f"yh/{ekip.makine_adi(kok)}/"):
         return ""
-    if not _ata_mi(kok, "HEAD", f"{ekip.UZAK}/{ana}"):
+    if not _ata_mi(kok, "HEAD", f"{ekip.uzak_adi(kok)}/{ana}"):
         return ""
     kod, _, e = _g(kok, "checkout", "--quiet", ana)
     return f"{ONEK}: {dal} birleşmiş, {ana} dalına geçildi" if kod == 0 else f"{ONEK}: {ana} dalına geçilemedi: {e[:160]}"
@@ -126,7 +126,7 @@ def _tur(ayar: Ayar, saat: Callable[[], float]) -> list[str]:
         satir.append(s)
     if _g(kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1] != ana:
         return satir
-    uzak_ana = f"{ekip.UZAK}/{ana}"
+    uzak_ana = f"{ekip.uzak_adi(ayar.kok)}/{ana}"
     if rol == "uye" and kirli and _sha(kok, "HEAD") != _sha(kok, uzak_ana) and _ata_mi(kok, "HEAD", uzak_ana):
         _uretilenleri_birak(ayar, kirli)
     if s := _ileri_sar(kok, ana):
@@ -137,7 +137,7 @@ def _tur(ayar: Ayar, saat: Callable[[], float]) -> list[str]:
     kirli = ekip_kos.kirli_yollar(kok)
     if kirli and ekip_kos.yalniz_harita(ayar, kirli) and (s := _notlari_commitle(ayar, kirli, saat)):
         satir.append(s)
-    uzak = f"{ekip.UZAK}/{ana}"
+    uzak = f"{ekip.uzak_adi(ayar.kok)}/{ana}"
     if _sha(kok, "HEAD") != _sha(kok, uzak) and not _ata_mi(kok, "HEAD", uzak):
         satir.append(ekip_kos.ana_it(ayar).replace("ekip:", f"{ONEK}:", 1))
     return satir

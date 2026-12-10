@@ -167,13 +167,15 @@ def _kapanan_kutu(b: str, o: str, t: str) -> str:
 
 
 def _anahtar_haritasi(satirlar: list[str], a: str) -> dict[str, str]:
-    """Her satır tek satırlık `- anahtar:: değer` ve anahtarlar tekil olmalı; değilse `Cakisma` (güvenli yol)."""
+    """Her satır tek satırlık `- anahtar:: değer` olmalı; değilse `Cakisma` (güvenli yol). Aynı anahtar birden çok kez
+    geçerse (`secenek::`) satırları sırasıyla tek değer sayılır (2026-12-10: çok seçenekli soru yazılmış madde her
+    birleşimde çakışıyordu)."""
     h: dict[str, str] = {}
     for s in satirlar:
         m = META.match(s)
-        if not m or not s.endswith("\n") or m.group(1) in h:
+        if not m or not s.endswith("\n"):
             raise Cakisma(a)
-        h[m.group(1)] = s
+        h[m.group(1)] = h.get(m.group(1), "") + s
     return h
 
 
@@ -207,16 +209,36 @@ def _anahtarli(b: list[str], o: list[str], t: list[str], a: str) -> list[str]:
     return sonuc
 
 
+def _tercih(a: str) -> str:
+    """Çözülemeyen birimde hangi yan kazanır: "biz" | "onlar" | "" (eski davranış: çakışma). Ekip birleşimi ortamda
+    söyler (2026-12-10; iki makinenin aynı maddeye ayrı yazısı laptop dalını kilitliyordu): `YH_BIRLESIM_ANA` ana dalın
+    yanı, `YH_BIRLESIM_DAL_MADDE` dalın kendi maddeleri (virgüllü kimlik). Dalın kendi maddesinde dal, öbür her birimde
+    ana dal kazanır: ana makine haritanın tek yazarıdır, dal kendi işinin kaydını taşır."""
+    ana = os.environ.get("YH_BIRLESIM_ANA", "").strip()
+    if ana not in ("biz", "onlar"):
+        return ""
+    dal = "onlar" if ana == "biz" else "biz"
+    kendi = {x.strip().lower() for x in os.environ.get("YH_BIRLESIM_DAL_MADDE", "").split(",") if x.strip()}
+    if a.startswith("madde:") and a[len("madde:"):].lower() in kendi:
+        return dal
+    return ana
+
+
 def birim_birlestir(ata: str, biz: str, onlar: str) -> str:
-    """Birim düzeyinde üç yollu birleşme; iki yanda farklı değişen birim `Cakisma`."""
+    """Birim düzeyinde üç yollu birleşme; iki yanda farklı değişen birim `Cakisma` (ekip birleşiminde `_tercih`)."""
     b, o, t = dict(birimler(ata)), birimler(biz), birimler(onlar)
     od, td = dict(o), dict(t)
     sonuc: list[str] = []
+    geri: set[str] = set()  # biz sildik, onlar değiştirdi, onlar kazandı: onların sırasıyla geri girer
     for a, ov in o:
         bv, tv = b.get(a), td.get(a)
         if tv is None:  # onlar sildi (ya da yalnız bizde yeni)
             if bv is not None and ov != bv:
-                raise Cakisma(a)
+                if not (yan := _tercih(a)):
+                    raise Cakisma(a)
+                if yan == "biz":
+                    sonuc.append(a)
+                continue
             if bv is None:
                 sonuc.append(a)
             continue
@@ -227,13 +249,21 @@ def birim_birlestir(ata: str, biz: str, onlar: str) -> str:
             od[a] = tv
         else:
             sonuc.append(a)
-            od[a] = _satir_birlestir(bv, ov, tv, a)
+            try:
+                od[a] = _satir_birlestir(bv, ov, tv, a)
+            except Cakisma:
+                if not (yan := _tercih(a)):
+                    raise
+                od[a] = ov if yan == "biz" else tv
     for a, bv in b.items():  # biz sildik, onlar değiştirdi
         if a not in od and a in td and td[a] != bv:
-            raise Cakisma(a)
+            if _tercih(a) == "onlar":
+                geri.add(a)
+            elif not _tercih(a):
+                raise Cakisma(a)
     onceki = ""
     for a, tv in t:  # yalnız onlarda yeni birimler: onlardaki öncülünün arkasına
-        if a not in b and a not in od:
+        if (a not in b or a in geri) and a not in od:
             yer = sonuc.index(onceki) + 1 if onceki in sonuc else 0
             sonuc.insert(yer, a)
             od[a] = tv

@@ -392,13 +392,15 @@ function ajanHtml(a, simdi, genel) {
     ilkOncesi ? "" : (a.adim || 0) + " adım"].filter(Boolean).join(" · ");
   var son = a.arac ? '<div class="cb-son">son: <b>' + esc(a.arac) + "</b>" + (a.aracAyrinti ? " " + esc(a.aracAyrinti) : "") +
     (a.aracZaman && simdi ? " · " + sureCip(a.aracZaman, simdi) + " önce" : "") + "</div>" : "";
+  // Sürücünün işçi nabzı (30 sn): uzun test / komutta ne sürdüğü; araç sonucu gelmese de ajan sessiz sayılmaz
+  var etk = a.etkinlik ? '<div class="cb-bilgi sade">şu an: ' + esc(a.etkinlik) + "</div>" : "";
   var ad = adimListesi(a.adimlar);
   var ayniAsama = asama && genel && asama.metin === genel.metin;
   var bekle = ilkOncesi ? '<p class="sade">Adım bekleniyor… ' + esc(asama ? asama.metin : "ajan başlatıldı, ilk araç henüz gelmedi") + "</p>" : "";
   var dkl = a.kod ? ' <button type="button" class="duraklat" data-kod="' + esc(a.kod) + '" title="İşi hemen ara kayıtla bırakır; Devam et ile sürer">❚❚ Duraklat</button>' : "";
   return '<div class="cb-ajan"><div class="cb-baslik">' + ac("madde", a.kod, '<b class="kod">' + esc(a.kod) + "</b>") + ' <span class="cb-ad">' + esc(a.baslik || "") + "</span>" + dkl + "</div>" +
-    '<div class="cb-bilgi sade">' + bilgi + "</div>" + (ilkOncesi || ayniAsama ? "" : asamaHtml(asama, simdi)) + son +
-    takilmaHtml(a.saglik, Math.max(a.baslangic || 0, a.aracZaman || 0, a.aracBitti || 0), asama, simdi) +
+    '<div class="cb-bilgi sade">' + bilgi + "</div>" + (ilkOncesi || ayniAsama ? "" : asamaHtml(asama, simdi)) + son + etk +
+    takilmaHtml(a.saglik, Math.max(a.baslangic || 0, a.aracZaman || 0, a.aracBitti || 0, a.nabiz || 0), asama, simdi) +
     (asama ? "" : beklemeHtml(a, simdi)) + (ad ? '<ol class="cb-adim">' + ad + "</ol>" : bekle) + "</div>";
 }
 function ajanlarHtml(c, simdi) {
@@ -554,6 +556,7 @@ function opAjan(a, mk, simdi, canli, taze) {
   var bitti = a.arac_zaman && Number(a.arac_bitti) >= Number(a.arac_zaman);
   var su = a.arac ? '<div class="opsu">' + (bitti ? "Son araç (bitti)" : "Şu an") + ": <b>" + esc(a.arac) + "</b> " + esc(a.ayrinti || "") +
     (a.arac_zaman ? ' <span class="sade">· ' + opYas(a.arac_zaman, simdi) + "</span>" : "") + "</div>" : "";
+  if (a.etkinlik && !bitti) su += '<div class="opsu sade">nabız: ' + esc(a.etkinlik) + (a.nabiz ? " · " + opYas(a.nabiz, simdi) : "") + "</div>";
   var den = taze && opSorunlu(a) && (mk.bu || mk.ayrinti) ? " " + opDugme("denetle", mk.makine, mk.durum, OP_DENETLE[0], OP_DENETLE[1]) : "";
   var hata = a.durum === "surec_yok" ? '<div class="ophata">! İşçi süreci yaşamıyor; sürücü yuvayı boşaltacak' + den + "</div>"
     : a.durum === "sessiz" ? '<div class="ophata">! ' + Math.floor((a.sessiz_sn || 0) / 60) + " dk araç / olay yok: durmuş, takılmış ya da uzun iş sürüyor olabilir" + den + "</div>" : "";
@@ -561,7 +564,7 @@ function opAjan(a, mk, simdi, canli, taze) {
   var ad = adimlar.slice(-8).reverse().map(function (x) {
     return '<li><span class="saat">' + esc(x.saat) + "</span> <b>" + esc(x.arac) + "</b> " + esc(x.ayrinti || "") + "</li>";
   }).join("");
-  var dkl = mk.bu && taze && a.kod && a.durum !== "duraklatiliyor" ? ' <button type="button" class="duraklat" data-kod="' + esc(a.kod) + '" title="Yalnız bu işi ara kayıtla bırakır; sürücü durur">⏸ İşi duraklat</button>' : "";
+  var dkl = mk.bu && taze && a.kod && a.durum !== "duraklatiliyor" ? ' <button type="button" class="duraklat" data-kod="' + esc(a.kod) + '" title="Yalnız bu işi ara kayıtla bırakır; gece koşusu öteki işlerle sürer">⏸ İşi duraklat</button>' : "";
   var olay = ((mk.olaylar || []).filter(function (o) { return String(o.kod).toLowerCase() === String(a.kod).toLowerCase(); })).slice(-6).reverse();
   var ayr = '<details class="opayr" data-acik="' + esc(anahtar) + '"' + opAcik(anahtar) + "><summary>Ayrıntı</summary>" +
     '<div class="sade">Kaynak: ' + esc(a.kaynak || (mk.bu ? "bu makinenin canlı kaydı (kos_canli.json)" : "eşin nabzı")) + (a.yer ? " · yer " + esc(a.yer) : "") +

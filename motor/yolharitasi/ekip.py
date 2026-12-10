@@ -55,6 +55,45 @@ def _git(kok: Path, *argv: str) -> tuple[int, str, str]:
     return _git_calistir(kok, *argv, zaman=GIT_ZAMANI, ek_ortam=_EK_ORTAM)
 
 
+_UZAK_ONBELLEK: dict[str, tuple[float, str]] = {}
+UZAK_ONBELLEK_SN = 60.0
+
+
+def uzak_adi(kok: Path) -> str:
+    """Ekip merkezi: makineler madde sahipliğini, ana dalı ve madde dallarını bu uzak depodan alıp verir. Sıra:
+    `git config yh.uzak` (makineye özel) > `.yolharitasi.toml` `[ekip] uzak` > `origin`. Ayarlı uzak bu klonda yoksa
+    `origin` (kurulmamış makine eskisi gibi çalışır). Kişi kararı 2026-12-10: "maddeler GitHub'dan gelsin"; iki makine
+    birbirinin açık olmasına bağlı kalmasın (Gitea yalnız masaüstünde, laptop dışarıdayken ulaşamaz)."""
+    anahtar = str(kok)
+    simdi = time.time()
+    if (o := _UZAK_ONBELLEK.get(anahtar)) and simdi - o[0] < UZAK_ONBELLEK_SN:
+        return o[1]
+    ad = _git(kok, "config", "--get", "yh.uzak")[1].strip()
+    if not ad:
+        try:
+            import tomllib
+
+            yol = kok / ".yolharitasi.toml"
+            ham = tomllib.loads(yol.read_text(encoding="utf-8")) if yol.is_file() else {}
+            ad = str(ham.get("ekip", {}).get("uzak", "") or "").strip()
+        except (OSError, ValueError):
+            ad = ""
+    if ad and ad != UZAK and _git(kok, "remote", "get-url", ad)[0] != 0:
+        ad = ""
+    ad = ad or UZAK
+    _UZAK_ONBELLEK[anahtar] = (simdi, ad)
+    return ad
+
+
+def ayna_it(kok: Path, *refspec: str) -> str:
+    """Merkez `origin` değilse itilen dal `origin`e de (ör. masaüstü Gitea) yansıtılır; olmazsa koşu aksamaz.
+    Döner: hata metni ya da ""."""
+    if uzak_adi(kok) == UZAK or _git(kok, "remote", "get-url", UZAK)[0] != 0:
+        return ""
+    kod, _, e = _git_calistir(kok, "push", "--quiet", UZAK, *refspec, zaman=30)
+    return "" if kod == 0 else f"ayna ({UZAK}) itilemedi: {e[:120]}"
+
+
 def _zorunlu(kok: Path, *argv: str) -> str:
     kod, cikti, uyari = _git(kok, *argv)
     if kod != 0:
@@ -115,8 +154,9 @@ def _getir(kok: Path, uzak: str, refler: dict[str, str]) -> list[Sahiplik]:
     return [_oku(kok, k, sha) for k, sha in sorted(refler.items())]
 
 
-def liste(kok: Path, uzak: str = UZAK) -> list[Sahiplik]:
-    """Uzaktaki bütün sahiplikler, kimlik sırasıyla."""
+def liste(kok: Path, uzak: str = "") -> list[Sahiplik]:
+    """Uzaktaki (ekip merkezindeki) bütün sahiplikler, kimlik sırasıyla."""
+    uzak = uzak or uzak_adi(kok)
     try:
         return _getir(kok, uzak, _uzak_refler(kok, uzak))
     except YhHata:
@@ -159,15 +199,16 @@ def _it(kok: Path, uzak: str, s: Sahiplik, beklenen: str) -> Sahiplik:
     raise SahipVar(f"ekip: {s.id.upper()} zaten sahipli: makine {o.makine or '?'}, {o.zaman or '?'}")
 
 
-def al(kok: Path, id_: str, dal: str = "", uzak: str = UZAK) -> Sahiplik:
+def al(kok: Path, id_: str, dal: str = "", uzak: str = "") -> Sahiplik:
     """Maddeyi bu makine adına sahiplenir. Ref uzakta varsa `SahipVar`; uzağa ulaşılamazsa `YhHata`."""
-    return _it(kok, uzak, _yeni(kok, _kimlik(id_), dal), "")
+    return _it(kok, uzak or uzak_adi(kok), _yeni(kok, _kimlik(id_), dal), "")
 
 
-def devral(kok: Path, id_: str, dal: str = "", uzak: str = UZAK, zorla: bool = False) -> Sahiplik:
+def devral(kok: Path, id_: str, dal: str = "", uzak: str = "", zorla: bool = False) -> Sahiplik:
     """Var olan sahipliği bu makineye yazar. Kendi sahipliğinde zamanı tazeler (dal korunur); başka makineninki
     yalnız bayatsa ya da `zorla` ile alınır. Ref yoksa `YhHata`."""
     k = _kimlik(id_)
+    uzak = uzak or uzak_adi(kok)
     var = _uzak_refler(kok, uzak, ONEK + k)
     if k not in var:
         raise YhHata(f"ekip: {k.upper()} sahipli değil; devralınacak bir şey yok")
@@ -178,14 +219,15 @@ def devral(kok: Path, id_: str, dal: str = "", uzak: str = UZAK, zorla: bool = F
     return _it(kok, uzak, _yeni(kok, k, dal or (eski.dal if benim else "")), eski.sha)
 
 
-def yerine_gec(kok: Path, s: Sahiplik, dal: str = "", uzak: str = UZAK) -> Sahiplik:
+def yerine_gec(kok: Path, s: Sahiplik, dal: str = "", uzak: str = "") -> Sahiplik:
     """Bırakılmış sahipliği bu makineye yazar; sahibi bu arada tazelediyse `SahipVar` (üstüne yazılmaz)."""
-    return _it(kok, uzak, _yeni(kok, s.id, dal), s.sha)
+    return _it(kok, uzak or uzak_adi(kok), _yeni(kok, s.id, dal), s.sha)
 
 
-def birak(kok: Path, id_: str, uzak: str = UZAK, zorla: bool = False) -> bool:
+def birak(kok: Path, id_: str, uzak: str = "", zorla: bool = False) -> bool:
     """Sahiplik ref'ini siler. Ref yoksa False. Başka makinenin sahipliği yalnız `zorla` ile silinir."""
     k = _kimlik(id_)
+    uzak = uzak or uzak_adi(kok)
     ref = ONEK + k
     var = _uzak_refler(kok, uzak, ref)
     if k not in var:

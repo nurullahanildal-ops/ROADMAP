@@ -350,6 +350,21 @@ def yan_commit(ayar: Ayar, once_reflog: str, isci: set[str]) -> list[str] | None
     return yeni
 
 
+def ileri_commit(ayar: Ayar, once_reflog: str) -> list[str] | None:
+    """İşçi sürerken HEAD yalnız ileri gitti mi (bütün yeni reflog girdileri commit / birleşim, eski HEAD yenisinin
+    atası): ağaçtan iş alınmadı, kayıp yok. Öyleyse reflog konuları, değilse None (reset / checkout / rebase / amend)."""
+    from .is_birlestir import yeni_reflog
+
+    if not once_reflog:
+        return None
+    yeni = yeni_reflog(ayar, once_reflog)
+    if not yeni or not all(a.startswith(ILERI_ON) for a in yeni):
+        return None
+    if _git(ayar.kod_kok, "merge-base", "--is-ancestor", once_reflog.split()[0], "HEAD")[0] != 0:
+        return None
+    return yeni
+
+
 def ihlal_izi(ayar: Ayar, once: dict[str, Any], isci: set[str] | None = None) -> str | None:
     """İşçi sırasında stash sayısı değişti ya da HEAD hareket etti (checkout / reset / commit): kısa neden. `isci`:
     işçinin yazdığı / bildirdiği dosyalar; verilirse başka oturumun bu dosyalara dokunmayan ileri commit'i ihlal değil."""
@@ -368,6 +383,13 @@ def ihlal_izi(ayar: Ayar, once: dict[str, Any], isci: set[str] | None = None) ->
             from . import olay
 
             olay.yaz(ayar.durum_dizini, "kos_yan_commit", commitler=[a[:80] for a in yan[:5]])
+            return None
+        if ileri := ileri_commit(ayar, once["reflog"]):
+            # 2026-12-10 kişi isteği "koşu engelde durmasın": düz ileri commit (işçinin kendisi ya da başka oturum aynı
+            # maddeyi kapatıp commit'ledi; laptop MOT-KOS-144) hiçbir işi silmez. Sürücü kaydı yapar, koşu sürer.
+            from . import olay
+
+            olay.yaz(ayar.durum_dizini, "kos_ileri_commit", commitler=[a[:80] for a in ileri[:5]])
             return None
         rc, s = _git(ayar.kod_kok, "reflog", "-n", "5", "--format=%gs")
         return f"HEAD hareket etti: {s.splitlines()[0][:80] if rc == 0 and s else '?'}"

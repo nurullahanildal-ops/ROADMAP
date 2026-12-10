@@ -47,7 +47,7 @@ def _derece(ayar: Ayar, s: ekip.Sahiplik, nabiz: dict[str, Any] | None, simdi: f
     bayat = ekip.bayat(s, simdi)
     if not bayat and not _kosu_yok(nabiz, simdi):
         return ""
-    ana, ref = f"refs/remotes/{ekip.UZAK}/{ana_dal(ayar)}", f"refs/remotes/{ekip.UZAK}/{s.dal}"
+    ana, ref = f"refs/remotes/{ekip.uzak_adi(ayar.kok)}/{ana_dal(ayar)}", f"refs/remotes/{ekip.uzak_adi(ayar.kok)}/{s.dal}"
     iz = ekip._git(ayar.kok, "log", "-1", "--format=%cI", ref, "--")[1] if s.dal else ""
     if iz and ref != ana and ekip._git(ayar.kok, "merge-base", "--is-ancestor", ref, ana)[0] != 0:
         return ""

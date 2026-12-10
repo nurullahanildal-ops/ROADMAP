@@ -47,6 +47,9 @@ planlar = "docs/*.md"
 [ekip]
 # Kişi isteği 2026-12-06: ana makinenin (masaüstü) gece koşusu beklerken laptop dallarını sınar, geçeni birleştirip iter.
 oto_al = true
+# Kişi isteği 2026-12-10 ("maddeler GitHub'dan gelsin"): sahiplik ref'leri, dal alışverişi ve main bu uzaktan.
+# Gitea (origin) ayna olarak kalır: ana dal itilince origin'e de itilir. Makine başına `git config yh.uzak` önce gelir.
+uzak = "github"
 # Kişi isteği 2026-12-09 ("gereksiz tam test koşma"): laptop dalı yalnız değiştirdiği dosyalara bağlı testlerle sınanır.
 sina = "etkilenen"
 # Bütün depoyu tarayan bekçi testleri import bağıyla seçilemez, her dalda koşar (S-0163; toplam ~20 sn).
@@ -94,6 +97,9 @@ tam_takim_her = 0
 # Kişi kuralı 2026-12-10 (kesin): masaüstüne planlanmış alan laptopa hiç gitmez, ödünç kipte de. C diski ve proje
 # düzenlemesi masaüstünde yapılır. Alan koduna bağlıdır: maddede `makine::` yazmasa da, not bölünse de geçerli.
 makine_alan = { "EKO-DSK" = "ana", "EKO-KSF" = "ana" }
+# Kişi isteği 2026-12-10: faz (kilometre taşı) bütünüyle makineye ait olabilir; FAZ 6 C diski işi laptopa gitmez,
+# alan kodu ne olursa olsun (yeni alan açılsa da). Anahtar kilometre adının başı.
+makine_faz = { "FAZ 6" = "ana", "FAZ 0" = "ana" }
 # Bağlam penceresi: kesin değer için baglam_token; yoksa model adına göre tahmin (yüzde "tahmin" diye işaretlenir).
 # baglam_token = 1000000
 
