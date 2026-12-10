@@ -3,9 +3,10 @@ tur: sorun
 id: S-0191
 madde: eko-dsk-5b
 sorun_turu: engel
-durum: acik
+durum: kapali
 tarih: 2026-12-10
 cozum: eko-dsk-16
+kapanis: 2026-12-10
 ---
 # S-0191 Doublepc geçişi dizüstünde kayıt bekliyor
 

@@ -35,7 +35,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - soru_makine:: ana
   - bulunan:: 1/1
   - kanit:: dosya: yol-haritasi/rapor/c-diski-duzen-plani.md (§9) · ölçüm: 12 yedek klasörü silindi, sha256 farkı 0, boş alan 99 GB'dan 113 GB'a
-- [ ] **22** FAZ 6 kapanış denetimi: geri alma denemesi, eski yol taraması [id:: eko-dsk-22] [dependsOn:: eko-dsk-3d, eko-dsk-4a, eko-dsk-14, eko-dsk-15] ^eko-dsk-22
+- [ ] **22** FAZ 6 kapanış denetimi: geri alma denemesi, eski yol taraması [id:: eko-dsk-22] [dependsOn:: eko-dsk-3d, eko-dsk-14, eko-dsk-15] ^eko-dsk-22
   - efor:: sonnet-medium
   - oncelik:: P1
   - dosyalar:: yol-haritasi/rapor/
@@ -64,7 +64,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0849
   - oncelik:: P3
   - kanit:: dosya: yol-haritasi/rapor/eko-dsk-24-review-export.md · ölçüm: 1957 dosya, kaynak, yedek ve hedef ağaç özeti eşit; K-0849: eski yer silinmedi
-  - bulunan:: 0/1
+  - bulunan:: 1/1
 - [x] **26** Masaüstü kısayolları eski proje yollarını gösteriyor (Atölye, Voice Control) [id:: eko-dsk-26] ^eko-dsk-26
   - efor:: sonnet-medium
   - oncelik:: P2
@@ -118,7 +118,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0847
   - onay:: kişi 2026-12-10 panelden: onay
   - kanit:: dosya: yol-haritasi/rapor/eko-dsk-29-varezsecrets.md · icacls: yalnız USER+SYSTEM+Administrators, devralma kapalı, OneDrive dışında · içerik okunmadı · yedek programı sorusu kişiye değil vekile soruldu (K-0847 OTONOM), kişi doğrulamadı
-- [ ] **30** Eski inceleme kopyasını C kökünden kaldır (kişi onayıyla) [id:: eko-dsk-30] ^eko-dsk-30
+- [x] **30** Eski inceleme kopyasını C kökünden kaldır (kişi onayıyla) [id:: eko-dsk-30] ^eko-dsk-30
   - efor:: sonnet-medium
   - dosyalar:: yol-haritasi/rapor/eko-dsk-24-review-export.md
   - sade:: Kopya doğrulandı; eski klasör ancak kişi onaylarsa kaldırılır
@@ -133,3 +133,4 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - secenek:: Şimdilik dursun, madde ertelensin
   - oneri:: Komutu ben koşarım, sonra madde kapansın
   - oturum:: elle
+  - kanit:: kişi: K-0861 komutu kendisi koştu · ölçüm: C:\VAREZ-SIRKET-REVIEW-EXPORT klasörü 0 (yok), doğrulanmış kopya rapor eko-dsk-24-review-export.md'de

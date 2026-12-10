@@ -1772,7 +1772,7 @@ birbirini beklemez. Eski v0.1 ve v1.0 taşları `sira` 7 ve 8'e kaydı; görevle
 | 3 Ortak sözleşmeler ve çekirdek | EKO-CKR | F-0075 | 4 | 1–3 | 4–5 |
 | 4 Ortak beyin ve beceriler | EKO-BYN | F-0076 | 5 | 1, 3 | 2, 4 |
 | 5 Bilgi indeksi ve token | EKO-IDX | F-0077 | 5 | 1–3, 5 | 4 |
-| 6 C diski ve fiziksel düzen | EKO-DSK | F-0078 | 5 | 2–4 | 1 |
+| 6 C diski ve fiziksel düzen | EKO-DSK | F-0078 | 7 | 2–4 | 1 |
 | 7 Profesyonel kokpit | EKO-KPT | F-0079 | 5 | 8 | 1–7 |
 | 8 VAREZ tam entegrasyon | EKO-VRZ | F-0080 | 5 | 1, 2, 3b, 4, 6 | 3a, 5 |
 | 9 Ortak doğrulama ve teslim | EKO-DOG | F-0081 | 6 | 6; 1–5 ikisi | 1–5 ikisi |

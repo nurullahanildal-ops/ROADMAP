@@ -61,7 +61,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - bulundu:: eko-dsk-6b
   - karar:: K-0809
   - kanit:: ölçüm: 1 dosya clothing klasörüne kopyalandı (11928 bayt), kaynak/hedef sha256 eşit; öteki kurulum notu hedefte birebir aynıydı; kaynak yerinde; dosya: yol-haritasi/rapor/birlestirme-b4-fivem-giyim.md
-- [ ] **13** Birleştir: ETERNALCOM içeriği VarezEternalcom'a (B1) [id:: eko-dsk-13] [dependsOn:: eko-dsk-3a, eko-dsk-20] ^eko-dsk-13
+- [x] **13** Birleştir: ETERNALCOM içeriği VarezEternalcom'a (B1) [id:: eko-dsk-13] [dependsOn:: eko-dsk-3a, eko-dsk-20] ^eko-dsk-13
   - efor:: sonnet-medium
   - oncelik:: P2
   - kisi:: onay
@@ -78,6 +78,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - secenek:: Klasörü elle C:\VAREZ_BACKUPS\karantina\2026-12-10\ altına taşı, commit'i de elle at; ajan sonra doğrulayıp kapatsın
   - oneri:: Başındayken açtığın oturumda "ETERNALCOM'u taşı, VarezEternalcom'a commit at" yaz; ajan hash'i yeniden doğrulasın, klasörü düz yeniden adlandırmayla karantinaya taşısın, kayda satır yazsın, tek commit atsın
   - oturum:: elle
+  - kanit:: kişi: panel onayı + K-0819 · ölçüm: 35589 dosya sha256 yeniden doğrulandı (35579 eşit, 10 açıklanmış fark, 0 eksik); ETERNALCOM manifestli karantinada (C:\VAREZ_BACKUPS\karantina\2026-12-10\ETERNALCOM-20261210233926.json, taşıma sonrası doğrulama geçti); VarezEternalcom deposunda 99 dosyalık tek kayıt (push yok), ağaç temiz; Claude hafızası 2 dosya yeni proje anahtarına kopyalandı
 - [x] **14** Birleştir: iki yerel LLM sunucusu tek servis klasöründe (B2) [id:: eko-dsk-14] [dependsOn:: eko-dsk-3e] ^eko-dsk-14
   - efor:: sonnet-medium
   - oncelik:: P2
@@ -88,13 +89,14 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0779
   - onay:: kişi 2026-12-10 panelden: onay
   - kanit:: dosya: yol-haritasi/rapor/birlestirme-b2-llm.md · ölçüm: Gemma kopyasında sha256 eşit 2/2 dosya; eski klasör adı değişikken 1234 sohbet cevabı + 768 boyut embed, 8091 Qwen4 listelendi
-- [ ] **15** Doublepc origin uzak adresi Gitea'ya (B5) [id:: eko-dsk-15] [dependsOn:: eko-dsk-16] ^eko-dsk-15
+- [x] **15** Doublepc origin uzak adresi Gitea'ya (B5) [id:: eko-dsk-15] [dependsOn:: eko-dsk-16] ^eko-dsk-15
   - efor:: sonnet-low
   - oncelik:: P3
   - dosyalar:: yol-haritasi/rapor/
   - sade:: Doublepc deposu dizüstünün klasörü yerine ortak Git sunucusunu gösterir
   - bulundu:: eko-dsk-6b
   - karar:: K-0781
+  - kanit:: ölçüm: masaüstü Doublepc'de 2 uzak: origin = git@gitea:varez/doublepc.git (eski adı gitea), laptop = dizüstü eşitlemesi; dal üst akışı origin/faz1-kablo-deskflow, fetch geçti, HEAD origin ucuyla aynı; dizüstü klasörünü gösteren origin 0
 - [x] **17** Dalga 2: kısayollu ve kirli depolar (3b-2) [id:: eko-dsk-17] ^eko-dsk-17
   - efor:: sonnet-medium
   - oncelik:: P1

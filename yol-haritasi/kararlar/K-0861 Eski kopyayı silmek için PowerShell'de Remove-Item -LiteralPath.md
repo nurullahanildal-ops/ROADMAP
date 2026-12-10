@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-10
 dugum: eko-dsk-30
+uygulandi: 2026-12-10
 ---
 # K-0861 Eski kopyayı silmek için PowerShell'de `Remove-Item -LiteralPath 'C:\VAREZ-SIRKET-REVIEW-EXPORT' -Recurse -Force` komutunu kendin koşar mısın?
 

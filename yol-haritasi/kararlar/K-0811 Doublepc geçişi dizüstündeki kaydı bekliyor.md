@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-10
 dugum: eko-dsk-16
+uygulandi: 2026-12-10
 ---
 # K-0811 Doublepc geçişi dizüstündeki kaydı bekliyor; masaüstü kopyası hâlâ kaydedilmemiş. Dizüstündeki Doublepc değişikliklerini kim kaydedip eşitlesin?
 
