@@ -530,18 +530,20 @@ def _tasi(eski: Path, yeni: Path) -> None:
         raise YhHata(f"taşınamadı (karantina aynı diskte olmalı): {eski} → {yeni} ({e})") from None
 
 
-def karantinaya_al(m: Manifest, hedef_kopya: Path, karantina_kok: Path) -> Karantina:
+def karantinaya_al(m: Manifest, hedef_kopya: Path, karantina_kok: Path, baglanti_onayi: bool = False) -> Karantina:
     """Kaynağı silmez, `karantina_kok/<proje>-<zaman>` altına taşır; geri alınabilir.
 
     Önce hedef kopya manifestle birebir doğrulanır (kopya yoksa ya da bozuksa kaynağa dokunulmaz), kaynak da
     manifestle aynı olmalı. Bağlantı görülürse `BaglantiBulundu`. Karantina kaynağın içinde ya da kaynak
     karantinanın içinde olamaz; varış yeri boş olmalı. Taşıma sonrası karantinadaki ağaç yeniden doğrulanır.
+    `baglanti_onayi` (kişi kararı, `kopyala` ile aynı): manifestteki bağlantılar klasörle birlikte taşınır.
     """
     kaynak = Path(m.kaynak)
     kok = Path(os.path.abspath(karantina_kok))
     hedef_kopya = Path(os.path.abspath(hedef_kopya))
     yer = kok / (re.sub(r'[<>:"/\|?*\s]+', "_", m.proje) + "-" + re.sub(r"\D", "", m.zaman[:19]))
-    _kapi([*_zincir(kaynak, hedef_kopya, yer), *(kaynak / y for y in m.baglantilar)])
+    izinli = frozenset(m.baglantilar) if baglanti_onayi else frozenset()
+    _kapi([*_zincir(kaynak, hedef_kopya, yer), *(kaynak / y for y in m.baglantilar if y not in izinli)])
     if not kaynak.is_dir():
         raise YhHata(f"kaynak klasör yok: {kaynak}")
     for a in (kaynak.resolve(), hedef_kopya.resolve()):
@@ -551,10 +553,10 @@ def karantinaya_al(m: Manifest, hedef_kopya: Path, karantina_kok: Path) -> Karan
         raise YhHata(f"kopya kaynakla aynı yer: {kaynak}")
     if os.path.exists(_uzun(yer)):
         raise YhHata(f"karantina yeri dolu: {yer}")
-    _dogrula(m, hedef_kopya, "hedef kopya")
-    _dogrula(m, kaynak, "kaynak")
+    _dogrula(m, hedef_kopya, "hedef kopya", izinli)
+    _dogrula(m, kaynak, "kaynak", izinli)
     _tasi(kaynak, yer)
-    _dogrula(m, yer, "karantina")
+    _dogrula(m, yer, "karantina", izinli)
     geri = (
         f"Geri al: karantinadaki klasörü ({yer}) eski yerine ({kaynak}) taşı; ağaç özeti {m.agac_sha256} olmalı",
         f"Karantinadaki klasör ancak kişi onayıyla silinir: {yer}",
@@ -562,14 +564,15 @@ def karantinaya_al(m: Manifest, hedef_kopya: Path, karantina_kok: Path) -> Karan
     return Karantina(str(kaynak), str(yer), m.agac_sha256, geri)
 
 
-def karantinadan_geri_al(m: Manifest, k: Karantina) -> None:
+def karantinadan_geri_al(m: Manifest, k: Karantina, baglanti_onayi: bool = False) -> None:
     """Karantinadaki klasörü doğrulayıp eski yerine geri taşır. Eski yer doluysa ya da klasör değişmişse `YhHata`."""
     yer, kaynak = Path(k.yer), Path(k.kaynak)
-    _kapi([*_zincir(yer, kaynak), *(yer / y for y in m.baglantilar)])
+    izinli = frozenset(m.baglantilar) if baglanti_onayi else frozenset()
+    _kapi([*_zincir(yer, kaynak), *(yer / y for y in m.baglantilar if y not in izinli)])
     if not yer.is_dir():
         raise YhHata(f"karantinada klasör yok: {yer}")
     if os.path.exists(_uzun(kaynak)):
         raise YhHata(f"eski yer dolu: {kaynak}")
-    _dogrula(m, yer, "karantina")
+    _dogrula(m, yer, "karantina", izinli)
     _tasi(yer, kaynak)
-    _dogrula(m, kaynak, "geri alınan kaynak")
+    _dogrula(m, kaynak, "geri alınan kaynak", izinli)

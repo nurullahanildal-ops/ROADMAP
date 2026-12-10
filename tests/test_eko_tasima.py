@@ -289,6 +289,23 @@ class BaglantiKapisiTestleri(_Gecici):
         self.assertEqual(tasima.agac(self.kaynak).sha256, m.agac_sha256)
         self.assertEqual([p.name for p in self.disari.iterdir()], ["gizli.txt"])
 
+    def test_onayli_baglantili_kaynak_karantinaya_gider_ve_geri_gelir(self) -> None:
+        ic, dis = self._onayli_kur()
+        m = tasima.cikar(self.kaynak, self.hedef)
+        tasima.kopyala(m, self.yedek, baglanti_onayi=True)
+        for kok in (self.hedef, self.yedek):
+            for y in m.baglantilar:
+                self.addCleanup(_coz, kok / y)
+        with self.assertRaises(tasima.BaglantiBulundu):
+            tasima.karantinaya_al(m, self.hedef, self.ust / "karantina")
+        k = tasima.karantinaya_al(m, self.hedef, self.ust / "karantina", baglanti_onayi=True)
+        self.assertFalse(self.kaynak.exists())
+        self.assertEqual(tasima.agac(Path(k.yer)).baglantilar, m.baglantilar)
+        tasima.karantinadan_geri_al(m, k, baglanti_onayi=True)
+        self.assertEqual(Path(tasima._nereye(ic)), self.kaynak / "skills" / "x")
+        self.assertEqual(Path(tasima._nereye(dis)), self.disari)
+        self.assertEqual(tasima.agac(self.kaynak).sha256, m.agac_sha256)
+
     def test_onay_yalniz_manifestteki_baglantiyi_serbest_birakir(self) -> None:
         self._onayli_kur()
         m = tasima.cikar(self.kaynak, self.hedef)
