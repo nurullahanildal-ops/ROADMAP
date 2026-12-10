@@ -105,6 +105,14 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P3
     - makine:: ana
+    - soru:: EKO-DSK-5b Onaylı geçiş: bu iş senin onayını istiyor (onay). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+    - sorun:: S-0181
+    - secenek:: Evet, yap: Onaylı geçiş
+    - secenek:: Bekle: önce onay işini ben yapayım
+    - secenek:: Hayır: Onaylı geçiş yapılmasın
+    - oneri:: Evet, yap: Onaylı geçiş
+    - karar:: K-0761
+    - onay:: kişi 2026-12-10: Evet, yap: Onaylı geçiş (panelden, 2026-12-10) (K-0761)
 - [ ] **6** Gerçek envanter [id:: eko-dsk-6] ^eko-dsk-6
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium

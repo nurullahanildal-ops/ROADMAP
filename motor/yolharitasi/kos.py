@@ -2166,6 +2166,7 @@ def _sonraki(
         if ekip_rol == "uye":
             try:
                 ekip_kos.dal_ac(ayar, m.id)
+                dal_kaydet(ayar, saat)
             except YhHata as hata_d:
                 with contextlib.suppress(YhHata):
                     ekip.birak(ayar.kok, m.id)
@@ -3339,6 +3340,52 @@ def _git(ayar: Ayar, *a: str) -> tuple[int, str]:
     return r.returncode, (r.stdout or r.stderr).decode("utf-8", errors="replace").strip()
 
 
+DAL_PENCERE = 86400  # bundan eski dal açılışı olay yapılmaz (ilk koşuda eski dallar akışı doldurmasın)
+
+
+def _acilan_dallar(kok: Path, taban: float) -> list[tuple[str, str]]:
+    """Git'in ref günlüğünden `taban`dan sonra açılmış yerel dallar: (dal, açılış zamanı). Günlüğün ilk satırı sıfır
+    sha'dan başlıyorsa dal o anda açılmıştır; budanmış günlük ve `yh-sina/` geçici sınama dalları sayılmaz."""
+    try:
+        r = subprocess.run(["git", "rev-parse", "--git-common-dir"], cwd=kok, capture_output=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return []
+    if r.returncode != 0:
+        return []
+    heads = kok / r.stdout.decode("utf-8", errors="replace").strip() / "logs" / "refs" / "heads"
+    sonuc = []
+    for yol in heads.rglob("*"):
+        try:
+            if not yol.is_file() or yol.stat().st_mtime < taban:
+                continue
+            with yol.open(encoding="utf-8", errors="replace") as f:
+                ilk = f.readline()
+        except OSError:
+            continue
+        m = re.match(r"0{40,} \S+ .*> (\d+) [+-]\d{4}", ilk)
+        dal = yol.relative_to(heads).as_posix()
+        if m and int(m[1]) >= taban and not dal.startswith("yh-sina/"):
+            sonuc.append((dal, datetime.fromtimestamp(int(m[1])).astimezone().isoformat(timespec="seconds")))
+    return sorted(sonuc, key=lambda x: x[1])
+
+
+def dal_kaydet(ayar: Ayar, saat: Callable[[], float] = time.time) -> None:
+    """EKO-KPT-19: yeni açılan yerel dalları bir kez `dal_acildi` olayı yapar (gece dalı, üye dalı, iş ağacı dalı).
+    Kaynak git'in kendi kaydıdır (`_acilan_dallar`). Hata koşuyu durdurmaz."""
+    from . import olay
+
+    with contextlib.suppress(Exception):  # kayıt yan iş: sürücüyü düşürmemeli
+        yeni = [x for kok in dict.fromkeys((ayar.kok, ayar.kod_kok)) for x in _acilan_dallar(kok, saat() - DAL_PENCERE)]
+        for arsiv in (False, True):  # arşiv yalnız canlı günlükte bulunmayan dal varsa okunur
+            if not yeni:
+                return
+            eski = {(o.get("dal"), o.get("acildi")) for o in olay.oku(ayar.durum_dizini, arsiv=arsiv)
+                    if o.get("olay") == "dal_acildi"}
+            yeni = [x for x in dict.fromkeys(yeni) if x not in eski]
+        for dal, zaman in yeni:
+            olay.yaz(ayar.durum_dizini, "dal_acildi", dal=dal, acildi=zaman)
+
+
 def gece_dali(ayar: Ayar, saat: Callable[[], float] = time.time) -> str | None:
     """MOT-KOS-13 (K-0036): sürücü işi `yh/gece-TARİH` dalında yürütür. Zaten gece dalındaysa orada kalır; ad doluysa
     `-2`, `-3` … Değişmemiş iş ağacı dala taşınır (`git switch -c`, kayıp yok). Git yok / ayar kapalı / hata: None."""
@@ -3364,6 +3411,7 @@ def gece_dali(ayar: Ayar, saat: Callable[[], float] = time.time) -> str | None:
         olay.yaz(ayar.durum_dizini, "kos_dal_hata", dal=ad, hata=hata[:300])
         return None
     olay.yaz(ayar.durum_dizini, "kos_dal", dal=ad, onceki=dal)
+    dal_kaydet(ayar, saat)
     return ad
 
 
@@ -3503,6 +3551,7 @@ def gorunum_yenile(ayar: Ayar) -> None:
     olmadığından `ag` tüketicisi çalışmaz, harita eski kalırdı. Üretim hatası koşuyu durdurmaz."""
     from . import gorunum
 
+    dal_kaydet(ayar)  # EKO-KPT-19: iş ağacı dalı birleşip silinmeden önce kaydedilir
     try:
         gorunum.uret(ayar)
     except Exception as e:  # noqa: BLE001 - görünüm hatası sürücüyü düşürmemeli
