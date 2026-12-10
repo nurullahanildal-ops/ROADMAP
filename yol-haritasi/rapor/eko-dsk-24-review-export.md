@@ -22,3 +22,8 @@ Geri alma: yeni kopya ve yedek kaldırılır; eski yer değişmedi.
 
 - Salt okunur karşılaştırma: eski yer ve yeni kopya 1957 dosya, 23 963 196 bayt; `diff -rq` fark vermedi; ikisinde HEAD `be9e614`.
 - Eski yer silinmedi. Silme kişi onayını bekliyor (`yh sor`).
+- Kişi onayı: K-0859 "Eski kopyayı sil" (panel, 2026-12-10).
+- Silmeden önce SHA-256 karşılaştırması: eski, yeni kopya ve yedek 1957 dosya, fark 0, bağlantı 0.
+- Silme **yapılmadı**: Claude Code yerleşik güvenlik denetimi komutu reddetti (C kökündeki klasörü yalnız kişi silebilir). Dolanılmadı.
+- Kişi için (PowerShell): `Remove-Item -LiteralPath 'C:\VAREZ-SIRKET-REVIEW-EXPORT' -Recurse -Force`
+- Sonra: `yh bitti EKO-DSK-30`.

@@ -124,10 +124,12 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - sade:: Kopya doğrulandı; eski klasör ancak kişi onaylarsa kaldırılır
   - kuyruk:: sonra
   - bulundu:: eko-dsk-24
-  - karar:: K-0859
+  - karar:: K-0861
   - oncelik:: P3
-  - soru:: C diskinin ana klasöründeki eski inceleme kopyası kalıcı olarak silinsin mi? Aynısı şirket klasörünün yedekler bölümünde duruyor, ayrıca bir yedeği daha var; bugün karşılaştırdım, fark yok. Silme geri alınamadığı için sana soruyorum; onaylıyor musun?
-  - secenek:: Eski kopyayı sil
-  - secenek:: Şimdilik dursun
-  - oneri:: Eski kopyayı sil
+  - soru:: Eski kopyayı silmek için PowerShell'de `Remove-Item -LiteralPath 'C:\VAREZ-SIRKET-REVIEW-EXPORT' -Recurse -Force` komutunu kendin koşar mısın?
   - soru_makine:: ana
+  - sorun:: S-0209
+  - secenek:: Komutu ben koşarım, sonra madde kapansın
+  - secenek:: Şimdilik dursun, madde ertelensin
+  - oneri:: Komutu ben koşarım, sonra madde kapansın
+  - oturum:: elle
