@@ -9,26 +9,40 @@ EKO-BYN-2b: yinelemeler `<harita>/eko/yineleme.md` raporuna yazılır. Ölçüt:
 türetilir, ayrı işler aynı adı alabilir. Hiçbir araç silinmez ya da değiştirilmez; rapor yalnız öneri verir.
 
 EKO-BYN-5a: yayımlanan yeteneğin kayıt şeması (`yetenek_dogrula`): kimlik, sürüm, izin ve doğrulama kanıtı tek kayıtta.
-Yayın koşulları (hazır sayılma) burada değil, yayın kapısındadır.
+Yayın koşulları (hazır sayılma) şemada değil, yayın kapısındadır (`yayimla`).
+
+EKO-BYN-6a: aday `<harita>/eko/yayin/<id>.toml` (kaydın kendisi), yayımlanan `yayin/yayimlanan/<id>@<sürüm>.toml`
+(`durum = "hazir"`, bir daha değişmez). Alt klasör bilerek: `eko/*.toml` katalogları bu dosyaları okumaz.
+Komut: `python -m yolharitasi.eko.yetenek yayimla <id> --surum X [--karar K-…]`.
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import re
-from collections.abc import Iterable
+import sys
+import tomllib
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
 from typing import Any
 
 from .. import arac_envanter
+from ..ayar import yukle as ayar_yukle
+from ..bilgi import Karar, kararlar
+from ..hata import YhHata
 from . import sema
+from .kapi import yerel_git
 
 DOSYA = "yetenekler.toml"
 RAPOR = "yineleme.md"
 OLCUTLER = ("ad", "içerik", "işlev")
+YAYIN_DIZINI = "yayin"
+YAYIMLANAN = "yayimlanan"
+ONAY_CEVABI = "Evet, yayımla"
 TUR_ESLEME = {"skill": "skill", "mcp": "mcp", "kanca": "hook", "ajan": "ajan"}  # envanter türü -> şema türü
 
 YETENEK_TURLERI = ("skill", "mcp", "arac", "is-akisi")
@@ -350,3 +364,116 @@ def kaydet(kok: Path, dizin: Path, ev: Path | None = None) -> Dokum:
     (dizin / DOSYA).write_bytes(metin(dokum).encode("utf-8"))
     (dizin / RAPOR).write_bytes(rapor(dokum.yinelenen).encode("utf-8"))
     return dokum
+
+
+def onay_komutu(kimlik: str) -> str:
+    """İlk yayın için kişiye sorulacak soru; `yayımla` sözcüğü soruyu vekile kapatır."""
+    return (
+        f"yh sor --kisiye \"'{kimlik}' yeteneği ilk kez yayımlansın mı?\" --dugum <ID> --tur yayin "
+        f'--secenek "{ONAY_CEVABI}" --secenek "Hayır, bekle" --oneri "{ONAY_CEVABI}"'
+    )
+
+
+def _onay_gecerli(kimlik: str, karar: str, kayitli: Iterable[Karar]) -> bool:
+    """Yalnız kişinin kendi kararı sayılır (vekil / otonom değil) ve bu yeteneği adıyla sormuş olmalı."""
+    return any(
+        k.id == karar.strip().upper() and k.kaynak == "kisi" and f"'{kimlik}'" in k.soru and k.cevap == ONAY_CEVABI
+        for k in kayitli
+    )
+
+
+def _yayin_engelleri(kayit: dict[str, Any], git: Callable[..., tuple[int, str, str]]) -> list[str]:
+    """Hazır sayılmanın koşulları: sabit SHA'da PASS kanıtı, lisans, izin ve sha256 pin'i."""
+    engeller = yetenek_dogrula(kayit)
+    engeller += [f"{a} yok" for a in ("lisans", "sha256", "izin") if a not in kayit]
+    dogrulama = kayit.get("dogrulama")
+    if not isinstance(dogrulama, dict) or dogrulama.get("durum") != "gecti":
+        engeller.append("test PASS kanıtı yok (dogrulama.durum = gecti olmalı)")
+    elif not engeller and git("cat-file", "-e", f"{dogrulama['sha']}^{{commit}}")[0] != 0:
+        engeller.append("dogrulama.sha: bu depoda böyle bir commit yok")
+    if kayit.get("durum") in ("eskimis", "devre-disi"):
+        engeller.append(f"durum {kayit['durum']}: yayımlanamaz")
+    return engeller
+
+
+def _toml(kayit: dict[str, Any]) -> str:
+    """Doğrulanmış tek yetenek kaydının TOML metni."""
+
+    def satirlar(tablo: dict[str, Any]) -> list[str]:
+        return [
+            f"{a} = {json.dumps(d.isoformat() if isinstance(d, date) else d, ensure_ascii=False)}"
+            for a, d in tablo.items()
+        ]
+
+    sonuc = satirlar({a: d for a, d in kayit.items() if a not in ("izin", "dogrulama", "bagimlilik")})
+    for alan in ("izin", "dogrulama"):
+        sonuc += ["", f"[{alan}]", *satirlar(kayit[alan])]
+    for bagimli in kayit.get("bagimlilik", []):
+        sonuc += ["", "[[bagimlilik]]", *satirlar(bagimli)]
+    return "\n".join(sonuc) + "\n"
+
+
+def yayimla(
+    dizin: Path,
+    kimlik: str,
+    surum: str,
+    git: Callable[..., tuple[int, str, str]],
+    kayitli: Iterable[Karar] = (),
+    karar: str = "",
+) -> Path:
+    """`dizin` (`<harita>/eko`) altındaki adayı `surum` ile yayımlar; koşul eksikse `YhHata`, hiçbir şey yazılmaz."""
+    if not _KIMLIK.fullmatch(kimlik):  # dosya yoluna giriyor
+        raise YhHata(f"geçersiz yetenek kimliği: {kimlik}")
+    if not re.fullmatch(_SEMVER, surum):
+        raise YhHata(f"--surum semver olmalı (1.2.3): {surum}")
+    aday = dizin / YAYIN_DIZINI / f"{kimlik}.toml"
+    try:
+        kayit = tomllib.loads(aday.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        raise YhHata(f"yetenek adayı yok: {YAYIN_DIZINI}/{aday.name}") from None
+    except (OSError, ValueError) as e:
+        raise YhHata(f"{aday.name} okunamadı: {type(e).__name__}") from None
+    engeller = _yayin_engelleri(kayit, git)
+    if kayit.get("id") != kimlik:
+        engeller.append(f"id dosya adıyla aynı olmalı: {kimlik}")
+    if kayit.get("surum") != surum:
+        engeller.append(f"surum uyuşmuyor: aday {kayit.get('surum')}, istenen {surum}")
+    if engeller:
+        raise YhHata(f"yayımlanmadı: {kimlik} {surum}\n- " + "\n- ".join(engeller))
+    yayimlanan = dizin / YAYIN_DIZINI / YAYIMLANAN
+    hedef = yayimlanan / f"{kimlik}@{surum}.toml"
+    ilk = not any(yayimlanan.glob(f"{kimlik}@*.toml"))
+    if ilk and not _onay_gecerli(kimlik, karar, kayitli):
+        raise YhHata(f"ilk yayın kişi onayı ister; sor, sonra --karar K-… ile yinele:\n{onay_komutu(kimlik)}")
+    yayimlanan.mkdir(parents=True, exist_ok=True)
+    try:
+        with hedef.open("xb") as f:  # yayımlanan sürüm değişmez
+            f.write(_toml({**kayit, "durum": "hazir"}).encode("utf-8"))
+    except FileExistsError:
+        raise YhHata(f"zaten yayımlanmış: {kimlik} {surum}; yeni sürüm ver") from None
+    return hedef
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="python -m yolharitasi.eko.yetenek", description="yetenek yayını")
+    alt = p.add_subparsers(dest="eylem", required=True)
+    y = alt.add_parser("yayimla", help="kanıtlı adayı hazır olarak yayımla")
+    y.add_argument("kimlik")
+    y.add_argument("--surum", required=True)
+    y.add_argument("--karar", default="", help="ilk yayın: kişinin onay kararı (K-…)")
+    y.add_argument("--kok", type=Path, default=None, help="proje kökü (yoksa bulunulan yerden)")
+    a = p.parse_args(argv)
+    try:
+        ayar = ayar_yukle(a.kok)
+        hedef = yayimla(ayar.harita / "eko", a.kimlik, a.surum, yerel_git(ayar.kok), kararlar(ayar), a.karar)
+    except YhHata as e:
+        print(e, file=sys.stderr)
+        return 1
+    print(f"yayımlandı: {a.kimlik} {a.surum} · {hedef.name}")
+    return 0
+
+
+if __name__ == "__main__":
+    for akis in (sys.stdout, sys.stderr):
+        getattr(akis, "reconfigure", lambda **_: None)(encoding="utf-8")
+    sys.exit(main())
