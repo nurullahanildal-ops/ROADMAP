@@ -87,7 +87,7 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - dosyalar:: motor/yolharitasi/eko/yetenek.py, motor/yolharitasi/cli.py, tests/test_eko_yetenek.py
     - efor:: sonnet-medium
     - oncelik:: P3
-- [ ] **6** Yayın kapısı [id:: eko-byn-6] ^eko-byn-6
+- [x] **6** Yayın kapısı [id:: eko-byn-6] ^eko-byn-6
   - kaynak:: [[F-0089 Yetenek kataloğu ve yayın]]
   - efor:: sonnet-medium
   - [x] **6a** Yayımla komutu [id:: eko-byn-6a] ^eko-byn-6a
@@ -98,12 +98,13 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - oncelik:: P3
     - kanit:: test 19/19 (tests.test_altsurec_kodlama + tests.test_eko_yetenek + tests.test_eko_yetenek_yayin); ruff ve mypy motor temiz; dosya: motor/yolharitasi/eko/yetenek.py (yayimla), dosya: tests/test_eko_yetenek_yayin.py. Komut: python -m yolharitasi.eko.yetenek yayimla; yh eko bağlantısı ayrı madde (cli.py madde dosyalarında yok)
     - bulunan:: 0/1
-  - [ ] **6b** Hazır olmayan çağrılmaz [id:: eko-byn-6b] [dependsOn:: eko-byn-6a] ^eko-byn-6b
+  - [x] **6b** Hazır olmayan çağrılmaz [id:: eko-byn-6b] [dependsOn:: eko-byn-6a] ^eko-byn-6b
     - kaynak:: [[F-0089 Yetenek kataloğu ve yayın]]
     - sade:: eşleme yalnız hazır ve sürümü uyan yeteneği seçer
     - dosyalar:: motor/yolharitasi/eko/yetenek.py, tests/test_eko_yetenek_yayin.py
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 22/22 (tests.test_altsurec_kodlama + tests.test_eko_yetenek + tests.test_eko_yetenek_yayin); ruff ve mypy motor temiz; dosya: motor/yolharitasi/eko/yetenek.py (sec, surum_uyar), dosya: tests/test_eko_yetenek_yayin.py (Secim)
 - [ ] **7** Kap CLAUDE.md genel beyni içe aktarsın [id:: eko-byn-7] ^eko-byn-7
   - efor:: sonnet-medium
   - dosyalar:: eko/beyin/GENEL.md

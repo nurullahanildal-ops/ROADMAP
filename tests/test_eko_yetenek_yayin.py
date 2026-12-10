@@ -117,6 +117,58 @@ class Yayin(unittest.TestCase):
         with self.assertRaisesRegex(YhHata, "kimliği"):
             yetenek.yayimla(self.dizin, "../kacak", "1.0.0", _git)
 
+class Secim(unittest.TestCase):
+    """EKO-BYN-6b: yalnız hazır ve sürümü uyan yetenek seçilir."""
+
+    def setUp(self) -> None:
+        gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(gecici.cleanup)
+        self.dizin = Path(gecici.name)
+        (self.dizin / "yayin" / "yayimlanan").mkdir(parents=True)
+
+    def _kayit(self, surum: str, durum: str = "hazir", ad: str = "", klasor: str = "yayin/yayimlanan") -> None:
+        alanlar = {**ADAY, "surum": f'"{surum}"', "durum": f'"{durum}"'}
+        metin = "".join(f"{a} = {d}\n" for a, d in alanlar.items())
+        (self.dizin / klasor / (ad or f"plan.ozet@{surum}.toml")).write_text(metin, encoding="utf-8")
+
+    def _secilen(self, aralik: str = "") -> str | None:
+        kayit = yetenek.sec(self.dizin, "plan.ozet", aralik)
+        return kayit and kayit["surum"]
+
+    def test_aralikta_en_yuksek_surum(self) -> None:
+        for surum in ("0.2.0", "0.2.5", "0.3.0", "1.2.0", "1.10.0", "2.0.0-rc.1"):
+            self._kayit(surum)
+        for aralik, beklenen in (
+            ("", "1.10.0"),
+            (">=1.0.0,<2.0.0", "1.10.0"),
+            ("<1.10.0", "1.2.0"),
+            ("^0.2.0", "0.2.5"),
+            ("~1.2.0", "1.2.0"),
+            ("^1.2.0", "1.10.0"),
+            ("0.3.0", "0.3.0"),
+            (">=2.0.0-rc.1", "2.0.0-rc.1"),
+            (">=2.0.0", None),
+        ):
+            with self.subTest(aralik=aralik):
+                self.assertEqual(self._secilen(aralik), beklenen)
+
+    def test_hazir_olmayan_secilmez(self) -> None:
+        self._kayit("1.0.0")
+        for surum, durum in (("1.1.0", "taslak"), ("1.2.0", "deneysel"), ("1.3.0", "devre-disi")):
+            self._kayit(surum, durum)
+        self._kayit("1.4.0", ad="plan.ozet@9.9.9.toml")  # dosya adı tutmuyor
+        self._kayit("1.5.0", ad="plan.ozet.toml", klasor="yayin")  # aday
+        (self.dizin / "yayin" / "yayimlanan" / "plan.ozet@1.6.0.toml").write_text("bozuk =", encoding="utf-8")
+
+        self.assertEqual(self._secilen(), "1.0.0")
+        self.assertIsNone(self._secilen(">1.0.0"))
+
+    def test_bozuk_istek_reddedilir(self) -> None:
+        with self.assertRaisesRegex(YhHata, "sürüm aralığı"):
+            self._secilen("en yeni")
+        with self.assertRaisesRegex(YhHata, "kimliği"):
+            yetenek.sec(self.dizin, "../kacak")
+
 
 if __name__ == "__main__":
     unittest.main()

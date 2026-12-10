@@ -14,6 +14,8 @@ Yayın koşulları (hazır sayılma) şemada değil, yayın kapısındadır (`ya
 EKO-BYN-6a: aday `<harita>/eko/yayin/<id>.toml` (kaydın kendisi), yayımlanan `yayin/yayimlanan/<id>@<sürüm>.toml`
 (`durum = "hazir"`, bir daha değişmez). Alt klasör bilerek: `eko/*.toml` katalogları bu dosyaları okumaz.
 Komut: `python -m yolharitasi.eko.yetenek yayimla <id> --surum X [--karar K-…]`.
+
+EKO-BYN-6b: çağıracak taraf yeteneği yalnız `sec` ile alır; hazır olmayan ya da sürümü uymayan dönmez.
 """
 
 from __future__ import annotations
@@ -452,6 +454,73 @@ def yayimla(
     except FileExistsError:
         raise YhHata(f"zaten yayımlanmış: {kimlik} {surum}; yeni sürüm ver") from None
     return hedef
+
+
+def _sira(surum: str) -> tuple[tuple[int, ...], bool, tuple[tuple[bool, int, str], ...]]:
+    """Semver önceliği: ön sürüm kesin sürümden küçüktür; `+yapı` eki sayılmaz."""
+    cekirdek, _, on = surum.partition("+")[0].partition("-")
+    parcalar = tuple((not p.isdigit(), int(p) if p.isdigit() else 0, p) for p in on.split(".") if p)
+    return tuple(int(x) for x in cekirdek.split(".")), not on, parcalar
+
+
+def surum_uyar(surum: str, aralik: str) -> bool:
+    """`surum`, virgülle ayrılmış koşulların hepsini sağlıyor mu; boş aralık her kesin sürümdür.
+
+    Ön sürüm yalnız aralıkta ön sürüm yazılmışsa uyar: `<2.0.0` koşulu `2.0.0-rc.1`i almaz.
+    """
+    kosullar = [k.strip() for k in aralik.split(",")] if aralik.strip() else []
+    if not all(_KOSUL.fullmatch(k) for k in kosullar):
+        raise YhHata(f"geçersiz sürüm aralığı: {aralik}")
+    deger = _sira(surum)
+    on_surum_istendi = False
+    for kosul in kosullar:
+        islec = re.match(r"[<>=^~]*", kosul).group()  # type: ignore[union-attr]
+        sinir = _sira(kosul[len(islec) :].strip())
+        on_surum_istendi |= not sinir[1]
+        if islec in ("^", "~"):
+            ana, ara, yama = sinir[0]
+            if islec == "^" and ana:
+                tavan = (ana + 1, 0, 0)
+            elif islec == "~" or ara:
+                tavan = (ana, ara + 1, 0)
+            else:
+                tavan = (0, 0, yama + 1)
+            uydu = sinir <= deger and deger[0] < tavan
+        else:
+            uydu = {
+                ">=": deger >= sinir,
+                "<=": deger <= sinir,
+                ">": deger > sinir,
+                "<": deger < sinir,
+            }.get(islec, deger == sinir)
+        if not uydu:
+            return False
+    return deger[1] or on_surum_istendi
+
+
+def sec(dizin: Path, kimlik: str, aralik: str = "") -> dict[str, Any] | None:
+    """EKO-BYN-6b: `aralik`a uyan en yüksek hazır sürümün kaydı; yoksa None. Aday ve taslak hiç okunmaz.
+
+    Yayım klasörüne elle konan ya da bozulan kayıt (şema, `hazir` durumu, dosya adı tutmuyorsa) seçilmez.
+    """
+    if not _KIMLIK.fullmatch(kimlik):
+        raise YhHata(f"geçersiz yetenek kimliği: {kimlik}")
+    surum_uyar("0.0.0", aralik)  # hiç kayıt olmasa da bozuk aralık söylensin
+    uyan: list[dict[str, Any]] = []
+    for yol in (dizin / YAYIN_DIZINI / YAYIMLANAN).glob(f"{kimlik}@*.toml"):
+        try:
+            kayit = tomllib.loads(yol.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if (
+            not yetenek_dogrula(kayit)
+            and kayit["durum"] == "hazir"
+            and yol.name == f"{kayit['id']}@{kayit['surum']}.toml"
+            and kayit["id"] == kimlik
+            and surum_uyar(kayit["surum"], aralik)
+        ):
+            uyan.append(kayit)
+    return max(uyan, key=lambda k: _sira(k["surum"]), default=None)
 
 
 def main(argv: list[str] | None = None) -> int:
