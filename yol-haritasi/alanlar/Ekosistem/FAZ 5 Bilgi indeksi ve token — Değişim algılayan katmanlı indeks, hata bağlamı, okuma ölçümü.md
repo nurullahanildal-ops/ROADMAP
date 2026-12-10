@@ -40,12 +40,13 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 13/13 (tests.test_altsurec_kodlama tests.test_eko_indeks); ruff ve mypy temiz; dosya: motor/yolharitasi/eko/indeks.py, tests/test_eko_indeks.py (test_degismeyen_dosya_okunmaz)
-  - [ ] **2c** Modül ve import haritası [id:: eko-idx-2c] [dependsOn:: eko-idx-2b] ^eko-idx-2c
+  - [x] **2c** Modül ve import haritası [id:: eko-idx-2c] [dependsOn:: eko-idx-2b] ^eko-idx-2c
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - sade:: Python ast, JS import / require, toml / json referansları → grafik kenarı
     - dosyalar:: motor/yolharitasi/eko/indeks.py, tests/test_eko_indeks.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 18/18 (tests.test_altsurec_kodlama tests.test_eko_indeks); ruff ve mypy temiz (185 dosya); dosya: motor/yolharitasi/eko/indeks.py, tests/test_eko_indeks.py
   - [ ] **2d** Sembol indeksi [id:: eko-idx-2d] [dependsOn:: eko-idx-2c] ^eko-idx-2d
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: motor/yolharitasi/eko/indeks.py, motor/yolharitasi/cli.py, tests/test_eko_indeks.py

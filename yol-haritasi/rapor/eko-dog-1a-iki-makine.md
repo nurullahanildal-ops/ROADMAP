@@ -28,3 +28,20 @@ yerel sahte uzakla sınanır; gerçek iki makine kanıtı sayılmadı.
 | bağlantı kesintisi | Yalnız yerel test (`test_ulasilamayan_uzak_sahipli_sayilmaz`) | Laptop ağı kesilir, `yh ekip liste` ve bir sahiplenme denenir; ağ açılır, eşitleme görülür; çıktılar buraya |
 
 F-0081'deki öteki kabul grupları (Ekosistem, Bilgi, Dosya, Kokpit) bu maddenin değil, EKO-DOG-2a..5b'nin işi.
+
+## Karar ve engel (2026-12-11)
+
+K-0879 (kişi, panel): üç eksik koşul laptop açıkken birlikte denenecek.
+Alt ajan oturumunda denenmedi: üçü de push, ağ, PR ya da öteki makinede iş başlatma ister; alt ajan sözleşmesi bunları yasaklar.
+Gereken: yetkili ana oturum (kişi laptop başındayken) yukarıdaki "canlı sınama adımı" sütununu uygular, çıktıları buraya yazar.
+
+## Deneme 3 (ana oturum, 2026-12-11 02:26)
+
+- `ssh laptop`: `Permission denied (publickey)`. Laptop tarafı (laptop→ana başlatma, ağ kesintisi) buradan yürütülemez.
+- `yh ekip baslat laptop`: oturumun izin denetimi reddetti (öteki makinede iş başlatma kişi onayı ister).
+- İki makine de o an gece koşusundaydı (nabız: ana EKO-DOG-1a, laptop EKO-BYN-8).
+- Var olan uzaktan denetim izi: laptop nabzında `kontrol_son` = ana'dan `dur` isteği, 2026-12-10T04:13:06, `ok: true`.
+  Bu ana→laptop kanalının çalıştığını gösterir; başlatma kanıtı sayılmadı.
+- PR + merge kişi yokken denenmedi.
+
+Gereken (K-0881): kişi laptop başındayken; laptopa ssh anahtarı eklenir ya da laptopta elle oturum açılır, üç canlı sınama yapılır.
