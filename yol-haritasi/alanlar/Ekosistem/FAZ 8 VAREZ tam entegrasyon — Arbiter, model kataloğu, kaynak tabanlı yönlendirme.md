@@ -20,16 +20,17 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - karar:: K-0875
     - kanit:: dosya: .yolharitasi.toml ([[motor]] VAREZ, kök ../Varez Şirket; yh proje liste %47 214/447); test 1409/1409 (2 atlandı); VAREZ deposuna yazılmadı, fikir yazımı kişi onaylı yeni maddede
     - bulunan:: 1/1
-- [ ] **2** Kaynak adaptörü [id:: eko-vrz-2] [dependsOn:: eko-vrz-1] ^eko-vrz-2
+- [x] **2** Kaynak adaptörü [id:: eko-vrz-2] [dependsOn:: eko-vrz-1] ^eko-vrz-2
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **2a** Arbiter okuma [id:: eko-vrz-2a] ^eko-vrz-2a
+  - [x] **2a** Arbiter okuma [id:: eko-vrz-2a] ^eko-vrz-2a
     - not:: Eksik analizi 2026-12-09: arbiter `varez/resources/arbiter.py` içinde snapshot(), need_for(kind), fits(need, snap) var; Varez kökü ayardan ([[motor]] kok) okunur, sabit yol yok.
     - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
     - dosyalar:: motor/yolharitasi/eko/kaynak.py, tests/test_eko_kaynak.py
     - efor:: sonnet-medium
     - oncelik:: P1
     - makine:: ana
+    - kanit:: dosya: motor/yolharitasi/eko/kaynak.py, tests/test_eko_kaynak.py · test 6/6 (test_eko_kaynak + test_altsurec_kodlama) · ruff ve mypy temiz · gerçek VAREZ arbiter'ı okundu: ölçüm: vram_free 9135 MB, flux sığmıyor
 - [ ] **3** Model kataloğu [id:: eko-vrz-3] [dependsOn:: eko-vrz-1] ^eko-vrz-3
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
