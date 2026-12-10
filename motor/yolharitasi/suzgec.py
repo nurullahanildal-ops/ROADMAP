@@ -371,6 +371,38 @@ def tamamla(secenekler: list[str], oneri: str = "") -> tuple[list[str], str]:
     return sec, (oneri if oneri in sec else sec[0])
 
 
+# EKO-DSK-31 (S-0205): uzak depoya gönderim sorusu. "push kancası / kapısı / izni" kodun kendisidir, gönderim değil.
+_PUSH = re.compile(r"\bpush(?!\s*(?:kanca|kapı|izn))|\bgönder", re.I)
+_UZAK = re.compile(r"github|gitlab|\buzak|\borigin\b|\bremote\b|\bdepo", re.I)
+_GIT_PUSH = re.compile(r"\bgit\s+push\b", re.I)
+
+
+def _push_sorusu(ayar: Ayar, soru: str, m: Any) -> tuple[Any, str, list[str], str] | None:
+    """Push / gönderme soran kişi sorusu dış eylemdir: push kancası yalnız `tur:: dis_eylem` ve onaylı maddede izin
+    verir. Tür ve `hedef::` yazılır, eski `onay::` silinir (tam metni görülmeden verilmiş onay push açmaz), soru
+    tam metinli dış eylem sorusuna çevrilir. Push sorusu değilse None."""
+    from . import onaytur, sira
+
+    if not (_GIT_PUSH.search(soru) or (_PUSH.search(soru) and _UZAK.search(soru))):
+        return None
+    yaz = {"icerik": " ".join(soru.split()), "hedef": "uzak git deposu (push)"}
+    if not sira.dis_eylem(m):
+        yaz["tur"] = "dis_eylem"
+    for ad in ("hedef", "tur", "icerik", "onay"):
+        mm = Harita.yukle(ayar).madde(m.id)
+        if ad == "hedef" and mm.deger("hedef"):
+            continue
+        if ad == "onay" or ad in yaz:
+            alan_sil(mm.alan.satirlar, mm, ad)
+            not_yaz(mm.alan.yol, mm.alan.satirlar)
+        if ad in yaz:
+            mm = Harita.yukle(ayar).madde(m.id)
+            alan_yaz(mm.alan.satirlar, mm, ad, yaz[ad])
+            not_yaz(mm.alan.yol, mm.alan.satirlar)
+    m = Harita.yukle(ayar).madde(m.id)
+    return (m, *onaytur.dis_soru(m, KAPI_SORUSU))
+
+
 def suz(
     ayar: Ayar,
     soru: str,
@@ -395,6 +427,11 @@ def suz(
         h = Harita.yukle(ayar)
         m = h.madde(dugum) if dugum else None
         kimlik = m.id if m else ""
+        if m is not None and m.kutu != "x" and konu != "onay_turu":
+            push = _push_sorusu(ayar, soru, m)
+            if push is not None:
+                m, soru, secenekler, oneri = push
+                h, geri_donussuz = Harita.yukle(ayar), True  # önceki karar / otonom kapsam cevaplayamaz
         zorunlu = _her_zaman_sor(ayar, soru, tur)
         if zorunlu is None and not geri_donussuz:
             k = onceki_karar(ayar, h, soru, kimlik, konu)
