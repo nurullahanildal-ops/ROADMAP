@@ -337,8 +337,8 @@ P0 önceliği korunur.
   açığı (maddeyle ilgisiz olsa da) o anki madde üstüne `yh sorun <ID> --tur guvenlik --ciddiyet …` ile hemen kaydettirir;
   gizli değer kayda yazılmaz; `kritik` işçiyi durdurur (`durum: kapanmadı`).
 - `skill`: skill sağlığı (MOT-KOS-64a, F-0051). İşçi denemesinin kaydına çağrılan skill adları yazılır (`skill: [...]`, boş
-  liste skill'siz deneme); `olcum.skill_sagligi` skill başına deneme, kapanmayan oranı ve ortalama token çıkarır (`yh kos
-  olcum`). En az 3 denemede kapanmayan ≥ %50 ya da token ≥ skill'siz ortalama × 2 ise `yh kos kaydet` sorunu açar: madde
+  liste skill'siz deneme); `olcum.skill_sagligi` skill başına deneme, kapanmayan oranı ve ortanca token çıkarır (`yh kos
+  olcum`). En az 3 denemede kapanmayan ≥ %50 ya da token ≥ skill'siz ortanca × 2 ise `yh kos kaydet` sorunu açar: madde
   değişmez, çözüm maddesi P2, süzgeçli soru "bu skill güncellensin mi?" çözüm maddesine düşer. Skill dosyasına kod dokunmaz.
 
 Aynı etiketli ikinci sorun ders notu yazılmadan kapanmaz (`yh ders ekle`, projenin `hafiza/` klasörüne; BEYİN'e yazılmaz, K-0012;
