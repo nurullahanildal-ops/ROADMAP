@@ -8,7 +8,7 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
 
 Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü · Kısıt (K-0403): eko kodu isteğe bağlı, makine adı / adres / port / kişisel yol sabiti yok, ayardan okunur; yalnız maddeye bağlı testleri koş, tam takım yok.
 
-- [ ] **1** Taban ölçüm [id:: eko-idx-1] ^eko-idx-1
+- [x] **1** Taban ölçüm [id:: eko-idx-1] ^eko-idx-1
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
   - [x] **1a** Okuma ölçümü [id:: eko-idx-1a] ^eko-idx-1a
@@ -19,12 +19,13 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
     - oncelik:: P1
     - kanit:: test 2648/2648 (15 atlandı; etkilenen liste + test_eko_okuma); test_eko_okuma 6/6; ruff temiz; mypy motor 188 dosya temiz; dosya: motor/yolharitasi/eko/okuma.py, motor/yolharitasi/olcum.py, tests/test_eko_okuma.py; kanca bağlaması EKO-IDX-6
     - bulunan:: 0/1
-  - [ ] **1b** Taban [id:: eko-idx-1b] [dependsOn:: eko-idx-1a] ^eko-idx-1b
+  - [x] **1b** Taban [id:: eko-idx-1b] [dependsOn:: eko-idx-1a] ^eko-idx-1b
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
     - not:: ilgili: YAY-HER-13 (aynı ölçüm yöntemi; bağımlılık değil)
+    - kanit:: test 6/6 (tests.test_eko_okuma); ölçüm: 3 indekssiz oturum, 36 okuma çağrısı, 109920 bayt; dosya: yol-haritasi/rapor/eko-idx-1b-taban.md, yol-haritasi/rapor/eko-idx-1b-taban.json
 - [ ] **2** Metadata / hash indeksi [id:: eko-idx-2] ^eko-idx-2
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
@@ -91,3 +92,8 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
   - sade:: Okuma ölçümü her araçtan sonra kendiliğinden çalışsın; taban ölçümden önce gerekli
   - kuyruk:: sonra
   - bulundu:: eko-idx-1a
+  - oncelik:: P3
+- [ ] **7** Çözüm: Skill önerisi: «eko-idx» iş türü tekrarlıyor [id:: eko-idx-7] ^eko-idx-7
+  - oncelik:: P2
+  - sorun:: S-0223
+  - karar:: K-0883

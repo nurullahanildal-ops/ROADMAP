@@ -1,0 +1,75 @@
+[
+ {
+  "gorev": "EKO-IDX-2a",
+  "oturum": "efb55ec0-6ade-4283-b8ed-ede128a03526",
+  "model": [
+   "claude-sonnet-5-5"
+  ],
+  "okuma_cagri": 9,
+  "okuma_bayt": 29493,
+  "okuma_tahmini_token": 8427,
+  "tekrar": 0,
+  "tekrar_bayt": 0,
+  "arac_bayt": {
+   "Bash": 29493
+  },
+  "tur": 10,
+  "yeni": 20,
+  "cache_yaz": 37191,
+  "cache_oku": 303045,
+  "girdi_toplam": 340256,
+  "cikti": 8744,
+  "gercek_ornek": 6,
+  "gercek_bayt": 21427,
+  "gercek_token": 11449
+ },
+ {
+  "gorev": "EKO-VRZ-1a",
+  "oturum": "93fc748e-25d1-4ccd-88ba-fc70ad792fa8",
+  "model": [
+   "claude-sonnet-5-5"
+  ],
+  "okuma_cagri": 12,
+  "okuma_bayt": 43500,
+  "okuma_tahmini_token": 12429,
+  "tekrar": 0,
+  "tekrar_bayt": 0,
+  "arac_bayt": {
+   "Bash": 43500
+  },
+  "tur": 11,
+  "yeni": 22,
+  "cache_yaz": 42372,
+  "cache_oku": 386938,
+  "girdi_toplam": 429332,
+  "cikti": 6536,
+  "gercek_ornek": 7,
+  "gercek_bayt": 17425,
+  "gercek_token": 9304
+ },
+ {
+  "gorev": "EKO-VRZ-3a",
+  "oturum": "39bac8f4-4bc5-4bd5-b952-5c11a3422d15",
+  "model": [
+   "claude-sonnet-5-5"
+  ],
+  "okuma_cagri": 15,
+  "okuma_bayt": 36927,
+  "okuma_tahmini_token": 10551,
+  "tekrar": 0,
+  "tekrar_bayt": 0,
+  "arac_bayt": {
+   "Bash": 30826,
+   "Read": 6101
+  },
+  "tur": 13,
+  "yeni": 26,
+  "cache_yaz": 45119,
+  "cache_oku": 477809,
+  "girdi_toplam": 522954,
+  "cikti": 11385,
+  "gercek_ornek": 4,
+  "gercek_bayt": 5623,
+  "gercek_token": 2782
+ }
+]
