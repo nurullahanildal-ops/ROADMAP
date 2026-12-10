@@ -28,3 +28,10 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - oncelik:: P3
   - sorun:: S-0211
   - bekle:: 2026-12-17 tarihi, sonra kişinin kesin silme onayı
+- [x] **34** Kapı düzeltmesi: FAZ 6 sırası 7 olsun, kapanış denetimi temizlik listesini beklemesin [id:: eko-dsk-34] ^eko-dsk-34
+  - kabul:: FAZ 6 kilometre notunda sira: 7 (FAZ 6-C ve FAZ 8 ile eşit); EKO-DSK-22 dependsOn listesinden eko-dsk-4a çıkar (4a FAZ 6-C'de, sira 7; eski bağ FAZ 6'yı hiç kapatmıyordu); TASARIM fazlar tablosunda FAZ 6 sira 7; yh sor neden_bekliyor EKO-BYN-1a artık faz kapısı demez; yh dogrula temiz
+  - efor:: sonnet-low
+  - oncelik:: P0
+  - dosyalar:: yol-haritasi/kilometre/FAZ 6 C diski ve fiziksel düzen.md, yol-haritasi/alanlar/Ekosistem/FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir.md, docs/TASARIM.md
+  - sade:: Disk düzeninin kalan, tarih bekleyen işleri sonraki fazları bir hafta kilitlemesin
+  - kanit:: test 175/175 tests (.yolharitasi/testler/eko-dsk-34.txt) · ölçüm: yh sor neden bekliyor EKO-BYN-1a = 'beklemiyor: hazır', yh dogrula 0 hata · dosya: docs/TASARIM.md

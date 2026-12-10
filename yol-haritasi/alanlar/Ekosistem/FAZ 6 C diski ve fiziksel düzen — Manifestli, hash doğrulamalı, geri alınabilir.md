@@ -78,7 +78,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - karar:: K-0821
     - onay:: kişi 2026-12-10: Evet, yap: servisler (LM Studio, tray, görevler) durur, taşınır, yolla… (panelden, 2026-12-10) (K-0821)
     - kanit:: ölçüm: 49354 dosya 3,95 GB, ağaç sha256 kaynak/yedek/hedef üçünde eşit, git log/status/HEAD eşit, 3 görev + 3 kısayol yeni yola, 5 birim yeni yerden çalışıyor (ops health 0 hata, ops gate OK 7/7 SAME); test 59/59 VAREZ tests.test_security_backup+test_ops_supervisor yeni yerde; kişi: K-0821 onay; ad değiştirme Gezgin tanıtıcısına takıldı, doğrulamalı kopya yapıldı, eski klasör duruyor, push yok (EKO-DSK-27); dosya: yol-haritasi/rapor/dalga-2-varez-motoru.md
-  - [ ] **3d** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP [id:: eko-dsk-3d] [dependsOn:: eko-dsk-3c, eko-dsk-5b, eko-dsk-3e, eko-dsk-13, eko-dsk-12] ^eko-dsk-3d
+  - [?] **3d** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP [id:: eko-dsk-3d] [dependsOn:: eko-dsk-3c, eko-dsk-5b, eko-dsk-3e, eko-dsk-13, eko-dsk-12] ^eko-dsk-3d
     - not:: Eksik analizi 2026-12-09: bu depo taşınırken /yh-kos sürücüsü bu klasörden çalışır; taşıma koşu durmuşken, ayrı oturumda kişiyle yapılır. Önce eko/tasima.py ile kuru deneme (manifest) raporu.
     - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
@@ -87,6 +87,14 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P1
     - onay:: kişi 2026-12-10 önceden: onay (panelden, 2026-12-10) (K-0841)
+    - sorun:: S-0213
+    - bekle:: kişi: koşuyu durdurup bu depo dışından açılan oturumda rapordaki 'Taşıma günü sırası'nı yürütmek; önce ROADMAP herkese açık depo kararı (projeler/Doublepc)
+    - soru:: Doublepc'nin yol haritası onaylı geçişle bu depoya kopyalandı (175 dosya, henüz kaydedilmedi). Bu depo internette herkese açık; harita ev ağı, cihazlar ve uzaktan kontrol kurulumu ayrıntıları içeriyor. Kopya ne olsun?
+    - secenek:: Kopya bu depoya hiç kaydedilmesin; şirket haritaları ileride ayrı, yalnız bizim görebildiğimiz depoya gider
+    - secenek:: Kopya bu herkese açık depoya kaydedilsin
+    - secenek:: Geçiş geri alınsın: Doublepc eski yerinden kullanılsın, kopya karantinaya
+    - oneri:: Kopya bu depoya hiç kaydedilmesin; şirket haritaları ileride ayrı, yalnız bizim görebildiğimiz depoya gider
+    - soru_makine:: ana
   - [x] **3e** Ortak varlıklar ve referanslar [id:: eko-dsk-3e] [dependsOn:: eko-dsk-3b] ^eko-dsk-3e
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - dosyalar:: yol-haritasi/rapor/
@@ -160,7 +168,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: ölçüm: 23 proje + 6 işaretsiz klasör sınıflandı, hedef yer ve dalga atandı; silme adayı 12 kalem ≈27 GB (kanıtlı, kişi onaylayacak), birleştirme notu 5; katalog.py değişmedi; dosya: yol-haritasi/rapor/c-diski-duzen-plani.md
-    - bulunan:: 3/4
+    - bulunan:: 4/4
 - [x] **7** Silme güvencesi [id:: eko-dsk-7] ^eko-dsk-7
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium

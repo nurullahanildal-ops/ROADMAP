@@ -35,7 +35,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - soru_makine:: ana
   - bulunan:: 1/1
   - kanit:: dosya: yol-haritasi/rapor/c-diski-duzen-plani.md (§9) · ölçüm: 12 yedek klasörü silindi, sha256 farkı 0, boş alan 99 GB'dan 113 GB'a
-- [ ] **22** FAZ 6 kapanış denetimi: geri alma denemesi, eski yol taraması [id:: eko-dsk-22] [dependsOn:: eko-dsk-3d, eko-dsk-4a, eko-dsk-14, eko-dsk-15] ^eko-dsk-22
+- [ ] **22** FAZ 6 kapanış denetimi: geri alma denemesi, eski yol taraması [id:: eko-dsk-22] [dependsOn:: eko-dsk-3d, eko-dsk-14, eko-dsk-15] ^eko-dsk-22
   - efor:: sonnet-medium
   - oncelik:: P1
   - dosyalar:: yol-haritasi/rapor/

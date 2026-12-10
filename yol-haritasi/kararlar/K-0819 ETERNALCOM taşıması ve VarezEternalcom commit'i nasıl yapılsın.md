@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-10
 dugum: eko-dsk-13
+uygulandi: 2026-12-10
 ---
 # K-0819 ETERNALCOM taşıması ve VarezEternalcom commit'i nasıl yapılsın?
 
