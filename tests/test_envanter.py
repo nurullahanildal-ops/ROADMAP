@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import io
 import json
+import os
+import subprocess
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -35,6 +37,19 @@ class TaramaTemelTesti(unittest.TestCase):
         sonuc = tara(self.kok)
         self.assertEqual(sonuc.projeler, [])
         self.assertEqual(sonuc.atlanan, [])
+
+    @unittest.skipUnless(os.name == "nt", "junction Windows'a özgü")
+    def test_junction_atlanir(self) -> None:
+        with tempfile.TemporaryDirectory() as dis:
+            _proje_kur(Path(dis), "gizli", (".git",))
+            bag = self.kok.resolve() / "bag"
+            subprocess.run(["cmd", "/c", "mklink", "/J", str(bag), dis], check=True, capture_output=True)
+            try:
+                sonuc = tara(self.kok)
+            finally:
+                os.rmdir(bag)
+        self.assertEqual(sonuc.projeler, [])
+        self.assertEqual(sonuc.atlanan, [str(bag)])
 
     def test_git_projesi_bulunur(self) -> None:
         _proje_kur(self.kok, "myapp", (".git",))
