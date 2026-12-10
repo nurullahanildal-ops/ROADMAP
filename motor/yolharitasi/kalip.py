@@ -116,7 +116,9 @@ def _taslak_yaz(ayar: Ayar, a: str, bilgi: dict[str, Any]) -> str | None:
     indeks = kok / "00_INDEX.md"
     satir = f"- [[{ad}]] — TASLAK: {belirti[:80]}"
     onceki = indeks.read_text(encoding="utf-8").splitlines() if indeks.is_file() else ["# Hafıza dersleri", ""]
-    not_yaz(indeks, onceki + [satir])
+    from .bilgi import indeks_yaz
+
+    indeks_yaz(indeks, onceki + [satir])  # açılış bütçesi: sınırı aşınca en eskiler arşive
     return ad
 
 

@@ -214,9 +214,45 @@ def ders_yaz(ayar: Ayar, baslik: str, belirti: str, sebep: str, cozum: str, yaka
     indeks = kok / "00_INDEX.md"
     satir = f"- [[{ad}]] — {belirti.strip().splitlines()[0][:80]}"
     onceki = indeks.read_text(encoding="utf-8").rstrip("\n").splitlines() if indeks.is_file() else ["# Hafıza dersleri", ""]
-    not_yaz(indeks, onceki + [satir])
+    indeks_yaz(indeks, onceki + [satir])
     olay.yaz(ayar.durum_dizini, "ders", ders=ad)
     return yol
+
+
+# Açılış bütçesi 25 KB (TASARIM §17, tests/test_acilis_butcesi_86): CLAUDE.md + SIMDI.md + bu dizin. Dizin her derste
+# büyüyordu, küçülten yoktu; 2026-12-10'da bütçe ana dalda aşıldı, laptopun bütün ekip dalları birleşik hâlde kırıldı.
+INDEKS_SINIR = 18 * 1024
+ARSIV_NOTU = "Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde)."
+
+
+def indeks_yaz(indeks: Path, satirlar: list[str], sinir: int = INDEKS_SINIR) -> int:
+    """Ders dizinini yazar. `sinir` baytı aşarsa en eski ders satırları `arsiv/00_INDEX.md` sonuna taşınır (alt klasör:
+    `hafiza/*.md` okuyucularına ve açılışa görünmez, ders notu yerinde kalır). Döner: taşınan satır sayısı."""
+    satirlar = [s for s in satirlar if s != ARSIV_NOTU]
+    dersler = [i for i, s in enumerate(satirlar) if s.startswith("- [[")]
+
+    def boyut(ss: list[str]) -> int:
+        return len(("\n".join(ss) + "\n").encode("utf-8"))
+
+    tasinan: list[str] = []
+    if boyut(satirlar) > sinir and dersler:
+        bas = satirlar[: dersler[0]]
+        while bas and not bas[-1].strip():
+            bas.pop()
+        kalan = [satirlar[i] for i in dersler]
+        ust = [*bas, "", ARSIV_NOTU, ""]
+        while len(kalan) > 1 and boyut(ust + kalan) > sinir:
+            tasinan.append(kalan.pop(0))
+        satirlar = ust + kalan
+    if tasinan:
+        arsiv = indeks.parent / "arsiv" / "00_INDEX.md"
+        eski = arsiv.read_text(encoding="utf-8").rstrip("\n").splitlines() if arsiv.is_file() else []
+        not_yaz(arsiv, (eski or ["# Arşivlenmiş dersler (açılışta okunmaz)", ""]) + tasinan)
+    elif any(s.startswith("- [[") for s in satirlar) and (indeks.parent / "arsiv" / "00_INDEX.md").is_file():
+        bas_son = next(i for i, s in enumerate(satirlar) if s.startswith("- [["))
+        satirlar = [*satirlar[:bas_son], ARSIV_NOTU, "", *satirlar[bas_son:]]
+    not_yaz(indeks, satirlar)
+    return len(tasinan)
 
 
 def kararlar_bul(ayar: Ayar, kid: str) -> Karar:
