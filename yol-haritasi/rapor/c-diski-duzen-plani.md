@@ -30,7 +30,7 @@ ikisi de gerekli olanları birleştir, düzen için not düş.
 
 Kirli ağaç taşınmadan önce sahibi commit eder ya da stash'ler; manifest kirli işareti koyar (eko-dsk kuralı).
 
-## 2. Silme listesi (kişi onayı bekliyor, EKO-DSK-4a)
+## 2. Silme listesi (kişi onayı 2026-12-10: hepsini sil; SİLİNDİ)
 
 Her satırın kanıtı yanında. Hiçbiri başka bir yerden çağrılmıyor (grep: `Varez Şirket` ayarları, zamanlanmış görevler, yh kaydı).
 
@@ -49,7 +49,9 @@ Her satırın kanıtı yanında. Hiçbiri başka bir yerden çağrılmıyor (gre
 | S11 | `~\Downloads` eski kurulum dosyaları (Bambu 02.09.01.70, LM-Studio-0.4.25, OllamaSetup, python-3.11.9) | 2,7 GB | Bambu yenisi var; LM Studio kurulu; Ollama boş (`~\.ollama` 10 KB) |
 | S12 | `~\AppData\Local\Temp\claude\s\052993227830\scratchpad\wt-*` (9 worktree) | — | eski oturum; `git worktree prune`; dallar kalır |
 
-Toplam ≈ 27 GB. Silmeden sonra boş alan ≈ 129 GB.
+Toplam ≈ 27 GB. Uygulandı 2026-12-10: 33 yol silindi, 9 worktree kaldırıldı (dallar duruyor); boş alan ölçümü
+silmeden hemen önce 92 GB, sonra 118 GB. `wt-lap`'taki 2 dosyalık kaydedilmemiş fark önce yedeklendi:
+`C:\VAREZ_BACKUPS\temizlik\2026-12-10\wt-lap-kaydedilmemis.patch`. Başka oturumların worktree'lerine dokunulmadı.
 
 Silinmeyenler (karar kişide, listeye bilerek alınmadı): `C:\tmp\varez-valhalla-mobile-build` (7,3 GB, Android harita derlemesi
 olabilir), `C:\tmp\turkey-260701.osm.pbf` ve `varez-android12-valhalla-tiles.tar` (harita verisi), `C:\tmp\msys64`,
