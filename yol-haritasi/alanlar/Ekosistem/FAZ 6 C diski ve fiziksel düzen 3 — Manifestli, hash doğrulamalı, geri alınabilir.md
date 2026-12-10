@@ -27,6 +27,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-17
   - karar:: K-0799
+  - onay:: kişi 2026-12-10 panelden: onay
 - [ ] **22** FAZ 6 kapanış denetimi: geri alma denemesi, eski yol taraması [id:: eko-dsk-22] [dependsOn:: eko-dsk-3d, eko-dsk-4a, eko-dsk-14, eko-dsk-15] ^eko-dsk-22
   - efor:: sonnet-medium
   - oncelik:: P1
@@ -51,3 +52,21 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-3e
   - karar:: K-0807
+  - oncelik:: P3
+- [ ] **26** Masaüstü kısayolları eski proje yollarını gösteriyor (Atölye, Voice Control) [id:: eko-dsk-26] ^eko-dsk-26
+  - efor:: sonnet-medium
+  - oncelik:: P2
+  - dosyalar:: yol-haritasi/rapor/
+  - sade:: Taşınan iki projenin masaüstü kısayolu hâlâ eski klasörü açıyor; yeni yere çevrilmeli
+  - kuyruk:: sonra
+  - bulundu:: eko-dsk-3c
+  - karar:: K-0823
+- [ ] **27** VAREZ yerel commit'lerini uzak depoya it (219 commit) [id:: eko-dsk-27] ^eko-dsk-27
+  - efor:: sonnet-medium
+  - oncelik:: P1
+  - kisi:: onay
+  - dosyalar:: yol-haritasi/rapor/
+  - sade:: VAREZ'in 219 kaydı yalnız bu bilgisayarda; disk bozulursa kaybolur, uzağa gönderilmeli
+  - kuyruk:: sonra
+  - bulundu:: eko-dsk-3c
+  - karar:: K-0825

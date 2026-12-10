@@ -2,8 +2,6 @@
 
 Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde).
 
-- [[Alt süreç çıktısı testte stdout None geliyor]] — capture_output + text ile çalışan test bir kabukta geçiyor, ötekinde r.stdout No
-- [[Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu]] — Yeni sohbette Edit / Write kancası 'X başka sohbette sürüyor' diye reddetti; X z
 - [[Kişinin görseli varken ajan varsayımı düzeni değiştirmez]] — F-0015 maket tek sayfa (kartlar + ortada yol haritası) idi; uygulanan panel metr
 - [[Paket kuralı motorda olmayan komutu öğütledi]] — istek soru maddesi kapanmadı; yh ayarla X secenek hata: alan listesinde yok
 - [[Kapı fonksiyonuna harita taraması eklemek sıralamayı kareye]] — test_2000_madde ölçek testi 2.0 sn sınırını aştı (2.07 sn), başka test kırılmadı
@@ -119,3 +117,5 @@ Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde
 - [[Bitmiş faza madde eklemek faz kapısını yeniden kilitler]] — yh bitti / basla: 'faz kapısı: FAZ 1 ... bitmedi (39 / 40)'; az önce eklenen mad
 - [[Koşu sürerken laptop dalı sınamak masaüstünü işsiz bırakır]] — Masaüstü sürücü canlı, durum 'ekip dalı sınanıyor' 10+ dk, madde başlamıyor; lap
 - [[Kişi cevabındaki elle oturum ifadesi tanınmayınca madde ağsı]] — Elle oturuma izin veriyorum cevabından sonra madde alt ajana veriliyor, her dene
+- [[Klasör ad değiştirme WinError 5 Gezgin izleme tanıtıcısı]] — os.rename klasörde kalıcı WinError 5 (Erişim engellendi); servisler durmuş, Rest
+- [[VAREZ taşınınca sürüm kapısı düşer]] — taşımadan sonra ops start: night ve voice 'release gate unevaluated: the code ch

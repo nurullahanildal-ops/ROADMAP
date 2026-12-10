@@ -115,6 +115,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-4a
   - karar:: K-0793
+  - onay:: kişi 2026-12-10 panelden: onay
 - [x] **19** VAREZ günlük yedeğine döndürme kuralı ve yedek yeri [id:: eko-dsk-19] ^eko-dsk-19
   - efor:: sonnet-medium
   - oncelik:: P0
