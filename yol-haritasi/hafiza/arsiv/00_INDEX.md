@@ -35,3 +35,4 @@
 - [[Paket kuralı motorda olmayan komutu öğütledi]] — istek soru maddesi kapanmadı; yh ayarla X secenek hata: alan listesinde yok
 - [[Kapı fonksiyonuna harita taraması eklemek sıralamayı kareye]] — test_2000_madde ölçek testi 2.0 sn sınırını aştı (2.07 sn), başka test kırılmadı
 - [[Panelde tıklanan soru listeden düşmüyor, seçenekler birikiyo]] — Kişi haritada cevaba tıklıyor, soru Senden beklenen'de kalıyor; aynı soruya dört
+- [[Tekrar eden sorun yh kos deneme kapanmadı]] — 3 kez: yh kos: deneme kapanmadı (ilk 2026-11-28, son 2026-11-28). Örnek maddeler

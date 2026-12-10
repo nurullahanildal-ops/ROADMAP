@@ -137,6 +137,69 @@ class YinelemeRaporu(unittest.TestCase):
         self.assertEqual(dokum.yinelenen, ())
         self.assertIn("Yineleme yok.", (self.dizin / yetenek.RAPOR).read_text(encoding="utf-8"))
 
+_KAYIT = """
+id = "motor.mesh-onar"
+proje = "motor"
+modul = "mesh"
+tur = "skill"
+surum = "1.2.0"
+sha256 = "%s"
+ozet = "Ağ onarır"
+girdi = ["stl"]
+cikti = ["stl"]
+gerek = ["python"]
+donanim = []
+bagimlilik = [{ id = "motor.mesh-oku", surum = ">=1.0.0,<2.0.0" }]
+lisans = "MIT"
+durum = "hazir"
+izin = { oku = ["girdi"], yaz = ["cikti"], ag = false, dis_eylem = false }
+dogrulama = { durum = "gecti", kanit = "test 5/5", sha = "abc1234", tarih = 2026-12-11 }
+""" % ("a" * 64)
+
+
+class YetenekSemasi(unittest.TestCase):
+    def setUp(self) -> None:
+        self.kayit = tomllib.loads(_KAYIT)
+
+    def test_tam_kayit_gecerli(self) -> None:
+        self.assertEqual(yetenek.yetenek_dogrula(self.kayit), [])
+
+    def test_taslak_yalniz_zorunlu_alanlarla_gecerli(self) -> None:
+        taslak = {a: self.kayit[a] for a in ("id", "proje", "tur", "surum", "izin")} | {"durum": "taslak"}
+
+        self.assertEqual(yetenek.yetenek_dogrula(taslak), [])
+
+    def test_zorunlu_alanlar(self) -> None:
+        for alan in ("id", "proje", "tur", "surum", "izin", "durum"):
+            eksik = {a: d for a, d in self.kayit.items() if a != alan}
+            self.assertEqual(yetenek.yetenek_dogrula(eksik), [f"zorunlu alan eksik: {alan}"])
+
+    def test_bozuk_degerler_reddedilir(self) -> None:
+        izin = self.kayit["izin"]
+        kanit = self.kayit["dogrulama"]
+        for alan, deger in (
+            ("id", "A B"),
+            ("tur", "eklenti"),
+            ("surum", "1.2"),
+            ("sha256", "abc"),
+            ("durum", "bitti"),
+            ("girdi", "stl"),
+            ("izin", {a: d for a, d in izin.items() if a != "ag"}),
+            ("izin", izin | {"yaz": ["../dis"]}),
+            ("izin", izin | {"ag": "evet"}),
+            ("bagimlilik", [{"id": "motor.mesh-oku", "surum": "yeni"}]),
+            ("dogrulama", {"durum": "gecti"}),
+            ("dogrulama", kanit | {"tarih": "dün"}),
+            ("lisans", ["MIT"]),
+            ("ozet", "bkz. C:/gizli/yer"),
+            ("fazla", 1),
+        ):
+            with self.subTest(alan=alan, deger=deger):
+                self.assertNotEqual(yetenek.yetenek_dogrula(self.kayit | {alan: deger}), [])
+
+    def test_tablo_olmayan_kayit_istisna_atmaz(self) -> None:
+        self.assertEqual(yetenek.yetenek_dogrula("x"), ["kayıt tablo olmalı"])
+
 
 if __name__ == "__main__":
     unittest.main()
