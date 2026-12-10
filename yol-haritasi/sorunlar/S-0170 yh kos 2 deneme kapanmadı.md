@@ -3,8 +3,10 @@ tur: sorun
 id: S-0170
 madde: eko-dsk-6a
 sorun_turu: engel
-durum: acik
+durum: kapali
 tarih: 2026-12-09
+kapanis: 2026-12-10
+ders: C:\Projeler\yol-haritasi\yol-haritasi\hafiza\Tekrar eden sorun yh kos deneme kapanmadı.md
 ---
 # S-0170 yh kos: 2 deneme kapanmadı
 

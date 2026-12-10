@@ -1,0 +1,81 @@
+# C diski düzen planı: sınıflama, hedef, silme, birleştirme (EKO-DSK-6b)
+
+Tarih: 2026-12-10. Madde: EKO-DSK-6b. Girdi: [masaustu-envanteri-yeniden.md](masaustu-envanteri-yeniden.md) (EKO-DSK-6a).
+Hedef kök: `C:\VAREZ-SIRKET\` (TASARIM §32, git deposu değil). Kişi isteği (2026-12-10): gereksizi sil, aynı işi yapıp
+ikisi de gerekli olanları birleştir, düzen için not düş.
+
+## 1. Sınıflama ve hedef yer
+
+| Şu an | Sınıf | Hedef | Dalga |
+|---|---|---|---|
+| `C:\Projeler\varez-atolye` | küçük depo, temiz | `02-PROJELER\varez-atolye` | 3b |
+| `C:\Projeler\Varez Robotics` | küçük depo, temiz | `02-PROJELER\Varez Robotics` | 3b |
+| `C:\Projeler\Quest3-Workspace` | küçük depo, temiz | `02-PROJELER\Quest3-Workspace` | 3b |
+| `C:\Projeler\VarezVoiceControl` | depo, temiz | `02-PROJELER\VarezVoiceControl` | 3b |
+| `C:\Projeler\varez-spatial-interface` | depo, temiz | `02-PROJELER\varez-spatial-interface` | 3b |
+| `C:\Projeler\VarezEternalcom` + `ETERNALCOM` | aynı proje, iki yer | `02-PROJELER\VarezEternalcom` (birleşik) | 3b, önce B1 |
+| `C:\Projeler\Doublepc` | yh motoru, kirli (47) | `02-PROJELER\Doublepc` | 3b, önce commit |
+| `C:\Projeler\Onur BukalemunColors` | yh motoru, kirli (26) | `02-PROJELER\Onur BukalemunColors` | 3b, önce commit |
+| `C:\Projeler\Varez Modelleme Agent` | depo, kirli (10) | `02-PROJELER\Varez Modelleme Agent` | 3b, önce commit |
+| `C:\Projeler\VarezIntercomApp` | depo, kirli (26), 10 GB | `02-PROJELER\VarezIntercomApp` | 3b, önce commit |
+| `C:\FiveM-Dev` | depo, kirli (40), 3,7 GB | `02-PROJELER\FiveM-Dev` | 3b, önce commit |
+| `C:\Projeler\GTA 5 FİVEM CLOTHİNG` | git yok, 41 KB | `02-PROJELER\FiveM-Dev\clothing` (B4) | 3b |
+| `C:\Projeler\Video editör` | git yok (Remotion) | `02-PROJELER\Video editör` | 3b |
+| `C:\Projeler\kayseri lojistik web site` | git yok, 1,5 GB | `02-PROJELER\kayseri lojistik web site` | 3b |
+| `C:\Projeler\Varez Şirket` | VAREZ motoru, 36 GB, kirli (68) | `01-VAREZ-MOTORU` | 3c (servisler durur) |
+| `C:\Projeler\yol-haritasi` + `yh-op` (worktree) | bu depo | `00-YOL-HARITASI\ROADMAP` (+ worktree) | 3d (koşu durmuşken, ayrı oturum) |
+| `C:\VAREZ-SIRKET-REVIEW-EXPORT` | inceleme kopyası (uzak depo var) | `90-YEDEKLER\review-export` | 3e |
+| `~\.lmstudio\models` (kalan Gemma) | model | `80-SERVIS\llm\models` (B2) | 3e |
+| `~\.cache\huggingface` | ses modelleri | yerinde kalır; yolu `80-SERVIS\llm\README` yazar | — |
+
+Kirli ağaç taşınmadan önce sahibi commit eder ya da stash'ler; manifest kirli işareti koyar (eko-dsk kuralı).
+
+## 2. Silme listesi (kişi onayı bekliyor, EKO-DSK-4a)
+
+Her satırın kanıtı yanında. Hiçbiri başka bir yerden çağrılmıyor (grep: `Varez Şirket` ayarları, zamanlanmış görevler, yh kaydı).
+
+| # | Yol | Boyut | Kanıt |
+|---|---|---|---|
+| S1 | `~\.lmstudio\models\lmstudio-community\Qwen3.5-9B-GGUF` | 6,5 GB | varez.toml'da yok; Qwen4 yerini aldı (2026-12-10) |
+| S2 | `~\.lmstudio\models\mistralai\Ministral-3-14B-Instruct-2512-GGUF` | 9,1 GB | hiçbir ayarda yok |
+| S3 | `C:\tmp\varez-perf-api36-*` (3 kopya) | 6,0 GB | aynı işin 3 kopyası, `.git` bozuk, 2026-08 |
+| S4 | `C:\tmp\*.apk` (5 adet) | 1,2 GB | test için çekilmiş apk kopyaları |
+| S5 | `C:\tmp\varez-studio-*-build`, `C:\tmp\android-cli-*` | 0,8 GB | geçici derleme |
+| S6 | `80-SERVIS\llm\runtime\llama.cpp\_indirilen\*.zip` | 0,6 GB | açılmış ve kurulmuş; SHA256 INSTALL-REPORT'ta |
+| S7 | `C:\Projeler\RoadMapSkill` | 4,5 MB | yol-haritasi'nın 2026-11-27 tek commit'lik eski kopyası, uzak yok |
+| S8 | `C:\Projeler\Agent` | 14 MB | yalnız pip içeren boş venv |
+| S9 | `C:\Projeler\CLİNE NVİDİA`, `C:\Projeler\varez-kopya-onbellek` | ~0 | boş / tek önbellek dosyası |
+| S10 | `~\Downloads` birebir aynı dosyalar (`(1)`, `(2)` kopyaları) | 0,4 GB | SHA256 eşit; ilk kopya kalır |
+| S11 | `~\Downloads` eski kurulum dosyaları (Bambu 02.09.01.70, LM-Studio-0.4.25, OllamaSetup, python-3.11.9) | 2,7 GB | Bambu yenisi var; LM Studio kurulu; Ollama boş (`~\.ollama` 10 KB) |
+| S12 | `~\AppData\Local\Temp\claude\s\052993227830\scratchpad\wt-*` (9 worktree) | — | eski oturum; `git worktree prune`; dallar kalır |
+
+Toplam ≈ 27 GB. Silmeden sonra boş alan ≈ 129 GB.
+
+Silinmeyenler (karar kişide, listeye bilerek alınmadı): `C:\tmp\varez-valhalla-mobile-build` (7,3 GB, Android harita derlemesi
+olabilir), `C:\tmp\turkey-260701.osm.pbf` ve `varez-android12-valhalla-tiles.tar` (harita verisi), `C:\tmp\msys64`,
+`~\Downloads`'taki kişisel dosyalar, `~\Documents`.
+
+## 3. Birleştirme notları (ikisi de gerekli)
+
+- **B1 ETERNALCOM + VarezEternalcom:** aynı proje. `VarezEternalcom` git'li (uzak var); `ETERNALCOM` git'siz ama
+  `.claude/` (agents, commands, hooks, rules, skills) ve `node_modules` taşıyor. Birleşik: `VarezEternalcom` kalır,
+  `ETERNALCOM/.claude` içeriği farkla aktarılır, `node_modules` `npm ci` ile yeniden kurulur, sonra `ETERNALCOM` karantinaya.
+- **B2 İki yerel LLM sunucusu:** LM Studio (`127.0.0.1:1234`: Gemma görüntü + nomic embed) ve llama.cpp
+  (`127.0.0.1:8091`: Qwen4 sohbet). İkisi de gerekli. Hedef: tek servis klasörü `80-SERVIS\llm`; Gemma ve embed modeli de
+  oraya, LM Studio model klasörü ayarı oraya çevrilir. Tek başlatma betiği iki portu da açar.
+- **B3 yol-haritasi + yh-op:** `yh-op` ayrı klon değil, aynı deponun worktree'si (`ozel/canli-operasyon`). 3d dalgasında
+  birlikte taşınır; worktree yolu `git worktree move` ile güncellenir.
+- **B4 FiveM-Dev + GTA 5 FİVEM CLOTHİNG:** ikisi FiveM işi; giyim klasörü 41 KB, git'siz. FiveM-Dev içine alt klasör
+  olarak alınır.
+- **B5 Doublepc uzak adı:** `origin` dizüstündeki `C:/Projeler/Doublepc`'yi gösteriyor; Gitea'ya çevrilmeli (EKO-GIT kapsamı).
+
+## 4. Taşıma sırası
+
+1. Silme listesi onayı ve silme (S1–S12).
+2. B1 birleştirme.
+3. 3a: her proje için `yh eko etki` ile mutlak yol taraması.
+4. 3b: küçük temiz depolar (varez-atolye, Varez Robotics, Quest3-Workspace) → kopya, hash, git log eşit, eski yerinde.
+5. 3e: ortak varlıklar ve B2.
+6. 3c: Varez Şirket (servisler ve zamanlanmış görevler durur).
+7. 3d: ROADMAP, en son, koşu durmuşken.
+8. 4a: eski kaynaklar için tek tek onaylı temizlik.
