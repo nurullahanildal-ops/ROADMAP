@@ -102,6 +102,20 @@ class EkipAlTesti(EkipKurulum):
             komut = ekip_kos.etkilenen_komut(ayar, self.kok, tam)
         self.assertEqual(komut, "py -m unittest tests.test_bekci_ornek tests.test_yeni")
 
+    def test_uzun_secim_tam_takima_duser(self) -> None:
+        """2026-12-10: komut satırına sığmayan seçim cmd.exe'de "command line is too long" verdi; tam takım koşar."""
+        (self.kok / "tests").mkdir(exist_ok=True)
+        yollar = [f"tests/test_{'u' * 40}_{i}.py" for i in range(400)]
+        for y in yollar:
+            (self.kok / y).write_text("import unittest\n", encoding="utf-8")
+        tam = "py -m unittest discover -s tests -t ."
+        komut = ekip_kos.etkilenen_komut(self.ayar, self.kok, tam, yollar)
+        self.assertEqual(komut, tam)
+        kisa = ekip_kos.etkilenen_komut(self.ayar, self.kok, tam, yollar[:3])
+        self.assertIsNotNone(kisa)
+        self.assertNotEqual(kisa, tam)
+        self.assertLess(len(kisa or ""), ekip_kos.KOMUT_SINIRI)
+
     def test_her_zaman_listesi_bos_secimi_doldurmaz(self) -> None:
         """S-0161 korunur: bağlı test yoksa yalnız bekçiler değil tam takım koşar."""
         (self.kok / "tests").mkdir(exist_ok=True)
