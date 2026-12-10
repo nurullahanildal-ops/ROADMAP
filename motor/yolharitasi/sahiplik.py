@@ -162,14 +162,23 @@ def benim(ayar: Ayar, h: Harita, oturum: str | None = None) -> Madde | None:
     return next((x for x in yapilanlar(h) if s.get(x.id, "") == sid), None)
 
 
-def _makine_siniri(m: Madde) -> str | None:
-    """Maddenin `makine::` alanı; yoksa ust zincirinde aranır (EKO-GIT-5a)."""
+def _makine_siniri(m: Madde, ayar: Ayar | None = None) -> str | None:
+    """Maddenin `makine::` alanı; yoksa ust zincirinde aranır (EKO-GIT-5a). O da yoksa `[kos] makine_alan` alan
+    kodunu makineye bağlar (kişi kuralı 2026-12-10: masaüstüne planlanmış iş laptopa gitmez; işaretsiz eklenen ya da
+    bölünen notta kalan madde de bağlı kalır). Anahtar alan kodu ya da öneki: "EKO-DSK" = "ana"."""
     cur: Madde | None = m
     while cur is not None:
         v = cur.deger("makine")
         if v:
             return v.strip()
         cur = cur.ust
+    tablo = ayar.ham.get("kos", {}).get("makine_alan") if ayar is not None else None
+    if isinstance(tablo, dict) and m.not_ is not None:
+        kod = m.alan.kod.upper()
+        for onek, rol in sorted(tablo.items(), key=lambda x: -len(str(x[0]))):
+            o = str(onek).upper()
+            if rol and (kod == o or kod.startswith(o + "-")):
+                return str(rol).strip()
     return None
 
 
@@ -212,7 +221,7 @@ def engel(
             return uzak_neden
     rol = ekip.makine_rolu(ayar.kok)
     if rol:
-        sinir = _makine_siniri(m)
+        sinir = _makine_siniri(m, ayar)
         if sinir and sinir != rol:
             return f"{m.kod} bu makinenin değil: makine:: {sinir} gerekiyor (bu makine {rol})"
     return None

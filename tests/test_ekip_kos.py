@@ -300,6 +300,24 @@ class EkipKosTesti(EkipKurulum):
         m_1b_ana = h_ana.madde("ui-ajn-1b")
         self.assertIsNone(engel(self.ayar, h_ana, m_1b_ana))
 
+    def test_alan_ayarla_makineye_bagli_isaretsiz_madde_uyede_alinmaz(self) -> None:
+        """Kişi kuralı 2026-12-10: masaüstüne planlanmış alanı laptop hiç alamaz. `[kos] makine_alan` alan kodunu
+        makineye bağlar; maddede `makine::` yazmasa da (sonradan eklenen, bölünen not) sınır geçerlidir."""
+        from yolharitasi.sahiplik import _makine_siniri, engel
+
+        lap, ana = self.lap, self.ayar  # `lap` her erişimde yeni Ayar: ayar tek nesnede tutulur
+        for a in (lap, ana):
+            a.ham.setdefault("kos", {})["makine_alan"] = {"ui-ajn": "ana"}
+        h_lap = Harita.yukle(lap)
+        m_lap = h_lap.madde("ui-ajn-1b")
+        self.assertIsNone(m_lap.deger("makine"))
+        self.assertEqual(_makine_siniri(m_lap, lap), "ana")
+        self.assertIn("makine:: ana", engel(lap, h_lap, m_lap) or "")
+        h_ana = Harita.yukle(ana)
+        self.assertIsNone(engel(ana, h_ana, h_ana.madde("ui-ajn-1b")))
+        # maddedeki açık makine:: alan ayarından önce gelir; ayarsız alan serbest
+        self.assertIsNone(_makine_siniri(h_lap.madde("ui-ajn-1b"), None))
+
 
 class SahteGitea(BaseHTTPRequestHandler):
     """Yerel sahte Gitea: PR listesi ve PR açma (REST v1 biçimi)."""
