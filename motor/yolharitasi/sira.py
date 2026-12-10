@@ -202,8 +202,40 @@ def son_evre_aciklama(neden: str) -> str:
     return f"{neden}. Son evre işleri proje bitince ya da kişi `yh evre ac son` deyince sıraya girer"
 
 
+_FAZ_ESNEK: ContextVar[bool] = ContextVar("yh_faz_esnek", default=False)
+
+
+@contextlib.contextmanager
+def faz_esnek(acik: bool = True) -> Iterator[None]:
+    """Boşta faz kapısı (kişi isteği 2026-12-11, "bekleme olmasın"): blok içinde faz kapısı sayılmaz; bağımlılık, kişi
+    kapısı, son evre ve sahiplik kuralları aynen. Yalnız makinede alınabilir başka iş kalmayınca kullanılır."""
+    onceki = _FAZ_ESNEK.set(acik)
+    try:
+        yield
+    finally:
+        _FAZ_ESNEK.reset(onceki)
+
+
+def bosta_faz_acik(h: Harita) -> bool:
+    """`[kos] bosta_faz_ac = true` (makine tablosu önce gelir): alınabilir iş kalmayınca sonraki fazdan iş alınır."""
+    ozel = _makine_ayari(h).get("bosta_faz_ac")
+    if isinstance(ozel, bool):
+        return ozel
+    return h.ayar.ham.get("kos", {}).get("bosta_faz_ac") is True
+
+
+def _faz_esnek_suruyor(h: Harita, m: Madde) -> bool:
+    """Boşta faz esnemesiyle başlatılan (`kos_faz_esnek`, yerel günlük) `[/]` madde bitene kadar kapıdan geçer."""
+    if m.kutu != "/" or not bosta_faz_acik(h):
+        return False
+    return any(k.get("olay") == "kos_faz_esnek" and k.get("id") == m.id for k in olay.oku(h.ayar.durum_dizini))
+
+
 def faz_kapisi(h: Harita, m: Madde) -> str | None:
-    """Faz = kilometre taşı (K-0008): `kapi: sirali` kilometresinin maddesi, daha küçük `sira`lı kilometre bitmeden başlamaz."""
+    """Faz = kilometre taşı (K-0008): `kapi: sirali` kilometresinin maddesi, daha küçük `sira`lı kilometre bitmeden başlamaz.
+    `faz_esnek` bloğunda ya da boşta esnemeyle başlamış `[/]` maddede kapı yok."""
+    if _FAZ_ESNEK.get():
+        return None
     km = h.kilometre(m)
     bilgi = h.kilometre_bilgi()
     sira, kapi_turu = bilgi.get(km, (None, "")) if km else (None, "")
@@ -215,6 +247,8 @@ def faz_kapisi(h: Harita, m: Madde) -> str | None:
         yap = [x for x in h.maddeler.values() if x.yaprak and x.kutu != "-" and not havuzda(h, x) and h.kilometre(x) == ad]
         acik = [x for x in yap if x.kutu != "x"]
         if acik:
+            if _faz_esnek_suruyor(h, m):
+                return None
             return f"faz kapısı: {ad} bitmedi ({len(yap) - len(acik)} / {len(yap)})"
     return None
 

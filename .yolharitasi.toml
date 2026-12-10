@@ -94,6 +94,9 @@ makineler = ["laptop"]  # kişi kararı 2026-12-04: uzak yuva açık (K-0274 "so
 yalniz = ["EKO"]
 # Kişi isteği 2026-12-09: "gereksiz tam test koşma"; madde kendi testleriyle kapanır, ara tam takım kapalı.
 tam_takim_her = 0
+# Kişi isteği 2026-12-11 ("bekleme olmasın"): makinede alınabilir iş kalmayınca sonraki fazın bağımlılığı bitmiş
+# işi alınır (faz kapısı esner; bağımlılık, kişi kapısı, son evre, dosya çakışması aynen).
+bosta_faz_ac = true
 # Kişi kuralı 2026-12-10 (kesin): masaüstüne planlanmış alan laptopa hiç gitmez, ödünç kipte de. C diski ve proje
 # düzenlemesi masaüstünde yapılır. Alan koduna bağlıdır: maddede `makine::` yazmasa da, not bölünse de geçerli.
 makine_alan = { "EKO-DSK" = "ana", "EKO-KSF" = "ana" }
