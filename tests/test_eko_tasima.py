@@ -306,6 +306,20 @@ class BaglantiKapisiTestleri(_Gecici):
         self.assertEqual(Path(tasima._nereye(dis)), self.disari)
         self.assertEqual(tasima.agac(self.kaynak).sha256, m.agac_sha256)
 
+    def test_hedefte_bilerek_degisen_dosya_karantinayi_durdurmaz(self) -> None:
+        m = tasima.cikar(self.kaynak, self.hedef)
+        tasima.kopyala(m, self.yedek)
+        _yaz(self.hedef / "a.txt", b"yol duzeltildi\n")
+        with self.assertRaisesRegex(YhHata, "hedef kopya manifestle"):
+            tasima.karantinaya_al(m, self.hedef, self.ust / "karantina")
+        _yaz(self.hedef / "fazla.txt", b"x")
+        with self.assertRaisesRegex(YhHata, "fazla"):
+            tasima.karantinaya_al(m, self.hedef, self.ust / "karantina", hedefte_degisen=["a.txt"])
+        (self.hedef / "fazla.txt").unlink()
+        k = tasima.karantinaya_al(m, self.hedef, self.ust / "karantina", hedefte_degisen=["a.txt"])
+        self.assertFalse(self.kaynak.exists())
+        self.assertEqual(tasima.agac(Path(k.yer)).sha256, m.agac_sha256)
+
     def test_onay_yalniz_manifestteki_baglantiyi_serbest_birakir(self) -> None:
         self._onayli_kur()
         m = tasima.cikar(self.kaynak, self.hedef)

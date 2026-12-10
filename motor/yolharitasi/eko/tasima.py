@@ -404,12 +404,18 @@ def fark(m: Manifest, a: Agac) -> tuple[str, ...]:
     return tuple(f)
 
 
-def _dogrula(m: Manifest, kok: Path, ad: str, izinli: frozenset[str] = frozenset()) -> None:
+def _dogrula(
+    m: Manifest, kok: Path, ad: str, izinli: frozenset[str] = frozenset(), degisen: frozenset[str] = frozenset()
+) -> None:
     a = agac(kok)
     _kapi(kok / y for y in a.baglantilar if y not in izinli)
     if izinli and set(a.baglantilar) != izinli:
         raise YhHata(f"{ad} bağlantıları manifestle uyuşmuyor: {kok} · eksik: {sorted(izinli - set(a.baglantilar))[:5]}")
-    f = tuple(x for x in fark(m, a) if x.removeprefix("bağlantı: ") not in izinli)
+    f = tuple(
+        x
+        for x in fark(m, a)
+        if x.removeprefix("bağlantı: ") not in izinli and not (x.startswith("farklı: ") and x[8:] in degisen)
+    )
     if f:
         fazlasi = f" (+{len(f) - 5})" if len(f) > 5 else ""
         raise YhHata(f"{ad} manifestle uyuşmuyor: {kok} · " + " · ".join(f[:5]) + fazlasi)
@@ -530,13 +536,21 @@ def _tasi(eski: Path, yeni: Path) -> None:
         raise YhHata(f"taşınamadı (karantina aynı diskte olmalı): {eski} → {yeni} ({e})") from None
 
 
-def karantinaya_al(m: Manifest, hedef_kopya: Path, karantina_kok: Path, baglanti_onayi: bool = False) -> Karantina:
+def karantinaya_al(
+    m: Manifest,
+    hedef_kopya: Path,
+    karantina_kok: Path,
+    baglanti_onayi: bool = False,
+    hedefte_degisen: Iterable[str] = (),
+) -> Karantina:
     """Kaynağı silmez, `karantina_kok/<proje>-<zaman>` altına taşır; geri alınabilir.
 
     Önce hedef kopya manifestle birebir doğrulanır (kopya yoksa ya da bozuksa kaynağa dokunulmaz), kaynak da
     manifestle aynı olmalı. Bağlantı görülürse `BaglantiBulundu`. Karantina kaynağın içinde ya da kaynak
     karantinanın içinde olamaz; varış yeri boş olmalı. Taşıma sonrası karantinadaki ağaç yeniden doğrulanır.
     `baglanti_onayi` (kişi kararı, `kopyala` ile aynı): manifestteki bağlantılar klasörle birlikte taşınır.
+    `hedefte_degisen`: kopyada taşımadan sonra bilerek değiştirilen dosyalar (yol düzeltmesi); yalnız içerik farkı
+    serbest, eksik / fazla dosya yine durdurur. Kaynak her durumda manifestle birebir aynı olmalı.
     """
     kaynak = Path(m.kaynak)
     kok = Path(os.path.abspath(karantina_kok))
@@ -553,7 +567,7 @@ def karantinaya_al(m: Manifest, hedef_kopya: Path, karantina_kok: Path, baglanti
         raise YhHata(f"kopya kaynakla aynı yer: {kaynak}")
     if os.path.exists(_uzun(yer)):
         raise YhHata(f"karantina yeri dolu: {yer}")
-    _dogrula(m, hedef_kopya, "hedef kopya", izinli)
+    _dogrula(m, hedef_kopya, "hedef kopya", izinli, frozenset(hedefte_degisen))
     _dogrula(m, kaynak, "kaynak", izinli)
     _tasi(kaynak, yer)
     _dogrula(m, yer, "karantina", izinli)
