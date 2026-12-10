@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %96 (1244 / 1292 yaprak) · güncellendi 2026-12-10T23:56:56+03:00
+yol-haritasi · %96 (1245 / 1292 yaprak) · güncellendi 2026-12-11T00:02:05+03:00
 
 ▶ **[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1b|EKO-BYN-1b]]** Proje beyni şablonu ve denetim · sırada
   Ekosistem › FAZ 4 Ortak beyin ve beceriler › 1 › 1b
@@ -9,11 +9,10 @@ yol-haritasi · %96 (1244 / 1292 yaprak) · güncellendi 2026-12-10T23:56:56+03:
 ## Sırada
 
 1. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1b|EKO-BYN-1b]] Proje beyni şablonu ve denetim
-2. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-2b|EKO-BYN-2b]] Yineleme
-3. [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|EKO-DSK-3d]] Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP
-4. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-5a|EKO-BYN-5a]] Yetenek şeması
-5. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-6a|EKO-BYN-6a]] Yayımla komutu
-6. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7|EKO-BYN-7]] Kap CLAUDE.md genel beyni içe aktarsın
+2. [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|EKO-DSK-3d]] Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP
+3. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-5a|EKO-BYN-5a]] Yetenek şeması
+4. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-6a|EKO-BYN-6a]] Yayımla komutu
+5. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7|EKO-BYN-7]] Kap CLAUDE.md genel beyni içe aktarsın
 
 ## Engelli
 
@@ -27,4 +26,4 @@ yol-haritasi · %96 (1244 / 1292 yaprak) · güncellendi 2026-12-10T23:56:56+03:
 - [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202]] (dis)
 - [[S-0213 Depo taşıma koşu dururken, depo dışından açılan ot]] (dis)
 
-Biten / iptal yaprak: 1273
+Biten / iptal yaprak: 1274

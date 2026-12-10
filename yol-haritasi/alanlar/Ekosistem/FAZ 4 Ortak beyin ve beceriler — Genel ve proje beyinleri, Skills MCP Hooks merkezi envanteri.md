@@ -42,12 +42,13 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: dosya: motor/yolharitasi/eko/yetenek.py, tests/test_eko_yetenek.py · test 4/4 (test_eko_yetenek + test_altsurec_kodlama) · ruff temiz · mypy 183 dosya temiz
-  - [ ] **2b** Yineleme [id:: eko-byn-2b] [dependsOn:: eko-byn-2a] ^eko-byn-2b
+  - [x] **2b** Yineleme [id:: eko-byn-2b] [dependsOn:: eko-byn-2a] ^eko-byn-2b
     - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
     - sade:: aynı ad / hash / işlev → rapor; ortak skill tek kaynakta; otomatik silme yok
     - dosyalar:: motor/yolharitasi/eko/yetenek.py, tests/test_eko_yetenek.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: dosya: motor/yolharitasi/eko/yetenek.py, tests/test_eko_yetenek.py · test 9/9 (test_eko_yetenek + test_altsurec_kodlama) · ruff temiz · mypy 183 dosya temiz
   - [ ] **2c** Ajan → beceri eşlemesi [id:: eko-byn-2c] [dependsOn:: eko-byn-2b, eko-byn-5b] ^eko-byn-2c
     - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
     - dosyalar:: motor/yolharitasi/eko/yetenek.py, yol-haritasi/eko/ajanlar.toml, tests/test_eko_yetenek.py
