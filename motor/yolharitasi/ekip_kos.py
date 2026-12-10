@@ -720,6 +720,25 @@ def birlestir(ayar: Ayar, dal: str) -> str:
 
 
 OTO_AL_DENEME = 2
+_ARAC_HATASI = " 0 test, 0 başarısız"  # hiç test koşmadan KIRIK: araç / kabuk hatası, dalın suçu değil
+
+
+def _son_motor_degisimi(olaylar: list[dict[str, object]]) -> str:
+    """Sürücünün "motor kodu değişti" diye son çıktığı zaman (ISO); yoksa ""."""
+    return max(
+        (
+            str(k.get("zaman") or "")
+            for k in olaylar
+            if k.get("olay") == "kos_sur_bitti" and str(k.get("neden") or "").startswith("motor kodu değişti")
+        ),
+        default="",
+    )
+
+
+def _eski_arac_hatasi(red: dict[str, object], son_motor: str) -> bool:
+    """Motor kodu değişmeden önce yazılmış 0 testlik KIRIK redi sayılmaz. 2026-12-10: "The command line is too long."
+    iki laptop dalını iki kez reddetti; motor düzelince de aynı uç bir daha sınanmadı, iki makinenin koşusu bekler kaldı."""
+    return _ARAC_HATASI in str(red.get("neden") or "") and str(red.get("zaman") or "") <= son_motor
 
 
 def oto_al_acik(ayar: Ayar) -> bool:
@@ -761,8 +780,12 @@ def oto_al(
     from collections import Counter
 
     # yükte zamanlamaya duyarlı test yanlış kırmızı verebilir (MOT-KOS-80): aynı uç commit en çok OTO_AL_DENEME kez sınanır
+    olaylar = olay.oku(ayar.durum_dizini)
+    son_motor = _son_motor_degisimi(olaylar)
     red_sayisi = Counter(
-        (k.get("dal"), k.get("uc")) for k in olay.oku(ayar.durum_dizini) if k.get("olay") == "ekip_oto_al_red"
+        (k.get("dal"), k.get("uc"))
+        for k in olaylar
+        if k.get("olay") == "ekip_oto_al_red" and not _eski_arac_hatasi(k, son_motor)
     )
     reddedilen = {a for a, n in red_sayisi.items() if n >= OTO_AL_DENEME}
     satirlar: list[str] = []

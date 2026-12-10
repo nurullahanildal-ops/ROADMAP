@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest import mock
 
 from tests.test_ekip_kos import EkipKurulum, git, paket_kodu
-from yolharitasi import cli, ekip_kos, islem, kos
+from yolharitasi import cli, ekip_kos, islem, kos, olay
 from yolharitasi.hata import YhHata
 
 
@@ -217,6 +217,32 @@ class EkipOtoAlTesti(EkipAlTesti):
         self.assertEqual(git(self.kok, "rev-parse", "HEAD"), once)
         self.assertEqual(self.al(rc=1), ([], []))  # aynı uç commit artık sınanmaz
         self.assertEqual([d.dal for d in ekip_kos.dallar(self.ayar)], [dal])  # kişiye kaldı
+
+    def test_motor_degisince_arac_hatasi_redi_sayilmaz(self) -> None:
+        """2026-12-10: 0 testlik KIRIK (komut satırı uzun) iki kez reddedildi; motor düzelince dal yeniden sınanır."""
+        self.ac()
+        _, dal = self.laptop_isi()
+        uc = git(self.laptop, "rev-parse", dal)
+        d = self.ayar.durum_dizini
+        neden = f"ekip al: {dal} birleşik hâlde test KIRIK · 0 test, 0 başarısız"
+        for _ in range(ekip_kos.OTO_AL_DENEME):
+            olay.yaz(d, "ekip_oto_al_red", dal=dal, uc=uc, neden=neden)
+        self.assertEqual(self.al(), ([], []), "motor değişmeden aynı uç sınanmaz")
+        olay.yaz(d, "kos_sur_bitti", neden="motor kodu değişti: sürücü yeni süreçte yeniden başlıyor")
+        satirlar, gorulen = self.al()
+        self.assertEqual(len(gorulen), 1)
+        self.assertTrue(any(f"{dal} → main birleşti" in s for s in satirlar), satirlar)
+
+    def test_gercek_kirik_red_motor_degisince_de_sayilir(self) -> None:
+        self.ac()
+        _, dal = self.laptop_isi()
+        uc = git(self.laptop, "rev-parse", dal)
+        d = self.ayar.durum_dizini
+        neden = f"ekip al: {dal} birleşik hâlde test KIRIK · 3 test, 1 başarısız"
+        for _ in range(ekip_kos.OTO_AL_DENEME):
+            olay.yaz(d, "ekip_oto_al_red", dal=dal, uc=uc, neden=neden)
+        olay.yaz(d, "kos_sur_bitti", neden="motor kodu değişti: sürücü yeni süreçte yeniden başlıyor")
+        self.assertEqual(self.al(), ([], []))
 
     def test_kirik_elle_commit_birlesimle_itilmez(self) -> None:
         self.ac()
