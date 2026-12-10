@@ -95,8 +95,8 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
     - karar:: K-0665
     - oncelik:: P3
     - kanit:: test 78/78 (test_altsurec_kodlama, test_eko_katalog, test_eko_koord, test_eko_sema, test_eko_windows) · ruff/mypy temiz · katalog.siniflandir beş soru, 3+ evet = proje; komut bağlantısı ayrı madde · dosya: motor/yolharitasi/eko/katalog.py, tests/test_eko_katalog.py
-    - bulunan:: 0/1
-- [ ] **11** Şirket haritası [id:: eko-ckr-11] ^eko-ckr-11
+    - bulunan:: 1/1
+- [x] **11** Şirket haritası [id:: eko-ckr-11] ^eko-ckr-11
   - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
   - efor:: sonnet-medium
   - [x] **11a** Şirket haritası iskeleti [id:: eko-ckr-11a] ^eko-ckr-11a
@@ -107,12 +107,13 @@ Amaç: harita kökü kod kökünden ayrılır, yh-kur projeye tam yh yerine kay�
     - oncelik:: P3
     - kanit:: test 9/9 (py -3.12 -m unittest tests.test_eko_sirket tests.test_altsurec_kodlama); ruff ve mypy temiz; dosya: motor/yolharitasi/eko/sirket.py, tests/test_eko_sirket.py
     - bulunan:: 1/1
-  - [ ] **11b** İlerleme toplama [id:: eko-ckr-11b] [dependsOn:: eko-ckr-11a] ^eko-ckr-11b
+  - [x] **11b** İlerleme toplama [id:: eko-ckr-11b] [dependsOn:: eko-ckr-11a] ^eko-ckr-11b
     - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
     - sade:: üst işin ilerlemesi alt haritalardan hesaplanır, kopyalanmaz
     - dosyalar:: motor/yolharitasi/eko/sirket.py, tests/test_eko_sirket.py
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: test 13/13 (py -3.12 -m unittest tests.test_altsurec_kodlama tests.test_eko_sirket); ruff ve mypy temiz; dosya: motor/yolharitasi/eko/sirket.py, tests/test_eko_sirket.py
 - [x] **12** Motor kaydı [id:: eko-ckr-12] ^eko-ckr-12
   - kaynak:: [[F-0088 Şirket haritası ve proje hiyerarşisi]]
   - efor:: sonnet-medium

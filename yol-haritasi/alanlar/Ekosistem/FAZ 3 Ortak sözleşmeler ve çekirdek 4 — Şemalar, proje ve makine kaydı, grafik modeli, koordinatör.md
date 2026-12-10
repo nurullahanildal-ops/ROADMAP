@@ -21,13 +21,14 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - karar:: K-0749
   - oncelik:: P3
   - kanit:: test 59/59 tests/test_kapsam_makine.py tests/test_ajan_cikti.py tests/test_ajan_denetle.py tests/test_altsurec_kodlama.py tests/test_operasyon.py · ruff/mypy temiz · dosya: motor/yolharitasi/operasyon.py, tests/test_kapsam_makine.py
-- [ ] **22** Sınıflama komutu (yh eko proje sinifla) [id:: eko-ckr-22] ^eko-ckr-22
+- [x] **22** Sınıflama komutu (yh eko proje sinifla) [id:: eko-ckr-22] ^eko-ckr-22
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/cli.py,tests/test_eko_katalog.py
   - sade:: bir klasörün proje mi modül mü olduğu önerisi komutla görülür
   - bulundu:: eko-ckr-10b
   - karar:: K-0760
   - oncelik:: P3
+  - kanit:: test 58/58 tests/test_eko_katalog.py, test_argparse_311, test_cli_esleme · ruff/mypy temiz · geniş liste 1435 test: 6 hata yalnız kurulum testlerinde (git 'dubious ownership', ortam; değişiklikten bağımsız), 6 atlanan · dosya: motor/yolharitasi/cli.py, tests/test_eko_katalog.py
 - [ ] **23** Sorgu düzeltmesi: Motorun YÜKSEK bulgusu ('K-0100 ile K-0649 aynı konuda farklı cevap') yanlış ala [id:: eko-ckr-23] ^eko-ckr-23
   - kaynak:: K-0763
   - efor:: sonnet-medium

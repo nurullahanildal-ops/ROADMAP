@@ -8,7 +8,8 @@ merdiven: 2
 boyut: L
 dogrulandi: hayir
 maddeler: eko-ckr-10, eko-ckr-10a, eko-ckr-10b, eko-ckr-11, eko-ckr-11a, eko-ckr-11b, eko-ckr-12, eko-ckr-12a, eko-ckr-12b
-ilerleme: 7/9
+ilerleme: 9/9
+uygulandi: 2026-12-10
 ---
 # F-0088 Şirket haritası ve proje hiyerarşisi
 

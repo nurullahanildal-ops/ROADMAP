@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-09
 dugum: eko-kpt-17c
+uygulandi: 2026-12-10
 ---
 # K-0740 Yeni maddelerde yer / sıra: EKO-KPT-17c sırasız olabilir: EKO-KPT-18 ile aynı dosya (harita/kokpit.js), aralarında bağ yok (+1 madde daha). Ne yapılsın?
 

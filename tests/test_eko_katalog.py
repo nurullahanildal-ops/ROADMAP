@@ -172,6 +172,38 @@ class ProjeKomutTestleri(KasaTesti):
         self.assertTrue(any("bozuk.toml" in h for h in veri["hatalar"]))
         self.assertEqual(self.calistir()[0], 1)
 
+    def test_sinifla_oneriyi_gosterir_kayda_yazmaz(self) -> None:
+        """EKO-CKR-22: `yh eko proje sinifla <klasör>`."""
+        klasor = self.kok / "aday"
+        (klasor / ".git").mkdir(parents=True)
+        kod, metin = self.calistir("sinifla", str(klasor))
+        self.assertEqual(kod, 0, metin)
+        self.assertIn("öneri: belirsiz", metin)
+        kod, metin = self.calistir(
+            "sinifla", str(klasor), "--cevap", "bagimsiz=evet", "--cevap", "sahiplik=evet", "--json"
+        )
+        self.assertEqual(kod, 0, metin)
+        veri = json.loads(metin)
+        self.assertEqual(veri["oneri"], "proje")
+        self.assertTrue(veri["cevaplar"]["sahiplik"])
+        self.assertIn("öneri: modül", self.calistir("sinifla", str(klasor), "--cevap", "bagimsiz=hayır")[1])
+        self.assertEqual(list(self.kok.rglob("eko/projeler.toml")), [])
+
+    def test_sinifla_hatali_kullanim_reddedilir(self) -> None:
+        yol = str(self.kok)
+        for argv in (
+            ("sinifla",),
+            ("sinifla", str(self.kok / "yok")),
+            ("sinifla", yol, "--cevap", "git=belki"),
+            ("sinifla", yol, "--cevap", "renk=evet"),
+            ("sinifla", yol, "--tur", "oyun"),
+            ("p1", yol),
+            ("p1", "--cevap", "git=evet"),
+        ):
+            with self.subTest(argv=argv):
+                self.assertNotEqual(self.calistir(*argv)[0], 0)
+        self.assertEqual(list(self.kok.rglob("eko/projeler.toml")), [])
+
 
 class SiniflamaTestleri(unittest.TestCase):
     def setUp(self) -> None:
