@@ -1,14 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %95 (1210 / 1271 yaprak) · güncellendi 2026-12-10T17:27:22+03:00
+yol-haritasi · %95 (1211 / 1271 yaprak) · güncellendi 2026-12-10T17:29:15+03:00
 
-▶ **[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-12|EKO-DSK-12]]** Birleştir: GTA 5 FİVEM CLOTHİNG FiveM-Dev içine (B4) · sırada
-  Ekosistem › FAZ 6 C diski ve fiziksel düzen (2. parça) › 12
+▶ **[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-19|EKO-DSK-19]]** VAREZ günlük yedeğine döndürme kuralı ve yedek yeri · sırada
+  Ekosistem › FAZ 6 C diski ve fiziksel düzen (2. parça) › 19
 
 ## Sırada
 
-1. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-12|EKO-DSK-12]] Birleştir: GTA 5 FİVEM CLOTHİNG FiveM-Dev içine (B4)
+1. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-19|EKO-DSK-19]] VAREZ günlük yedeğine döndürme kuralı ve yedek yeri
 2. [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-13|EKO-DSK-13]] Birleştir: ETERNALCOM içeriği VarezEternalcom'a (B1)
 3. [[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-23|EKO-CKR-23]] Sorgu düzeltmesi: Motorun YÜKSEK bulgusu ('K-0100 ile K-0649 aynı konuda farklı cevap') yanlış ala
 4. [[Plan yürütücü 29 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-142|MOT-KOS-142]] Vekil makine / sahiplik sorularını kritik say, cevaplamasın
@@ -32,4 +32,4 @@ yol-haritasi · %95 (1210 / 1271 yaprak) · güncellendi 2026-12-10T17:27:22+03:
 - [[S-0190 Ajan terminal çıktısı nabızla herkese açık depoya]] (guvenlik)
 - [[S-0191 Doublepc geçişi dizüstünde kayıt bekliyor]] (engel)
 
-Biten / iptal yaprak: 1239
+Biten / iptal yaprak: 1240

@@ -53,13 +53,14 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0750
   - oncelik:: P3
   - kanit:: test 41/41 tests.test_proje_gecis tests.test_proje tests.test_cli_esleme; secili liste 1426 testte 6 hata yalniz tests/test_kur.py (git clone safe.directory ortam hatasi), 6 atlanan; ruff/mypy temiz; dosya: motor/yolharitasi/cli.py, tests/test_proje_gecis.py
-- [ ] **12** Birleştir: GTA 5 FİVEM CLOTHİNG FiveM-Dev içine (B4) [id:: eko-dsk-12] [dependsOn:: eko-dsk-3b, eko-dsk-20] ^eko-dsk-12
+- [x] **12** Birleştir: GTA 5 FİVEM CLOTHİNG FiveM-Dev içine (B4) [id:: eko-dsk-12] [dependsOn:: eko-dsk-3b, eko-dsk-20] ^eko-dsk-12
   - efor:: sonnet-medium
   - oncelik:: P2
   - dosyalar:: yol-haritasi/rapor/
   - sade:: İki FiveM klasörü tek proje klasöründe toplanır
   - bulundu:: eko-dsk-6b
-  - karar:: K-0773
+  - karar:: K-0809
+  - kanit:: ölçüm: 1 dosya clothing klasörüne kopyalandı (11928 bayt), kaynak/hedef sha256 eşit; öteki kurulum notu hedefte birebir aynıydı; kaynak yerinde; dosya: yol-haritasi/rapor/birlestirme-b4-fivem-giyim.md
 - [ ] **13** Birleştir: ETERNALCOM içeriği VarezEternalcom'a (B1) [id:: eko-dsk-13] [dependsOn:: eko-dsk-3a, eko-dsk-20] ^eko-dsk-13
   - efor:: sonnet-medium
   - oncelik:: P2
