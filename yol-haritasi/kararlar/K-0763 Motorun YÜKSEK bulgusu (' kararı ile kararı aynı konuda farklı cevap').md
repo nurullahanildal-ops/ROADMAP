@@ -13,5 +13,5 @@ konu: sorgu
 
 <!-- yh:baglar -->
 ## Bağlar (yh üretti)
-- Maddeler: [[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-23|EKO-CKR-23]]
+- Maddeler: [[FAZ 3 Ortak sözleşmeler ve çekirdek 4 — Şemalar, proje ve makine kaydı, grafik modeli, koordinatör#^eko-ckr-23|EKO-CKR-23]], [[Sorgu 4 — Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala motor#^mot-srg-25|MOT-SRG-25]]
 <!-- /yh:baglar -->

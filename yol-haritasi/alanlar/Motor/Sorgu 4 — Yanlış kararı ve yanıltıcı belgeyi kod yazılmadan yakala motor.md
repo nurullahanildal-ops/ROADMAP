@@ -66,3 +66,9 @@ kod: MOT-SRG
   - onay:: kişi 2026-12-08: Evet, yap: Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm (K-0527)
   - oncelik:: P3
   - kanit:: yanlış alarm MOT-SRG-23 (3e34177e) ile giderilmiş; sorgula tara: A çelişen karar 0; şablon soru testi eklendi, test 15/15 (tests.test_sorgu_tara); ruff + mypy temiz; dosya: tests/test_sorgu_tara.py
+- [ ] **25** Karar dosya adında anılan karar / madde kimlikleri düşmesin [id:: mot-srg-25] ^mot-srg-25
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/adlandir.py,motor/yolharitasi/bilgi.py
+  - kaynak:: K-0763
+  - kabul:: Karar notu dosya adı, soruda geçen kimlikleri (K-NNNN, madde kodu) korur ya da yerine kısa anlamlı ad koyar; "(' kararı ile kararı" gibi boş ad, yetim tırnak / parantez kalmaz; mevcut adlar yh adlandir ile güvenle düzelir, bağlar kırılmaz; örnek K-0763, K-0767, K-0771
+  - sade:: Karar notunun adı hangi kararlardan söz ettiğini kaybetmesin

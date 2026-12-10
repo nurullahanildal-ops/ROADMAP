@@ -42,4 +42,5 @@ gantt
   FAZ 9 Ortak doğrulama ve teslim :a8, after a0 a1 a2 a3 a4 a5 a6 a7, 1d
   section Kilometre taşı yok
   Plan yürütücü (29. parça) :a9, 2026-12-10, 1d
+  Sorgu (4. parça) :a10, 2026-12-10, 1d
 ```
