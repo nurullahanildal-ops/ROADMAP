@@ -31,3 +31,4 @@
 - [[Açık stdin denemesi communicate ile yapılmaz]] — input bekleyen test, stdin=PIPE ile çalıştırınca geçti; terminalde takılıyordu
 - [[Alt süreç çıktısı testte stdout None geliyor]] — capture_output + text ile çalışan test bir kabukta geçiyor, ötekinde r.stdout No
 - [[Sohbette yh bitti ile kapanan madde canlı kaydı bırakıyordu]] — Yeni sohbette Edit / Write kancası 'X başka sohbette sürüyor' diye reddetti; X z
+- [[Kişinin görseli varken ajan varsayımı düzeni değiştirmez]] — F-0015 maket tek sayfa (kartlar + ortada yol haritası) idi; uygulanan panel metr

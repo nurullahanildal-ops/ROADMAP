@@ -51,3 +51,18 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - efor:: sonnet-medium
   - kilometre:: [[FAZ 6 C diski ve fiziksel düzen]]
   - kanit:: dosya: motor/yolharitasi/eko/tasima.py; test: tests/test_eko_tasima.py yeni test_surum_kapisi_riski, tests.test_eko_tasima+etki+guvenlik_talimat+dosya_kimlik 62/62; ruff ve mypy temiz
+- [x] **49** Önlem: ekip al seçili test komutu cmd.exe sınırını aştı [id:: eko-ksf-49] ^eko-ksf-49
+  - oncelik:: P1
+  - ders:: ekip al seçili test komutu cmd.exe sınırını aştı
+  - kaynak:: ders ekip al seçili test komutu cmd.exe sınırını aştı
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 6 C diski ve fiziksel düzen]]
+  - kanit:: commit 4e06e6fd (motor/yolharitasi/ekip_kos.py: KOMUT_SINIRI aşılınca tam takım), commit 290bdfeb (araç hatası redi sınıra sayılmaz); test tests.test_ekip_al 38/38; ruff ve mypy temiz
+- [ ] **50** Önlem: takılı iç onarım tavanda yer tuttu, koşu durdu [id:: eko-ksf-50] ^eko-ksf-50
+  - oncelik:: P1
+  - ders:: takılı iç onarım tavanda yer tuttu, koşu durdu
+  - kaynak:: ders takılı iç onarım tavanda yer tuttu, koşu durdu
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 6 C diski ve fiziksel düzen]]
