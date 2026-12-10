@@ -2,7 +2,6 @@
 
 Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde).
 
-- [[Tekrar eden sorun yh kos deneme kapanmadı]] — 3 kez: yh kos: deneme kapanmadı (ilk 2026-11-28, son 2026-11-28). Örnek maddeler
 - [[Bölme turu iki kez kaydedilince sahte 2 deneme sorunu açılıy]] — Bölme BÖLÜNDÜ dedikten saniyeler sonra aynı madde için kos_deneme ve 'yh kos: 2 
 - [[Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak]] — Koşudan sonra haritada biten maddeler, kod ve olay kayıtları yok; çalışma ağacı 
 - [[Harita koşuda eski kalıyor]] — Koşu maddeyi commit'leyip durdu; panel eski sırayı ve 'çalışıyor' gösterdi
@@ -119,3 +118,4 @@ Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde
 - [[takılı iç onarım tavanda yer tuttu, koşu durdu]] — iki makinede 'sırada hazır madde yok (N açık yaprak kapı / bekleme arkasında)', 
 - [[Koşu ileri commit'i git ihlali sanıp duruyordu]] — Laptop sürücüsü 'DUR git ihlali: işçisi sırasında HEAD hareket etti: commit: yh 
 - [[Not birleşim sürücüsü tekrar eden anahtarda laptop dalını ki]] — oto_al laptop dalını (yh/laptop/mot-kos-143) 'FAZ 6 C diski ... 3.md' notunda ça
+- [[Koşu hazır iş varken boşta sessiz koruma ve makineler arası]] — Masaüstü sürücüsü canlı, sırada 45 madde, saatlerce 'bu makineye hazır iş yok' d

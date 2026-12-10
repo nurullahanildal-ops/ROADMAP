@@ -318,7 +318,19 @@ class EkipOtoAlTesti(EkipAlTesti):
         self.ac()
         self.laptop_isi()
         (self.kok / "yarim.txt").write_text("x\n", encoding="utf-8")
+        git(self.kok, "fetch", "--quiet", "origin")  # koşuda seçim her tur fetch eder (ekip_kos.hazirla)
         self.assertEqual(self.al(), ([], []))
+        # 2026-12-11: koruma artık sessiz değil; sebep kayıtta, olay bir kez, kalkınca silinir
+        from yolharitasi import engel_iz, kos
+
+        self.assertIn("yarim.txt", engel_iz.oku(self.ayar)["ekip_al"]["neden"])
+        self.al()
+        olaylar = [k for k in olay.oku(self.ayar.durum_dizini) if k.get("olay") == "koruma_engel"]
+        self.assertEqual(len(olaylar), 1, "aynı sebep her turda yeniden yazılmaz")
+        self.assertIn("koruma laptop dalı alınamıyor", kos.durum_metni(self.ayar))
+        (self.kok / "yarim.txt").unlink()
+        self.al()
+        self.assertNotIn("ekip_al", engel_iz.oku(self.ayar))
 
     def test_sinama_sirasinda_kod_kirlenirse_birlestirmez(self) -> None:
         self.ac()

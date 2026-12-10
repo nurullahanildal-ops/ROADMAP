@@ -115,12 +115,18 @@ def _kosu_var(ayar: Ayar) -> bool:
 
 
 def _tur(ayar: Ayar, saat: Callable[[], float]) -> list[str]:
+    from . import engel_iz
+
     kok, rol, ana = ayar.kok, ekip_kos.rol(ayar.kok), ekip_kos.ana_dal(ayar)
+    # 2026-12-11: iki koruma eskiden sessizdi (eşitleme durur, sebep görünmezdi); şimdi `koruma_engel` kaydına yazar
     if _ortada(kok):
+        engel_iz.yaz(ayar, "esitle", "birleşme / rebase / cherry-pick ortasında: bitir ya da --abort")
         return []
     kirli = ekip_kos.kirli_yollar(kok)
-    if kirli and not ekip_kos.yalniz_harita(ayar, kirli):
-        return []  # kişinin ya da yarım işin kod değişikliği: dokunulmaz
+    if kirli and not ekip_kos.yalniz_harita(ayar, kirli):  # kişinin ya da yarım işin kod değişikliği: dokunulmaz
+        engel_iz.yaz(ayar, "esitle", engel_iz.kirli_neden([y for y in kirli if not ekip_kos.yalniz_harita(ayar, [y])]))
+        return []
+    engel_iz.sil(ayar, "esitle")
     satir: list[str] = []
     if rol == "uye" and (s := _uye_ana_dala(kok, ana)):
         satir.append(s)

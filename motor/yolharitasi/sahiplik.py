@@ -282,7 +282,7 @@ def _uzak_engel(
         elif s.terk:  # öteki makinede koşu yok: aynı alan / dosya bu makineyi bekletmez
             continue
         else:
-            ortak = cakisma(m, x, ortak_dosyalar(ayar), paralel, tahmin)
+            ortak = uzak_cakisma(ayar, m, x, paralel, tahmin)
             if not ortak:
                 continue
             neden = f"{m.kod} başlatılamaz: {x.kod} ile {ortak}, {x.kod} başka makinede sahipli"
@@ -311,6 +311,24 @@ def bagimlilar(h: Harita, m: Madde) -> set[str]:
         if x is not None:
             yigin.extend(b.lower() for b in x.bagimli)
     return gorulen
+
+
+def uzak_cakisma(
+    ayar: Ayar, m: Madde, x: Madde, paralel: bool, tahmin: dict[str, list[str]] | None = None
+) -> str | None:
+    """Başka makinenin işiyle çakışma (kişi isteği 2026-12-11: "bekleme olmasın"). İki madde de dosya bilgiliyse (kesin
+    `dosyalar::` ya da seçim tahmini) yalnız ortak dosya / klasör çakışır, alan önemsiz; bu makinenin yuva sayısı (`hiz`)
+    bunu değiştirmez. Eskiden hız 1 iken yerel alan kuralı makineler arasında da geçiyordu: laptop EKO-BYN-1b'yi tutunca
+    masaüstü ayrık dosyalı EKO-BYN-5a / 6a / 7'yi alamadı, hazır iş varken bekledi. Alan notunu iki makinenin aynı anda
+    yazması birleştirme sürücüsünde madde birimi başına çözülür (`birlesim_surucu`). Dosya bilgisi eksikse ya da
+    `paralel:: hayir` varsa eski kural."""
+    from .sira import dosyalar
+
+    t = tahmin if tahmin is not None else _tahmin(ayar)
+    bilgili = all(dosyalar(y) or t.get(y.kod) for y in (m, x))
+    if bilgili and not paralel_hayir(m) and not paralel_hayir(x):
+        return cakisma(m, x, ortak_dosyalar(ayar), True, t)
+    return cakisma(m, x, ortak_dosyalar(ayar), paralel, tahmin)
 
 
 def _tahmin(ayar: Ayar) -> dict[str, list[str]]:
@@ -388,6 +406,17 @@ def sec(
         if x.yaprak and engel(ayar, h, x, sid, uzak=uzak) is None:
             return x, None
     return None, ilk
+
+
+def faz_esnek_sec(ayar: Ayar, h: Harita, uzak: list[ekip.Sahiplik] | None = None) -> Madde | None:
+    """Bu makinede alınabilir iş kalmayınca faz kapısı sayılmadan seçim (`[kos] bosta_faz_ac`, kişi isteği 2026-12-11).
+    Bağımlılık, kişi kapısı, son evre, uzak sahiplik ve dosya çakışması `sec` ile aynı; ayar kapalıysa None."""
+    from .sira import bosta_faz_acik, faz_esnek
+
+    if not bosta_faz_acik(h):
+        return None
+    with faz_esnek():
+        return sec(ayar, h, otomatik=True, uzak=uzak)[0]
 
 
 def odunc_sec(ayar: Ayar, h: Harita, uzak: list[ekip.Sahiplik] | None = None) -> Madde | None:

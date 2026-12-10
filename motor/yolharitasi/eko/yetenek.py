@@ -7,6 +7,9 @@ Eklentinin şemada türü yok, kayda alınmaz. Aynı ad iki kapsamda varsa tek k
 EKO-BYN-2b: yinelemeler `<harita>/eko/yineleme.md` raporuna yazılır. Ölçüt: aynı ad, aynı içerik (hash), aynı işlev
 (skill / ajan açıklaması birebir aynı). Kancada yalnız içerik (olay + eşleştirici + komut) sayılır: kanca adı komuttan
 türetilir, ayrı işler aynı adı alabilir. Hiçbir araç silinmez ya da değiştirilmez; rapor yalnız öneri verir.
+
+EKO-BYN-5a: yayımlanan yeteneğin kayıt şeması (`yetenek_dogrula`): kimlik, sürüm, izin ve doğrulama kanıtı tek kayıtta.
+Yayın koşulları (hazır sayılma) burada değil, yayın kapısındadır.
 """
 
 from __future__ import annotations
@@ -16,7 +19,9 @@ import json
 import re
 from collections.abc import Iterable
 from dataclasses import dataclass, replace
+from datetime import date
 from pathlib import Path
+from typing import Any
 
 from .. import arac_envanter
 from . import sema
@@ -25,6 +30,122 @@ DOSYA = "yetenekler.toml"
 RAPOR = "yineleme.md"
 OLCUTLER = ("ad", "içerik", "işlev")
 TUR_ESLEME = {"skill": "skill", "mcp": "mcp", "kanca": "hook", "ajan": "ajan"}  # envanter türü -> şema türü
+
+YETENEK_TURLERI = ("skill", "mcp", "arac", "is-akisi")
+YASAM_DURUMLARI = ("taslak", "deneysel", "hazir", "eskimis", "devre-disi")
+DOGRULAMA_DURUMLARI = ("yok", "gecti", "kaldi")
+_ZORUNLU = ("id", "proje", "tur", "surum", "izin", "durum")
+_METIN = ("id", "proje", "modul", "tur", "surum", "sha256", "lisans", "durum", "ozet")
+_LISTE = ("girdi", "cikti", "gerek", "donanim")
+_IZIN = ("oku", "yaz", "ag", "dis_eylem")
+_DOGRULAMA = ("durum", "kanit", "sha", "tarih")
+_SAYI = r"(?:0|[1-9]\d*)"
+_SEMVER = rf"{_SAYI}\.{_SAYI}\.{_SAYI}(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?"
+_KIMLIK = re.compile(r"[a-z0-9]+(?:[._-][a-z0-9]+)*")
+_KOSUL = re.compile(rf"\s*(?:>=|<=|>|<|=|\^|~)?\s*{_SEMVER}\s*")
+
+
+def _metin_listesi(deger: Any) -> bool:
+    return isinstance(deger, list) and all(isinstance(x, str) and x.strip() for x in deger)
+
+
+def _kapsam_disi(yol: str) -> bool:
+    parcalar = yol.strip().replace("\\", "/").split("/")
+    return parcalar[0] in ("", "~") or ":" in parcalar[0] or ".." in parcalar
+
+
+def _izin_hatalari(izin: Any) -> list[str]:
+    """Dört alan da yazılır: söylenmeyen izin "yok" sayılmaz."""
+    if not isinstance(izin, dict):
+        return ["izin: tablo olmalı"]
+    hatalar = [f"izin: bilinmeyen alan: {a}" for a in izin if a not in _IZIN]
+    hatalar += [f"izin: zorunlu alan eksik: {a}" for a in _IZIN if a not in izin]
+    for alan in ("oku", "yaz"):
+        if alan not in izin:
+            continue
+        if not _metin_listesi(izin[alan]):
+            hatalar.append(f"izin.{alan}: metin listesi olmalı")
+        elif any(_kapsam_disi(y) for y in izin[alan]):
+            hatalar.append(f"izin.{alan}: proje köküne göreli kapsam olmalı")
+    hatalar += [f"izin.{a}: bool olmalı" for a in ("ag", "dis_eylem") if a in izin and not isinstance(izin[a], bool)]
+    return hatalar
+
+
+def _bagimlilik_hatalari(bagimlilik: Any) -> list[str]:
+    """Her öğe `{id, surum}`; `surum` virgülle ayrılmış koşullardır (`>=1.0.0,<2.0.0`)."""
+    if not isinstance(bagimlilik, list):
+        return ["bagimlilik: liste olmalı"]
+    hatalar: list[str] = []
+    for i, b in enumerate(bagimlilik, 1):
+        if not isinstance(b, dict) or set(b) != {"id", "surum"} or not all(isinstance(v, str) for v in b.values()):
+            hatalar.append(f"bagimlilik #{i}: yalnız id ve surum metni olmalı")
+            continue
+        if not _KIMLIK.fullmatch(b["id"]):
+            hatalar.append(f"bagimlilik #{i}: geçersiz id")
+        if not all(_KOSUL.fullmatch(k) for k in b["surum"].split(",")):
+            hatalar.append(f"bagimlilik #{i}: geçersiz sürüm aralığı")
+    return hatalar
+
+
+def _tarih_gecerli(deger: Any) -> bool:
+    if isinstance(deger, date):  # TOML tarihi
+        return True
+    try:
+        return isinstance(deger, str) and bool(date.fromisoformat(deger))
+    except ValueError:
+        return False
+
+
+def _dogrulama_hatalari(dogrulama: Any) -> list[str]:
+    """`gecti` / `kaldi` sonucu kanıtsız olmaz: kanıt, sınanan commit ve tarih birlikte yazılır."""
+    if not isinstance(dogrulama, dict):
+        return ["dogrulama: tablo olmalı"]
+    hatalar = [f"dogrulama: bilinmeyen alan: {a}" for a in dogrulama if a not in _DOGRULAMA]
+    if dogrulama.get("durum") not in DOGRULAMA_DURUMLARI:
+        hatalar.append(f"dogrulama.durum: şunlardan biri olmalı: {', '.join(DOGRULAMA_DURUMLARI)}")
+    elif dogrulama["durum"] != "yok":
+        hatalar += [f"dogrulama: zorunlu alan eksik: {a}" for a in _DOGRULAMA if a not in dogrulama]
+    kanit, sha = dogrulama.get("kanit"), dogrulama.get("sha")
+    if "kanit" in dogrulama and not (isinstance(kanit, str) and kanit.strip()):
+        hatalar.append("dogrulama.kanit: boş olmayan metin olmalı")
+    if "sha" in dogrulama and not (isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{7,64}", sha)):
+        hatalar.append("dogrulama.sha: commit özeti olmalı")
+    if "tarih" in dogrulama and not _tarih_gecerli(dogrulama["tarih"]):
+        hatalar.append("dogrulama.tarih: YYYY-AA-GG olmalı")
+    return hatalar
+
+
+def yetenek_dogrula(kayit: Any) -> list[str]:
+    """Tek yetenek kaydını doğrular; hata listesi döner (boş = geçerli), istisna atmaz."""
+    if not isinstance(kayit, dict):
+        return ["kayıt tablo olmalı"]
+    bilinen = {*_METIN, *_LISTE, "izin", "bagimlilik", "dogrulama"}
+    hatalar = [f"bilinmeyen alan: {a}" for a in kayit if a not in bilinen]
+    hatalar += [f"zorunlu alan eksik: {a}" for a in _ZORUNLU if a not in kayit]
+    metinler = {a: kayit[a] for a in _METIN if a in kayit}
+    for alan, deger in metinler.items():
+        if not isinstance(deger, str) or not deger.strip():
+            hatalar.append(f"{alan}: boş olmayan metin olmalı")
+    for alan, kalip, ileti in (
+        ("id", _KIMLIK, "küçük harf, rakam ve . _ - olmalı"),
+        ("surum", re.compile(_SEMVER), "semver olmalı (1.2.3)"),
+        ("sha256", re.compile(r"[0-9a-f]{64}"), "64 haneli küçük harf onaltılık olmalı"),
+    ):
+        if isinstance(metinler.get(alan), str) and not kalip.fullmatch(metinler[alan]):
+            hatalar.append(f"{alan}: {ileti}")
+    for alan, secenek in (("tur", YETENEK_TURLERI), ("durum", YASAM_DURUMLARI)):
+        if alan in metinler and metinler[alan] not in secenek:
+            hatalar.append(f"{alan}: şunlardan biri olmalı: {', '.join(secenek)}")
+    hatalar += [f"{a}: metin listesi olmalı" for a in _LISTE if a in kayit and not _metin_listesi(kayit[a])]
+    for alan, denetle in (
+        ("izin", _izin_hatalari),
+        ("bagimlilik", _bagimlilik_hatalari),
+        ("dogrulama", _dogrulama_hatalari),
+    ):
+        if alan in kayit:
+            hatalar += denetle(kayit[alan])
+    hatalar += [f"{a}: kişisel yol olamaz" for a, d in kayit.items() if sema._kisisel_yol_var(d)]
+    return hatalar
 
 
 @dataclass(frozen=True)

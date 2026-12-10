@@ -2208,10 +2208,20 @@ def _sonraki(
         h, m = _odunc_sec(ayar, h, uzak_s, isaretle=baslat and gozetimsiz and not oturum)
         odunc = m is not None
         oturum_engeli = None if odunc else oturum_engeli
+    faz_es = False
+    if m is None and (m := sahiplik.faz_esnek_sec(ayar, h, uzak_s)) is not None:
+        # 2026-12-11 (kişi: "bekleme olmasın"): alınabilir iş yok, sonraki fazdan bağımlılığı bitmiş iş (`bosta_faz_ac`)
+        faz_es, oturum_engeli = True, None
     if oturum_engeli:
         if "başka makinede" in oturum_engeli:  # sıradaki tek uygun iş öbür makinede: neden ve kalanlar görünsün
+            from . import engel_iz
+
             ozet = bekleme_ozeti(h)
-            return _dur("bu makineye hazır iş yok: " + oturum_engeli + (f" · kalan: {ozet}" if ozet else ""))
+            kor = engel_iz.metin(ayar)  # 2026-12-11: öbür makinenin dalı alınamıyorsa sebebi burada da görünsün
+            return _dur(
+                "bu makineye hazır iş yok: " + oturum_engeli + (f" · kalan: {ozet}" if ozet else "")
+                + (f" · koruma: {kor}" if kor else "")
+            )
         return _dur(oturum_engeli + _engel_eki(oturum_engeli))
     if m is None:
         soru = _bekleyen_soru(h)
@@ -2236,9 +2246,17 @@ def _sonraki(
                 metin = "plan bitti (bu makinenin kapsamı); ödünç alınacak hazır iş yok"
                 return _dur(metin + (f" · kalan: {ozet}" if ozet else ""))
             return _dur("plan bitti")
+        from . import engel_iz
+
         ozet = bekleme_ozeti(h)
-        return _dur(f"sırada hazır madde yok ({acik} açık yaprak kapı / bekleme arkasında)" + (f" · {ozet}" if ozet else ""))
-    with genis_kapsam(odunc):
+        kor = engel_iz.metin(ayar)
+        return _dur(
+            f"sırada hazır madde yok ({acik} açık yaprak kapı / bekleme arkasında)" + (f" · {ozet}" if ozet else "")
+            + (f" · koruma: {kor}" if kor else "")
+        )
+    from .sira import faz_esnek
+
+    with genis_kapsam(odunc), faz_esnek(faz_es):
         neden = kapi(h, m, otomatik=True) or bekleme_nedeni(h, m, otomatik=True)
     if neden and baslat and m.kutu == "/" and neden.startswith("bekliyor:"):
         # Bağımlılığı açıkken [/] kalmış madde sırayı kilitler (aynı alan tek [/]); geri bırak, yeniden seç.
@@ -2312,6 +2330,10 @@ def _sonraki(
         from . import olay
 
         olay.yaz(ayar.durum_dizini, "kos_odunc", id=m.id, kod=m.kod)
+    if faz_es and baslat:
+        from . import olay
+
+        olay.yaz(ayar.durum_dizini, "kos_faz_esnek", id=m.id, kod=m.kod, neden="bu makinede alınabilir iş yok")
     if denemeler(ayar, m.id) >= DENEME_SINIRI:
         tdurum, _ = teshis_durumu(ayar, m.id)
         if tdurum == "yapildi":
@@ -2353,7 +2375,7 @@ def _sonraki(
             canli_madde(ayar, m, model, efor, "bu sohbet" if oturum and oturum.lower() == model else "alt ajan", saat)
         return bol_paketi(ayar, h, m, nedeni, oturum)
     if baslat and (m.kutu == " " or sahiplik.devralinacak(ayar, h, m) is not None):
-        with genis_kapsam(odunc):
+        with genis_kapsam(odunc), faz_esnek(faz_es):
             m = islem.basla(ayar, m.id, otomatik=True, devral=zorla and not odunc)
         h = Harita.yukle(ayar)
         m = h.madde(m.id)
@@ -3077,8 +3099,11 @@ def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
         dnt = [d] if (d := denetci.rapor_satiri(ayar)) else []
     except (OSError, ValueError):
         dnt = []
+    from . import engel_iz
+
+    koruma = [f"koruma {k}"] if (k := engel_iz.metin(ayar)) else []  # 2026-12-11: sessiz korumanın sebebi
     satirlar = [
-        ana, *yuvalar, *dnt, *tam, *limitler, *kurulum, *([f"sorun {cs}"] if cs else []),
+        ana, *koruma, *yuvalar, *dnt, *tam, *limitler, *kurulum, *([f"sorun {cs}"] if cs else []),
         *(f"biten {b}" for b in biten[-10:]), *bayraklar, *sonu,
     ]
     return "\n".join(satirlar)

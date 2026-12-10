@@ -74,13 +74,14 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
 - [ ] **5** Yetenek kaydı [id:: eko-byn-5] ^eko-byn-5
   - kaynak:: [[F-0089 Yetenek kataloğu ve yayın]]
   - efor:: sonnet-medium
-  - [ ] **5a** Yetenek şeması [id:: eko-byn-5a] [dependsOn:: eko-ckr-10a] ^eko-byn-5a
+  - [x] **5a** Yetenek şeması [id:: eko-byn-5a] [dependsOn:: eko-ckr-10a] ^eko-byn-5a
     - kaynak:: [[F-0089 Yetenek kataloğu ve yayın]]
     - sade:: yetenek kimliği, sürümü, izinleri ve doğrulama kanıtı tek kayıtta tutulur
     - dosyalar:: motor/yolharitasi/eko/yetenek.py, tests/test_eko_yetenek.py
     - efor:: sonnet-medium
     - karar:: K-0667
     - oncelik:: P3
+    - kanit:: test 14/14 (tests.test_altsurec_kodlama + tests.test_eko_yetenek); ruff ve mypy motor temiz; dosya: motor/yolharitasi/eko/yetenek.py (yetenek_dogrula), dosya: tests/test_eko_yetenek.py (YetenekSemasi)
   - [ ] **5b** Yetenek arama [id:: eko-byn-5b] [dependsOn:: eko-byn-5a] ^eko-byn-5b
     - kaynak:: [[F-0089 Yetenek kataloğu ve yayın]]
     - sade:: yetenek araması kısa özet döner, istenince makine okur biçimde
@@ -108,3 +109,4 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
   - sade:: Çalışma merkezinin talimat dosyası genel beyni tek satırla çağırır
   - bulundu:: eko-byn-1a
   - karar:: K-0867
+  - oncelik:: P3

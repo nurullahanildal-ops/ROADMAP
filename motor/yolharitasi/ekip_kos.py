@@ -294,11 +294,16 @@ def bosta_esitle(ayar: Ayar) -> bool:
     görmez (laptop 2026-12-08, 11 commit geride boş durdu). `ana` da alır: başka oturum ana dala elle kapatıp itince
     ana sürücü eski haritayla "2 deneme kapanmadı" diye bekliyordu, ekip dalı alıp itmesi de reddediliyordu
     (masaüstü 2026-12-08). Kod değişikliği olan ağaca dokunulmaz. Döner: yeni commit geldi mi."""
-    from . import olay
+    from . import engel_iz, olay
 
     r = rol(ayar.kok)
-    if r not in ("uye", "ana") or not yalniz_harita(ayar, kirli_yollar(ayar.kok)):
+    if r not in ("uye", "ana"):
         return False
+    kirli = kirli_yollar(ayar.kok)
+    if not yalniz_harita(ayar, kirli):  # 2026-12-11: eskiden sessiz; makine eski haritayla bekliyordu
+        engel_iz.yaz(ayar, "bosta_esitle", engel_iz.kirli_neden([y for y in kirli if not yalniz_harita(ayar, [y])]))
+        return False
+    engel_iz.sil(ayar, "bosta_esitle")
     try:
         if r == "ana":
             s, hata = _ana_bosta_al(ayar)
@@ -315,9 +320,14 @@ def bosta_esitle(ayar: Ayar) -> bool:
 def _ana_bosta_al(ayar: Ayar) -> tuple[str, str]:
     """`ana` `main`'de boşta: uzak ana dal ileride ise `ana_it` birleştirip iter. Döner: (not, hata); geride değilse
     ("", "")."""
+    from . import engel_iz
+
     kok, ana = ayar.kok, ana_dal(ayar)
-    if _git(kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1] != ana:
+    bas = _git(kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1]
+    if bas != ana:  # 2026-12-11: boşta başka dalda kalmış ana makine eskiden sessizce eşitlenmiyordu
+        engel_iz.yaz(ayar, "ana_it", f"bu makine boşta {bas or '?'} dalında, {ana} değil: ana dal alınıp itilmiyor")
         return "", ""
+    engel_iz.sil(ayar, "ana_it")
     kod, _, e = _git(kok, "fetch", "--quiet", ekip.uzak_adi(ayar.kok), ana)
     if kod != 0:
         return "", f"fetch olmadı: {e}"
@@ -463,6 +473,18 @@ class EkipDali:
     son: str  # son commit iletisi
     cakisma: list[str]  # sürücülerle birleşmede çakışan dosyalar (boş = temiz)
     pr: str = ""  # yalnız PR listesi okuyan sağlayıcı (gitea): PR adresi, "yok" ya da okunamama nedeni
+
+
+def _bekleyen_dallar(ayar: Ayar) -> list[str]:
+    """Ana dala girmemiş ekip dalları (fetch ve çakışma sınaması yok; koruma sebebi için ucuz bakış)."""
+    ana = ana_dal(ayar)
+    _, cikti, _ = _git(ayar.kok, "for-each-ref", "--format=%(refname:short)", f"refs/remotes/{ekip.uzak_adi(ayar.kok)}/yh/*/*")
+    sonuc = []
+    for ref in cikti.splitlines():
+        sayi = _git(ayar.kok, "rev-list", "--count", f"{ana}..{ref}", zaman=30)[1]
+        if sayi.isdigit() and int(sayi) > 0:
+            sonuc.append(ref.split("/", 1)[1])
+    return sonuc
 
 
 def dallar(ayar: Ayar, getir: bool = True) -> list[EkipDali]:
@@ -787,16 +809,27 @@ def oto_al(
     `en_cok` > 0: en çok bu kadar dal sınanır. `dur()` doğruysa (ör. bu makinede koşu başladı, motor kodu değişti)
     sınamadan ve birleşimden önce durulur.
     Döner: olay satırları."""
-    from . import olay, yuva
+    from . import engel_iz, olay, yuva
 
     if not oto_al_acik(ayar):
         return []
     ana = ana_dal(ayar)
-    if _git(ayar.kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1] != ana:
-        return []
+    # 2026-12-11: buradaki iki koruma sessizdi; `projeler/` kirliliği laptop dallarını saatlerce bekletti, sebep görünmedi
+    bas = _git(ayar.kok, "rev-parse", "--abbrev-ref", "HEAD", zaman=20)[1]
     kirli = kirli_yollar(ayar.kok)
-    if kirli and not yalniz_harita(ayar, kirli):
+    engel = ""
+    if bas != ana:
+        engel = f"bu makine {bas or '?'} dalında, {ana} değil (dallar yalnız {ana}'de alınır)"
+    elif kirli and not yalniz_harita(ayar, kirli):
+        engel = engel_iz.kirli_neden([y for y in kirli if not yalniz_harita(ayar, [y])])
+    if engel:
+        bekleyen = _bekleyen_dallar(ayar)
+        if bekleyen:
+            engel_iz.yaz(ayar, "ekip_al", f"{len(bekleyen)} dal bekliyor ({', '.join(bekleyen[:2])}); {engel}")
+        else:
+            engel_iz.sil(ayar, "ekip_al")
         return []
+    engel_iz.sil(ayar, "ekip_al")
     try:
         liste = dallar(ayar)
     except YhHata as e:
