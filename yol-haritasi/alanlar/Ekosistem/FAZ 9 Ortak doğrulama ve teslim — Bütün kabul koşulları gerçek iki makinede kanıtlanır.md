@@ -17,6 +17,13 @@ Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ek
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - soru:: İki bilgisayarın birlikte çalıştığını gösteren 7 denemeden 4'ü kayıtlarla kanıtlandı. Üçü eksik: inceleme isteğiyle birleştirme, bir bilgisayardan ötekinde işi başlatma, ağ kesilince davranış. Bunlar laptop açıkken denenmeli. Nasıl yapalım?
+    - secenek:: Laptop açıkken üçünü birlikte deneyelim
+    - secenek:: İlkine gerek yok, bugünkü birleştirme yeter; öteki ikisi denensin
+    - secenek:: Bilgisayar içi testler yeter, madde kapansın
+    - oneri:: Laptop açıkken üçünü birlikte deneyelim
+    - soru_makine:: ana
+    - karar:: K-0879
 - [ ] **2** Ekosistem [id:: eko-dog-2] [dependsOn:: eko-dog-1] ^eko-dog-2
   - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
   - efor:: sonnet-medium

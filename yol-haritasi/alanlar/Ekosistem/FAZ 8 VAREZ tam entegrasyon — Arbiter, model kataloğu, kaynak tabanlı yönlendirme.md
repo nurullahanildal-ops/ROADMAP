@@ -19,7 +19,7 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - oncelik:: P1
     - karar:: K-0875
     - kanit:: dosya: .yolharitasi.toml ([[motor]] VAREZ, kök ../Varez Şirket; yh proje liste %47 214/447); test 1409/1409 (2 atlandı); VAREZ deposuna yazılmadı, fikir yazımı kişi onaylı yeni maddede
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [ ] **2** Kaynak adaptörü [id:: eko-vrz-2] [dependsOn:: eko-vrz-1] ^eko-vrz-2
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
@@ -96,7 +96,7 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - dosyalar:: tests/test_eko_senaryo.py
     - efor:: sonnet-medium
     - oncelik:: P3
-- [ ] **8** VAREZ haritasına Jarvis ve model kataloğu fikirlerini yaz [id:: eko-vrz-8] ^eko-vrz-8
+- [x] **8** VAREZ haritasına Jarvis ve model kataloğu fikirlerini yaz [id:: eko-vrz-8] ^eko-vrz-8
   - kabul:: Kişi onayıyla yh fikir --motor varez iki kez koşar (Jarvis proje listesi; model kataloğu birleşimi); K-0875 vekil cevabıdır, kişi onayı değildir.
   - efor:: sonnet-medium
   - kisi:: onay
@@ -105,3 +105,5 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
   - sade:: Onayın olursa iki yeni fikir Varez'in kendi iş listesine yazılacak.
   - bulundu:: eko-vrz-1a
   - karar:: K-0877
+  - onay:: kişi 2026-12-11 panelden: onay
+  - kanit:: dosya: C:/Projeler/Varez Şirket/docs/yol-haritasi/fikirler/F-0002 Jarvis proje listesini yh'den okusun.md; dosya: C:/Projeler/Varez Şirket/docs/yol-haritasi/fikirler/F-0003 Model kataloğu yerel model envanteri ve dosya düzeniyle birleşsin.md; kişi onayı 2026-12-11 panelden; yh fikir --motor varez iki kez koştu

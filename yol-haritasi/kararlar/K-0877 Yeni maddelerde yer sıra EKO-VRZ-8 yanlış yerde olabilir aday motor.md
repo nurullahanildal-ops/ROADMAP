@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-11
 dugum: eko-vrz-8
+uygulandi: 2026-12-11
 ---
 # K-0877 Yeni maddelerde yer / sıra: EKO-VRZ-8 yanlış yerde olabilir: aday motor VAREZ (adı metinde; kendi alanı puanı 0.42). Ne yapılsın?
 
