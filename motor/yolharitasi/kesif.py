@@ -18,7 +18,7 @@ from .ayar import AYAR_ADI, Ayar
 from .envanter import _junction_mi
 from .git import _git as git_
 from .git import onek
-from .katman import ATLA, GIZLI_DESEN, _oku_json, _yaz_json, karma, onbellek_dizini, profil, sablon_oner
+from .katman import ATLA, GIZLI_DESEN, _dosyalar, _oku_json, _yaz_json, karma, onbellek_dizini, profil, sablon_oner
 from .kur_git import kesif_satirlari
 
 KOD_UZANTI = (".py", ".ts", ".tsx", ".js", ".mjs")
@@ -66,24 +66,6 @@ def _alt_klasorler(d: Path) -> list[Path]:
         )
     except OSError:
         return []
-
-
-def _dosyalar(kok: Path, sinir: int = 20000) -> list[Path]:
-    """`katman._dosyalar` gibi, ama junction ve sembolik bağ klasörlerine girmez (kök dışına çıkılmaz)."""
-    sonuc: list[Path] = []
-    yigin = [kok]
-    while yigin and len(sonuc) < sinir:
-        try:
-            for p in yigin.pop().iterdir():
-                if p.name in ATLA or p.name.startswith(".") and p.is_dir():
-                    continue
-                if not p.is_dir():
-                    sonuc.append(p)
-                elif not _junction_mi(p):
-                    yigin.append(p)
-        except OSError:
-            continue
-    return sonuc
 
 
 def plan_dosyalari(kok: Path) -> list[Path]:

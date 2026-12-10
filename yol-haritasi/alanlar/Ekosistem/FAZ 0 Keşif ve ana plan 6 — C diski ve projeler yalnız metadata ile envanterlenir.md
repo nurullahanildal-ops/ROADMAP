@@ -32,7 +32,8 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
   - oncelik:: P3
   - kanit:: dosya: motor/yolharitasi/kesif.py, motor/yolharitasi/toplama_kopya.py (_junction_mi ile bağ klasörleri atlanır); tests/test_toplama_kopya.py::test_junction_izlenmez mklink /J; test 519/519 (1 atlandı); ruff temiz; mypy 185 dosya temiz
-- [ ] **56** Önlem: proje profili taraması da junction'ı izlemesin [id:: eko-ksf-56] ^eko-ksf-56
+  - bulunan:: 1/1
+- [x] **56** Önlem: proje profili taraması da junction'ı izlemesin [id:: eko-ksf-56] ^eko-ksf-56
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/katman.py,motor/yolharitasi/kesif.py
   - sade:: Proje türünü tanıyan tarama da Windows bağlantı klasörlerinden kök dışına çıkmasın.
@@ -40,3 +41,5 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - bulundu:: eko-ksf-55
   - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
   - karar:: K-0873
+  - oncelik:: P3
+  - kanit:: py -3.12 -m unittest (paket listesi + katman_junction, toplama_kopya, kesif_plan, envanter): Ran 3269, OK (skipped=13); satır bölme sonrası test_katman_junction+kesif_plan+toplama_kopya 18/18 OK; ruff temiz; mypy 185 dosya temiz; dosya: tests/test_katman_junction.py

@@ -16,6 +16,7 @@ from typing import Any
 from . import olay
 from .ayar import Ayar
 from .bicim import not_yaz
+from .envanter import _junction_mi
 from .metin import kapsama, sade
 
 MANIFESTLER = ("pyproject.toml", "package.json", "requirements.txt", "Cargo.toml", "go.mod", "Makefile", "setup.cfg")
@@ -116,6 +117,7 @@ def blok_yaz(yol: Path, ad: str, satirlar: list[str], baslik: list[str]) -> None
 
 
 def _dosyalar(kok: Path, sinir: int = 20000) -> list[Path]:
+    """Junction ve sembolik bağ klasörlerine girmez (kök dışına çıkılmaz)."""
     sonuc: list[Path] = []
     yigin = [kok]
     while yigin and len(sonuc) < sinir:
@@ -124,19 +126,25 @@ def _dosyalar(kok: Path, sinir: int = 20000) -> list[Path]:
             for p in d.iterdir():
                 if p.name in ATLA or p.name.startswith(".") and p.is_dir():
                     continue
-                if p.is_dir():
-                    yigin.append(p)
-                else:
+                if not p.is_dir():
                     sonuc.append(p)
+                elif not _junction_mi(p):
+                    yigin.append(p)
         except OSError:
             continue
     return sonuc
 
 
+def _bag_altinda(kok: Path, p: Path) -> bool:
+    """`glob` junction'ı izler: kök ile dosya arasındaki klasörlerden biri bağ mı."""
+    return any(_junction_mi(kok / u) for u in p.relative_to(kok).parents if u.parts)
+
+
 def profil(ayar: Ayar, zorla: bool = False) -> dict[str, Any]:
     """Manifest karması değişmedikçe yeniden hesaplanmaz."""
     kok = ayar.kok
-    manifestler = sorted(p for ad in MANIFESTLER for p in [kok / ad, *kok.glob(f"*/{ad}"), *kok.glob(f"*/*/{ad}")] if p.is_file())
+    adaylar = (p for ad in MANIFESTLER for p in [kok / ad, *kok.glob(f"*/{ad}"), *kok.glob(f"*/*/{ad}")])
+    manifestler = sorted(p for p in adaylar if p.is_file() and not _bag_altinda(kok, p))
     imza = karma("".join(str(p.relative_to(kok)) + karma(p.read_bytes()) for p in manifestler))
     yol = onbellek_dizini(ayar) / "profil.json"
     eski = _oku_json(yol)
