@@ -50,13 +50,16 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: ölçüm: 14 kaynak için tasima.cikar kuru manifest (kaynak değişmedi); risksiz dalga 2 küçük depo, 4 depoda junction, 3 projede Claude ayar dosyası referansı; dosya: yol-haritasi/rapor/mutlak-yol-etkisi.md
-  - [ ] **3b** Dalga 1 küçük depolar [id:: eko-dsk-3b] [dependsOn:: eko-dsk-3a, eko-dsk-6b] ^eko-dsk-3b
+  - [x] **3b** Dalga 1 küçük depolar [id:: eko-dsk-3b] [dependsOn:: eko-dsk-3a, eko-dsk-6b] ^eko-dsk-3b
     - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - sade:: kişi onayıyla 2–3 küçük depo; manifest → kopya → hash → test → git log eşit; eski yerinde
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - karar:: K-0783
+    - onay:: kişi 2026-12-10: Onaylıyorum (sohbet, AskUserQuestion)
+    - kanit:: ölçüm: 2 depo kopyalandı (29 + 1349 dosya), ağaç sha256 kaynak/yedek/hedef eşit, git log eşit, kirli 0, araç yeni yerden çalıştı; kişi: 2026-12-10 onay; dosya: yol-haritasi/rapor/dalga-1-kucuk-depolar.md
   - [ ] **3c** Dalga 2 Varez Şirket → 01-VAREZ-MOTORU [id:: eko-dsk-3c] [dependsOn:: eko-dsk-3b] ^eko-dsk-3c
     - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
@@ -89,6 +92,14 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
+    - soru:: Diskte kullanılmayan yaklaşık 27 GB var: hiçbir ayarın kullanmadığı iki yerel model, eski geçici derlemeler ve uygulama paketleri, kurulmuş programların kurulum dosyaları, eski bir yol haritası kopyası, boş klasörler, indirilenlerdeki aynı dosyanın kopyaları. Silinsin mi? Silinen geri gelmez.
+    - secenek:: Hepsini sil
+    - secenek:: Yalnız modelleri ve geçici derlemeleri sil
+    - secenek:: Hiçbirini silme
+    - oneri:: Hepsini sil
+    - soru_makine:: ana
+    - karar:: K-0787
+    - onay:: kişi 2026-12-10: Hepsini sil, S1-S12 (sohbet, AskUserQuestion)
 - [ ] **5** Harita geçişi [id:: eko-dsk-5] [dependsOn:: eko-dsk-1, eko-ckr-7] ^eko-dsk-5
   - kaynak:: [[F-0083 Eski düzenli projelerin haritası ROADMAP'e taşınır]]
   - efor:: sonnet-medium
@@ -99,7 +110,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - oncelik:: P3
     - kanit:: test 778/778 (bağlı testler + tests/test_proje_gecis.py 5/5 + tests/test_proje.py) · ruff ve mypy temiz · dosya: motor/yolharitasi/proje.py, tests/test_proje_gecis.py · plan kuru, gerçek taşıma yok; komuta bağlama EKO-DSK-11
     - bulunan:: 1/1
-  - [ ] **5b** Onaylı geçiş [id:: eko-dsk-5b] [dependsOn:: eko-dsk-5a] ^eko-dsk-5b
+  - [!] **5b** Onaylı geçiş [id:: eko-dsk-5b] [dependsOn:: eko-dsk-5a, eko-dsk-16] ^eko-dsk-5b
     - kisi:: onay
     - kaynak:: [[F-0083 Eski düzenli projelerin haritası ROADMAP'e taşınır]]
     - dosyalar:: motor/yolharitasi/proje.py, tests/test_proje_gecis.py
@@ -112,8 +123,9 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - secenek:: Bekle: önce onay işini ben yapayım
     - secenek:: Hayır: Onaylı geçiş yapılmasın
     - oneri:: Evet, yap: Onaylı geçiş
-    - karar:: K-0761
+    - karar:: K-0785
     - onay:: kişi 2026-12-10: Evet, yap: Onaylı geçiş (panelden, 2026-12-10) (K-0761)
+    - sorun:: S-0191
 - [x] **6** Gerçek envanter [id:: eko-dsk-6] ^eko-dsk-6
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
@@ -132,7 +144,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: ölçüm: 23 proje + 6 işaretsiz klasör sınıflandı, hedef yer ve dalga atandı; silme adayı 12 kalem ≈27 GB (kanıtlı, kişi onaylayacak), birleştirme notu 5; katalog.py değişmedi; dosya: yol-haritasi/rapor/c-diski-duzen-plani.md
-    - bulunan:: 0/3
+    - bulunan:: 0/4
 - [x] **7** Silme güvencesi [id:: eko-dsk-7] ^eko-dsk-7
   - kaynak:: [[F-0087 Disk toplama ve silme güvencesi bütün projeler tek düzende]]
   - efor:: sonnet-medium
@@ -141,3 +153,6 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
   - sorun:: S-0180
   - karar:: K-0700
   - kanit:: dosya: .claude/skills/eko-dsk/SKILL.md
+- [ ] **16** Çözüm: Doublepc geçişi dizüstünde kayıt bekliyor [id:: eko-dsk-16] ^eko-dsk-16
+  - oncelik:: P0
+  - sorun:: S-0191

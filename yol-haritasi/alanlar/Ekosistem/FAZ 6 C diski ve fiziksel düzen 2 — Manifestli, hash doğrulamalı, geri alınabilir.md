@@ -68,6 +68,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - sade:: Aynı projenin iki klasörü birleşir; git'li olan kalır, öteki karantinaya gider
   - bulundu:: eko-dsk-6b
   - karar:: K-0777
+  - onay:: kişi 2026-12-10 panelden: onay
 - [ ] **14** Birleştir: iki yerel LLM sunucusu tek servis klasöründe (B2) [id:: eko-dsk-14] [dependsOn:: eko-dsk-3e] ^eko-dsk-14
   - efor:: sonnet-medium
   - oncelik:: P2
