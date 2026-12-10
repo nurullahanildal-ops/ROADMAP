@@ -100,6 +100,47 @@ class SirketHaritasi(unittest.TestCase):
         self.assertEqual([a.metin() for a in b.altlar("sr-is-1")], ["demo:DM-IS-1"])
         self.assertEqual(len(b.hatalar), 2)
 
+    def _kutu(self, kimlik: str, kutu: str) -> None:
+        metin = self.proje_notu.read_text(encoding="utf-8")
+        satir = next(x for x in metin.splitlines() if x.endswith(f"^{kimlik}"))
+        metin = metin.replace(satir, satir.replace("- [ ]", f"- [{kutu}]"))
+        self.proje_notu.write_text(metin, encoding="utf-8", newline="\n")
+
+    def _ilerleme(self, ust: str = "SR-IS-1") -> sirket.Ilerleme:
+        return sirket.ilerleme(Harita.yukle(self.ayar), ust)
+
+    def test_ilerleme_alt_haritadan_canli_hesaplanir_kopya_yok(self) -> None:
+        sirket.bagla(self.ayar, "SR-IS-1", "demo:DM-IS-1")
+        sirket.bagla(self.ayar, "SR-IS-1", "demo:DM-IS-2")
+        once = self.not_yolu.read_bytes()
+        self.assertEqual(self._ilerleme(), sirket.Ilerleme(0, 2))
+        self._kutu("dm-is-1", "x")
+        self.assertEqual(self._ilerleme(), sirket.Ilerleme(1, 2))
+        self.assertEqual(self._ilerleme().yuzde, 50)
+        self._kutu("dm-is-2", "-")
+        self.assertEqual(self._ilerleme(), sirket.Ilerleme(1, 1))
+        self.assertEqual(self.not_yolu.read_bytes(), once)
+
+    def test_ilerleme_yapraklari_bir_kez_sayar(self) -> None:
+        metin = self.proje_notu.read_text(encoding="utf-8")
+        metin = metin.replace(
+            "^dm-is-1\n",
+            "^dm-is-1\n  - [x] **1a** A [id:: dm-is-1a] ^dm-is-1a\n  - [ ] **1b** B [id:: dm-is-1b] ^dm-is-1b\n",
+        )
+        self.proje_notu.write_text(metin, encoding="utf-8", newline="\n")
+        sirket.bagla(self.ayar, "SR-IS-1", "demo:DM-IS-1")
+        sirket.bagla(self.ayar, "SR-IS-1", "demo:DM-IS-1a")
+        self.assertEqual(self._ilerleme(), sirket.Ilerleme(1, 2))
+
+    def test_ilerleme_bagsiz_ve_bozuk_bag(self) -> None:
+        self.assertEqual(self._ilerleme("SR-IS-2"), sirket.Ilerleme())
+        self.assertEqual(self._ilerleme("SR-IS-2").yuzde, 0)
+        metin = self.not_yolu.read_text(encoding="utf-8")
+        metin = metin.replace("^sr-is-1\n", "^sr-is-1\n  - alt:: demo:DM-IS-1, yok:XX-1\n")
+        self.not_yolu.write_text(metin, encoding="utf-8", newline="\n")
+        i = self._ilerleme()
+        self.assertEqual((i.biten, i.toplam, len(i.hatalar)), (0, 1, 1))
+
     def test_salt_okuma_yazmaz(self) -> None:
         with self.assertRaises(YhHata):
             sirket.bagla(dataclasses.replace(self.ayar, salt_okuma=True), "SR-IS-1", "demo:DM-IS-1")
