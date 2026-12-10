@@ -162,7 +162,7 @@ def _kosul_sorusu(ayar: Ayar, h: Harita, ad: str, kosullar: list[str]) -> str:
     if kaynak is None:
         return ""
     baslik = f"{SORU_ONEK}: {ad} — {'; '.join(kosullar)}"[:200]
-    alanlar = {"sade": "Ara hedef şartlı geçti; kişi şartları kabul eder ya da önce eksik giderilir."}
+    alanlar = {"kilometre": kaynak.alan.on_str("kilometre"), "sade": "Ara hedef şartlı geçti; kişi şartları kabul eder ya da önce eksik giderilir."}
     yeni = islem.ekle(ayar, kaynak.alan.kod, baslik, bulundu=kaynak.id, alanlar=alanlar)
     soru = (
         f"Kilometre {ad} koşullu geçti ({len(kosullar)} kritik olmayan eksik: {'; '.join(kosullar)[:160]}). "

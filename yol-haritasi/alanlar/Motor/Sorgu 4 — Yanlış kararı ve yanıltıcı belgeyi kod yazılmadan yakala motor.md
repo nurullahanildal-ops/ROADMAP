@@ -72,3 +72,4 @@ kod: MOT-SRG
   - kaynak:: K-0763
   - kabul:: Karar notu dosya adı, soruda geçen kimlikleri (K-NNNN, madde kodu) korur ya da yerine kısa anlamlı ad koyar; "(' kararı ile kararı" gibi boş ad, yetim tırnak / parantez kalmaz; mevcut adlar yh adlandir ile güvenle düzelir, bağlar kırılmaz; örnek K-0763, K-0767, K-0771
   - sade:: Karar notunun adı hangi kararlardan söz ettiğini kaybetmesin
+  - oncelik:: P3

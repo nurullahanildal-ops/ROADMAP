@@ -91,3 +91,4 @@ Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ek
   - dosyalar:: motor/yolharitasi/sorgu_uygula.py
   - kabul:: "Sorgu düzeltmesi:" başlığı 80 karakterde kesilirken açık ters tırnak, köşeli ya da normal parantez bırakmaz; kelime sınırında keser; test K-0769 örneğiyle
   - alinti:: yol-haritasi/alanlar/Ekosistem/FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır.md:74#618745c9
+  - oncelik:: P3

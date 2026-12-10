@@ -214,6 +214,24 @@ def faz_kapisi(h: Harita, m: Madde) -> str | None:
     return None
 
 
+def kapali_faz_hedefi(h: Harita, km: str) -> str | None:
+    """`km` bitmiş bir fazsa ve ona yeni iş eklemek sonraki sıralı fazı yeniden kilitleyecekse (EKO-KSF-44): işin yazılacağı,
+    şu an çalışılan faz (daha büyük `sira`lı, açık işi olan ilk kilometre). Öteki durumda None."""
+    bilgi = h.kilometre_bilgi()
+    sira = bilgi.get(km, (None, ""))[0]
+    if sira is None:
+        return None
+    yapraklar = [(h.kilometre(x), x.kutu) for x in h.maddeler.values() if x.yaprak and x.kutu != "-" and not havuzda(h, x)]
+    kendi = [kutu for ad, kutu in yapraklar if ad == km]
+    if not kendi or any(kutu != "x" for kutu in kendi):
+        return None
+    acik = {ad for ad, kutu in yapraklar if kutu != "x"}
+    sonraki = sorted((s, ad, kapi) for ad, (s, kapi) in bilgi.items() if s is not None and s > sira and ad in acik)
+    if not any(kapi == "sirali" for _, _, kapi in sonraki):
+        return None
+    return sonraki[0][1]
+
+
 def dal_listesi(k: Madde) -> list[str]:
     return [d.strip().upper() for d in (k.deger("dal") or "").split(",") if d.strip()]
 

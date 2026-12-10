@@ -25,3 +25,4 @@ kod: MOT-KOS
   - dosyalar:: motor/yolharitasi/suzgec.py,motor/yolharitasi/vekil.py
   - kabul:: Makine / sahiplik / hangi bilgisayar sorusu (makine_alan, makine::, sahiplik) süzgeçte kritik sayılır; vekil cevaplamaz, kişiye kalır; regresyon testi K-0751 sorusuyla
   - sade:: Hangi bilgisayarın hangi işi yapacağı sorusunu vekil değil kişi cevaplar
+  - oncelik:: P3

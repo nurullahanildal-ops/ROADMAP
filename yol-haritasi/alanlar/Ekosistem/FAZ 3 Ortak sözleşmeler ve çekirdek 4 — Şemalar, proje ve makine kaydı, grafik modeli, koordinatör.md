@@ -32,3 +32,4 @@ kilometre: "[[FAZ 3 Ortak sözleşmeler ve çekirdek]]"
   - kaynak:: K-0763
   - efor:: sonnet-medium
   - alinti:: motor/yolharitasi/sorgu_tara.py:48#711f17d9
+  - oncelik:: P3

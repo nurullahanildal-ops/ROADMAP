@@ -15,11 +15,23 @@ from typing import Any
 from . import adlandir, kalip, olay, sahiplik
 from . import kanit as kanit_mod
 from .ayar import Ayar
-from .bicim import BITMIS, Madde, Not, alan_sil, alan_yaz, bagimli_ekle, kutu_degistir, madde_satiri, not_ayristir, not_yaz
+from .bicim import (
+    BITMIS,
+    Madde,
+    Not,
+    alan_sil,
+    alan_yaz,
+    bagimli_ekle,
+    kutu_degistir,
+    link_adi,
+    madde_satiri,
+    not_ayristir,
+    not_yaz,
+)
 from .devir import efor_tablo
 from .harita import Harita, Sorun
 from .hata import YhHata
-from .sira import bekleme_nedeni, korunan_kapisi, onayli, plan_kapisi, son_kapisi
+from .sira import bekleme_nedeni, kapali_faz_hedefi, korunan_kapisi, onayli, plan_kapisi, son_kapisi
 
 SORUN_TURLERI = ("engel", "hata", "karar", "dis", "borc", "guvenlik", "skill")
 SKILL_ONCELIK = "P2"  # skill sağlığı (MOT-KOS-64a): yalnız kayıt + kişiye soru maddesi, madde bağlanmaz
@@ -623,6 +635,12 @@ def ekle(
             ek["efor"] = efor_tablo(ayar, f"{baslik} {n.baslik} {h.kategori_adi(n)}").kademe
         if bulundu:
             ek["bulundu"] = h.madde(bulundu).id
+        tasinan = None
+        if not ek.get("kilometre") and ek.get("onay") != "havuz" and n.on_str("durum") != "havuz":
+            km = h.kilometre(ust_m) if ust_m is not None else link_adi(n.on_str("kilometre"))
+            tasinan = kapali_faz_hedefi(h, km)  # bitmiş faz yeniden kilitlenmesin (EKO-KSF-44)
+            if tasinan:
+                ek["kilometre"] = f"[[{tasinan}]]"
         for ad, deger in ek.items():
             if deger:
                 yeni.append(f"{alt}- {ad}:: {deger}")
@@ -635,6 +653,8 @@ def ekle(
         n.satirlar[konum:konum] = yeni
         not_yaz(n.yol, n.satirlar)
         _olay(ayar, "ekle", id=kimlik, ust=ust_m.id if ust_m else None, bulundu=bulundu)
+        if tasinan:
+            _olay(ayar, "faz_tasindi", id=kimlik, kilometre=tasinan)
         if ust_m is not None and ust_m.kutu in BITMIS:
             _kutu(ayar, ust_m.id, " ")
             _olay(ayar, "yeniden_acildi", id=ust_m.id, neden=f"yeni alt madde {kimlik}")

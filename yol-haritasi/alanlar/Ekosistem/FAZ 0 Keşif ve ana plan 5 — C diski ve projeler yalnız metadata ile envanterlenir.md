@@ -13,3 +13,16 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kanit:: makine_alan sınırı (003d27fa), uç dal sınaması (aa5e2a88), motor değişiminde yeniden başlama (ce530c62) önceden koddaydı; bu depoda ayar koruması eklendi: dosya: tests/test_makine_alan_ksf43.py, test 4/4 geçti (bekçi testiyle), satır silinince test kırıldı; test_ekip_kos 37/37; ruff ve mypy temiz
+- [x] **44** Önlem: Bitmiş faza madde eklemek faz kapısını yeniden kilitler [id:: eko-ksf-44] ^eko-ksf-44
+  - oncelik:: P1
+  - ders:: Bitmiş faza madde eklemek faz kapısını yeniden kilitler
+  - kaynak:: ders Bitmiş faza madde eklemek faz kapısını yeniden kilitler
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kanit:: dosya: tests/test_faz_yeniden_kilit.py, test 166/166 geçti (yeni 3 test + faz, islem, kmkapi, kapı testleri); ruff ve mypy temiz; bitmiş faza eklenen iş çalışılan faza yazılıyor (motor/yolharitasi/sira.py kapali_faz_hedefi, islem.py ekle)
+- [ ] **45** Önlem: Depo daha uzun yola taşınınca uzun ref okunamaz (git log eşit değil) [id:: eko-ksf-45] ^eko-ksf-45
+  - oncelik:: P1
+  - ders:: Depo daha uzun yola taşınınca uzun ref okunamaz (git log eşi
+  - kaynak:: ders Depo daha uzun yola taşınınca uzun ref okunamaz (git log eşi
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
