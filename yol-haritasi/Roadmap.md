@@ -9,7 +9,7 @@ Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 ▶ **Şimdi:** [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|EKO-BYN-7a Alt projelerde genel beyin içe aktarma onayı]] · Ekosistem › FAZ 4 Ortak beyin ve beceriler (2. parça) › 7 › 7a
 **Açık sorunlar (2):** [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor|S-0203]] · [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202|S-0211]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (959 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (955 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD

@@ -9,7 +9,7 @@ from pathlib import Path
 import kur_kullanici
 
 KOK = Path(__file__).resolve().parent.parent
-KOMUTLAR = ("yh-kos.md", "yh-gece.md")
+KOMUTLAR = ("yh-kos.md",)
 KOSUL = re.compile(r"\b(DUR|hata)\b")
 
 

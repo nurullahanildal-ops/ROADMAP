@@ -12,22 +12,20 @@ KAYNAK = Path(__file__).resolve().parent.parent.parent / "commands"
 # Komutun ne zaman kullanılacağı (ön bilgide yok); anahtar komut adı, `/` olmadan.
 ZAMAN: dict[str, str] = {
     "yh": "Oturuma her başlayışta ve ne yapacağını bilmediğinde.",
-    "yh-kos": "Gündüz, sen başındayken işler sırayla yürüsün istediğinde.",
-    "yh-gece": "Uyurken ya da uzaktayken; limitte bekler, sen yazsan da durmaz.",
+    "yh-kos": "Plan hazırsa; işler sırayla yürür, sen durdurana kadar sürer (gece de aynı komut).",
     "yh-ikinci": "Koşu sürerken bir maddeyi ayrıca yaptırmak istediğinde; koşu durmaz.",
     "yh-fikir": "Aklına yeni bir fikir geldiğinde.",
     "yh-sorgula": "Kod yazılmadan önce kararları ve belgeleri sınamak istediğinde.",
     "yh-soru": "Bir şey ters gidiyorsa (yavaşlık, tekrar eden hata, şaşan plan) ve nedenini bilmiyorsan.",
-    "yh-yapilanlar": "Son koşuda neler olduğunu sade dille öğrenmek istediğinde.",
-    "yh-tumyapilanlar": "Projenin başından beri yapılanları görmek istediğinde.",
+    "yh-yapilanlar": "Son koşuda (tum: başından beri) neler olduğunu sade dille öğrenmek istediğinde.",
 }
 
 # Akış tarifleri: (anahtar, ad, [(komut, açıklama), …]).
 TARIFLER: list[tuple[str, str, list[tuple[str, str]]]] = [
     ("yeni", "Yeni proje", [
-        ("/yh-kur", "projeye yol haritasını kurar"),
-        ("/yh sorular", "kurulum sorularını cevaplarsın"),
-        ("/yh-kos", "işleri sırayla yürütür"),
+        ("/yh-kur", "projeyi kaydeder, plan hattını açar (plan bitmeden kod yok)"),
+        ("/yh sorular", "plan sorularını cevaplarsın: amaç, kapsam, kilometre taşları"),
+        ("/yh-kos", "plan aşamalarını ve sonra işleri sırayla yürütür"),
     ]),
     ("yarim", "Yarım proje", [
         ("/yh-kur", "yarım projeyi tarar, haritayı çıkarır"),
@@ -59,13 +57,11 @@ TARIFLER: list[tuple[str, str, list[tuple[str, str]]]] = [
 KISA: dict[str, str] = {
     "yh": "Kaldığın yerden sür (boş = devam)",
     "yh-fikir": "Yeni fikir: soru turu, araştırma, haritaya yerleştirme",
-    "yh-kos": "Gündüz koşusu: alt ajan zinciri, sen yazınca durur",
-    "yh-gece": "Gece koşusu: limitte bekler, sabaha rapor bırakır",
+    "yh-kos": "Koşu: işler sırayla yürür, sen durdurana kadar sürer (dur, durum)",
     "yh-ikinci": "İkinci ajan: koşu sürerken seçtiğin madde, çakışma denetimiyle",
     "yh-sorgula": "Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala",
     "yh-soru": "Ters giden konuyu teşhis et: kanıt, kök neden, soru turu, fikre devir",
-    "yh-yapilanlar": "Son koşuda yapılanlar, sade dille",
-    "yh-tumyapilanlar": "Başından beri yapılanların tamamı",
+    "yh-yapilanlar": "Son koşuda yapılanlar, sade dille (tum = başından beri)",
 }
 TUREV: list[tuple[str, str]] = [
     ("/yh <ID>", "O maddeyi başlat"),

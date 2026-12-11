@@ -276,13 +276,11 @@ Slash komutları (`commands/*.md` ön bilgisinden üretilir; README ile aynı ta
 | Komut | Ne yapar |
 |---|---|
 | `/yh-fikir` | Yeni fikir: soru turu, araştırma, haritaya yerleştirme |
-| `/yh-gece` | Gece koşusu: limitte bekler, sabaha rapor bırakır |
 | `/yh-ikinci` | İkinci ajan: koşu sürerken seçtiğin madde, çakışma denetimiyle |
-| `/yh-kos` | Gündüz koşusu: alt ajan zinciri, sen yazınca durur |
+| `/yh-kos` | Koşu: işler sırayla yürür, sen durdurana kadar sürer (dur, durum) |
 | `/yh-sorgula` | Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala |
 | `/yh-soru` | Ters giden konuyu teşhis et: kanıt, kök neden, soru turu, fikre devir |
-| `/yh-tumyapilanlar` | Başından beri yapılanların tamamı |
-| `/yh-yapilanlar` | Son koşuda yapılanlar, sade dille |
+| `/yh-yapilanlar` | Son koşuda yapılanlar, sade dille (tum = başından beri) |
 | `/yh` | Kaldığın yerden sür (boş = devam) |
 | `/yh <ID>` | O maddeyi başlat |
 | `/yh sorular` | Bekleyen soruları tek turda sor |
@@ -1452,7 +1450,7 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   (`/yh-kos`, `/yh-kos gece`) ayarı kendisi okur; `yh kos durum` yuva başına satır verir. Ayrıntı `skills/yh/reference/kos.md`.
 - **Deney (MOT-KOS-1a):** Agent `model` alt ajanda uygulanıyor (haiku, sonnet doğrulandı); `effort` içeriden görünmüyor, en iyi
   çaba sayılır; iç içe ajan kanca + auto mod yüzünden güvenilmez: zincir tek düzey. Ayrıntı ve alt ajan sözleşmesi
-  `skills/yh/reference/kos.md`; komut `commands/yh-kos.md` (gündüz sürücü) ve `commands/yh-gece.md` (gece sürücü); ikinci ajan `commands/yh-ikinci.md`. §9'daki "model seçimini otomatikleştirmek" notu bununla karşılanır.
+  `skills/yh/reference/kos.md`; komut `commands/yh-kos.md` (tek sürücü; gündüz / gece ayrımı yok, MOT-KOS-128c); ikinci ajan `commands/yh-ikinci.md`. §9'daki "model seçimini otomatikleştirmek" notu bununla karşılanır.
 - **Ölçüm (MOT-KOS-1h, 2026-11-27):** ana sohbet baytı / madde, elle kart ↔ zincir. Zincir ana sohbeti madde başına ortanca
   ≈ 11,8 kat az bayt alır (toplam); küçük maddede fark kaybolur.
   - Yöntem: Claude Code oturum dökümleri (`~/.claude/projects/<proje>/*.jsonl` + `<oturum>/subagents/agent-*.jsonl`). Sayılan: kullanıcı
