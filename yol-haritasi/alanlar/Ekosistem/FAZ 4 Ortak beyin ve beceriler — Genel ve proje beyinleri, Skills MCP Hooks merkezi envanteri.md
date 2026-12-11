@@ -68,14 +68,15 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: dosya: motor/yolharitasi/kalip.py, tests/test_ders_kapsam.py · test 36/36 (test_altsurec_kodlama + test_ders_kapsam + test_kalip + test_kalip_tara) · ruff temiz · mypy 189 dosya temiz
-- [ ] **4** Hooks merkezi [id:: eko-byn-4] [dependsOn:: eko-byn-2] ^eko-byn-4
+- [x] **4** Hooks merkezi [id:: eko-byn-4] [dependsOn:: eko-byn-2] ^eko-byn-4
   - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
   - efor:: sonnet-medium
-  - [ ] **4a** Olay-hook eşlemesi [id:: eko-byn-4a] ^eko-byn-4a
+  - [x] **4a** Olay-hook eşlemesi [id:: eko-byn-4a] ^eko-byn-4a
     - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
     - dosyalar:: motor/yolharitasi/eko/yetenek.py, tests/test_eko_yetenek.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 35/35 (tests.test_altsurec_kodlama tests.test_eko_yetenek tests.test_eko_yetenek_yayin) · ruff temiz · mypy 189 dosya temiz · dosya: motor/yolharitasi/eko/yetenek.py, tests/test_eko_yetenek.py
 - [x] **5** Yetenek kaydı [id:: eko-byn-5] ^eko-byn-5
   - kaynak:: [[F-0089 Yetenek kataloğu ve yayın]]
   - efor:: sonnet-medium

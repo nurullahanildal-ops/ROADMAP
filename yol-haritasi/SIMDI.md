@@ -1,16 +1,15 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (1282 / 1311 yaprak) · güncellendi 2026-12-11T08:30:17+03:00
+yol-haritasi · %97 (1283 / 1311 yaprak) · güncellendi 2026-12-11T08:34:20+03:00
 
-▶ **[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-4a|EKO-BYN-4a]]** Olay-hook eşlemesi · sırada
-  Ekosistem › FAZ 4 Ortak beyin ve beceriler › 4 › 4a
+▶ **[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-10|EKO-BYN-10]]** Çözüm: Skill önerisi: «eko-byn» iş türü tekrarlıyor · sırada
+  Ekosistem › FAZ 4 Ortak beyin ve beceriler › 10
 
 ## Sırada
 
-1. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-4a|EKO-BYN-4a]] Olay-hook eşlemesi
-2. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-10|EKO-BYN-10]] Çözüm: Skill önerisi: «eko-byn» iş türü tekrarlıyor
-3. [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-9|EKO-BYN-9]] Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun
+1. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-10|EKO-BYN-10]] Çözüm: Skill önerisi: «eko-byn» iş türü tekrarlıyor
+2. [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-9|EKO-BYN-9]] Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun
 
 ## Kişi kararı bekliyor
 
@@ -29,4 +28,4 @@ yol-haritasi · %97 (1282 / 1311 yaprak) · güncellendi 2026-12-11T08:30:17+03:
 - [[S-0235 Eski Intercom deposunun salt okunur koruması taşın]] (guvenlik)
 - [[S-0237 Skill önerisi «eko-byn» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 1311
+Biten / iptal yaprak: 1312

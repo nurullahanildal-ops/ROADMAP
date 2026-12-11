@@ -157,6 +157,60 @@ dogrulama = { durum = "gecti", kanit = "test 5/5", sha = "abc1234", tarih = 2026
 """ % ("a" * 64)
 
 
+class KancaEslemesi(unittest.TestCase):
+    def setUp(self) -> None:
+        gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(gecici.cleanup)
+        kok = Path(gecici.name)
+        self.proje, self.ev, self.dizin = kok / "proje", kok / "ev", kok / "harita" / "eko"
+
+    def _ayar(self, kok: Path, olaylar: dict[str, list[tuple[str, str]]]) -> Path:
+        yol = kok / ".claude" / "settings.json"
+        kancalar = {
+            olay: [{"matcher": m, "hooks": [{"type": "command", "command": k}]} for m, k in kayitlar]
+            for olay, kayitlar in olaylar.items()
+        }
+        _yaz(yol, json.dumps({"hooks": kancalar}))
+        return yol
+
+    def _rapor(self) -> str:
+        yetenek.kaydet(self.proje, self.dizin, self.ev)
+        return (self.dizin / yetenek.KANCALAR).read_bytes().decode("utf-8")
+
+    def test_olaya_gore_eslesme_ve_komut_yazilmaz(self) -> None:
+        self._ayar(self.proje, {"PreToolUse": [("Bash", "py C:/gizli/bekci.py")], "Stop": [("", "py son.py")]})
+
+        rapor = self._rapor()
+
+        self.assertIn("## PreToolUse\n\n- bekci (proje) · eşleştirici: `Bash`\n", rapor)
+        self.assertIn("## Stop\n\n- son (proje)\n", rapor)
+        self.assertNotIn("gizli", rapor)
+        self.assertNotIn("eşleştirici yok", rapor)
+        self.assertNotIn("\r", rapor)
+
+    def test_eslestiricisiz_arac_kancasi_isaretlenir(self) -> None:
+        self._ayar(self.proje, {"PreToolUse": [("", "py a.py")], "PostToolUse": [("*", "py b.py")]})
+
+        rapor = self._rapor()
+
+        self.assertIn("- a (proje) · eşleştirici yok: her araç çağrısında çalışır", rapor)
+        self.assertIn("- b (proje) · eşleştirici yok: her araç çağrısında çalışır", rapor)
+
+    def test_ayni_kanca_iki_kez_raporlanir_ayar_degismez(self) -> None:
+        yol = self._ayar(self.proje, {"Stop": [("", "py bekci.py"), ("", "py bekci.py")]})
+        once = yol.read_bytes()
+
+        rapor = self._rapor()
+
+        self.assertIn("- bekci (proje) ×2", rapor)
+        self.assertIn("## Yinelenen\n\n- bekci (proje, Stop) + bekci (proje, Stop) → ", rapor)
+        self.assertIn("önce fark gösterilir, onay alınır", rapor)
+        self.assertEqual(yol.read_bytes(), once)
+
+    def test_kanca_yoksa_bos_rapor(self) -> None:
+        self.assertIn("Kanca yok.", self._rapor())
+
+
 class YetenekSemasi(unittest.TestCase):
     def setUp(self) -> None:
         self.kayit = tomllib.loads(_KAYIT)

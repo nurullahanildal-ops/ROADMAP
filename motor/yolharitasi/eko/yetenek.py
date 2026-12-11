@@ -8,6 +8,9 @@ EKO-BYN-2b: yinelemeler `<harita>/eko/yineleme.md` raporuna yazılır. Ölçüt:
 (skill / ajan açıklaması birebir aynı). Kancada yalnız içerik (olay + eşleştirici + komut) sayılır: kanca adı komuttan
 türetilir, ayrı işler aynı adı alabilir. Hiçbir araç silinmez ya da değiştirilmez; rapor yalnız öneri verir.
 
+EKO-BYN-4a: olay-kanca eşlemesi `<harita>/eko/kancalar.md` dosyasına yazılır: hangi olayda hangi kanca, eşleştiricisiz
+araç kancaları ve yinelenenler. Komut yazılmaz, ayar dosyası değiştirilmez. Eklenti kancaları envanterde yok.
+
 EKO-BYN-5a: yayımlanan yeteneğin kayıt şeması (`yetenek_dogrula`): kimlik, sürüm, izin ve doğrulama kanıtı tek kayıtta.
 Yayın koşulları (hazır sayılma) şemada değil, yayın kapısındadır (`yayimla`).
 
@@ -48,6 +51,9 @@ from .kapi import yerel_git
 DOSYA = "yetenekler.toml"
 RAPOR = "yineleme.md"
 AJANLAR = "ajanlar.toml"
+KANCALAR = "kancalar.md"
+# eşleştiricisi araç adını süzen olaylar: boş eşleştirici her araç çağrısında çalışır
+ARAC_OLAYLARI = ("PreToolUse", "PostToolUse", "PostToolUseFailure", "PermissionRequest")
 OLCUTLER = ("ad", "içerik", "işlev")
 YAYIN_DIZINI = "yayin"
 YAYIMLANAN = "yayimlanan"
@@ -245,6 +251,15 @@ def _islev(yol: Path) -> str:
     return " ".join(" ".join(parcalar).split()).strip("'\"").casefold()
 
 
+def _kanca_kayitlari(veri: Any) -> Iterator[tuple[str, str, str]]:
+    """Ayar belgesindeki (olay, eşleştirici, komut) üçlüleri; komutu boş kayıt sayılmaz."""
+    for olay, kumeler in veri["hooks"].items():
+        for kume in kumeler:
+            for h in kume.get("hooks", []):
+                if str(h.get("command", "")).strip():
+                    yield olay, kume.get("matcher", ""), str(h["command"])
+
+
 def _ayar_ozetleri(kalem: arac_envanter.Kalem) -> list[tuple[str, str]]:
     """MCP / kanca için (olay, hash): `Kalem.ayrinti` komutu kısalttığı için ayar dosyası yeniden okunur."""
     try:
@@ -253,11 +268,9 @@ def _ayar_ozetleri(kalem: arac_envanter.Kalem) -> list[tuple[str, str]]:
             ayar = veri["mcpServers"][kalem.ad]
             return [("", _hash(json.dumps(ayar, sort_keys=True).encode("utf-8")))] if ayar else [("", "")]
         return [
-            (olay, _hash(json.dumps([olay, kume.get("matcher", ""), h["command"]]).encode("utf-8")))
-            for olay, kumeler in veri["hooks"].items()
-            for kume in kumeler
-            for h in kume.get("hooks", [])
-            if str(h.get("command", "")).strip() and arac_envanter.kanca_adi(str(h["command"])) == kalem.ad
+            (olay, _hash(json.dumps([olay, eslestirici, komut]).encode("utf-8")))
+            for olay, eslestirici, komut in _kanca_kayitlari(veri)
+            if arac_envanter.kanca_adi(komut) == kalem.ad
         ]
     except (OSError, ValueError, LookupError, TypeError, AttributeError):
         return [("", "")]
@@ -331,6 +344,46 @@ def rapor(yinelenen: Iterable[Yineleme]) -> str:
     return "\n".join(satirlar + (bulgular or ["Yineleme yok."])) + "\n"
 
 
+def kanca_raporu(kalemler: Iterable[arac_envanter.Kalem], yinelenen: Iterable[Yineleme]) -> str:
+    """EKO-BYN-4a: olay-kanca eşlemesinin Markdown metni. Salt okur; komut ve dosya yolu yazılmaz."""
+    olaylar: dict[str, dict[str, int]] = {}
+    gorulen: set[Path] = set()
+    for k in kalemler:
+        if k.tur != "kanca" or k.kaynak.resolve() in gorulen:
+            continue
+        gorulen.add(k.kaynak.resolve())
+        try:
+            kayitlar = list(_kanca_kayitlari(json.loads(k.kaynak.read_text(encoding="utf-8"))))
+        except (OSError, ValueError, LookupError, TypeError, AttributeError):
+            continue
+        for olay, eslestirici, komut in kayitlar:
+            ad = arac_envanter.kanca_adi(komut).strip()
+            if sema.kayit_dogrula("mcp", {"ad": ad}):
+                continue
+            satir = f"- {ad} ({k.kapsam})"
+            suzgec = " ".join(str(eslestirici).split())
+            if olay in ARAC_OLAYLARI and suzgec in ("", "*", ".*"):
+                satir += " · eşleştirici yok: her araç çağrısında çalışır"
+            elif suzgec:
+                satir += f" · eşleştirici: `{suzgec}`"
+            sayilar = olaylar.setdefault(olay, {})
+            sayilar[satir] = sayilar.get(satir, 0) + 1
+    satirlar = [
+        "# Olay-kanca eşlemesi",
+        "",
+        "`yolharitasi.eko.yetenek` üretir. Yalnız ayar dosyalarındaki kancalar; eklenti kancaları yok.",
+        "Ayar dosyası değiştirilmez: değişiklik için önce fark gösterilir, onay alınır.",
+    ]
+    if not olaylar:
+        return "\n".join([*satirlar, "", "Kanca yok."]) + "\n"
+    for olay, sayilar in sorted(olaylar.items()):
+        satirlar += ["", f"## {olay}", ""]
+        satirlar += [f"{s} ×{n}" if n > 1 else s for s, n in sorted(sayilar.items())]
+    yinelenenler = [f"- {' + '.join(y.kopyalar)} → {y.oneri}" for y in yinelenen if y.tur == "hook"]
+    satirlar += ["", "## Yinelenen", "", *(yinelenenler or ["Yineleme yok."])]
+    return "\n".join(satirlar) + "\n"
+
+
 def dok(kalemler: Iterable[arac_envanter.Kalem]) -> Dokum:
     """Envanter kalemlerinden şemaya uyan kayıtlar; sıra tür ve ada göre sabittir."""
     kapsamlar: dict[tuple[str, str, str], set[str]] = {}
@@ -366,12 +419,13 @@ def metin(dokum: Dokum) -> str:
 
 
 def kaydet(kok: Path, dizin: Path, ev: Path | None = None) -> Dokum:
-    """`kok` projesinin ve kullanıcının envanterini `dizin` altına yazar: kayıt ve yineleme raporu (LF)."""
+    """`kok` projesinin ve kullanıcının envanterini `dizin` altına yazar: kayıt, yineleme raporu ve olay-kanca eşlemesi (LF)."""
     kalemler = arac_envanter.envanter(kok, ev)
     dokum = replace(dok(kalemler), yinelenen=yineleme(kalemler))
     dizin.mkdir(parents=True, exist_ok=True)
     (dizin / DOSYA).write_bytes(metin(dokum).encode("utf-8"))
     (dizin / RAPOR).write_bytes(rapor(dokum.yinelenen).encode("utf-8"))
+    (dizin / KANCALAR).write_bytes(kanca_raporu(kalemler, dokum.yinelenen).encode("utf-8"))
     return dokum
 
 
