@@ -35,7 +35,7 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - onay:: kişi 2026-12-10 önceden: onay (panelden, 2026-12-10) (K-0843)
     - kanit:: dosya: yol-haritasi/rapor/eko-byn-1c-proje-beyinleri.md; test 10/10 tests.test_bekci tests.test_eko_beyin (1 atlandı); ölçüm: 14 proje, 8 fark + 6 yeni dosya önerisi, öneriler eksik_bolumler ile sınandı, başka depoya yazılmadı
     - bulunan:: 0/1
-- [ ] **2** Skills / MCP / Hooks kataloğu [id:: eko-byn-2] ^eko-byn-2
+- [x] **2** Skills / MCP / Hooks kataloğu [id:: eko-byn-2] ^eko-byn-2
   - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
   - efor:: sonnet-medium
   - [x] **2a** Envanter [id:: eko-byn-2a] ^eko-byn-2a
@@ -52,11 +52,13 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: dosya: motor/yolharitasi/eko/yetenek.py, tests/test_eko_yetenek.py · test 9/9 (test_eko_yetenek + test_altsurec_kodlama) · ruff temiz · mypy 183 dosya temiz
-  - [ ] **2c** Ajan → beceri eşlemesi [id:: eko-byn-2c] [dependsOn:: eko-byn-2b, eko-byn-5b] ^eko-byn-2c
+  - [x] **2c** Ajan → beceri eşlemesi [id:: eko-byn-2c] [dependsOn:: eko-byn-2b, eko-byn-5b] ^eko-byn-2c
     - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
-    - dosyalar:: motor/yolharitasi/eko/yetenek.py, yol-haritasi/eko/ajanlar.toml, tests/test_eko_yetenek.py
+    - dosyalar:: motor/yolharitasi/eko/yetenek.py, yol-haritasi/eko/ajanlar.toml, tests/test_eko_yetenek.py, motor/yolharitasi/kos.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - karar:: K-0901
+    - kanit:: py -3.12 -m unittest tests.test_altsurec_kodlama tests.test_eko_yetenek tests.test_eko_yetenek_yayin ve paket/grafik testleri: 478 test koştu, tek düşen grafik.json güncelliği; grafik yeniden üretildi, grafik testleri 79/79 OK; ruff ve mypy (189 dosya) temiz. dosya: motor/yolharitasi/eko/yetenek.py, dosya: motor/yolharitasi/kos.py (K-0901), dosya: yol-haritasi/eko/ajanlar.toml, dosya: tests/test_eko_yetenek.py
 - [x] **3** Hafıza ve ders kapsamı [id:: eko-byn-3] [dependsOn:: eko-byn-1] ^eko-byn-3
   - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
   - efor:: sonnet-medium

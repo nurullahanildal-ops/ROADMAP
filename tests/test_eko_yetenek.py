@@ -201,5 +201,43 @@ class YetenekSemasi(unittest.TestCase):
         self.assertEqual(yetenek.yetenek_dogrula("x"), ["kayıt tablo olmalı"])
 
 
+class AjanEslemesi(unittest.TestCase):
+    def setUp(self) -> None:
+        gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(gecici.cleanup)
+        kok = Path(gecici.name)
+        self.proje, self.ev, self.dizin = kok / "proje", kok / "ev", kok / "harita" / "eko"
+        _yaz(
+            self.dizin / yetenek.AJANLAR,
+            'bicim = 1\n\n[[ajan]]\nad = "Yazılım"\naciklama = "kod test"\nskiller = ["hata-bul", "ara", "yok"]\n'
+            '\n[[ajan]]\nad = "Dosya"\naciklama = "dosya klasör"\nskiller = ["duzen"]\n',
+        )
+        for ad in ("hata-bul", "duzen", "ilgisiz"):
+            _yaz(self.ev / ".claude" / "skills" / ad / "SKILL.md", f"---\nname: {ad}\n---\n")
+        _yaz(self.proje / ".mcp.json", json.dumps({"mcpServers": {"ara": {}, "baska": {}}}))
+
+    def _satirlar(self, sorgu: str) -> list[str]:
+        return yetenek.ajan_satirlari(self.proje, self.dizin, sorgu, self.ev)
+
+    def test_yalniz_eslesen_ajanin_kurulu_adlari(self) -> None:
+        self.assertEqual(self._satirlar("Kod testi ekle"), ["ajan: Yazılım · beceri: hata-bul · mcp: ara"])
+        self.assertEqual(self._satirlar("Klasör düzeni"), ["ajan: Dosya · beceri: duzen"])
+
+    def test_eslesme_kurulu_ad_ya_da_dosya_yoksa_satir_yok(self) -> None:
+        self.assertEqual(self._satirlar("Bahçe sulama"), [])
+        self.assertEqual(yetenek.ajan_satirlari(self.proje, self.dizin, "Klasör düzeni", self.proje), [])
+        (self.dizin / yetenek.AJANLAR).write_text("bozuk = [", encoding="utf-8")
+        self.assertEqual(self._satirlar("Kod testi ekle"), [])
+
+    def test_depo_eslemesi_semaya_uygun_ve_alti_ajanli(self) -> None:
+        yol = Path(__file__).resolve().parents[1] / "yol-haritasi" / "eko" / yetenek.AJANLAR
+        belge = tomllib.loads(yol.read_text(encoding="utf-8"))
+        self.assertEqual(sema.dogrula(belge), [])
+        self.assertEqual(
+            [a["ad"] for a in belge["ajan"]],
+            ["Modelleme", "Yazılım", "Altyapı", "Araştırma", "Dosya", "Yönetim"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

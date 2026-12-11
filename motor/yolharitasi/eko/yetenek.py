@@ -18,6 +18,9 @@ Komut: `python -m yolharitasi.eko.yetenek yayimla <id> --surum X [--karar K-…]
 EKO-BYN-6b: çağıracak taraf yeteneği yalnız `sec` ile alır; hazır olmayan ya da sürümü uymayan dönmez.
 
 EKO-BYN-5b: `ara` hazır yetenekleri metinle arar; yalnız kimlik ve özet döner.
+
+EKO-BYN-2c: `<harita>/eko/ajanlar.toml` ajanları skill / MCP adlarıyla eşler. `ajan_satirlari` koşu paketine yalnız işe
+eşleşen ajanın kurulu adlarını koyar; dosya yoksa ya da eşleşme yoksa satır çıkmaz.
 """
 
 from __future__ import annotations
@@ -38,11 +41,13 @@ from .. import arac_envanter
 from ..ayar import yukle as ayar_yukle
 from ..bilgi import Karar, kararlar
 from ..hata import YhHata
+from ..metin import kokler
 from . import sema
 from .kapi import yerel_git
 
 DOSYA = "yetenekler.toml"
 RAPOR = "yineleme.md"
+AJANLAR = "ajanlar.toml"
 OLCUTLER = ("ad", "içerik", "işlev")
 YAYIN_DIZINI = "yayin"
 YAYIMLANAN = "yayimlanan"
@@ -498,6 +503,39 @@ def surum_uyar(surum: str, aralik: str) -> bool:
         if not uydu:
             return False
     return deger[1] or on_surum_istendi
+
+
+def ajan_sec(dizin: Path, sorgu: str) -> dict[str, Any] | None:
+    """`sorgu` ile en çok ortak kökü olan ajan (eşitlikte dosyadaki ilk); ortak kök yoksa ya da dosya yoksa None."""
+    try:
+        belge = tomllib.loads((dizin / AJANLAR).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    aranan = kokler(sorgu)
+    en: tuple[int, dict[str, Any] | None] = (0, None)
+    kayitlar = belge.get("ajan")
+    for kayit in kayitlar if isinstance(kayitlar, list) else []:
+        if sema.kayit_dogrula("ajan", kayit):
+            continue
+        puan = len(aranan & kokler(" ".join(kayit.get(a, "") for a in ("ad", "rol", "aciklama"))))
+        if puan > en[0]:
+            en = (puan, kayit)
+    return en[1]
+
+
+def ajan_satirlari(kok: Path, dizin: Path, sorgu: str, ev: Path | None = None) -> list[str]:
+    """EKO-BYN-2c: paketin ajan satırı. Eşlemedeki adlardan yalnız bu makinede kurulu skill / MCP olanlar yazılır."""
+    ajan = ajan_sec(dizin, sorgu)
+    if ajan is None:
+        return []
+    kurulu = {(k.tur, k.ad.strip()) for k in arac_envanter.envanter(kok, ev)}
+    adlar = list(dict.fromkeys(ajan.get("skiller", [])))
+    bolumler = [
+        f"{etiket}: {', '.join(var)}"
+        for tur, etiket in (("skill", "beceri"), ("mcp", "mcp"))
+        if (var := [a for a in adlar if (tur, a) in kurulu])
+    ]
+    return [" · ".join([f"ajan: {ajan['ad']}", *bolumler])] if bolumler else []
 
 
 def _hazirlar(dizin: Path, desen: str) -> Iterator[dict[str, Any]]:

@@ -704,6 +704,9 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
 
     if skill_satiri := olcum_mod.skill_paket_satiri(ayar, m.baslik):  # MOT-BAS-155
         st.append(skill_satiri)
+    from .eko.yetenek import ajan_satirlari  # EKO-BYN-2c: yalnız eşleşen ajanın kurulu skill / MCP adları
+
+    st += ajan_satirlari(ayar.kok, ayar.harita / "eko", " ".join([m.baslik, *(Path(d).stem for d in dosyalar(m))]))
 
     if m.deger("hat") == "yarim" or KURULUM_ANAHTAR in m.alanlar.get("ice", []):  # MOT-BAS-46: kos yarım hattı böyle sürer
         st.append(

@@ -2,6 +2,36 @@
  "bicim": 1,
  "dugumler": [
   {
+   "id": "ajan:Altyapı",
+   "tur": "ajan",
+   "ad": "Altyapı"
+  },
+  {
+   "id": "ajan:Araştırma",
+   "tur": "ajan",
+   "ad": "Araştırma"
+  },
+  {
+   "id": "ajan:Dosya",
+   "tur": "ajan",
+   "ad": "Dosya"
+  },
+  {
+   "id": "ajan:Modelleme",
+   "tur": "ajan",
+   "ad": "Modelleme"
+  },
+  {
+   "id": "ajan:Yazılım",
+   "tur": "ajan",
+   "ad": "Yazılım"
+  },
+  {
+   "id": "ajan:Yönetim",
+   "tur": "ajan",
+   "ad": "Yönetim"
+  },
+  {
    "id": "ekosistem:ekosistem",
    "tur": "ekosistem",
    "ad": "ekosistem"
@@ -70,9 +100,159 @@
    "id": "proje:yol-haritasi",
    "tur": "proje",
    "ad": "Yol Haritası"
+  },
+  {
+   "id": "skill:blender",
+   "tur": "skill",
+   "ad": "blender"
+  },
+  {
+   "id": "skill:content-research-writer",
+   "tur": "skill",
+   "ad": "content-research-writer"
+  },
+  {
+   "id": "skill:eko-dsk",
+   "tur": "skill",
+   "ad": "eko-dsk"
+  },
+  {
+   "id": "skill:eko-git",
+   "tur": "skill",
+   "ad": "eko-git"
+  },
+  {
+   "id": "skill:eko-idx",
+   "tur": "skill",
+   "ad": "eko-idx"
+  },
+  {
+   "id": "skill:eko-ksf",
+   "tur": "skill",
+   "ad": "eko-ksf"
+  },
+  {
+   "id": "skill:file-organizer",
+   "tur": "skill",
+   "ad": "file-organizer"
+  },
+  {
+   "id": "skill:find-skills",
+   "tur": "skill",
+   "ad": "find-skills"
+  },
+  {
+   "id": "skill:mot-bas",
+   "tur": "skill",
+   "ad": "mot-bas"
+  },
+  {
+   "id": "skill:mot-prj",
+   "tur": "skill",
+   "ad": "mot-prj"
+  },
+  {
+   "id": "skill:systematic-debugging",
+   "tur": "skill",
+   "ad": "systematic-debugging"
+  },
+  {
+   "id": "skill:test-driven-development",
+   "tur": "skill",
+   "ad": "test-driven-development"
+  },
+  {
+   "id": "skill:using-git-worktrees",
+   "tur": "skill",
+   "ad": "using-git-worktrees"
+  },
+  {
+   "id": "skill:verification-before-completion",
+   "tur": "skill",
+   "ad": "verification-before-completion"
+  },
+  {
+   "id": "skill:writing-plans",
+   "tur": "skill",
+   "ad": "writing-plans"
   }
  ],
  "kenarlar": [
+  {
+   "kaynak": "ajan:Altyapı",
+   "iliski": "çağırır",
+   "hedef": "skill:eko-git"
+  },
+  {
+   "kaynak": "ajan:Altyapı",
+   "iliski": "çağırır",
+   "hedef": "skill:eko-ksf"
+  },
+  {
+   "kaynak": "ajan:Altyapı",
+   "iliski": "çağırır",
+   "hedef": "skill:using-git-worktrees"
+  },
+  {
+   "kaynak": "ajan:Araştırma",
+   "iliski": "çağırır",
+   "hedef": "skill:content-research-writer"
+  },
+  {
+   "kaynak": "ajan:Araştırma",
+   "iliski": "çağırır",
+   "hedef": "skill:find-skills"
+  },
+  {
+   "kaynak": "ajan:Dosya",
+   "iliski": "çağırır",
+   "hedef": "skill:eko-dsk"
+  },
+  {
+   "kaynak": "ajan:Dosya",
+   "iliski": "çağırır",
+   "hedef": "skill:eko-idx"
+  },
+  {
+   "kaynak": "ajan:Dosya",
+   "iliski": "çağırır",
+   "hedef": "skill:file-organizer"
+  },
+  {
+   "kaynak": "ajan:Modelleme",
+   "iliski": "çağırır",
+   "hedef": "skill:blender"
+  },
+  {
+   "kaynak": "ajan:Yazılım",
+   "iliski": "çağırır",
+   "hedef": "skill:systematic-debugging"
+  },
+  {
+   "kaynak": "ajan:Yazılım",
+   "iliski": "çağırır",
+   "hedef": "skill:test-driven-development"
+  },
+  {
+   "kaynak": "ajan:Yazılım",
+   "iliski": "çağırır",
+   "hedef": "skill:verification-before-completion"
+  },
+  {
+   "kaynak": "ajan:Yönetim",
+   "iliski": "çağırır",
+   "hedef": "skill:mot-bas"
+  },
+  {
+   "kaynak": "ajan:Yönetim",
+   "iliski": "çağırır",
+   "hedef": "skill:mot-prj"
+  },
+  {
+   "kaynak": "ajan:Yönetim",
+   "iliski": "çağırır",
+   "hedef": "skill:writing-plans"
+  },
   {
    "kaynak": "ekosistem:ekosistem",
    "iliski": "sahiptir",
