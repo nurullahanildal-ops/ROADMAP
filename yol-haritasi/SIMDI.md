@@ -1,9 +1,9 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (1275 / 1307 yaprak) · güncellendi 2026-12-11T06:36:52+03:00
+yol-haritasi · %97 (1275 / 1307 yaprak) · güncellendi 2026-12-11T06:47:54+03:00
 
-▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|EKO-DSK-3d]]** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP · sırada
+▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|EKO-DSK-3d]]** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP · yapılıyor
   Ekosistem › FAZ 6 C diski ve fiziksel düzen › 3 › 3d
 
 ## Sırada
