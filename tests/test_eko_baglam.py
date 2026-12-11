@@ -61,6 +61,16 @@ class BaglamTest(unittest.TestCase):
         moduller = {x.split(" · ")[0] for x in self._baglam("", 2).satirlar}
         self.assertLessEqual({"src/odeme", "src/ortak", "src/rapor"}, moduller)
 
+    def test_paket_satirlari_aralik_verir_ve_eko_yoksa_susar(self) -> None:
+        self._yaz("paket/a.py", "def bir():\n    pass\n\n\ndef hedef_is():\n    x = 1\n    return x\n")
+        satirlar = baglam.paket_satirlari(self.kok, self.kok, ["paket/a.py", "yok.py"], "hedef")
+        self.assertEqual(satirlar[0], "indeks: paket/a.py · bir 1-2, hedef_is 5-7")
+        self.assertTrue(satirlar[1].startswith("okuma: "))
+        self.assertIn("paket/a.py", baglam.paket_satirlari(self.kok, self.kok, [], "hedef")[0])
+        self.assertEqual(baglam.paket_satirlari(self.kok, self.kok, ["yok.py"], "hedef"), [])
+        self._yaz(".yolharitasi.toml", "")
+        self.assertEqual(baglam.paket_satirlari(self.kok, self.kok, ["paket/a.py"], "hedef"), [])
+
     def test_katman_3_dosya_ve_sembol_icerik_yok(self) -> None:
         s = self._baglam("fatura", 3)
         self.assertEqual(s.dosyalar, ("src/odeme/fatura.py",))

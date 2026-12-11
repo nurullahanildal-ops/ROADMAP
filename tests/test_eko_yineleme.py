@@ -21,6 +21,7 @@ METIN = (
     "[ctx:atla]\nPAKET X-1\nmodel: sonnet · efor: low (madde efor)\n"
     f"kök: {ESKI} · tüm komutlar bu dizinde (cd); yh = py -3 -m yolharitasi --kok C:/Eski/proje\n"
     f"ders: {ESKI}\\notlar\\a.md · komşu: C:/Eski/proje-2\n"
+    "görev: kayit okuma\n"
 )
 
 
@@ -37,7 +38,11 @@ class YinelemeTest(unittest.TestCase):
         self.dizin = Path(gecici.name).resolve()
         self.kok = self.dizin / "depo"
         self.kok.mkdir()
-        (self.kok / ".yolharitasi.toml").write_text('[proje]\nad = "x"\nkod = "X"\n[eko]\n', encoding="utf-8")
+        indeks = (self.dizin / "indeks").as_posix()  # gerçek ortak indeks köküne dosya düşmesin
+        (self.kok / ".yolharitasi.toml").write_text(
+            f"[proje]\nad = \"x\"\nkod = \"X\"\n[eko]\nindeks_koku = '{indeks}'\n", encoding="utf-8"
+        )
+        (self.kok / "m.py").write_text("def kayit_oku() -> None:\n    pass\n", encoding="utf-8")
         (self.kok / "a.txt").write_text("eski", encoding="utf-8")
         _git(self.kok, "init", "-q")
         _git(self.kok, "add", "-A")
@@ -102,6 +107,21 @@ class YinelemeTest(unittest.TestCase):
         kayit = yukle(self.kok).durum_dizini / "eko" / "yineleme.jsonl"
         self.assertEqual(json.loads(kayit.read_text(encoding="utf-8"))["gorev"], "X-1")
 
+    def test_istem_eski_kopyanin_indeks_satirlarini_icerir(self) -> None:
+        for dosyalar in ("m.py", "sonradan.py"):  # henüz yazılmamış dosyada görev başlığıyla aranır
+            with self.subTest(dosyalar):
+                self.cagrilar.clear()
+                self._kayit(f"{METIN}dosyalar: {dosyalar}\n")
+                (s,) = self._yinele()
+                self.assertIn("\nindeks: m.py · kayit_oku 1-2\n", self.cagrilar[0][1])
+                self.assertEqual(s["indeks_satiri"], 1)
+
+    def test_indeks_satiri_cikmayan_gorevde_oturum_baslamaz(self) -> None:
+        self._kayit(METIN.replace("kayit okuma", "bambaska"))
+        with self.assertRaisesRegex(YhHata, "indeks satırı"):
+            self._yinele()
+        self.assertEqual(self.cagrilar, [])
+
     def test_kuru_kosu_oturum_ve_kopya_acmaz(self) -> None:
         (s,) = self._yinele(kuru=True)
         self.assertEqual((s["gorev"], s["commit"]), ("X-1", self.commit))
@@ -121,6 +141,12 @@ class YinelemeTest(unittest.TestCase):
                 with self.assertRaisesRegex(YhHata, beklenen):
                     self._yinele()
                 self.assertEqual(self.cagrilar, [])
+
+    def test_sonraki_sonuc_tablosu_baslangic_commitini_ezmez(self) -> None:
+        with self.tablo.open("a", encoding="utf-8") as f:
+            f.write("\n| görev | oturum |\n|---|---|\n| X-1 | `bc2bd3c1` |\n")
+        (s,) = self._yinele(kuru=True)
+        self.assertEqual(s["commit"], self.commit)
 
     def test_bilinmeyen_gorev(self) -> None:
         with self.assertRaisesRegex(YhHata, "X-9"):
@@ -151,6 +177,12 @@ class YinelemeTest(unittest.TestCase):
         ikinci = self._ek(p)
         self.assertEqual(len(self.cagrilar), 1, "geçerli ölçümü olan görev yeniden başlatılmaz")
         self.assertIn("oturum yeni-1", ikinci)
+        gunluk = yukle(self.kok).durum_dizini / "eko" / "yineleme.jsonl"
+        eski = json.loads(gunluk.read_text(encoding="utf-8"))
+        del eski["indeks_satiri"]  # satır verilmeden koşulmuş eski kayıt bu ölçümde sayılmaz
+        gunluk.write_text(json.dumps(eski) + "\n", encoding="utf-8")
+        self._ek(p)
+        self.assertEqual(len(self.cagrilar), 2)
 
     def test_surucu_komutu_tehis_turunda_ve_alansiz_maddede_kosmaz(self) -> None:
         p = self._surucu_maddesi("eko yinele taban.json tablo.md")

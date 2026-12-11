@@ -11,11 +11,13 @@ import os
 import posixpath
 import re
 import sqlite3
+import tomllib
 from collections import Counter
 from contextlib import closing
 from pathlib import Path
 from typing import NamedTuple
 
+from ..ayar import AYAR_ADI
 from ..hata import YhHata
 from ..katman import DIL_UZANTI, GIZLI_DESEN, MANIFESTLER
 from ..metin import kapsama, kokler
@@ -29,6 +31,9 @@ _SEMBOL_SINIRI = 12
 _DEVE = re.compile(r"(?<=[a-zçğıöşü])(?=[A-ZÇĞİÖŞÜ])")
 _BELGE_SINIRI = 10
 _BELGE_BOYUTU = 1 << 20
+_PAKET_DOSYA = 4
+_PAKET_SEMBOL = 6
+_PAKET_BAYT = 700  # iş paketi sınırlı: öteki satırları dışarı itmesin
 _PY_IZ = re.compile(r'File "[^"\n]+", line \d+')
 # Python çağrı satırı · `yol.uzantı[:satır]` · noktalı test adı (`tests.test_x.Sinif.test`)
 _IZ = re.compile(
@@ -148,6 +153,44 @@ def _icerik(kok: Path, dosyalar: tuple[str, ...]) -> list[str]:
             continue
         kalan -= len(veri)
         satirlar += [f"== {yol}", metin.rstrip("\n")]
+    return satirlar
+
+
+def paket_satirlari(ayar_kok: Path, kok: Path, dosyalar: list[str], soru: str) -> list[str]:
+    """EKO-IDX-11: iş paketine okunacak satır aralıkları, ajan indeksi ayrıca çağırmadan.
+
+    `dosyalar`: maddenin dosyaları; yoksa `soru` ile aranır. Her dosyada soruya uyan semboller önde.
+    `[eko]` bölümü olmayan projede ve indeks hatasında boş döner (paket indeks yüzünden düşmez).
+    """
+    try:
+        with (ayar_kok / AYAR_ADI).open("rb") as f:
+            if "eko" not in tomllib.load(f):
+                return []
+        db = indeks.indeksle(kok).db
+        with closing(sqlite3.connect(db)) as bag:
+            tanimlar: dict[str, list[tuple[str, int, int]]] = {}
+            for yol, ad, satir, bitis in bag.execute("SELECT yol, ad, satir, bitis FROM sembol ORDER BY yol, satir"):
+                tanimlar.setdefault(yol, []).append((ad, satir, bitis))
+    except (OSError, ValueError, sqlite3.Error, YhHata):
+        return []
+    secilen = [d for d in (x.replace("\\", "/") for x in dosyalar) if d in tanimlar]
+    if not dosyalar:
+        semboller = {y: [(ad, satir) for ad, satir, _ in t] for y, t in tanimlar.items()}
+        secilen = [y for _, y in _puanla(soru, _Indeks(sorted(tanimlar), semboller, []))]
+    aranan = _kokler(soru)
+    satirlar: list[str] = []
+    kalan = _PAKET_BAYT
+    for yol in secilen[:_PAKET_DOSYA]:
+        sirali = sorted(tanimlar[yol], key=lambda t: (-len(aranan & _kokler(t[0])), t[1]))[:_PAKET_SEMBOL]
+        adlar = ", ".join(f"{ad} {s}-{b}" if b else f"{ad} {s}" for ad, s, b in sorted(sirali, key=lambda t: t[1]))
+        fazla = len(tanimlar[yol]) - len(sirali)
+        satir_metni = f"indeks: {yol} · {adlar}" + (f" (+{fazla})" if fazla else "")
+        kalan -= len(satir_metni.encode("utf-8"))
+        if kalan < 0:
+            break
+        satirlar.append(satir_metni)
+    if satirlar:
+        satirlar.append("okuma: dosyayı baştan okuma, yukarıdaki satır aralığını oku; başka ad için `yh eko ara <ad>`")
     return satirlar
 
 

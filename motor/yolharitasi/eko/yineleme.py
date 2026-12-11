@@ -28,6 +28,7 @@ from .. import saglayici
 from ..ayar import Ayar
 from ..harita import Harita
 from ..hata import YhHata
+from . import baglam
 
 Calistir = Callable[[list[str], str, Path, dict[str, str], int], "tuple[int, str]"]
 
@@ -74,8 +75,8 @@ def gorevler_oku(ayar: Ayar, taban: Path, tablo: Path, secilen: list[str] | None
     """Taban kaydı + commit tablosu + oturum metinleri. Eksik olan her girdide `YhHata`."""
     try:
         satirlar = json.loads(taban.read_text(encoding="utf-8"))
-        commitler = dict(
-            re.findall(r"^\|\s*([\w-]+)[^|\n]*\|\s*`([0-9a-f]{7,40})`", tablo.read_text(encoding="utf-8"), re.MULTILINE)
+        commitler = dict(  # ilk satır geçer: sonraki sonuç tablolarında aynı sütunda oturum kimliği durur
+            re.findall(r"^\|\s*([\w-]+)[^|\n]*\|\s*`([0-9a-f]{7,40})`", tablo.read_text(encoding="utf-8"), re.MULTILINE)[::-1]
         )
         kayitlar = {str(s["gorev"]): (str(s["oturum"]), str(s["model"][0])) for s in satirlar}
     except (OSError, ValueError, KeyError, IndexError, TypeError) as e:
@@ -101,12 +102,23 @@ def gorevler_oku(ayar: Ayar, taban: Path, tablo: Path, secilen: list[str] | None
     return gorevler
 
 
-def istem(g: Gorev, kopya: Path, motor: Path) -> str:
-    """Eski kök (iki ayraçla, büyük / küçük harf ayrımsız) kopyanın yoluyla değişir; indeks cümlesi eklenir."""
+def indeks_satirlari(ayar: Ayar, g: Gorev, kopya: Path) -> list[str]:
+    """EKO-IDX-12: eski kopyanın indeksinden okunacak satırlar; görevin dosyaları henüz yoksa başlığıyla aranır."""
+    alan = {a: m.group(1).strip() if (m := re.search(rf"^{a}:(.+)$", g.metin, re.MULTILINE)) else ""
+            for a in ("görev", "dosyalar")}
+    dosyalar = [d.strip() for d in alan["dosyalar"].split(",") if d.strip()]
+    return baglam.paket_satirlari(ayar.kok, kopya, dosyalar, alan["görev"]) or baglam.paket_satirlari(
+        ayar.kok, kopya, [], alan["görev"]
+    )
+
+
+def istem(g: Gorev, kopya: Path, motor: Path, satirlar: list[str]) -> str:
+    """Eski kök (iki ayraçla, büyük / küçük harf ayrımsız) kopyanın yoluyla değişir; indeks satırları ve cümlesi eklenir."""
     parcalar = [re.escape(p) for p in re.split(r"[\\/]+", g.eski_kok.rstrip("\\/"))]
     desen = r"[\\/]+".join(parcalar) + r"(?![\w-])"
     metin = re.sub(desen, lambda _: kopya.as_posix(), g.metin, flags=re.IGNORECASE)
-    return metin + INDEKS_EKI.format(motor=motor.as_posix(), kopya=kopya.as_posix())
+    ek = "\n".join(["", *satirlar]) if satirlar else ""
+    return metin + ek + INDEKS_EKI.format(motor=motor.as_posix(), kopya=kopya.as_posix())
 
 
 def ortam(hesap: Path | None, kopya: Path) -> dict[str, str]:
@@ -179,8 +191,10 @@ def yinele(
         komut = saglayici.oturum_komutu(
             claude_komutu(ayar), g.model, g.efor, str(kos.get("izin_kipi", "auto")), bool(kos.get("hafif", True))
         )
+        if not (satirlar := indeks_satirlari(ayar, g, kopya)):
+            raise YhHata(f"{g.gorev}: eski kopyadan indeks satırı çıkmadı; oturum ölçüme sayılmazdı, başlatılmadı")
         donus, cikti = calistir(
-            komut, istem(g, kopya, motor), kopya, ortam(hesap_sec(ayar), kopya), int(kos.get("oturum_sn", 3600))
+            komut, istem(g, kopya, motor, satirlar), kopya, ortam(hesap_sec(ayar), kopya), int(kos.get("oturum_sn", 3600))
         )
         oturum, cagri = sonuc_ayikla(cikti)
         s = {
@@ -190,6 +204,7 @@ def yinele(
             "oturum": oturum,
             "donus": donus,
             "indeks_cagrisi": cagri,
+            "indeks_satiri": sum(x.startswith("indeks: ") for x in satirlar),
             "kopya": kopya.as_posix(),
         }
         with gunluk.open("a", encoding="utf-8", newline="\n") as f:
@@ -204,14 +219,15 @@ def metin(sonuclar: list[dict[str, Any]]) -> str:
         satir = f"{s['gorev']} · {s['commit']} · {s['model']}"
         if "oturum" in s:
             satir += f" · oturum {s['oturum'] or '?'} · dönüş {s['donus']} · indeks çağrısı {s['indeks_cagrisi']}"
-            if s["donus"] or not s["indeks_cagrisi"]:
+            satir += f" · indeks satırı {s.get('indeks_satiri', 0)}"
+            if s["donus"] or not s.get("indeks_satiri"):
                 satir += " · ÖLÇÜME SAYILMAZ"
         satirlar.append(satir)
     return "\n".join(satirlar)
 
 
 def _olcumu_olan(gunluk: Path) -> dict[tuple[str, str], dict[str, Any]]:
-    """Günlükte ölçüme sayılan (dönüş 0, indeks çağrılmış) oturumu olan (görev, commit) çiftleri."""
+    """Günlükte ölçüme sayılan (dönüş 0, isteme indeks satırı girmiş) oturumu olan (görev, commit) çiftleri."""
     try:
         satirlar = gunluk.read_text(encoding="utf-8").splitlines()
     except OSError:
@@ -220,7 +236,7 @@ def _olcumu_olan(gunluk: Path) -> dict[tuple[str, str], dict[str, Any]]:
     for satir in satirlar:
         try:
             s = json.loads(satir)
-            if not s["donus"] and s["indeks_cagrisi"]:
+            if not s["donus"] and s["indeks_satiri"]:
                 olan[(s["gorev"], s["commit"])] = s
         except (ValueError, KeyError, TypeError):
             continue

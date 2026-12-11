@@ -726,6 +726,9 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
 
     if ogrenilen := dosya_ogren.ogren(ayar, h, m):  # MOT-KOS-91: geçmiş isabetten (okunan / liste dışı yazılan)
         st.append(f"okunması muhtemel (geçmiş isabet): {', '.join(ogrenilen)}")
+    from .eko import baglam as eko_baglam
+
+    st += eko_baglam.paket_satirlari(ayar.kok, ayar.kod_kok, dosyalar(m), m.baslik)  # EKO-IDX-11
     for d in dersler(ayar, dosyalar(m)):
         st.append(f"ders: {d}")
     from . import olcum_yeri
