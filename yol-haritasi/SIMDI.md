@@ -1,9 +1,9 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (1317 / 1331 yaprak) · güncellendi 2026-12-11T21:50:18+03:00
+yol-haritasi · %98 (1317 / 1331 yaprak) · güncellendi 2026-12-11T22:40:58+03:00
 
-▶ **[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-13|EKO-BYN-13]]** Gömülü genel beyin kopyasının GENEL.md'den ayrışmasını denetle · sırada
+▶ **[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-13|EKO-BYN-13]]** Gömülü genel beyin kopyasının GENEL.md'den ayrışmasını denetle · yapılıyor
   Ekosistem › FAZ 4 Ortak beyin ve beceriler (2. parça) › 13
 
 ## Sırada
