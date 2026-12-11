@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-11
 dugum: eko-byn-7a
+uygulandi: 2026-12-11
 ---
 # K-0935 Genel kurallar proje içinden açılan oturumda yüklenmiyor. Düzeltmek için şirket klasörünün üstündeki ana kural dosyasına genel kuralların metni gömülmeli. O dosya korumalı, koşu ona yazamaz. Hazır fark raporda duruyor. Nasıl ilerleyelim?
 
