@@ -9,7 +9,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from yolharitasi import operasyon, sahiplik, sira
+from tests.test_sorgu_uygula import KasaTesti
+from yolharitasi import operasyon, sahiplik, sira, sorgu, sorgu_uygula
 from yolharitasi.ayar import yukle
 from yolharitasi.harita import Harita
 
@@ -37,6 +38,23 @@ class TeslimKapsamTesti(unittest.TestCase):
         self.assertTrue(sinirli)
         self.assertEqual([m.kod for m in sinirli if sahiplik._makine_siniri(m, self.ayar) != "ana"], [])
         self.assertEqual(self.ayar.ham["kos"]["makine_faz"], {"FAZ 6": "ana", "FAZ 0": "ana"})
+
+
+class BoslukluYolKapanisTesti(KasaTesti):
+    """Not adında boşluk olsa da `düzeltme: <yol>:<satır>` kanıtı tanınır (MOT-SRG-27)."""
+
+    def test_bosluklu_yol(self) -> None:
+        yol = "alanlar/Sorgu 5 — yanlış karar.md"
+        (self.kok / "alanlar").mkdir(exist_ok=True)
+        (self.kok / yol).write_text("tuzak\nduzeltildi\n", encoding="utf-8", newline="\n")
+        (self.kok / "test_kod.py").write_text("x\n", encoding="utf-8", newline="\n")
+        sorgu.yaz(self.ayar, {"bulgular": [{"ozet": "x", "kanit": f"{yol}:1", "madde": "be-ses-2"}]})
+        alinti = sorgu_uygula.alinti_izi(self.ayar, f"{yol}:1")
+        for yazim in (yol, yol.replace("/", "\\")):
+            kanit = f"test 3/3 · düzeltme: {yazim}:2 · dosya: test_kod.py"
+            self.assertEqual(sorgu_uygula.kapanis_engeli(self.ayar, "be-ses-2", alinti, kanit), "")
+        kanit = f"test 3/3 · düzeltme: {yol}:1 · dosya: test_kod.py"
+        self.assertTrue(sorgu_uygula.kapanis_engeli(self.ayar, "be-ses-2", alinti, kanit))
 
 
 if __name__ == "__main__":

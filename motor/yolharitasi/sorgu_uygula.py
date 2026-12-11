@@ -529,9 +529,11 @@ def baska_satir_kaniti(ayar: Ayar, kanit: str, alinti: str) -> bool:
     if dosyalar is None or not dosyalar[1] or am is None:
         return False
     satirlar = _satirlar(ayar, am[1]) or []
-    for yol, no in re.findall(r"düzeltme:\s*([^\s,;]+):(\d+)", kanit, re.IGNORECASE):
+    # not adı boşluk içerebilir: yol serbest desenle ayrıştırılmaz, alıntılanan yol aynen aranır; `\` da kabul (MOT-SRG-27)
+    desen = rf"(?i:düzeltme):\s*{re.escape(am[1])}:(\d+)"
+    for no in re.findall(desen, kanit.replace("\\", "/")):
         n = int(no)
-        if yol.replace("\\", "/") != am[1] or not 1 <= n <= len(satirlar):
+        if not 1 <= n <= len(satirlar):
             continue
         if satirlar[n - 1].strip() and _satir_izi(satirlar[n - 1]) != am[3]:
             return True

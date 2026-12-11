@@ -86,7 +86,7 @@ Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ek
   - kaynak:: K-0769
   - alinti:: yol-haritasi/alanlar/Ekosistem/FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır.md:67#8d590c76
   - oncelik:: P3
-  - bulunan:: 0/2
+  - bulunan:: 1/2
   - kanit:: test 2/2 · dosya: tests/test_teslim_kapsam_dog7.py · genel yalniz silinince ana ve laptop kendi tablosunu kullanır, kapsam değişmez; yalnız tablosuz makine bütün projeye geçer; masaüstü sınırı satıra bağlı değil · K-0641'e göre EKO-DOG-6a notu düzeltildi (alıntılanan satır değişti) · ruff temiz
 - [ ] **8** Genel kullanıcı yolu denemesi: eko kapalıyken temiz kurulum [id:: eko-dog-8] ^eko-dog-8
   - kabul:: eko tablosu olmayan geçici projede yh kur ve yh hat ilk adımlar hatasız; çıktıda kişisel yol, makine adı ya da VAREZ geçmez; sonuç rapora yazılır
