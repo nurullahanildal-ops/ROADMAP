@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from .ayar import Ayar
+from .envanter import _junction_mi
 from .hata import YhHata
 from .toplama_git import DOSYA_SINIRI, kalem_no
 
@@ -79,9 +80,10 @@ def _karma(yol: Path) -> str | None:
 
 
 def _gez(kok: Path, atla_yollar: frozenset[Path]) -> Iterator[tuple[Path, list[str], list[str]]]:
+    """`os.walk`, ama atlanan klasörlere, junction ve sembolik bağlara inmez (`os.walk` junction'ı izler)."""
     for ust, dizinler, dosyalar in os.walk(kok):
         up = Path(ust)
-        dizinler[:] = sorted(d for d in dizinler if d not in ATLA and (up / d) not in atla_yollar and not (up / d).is_symlink())
+        dizinler[:] = sorted(d for d in dizinler if d not in ATLA and (up / d) not in atla_yollar and not _junction_mi(up / d))
         yield up, dizinler, sorted(dosyalar)
 
 

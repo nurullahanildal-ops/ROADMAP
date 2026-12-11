@@ -6,7 +6,7 @@ Junction / sembolik bağ görüldüğünde o dal atlanır (path traversal koruma
 
 from __future__ import annotations
 
-import os
+import stat
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -74,14 +74,13 @@ def _son_degisim(kok: Path) -> float:
 
 
 def _junction_mi(yol: Path) -> bool:
-    """Windows junction veya sembolik bağ."""
+    """Windows junction veya sembolik bağ. `lstat`: `stat` bağı izler ve junction'ın etiketini göstermez."""
     try:
-        if yol.is_symlink():
-            return True
-        st = yol.stat()
-        return os.name == "nt" and bool(getattr(st, "st_reparse_tag", 0))
+        st = yol.lstat()
     except OSError:
         return False
+    junction = getattr(st, "st_reparse_tag", 0) == getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", -1)
+    return stat.S_ISLNK(st.st_mode) or junction
 
 
 def tara(kok: Path, derinlik: int = 2) -> TaramaSonucu:

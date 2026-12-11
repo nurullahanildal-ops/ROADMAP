@@ -8,42 +8,48 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
 
 Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü · Kısıt (K-0403): eko kodu isteğe bağlı, makine adı / adres / port / kişisel yol sabiti yok, ayardan okunur; yalnız maddeye bağlı testleri koş, tam takım yok.
 
-- [ ] **1** Taban ölçüm [id:: eko-idx-1] ^eko-idx-1
+- [x] **1** Taban ölçüm [id:: eko-idx-1] ^eko-idx-1
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
-  - [ ] **1a** Okuma ölçümü [id:: eko-idx-1a] ^eko-idx-1a
+  - [x] **1a** Okuma ölçümü [id:: eko-idx-1a] ^eko-idx-1a
     - not:: Eksik analizi 2026-12-09: olcum.py ve YAY-HER-13 ölçüm yöntemi var; aynı yöntemi kullan (TASARIM §32 Bağlar).
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: motor/yolharitasi/olcum.py, motor/yolharitasi/eko/okuma.py, tests/test_eko_okuma.py
     - efor:: sonnet-medium
     - oncelik:: P1
-  - [ ] **1b** Taban [id:: eko-idx-1b] [dependsOn:: eko-idx-1a] ^eko-idx-1b
+    - kanit:: test 2648/2648 (15 atlandı; etkilenen liste + test_eko_okuma); test_eko_okuma 6/6; ruff temiz; mypy motor 188 dosya temiz; dosya: motor/yolharitasi/eko/okuma.py, motor/yolharitasi/olcum.py, tests/test_eko_okuma.py; kanca bağlaması EKO-IDX-6
+    - bulunan:: 0/1
+  - [x] **1b** Taban [id:: eko-idx-1b] [dependsOn:: eko-idx-1a] ^eko-idx-1b
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
     - not:: ilgili: YAY-HER-13 (aynı ölçüm yöntemi; bağımlılık değil)
+    - kanit:: test 6/6 (tests.test_eko_okuma); ölçüm: 3 indekssiz oturum, 36 okuma çağrısı, 109920 bayt; dosya: yol-haritasi/rapor/eko-idx-1b-taban.md, yol-haritasi/rapor/eko-idx-1b-taban.json
 - [ ] **2** Metadata / hash indeksi [id:: eko-idx-2] ^eko-idx-2
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
-  - [ ] **2a** İlk indeks [id:: eko-idx-2a] [dependsOn:: eko-dsk-2a] ^eko-idx-2a
+  - [x] **2a** İlk indeks [id:: eko-idx-2a] [dependsOn:: eko-dsk-2a] ^eko-idx-2a
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: motor/yolharitasi/eko/indeks.py, tests/test_eko_indeks.py
     - efor:: sonnet-medium
     - oncelik:: P1
     - not:: İndeks kökü ayardan: [eko] indeks_koku (öntanım C:\VAREZ-SIRKET\04-INDEKS, makineye özel); ~/.yolharitasi/onbellek kullanılmaz (K-0655, F-0077/F-0078 çelişkisi)
-  - [ ] **2b** Artımlı [id:: eko-idx-2b] [dependsOn:: eko-idx-2a] ^eko-idx-2b
+    - kanit:: py -3.12 -m unittest tests.test_eko_indeks: 8/8; tests.test_altsurec_kodlama: 1/1; ruff temiz; mypy motor 185 dosya temiz; dosya: motor/yolharitasi/eko/indeks.py, tests/test_eko_indeks.py
+  - [x] **2b** Artımlı [id:: eko-idx-2b] [dependsOn:: eko-idx-2a] ^eko-idx-2b
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - sade:: git diff --name-only + mtime / boyut; değişmeyen dosya okunmaz (test)
     - dosyalar:: motor/yolharitasi/eko/indeks.py, tests/test_eko_indeks.py
     - efor:: sonnet-medium
     - oncelik:: P1
-  - [ ] **2c** Modül ve import haritası [id:: eko-idx-2c] [dependsOn:: eko-idx-2b] ^eko-idx-2c
+    - kanit:: test 13/13 (tests.test_altsurec_kodlama tests.test_eko_indeks); ruff ve mypy temiz; dosya: motor/yolharitasi/eko/indeks.py, tests/test_eko_indeks.py (test_degismeyen_dosya_okunmaz)
+  - [x] **2c** Modül ve import haritası [id:: eko-idx-2c] [dependsOn:: eko-idx-2b] ^eko-idx-2c
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - sade:: Python ast, JS import / require, toml / json referansları → grafik kenarı
     - dosyalar:: motor/yolharitasi/eko/indeks.py, tests/test_eko_indeks.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 18/18 (tests.test_altsurec_kodlama tests.test_eko_indeks); ruff ve mypy temiz (185 dosya); dosya: motor/yolharitasi/eko/indeks.py, tests/test_eko_indeks.py
   - [ ] **2d** Sembol indeksi [id:: eko-idx-2d] [dependsOn:: eko-idx-2c] ^eko-idx-2d
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: motor/yolharitasi/eko/indeks.py, motor/yolharitasi/cli.py, tests/test_eko_indeks.py
@@ -80,3 +86,14 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
+- [ ] **6** Okuma günlüğü kancasını bağla (PostToolUse) [id:: eko-idx-6] ^eko-idx-6
+  - efor:: sonnet-medium
+  - dosyalar:: hooks/hooks.json,hooks/yh_kanca.py
+  - sade:: Okuma ölçümü her araçtan sonra kendiliğinden çalışsın; taban ölçümden önce gerekli
+  - kuyruk:: sonra
+  - bulundu:: eko-idx-1a
+  - oncelik:: P3
+- [ ] **7** Çözüm: Skill önerisi: «eko-idx» iş türü tekrarlıyor [id:: eko-idx-7] ^eko-idx-7
+  - oncelik:: P2
+  - sorun:: S-0223
+  - karar:: K-0883

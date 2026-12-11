@@ -1,5 +1,6 @@
 # Hafıza dersleri
 
+
 Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde).
 
 - [[Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak]] — Koşudan sonra haritada biten maddeler, kod ve olay kayıtları yok; çalışma ağacı 
@@ -119,3 +120,4 @@ Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde
 - [[Not birleşim sürücüsü tekrar eden anahtarda laptop dalını ki]] — oto_al laptop dalını (yh/laptop/mot-kos-143) 'FAZ 6 C diski ... 3.md' notunda ça
 - [[Koşu hazır iş varken boşta sessiz koruma ve makineler arası]] — Masaüstü sürücüsü canlı, sırada 45 madde, saatlerce 'bu makineye hazır iş yok' d
 - [[Uzağa giden özete yeni alan öntanımlı boş]] — ajan terminal çıktısı nabızla herkese açık depoya gidiyordu (S-0190)
+- [[Junction denetimi stat ile yapılırsa bağ görünmez]] — Junction altındaki dosyalar taranıyor, atlanan listesi boş

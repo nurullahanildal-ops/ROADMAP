@@ -14,3 +14,10 @@ kod: MOT-SRG
   - karar:: K-0833
   - oncelik:: P3
   - kanit:: test 2557/2557 (13 atlandı; pakete bağlı 289 dosya) · ruff/mypy temiz · dosya: motor/yolharitasi/sorgu_uygula.py · dosya: tests/test_sorgu_uygula.py · aynı dosyanın başka satırındaki düzeltme artık satırı gösteren kanıtla kapanır; eksik ya da sahte kanıt reddedilir
+- [ ] **27** Boşluklu not yolunda 'düzeltme: yol:satır' kanıtı tanınmıyor [id:: mot-srg-27] ^mot-srg-27
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/sorgu_uygula.py,tests/test_teslim_kapsam_dog7.py
+  - sade:: Adında boşluk olan notta yapılan düzeltme kanıt olarak kabul edilir
+  - kuyruk:: sonra
+  - bulundu:: eko-dog-7
+  - karar:: K-0885

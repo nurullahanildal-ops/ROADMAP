@@ -100,7 +100,12 @@ def _agac_hazirla(ayar: Ayar, kod: str, seri: set[str]) -> tuple[Path | None, Ay
         return None, ayar
     try:
         wt = is_agaci.ac(kok, kod)
-    except is_agaci.IsAgaciHata:
+    except is_agaci.IsAgaciHata as e:
+        # 2026-12-11: eskiden sessizdi ve iş seriye alınmadan ana kökte, öbür yuva sürerken yürüyordu
+        from . import olay
+
+        seri.add(kod)  # ağaç yok: iş ana kökte tek başına yürür (sürücü başkası çalışırken başlatmaz)
+        olay.yaz(ayar.durum_dizini, "agac_ac_hata", id=kod, neden=str(e)[:300])
         return None, ayar
     ok, _ = paralel_sinama.hazirla(ayar, wt, kod)  # MOT-KOS-78a: git dışı bağımlılık iş ağacında yok
     if not ok:

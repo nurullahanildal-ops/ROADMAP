@@ -112,11 +112,41 @@ def ac(kok: Path, kod: str, simdi: float | None = None) -> Path:
     rc, cikti = _g(kok, "symbolic-ref", "-q", "HEAD")
     if rc != 0:
         raise IsAgaciHata("açık dal yok (ayrık HEAD): iş ağacı açılmaz")
-    rc, cikti = _g(kok, "worktree", "add", "-q", "-b", dal(kod), str(wt), "HEAD")
-    if rc != 0:
-        raise IsAgaciHata(f"worktree açılamadı: {cikti[:200]}")
-    _isaret_yaz(wt, kod, time.time() if simdi is None else simdi)
-    return wt
+    cikti = ""
+    for bekle in ACMA_BEKLE:
+        rc, cikti = _g(kok, "worktree", "add", "-q", "-b", dal(kod), str(wt), "HEAD")
+        if rc == 0:
+            _isaret_yaz(wt, kod, time.time() if simdi is None else simdi)
+            return wt
+        # 2026-12-11 (test_esdongu_71c): Windows'ta yükte `worktree add` yarıda düşüp klasörü işaretsiz bırakınca her
+        # sonraki deneme "zaten var" diye düştü; iş iki denemede de kapanmadı. Bu çağrının yarattığı yarım ağaç kalkar.
+        if not _yarim_kaldir(kok, kod, wt):
+            break
+        time.sleep(bekle)
+    raise IsAgaciHata(f"worktree açılamadı: {cikti[:200]}")
+
+
+ACMA_BEKLE = (0.5, 1.5, 0.0)  # `worktree add` en çok 3 kez; aralarda bekleme (son deneme sonrası yok)
+
+
+def _yarim_kaldir(kok: Path, kod: str, wt: Path) -> bool:
+    """Bu `ac` çağrısının yarım bıraktığı ağacı ve boş dalı kaldırır (zorlamasız: `worktree remove`, `branch -d`; kayıtsız
+    klasör yalnız içinde işaret yoksa silinir, öncesinde yoktu). Yeniden denenebilirse True."""
+    import shutil
+
+    if wt.exists() and _g(kok, "worktree", "remove", str(wt))[0] != 0:
+        _g(kok, "worktree", "prune")
+        liste = _g(kok, "worktree", "list", "--porcelain")[1].replace("\\", "/").lower()
+        kayitli = str(wt.resolve()).replace("\\", "/").lower() in liste
+        if kayitli or isaret_oku(wt) is not None:
+            return False  # git hâlâ tanıyor ya da canlı işaret var: dokunulmaz, iş seriye döner
+        shutil.rmtree(wt, ignore_errors=True)
+        if wt.exists():
+            return False
+    _g(kok, "worktree", "prune")
+    if _g(kok, "rev-parse", "-q", "--verify", f"refs/heads/{dal(kod)}")[0] == 0:
+        _g(kok, "branch", "-q", "-d", dal(kod))  # HEAD'den açıldı, commit yok: -d yeter
+    return True
 
 
 def _kirli(wt: Path) -> list[str]:

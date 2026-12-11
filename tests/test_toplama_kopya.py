@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
 from tests.ornek import KasaTesti
-from yolharitasi import toplama, toplama_kopya
+from yolharitasi import kesif, toplama, toplama_kopya
 from yolharitasi.hata import YhHata
+from yolharitasi.kesif import gecici_ayar
 
 
 class AdDeseniTesti(unittest.TestCase):
@@ -46,6 +50,28 @@ class KopyaEnvanterTesti(KasaTesti):
 
     def bul(self, env: dict, yol: str) -> dict:
         return next(k for k in env["kopya"] if k["yol"] == yol)
+
+    @unittest.skipUnless(os.name == "nt", "junction Windows'a özgü")
+    def test_junction_izlenmez(self) -> None:
+        self.yaz_dosya("src/a.py", "a")
+        with tempfile.TemporaryDirectory() as dis:
+            (Path(dis) / "eski").mkdir()
+            (Path(dis) / "eski" / "gizli.py").write_text("x", encoding="utf-8")
+            (Path(dis) / "TODO.md").write_text("x", encoding="utf-8")
+            (Path(dis) / ".obsidian").mkdir()
+            baglar = [self.kok / "bag", self.kok / "src" / "bag_yedek"]
+            for bag in baglar:
+                subprocess.run(["cmd", "/c", "mklink", "/J", str(bag), dis], check=True, capture_output=True)
+            try:
+                env = toplama_kopya.envanter(gecici_ayar(self.kok))
+                dosyalar = kesif._dosyalar(self.kok)
+                planlar = kesif.plan_dosyalari(self.kok)
+            finally:
+                for bag in baglar:
+                    os.rmdir(bag)
+        self.assertEqual(env["kopya"], [])
+        self.assertEqual([p for p in dosyalar if p.name in ("gizli.py", "TODO.md")], [])
+        self.assertEqual([p for p in planlar if "bag" in p.parts], [])
 
     def test_siniflandirma(self) -> None:
         self.kur_kopya()

@@ -147,6 +147,65 @@ def metin(r: dict[str, Any], en_cok: int = 8) -> str:
     return " · ".join(st)
 
 
+# --- Gerçek token (EKO-IDX-1a; yöntem YAY-HER-13, K-0071) ---
+
+EK_YUK = 13  # boş kontrol çağrısıyla ölçülen sabit araç ek yükü (token)
+
+
+def _girdi_toplami(u: dict[str, Any]) -> int:
+    return sum(int(u.get(a) or 0) for a in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
+
+
+def gercek_token(yol: Path, ek_yuk: int = EK_YUK) -> list[dict[str, Any]]:
+    """Araç sonucu başına modelin gerçekten okuduğu token: `[{"arac", "bayt", "token"}]`.
+
+    Ardışık iki API çağrısının girdi toplamı farkından önceki çağrının çıktısı ve `ek_yuk` çıkarılır. Yalnız tek araçlı
+    ve arada başka bağlam (kullanıcı metni, ek) girmeyen çağrı sayılır; ötekiler atlanır, tahmin edilmez.
+    """
+    akis: dict[tuple[Any, Any], list[dict[str, Any]]] = {}
+    with yol.open(encoding="utf-8", errors="replace") as f:
+        for satir in f:
+            try:
+                k = json.loads(satir)
+            except ValueError:
+                continue
+            if not isinstance(k, dict):
+                continue
+            cagrilar = akis.setdefault((k.get("isSidechain"), k.get("agentId")), [])
+            m = k.get("message")
+            icerik = m.get("content") if isinstance(m, dict) else None
+            bloklar = [b for b in icerik if isinstance(b, dict)] if isinstance(icerik, list) else []
+            if k.get("type") == "assistant" and isinstance(m, dict) and isinstance(m.get("usage"), dict):
+                if not cagrilar or cagrilar[-1]["id"] != m.get("id"):
+                    cagrilar.append({"id": m.get("id"), "araclar": {}, "bayt": 0, "kirli": False})
+                cagrilar[-1]["usage"] = m["usage"]
+                cagrilar[-1]["araclar"].update({b.get("id"): b.get("name") for b in bloklar if b.get("type") == "tool_use"})
+            elif not cagrilar:
+                continue
+            elif k.get("type") == "user":
+                if not bloklar or any(b.get("type") != "tool_result" for b in bloklar):
+                    cagrilar[-1]["kirli"] = True
+                for b in bloklar:
+                    cagrilar[-1]["bayt"] += sum(
+                        len(str(x.get("text") if isinstance(x, dict) else x).encode("utf-8"))
+                        for x in (b["content"] if isinstance(b.get("content"), list) else [b.get("content") or ""])
+                    )
+            elif k.get("type") == "attachment":
+                ek = k.get("attachment")
+                if not (isinstance(ek, dict) and ek.get("type") == "hook_success" and not ek.get("content")):
+                    cagrilar[-1]["kirli"] = True
+    out = []
+    for cagrilar in akis.values():
+        for once, sonra in zip(cagrilar, cagrilar[1:], strict=False):
+            if len(once["araclar"]) != 1 or once["kirli"]:
+                continue
+            fark = _girdi_toplami(sonra["usage"]) - _girdi_toplami(once["usage"])
+            token = fark - int(once["usage"].get("output_tokens") or 0) - ek_yuk
+            if token >= 0:
+                out.append({"arac": next(iter(once["araclar"].values())), "bayt": once["bayt"], "token": token})
+    return out
+
+
 # --- Skill sağlığı (MOT-KOS-64a, F-0051): skill başına deneme sonucu ve token; eşikte sorun + süzgeçli soru ---
 
 SKILL_EN_AZ = 3  # skill başına en az bu kadar sonuçlu deneme yoksa eşik bakılmaz
