@@ -3,7 +3,7 @@ tur: kilometre
 sira: 6
 kapi: sirali
 dogrulama: py -3.12 -m unittest discover -s tests -t . -p "test_eko_[ibo]*.py"
-ilerleme: 19/22
+ilerleme: 19/23
 ---
 # FAZ 5 Bilgi indeksi ve token
 

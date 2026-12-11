@@ -122,6 +122,7 @@ KRITIK_SOZCUKLER = (
 )
 # metni madde başlığı / dosya yolu listesi olan iç plan soruları: sözcük aranmaz ("gizlilik.py" gizli bilgi değildir)
 IC_TURLER = ("yer", "kapanis")
+_YOL = re.compile(r"[\w.\-]*/[\w./\-]*")
 
 
 def _tur_adi(tur: str) -> str:
@@ -137,7 +138,19 @@ def _kritik_metin(ayar: Ayar, soru: str, tur: str, konu: str) -> str | None:
     if _KOMUT.search(soru):  # kişinin koşacağı komut: sonucunu vekil bilemez
         return "komut"
     s = sade(soru)
+    # korunan dosyaya yazım onayı yalnız kişiden gelir; vekil cevabı koşuyu boşuna yeniden denetir (S-0247)
+    if _korunan_anar(ayar, soru, s):
+        return "korunan yol"
     return _her_zaman_sor(ayar, soru, tur) or next((k for k in KRITIK_SOZCUKLER if sade(k) in s), None)
+
+
+def _korunan_anar(ayar: Ayar, soru: str, sade_soru: str) -> bool:
+    """Metinde "korunan" sözcüğü ya da `[kurallar] korunan_yollar`a uyan bir yol var."""
+    from .sira import korunan_mu
+
+    if "korunan" in sade_soru:
+        return True
+    return any(korunan_mu(y.rstrip("."), ayar.korunan) for y in _YOL.findall(soru.replace("\\", "/")))
 
 
 def kritik(ayar: Ayar, soru: str, tur: str = "", konu: str = "", m: Any = None) -> str | None:

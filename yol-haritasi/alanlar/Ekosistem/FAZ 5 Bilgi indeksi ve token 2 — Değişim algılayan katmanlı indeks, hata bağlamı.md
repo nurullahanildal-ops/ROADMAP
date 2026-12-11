@@ -71,6 +71,7 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
     - sade:: Üç eski görev, okunacak satırlar baştan verilerek yeniden çalıştırılsın
     - karar:: K-0919
     - sorun:: S-0245
+    - bulunan:: 0/1
   - [ ] **12c** Yeniden ölçüm sonucunu tabloya yaz ve tabanla kıyasla [id:: eko-idx-12c] [dependsOn:: eko-idx-12b] ^eko-idx-12c
     - kabul:: raporun 'İndeks satırlı yeniden ölçüm' bölümünde üç görevin okuma çağrısı / baytı / token tablosu ve taban ile yüzde fark; 'henüz koşulmadı' notu kalkar
     - boyut:: S

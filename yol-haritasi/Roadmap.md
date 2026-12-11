@@ -3,18 +3,19 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%98 bitti** (1310 / 1324) · FAZ %96 · bitiş ~1 gün
+**%98 bitti** (1311 / 1327) · FAZ %92 · bitiş ~1 gün
 
-**Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~ · FAZ 4 Ortak beyin ve beceriler %96 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 5 Bilgi indeksi ve token %86 · FAZ 6 C diski ve fiziksel düzen %95 · FAZ 6-C Eski kaynak temizliği %50 · ~~FAZ 8 VAREZ tam entegrasyon~~ · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %30 · ~~v1.0 Açık sürüm~~
+**Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~ · FAZ 4 Ortak beyin ve beceriler %92 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 5 Bilgi indeksi ve token %82 · FAZ 6 C diski ve fiziksel düzen %95 · FAZ 6-C Eski kaynak temizliği %50 · ~~FAZ 8 VAREZ tam entegrasyon~~ · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %30 · ~~v1.0 Açık sürüm~~
 
-**Bekleyen sorular (1):** [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|EKO-BYN-7a]]
-**Açık sorunlar (5):** [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor|S-0203]] · [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202|S-0211]] · [[S-0233 EKO-BYN-7a Genel kurallar proje içinden açılan otu|S-0233]] · [[S-0235 Eski Intercom deposunun salt okunur koruması taşın|S-0235]] · [[S-0245 İndeks satırı kodu hâlâ commit'siz; EKO-IDX-12a ka|S-0245]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (1061 bitti kaydı, 14 gün)
+▶ **Şimdi:** [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|EKO-BYN-7a Alt projelerde genel beyin içe aktarma onayı]] · Ekosistem › FAZ 4 Ortak beyin ve beceriler (2. parça) › 7 › 7a
+**Bekleyen sorular (1):** [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-11|EKO-BYN-11]]
+**Açık sorunlar (5):** [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor|S-0203]] · [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202|S-0211]] · [[S-0235 Eski Intercom deposunun salt okunur koruması taşın|S-0235]] · [[S-0245 İndeks satırı kodu hâlâ commit'siz; EKO-IDX-12a ka|S-0245]] · [[S-0251 EKO-BYN-11 Panelden gelen sorun isteği çözülür bu|S-0251]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (983 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Ekosistem %95"]
+  P --> K0["Ekosistem %94"]
   P --> K1["Motor %100"]
   P --> K2["Eklenti %100"]
   P --> K3["Yayın · son evre %100"]
@@ -86,20 +87,26 @@ flowchart TD
   - ~~[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-4|4 Hooks merkezi]]~~
   - ~~[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-5|5 Yetenek kaydı]]~~
   - ~~[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-6|6 Yayın kapısı]]~~
-  - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7|7 Kap CLAUDE.md genel beyni içe aktarsın]] · sıra —
-    - ❓ [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|7a Alt projelerde genel beyin içe aktarma onayı]]
+  - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7|7 Kap CLAUDE.md genel beyni içe aktarsın]] · sıra 1
+    - ▶ **[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|7a Alt projelerde genel beyin içe aktarma onayı]]** · sıra 1
   - ~~[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-10|10 Çözüm: Skill önerisi: «eko-byn» iş türü tekrarlıyor]]~~
-- ~~[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri|FAZ 4 Ortak beyin ve beceriler (2. parça)]]~~
+- -- **[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri|FAZ 4 Ortak beyin ve beceriler (2. parça)]]**
+  - ~~[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-8|8 Yayımla komutunu yh eko altına bağla]]~~
+  - ~~[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-9|9 Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun]]~~
+  - ❓ [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-11|11 İstek I-0025: sorun S-0235 için çözüm üret]]
+  - ~~[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-12|12 İstek I-0027: sorun S-0247 için çözüm üret]]~~
 - ~~[[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü|FAZ 5 Bilgi indeksi ve token]]~~
 - -- **[[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı|FAZ 5 Bilgi indeksi ve token (2. parça)]]**
   - ~~[[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-8|8 Üç taban görevini indeksle yeni oturumlarda yinele]]~~
   - ~~[[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-9|9 Üç taban görevini eski kopyada yeni oturum olarak başlatan sürücü komutu]]~~
-  - ★ [[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-11|11 İndeksi okuma akışına sok ve yeniden ölç]] · sıra —
+  - [[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-11|11 İndeksi okuma akışına sok ve yeniden ölç]] · sıra —
   - -- [[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-12|12 Yinelenen oturumlara indeks satırlarını ver (yeniden ölçüm için)]] · sıra —
     - ~~[[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-12a|12a Hazır indeks satırı kodunu doğrula, commit'e hazırla]]~~
     - ⛔ [[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-12b|12b Üç taban görevini indeks satırlı istemle yeniden koş]] · sıra — · S-0245
-    - ★ [[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-12c|12c Yeniden ölçüm sonucunu tabloya yaz ve tabanla kıyasla]] · sıra —
+    - [[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-12c|12c Yeniden ölçüm sonucunu tabloya yaz ve tabanla kıyasla]] · sıra —
   - ~~[[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-13|13 Okuma kancasını kullanıcı kurulumuna da ekle (kur_kullanici)]]~~
+- **[[FAZ 5 Bilgi indeksi ve token 3 — Değişim algılayan katmanlı indeks, hata bağlamı|FAZ 5 Bilgi indeksi ve token (3. parça)]]**
+  - ★ [[FAZ 5 Bilgi indeksi ve token 3 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-14|14 İstek I-0026: sorun S-0245 için çözüm üret]] · sıra —
 - -- **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir|FAZ 6 C diski ve fiziksel düzen]]**
   - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-1|1 Manifest motoru]]~~
   - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-2|2 Çalışma merkezi iskeleti]]~~
@@ -301,7 +308,7 @@ flowchart TD
 
 Salt okunur; maddeler her motorun kendi haritasında. Değiştirmek için: `yh --kok <motor> …`.
 
-- **Doublepc** · %44 (52 / 116) · yarım yok · sıradaki ALT-ENGEL-1b Katalog + çağırıcı + ilk eylemler (ses köprüsü kuralı K-0061 · 0 soru · [harita](<file:///C:/VAREZ-SIRKET/00-YOL-HARITASI/ROADMAP/projeler/Doublepc/yol-haritasi/Roadmap.md>)
+- **Doublepc** · %44 (52 / 116) · yarım yok · sıradaki ALT-ENGEL-1b Katalog + çağırıcı + ilk eylemler (ses köprüsü kuralı K-0061 · 0 soru · [harita](<file:///C:/Projeler/yol-haritasi/projeler/Doublepc/yol-haritasi/Roadmap.md>)
 - **VAREZ** · %47 (214 / 447) · yarım UI-SRC-2 · sıradaki UI-SRC-2 Açık git dalı: atolye/kayit-2026-11 (3 commit önde) · 14 soru · [harita](<file:///C:/VAREZ-SIRKET/01-VAREZ-MOTORU/docs/yol-haritasi/Roadmap.md>)
 - **XR çalışma alanı** · yh kurulu değil (/yh-kur)
 - **GTA 5 FİVEM CLOTHİNG** · yh kurulu değil (/yh-kur)

@@ -6,6 +6,7 @@ sorun_turu: guvenlik
 durum: acik
 tarih: 2026-12-11
 ciddiyet: orta
+cozum: eko-byn-11
 ---
 # S-0235 Eski Intercom deposunun salt okunur koruması taşınma sonrası yeni yolu tanımıyor
 

@@ -15,7 +15,7 @@ kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
   - karar:: K-0871
   - oncelik:: P3
   - kanit:: dosya: motor/yolharitasi/cli.py (yh eko yetenek yayimla); test 30/30 (yetenek_yayin, uzak_gercek_onlem_151, argparse_311, cli_esleme); ruff ve mypy temiz; ölçüm: 140 dosyalık listede 1462 test, 1 gerçek hata (--surum dest çakışması) giderildi, kalan 6 hata test_kur: git 'dubious ownership' ortam engeli
-- [?] **7a** Alt projelerde genel beyin içe aktarma onayı [id:: eko-byn-7a] ^eko-byn-7a
+- [ ] **7a** Alt projelerde genel beyin içe aktarma onayı [id:: eko-byn-7a] ^eko-byn-7a
   - ust:: eko-byn-7
   - kabul:: 02-PROJELER altındaki bir projede açılan oturum (etkileşimli ve koşu işçisi) GENEL.md'yi yükler; claude -p ile ölçülür
   - efor:: sonnet-medium
@@ -30,6 +30,10 @@ kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
   - secenek:: Bekle: önce onay işini ben yapayım
   - secenek:: Hayır: Genel kurallar proje içinden açılan oturumda da y… yapılmasın
   - oneri:: Evet, yap: 02-PROJELER altındaki bir projede açılan oturum (etkileşimli ve koşu…
+  - karar:: K-0923
+  - onay:: kişi 2026-12-11: Evet, yap: 02-PROJELER altındaki bir projede açılan oturum (etkileşimli ve koşu… (panelden, 2026-12-11) (K-0921)
+  - sorun:: S-0247
+  - bulunan:: 1/1
 - [x] **9** Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun [id:: eko-byn-9] ^eko-byn-9
   - efor:: sonnet-medium
   - dosyalar:: .yolharitasi.toml,motor/yolharitasi/eko/beyin.py,tests/test_eko_beyin.py
@@ -39,3 +43,25 @@ kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
   - karar:: K-0897
   - oncelik:: P3
   - kanit:: dosya: .yolharitasi.toml, tests/test_eko_beyin.py · test 3301/3301 (13 atlandı) · ruff ve mypy temiz · yh eko beyin denetle: 11 projenin 11'inin klasörü bulundu
+- [?] **11** İstek I-0025: sorun S-0235 için çözüm üret [id:: eko-byn-11] ^eko-byn-11
+  - oncelik:: P0
+  - kaynak:: istek I-0025
+  - sade:: Panelden gelen sorun isteği çözülür.
+  - efor:: sonnet-medium
+  - bulundu:: eko-byn-1c
+  - karar:: K-0931
+  - soru:: EKO-BYN-11 Panelden gelen sorun isteği çözülür: bu iş senin onayını istiyor (VarezEternalcom'a koruma yamasını yazmak senin onayını ister). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+  - soru_makine:: ana
+  - sorun:: S-0249
+  - sorun:: S-0251
+  - secenek:: Evet, yap: Panelden gelen sorun isteği çözülür
+  - secenek:: Bekle: önce VarezEternalcom'a koruma yamasını yazmak senin on… işini ben yapayım
+  - secenek:: Hayır: Panelden gelen sorun isteği çözülür yapılmasın
+  - oneri:: Evet, yap: Panelden gelen sorun isteği çözülür
+- [x] **12** İstek I-0027: sorun S-0247 için çözüm üret [id:: eko-byn-12] ^eko-byn-12
+  - oncelik:: P0
+  - kaynak:: istek I-0027
+  - sade:: Panelden gelen sorun isteği çözülür.
+  - efor:: sonnet-medium
+  - bulundu:: eko-byn-7a
+  - kanit:: S-0247: korunan dosyayı/yolu anan soruyu vekil artık cevaplamaz, kişiye gider (motor/yolharitasi/suzgec.py _korunan_anar); test 781/781 (suzgec, vekil, korunan anan modüller), ruff ve mypy temiz

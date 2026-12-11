@@ -34,7 +34,7 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - makine:: ana
     - onay:: kişi 2026-12-10 önceden: onay (panelden, 2026-12-10) (K-0843)
     - kanit:: dosya: yol-haritasi/rapor/eko-byn-1c-proje-beyinleri.md; test 10/10 tests.test_bekci tests.test_eko_beyin (1 atlandı); ölçüm: 14 proje, 8 fark + 6 yeni dosya önerisi, öneriler eksik_bolumler ile sınandı, başka depoya yazılmadı
-    - bulunan:: 1/1
+    - bulunan:: 1/2
 - [x] **2** Skills / MCP / Hooks kataloğu [id:: eko-byn-2] ^eko-byn-2
   - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
   - efor:: sonnet-medium

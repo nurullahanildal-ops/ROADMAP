@@ -5,6 +5,7 @@ madde: eko-idx-12b
 sorun_turu: engel
 durum: acik
 tarih: 2026-12-11
+cozum: eko-idx-14
 ---
 # S-0245 İndeks satırı kodu hâlâ commit'siz; EKO-IDX-12a kapandı ama kod commit'e girmedi
 

@@ -414,7 +414,7 @@ Claude kişiye soru sormadan önce soruyu süzgece verir:
 - **Vekil (F-0084):** kişi ayarı `~/.yolharitasi/kisi.toml` `[vekil] acik = true` (`yh vekil ac`, makine başına; depo tek başına
   açamaz). Yeni kritik olmayan soru süzgeçte, kutuda bekleyen soru sürücünün her madde seçiminde ve limit bekleyişinde önerilen
   seçenekle cevaplanır (`vekil.py`, `yh vekil`; model çağrılmaz, karar `kaynak: vekil`). Kişiye kalır: amaç / kapsam, para /
-  hesap / yayın, gizli bilgi, silme, kişi ve korunan yol kapısı, izin denetiminin durdurduğu iş, "ben yaparım" cevabı, hat
+  hesap / yayın, gizli bilgi, silme, kişi ve korunan yol kapısı, korunan dosyayı anan soru (S-0247), izin denetiminin durdurduğu iş, "ben yaparım" cevabı, hat
   aşaması onayı, vekilin bir kez cevaplayıp yeniden gelen sorusu. Ekip kipinde soruyu soran makine, işaretsizse ana cevaplar.
 - **Soru turu:** bekleyen sorular alana göre gruplanır ve tek seferde sorulur. Oturum başında ya da kişi "benden ne bekliyorsun?"
   deyince gelir.
