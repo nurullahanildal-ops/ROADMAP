@@ -35,7 +35,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - dosyalar:: yol-haritasi/kilometre/FAZ 6 C diski ve fiziksel düzen.md, yol-haritasi/alanlar/Ekosistem/FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir.md, docs/TASARIM.md
   - sade:: Disk düzeninin kalan, tarih bekleyen işleri sonraki fazları bir hafta kilitlemesin
   - kanit:: test 175/175 tests (.yolharitasi/testler/eko-dsk-34.txt) · ölçüm: yh sor neden bekliyor EKO-BYN-1a = 'beklemiyor: hazır', yh dogrula 0 hata · dosya: docs/TASARIM.md
-- [ ] **4b** Taşıma sonrası eski kopyaya bağlı yer imi ve soru kutusu kayıtlarını temizle [id:: eko-dsk-4b] ^eko-dsk-4b
+- [x] **4b** Taşıma sonrası eski kopyaya bağlı yer imi ve soru kutusu kayıtlarını temizle [id:: eko-dsk-4b] ^eko-dsk-4b
   - ust:: eko-dsk-4
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/yerimi.py,motor/yolharitasi/kutu.py,tests/test_yerimi.py
@@ -43,3 +43,4 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-22
   - oncelik:: P3
+  - kanit:: test 2623/2623 (12 atlandı) paket listesi, tests/test_yerimi.py dahil · ruff/mypy temiz

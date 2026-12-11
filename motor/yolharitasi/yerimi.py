@@ -9,11 +9,12 @@ from __future__ import annotations
 
 import json
 import os
+from contextlib import suppress
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from . import git, gizlilik
+from . import git, gizlilik, kutu
 from .ayar import Ayar, yukle
 from .harita import Harita
 from .hata import YhHata
@@ -74,6 +75,7 @@ def guncelle(ayar: Ayar) -> dict[str, Any] | None:
             satirlar = [s for s in satirlar if not gecici_mi(s)]
         satirlar = [*satirlar[-(EN_COK - 1) :], json.dumps(kayit, ensure_ascii=False)]
         yol.write_text("\n".join(satirlar) + "\n", encoding="utf-8", newline="\n")
+        _eski_kopyalari_dusur(ayar)
         return kayit
     except (OSError, YhHata, ValueError):
         return None
@@ -94,29 +96,59 @@ def son_kayitlar() -> dict[str, dict[str, Any]]:
     return son
 
 
+def _oku(kok: Path, *argv: str) -> str:
+    return (git._git(kok, *argv) or "").strip()
+
+
+def _eski_mi(eski: Path, yeni: Path) -> bool:
+    """`yeni`, `eski`nin HEAD'ini içeren ve ilerisinde olan ayrı bir depo mu. Aynı deponun iş ağacı sayılmaz."""
+    ortak = ("rev-parse", "--path-format=absolute", "--git-common-dir")
+    bas = _oku(eski, "rev-parse", "HEAD")
+    return (
+        bool(bas)
+        and _oku(yeni, "rev-parse", "HEAD") not in ("", bas)
+        and _oku(yeni, *ortak) != _oku(eski, *ortak)
+        and git._git(yeni, "merge-base", "--is-ancestor", bas, "HEAD") is not None
+    )
+
+
 def yeni_kopya(ayar: Ayar) -> Path | None:
     """Açılan klasör taşınmış projenin eski kopyası mı: yer imlerinde aynı proje adıyla başka bir klasör, bu kopyanın
-    HEAD'ini içeren ve ilerisinde olan bir depodaysa o klasör, değilse None. Aynı deponun iş ağacı sayılmaz."""
-
-    def oku(kok: Path, *argv: str) -> str:
-        return (git._git(kok, *argv) or "").strip()
-
-    adaylar = [
-        Path(k["kok"])
-        for anahtar, k in son_kayitlar().items()
-        if anahtar != _anahtar(ayar.kok) and k.get("proje") == ayar.ad and Path(k["kok"]).is_dir()
-    ]
-    if not adaylar or not (bas := oku(ayar.kok, "rev-parse", "HEAD")):
-        return None
-    ortak = ("rev-parse", "--path-format=absolute", "--git-common-dir")
-    for diger in adaylar:
-        if (
-            oku(diger, "rev-parse", "HEAD") not in ("", bas)
-            and oku(diger, *ortak) != oku(ayar.kok, *ortak)
-            and git._git(diger, "merge-base", "--is-ancestor", bas, "HEAD") is not None
-        ):
+    HEAD'ini içeren ve ilerisinde olan bir depodaysa o klasör, değilse None."""
+    for anahtar, k in son_kayitlar().items():
+        diger = Path(k["kok"])
+        if anahtar != _anahtar(ayar.kok) and k.get("proje") == ayar.ad and diger.is_dir() and _eski_mi(ayar.kok, diger):
             return diger
     return None
+
+
+def _eski_kopyalari_dusur(ayar: Ayar) -> None:
+    """Taşıma sonrası (EKO-DSK-4b): bu projenin eski kopyasına bağlı yer imi satırları silinir, cevap bekleyen soruları
+    cevapsız kapanır. Commit'lenmemiş değişikliği olan eski kopyaya dokunulmaz (orada iş sürüyor olabilir)."""
+    bu = _anahtar(ayar.kok)
+    sorular = [k for k in kutu.bekleyenler() if k.get("proje") == ayar.ad]
+    adaylar = {_anahtar(k["kok"]): Path(k["kok"]) for k in [*son_kayitlar().values(), *sorular] if k.get("proje") == ayar.ad}
+    eski = {
+        anahtar
+        for anahtar, kok in adaylar.items()
+        if anahtar != bu and kok.is_dir() and _eski_mi(kok, ayar.kok) and not git.commitlenmemis(kok)
+    }
+    if not eski:
+        return
+    yol = dosya()
+    kalan = []
+    for s in yol.read_text(encoding="utf-8").splitlines():
+        try:
+            k = json.loads(s)
+        except ValueError:
+            k = None
+        if not (isinstance(k, dict) and k.get("kok") and _anahtar(k["kok"]) in eski):
+            kalan.append(s)
+    yol.write_text("".join(s + "\n" for s in kalan), encoding="utf-8", newline="\n")
+    for k in sorular:
+        if _anahtar(k.get("kok", "")) in eski:
+            with suppress(YhHata):  # arada cevaplanmış olabilir
+                kutu.kapat(k["kimlik"], kaynak="eski-kopya")
 
 
 def digerleri(ayar: Ayar) -> list[dict[str, Any]]:

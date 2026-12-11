@@ -2,7 +2,7 @@
 tur: kilometre
 sira: 7
 kapi: sirali
-ilerleme: 0/2
+ilerleme: 1/2
 ---
 # FAZ 6-C Eski kaynak temizliği
 
