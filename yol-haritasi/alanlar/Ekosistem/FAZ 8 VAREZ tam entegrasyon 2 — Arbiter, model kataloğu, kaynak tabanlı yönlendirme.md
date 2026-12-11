@@ -21,3 +21,10 @@ kilometre: "[[FAZ 8 VAREZ tam entegrasyon]]"
   - bulundu:: eko-vrz-3b
   - karar:: K-0889
   - oncelik:: P3
+- [ ] **12** Çapraz proje sorun doğrulaması komuttan çalışsın [id:: eko-vrz-12] ^eko-vrz-12
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/cli.py,tests/test_eko_koord.py
+  - sade:: Bir sorunun hangi projede doğrulandığı komutla görülüp sorun komutla kapatılabilsin.
+  - kuyruk:: sonra
+  - bulundu:: eko-vrz-6a
+  - karar:: K-0895

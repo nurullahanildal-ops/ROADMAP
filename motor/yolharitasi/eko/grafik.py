@@ -208,6 +208,16 @@ def etki(g: Grafik, no: str) -> list[Etkilenen]:
     return sorted(sonuc, key=lambda e: (e.uzaklik, e.id))
 
 
+def sorun_projeleri(g: Grafik, aranan: str) -> tuple[str, str, list[str]]:
+    """EKO-VRZ-6a: sorunun (kimlik, başlık, etkilediği projeler). Sorunun kendi projesi de listededir."""
+    no = bul(g, aranan if ":" in aranan else kimlik("sorun", aranan))
+    dugum = g.dugumler[no]
+    if dugum.tur != "sorun":
+        raise ValueError(f"sorun değil: {no}")
+    projeler = [g.dugumler[e.id].id.partition(":")[2] for e in etki(g, no) if g.dugumler[e.id].tur == "proje"]
+    return no.partition(":")[2], dugum.ad, projeler
+
+
 def etki_verisi(g: Grafik, aranan: str) -> dict[str, Any]:
     """Etki sorgusunun JSON gövdesi. Sorun düğümünde öteki projeler için tek kimlikli görev komutu da çıkar."""
     no = bul(g, aranan)

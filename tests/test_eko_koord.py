@@ -1,19 +1,21 @@
 """EKO-CKR-3a: görev dağıtım kuralı — makine uygunluğu, ortak dosya ön denetimi, bağımlılık, faz, entegrasyon.
-EKO-CKR-3b: proje geçiş kartı."""
+EKO-CKR-3b: proje geçiş kartı. EKO-VRZ-6a: çapraz proje sorun doğrulaması."""
 
 from __future__ import annotations
 
 import contextlib
 import io
 import json
+from pathlib import Path
 from unittest import mock
 
 from tests import ornek
 from tests.ornek import KasaTesti
-from yolharitasi import cli, ekip, olay, sira
+from yolharitasi import cli, ekip, fikir, olay, sira
 from yolharitasi.ayar import yukle
 from yolharitasi.bicim import Madde
 from yolharitasi.eko import katalog, kaynak, koordinator
+from yolharitasi.harita import Harita
 from yolharitasi.hata import YhHata
 from yolharitasi.makine import Makine
 
@@ -132,6 +134,86 @@ class KoordTesti(KasaTesti):
         for rol, beklenen in (("ana", True), ("", True), ("uye", False)):
             self.rol = rol
             self.assertEqual(koordinator.entegrator_mu(self.ayar), beklenen, rol)
+
+
+class DogrulamaTesti(KasaTesti):
+    """EKO-VRZ-6a: tek sorun, etkilenen projelerde doğrulama görevi, test + commit kanıtı, birlikte kapanış."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.diger = ornek.kur(self._gecici / "oteki")
+        t = self.kok / ".yolharitasi.toml"
+        t.write_text(
+            t.read_text(encoding="utf-8") + '\n[[motor]]\nad = "Oteki"\nkok = "../oteki"\n',
+            encoding="utf-8",
+            newline="\n",
+        )
+        self.kayit = self.ayar.harita / "eko" / "sorunlar.toml"
+        self.kayit.parent.mkdir(parents=True, exist_ok=True)
+        self.kayit.write_text(
+            f'bicim = 1\n\n[[proje]]\nad = "{self.ayar.ad}"\n\n[[proje]]\nad = "Oteki"\n'
+            f'\n[[sorun]]\nid = "S-1"\nbaslik = "ortak hata"\nproje = "Oteki"\ndurum = "açık"\n',
+            encoding="utf-8",
+            newline="\n",
+        )
+
+    def gorev_ekle(self, kok: Path, kutu: str, kanit: str) -> None:
+        h = Harita.yukle(yukle(kok))
+        m = next(m for m in h.maddeler.values() if m.yaprak and m.kutu == " ")
+        satirlar = m.alan.yol.read_text(encoding="utf-8").split("\n")
+        i = next(n for n, s in enumerate(satirlar) if s.rstrip().endswith(f"^{m.id}"))
+        satirlar[i] = satirlar[i].replace("[ ]", f"[{kutu}]").replace(m.baslik, f"[S-1] {m.baslik}")
+        girinti = " " * (len(satirlar[i]) - len(satirlar[i].lstrip()) + 2)
+        if kanit:
+            satirlar.insert(i + 1, f"{girinti}- kanit:: {kanit}")
+        m.alan.yol.write_text("\n".join(satirlar), encoding="utf-8", newline="\n")
+
+    def durumlar(self) -> dict[str, str]:
+        return {p["proje"]: p["durum"] for p in koordinator.dogrulama_verisi(self.ayar, "S-1")["projeler"]}
+
+    def test_gorev_yoksa_komut_onerir_ve_kapanmaz(self) -> None:
+        v = koordinator.dogrulama_verisi(self.ayar, "S-1")
+        self.assertEqual([p["komut"] for p in v["projeler"]], ['yh fikir "[S-1] ortak hata" --motor "Oteki"'])
+        self.assertFalse(v["kapanabilir"])
+        once = self.kayit.read_bytes()
+        with self.assertRaisesRegex(YhHata, r"Oteki \(görev yok\)"):
+            koordinator.sorun_kapat(self.ayar, "S-1")
+        self.assertEqual(self.kayit.read_bytes(), once)
+
+    def test_acik_is_ve_yerlesmemis_fikir_acik_sayilir(self) -> None:
+        fikir.ac(yukle(self.diger), "[S-1] ortak hata")
+        self.assertEqual(self.durumlar(), {"Oteki": "açık"})
+
+    def test_commit_ya_da_test_eksikse_kanitsiz(self) -> None:
+        self.gorev_ekle(self.diger, "x", "test 3/3")
+        p = koordinator.dogrulama_verisi(self.ayar, "S-1")["projeler"][0]
+        self.assertEqual(p["durum"], "kanıtsız")
+        self.assertIn("commit yok", p["ayrinti"])
+
+    def test_test_ve_commit_kanitiyla_birlikte_kapanir(self) -> None:
+        self.gorev_ekle(self.diger, "x", "commit abc1234 · test 3/3")
+        with mock.patch("yolharitasi.kanit.commit_var", return_value=True):
+            self.assertEqual(self.durumlar(), {"Oteki": "doğrulandı"})
+            once = {p: p.read_bytes() for p in self.diger.rglob("*") if p.is_file()}
+            self.assertTrue(koordinator.sorun_kapat(self.ayar, "S-1")["kapali"])
+        self.assertIn('durum = "kapandı"', self.kayit.read_text(encoding="utf-8"))
+        self.assertTrue(koordinator.dogrulama_verisi(self.ayar, "S-1")["kapali"])
+        self.assertEqual(once, {p: p.read_bytes() for p in self.diger.rglob("*") if p.is_file()})
+
+    def test_bir_proje_eksikse_hicbiri_kapanmaz(self) -> None:
+        metin = self.kayit.read_text(encoding="utf-8")
+        self.kayit.write_text(
+            metin.replace('ad = "Oteki"\n', f'ad = "Oteki"\nust = "{self.ayar.ad}"\n'), encoding="utf-8", newline="\n"
+        )
+        self.gorev_ekle(self.diger, "x", "commit abc1234 · test 3/3")
+        with mock.patch("yolharitasi.kanit.commit_var", return_value=True):
+            self.assertEqual(self.durumlar(), {"Oteki": "doğrulandı", self.ayar.ad: "görev yok"})
+            with self.assertRaisesRegex(YhHata, "görev yok"):
+                koordinator.sorun_kapat(self.ayar, "S-1")
+
+    def test_bilinmeyen_sorun(self) -> None:
+        with self.assertRaisesRegex(YhHata, "bilinmeyen düğüm"):
+            koordinator.dogrulama_verisi(self.ayar, "S-9")
 
 
 class GecisKartiTesti(KasaTesti):

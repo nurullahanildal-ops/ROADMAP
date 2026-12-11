@@ -17,22 +17,30 @@ son test; en çok `KART_SINIR` satır, salt okunur. Projenin yolu yalnız ayarda
 
 EKO-VRZ-4a: arbiter görüntüsü (boş VRAM, commit belleği; `kaynak.oku`) koordinatör girdisine (`Dagitim.kaynak`) ve nabza
 (`nabiz_kaynagi`) katılır. İşi elemez, sırayı değiştirmez: dağıtım kuralı yukarıdaki dört koşuldur (K-0655).
+
+EKO-VRZ-6a: çapraz proje sorun. Tek sorun kimliği `S`; etkilenen projedeki doğrulama görevi, başlığında `[S]` geçen fikrin
+maddeleri (ya da başlığında `[S]` geçen madde). `dogrulama_verisi` öteki projeleri yalnız okur; `sorun_kapat` her projede
+test + commit kanıtı varsa bu projedeki sorun kaydını kapatır, biri eksikse hiçbir şey yazmaz.
 """
 
 from __future__ import annotations
 
 import dataclasses
+import os
+import re
+import tomllib
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from .. import bilgi, ekip, git, makine, olay, sahiplik, sira, uzak
+from .. import bilgi, ekip, fikir, git, kanit, makine, olay, sahiplik, sira, uzak
 from ..ayar import AYAR_ADI, Ayar, motorlar, yukle
 from ..bicim import Madde
 from ..gorunum import sayilar
 from ..harita import Harita
 from ..hata import YhHata
-from . import katalog, kaynak
+from . import grafik, katalog, kaynak
 
 KART_SINIR = 60
 SATIR_SINIR = 140
@@ -40,6 +48,7 @@ IS_SINIR = 8
 KARAR_SINIR = 5
 DOSYA_SINIR = 8
 PROJE_SINIR = 6
+KAPALI = "kapandı"
 
 
 @dataclass(frozen=True)
@@ -265,3 +274,139 @@ def gecis_karti(v: dict[str, Any]) -> str:
     else:
         satirlar.append("- kayıt yok")
     return "\n".join(_kisa(x) for x in satirlar[:KART_SINIR])
+
+
+def _fikirler(hedef: Ayar, isaret: str) -> list[str]:
+    """Başlığında sorun işareti geçen, reddedilmemiş fikirlerin kimlikleri."""
+    sonuc = []
+    for yol in sorted(bilgi.klasor(hedef, "fikir").glob("F-*.md")):
+        satirlar = yol.read_text(encoding="utf-8").splitlines()
+        baslik = next((s for s in satirlar if s.startswith("# ")), "")
+        if isaret in baslik.casefold():
+            kart = fikir.kart_oku(yol)
+            if kart.durum != "reddedildi":
+                sonuc.append(kart.id)
+    return sonuc
+
+
+def _kanit_eksigi(hedef: Ayar, m: Madde) -> str:
+    """Maddenin kanıtı test + commit içeriyorsa boş, yoksa neden."""
+    try:
+        turler = kanit.denetle(m.deger("kanit") or "", hedef.kod_kok)
+    except YhHata as e:
+        return f"{m.kod}: {e}"
+    eksik = [t for t in ("test", "commit") if t not in turler]
+    return f"{m.kod}: kanıtta {' ve '.join(eksik)} yok" if eksik else ""
+
+
+def _proje_dogrulamasi(ayar: Ayar, ad: str, sorun: str) -> dict[str, Any]:
+    def sonuc(durum: str, ayrinti: str = "", maddeler: Iterable[str] = ()) -> dict[str, Any]:
+        return {"proje": ad, "durum": durum, "ayrinti": ayrinti, "maddeler": list(maddeler)}
+
+    isaret = f"[{sorun}]".casefold()
+    try:
+        _, kok = _hedef(ayar, ad)
+        if not (kok / AYAR_ADI).is_file():
+            return sonuc("yol yok", f"yh kurulu değil ya da klasör yok ({kok})")
+        hedef = dataclasses.replace(yukle(kok), salt_okuma=True)
+        h = Harita.yukle(hedef)
+        fikirler = _fikirler(hedef, isaret)
+    except (YhHata, OSError, ValueError) as e:
+        return sonuc("yol yok", str(e))
+    maddeler: dict[str, Madde] = {}
+    bekleyen = []
+    for f in fikirler:
+        desen = re.compile(rf"\b{re.escape(f)}\b")
+        bagli = [m for m in h.maddeler.values() if any(desen.search(v) for v in m.alanlar.get("kaynak", []))]
+        if not bagli:
+            bekleyen.append(f)
+        maddeler.update((m.id, m) for m in bagli)
+    maddeler.update((m.id, m) for m in h.maddeler.values() if isaret in m.baslik.casefold())
+    isler = [m for m in maddeler.values() if m.yaprak and m.kutu != "-"]  # iptal edilen iş doğrulama sayılmaz
+    kodlar = [m.kod for m in isler]
+    acik = [m.kod for m in isler if m.kutu != "x"] + bekleyen
+    if acik:
+        return sonuc("açık", ", ".join(acik), kodlar)
+    if not isler:
+        return sonuc("görev yok")
+    eksik = [x for x in (_kanit_eksigi(hedef, m) for m in isler) if x]
+    if eksik:
+        return sonuc("kanıtsız", "; ".join(eksik), kodlar)
+    return sonuc("doğrulandı", maddeler=kodlar)
+
+
+def _sorun_kaydi(dizin: Path, sorun: str) -> tuple[Path, int, dict[str, Any]]:
+    """Sorunun (dosya, dosyadaki sırası, belge) bilgisi; yoksa YhHata."""
+    for ad, belge in katalog._oku(dizin)[0]:
+        liste = belge.get("sorun", [])
+        for i, k in enumerate(liste if isinstance(liste, list) else []):
+            if isinstance(k, dict) and str(k.get("id", "")).strip() == sorun:
+                return dizin / ad, i, belge
+    raise YhHata(f"sorun kaydı yok: {sorun}")
+
+
+def dogrulama_verisi(ayar: Ayar, aranan: str) -> dict[str, Any]:
+    """Sorunun etkilediği her projede doğrulama durumu. Hiçbir şey yazmaz."""
+    dizin = ayar.harita / "eko"
+    try:
+        sorun, baslik, adlar = grafik.sorun_projeleri(grafik.yukle(dizin), aranan)
+    except ValueError as e:
+        raise YhHata(str(e)) from e
+    projeler = [_proje_dogrulamasi(ayar, ad, sorun) for ad in adlar]
+    gorev = f"[{sorun}] {baslik}".replace('"', "'")
+    for p in projeler:
+        if p["durum"] == "görev yok":
+            motor = "" if p["proje"].casefold() == ayar.ad.casefold() else f' --motor "{p["proje"]}"'
+            p["komut"] = f'yh fikir "{gorev}"{motor}'
+    _, i, belge = _sorun_kaydi(dizin, sorun)
+    return {
+        "sorun": sorun,
+        "baslik": baslik,
+        "projeler": projeler,
+        "kapanabilir": bool(projeler) and all(p["durum"] == "doğrulandı" for p in projeler),
+        "kapali": belge["sorun"][i].get("durum") == KAPALI,
+    }
+
+
+def _durum_yaz(yol: Path, sira_no: int) -> None:
+    """`sira_no` numaralı `[[sorun]]` bloğuna durum yazar; sonuç beklenen belge değilse dosyaya dokunmaz."""
+    metin = yol.read_bytes().decode("utf-8")
+    beklenen = tomllib.loads(metin)
+    beklenen["sorun"][sira_no]["durum"] = KAPALI
+    satirlar = metin.split("\n")
+    baslar = [n for n, s in enumerate(satirlar) if re.match(r"\s*\[\[\s*sorun\s*\]\]", s)]
+    if sira_no < len(baslar):
+        bas = baslar[sira_no]
+        son = next((n for n in range(bas + 1, len(satirlar)) if satirlar[n].lstrip().startswith("[")), len(satirlar))
+        yeni = f'durum = "{KAPALI}"' + ("\r" if satirlar[bas].endswith("\r") else "")
+        eski = next((n for n in range(bas + 1, son) if re.match(r"\s*durum\s*=", satirlar[n])), None)
+        if eski is None:
+            satirlar.insert(bas + 1, yeni)
+        else:
+            satirlar[eski] = yeni
+        sonuc = "\n".join(satirlar)
+        try:
+            uydu = tomllib.loads(sonuc) == beklenen
+        except tomllib.TOMLDecodeError:
+            uydu = False
+        if uydu:
+            gecici = yol.with_name(yol.name + ".tmp")
+            gecici.write_bytes(sonuc.encode("utf-8"))
+            os.replace(gecici, yol)
+            return
+    raise YhHata(f'{yol.name}: sorun kaydı güvenle değiştirilemedi; elle durum = "{KAPALI}" yaz')
+
+
+def sorun_kapat(ayar: Ayar, aranan: str) -> dict[str, Any]:
+    """Birlikte kapanış: etkilenen her proje doğrulandıysa sorun kaydını kapatır, yoksa YhHata."""
+    v = dogrulama_verisi(ayar, aranan)
+    if v["kapali"]:
+        return v
+    if ayar.salt_okuma:
+        raise YhHata(f"{ayar.ad}: salt okunur ayar, yazılmaz")
+    if not v["kapanabilir"]:
+        eksik = ", ".join(f"{p['proje']} ({p['durum']})" for p in v["projeler"] if p["durum"] != "doğrulandı")
+        raise YhHata(f"{v['sorun']} kapanamaz: {eksik or 'etkilenen proje kaydı yok'}")
+    yol, i, _ = _sorun_kaydi(ayar.harita / "eko", v["sorun"])
+    _durum_yaz(yol, i)
+    return {**v, "kapali": True}

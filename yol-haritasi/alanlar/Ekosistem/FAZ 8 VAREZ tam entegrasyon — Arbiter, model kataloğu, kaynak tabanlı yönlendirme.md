@@ -73,14 +73,16 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - dosyalar:: motor/yolharitasi/cli.py
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **6** Çapraz proje sorun yürütme [id:: eko-vrz-6] [dependsOn:: eko-vrz-4] ^eko-vrz-6
+- [x] **6** Çapraz proje sorun yürütme [id:: eko-vrz-6] [dependsOn:: eko-vrz-4] ^eko-vrz-6
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **6a** Tek sorun, bağlı doğrulama [id:: eko-vrz-6a] ^eko-vrz-6a
+  - [x] **6a** Tek sorun, bağlı doğrulama [id:: eko-vrz-6a] ^eko-vrz-6a
     - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
     - dosyalar:: motor/yolharitasi/eko/grafik.py, motor/yolharitasi/eko/koordinator.py, tests/test_eko_koord.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 39/39 (test_altsurec_kodlama, test_eko_grafik, test_eko_koord, test_eko_motor_kaydi_12b); ruff temiz; mypy 188 dosya temiz; dosya: motor/yolharitasi/eko/koordinator.py
+    - bulunan:: 0/1
 - [ ] **7** Orkestrasyon köprüsü [id:: eko-vrz-7] ^eko-vrz-7
   - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
   - efor:: sonnet-medium
