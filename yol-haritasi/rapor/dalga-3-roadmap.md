@@ -28,10 +28,10 @@ Aracın referans sayacı 200'de doluyor (197'si `.yolharitasi/` çalışma durum
 | Görev `\yh-ekip-dinle` | `yh.py` ve `--kok` | görev yeni yolla güncellenir (önce XML yedeği) |
 | `.git/config` | 2 birleştirme sürücüsü | yeni yola çevrilir (1 satır daha: dizüstünün uzak adresi, bu makinenin yolu değil) |
 | `.claude/settings.local.json` | 2 | yeni yola çevrilir |
-| `.yolharitasi.toml` | `klon_klasoru` | yeni yola çevrilir |
+| `.yolharitasi.toml` | `klon_klasoru` | değişmez: laptop klonunun yolu (katılım kartı) |
 | `~/.yolharitasi/makineler.toml` | `kok` | hangi makinenin kopyası olduğu bakılıp düzeltilir |
 | Claude hafızası `~/.claude/projects/c--Projeler-yol-haritasi/memory` | 14 dosya | `C--VAREZ-SIRKET-00-YOL-HARITASI-ROADMAP` altına kopyalanır (ikinci hesapta varsa o da) |
-| git'te izlenen dosyalar | 66 | karar, sorun, rapor ve belgeler tarihçe; yalnız `.yolharitasi.toml` değişir |
+| git'te izlenen dosyalar | 66 | karar, sorun, rapor ve belgeler tarihçe; hiçbiri değişmez |
 
 Plugin kayıtlarında eski yol yok. Masaüstü kısayollarında eşleşme çıkmadı. `~/.claude/skills` altında depoya bağlantı yok.
 Dizüstünün masaüstüne `ssh` ile eski yoldan bağlanıp bağlanmadığı buradan görülemez: taşımadan sonra dizüstünde bakılır.
@@ -65,12 +65,12 @@ Geri dönüş: ayar dosyaları ve görev XML yedeğinden döner, eski klasör ku
   (`.git/gk/config` erişim zamanı, `.git/objects/info/commit-graphs/*`). `git commit-graph verify` ve `git fsck` temiz.
 - Adım 4: iki `settings.json` (9 + 8 satır), `yh-kurulum.json` (iki hesap, kurulum yeni yerden `--guncelle` ile
   yenilendi), `~/.claude.json` yeni proje kaydı, görev `\yh-ekip-dinle`, `.git/config` iki birleştirme sürücüsü,
-  `.claude/settings.local.json`, `.yolharitasi.toml` `klon_klasoru` yeni yola çevrildi. `makineler.toml` `kok` laptop'un
-  kendi kopyası: değişmedi. Hafıza 14 dosya `c--VAREZ-SIRKET-00-YOL-HARITASI-ROADMAP` altına kopyalandı (ikinci hesapta
+  `.claude/settings.local.json` yeni yola çevrildi. `.yolharitasi.toml` `klon_klasoru` ve `makineler.toml` `kok` laptop'un
+  klonu (katılım kartında `git clone` hedefi): değişmedi (önce yanlışlıkla çevrilip `fd84eb5c` sonrası geri alındı). Hafıza 14 dosya `c--VAREZ-SIRKET-00-YOL-HARITASI-ROADMAP` altına kopyalandı (ikinci hesapta
   hafıza yok). `git worktree repair`: 8 iş ağacı yeni yolu gösteriyor. `git log --all` iki yerde eşit (1 907 satır);
-  `git status` farkı yalnız `.yolharitasi.toml`. Ayar ve görev yedekleri: `C:\VAREZ_BACKUPS\tasima\2026-12-11\ayarlar\`.
+  `git status` iki yerde aynı. Ayar ve görev yedekleri: `C:\VAREZ_BACKUPS\tasima\2026-12-11\ayarlar\`.
 - Adım 5: unittest 4 267 test, 1 başarısız: `test_depo_dizini_sinirda` (`hafiza/00_INDEX.md` 18 488 > 18 432 bayt),
   eski yerde de aynı şekilde düşüyor; taşımadan bağımsız. `yh kos durum`, kanca (`istek`), durum satırı yeni yoldan
   çalışıyor. Görev açıldı (Ready). Eski klasör `C:\Projeler\yol-haritasi` yerinde; karantina ayrı onay.
-- Açık: `.yolharitasi.toml` commit'lenmedi; laptop'ta `ssh` ile eski yola bağlantı bakılmadı; bundle
+- Açık: laptop'ta `ssh` ile eski yola bağlantı bakılmadı; bundle
   `90-YEDEKLER\` içinde, oradaki README yedeği `C:\VAREZ_BACKUPS` ister.

@@ -140,7 +140,7 @@ katilim_makine = "laptop"
 lan_ip = "10.77.0.1"
 laptop_ip = "10.77.0.2"
 gitea_klasor = 'C:\VAREZ-SIRKET\80-SERVIS\gitea'
-klon_klasoru = 'C:\VAREZ-SIRKET\00-YOL-HARITASI\ROADMAP'
+klon_klasoru = 'C:\Projeler\yol-haritasi'
 yh_adres = "https://github.com/nurullahanildal-ops/ROADMAP"
 ilk_gorevler = ["EKO-KTL-2a", "EKO-KTL-2b", "EKO-KTL-3a"]
 
