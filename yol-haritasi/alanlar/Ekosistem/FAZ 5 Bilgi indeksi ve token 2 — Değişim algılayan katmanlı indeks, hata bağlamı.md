@@ -78,3 +78,9 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
     - dosyalar:: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
     - sade:: Yeni ölçüm sayıları rapora yazılsın, eskisiyle karşılaştırılsın
     - oncelik:: P3
+- [ ] **13** Okuma kancasını kullanıcı kurulumuna da ekle (kur_kullanici) [id:: eko-idx-13] ^eko-idx-13
+  - efor:: sonnet-medium
+  - dosyalar:: kur_kullanici.py,tests/test_eklenti.py
+  - sade:: Okuma ölçümü bu makinede de kendiliğinden çalışsın diye kurulum güncellensin
+  - kuyruk:: sonra
+  - bulundu:: eko-idx-6

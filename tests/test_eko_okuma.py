@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import io
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -98,6 +100,21 @@ class OkumaTest(unittest.TestCase):
         with mock.patch("yolharitasi.saglayici.kanca_girdisi_oku", side_effect=ValueError), redirect_stdout(cikti):
             self.assertEqual(okuma.main([]), 0)
         self.assertEqual(cikti.getvalue(), "")
+
+    def test_kanca_baslaticisi_gunluge_yazar(self) -> None:
+        depo = Path(__file__).resolve().parent.parent
+        kancalar = json.loads((depo / "hooks" / "hooks.json").read_text(encoding="utf-8"))["hooks"]["PostToolUse"]
+        grup = [g for g in kancalar if g["hooks"][0]["command"].endswith(" okuma")]
+        self.assertEqual([g["matcher"] for g in grup], ["|".join(okuma.ARACLAR)])
+        r = subprocess.run(
+            [sys.executable, str(depo / "hooks" / "yh_kanca.py"), "okuma"],
+            input=json.dumps(self._girdi()).encode("utf-8"),
+            capture_output=True,
+            timeout=60,
+            check=False,
+        )
+        self.assertEqual((r.returncode, r.stdout), (0, b""))
+        self.assertEqual(okuma.oku(self._gunluk())[0]["dosya"], "a.py")
 
     def test_gercek_token_tek_aracli_temiz_cagri(self) -> None:
         def cagri(no: str, girdi: int, *araclar: str) -> dict[str, Any]:

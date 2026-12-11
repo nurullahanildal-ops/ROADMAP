@@ -18,7 +18,7 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 2648/2648 (15 atlandı; etkilenen liste + test_eko_okuma); test_eko_okuma 6/6; ruff temiz; mypy motor 188 dosya temiz; dosya: motor/yolharitasi/eko/okuma.py, motor/yolharitasi/olcum.py, tests/test_eko_okuma.py; kanca bağlaması EKO-IDX-6
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **1b** Taban [id:: eko-idx-1b] [dependsOn:: eko-idx-1a] ^eko-idx-1b
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: yol-haritasi/rapor/
@@ -95,13 +95,14 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
     - sorun:: S-0239
     - bulunan:: 1/2
     - kanit:: ölçüm: 3 görev indeksli 35 okuma çağrısı 104399 bayt, taban 36 çağrı 109920 bayt (−%5); oturum girdisi 1438439 / 1292542 (+%11); yüzdeler yeniden hesaplandı · karar: vektör DB kurulmaz (kazanç ölçülmedi, indeks okuma akışına girmiyor) · dosya: yol-haritasi/rapor/eko-idx-5a-karsilastirma.md
-- [ ] **6** Okuma günlüğü kancasını bağla (PostToolUse) [id:: eko-idx-6] ^eko-idx-6
+- [x] **6** Okuma günlüğü kancasını bağla (PostToolUse) [id:: eko-idx-6] ^eko-idx-6
   - efor:: sonnet-medium
-  - dosyalar:: hooks/hooks.json,hooks/yh_kanca.py
+  - dosyalar:: hooks/hooks.json, hooks/yh_kanca.py, tests/test_eko_okuma.py
   - sade:: Okuma ölçümü her araçtan sonra kendiliğinden çalışsın; taban ölçümden önce gerekli
   - kuyruk:: sonra
   - bulundu:: eko-idx-1a
   - oncelik:: P3
+  - kanit:: test 104/104 tests.test_eko_okuma tests.test_altsurec_kodlama tests.test_baslatici tests.test_eklenti tests.test_kanca_sikistirma tests.test_koruma tests.test_satir_sonu_lf tests.test_altsurec_temp tests.test_acik_stdin tests.test_sure_siniri_onlem · ruff/mypy temiz · dosya: hooks/hooks.json, hooks/yh_kanca.py, tests/test_eko_okuma.py
 - [x] **7** Çözüm: Skill önerisi: «eko-idx» iş türü tekrarlıyor [id:: eko-idx-7] ^eko-idx-7
   - oncelik:: P2
   - sorun:: S-0223
