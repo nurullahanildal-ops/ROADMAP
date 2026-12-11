@@ -121,6 +121,18 @@ class WindowsYolTest(_Agac):
         self.assertEqual(set(sonuc.atlanan), {"nokta.", "bosluk "})
         self.assertEqual(set(self._ozetler(sonuc.db)), {".yolharitasi.toml"})
 
+    @unittest.skipUnless(os.name == "nt", "sondaki nokta / boşluk kırpması Windows'a özgü")
+    def test_sonu_noktali_ad_komsunun_icerigiyle_kaydedilmez(self) -> None:
+        self._yaz("komsu", "komsu")
+        self._yaz("Alt/dosya.txt", "komsu")
+        for goreli in ("komsu.", "komsu ", "Alt./dosya.txt"):
+            os.makedirs(_uzun((self.kok / goreli).parent), exist_ok=True)
+            with open(_uzun(self.kok / goreli), "wb") as f:
+                f.write(b"kendi")
+        sonuc = indeks.indeksle(self.kok)
+        self.assertEqual(set(sonuc.atlanan), {"komsu.", "komsu ", "Alt."})
+        self.assertEqual(set(self._ozetler(sonuc.db)), {".yolharitasi.toml", "komsu", "Alt/dosya.txt"})
+
     @unittest.skipUnless(os.name == "nt", "bayt aralığı kilidi Windows'ta okumayı engeller")
     def test_kilitli_dosya_atlanir_tarama_surer(self) -> None:
         import msvcrt

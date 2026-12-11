@@ -8,6 +8,7 @@ Modül haritası: `anma` dosyada geçen ham adları tutar (artımlı taşınır)
 çözülenleridir; dosya eklenip silinebildiği için her taramada yeniden çözülür. Ağaç dışı modüller kenar olmaz.
 
 Sembol indeksi: `sembol` Python def / class ile JS function / class adlarını satır numarasıyla tutar; `ara` sorgular.
+Python tanımının son satırı (`bitis`) da tutulur: iş paketi okunacak aralığı verir (EKO-IDX-11); JS'te 0'dır.
 """
 
 from __future__ import annotations
@@ -33,7 +34,7 @@ from ..ayar import AYAR_ADI
 from ..hata import YhHata
 
 ONTANIM_KOK = r"C:\VAREZ-SIRKET\04-INDEKS"
-SEMA_SURUMU = 3
+SEMA_SURUMU = 4
 
 _JS = (".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx")
 _VERI = (".toml", ".json")
@@ -91,6 +92,11 @@ def _bag_mi(yol: Path) -> bool:
     return stat.S_ISLNK(st.st_mode) or junction
 
 
+def _kirpilan(ad: str) -> bool:
+    """Windows sondaki nokta / boşluğu kırpar: `a.` açılınca komşu `a` okunur. Böyle ad indekslenmez."""
+    return os.name == "nt" and ad.endswith((".", " "))
+
+
 def _gez(kok: Path, disla: Path, atlanan: list[str]) -> Iterator[Path]:
     def hata(e: OSError) -> None:
         atlanan.append(Path(e.filename).relative_to(kok).as_posix())
@@ -102,14 +108,14 @@ def _gez(kok: Path, disla: Path, atlanan: list[str]) -> Iterator[Path]:
             alt = dizin / ad
             if ad.casefold() in _ATLANAN or alt == disla:
                 continue
-            if _bag_mi(alt):
+            if _kirpilan(ad) or _bag_mi(alt):
                 atlanan.append(alt.relative_to(kok).as_posix())
                 continue
             kalan.append(ad)
         klasorler[:] = kalan  # os.walk yalnız kalanlara iner
         for ad in sorted(dosyalar):
             yol = dizin / ad
-            if _bag_mi(yol):
+            if _kirpilan(ad) or _bag_mi(yol):
                 atlanan.append(yol.relative_to(kok).as_posix())
                 continue
             yield yol
@@ -181,18 +187,18 @@ def _anilanlar(goreli: str, icerik: bytes) -> list[str]:
     return sorted(adlar)
 
 
-def _py_semboller(dugum: ast.AST, onek: str = "") -> Iterator[tuple[str, str, int]]:
+def _py_semboller(dugum: ast.AST, onek: str = "") -> Iterator[tuple[str, str, int, int]]:
     for d in ast.iter_child_nodes(dugum):
         if isinstance(d, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             ad = onek + d.name
-            yield ad, "class" if isinstance(d, ast.ClassDef) else "def", d.lineno
+            yield ad, "class" if isinstance(d, ast.ClassDef) else "def", d.lineno, d.end_lineno or 0
             yield from _py_semboller(d, ad + ".")
         else:  # `if` / `try` içindeki tanımlar
             yield from _py_semboller(d, onek)
 
 
-def _semboller(goreli: str, icerik: bytes) -> list[tuple[str, str, int]]:
-    """(ad, tür, satır). Python'da ad niteliklidir (`Sinif.yontem`). Ayrıştırılamayan dosya boş döner."""
+def _semboller(goreli: str, icerik: bytes) -> list[tuple[str, str, int, int]]:
+    """(ad, tür, satır, son satır). Python'da ad niteliklidir (`Sinif.yontem`). Ayrıştırılamayan dosya boş döner."""
     uzanti = posixpath.splitext(goreli)[1].lower()
     try:
         if uzanti == ".py":
@@ -207,7 +213,7 @@ def _semboller(goreli: str, icerik: bytes) -> list[tuple[str, str, int]]:
     # yorum ve dize boşaltılır, satır sayısı korunur
     # ponytail: regex; yalnız `function` / `class` adları (ok fonksiyonu ve yöntem yok), gerekirse ayrıştırıcı
     metin = _JS_YORUM.sub(lambda m: " " + "\n" * m[0].count("\n"), icerik.decode("utf-8", "replace"))
-    return [(m[2], m[1], metin.count("\n", 0, m.start()) + 1) for m in _JS_SEMBOL.finditer(metin)]
+    return [(m[2], m[1], metin.count("\n", 0, m.start()) + 1, 0) for m in _JS_SEMBOL.finditer(metin)]
 
 
 def _py_coz(goreli: str, ad: str, dosyalar: set[str], moduller: dict[str, list[str]]) -> str | None:
@@ -303,7 +309,7 @@ def _git_degisen(kok: Path) -> set[str]:
     return set(r.stdout.decode("utf-8", "replace").split("\0")) - {""}
 
 
-_Semboller = dict[str, list[tuple[str, str, int]]]
+_Semboller = dict[str, list[tuple[str, str, int, int]]]
 
 
 def _eski(db: Path) -> tuple[dict[str, tuple[int, int, str]], dict[str, list[str]], _Semboller]:
@@ -319,8 +325,8 @@ def _eski(db: Path) -> tuple[dict[str, tuple[int, int, str]], dict[str, list[str
             for yol, ad in bag.execute("SELECT yol, ad FROM anma"):
                 anilan.setdefault(yol, []).append(ad)
             semboller: _Semboller = {}
-            for yol, ad, tur, satir in bag.execute("SELECT yol, ad, tur, satir FROM sembol"):
-                semboller.setdefault(yol, []).append((ad, tur, satir))
+            for yol, ad, tur, satir, bitis in bag.execute("SELECT yol, ad, tur, satir, bitis FROM sembol"):
+                semboller.setdefault(yol, []).append((ad, tur, satir, bitis))
             return kayitlar, anilan, semboller
     except sqlite3.Error:
         return {}, {}, {}
@@ -381,8 +387,11 @@ def indeksle(kok: Path) -> Sonuc:
             bag.execute("CREATE TABLE anma (yol TEXT NOT NULL, ad TEXT NOT NULL)")
             bag.executemany("INSERT INTO anma VALUES (?, ?)", [(y, a) for y, adlar in anilan.items() for a in adlar])
             bag.execute("DROP TABLE IF EXISTS sembol")
-            bag.execute("CREATE TABLE sembol (yol TEXT NOT NULL, ad TEXT NOT NULL, tur TEXT NOT NULL, satir INTEGER NOT NULL)")
-            bag.executemany("INSERT INTO sembol VALUES (?, ?, ?, ?)", [(y, *t) for y, ts in semboller.items() for t in ts])
+            bag.execute(
+                "CREATE TABLE sembol (yol TEXT NOT NULL, ad TEXT NOT NULL, tur TEXT NOT NULL,"
+                " satir INTEGER NOT NULL, bitis INTEGER NOT NULL)"
+            )
+            bag.executemany("INSERT INTO sembol VALUES (?, ?, ?, ?, ?)", [(y, *t) for y, ts in semboller.items() for t in ts])
             bag.execute("DROP TABLE IF EXISTS kenar")
             bag.execute(
                 "CREATE TABLE kenar (kaynak TEXT NOT NULL, tur TEXT NOT NULL, hedef TEXT NOT NULL,"

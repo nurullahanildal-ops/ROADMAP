@@ -9,7 +9,8 @@ oncelik: hemen
 merdiven: 5
 dogrulandi: hayir
 maddeler: eko-idx-1, eko-idx-1a, eko-idx-1b, eko-idx-2, eko-idx-2a, eko-idx-2b, eko-idx-2c, eko-idx-2d, eko-idx-3, eko-idx-3a, eko-idx-3b, eko-idx-4, eko-idx-4a, eko-idx-5, eko-idx-5a
-ilerleme: 14/15
+ilerleme: 15/15
+uygulandi: 2026-12-11
 ---
 # F-0077 FAZ 5 Bilgi indeksi ve token: metadata hash indeksi, katmanlı bağlam, okuma ölçümü
 

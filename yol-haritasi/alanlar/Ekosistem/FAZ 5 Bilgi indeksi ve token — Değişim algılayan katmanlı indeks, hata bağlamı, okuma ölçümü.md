@@ -71,7 +71,7 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 1531/1531 (6 atlandı) bağlı test listesi, tests.test_eko_baglam dahil · ruff/mypy temiz · dosya: motor/yolharitasi/eko/baglam.py, motor/yolharitasi/cli.py, tests/test_eko_baglam.py
-- [ ] **4** Büyük ağaç ve uç durum testleri [id:: eko-idx-4] [dependsOn:: eko-idx-2] ^eko-idx-4
+- [x] **4** Büyük ağaç ve uç durum testleri [id:: eko-idx-4] [dependsOn:: eko-idx-2] ^eko-idx-4
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
   - [x] **4a** 100k dosya [id:: eko-idx-4a] ^eko-idx-4a
@@ -81,7 +81,7 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 7/7 tests.test_eko_indeks_buyuk (YH_BUYUK_DOSYA=100000) · ölçüm: 100001 dosya, ilk 35.0 sn, artımlı değişiklik yok 3.8 sn, 11 değişen 3.7 sn · tests.test_altsurec_kodlama 1/1 · ruff/mypy temiz · dosya: tests/test_eko_indeks_buyuk.py
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [x] **5** Tasarruf karşılaştırması [id:: eko-idx-5] [dependsOn:: eko-idx-1, eko-idx-3] ^eko-idx-5
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
