@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import tempfile
 import tomllib
 import unittest
 from pathlib import Path
+from unittest import mock
 
+from yolharitasi import cli
 from yolharitasi.bilgi import Karar
 from yolharitasi.eko import katalog, yetenek
 from yolharitasi.hata import YhHata
@@ -116,6 +120,43 @@ class Yayin(unittest.TestCase):
             self._yayimla("1.0")
         with self.assertRaisesRegex(YhHata, "kimliği"):
             yetenek.yayimla(self.dizin, "../kacak", "1.0.0", _git)
+
+class Komut(unittest.TestCase):
+    """EKO-BYN-8: `yh eko yetenek yayimla` yayın kapısını çağırır."""
+
+    def setUp(self) -> None:
+        gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(gecici.cleanup)
+        self.kok = Path(gecici.name)
+        (self.kok / ".yolharitasi.toml").write_text('[proje]\nad = "p"\n', encoding="utf-8")
+
+    def _kos(self, *arg: str) -> tuple[int, str]:
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti), contextlib.redirect_stderr(cikti):
+            kod = cli.main(["--kok", str(self.kok), "eko", *arg])
+        return kod, cikti.getvalue()
+
+    def test_komut_kapiya_gider(self) -> None:
+        with mock.patch.object(yetenek, "yayimla") as kapi:
+            kod, cikti = self._kos("yetenek", "yayimla", "plan.ozet", "--surum", "1.0.0", "--karar", "K-0001")
+
+        self.assertEqual(kod, 0, cikti)
+        self.assertIn("yayımlandı: plan.ozet 1.0.0", cikti)
+        dizin, kimlik, surum, _, _, karar = kapi.call_args.args
+        self.assertEqual((dizin.name, kimlik, surum, karar), ("eko", "plan.ozet", "1.0.0", "K-0001"))
+
+    def test_red_ve_eksik_arguman(self) -> None:
+        for arg, beklenen in (
+            (("yetenek", "yayimla", "plan.ozet", "--surum", "1.0.0"), "yetenek adayı yok"),
+            (("yetenek", "yayimla", "plan.ozet"), "yh eko yetenek yayimla"),
+            (("yetenek", "sil", "plan.ozet", "--surum", "1.0.0"), "yh eko yetenek yayimla"),
+            (("beyin", "sablon", "--surum", "1.0.0"), "--surum ve --karar yalnız"),
+        ):
+            with self.subTest(arg=arg):
+                kod, cikti = self._kos(*arg)
+                self.assertNotEqual(kod, 0)
+                self.assertIn(beklenen, cikti)
+
 
 class Secim(unittest.TestCase):
     """EKO-BYN-6b: yalnız hazır ve sürümü uyan yetenek seçilir."""
