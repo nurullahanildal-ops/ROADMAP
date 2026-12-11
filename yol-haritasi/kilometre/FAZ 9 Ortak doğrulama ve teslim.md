@@ -3,7 +3,7 @@ tur: kilometre
 sira: 8
 kapi: sirali
 dogrulama: py -3.12 -m unittest discover -s tests -t . -p "test_eko_*.py"
-ilerleme: 2/10
+ilerleme: 3/10
 ---
 # FAZ 9 Ortak doğrulama ve teslim
 

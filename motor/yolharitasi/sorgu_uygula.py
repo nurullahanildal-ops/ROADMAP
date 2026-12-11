@@ -320,6 +320,32 @@ def _one_al(h: Harita, kod: str, beklenen: str) -> bool:
     return True
 
 
+def baslik_kes(ozet: str, sinir: int = 80) -> str:
+    """Başlık için özet (K-0769): `sinir` aşılırsa kelime sınırında kesilir; kesikte açık kalan ters tırnak, köşeli ya
+    da normal parantez varsa onun öncesine dönülür. Ters tırnak içindeki parantez sayılmaz."""
+    if len(ozet) <= sinir:
+        return ozet
+    bosluk = max((i for i, c in enumerate(ozet[: sinir + 1]) if c.isspace()), default=0)
+    kes = ozet[: bosluk or sinir].rstrip()
+    acik: list[tuple[str, int]] = []
+    for i, c in enumerate(kes):
+        if acik and acik[-1][0] == "`":
+            if c == "`":
+                acik.pop()
+        elif c in "`([":
+            acik.append((c, i))
+        elif acik and c == {"(": ")", "[": "]"}[acik[-1][0]]:
+            acik.pop()
+    if acik:
+        # ilk açık işaretin öncesi; işaret kelimeye bitişikse (`f(x`) o kelime de atılır
+        bas = kes[: acik[0][1]]
+        if bas and not bas[-1].isspace():
+            parca = bas.rsplit(None, 1)
+            bas = parca[0] if len(parca) == 2 else ""
+        kes = bas.rstrip(" ,;:—-") or re.sub(r"[`(\[]", "", kes)
+    return kes
+
+
 def cevapla(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]], no: str, cevap: str) -> str:
     """Kişi cevabı: karar yaz (kaynak kisi), gerekirse `bulundu::` bağlı madde aç; bulguyu kapat. Tek satır sonuç."""
     b = next((x for x in bulgular if no_esit(x, no) and x.get("durum") is None), None)
@@ -365,14 +391,14 @@ def cevapla(ayar: Ayar, h: Harita, bulgular: list[dict[str, Any]], no: str, ceva
         return satir + f" · madde {onceki} ({birlestir(ayar, onceki, alinti, no)})"
     if dugum:
         m = next(x for x in h.maddeler.values() if x.kod == dugum)
-        yeni = islem.ekle(ayar, m.alan.kod, f"Sorgu düzeltmesi: {ozet[:80]}", bulundu=m.id)
+        yeni = islem.ekle(ayar, m.alan.kod, f"{ONEK}{baslik_kes(ozet)}", bulundu=m.id)
     else:
         # MOT-SRG-7: özette madde kodu yok (karar ya da dosya bulgusu): düzeltme yine maddesiz kalmaz; alan kanıttan
         # (dosyaya bağlı madde, alan notu, kararın düğümü) bulunur, bulunamazsa sorgu aşamasının alanına
         alan = yedek_alan(ayar, h, b)
         if not alan:
             return satir + " · madde açılmadı: alan bulunamadı (yh ekle <alan> … --kaynak " + k.id + ")"
-        yeni = islem.ekle(ayar, alan, f"Sorgu düzeltmesi: {ozet[:80]}", alanlar={"kaynak": k.id})
+        yeni = islem.ekle(ayar, alan, f"{ONEK}{baslik_kes(ozet)}", alanlar={"kaynak": k.id})
     if alinti:
         with olay.Kilit(ayar.durum_dizini):
             islem._alan(ayar, yeni, "alinti", alinti)
@@ -463,7 +489,7 @@ def onceki_duzeltme(ayar: Ayar, ozet: str, alinti: str, dugum: str) -> str:
     h = _H.yukle(ayar)
     hedef = h.maddeler.get(dugum.lower()) if dugum else None
     am = _ALINTI.match(alinti) if alinti else None
-    baslik = _kelimeler(ONEK + ozet[:80])
+    baslik = _kelimeler(ONEK + baslik_kes(ozet))
     acik: list[str] = []
     kapali: list[str] = []
     for m in h.maddeler.values():

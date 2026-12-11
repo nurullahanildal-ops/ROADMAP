@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (1268 / 1304 yaprak) · güncellendi 2026-12-11T03:21:58+03:00
+yol-haritasi · %97 (1269 / 1304 yaprak) · güncellendi 2026-12-11T03:41:03+03:00
 
 ▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|EKO-DSK-3d]]** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP · sırada
   Ekosistem › FAZ 6 C diski ve fiziksel düzen › 3 › 3d
@@ -13,10 +13,6 @@ yol-haritasi · %97 (1268 / 1304 yaprak) · güncellendi 2026-12-11T03:21:58+03:
 3. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-5b|EKO-BYN-5b]] Yetenek arama
 4. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7|EKO-BYN-7]] Kap CLAUDE.md genel beyni içe aktarsın
 5. [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-8|EKO-BYN-8]] Yayımla komutunu yh eko altına bağla
-
-## Kişi kararı bekliyor
-
-- [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-3b|EKO-VRZ-3b]] Bilgisayarlardaki yapay zekâ modellerinin listesini tutacağım. Her modelin parmak izi, boyutu ve hangi bilgisayarda olduğu da yazılacak. Listenin kurallarını tutan ortak dosya bu bilgileri henüz tanımıyor ve o dosya bu işe verilenler arasında değil. Ona da küçük bir ekleme yapayım mı?
 
 ## Engelli
 
@@ -31,4 +27,4 @@ yol-haritasi · %97 (1268 / 1304 yaprak) · güncellendi 2026-12-11T03:21:58+03:
 - [[S-0217 Doublepc harita kopyası herkese açık depoda izsiz]] (guvenlik)
 - [[S-0219 Envanter taraması junction'ı görmüyor, kök dışına]] (guvenlik)
 
-Biten / iptal yaprak: 1297
+Biten / iptal yaprak: 1298
