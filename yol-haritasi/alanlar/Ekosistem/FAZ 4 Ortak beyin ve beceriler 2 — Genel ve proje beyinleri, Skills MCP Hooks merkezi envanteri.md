@@ -37,3 +37,4 @@ kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
   - kuyruk:: sonra
   - bulundu:: eko-byn-1c
   - karar:: K-0897
+  - oncelik:: P3
