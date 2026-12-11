@@ -65,14 +65,16 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - not:: İkinci dağıtıcı yazılmaz: dağıtım kuralı EKO-CKR-3a'da; bu madde yalnız arbiter görüntüsünü (VRAM, commit belleği) nabza ve koordinatör girdisine katar (K-0655)
     - karar:: K-0893
     - kanit:: dosya: motor/yolharitasi/eko/koordinator.py, motor/yolharitasi/ekip_uzak.py (K-0893 onayı), tests/test_eko_koord.py · test 138/138 (test_altsurec_kodlama, test_eko_koord, test_ekip_uzak, test_ekip_kos, test_ekip_esit, test_ekip_gorunum, test_ekip_terk, test_operasyon) · ruff ve mypy temiz · sınır: nabızdaki kaynak alanı uçtan uca sınanmadı, nabiz_kaynagi sınandı
-- [ ] **5** Jarvis köprüsü [id:: eko-vrz-5] [dependsOn:: eko-vrz-1] ^eko-vrz-5
+- [x] **5** Jarvis köprüsü [id:: eko-vrz-5] [dependsOn:: eko-vrz-1] ^eko-vrz-5
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **5a** Jarvis → yh [id:: eko-vrz-5a] [dependsOn:: eko-vrz-7a] ^eko-vrz-5a
+  - [x] **5a** Jarvis → yh [id:: eko-vrz-5a] [dependsOn:: eko-vrz-7a] ^eko-vrz-5a
     - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
-    - dosyalar:: motor/yolharitasi/cli.py
+    - dosyalar:: motor/yolharitasi/cli.py,motor/yolharitasi/eko/katalog.py,tests/test_eko_json.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - karar:: K-0911
+    - kanit:: dosya: motor/yolharitasi/cli.py · dosya: motor/yolharitasi/eko/katalog.py · test 1539/1539 (etkilenen 144 dosya, 6 atlandı) · ruff ve mypy 190 dosya temiz · ölçüm: gerçek haritada sor projeler --json çalıştı · sınır: VAREZ tarafı bu komutu henüz çağırmıyor (K-0911)
 - [x] **6** Çapraz proje sorun yürütme [id:: eko-vrz-6] [dependsOn:: eko-vrz-4] ^eko-vrz-6
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium

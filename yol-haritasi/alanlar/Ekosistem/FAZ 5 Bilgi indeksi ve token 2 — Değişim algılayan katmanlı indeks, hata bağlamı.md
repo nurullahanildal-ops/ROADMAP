@@ -13,6 +13,7 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
   - sade:: Sonu noktalı dosya, aynı adlı komşusunun içeriğiyle kaydedilmesin
   - kuyruk:: sonra
   - bulundu:: eko-idx-4a
+  - oncelik:: P3
 - [ ] **8** Üç taban görevini indeksle yeni oturumlarda yinele [id:: eko-idx-8] [dependsOn:: eko-idx-9] ^eko-idx-8
   - efor:: sonnet-medium
   - dosyalar:: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
@@ -30,3 +31,4 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
   - kuyruk:: sonra
   - bulundu:: eko-idx-8
   - karar:: K-0909
+  - oncelik:: P3

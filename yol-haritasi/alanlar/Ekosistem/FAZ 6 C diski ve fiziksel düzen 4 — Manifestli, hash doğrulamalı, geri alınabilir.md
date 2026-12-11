@@ -42,3 +42,4 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - sade:: Eski klasörü gösteren yarım iş satırı ve cevapsız kalmış eski soru listeden düşer
   - kuyruk:: sonra
   - bulundu:: eko-dsk-22
+  - oncelik:: P3

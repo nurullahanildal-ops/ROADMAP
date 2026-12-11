@@ -118,5 +118,95 @@ class TestEkoVeri(KasaTesti):
         self.assertNotEqual(kod, 0)
 
 
+class TestDurumJson(KasaTesti):
+    """EKO-VRZ-7a: `yh sor durum --json` Varez'in salt okuma aracı."""
+
+    ALANLAR = {"sema", "var", "uretildi", "proje", "yuzde", "sayilar", "yapilan", "siradaki", "sorular", "sorunlar"}
+
+    def calistir(self, *argv, kok=None):
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti):
+            kod = cli.main(["--kok", str(kok or self.kok), "sor", *argv])
+        return kod, cikti.getvalue()
+
+    def agac(self):
+        return {str(p): (p.read_bytes(), p.stat().st_mtime_ns) for p in self.kok.rglob("*") if p.is_file()}
+
+    def test_sabit_bicim(self):
+        kod, metin = self.calistir("durum", "--json")
+        self.assertEqual(kod, 0)
+        v = json.loads(metin)
+        self.assertEqual(set(v), self.ALANLAR)
+        self.assertEqual((v["sema"], v["var"]), (cli.DURUM_SEMA, True))
+        self.assertEqual(set(v["sayilar"]), {"toplam", "biten", "soru", "engelli", "acik_sorun"})
+        self.assertEqual(set(v["siradaki"]), {"id", "kod", "baslik", "yol"})
+        self.assertEqual(len(v["sorular"]), v["sayilar"]["soru"])
+        self.assertEqual(len(v["sorunlar"]), v["sayilar"]["acik_sorun"])
+
+    def test_hicbir_sey_yazmaz(self):
+        once = self.agac()
+        self.calistir("durum", "--json")
+        self.assertEqual(self.agac(), once)
+
+    def test_proje_yoksa_hata_json(self):
+        bos = self._gecici / "bos"
+        bos.mkdir()
+        kod, metin = self.calistir("durum", "--json", kok=bos)
+        self.assertNotEqual(kod, 0)
+        v = json.loads(metin)
+        self.assertEqual((v["sema"], v["var"]), (cli.DURUM_SEMA, False))
+        self.assertTrue(v["neden"])
+
+    def test_bozuk_ayar_hata_json(self):
+        (self.kok / ".yolharitasi.toml").write_text("bicim = [", encoding="utf-8")
+        kod, metin = self.calistir("durum", "--json")
+        self.assertNotEqual(kod, 0)
+        self.assertFalse(json.loads(metin)["var"])
+
+    def test_baska_niyet_json_desteklemez(self):
+        kod, metin = self.calistir("ilerleme", "--json")
+        self.assertNotEqual(kod, 0)
+        self.assertIn("durum", json.loads(metin)["neden"])
+
+
+class TestProjelerJson(KasaTesti):
+    """EKO-VRZ-5a: Jarvis proje listesini `yh sor projeler --json` ile okur."""
+
+    calistir = TestDurumJson.calistir
+    agac = TestDurumJson.agac
+
+    def kayit(self, metin):
+        dizin = self.kok / "yol-haritasi" / "eko"
+        dizin.mkdir(parents=True, exist_ok=True)
+        (dizin / "projeler.toml").write_text(metin, encoding="utf-8")
+
+    def test_liste(self):
+        self.kayit('bicim = 1\n\n[[proje]]\nad = "kurgu"\ntur = "arac"\n')
+        kod, metin = self.calistir("projeler", "--json")
+        self.assertEqual(kod, 0)
+        v = json.loads(metin)
+        self.assertEqual(set(v), {"sema", "var", "uretildi", "projeler", "hatalar"})
+        self.assertEqual((v["sema"], v["var"], v["hatalar"]), (cli.PROJELER_SEMA, True, []))
+        self.assertEqual([(p["ad"], p["tur"]) for p in v["projeler"]], [("kurgu", "arac")])
+
+    def test_bozuk_kayit_bildirilir_hicbir_sey_yazmaz(self):
+        self.kayit("bicim = [")
+        (self.kok / "yol-haritasi" / "_durum").mkdir(exist_ok=True)
+        once = self.agac()
+        kod, metin = self.calistir("projeler", "--json")
+        self.assertEqual(kod, 0)
+        self.assertEqual(len(json.loads(metin)["hatalar"]), 1)
+        self.assertEqual(self.agac(), once)
+
+    def test_proje_yoksa_hata_json(self):
+        bos = self._gecici / "bos"
+        bos.mkdir()
+        kod, metin = self.calistir("projeler", "--json", kok=bos)
+        self.assertNotEqual(kod, 0)
+        v = json.loads(metin)
+        self.assertEqual((v["sema"], v["var"]), (cli.PROJELER_SEMA, False))
+        self.assertTrue(v["neden"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -313,7 +313,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--toplu", action="store_true", help="alan / karar / fikir notlarının amaç adlarını planla")
     k.add_argument("--uygula", action="store_true", help="--toplu planını uygula (yoksa yalnız listeler)")
 
-    k = alt.add_parser("sor", help="sorgulama beyni: niyet ya da serbest metin (§8) · durum --json")
+    k = alt.add_parser("sor", help="sorgulama beyni: niyet ya da serbest metin (§8) · durum | projeler --json")
     k.add_argument("metin", nargs="*")
     k.add_argument("--kisiye", help="süzgeç: kişiye sorulacak soru (§8.3)")
     k.add_argument("--dugum", default="")
@@ -323,7 +323,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--konu", default="")
     k.add_argument("--geri-donussuz", action="store_true")
     k.add_argument("--dogrula", action="store_true", help="kaldigimiz_yer: doğrulama komutunu yeniden çalıştır")
-    k.add_argument("--json", action="store_true", help="yalnız `sor durum`: makine okur durum (salt okur)")
+    k.add_argument("--json", action="store_true", help="yalnız `sor durum` / `sor projeler`: makine okur (salt okur)")
 
     k = alt.add_parser("cevap", help="kişinin cevabı: karar notu, madde [?] -> [ ]")
     k.add_argument("id")
@@ -2024,11 +2024,12 @@ def _ayristir(argv: list[str]) -> argparse.Namespace:
 
 
 DURUM_SEMA = 1  # `yh sor durum --json` biçimi; alan silinir ya da anlamı değişirse artar
+PROJELER_SEMA = 1  # `yh sor projeler --json` biçimi; aynı kural
 
 
 def _durum_verisi(a: argparse.Namespace) -> dict[str, Any]:
     if a.metin != ["durum"] or a.kisiye:
-        raise YhHata("--json yalnız: yh sor durum --json")
+        raise YhHata("--json yalnız: yh sor durum --json | yh sor projeler --json")
     ayar = _ayar(a)
     h = Harita.yukle(ayar)
 
@@ -2055,12 +2056,29 @@ def _durum_verisi(a: argparse.Namespace) -> dict[str, Any]:
     }
 
 
+def _projeler_verisi(a: argparse.Namespace) -> dict[str, Any]:
+    from dataclasses import asdict
+
+    from .eko import katalog
+
+    # günlüksüz okuma (EKO-VRZ-5a): `katalog.projeler` varsayılan olarak bozuk kayıtta olay günlüğüne yazar
+    kat = katalog.projeler(_ayar(a).harita / "eko", gunluk=False)
+    return {
+        "sema": PROJELER_SEMA,
+        "var": True,
+        "uretildi": olay.simdi(),
+        "projeler": [asdict(p) for p in kat.projeler],
+        "hatalar": list(kat.hatalar),
+    }
+
+
 def _durum_json(a: argparse.Namespace) -> int:
-    """Varez salt okuma aracı (EKO-VRZ-7a): hiçbir şey yazmaz; hata da aynı biçimde JSON döner."""
+    """Varez salt okuma aracı (EKO-VRZ-7a / 5a): hiçbir şey yazmaz; hata da aynı biçimde JSON döner."""
+    projeler = a.metin == ["projeler"] and not a.kisiye
     try:
-        veri, kod = _durum_verisi(a), 0
+        veri, kod = (_projeler_verisi if projeler else _durum_verisi)(a), 0
     except (YhHata, OSError, ValueError) as e:
-        veri, kod = {"sema": DURUM_SEMA, "var": False, "neden": str(e)}, 2
+        veri, kod = {"sema": PROJELER_SEMA if projeler else DURUM_SEMA, "var": False, "neden": str(e)}, 2
     print(json.dumps(veri, ensure_ascii=False))
     return kod
 
