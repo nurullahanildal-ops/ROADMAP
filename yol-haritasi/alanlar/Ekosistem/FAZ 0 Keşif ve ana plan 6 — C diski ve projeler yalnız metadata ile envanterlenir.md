@@ -75,3 +75,11 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - efor:: sonnet-medium
   - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
   - kanit:: dosya: motor/yolharitasi/eko/okuma.py · dosya: tests/test_eko_okuma.py · test 7/7 · ruff ve mypy temiz · ölçüm: yh eko.okuma oturum, üç taban oturumu 29493 / 43500 / 36927 bayt, rapor tablosuyla birebir
+- [x] **61** Önlem: Klasör taşınınca mutlak yollu korumalar boşa düşer [id:: eko-ksf-61] ^eko-ksf-61
+  - oncelik:: P1
+  - ders:: Klasör taşınınca mutlak yollu korumalar boşa düşer
+  - kaynak:: ders Klasör taşınınca mutlak yollu korumalar boşa düşer
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
+  - kanit:: dosya: motor/yolharitasi/eko/tasima.py · dosya: tests/test_eko_tasima.py · test 127/127 · ruff ve mypy temiz
