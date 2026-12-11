@@ -427,7 +427,7 @@ def _ayristirici() -> argparse.ArgumentParser:
                    " · dogrula: sorun kimliği"
                    " · model: yenile (kataloğu tarayıp yazar) | sorgu (salt okur)"
                    " · yinele: taban ölçümü JSON'u (hedef: başlangıç commit tablosu)"
-                   " · beyin: denetle (kayıtlı projelerin CLAUDE.md raporu, yazmaz) | sablon · yetenek: ara | yayimla")
+                   " · beyin: denetle (proje CLAUDE.md + genel beyin kopyası, yazmaz) | sablon · yetenek: ara | yayimla")
     k.add_argument("hedef", nargs="?", default="",
                    help="proje sinifla: sınıflanacak klasör (salt okur, kaydetmez)"
                    " · yetenek ara: aranan metin · yayimla: yetenek kimliği"

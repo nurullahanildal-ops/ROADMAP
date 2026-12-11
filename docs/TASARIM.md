@@ -1686,7 +1686,7 @@ Kategori `EKO`, FAZ başına bir fikir, bir alan, bir kilometre taşı.
 - **Beyin:**
   - Genel beyin metni `eko/beyin/GENEL.md` (≤150 satır). `C:\VAREZ-SIRKET\CLAUDE.md` onu gömülü taşır (başlıklar bir
     düzey aşağı), `@` ile içe aktarmaz: çalışma dizini dışına çıkan `@` onaysız projede ve `claude -p` işçisinde yüklenmez
-    (EKO-BYN-7a ölçümü). Asıl kaynak GENEL.md; gömülü kopya elle güncellenir (korunan yol), ayrışmayı denetim yakalar.
+    (EKO-BYN-7a ölçümü). Asıl kaynak GENEL.md; gömülü kopya elle güncellenir (korunan yol), ayrışmayı `yh eko beyin denetle` yakalar (EKO-BYN-13).
   - Her projenin kökünde tek kanonik CLAUDE.md (şablon + `yh eko beyin denetle`). `~/.claude/CLAUDE.md` ile tekrar yok.
   - BEYİN yalnız okunur (K-0012).
 - **Kayıtlar:** `yol-haritasi/eko/*.toml`, sürümlü şemayla tutulur (`bicim = 1`): projeler, ajanlar, skills, MCP, hooks,

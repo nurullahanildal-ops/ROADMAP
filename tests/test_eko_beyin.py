@@ -93,8 +93,65 @@ class DenetleTestleri(KasaTesti):
         self.assertIn("denetle", cikti)
 
 
+GENEL = "# Genel beyin\n\nGiriş.\n\n## Katmanlar\n\n- bir\n- iki\n\n```\n# kod içi\n```\n"
+UST = (
+    "# Merkez\n\nÖn söz.\n\n## Genel beyin\n\nGiriş.\n\n### Katmanlar\n\n- bir\n- iki\n\n```\n# kod içi\n```\n"
+)
+
+
+class GenelKopyaTestleri(unittest.TestCase):
+    """EKO-BYN-13: gömülü genel beyin kopyası GENEL.md'den ayrışınca denetim uyarır."""
+
+    def test_baslik_duzeyi_kaymis_kopya_es(self) -> None:
+        self.assertEqual(beyin.kopya_karsilastir(GENEL, UST), ("eş", 0, 0))
+
+    def test_sonraki_ust_baslik_bolumu_bitirir(self) -> None:
+        self.assertEqual(beyin.kopya_karsilastir(GENEL, UST + "\n## Başka\n\nek\n")[0], "eş")
+
+    def test_ayrisma_satir_ve_yer_verir(self) -> None:
+        durum, fark, ilk = beyin.kopya_karsilastir(GENEL, UST.replace("- iki", "- üç"))
+        self.assertEqual((durum, fark, ilk), ("ayrışmış", 2, 8))
+
+    def test_ice_aktarma_ve_ilgisiz_dosya(self) -> None:
+        self.assertEqual(beyin.kopya_karsilastir(GENEL, "# M\n\n@00/eko/beyin/GENEL.md\n")[0], "içe aktarma")
+        self.assertIsNone(beyin.kopya_karsilastir(GENEL, "# Başka proje\n\n## Amaç\n"))
+
+    def test_ust_klasorler_taranir_yol_goreli(self) -> None:
+        gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(gecici.cleanup)
+        merkez = Path(gecici.name) / "merkez"
+        kok = merkez / "00" / "depo"
+        (kok / "eko" / "beyin").mkdir(parents=True)
+        (kok / "eko" / "beyin" / "GENEL.md").write_text(GENEL, encoding="utf-8")
+        (kok / ".yolharitasi.toml").write_text('[proje]\nad = "depo"\n', encoding="utf-8")
+        (merkez / "CLAUDE.md").write_text(UST.replace("- bir", "- BİR"), encoding="utf-8")
+        once = _agac(merkez)
+        rapor = beyin.denetle(yukle(kok))
+        self.assertEqual(_agac(merkez), once)
+        self.assertEqual([(g.dosya, g.durum) for g in rapor.genel], [("../../CLAUDE.md", "ayrışmış")])
+        self.assertFalse(rapor.temiz)
+        self.assertIn("AYRIŞMIŞ", rapor.metin())
+        self.assertNotIn(gecici.name, rapor.metin())
+
+    def test_genel_yoksa_bakilmaz(self) -> None:
+        gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(gecici.cleanup)
+        kok = Path(gecici.name) / "depo"
+        kok.mkdir()
+        (kok / ".yolharitasi.toml").write_text('[proje]\nad = "depo"\n', encoding="utf-8")
+        (Path(gecici.name) / "CLAUDE.md").write_text(UST, encoding="utf-8")
+        self.assertEqual(beyin.genel_kopyalar(yukle(kok)), ())
+
+
 class DepoAyariTesti(unittest.TestCase):
     """EKO-BYN-9: depodaki ayar, taşınan proje klasörlerini yeni yerlerinde gösterir."""
+
+    def test_gomulu_genel_beyin_kaynakla_es(self) -> None:
+        """EKO-BYN-13: bu makinedeki gömülü kopya GENEL.md ile aynı kalmalı (kopya yoksa atlanır)."""
+        kopyalar = beyin.genel_kopyalar(yukle(Path(__file__).resolve().parents[1]))
+        if not kopyalar:
+            self.skipTest("üst klasörde genel beyin kopyası yok")
+        self.assertEqual([g for g in kopyalar if not g.tamam], [])
 
     def test_kayitli_her_projenin_klasoru_bulunur(self) -> None:
         ayar = yukle(Path(__file__).resolve().parents[1])
