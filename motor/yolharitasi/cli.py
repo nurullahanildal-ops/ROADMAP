@@ -13,11 +13,12 @@ from typing import Any
 
 from . import __version__, ag, gorunum, islem, kalip, kurulum, olay
 from .ayar import Ayar, kok_bul, yukle
+from .bicim import Madde
 from .dogrula import dogrula
 from .harita import Harita
 from .hata import YhHata
 from .metin import benzerlik
-from .sira import bekleme_nedeni, sirala
+from .sira import bekleme_nedeni, imlec, sirala
 
 _DUGUMLU = ("backend", "yapi", "bulgular", "amac", "taban", "bosluk", "topla", "ayikla", "sira", "tur")
 
@@ -312,7 +313,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--toplu", action="store_true", help="alan / karar / fikir notlarının amaç adlarını planla")
     k.add_argument("--uygula", action="store_true", help="--toplu planını uygula (yoksa yalnız listeler)")
 
-    k = alt.add_parser("sor", help="sorgulama beyni: niyet ya da serbest metin (§8)")
+    k = alt.add_parser("sor", help="sorgulama beyni: niyet ya da serbest metin (§8) · durum --json")
     k.add_argument("metin", nargs="*")
     k.add_argument("--kisiye", help="süzgeç: kişiye sorulacak soru (§8.3)")
     k.add_argument("--dugum", default="")
@@ -322,6 +323,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--konu", default="")
     k.add_argument("--geri-donussuz", action="store_true")
     k.add_argument("--dogrula", action="store_true", help="kaldigimiz_yer: doğrulama komutunu yeniden çalıştır")
+    k.add_argument("--json", action="store_true", help="yalnız `sor durum`: makine okur durum (salt okur)")
 
     k = alt.add_parser("cevap", help="kişinin cevabı: karar notu, madde [?] -> [ ]")
     k.add_argument("id")
@@ -2021,8 +2023,52 @@ def _ayristir(argv: list[str]) -> argparse.Namespace:
     return _ayristirici().parse_args(argv)
 
 
+DURUM_SEMA = 1  # `yh sor durum --json` biçimi; alan silinir ya da anlamı değişirse artar
+
+
+def _durum_verisi(a: argparse.Namespace) -> dict[str, Any]:
+    if a.metin != ["durum"] or a.kisiye:
+        raise YhHata("--json yalnız: yh sor durum --json")
+    ayar = _ayar(a)
+    h = Harita.yukle(ayar)
+
+    def ozet(m: Madde) -> dict[str, str]:
+        return {"id": m.id, "kod": m.kod, "baslik": m.baslik, "yol": h.yol_adi(m)}
+
+    s = gorunum.sayilar(h)
+    sirada = imlec(h)
+    return {
+        "sema": DURUM_SEMA,
+        "var": True,
+        "uretildi": olay.simdi(),
+        "proje": ayar.ad,
+        "yuzde": 100 * s["biten"] // s["toplam"] if s["toplam"] else 0,
+        "sayilar": s,
+        "yapilan": [ozet(m) for m in h.maddeler.values() if m.kutu == "/" and m.yaprak],
+        "siradaki": ozet(sirada) if sirada else None,
+        "sorular": [{**ozet(m), "soru": m.deger("soru") or ""} for m in h.maddeler.values() if m.kutu == "?"],
+        "sorunlar": [
+            {"id": x.id, "tur": x.tur, "baslik": x.baslik, "madde": x.madde}
+            for x in h.sorunlar.values()
+            if x.durum == "acik"
+        ],
+    }
+
+
+def _durum_json(a: argparse.Namespace) -> int:
+    """Varez salt okuma aracı (EKO-VRZ-7a): hiçbir şey yazmaz; hata da aynı biçimde JSON döner."""
+    try:
+        veri, kod = _durum_verisi(a), 0
+    except (YhHata, OSError, ValueError) as e:
+        veri, kod = {"sema": DURUM_SEMA, "var": False, "neden": str(e)}, 2
+    print(json.dumps(veri, ensure_ascii=False))
+    return kod
+
+
 def calistir(argv: list[str]) -> int:
     a = _ayristir(argv)
+    if a.komut == "sor" and a.json:  # kuyruk, ağ yayımı ve günlük arşivi yok: salt okur
+        return _durum_json(a)
     if (ayarsiz := AYARSIZ_KOMUTLAR.get(a.komut)) is not None:
         return ayarsiz(a)
     if a.komut == "surum":

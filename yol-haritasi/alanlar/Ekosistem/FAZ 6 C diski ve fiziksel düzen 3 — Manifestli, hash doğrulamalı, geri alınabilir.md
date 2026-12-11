@@ -44,6 +44,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - bulundu:: eko-dsk-17
   - karar:: K-0801
   - kanit:: test 45/45 tests/test_eko_tasima.py · ölçüm: 12 karantina 280413 dosya fark 0, 11 artık doğrulandı, 3 geri alma denemesi tamam, görev/kısayol/hizmet/süreçte eski yol 0, 13 depo fsck temiz · dosya: yol-haritasi/rapor/faz6-kapanis-denetimi.md
+  - bulunan:: 0/1
 - [x] **23** Gitea'da LFS sunucusunu aç, FiveM-Dev LFS nesnelerini it [id:: eko-dsk-23] ^eko-dsk-23
   - efor:: sonnet-low
   - oncelik:: P2

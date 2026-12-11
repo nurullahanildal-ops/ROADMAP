@@ -86,13 +86,14 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
 - [ ] **7** Orkestrasyon köprüsü [id:: eko-vrz-7] ^eko-vrz-7
   - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
   - efor:: sonnet-medium
-  - [ ] **7a** Durum ucu JSON [id:: eko-vrz-7a] ^eko-vrz-7a
+  - [x] **7a** Durum ucu JSON [id:: eko-vrz-7a] ^eko-vrz-7a
     - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
     - sade:: durum sorgusu Varez'in okuyacağı sabit biçimde döner
     - dosyalar:: motor/yolharitasi/cli.py, tests/test_eko_json.py
     - efor:: sonnet-medium
     - karar:: K-0663
     - oncelik:: P2
+    - kanit:: dosya: motor/yolharitasi/cli.py, tests/test_eko_json.py · test 1536/1536 (eko-vrz-7a etkilenen takım, 6 atlandı) · ruff ve mypy temiz · ölçüm: gerçek haritada sor durum --json 1291/1316 madde döndürdü · sınır: Varez tarafından çağrılarak denenmedi (EKO-VRZ-5a)
   - [ ] **7b** Üst iş DAG'ı [id:: eko-vrz-7b] [dependsOn:: eko-vrz-7a, eko-ckr-11a] ^eko-vrz-7b
     - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
     - sade:: şirket üst işi alt işleri proje haritalarında açar, bağımsız dallar paralel

@@ -3,7 +3,7 @@ tur: kilometre
 sira: 7
 kapi: sirali
 dogrulama: py -3.12 -m unittest discover -s tests -t . -p "test_eko_tasima*.py"
-ilerleme: 46/48
+ilerleme: 47/49
 ---
 # FAZ 6 C diski ve fiziksel düzen
 
