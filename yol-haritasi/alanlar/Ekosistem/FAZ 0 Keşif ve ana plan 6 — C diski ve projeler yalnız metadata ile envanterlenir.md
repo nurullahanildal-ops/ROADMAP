@@ -43,3 +43,17 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - karar:: K-0873
   - oncelik:: P3
   - kanit:: py -3.12 -m unittest (paket listesi + katman_junction, toplama_kopya, kesif_plan, envanter): Ran 3269, OK (skipped=13); satır bölme sonrası test_katman_junction+kesif_plan+toplama_kopya 18/18 OK; ruff temiz; mypy 185 dosya temiz; dosya: tests/test_katman_junction.py
+- [ ] **57** Önlem: Dizin sınırı ek satır eklenmeden ölçülürse aşılır [id:: eko-ksf-57] ^eko-ksf-57
+  - oncelik:: P1
+  - ders:: Dizin sınırı ek satır eklenmeden ölçülürse aşılır
+  - kaynak:: ders Dizin sınırı ek satır eklenmeden ölçülürse aşılır
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
+- [ ] **58** Önlem: Taşınan depoda eski klasörden yazılmaz [id:: eko-ksf-58] ^eko-ksf-58
+  - oncelik:: P1
+  - ders:: Taşınan depoda eski klasörden yazılmaz
+  - kaynak:: ders Taşınan depoda eski klasörden yazılmaz
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]

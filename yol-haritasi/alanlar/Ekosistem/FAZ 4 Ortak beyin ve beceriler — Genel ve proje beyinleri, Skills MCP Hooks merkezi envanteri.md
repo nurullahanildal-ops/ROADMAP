@@ -8,7 +8,7 @@ kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
 
 Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başına beceri · Kısıt (K-0403): eko kodu isteğe bağlı, makine adı / adres / port / kişisel yol sabiti yok, ayardan okunur; yalnız maddeye bağlı testleri koş, tam takım yok.
 
-- [ ] **1** Beyin modeli [id:: eko-byn-1] ^eko-byn-1
+- [x] **1** Beyin modeli [id:: eko-byn-1] ^eko-byn-1
   - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
   - efor:: sonnet-medium
   - [x] **1a** Genel beyin [id:: eko-byn-1a] [dependsOn:: eko-dsk-2a] ^eko-byn-1a
@@ -24,7 +24,7 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 6/6 tests.test_eko_beyin; test 183/183 eko+cli testleri (14 dosya); ruff temiz; mypy 184 dosya temiz; dosya: motor/yolharitasi/eko/beyin.py; dosya: tests/test_eko_beyin.py; ölçüm: yh eko beyin denetle 11 proje raporladı, hiçbir şey yazılmadı
-  - [ ] **1c** Proje beyinlerini güncelle [id:: eko-byn-1c] [dependsOn:: eko-byn-1b] ^eko-byn-1c
+  - [x] **1c** Proje beyinlerini güncelle [id:: eko-byn-1c] [dependsOn:: eko-byn-1b] ^eko-byn-1c
     - kisi:: onay
     - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
     - sade:: proje başına fark önerisi; başka depoya yazma her projede kişi onayı
@@ -33,6 +33,7 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - oncelik:: P1
     - makine:: ana
     - onay:: kişi 2026-12-10 önceden: onay (panelden, 2026-12-10) (K-0843)
+    - kanit:: dosya: yol-haritasi/rapor/eko-byn-1c-proje-beyinleri.md; test 10/10 tests.test_bekci tests.test_eko_beyin (1 atlandı); ölçüm: 14 proje, 8 fark + 6 yeni dosya önerisi, öneriler eksik_bolumler ile sınandı, başka depoya yazılmadı
 - [ ] **2** Skills / MCP / Hooks kataloğu [id:: eko-byn-2] ^eko-byn-2
   - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
   - efor:: sonnet-medium
@@ -116,3 +117,7 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
   - sorun:: S-0230
   - kanit:: dosya: C:\VAREZ-SIRKET\CLAUDE.md (5 satır, 0 CR, tek @ içe aktarma: 00-YOL-HARITASI/ROADMAP/eko/beyin/GENEL.md) · ölçüm: claude -p (haiku) cwd C:\VAREZ-SIRKET GENEL.md 'Katmanlar' ilk maddesini okudu; cwd 02-PROJELER'de dış içe aktarma onaysız yüklenmedi (yeni madde)
   - bulunan:: 0/1
+- [ ] **10** Çözüm: Skill önerisi: «eko-byn» iş türü tekrarlıyor [id:: eko-byn-10] ^eko-byn-10
+  - oncelik:: P2
+  - sorun:: S-0237
+  - karar:: K-0899

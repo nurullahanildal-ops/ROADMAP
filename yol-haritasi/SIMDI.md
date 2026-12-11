@@ -1,19 +1,22 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (1276 / 1307 yaprak) · güncellendi 2026-12-11T07:40:10+03:00
+yol-haritasi · %97 (1277 / 1310 yaprak) · güncellendi 2026-12-11T08:08:14+03:00
 
-▶ **[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1c|EKO-BYN-1c]]** Proje beyinlerini güncelle · sırada
-  Ekosistem › FAZ 4 Ortak beyin ve beceriler › 1 › 1c
+▶ **[[FAZ 0 Keşif ve ana plan 6 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-57|EKO-KSF-57]]** Önlem: Dizin sınırı ek satır eklenmeden ölçülürse aşılır · sırada
+  Ekosistem › FAZ 0 Keşif ve ana plan (6. parça) › 57
 
 ## Sırada
 
-1. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1c|EKO-BYN-1c]] Proje beyinlerini güncelle
-2. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-5b|EKO-BYN-5b]] Yetenek arama
+1. [[FAZ 0 Keşif ve ana plan 6 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-57|EKO-KSF-57]] Önlem: Dizin sınırı ek satır eklenmeden ölçülürse aşılır
+2. [[FAZ 0 Keşif ve ana plan 6 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-58|EKO-KSF-58]] Önlem: Taşınan depoda eski klasörden yazılmaz
+3. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-3a|EKO-BYN-3a]] Kapsam genişler
+4. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-5b|EKO-BYN-5b]] Yetenek arama
+5. [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-9|EKO-BYN-9]] Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun
 
-## Kişi onayı bekliyor (kapı)
+## Kişi kararı bekliyor
 
-- [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|EKO-BYN-7a]] Alt projelerde genel beyin içe aktarma onayı · kapı: kişi (onay)
+- [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|EKO-BYN-7a]] EKO-BYN-7a Genel kurallar proje içinden açılan oturumda da yüklensin; şu an yüklenmiyor: bu iş senin onayını istiyor (onay). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 
 ## Engelli
 
@@ -24,5 +27,7 @@ yol-haritasi · %97 (1276 / 1307 yaprak) · güncellendi 2026-12-11T07:40:10+03:
 
 - [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor]] (dis)
 - [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202]] (dis)
+- [[S-0233 EKO-BYN-7a Genel kurallar proje içinden açılan otu]] (karar)
+- [[S-0235 Eski Intercom deposunun salt okunur koruması taşın]] (guvenlik)
 
-Biten / iptal yaprak: 1305
+Biten / iptal yaprak: 1306
