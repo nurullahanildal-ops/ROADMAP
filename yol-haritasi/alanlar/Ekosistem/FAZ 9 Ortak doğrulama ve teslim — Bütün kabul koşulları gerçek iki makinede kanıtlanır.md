@@ -88,12 +88,13 @@ Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ek
   - oncelik:: P3
   - bulunan:: 1/2
   - kanit:: test 2/2 · dosya: tests/test_teslim_kapsam_dog7.py · genel yalniz silinince ana ve laptop kendi tablosunu kullanır, kapsam değişmez; yalnız tablosuz makine bütün projeye geçer; masaüstü sınırı satıra bağlı değil · K-0641'e göre EKO-DOG-6a notu düzeltildi (alıntılanan satır değişti) · ruff temiz
-- [ ] **8** Genel kullanıcı yolu denemesi: eko kapalıyken temiz kurulum [id:: eko-dog-8] ^eko-dog-8
+- [x] **8** Genel kullanıcı yolu denemesi: eko kapalıyken temiz kurulum [id:: eko-dog-8] ^eko-dog-8
   - kabul:: eko tablosu olmayan geçici projede yh kur ve yh hat ilk adımlar hatasız; çıktıda kişisel yol, makine adı ya da VAREZ geçmez; sonuç rapora yazılır
   - efor:: sonnet-medium
   - kaynak:: K-0649
   - sade:: Şirket ayarı olmayan temiz projede kurulum ve ilk adımlar hatasız yürür
   - oncelik:: P3
+  - kanit:: test 1/1: tests/test_genel_kullanici.py (eko kapalı geçici projede kur --kesif, init, hat kur/durum/bolum çıkış 0; VAREZ, makine adı, kişisel yol yok); rapor: yol-haritasi/rapor/eko-dog-8-genel-kullanici.md
 - [ ] **9** Sorgu düzeltmesi maddesinin başlığı alıntı ya da parantez ortasında kesilmesin [id:: eko-dog-9] ^eko-dog-9
   - efor:: sonnet-medium
   - bulundu:: eko-dog-7

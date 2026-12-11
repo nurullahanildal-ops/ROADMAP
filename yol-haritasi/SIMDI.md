@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (1266 / 1304 yaprak) · güncellendi 2026-12-11T03:18:55+03:00
+yol-haritasi · %97 (1267 / 1304 yaprak) · güncellendi 2026-12-11T03:20:34+03:00
 
 ▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|EKO-DSK-3d]]** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP · sırada
   Ekosistem › FAZ 6 C diski ve fiziksel düzen › 3 › 3d
@@ -32,4 +32,4 @@ yol-haritasi · %97 (1266 / 1304 yaprak) · güncellendi 2026-12-11T03:18:55+03:
 - [[S-0219 Envanter taraması junction'ı görmüyor, kök dışına]] (guvenlik)
 - [[S-0223 Skill önerisi «eko-idx» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 1295
+Biten / iptal yaprak: 1296
