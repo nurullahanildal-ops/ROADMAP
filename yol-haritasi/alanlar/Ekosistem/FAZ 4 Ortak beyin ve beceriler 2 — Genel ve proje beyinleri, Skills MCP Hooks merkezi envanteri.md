@@ -15,7 +15,7 @@ kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
   - karar:: K-0871
   - oncelik:: P3
   - kanit:: dosya: motor/yolharitasi/cli.py (yh eko yetenek yayimla); test 30/30 (yetenek_yayin, uzak_gercek_onlem_151, argparse_311, cli_esleme); ruff ve mypy temiz; ölçüm: 140 dosyalık listede 1462 test, 1 gerçek hata (--surum dest çakışması) giderildi, kalan 6 hata test_kur: git 'dubious ownership' ortam engeli
-- [ ] **7a** Alt projelerde genel beyin içe aktarma onayı [id:: eko-byn-7a] ^eko-byn-7a
+- [x] **7a** Alt projelerde genel beyin içe aktarma onayı [id:: eko-byn-7a] ^eko-byn-7a
   - ust:: eko-byn-7
   - kabul:: 02-PROJELER altındaki bir projede açılan oturum (etkileşimli ve koşu işçisi) GENEL.md'yi yükler; claude -p ile ölçülür
   - efor:: sonnet-medium
@@ -36,6 +36,7 @@ kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
   - oneri:: Farkı ben elle uygularım, sonra koşu ölçsün
   - soru_makine:: ana
   - oturum:: elle
+  - kanit:: commit b3af982f / ölçüm claude -p haiku: varez-atolye ve Varez Robotics GENEL.md Katmanlar ilk maddesini verdi (önce YOK) / kişi: farkı elle uyguladı (K-0935)
 - [x] **9** Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun [id:: eko-byn-9] ^eko-byn-9
   - efor:: sonnet-medium
   - dosyalar:: .yolharitasi.toml,motor/yolharitasi/eko/beyin.py,tests/test_eko_beyin.py
