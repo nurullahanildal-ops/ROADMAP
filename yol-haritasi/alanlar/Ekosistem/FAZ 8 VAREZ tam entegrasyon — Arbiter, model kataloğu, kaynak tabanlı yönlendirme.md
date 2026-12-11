@@ -103,12 +103,13 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - efor:: sonnet-medium
     - oncelik:: P2
     - kanit:: dosya: motor/yolharitasi/eko/dag.py · dosya: tests/test_eko_dag.py · test 21/21 (test_eko_dag, test_eko_sirket, test_altsurec_kodlama) · ruff ve mypy 191 dosya temiz · sınır: kitaplık işlevi (dag.ac, dag.ilerlet), CLI komutu yok; kurgu projelerle sınandı, gerçek şirket haritasında koşulmadı; yeni alt iş açılışı ile [!] yazılması arasında kısa aralık var
-  - [ ] **7c** Proje yönlendirici [id:: eko-vrz-7c] [dependsOn:: eko-vrz-7b, eko-byn-5b] ^eko-vrz-7c
+  - [x] **7c** Proje yönlendirici [id:: eko-vrz-7c] [dependsOn:: eko-vrz-7b, eko-byn-5b] ^eko-vrz-7c
     - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
     - sade:: cümleden aday proje ve yetenek bulunur, belirsizse tek soru
     - dosyalar:: motor/yolharitasi/eko/yonlendir.py, tests/test_eko_yonlendir.py
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: dosya: motor/yolharitasi/eko/yonlendir.py · dosya: tests/test_eko_yonlendir.py · test 11/11 (test_eko_yonlendir, test_altsurec_kodlama) ve 64/64 (tarama testleri, test_eko_grafik) · ruff temiz, mypy 192 dosya temiz · sınır: kitaplık işlevi (yonlendir.yonlendir), CLI komutu yok; kurgu veriyle sınandı, gerçek katalogda koşulmadı
   - [ ] **7d** Senaryo testleri [id:: eko-vrz-7d] [dependsOn:: eko-vrz-7c] ^eko-vrz-7d
     - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
     - sade:: Arduino ve çok departman senaryosu kurgu veriyle uçtan uca geçer, motor deposu yazılmaz
