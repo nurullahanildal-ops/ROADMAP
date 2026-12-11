@@ -138,6 +138,13 @@ ssh_port = 2222
 katilim_makine = "laptop"
 # Projelerin yan yana durduğu klasör (EKO-BYN-9); olmayan makinede denetim «klasör bulunamadı» der.
 projeler_koku = 'C:/VAREZ-SIRKET/02-PROJELER'
+# Model kataloğunun taradığı ek klasörler (EKO-VRZ-9). LM Studio ve Ollama kendiliğinden taranır; makinede olmayan klasör boş geçilir.
+model_klasorleri = [
+    { yol = 'C:/AI/ComfyUI_windows_portable/ComfyUI/models', calistirici = "ComfyUI" },
+    { yol = '~/ComfyUI/models', calistirici = "ComfyUI" },
+    { yol = 'C:/AI/TripoSG/weights', calistirici = "TripoSG" },
+    { yol = '~/.cache/huggingface/hub', calistirici = "HuggingFace" },
+]
 # Gitea betikleri (araclar/gitea) ve laptop katılım kartı bu makinenin değerlerini buradan okur (EKO-GIT-29). Klasör yolları tek tırnakla yazılır.
 lan_ip = "10.77.0.1"
 laptop_ip = "10.77.0.2"

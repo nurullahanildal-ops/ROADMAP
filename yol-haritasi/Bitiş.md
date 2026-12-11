@@ -1,7 +1,7 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~1 gün (en iyi ~1 gün, kötü ~1 gün).
-Güven: orta (1061 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (1059 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - ~~FAZ 0 Keşif ve ana plan~~: 48 / 48 madde · bitti (sıra 1, sıralı)
@@ -13,7 +13,7 @@ Güven: orta (1061 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 
 - FAZ 5 Bilgi indeksi ve token: 19 / 22 madde · kalan ~1 gün (sıra 6, sıralı)
 - FAZ 6 C diski ve fiziksel düzen: 47 / 49 madde · kalan ~1 gün (sıra 7, sıralı)
 - FAZ 6-C Eski kaynak temizliği: 1 / 2 madde · kalan ~1 gün (sıra 7, sıralı)
-- FAZ 8 VAREZ tam entegrasyon: 13 / 17 madde · kalan ~1 gün (sıra 7, sıralı)
+- FAZ 8 VAREZ tam entegrasyon: 14 / 17 madde · kalan ~1 gün (sıra 7, sıralı)
 - ~~v0.1 Özel yetenek reposu~~: 34 / 34 madde · bitti (sıra 7)
 - FAZ 9 Ortak doğrulama ve teslim: 3 / 10 madde · kalan ~1 gün (sıra 8, sıralı)
 - ~~v1.0 Açık sürüm~~: 4 / 4 madde · bitti (sıra 8)
