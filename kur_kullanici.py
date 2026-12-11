@@ -266,6 +266,7 @@ def kur(
             ("PreToolUse", "git", "Bash|PowerShell"),
             ("PreToolUse", "duraklat", "*"),  # MOT-HRT-37b: duraklatılmış madde varken yh ara dışı reddedilir
             ("PostToolUse", "duraklat_sonra", "Bash|PowerShell"),
+            ("PostToolUse", "okuma", "Read|Grep|Bash"),  # EKO-IDX-13: okuma günlüğü (hooks.json ile aynı)
         ):
             hedef = f'"{depo.as_posix()}/hooks/yh_kanca.py" {arg}'
             liste = hooks.setdefault(olay, [])

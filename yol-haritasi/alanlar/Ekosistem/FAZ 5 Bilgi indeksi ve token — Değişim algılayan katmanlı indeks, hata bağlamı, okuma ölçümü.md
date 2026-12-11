@@ -103,6 +103,7 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
   - bulundu:: eko-idx-1a
   - oncelik:: P3
   - kanit:: test 104/104 tests.test_eko_okuma tests.test_altsurec_kodlama tests.test_baslatici tests.test_eklenti tests.test_kanca_sikistirma tests.test_koruma tests.test_satir_sonu_lf tests.test_altsurec_temp tests.test_acik_stdin tests.test_sure_siniri_onlem · ruff/mypy temiz · dosya: hooks/hooks.json, hooks/yh_kanca.py, tests/test_eko_okuma.py
+  - bulunan:: 1/1
 - [x] **7** Çözüm: Skill önerisi: «eko-idx» iş türü tekrarlıyor [id:: eko-idx-7] ^eko-idx-7
   - oncelik:: P2
   - sorun:: S-0223
