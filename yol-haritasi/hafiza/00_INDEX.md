@@ -1,11 +1,7 @@
 # Hafıza dersleri
 
-
 Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde).
 
-- [[Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak]] — Koşudan sonra haritada biten maddeler, kod ve olay kayıtları yok; çalışma ağacı 
-- [[Harita koşuda eski kalıyor]] — Koşu maddeyi commit'leyip durdu; panel eski sırayı ve 'çalışıyor' gösterdi
-- [[Windows'ta git stdin'e metin kipiyle yol verilince git yolu]] — git update-index --index-info 'Ignoring path raf.txt' der, rc 0; stash'in izlenm
 - [[Yarım hat zinciri elle değil tek komutla denenmeli]] — Adımlar tek tek testli olduğu halde yeni yarım projede amaç adımı ağaçtan önce d
 - [[Kanıtta boşluklu dosya yolu kesilir]] — yh bitti: kanıt dosyası yok: yol-haritasi/kararlar/K-0160 (ad boşlukta kesildi)
 - [[Şablon TOML dosya sonuna eklenen düz anahtar son tabloya düş]] — sablon.toml sonuna yazılan faktor_bolum üst düzeyde yok; son [[son_madde]] kaydı
@@ -121,3 +117,5 @@ Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde
 - [[Koşu hazır iş varken boşta sessiz koruma ve makineler arası]] — Masaüstü sürücüsü canlı, sırada 45 madde, saatlerce 'bu makineye hazır iş yok' d
 - [[Uzağa giden özete yeni alan öntanımlı boş]] — ajan terminal çıktısı nabızla herkese açık depoya gidiyordu (S-0190)
 - [[Junction denetimi stat ile yapılırsa bağ görünmez]] — Junction altındaki dosyalar taranıyor, atlanan listesi boş
+- [[Taşınan depoda eski klasörden yazılmaz]] — Depo yeni yere taşındıktan sonra oturum eski klasörde açıldı; yh kapat eski kopy
+- [[Dizin sınırı ek satır eklenmeden ölçülürse aşılır]] — hafiza/00_INDEX.md 18 488 bayt, sınır 18 432; test_depo_dizini_sinirda kırık, ar

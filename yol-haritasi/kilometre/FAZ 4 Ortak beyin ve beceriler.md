@@ -3,7 +3,7 @@ tur: kilometre
 sira: 5
 kapi: sirali
 dogrulama: py -3.12 -m unittest discover -s tests -t . -p "test_eko_[by]*.py"
-ilerleme: 14/19
+ilerleme: 13/19
 ---
 # FAZ 4 Ortak beyin ve beceriler
 

@@ -1,16 +1,15 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (1275 / 1307 yaprak) · güncellendi 2026-12-11T07:40:01+03:00
+yol-haritasi · %97 (1276 / 1307 yaprak) · güncellendi 2026-12-11T07:40:10+03:00
 
-▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|EKO-DSK-3d]]** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP · yapılıyor
-  Ekosistem › FAZ 6 C diski ve fiziksel düzen › 3 › 3d
+▶ **[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1c|EKO-BYN-1c]]** Proje beyinlerini güncelle · sırada
+  Ekosistem › FAZ 4 Ortak beyin ve beceriler › 1 › 1c
 
 ## Sırada
 
-1. [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|EKO-DSK-3d]] Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP
-2. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1c|EKO-BYN-1c]] Proje beyinlerini güncelle
-3. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-5b|EKO-BYN-5b]] Yetenek arama
+1. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1c|EKO-BYN-1c]] Proje beyinlerini güncelle
+2. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-5b|EKO-BYN-5b]] Yetenek arama
 
 ## Kişi onayı bekliyor (kapı)
 
@@ -26,4 +25,4 @@ yol-haritasi · %97 (1275 / 1307 yaprak) · güncellendi 2026-12-11T07:40:01+03:
 - [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor]] (dis)
 - [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202]] (dis)
 
-Biten / iptal yaprak: 1304
+Biten / iptal yaprak: 1305

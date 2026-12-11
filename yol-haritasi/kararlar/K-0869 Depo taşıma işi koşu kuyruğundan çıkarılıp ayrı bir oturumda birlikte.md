@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-10
 dugum: eko-dsk-3d
+uygulandi: 2026-12-11
 ---
 # K-0869 Depo taşıma işi koşu kuyruğundan çıkarılıp ayrı bir oturumda birlikte mi yapılsın?
 

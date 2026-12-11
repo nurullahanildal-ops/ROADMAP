@@ -17,7 +17,7 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: dosya: eko/beyin/GENEL.md · ölçüm: 40 satır (sınır 150), 0 CR, 0 kişisel yol; üst dizin yükleme ve @ içe aktarma Claude Code 2.1.336 ile gelen satıcı metninden doğrulandı (web belge sayfası okunmadı, ağ yasak)
-    - bulunan:: 1/1
+    - bulunan:: 0/1
   - [x] **1b** Proje beyni şablonu ve denetim [id:: eko-byn-1b] [dependsOn:: eko-byn-1a] ^eko-byn-1b
     - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
     - dosyalar:: motor/yolharitasi/eko/beyin.py, motor/yolharitasi/cli.py, tests/test_eko_beyin.py
@@ -115,3 +115,4 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
   - oncelik:: P3
   - sorun:: S-0230
   - kanit:: dosya: C:\VAREZ-SIRKET\CLAUDE.md (5 satır, 0 CR, tek @ içe aktarma: 00-YOL-HARITASI/ROADMAP/eko/beyin/GENEL.md) · ölçüm: claude -p (haiku) cwd C:\VAREZ-SIRKET GENEL.md 'Katmanlar' ilk maddesini okudu; cwd 02-PROJELER'de dış içe aktarma onaysız yüklenmedi (yeni madde)
+  - bulunan:: 0/1

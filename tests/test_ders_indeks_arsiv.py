@@ -47,6 +47,18 @@ class DersIndeksArsivTesti(unittest.TestCase):
         self.assertEqual(metin2.count("arsiv/00_INDEX.md"), 1)
         self.assertEqual(arsiv2.count("# "), 1, "arşiv başlığı tek")
 
+    def test_arsiv_notu_boyuta_sayilir_bos_satir_birikmez(self) -> None:
+        """2026-12-11: boyut notsuz ölçülüyor, not sonra ekleniyordu; dizin sınırı not kadar aştı. Her yazım bir boş satır
+        da ekliyordu."""
+        bilgi.indeks_yaz(self.indeks, self.satirlar(40), sinir=2_000)
+        for i in range(40, 50):
+            metin = self.indeks.read_text(encoding="utf-8")
+            bilgi.indeks_yaz(self.indeks, [*metin.splitlines(), f"- [[Ders {i:03d}]] — " + "y" * 30], sinir=2_000)
+            self.assertLessEqual(self.indeks.stat().st_size, 2_000)
+        metin = self.indeks.read_text(encoding="utf-8")
+        self.assertNotIn("\n\n\n", metin)
+        self.assertEqual(metin.count("arsiv/00_INDEX.md"), 1)
+
     def test_depo_dizini_sinirda(self) -> None:
         kok = Path(__file__).resolve().parent.parent / "yol-haritasi" / "hafiza" / "00_INDEX.md"
         self.assertLessEqual(kok.stat().st_size, bilgi.INDEKS_SINIR)

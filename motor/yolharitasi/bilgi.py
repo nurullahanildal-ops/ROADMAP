@@ -229,28 +229,27 @@ def indeks_yaz(indeks: Path, satirlar: list[str], sinir: int = INDEKS_SINIR) -> 
     """Ders dizinini yazar. `sinir` baytı aşarsa en eski ders satırları `arsiv/00_INDEX.md` sonuna taşınır (alt klasör:
     `hafiza/*.md` okuyucularına ve açılışa görünmez, ders notu yerinde kalır). Döner: taşınan satır sayısı."""
     satirlar = [s for s in satirlar if s != ARSIV_NOTU]
-    dersler = [i for i, s in enumerate(satirlar) if s.startswith("- [[")]
+    arsiv = indeks.parent / "arsiv" / "00_INDEX.md"
+    ilk = next((i for i, s in enumerate(satirlar) if s.startswith("- [[")), None)
 
     def boyut(ss: list[str]) -> int:
         return len(("\n".join(ss) + "\n").encode("utf-8"))
 
     tasinan: list[str] = []
-    if boyut(satirlar) > sinir and dersler:
-        bas = satirlar[: dersler[0]]
-        while bas and not bas[-1].strip():
+    # Boyut, arşiv notu yerine konmuş hâlde ölçülür (2026-12-11: notsuz ölçülüp not sonra eklenince dizin sınırı aştı).
+    if ilk is not None and (arsiv.is_file() or boyut(satirlar) > sinir):
+        bas = satirlar[:ilk]
+        while bas and not bas[-1].strip():  # baştaki boş satırlar her yazımda birikmesin
             bas.pop()
-        kalan = [satirlar[i] for i in dersler]
         ust = [*bas, "", ARSIV_NOTU, ""]
-        while len(kalan) > 1 and boyut(ust + kalan) > sinir:
-            tasinan.append(kalan.pop(0))
-        satirlar = ust + kalan
+        govde = satirlar[ilk:]
+        while boyut(ust + govde) > sinir and sum(s.startswith("- [[") for s in govde) > 1:
+            tasinan.append(govde.pop(next(i for i, s in enumerate(govde) if s.startswith("- [["))))
+        if tasinan or arsiv.is_file():  # arşiv yoksa olmayan dosyayı gösteren not yazılmaz
+            satirlar = ust + govde
     if tasinan:
-        arsiv = indeks.parent / "arsiv" / "00_INDEX.md"
         eski = arsiv.read_text(encoding="utf-8").rstrip("\n").splitlines() if arsiv.is_file() else []
         not_yaz(arsiv, (eski or ["# Arşivlenmiş dersler (açılışta okunmaz)", ""]) + tasinan)
-    elif any(s.startswith("- [[") for s in satirlar) and (indeks.parent / "arsiv" / "00_INDEX.md").is_file():
-        bas_son = next(i for i, s in enumerate(satirlar) if s.startswith("- [["))
-        satirlar = [*satirlar[:bas_son], ARSIV_NOTU, "", *satirlar[bas_son:]]
     not_yaz(indeks, satirlar)
     return len(tasinan)
 
