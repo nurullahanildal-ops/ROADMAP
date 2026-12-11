@@ -1,11 +1,14 @@
-"""EKO-IDX-3a: katmanlı bağlam — 0 ekosistem, 1 proje, 2 modül, 3 dosya / sembol, 4 tam içerik."""
+"""EKO-IDX-3a/3b: katmanlı bağlam (0–4) ve hata bağlamı (iz → modül → dosya → etkilenen → karar / belge)."""
 
 from __future__ import annotations
 
+import contextlib
+import io
 import tempfile
 import unittest
 from pathlib import Path
 
+from yolharitasi import cli
 from yolharitasi.eko import baglam
 from yolharitasi.hata import YhHata
 
@@ -95,6 +98,67 @@ class BaglamTest(unittest.TestCase):
         for katman in (-1, 5):
             with self.assertRaises(YhHata):
                 self._baglam("fatura", katman)
+
+
+class HataBaglamiTest(unittest.TestCase):
+    _yaz = BaglamTest._yaz
+
+    def setUp(self) -> None:
+        BaglamTest.setUp(self)
+        self._yaz("tests/test_fatura.py", "from src.odeme.fatura import fatura_kes\n")
+        self._yaz("docs/odeme.md", "# Ödeme\nKesim `src/odeme/fatura.py` içinde.\n")
+        self._yaz("harita/kararlar/K-0001 Fatura.md", "fatura.py tek giriş noktasıdır\n")
+        self._yaz("docs/ilgisiz.md", "başka konu: yenifatura.py\n")
+
+    def _hata(self, iz: str) -> baglam.HataBaglami:
+        return baglam.hata_baglami(self.kok, iz)
+
+    def test_python_izi_modul_dosya_etkilenen_ve_belge(self) -> None:
+        yol = self.kok / "src" / "odeme" / "fatura.py"
+        s = self._hata(f'Traceback (most recent call last):\n  File "{yol}", line 4, in fatura_kes\nValueError: x')
+        self.assertEqual(s.dosyalar, ("src/odeme/fatura.py",))
+        metin = s.metin()
+        self.assertIn("proje: proje", metin)
+        self.assertIn("modül: src/odeme", metin)
+        self.assertIn("src/odeme/fatura.py:4 · fatura_kes", metin)
+        self.assertIn("tests/test_fatura.py", s.etkilenen)
+        self.assertEqual(s.belgeler, ("harita/kararlar/K-0001 Fatura.md:1", "docs/odeme.md:2"))
+        self.assertNotIn(GOVDE, metin)
+
+    def test_js_ve_goreli_iz_sondaki_cagri_onde(self) -> None:
+        self._yaz("web/a.js", "function bir() {}\n")
+        self._yaz("web/b.js", "function iki() {}\n")
+        s = self._hata("TypeError: x\n    at iki (web\\b.js:1:5)\n    at bir (./web/a.js:1:3)")
+        self.assertEqual(s.dosyalar, ("web/b.js", "web/a.js"))
+        s = self._hata('File "src/ortak/para.py", line 2\nFile "src/odeme/fatura.py", line 3')
+        self.assertEqual(s.dosyalar, ("src/odeme/fatura.py", "src/ortak/para.py"))
+
+    def test_unittest_adindan_dosya(self) -> None:
+        s = self._hata("ERROR: test_x (tests.test_fatura.T.test_x)")
+        self.assertEqual(s.dosyalar, ("tests/test_fatura.py",))
+
+    def test_baska_makinenin_mutlak_yolu_sonekle_eslesir(self) -> None:
+        s = self._hata('File "/home/ci/is/src/odeme/fatura.py", line 3')
+        self.assertEqual(s.dosyalar, ("src/odeme/fatura.py",))
+
+    def test_agac_disi_ve_belirsiz_yol_alinmaz(self) -> None:
+        self._yaz("diger/fatura.py", "pass\n")
+        self._yaz("json/decoder.py", "pass\n")
+        s = self._hata('File "C:/Python/Lib/json/decoder.py", line 3\nfatura.py:1')
+        self.assertEqual(s.dosyalar, ())
+        self.assertIn("izde projeye ait dosya yok", s.metin())
+
+    def test_bos_iz_reddedilir(self) -> None:
+        with self.assertRaises(YhHata):
+            self._hata("  ")
+
+    def test_cli(self) -> None:
+        self._yaz("yol-haritasi/Roadmap.md", "# x\n")
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti):
+            kod = cli.main(["--kok", str(self.kok), "eko", "hata", "src/odeme/fatura.py:3"])
+        self.assertEqual(kod, 0, cikti.getvalue())
+        self.assertIn("src/odeme/fatura.py:3 · fatura_kes", cikti.getvalue())
 
 
 if __name__ == "__main__":

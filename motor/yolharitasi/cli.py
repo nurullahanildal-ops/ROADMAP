@@ -409,15 +409,16 @@ def _ayristirici() -> argparse.ArgumentParser:
         "eko",
         help="ekosistem: tara [dizin] · saglik git · veri [bölüm] · kapi <makine> · proje [ad] · gec [proje]"
         " · etki <düğüm> · proje sinifla <klasör> · beyin denetle|sablon"
-        " · yetenek ara <metin> | yayimla <id> --surum X · ara <sembol>",
+        " · yetenek ara <metin> | yayimla <id> --surum X · ara <sembol> · hata <iz>",
     )
-    k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec", "etki", "beyin", "yetenek", "ara"),
+    k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec", "etki", "beyin", "yetenek", "ara", "hata"),
                    nargs="?", default="tara")
     k.add_argument("dizin", nargs="?", default="",
                    help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git) · veri: proje|makine|grafik|dosya|cikti|git"
                    " · kapi: makine adı · proje: kaydedilecek ad (yoksa listeler) · gec: proje adı (yoksa bu proje)"
                    " · etki: düğüm (tür:ad ya da tek anlamlı ad)"
                    " · ara: sembol adı (def / function / class)"
+                   " · hata: hata izi metni (- ise stdin'den)"
                    " · beyin: denetle (kayıtlı projelerin CLAUDE.md raporu, yazmaz) | sablon · yetenek: ara | yayimla")
     k.add_argument("hedef", nargs="?", default="",
                    help="proje sinifla: sınıflanacak klasör (salt okur, kaydetmez)"
@@ -970,6 +971,13 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 ayar.harita / "eko", a.hedef, a.yayin_surumu, _kapi.yerel_git(ayar.kok), kararlar(ayar), a.karar
             )
             print(f"yayımlandı: {a.hedef} {a.yayin_surumu} · {a.hedef}@{a.yayin_surumu}.toml")
+            return 0
+        if a.eylem == "hata":  # EKO-IDX-3b: hata izinden gereken dosyalar
+            from .eko import baglam as _baglam
+
+            iz = sys.stdin.buffer.read().decode("utf-8", "replace") if a.dizin == "-" else a.dizin
+            hata = _baglam.hata_baglami(ayar.kok, iz)
+            print(_json.dumps(hata._asdict(), ensure_ascii=False) if a.json else hata.metin())
             return 0
         if a.eylem == "ara":  # EKO-IDX-2d: sembol indeksi
             from .eko import indeks as _indeks

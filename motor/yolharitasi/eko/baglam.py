@@ -7,6 +7,7 @@ toplam `ICERIK_SINIRI` ile sınırlıdır. Eşleştirme deterministiktir: soru k
 
 from __future__ import annotations
 
+import os
 import posixpath
 import re
 import sqlite3
@@ -26,6 +27,15 @@ _DOSYA_SINIRI = 20
 _MODUL_SINIRI = 30
 _SEMBOL_SINIRI = 12
 _DEVE = re.compile(r"(?<=[a-zçğıöşü])(?=[A-ZÇĞİÖŞÜ])")
+_BELGE_SINIRI = 10
+_BELGE_BOYUTU = 1 << 20
+_PY_IZ = re.compile(r'File "[^"\n]+", line \d+')
+# Python çağrı satırı · `yol.uzantı[:satır]` · noktalı test adı (`tests.test_x.Sinif.test`)
+_IZ = re.compile(
+    r'File "(?P<py>[^"\n]+)", line (?P<pysatir>\d+)'
+    r"|(?<![\w./\\-])(?P<nokta>[^\W\d]\w*(?:\.[^\W\d]\w*)+)(?![\w/\\:-])"
+    r"|(?<![\w.\\/-])(?P<yol>(?:[A-Za-z]:)?[\w./\\-]*\w\.[A-Za-z]{1,5})(?::(?P<satir>\d+))?"
+)
 
 
 class Baglam(NamedTuple):
@@ -139,6 +149,108 @@ def _icerik(kok: Path, dosyalar: tuple[str, ...]) -> list[str]:
         kalan -= len(veri)
         satirlar += [f"== {yol}", metin.rstrip("\n")]
     return satirlar
+
+
+class HataBaglami(NamedTuple):
+    satirlar: tuple[str, ...]
+    dosyalar: tuple[str, ...] = ()  # izdeki proje dosyaları, hataya en yakın önde
+    etkilenen: tuple[str, ...] = ()  # bunları doğrudan içe aktaran / anan dosyalar
+    belgeler: tuple[str, ...] = ()  # "yol:satır", karar notları önde
+
+    def metin(self) -> str:
+        return "\n".join(("hata bağlamı", *self.satirlar))
+
+
+def _dosya_bul(kok: Path, ham: str, dosyalar: set[str]) -> str | None:
+    """İzdeki yolu ağaçtaki tek dosyaya eşler; belirsiz ya da ağaç dışı yol alınmaz."""
+    yol = posixpath.normpath(ham.replace("\\", "/"))
+    mutlak = yol.startswith("/") or yol[1:3] == ":/"
+    if mutlak:
+        ust = kok.as_posix().rstrip("/") + "/"
+        if os.path.normcase(yol).startswith(os.path.normcase(ust)):
+            return yol[len(ust):] if yol[len(ust):] in dosyalar else None
+        # başka makine / kopya: sondaki en az üç parça (kitaplık yolu iki parçayla karışmasın)
+        parca = yol.split("/")
+        adaylar = ["/".join(parca[i:]) for i in range(1, len(parca) - 2)]
+        return next((a for a in adaylar if a in dosyalar), None)
+    if yol in dosyalar:
+        return yol
+    uyan = [d for d in dosyalar if d.endswith("/" + yol)]
+    return uyan[0] if len(uyan) == 1 else None
+
+
+def _iz_dosyalari(kok: Path, iz: str, dosyalar: set[str]) -> dict[str, int]:
+    """dosya -> satır (0: satır yok). Python izinde son çağrı, ötekilerde ilk satır hataya en yakındır."""
+    bulunan: list[tuple[str, int]] = []
+    for m in _IZ.finditer(iz):
+        if m["nokta"]:
+            parca = m["nokta"].split(".")
+            adaylar = ("/".join(parca[:i]) + ".py" for i in range(len(parca), 1, -1))
+            yol, satir = next((a for a in adaylar if a in dosyalar), None), 0
+        else:
+            yol = _dosya_bul(kok, m["py"] or m["yol"], dosyalar)
+            satir = int(m["pysatir"] or m["satir"] or 0)
+        if yol:
+            bulunan.append((yol, satir))
+    if _PY_IZ.search(iz):
+        bulunan.reverse()
+    sonuc: dict[str, int] = {}
+    for yol, satir in bulunan:
+        if not sonuc.get(yol):
+            sonuc[yol] = satir
+    return sonuc
+
+
+def _anan_belgeler(kok: Path, hedefler: list[str], dosyalar: list[str]) -> list[str]:
+    """Hedeflerden birini tam yolla (ya da tekse adıyla) anan ilk satır, belge başına bir."""
+    adlar = Counter(posixpath.basename(d) for d in dosyalar)
+    aranan = set(hedefler) | {a for h in hedefler if adlar[a := posixpath.basename(h)] == 1}
+    desen = re.compile(r"(?<![\w-])(?:" + "|".join(map(re.escape, sorted(aranan, key=len, reverse=True))) + r")(?![\w-])")
+    sonuc = []
+    belge = (d for d in dosyalar if d.endswith(".md") and "_durum/" not in d)  # makine çıktısı belge değil
+    for yol in sorted(belge, key=lambda d: ("kararlar/" not in d, d)):
+        try:
+            if (kok / yol).stat().st_size > _BELGE_BOYUTU:
+                continue
+            metin = (kok / yol).read_text(encoding="utf-8")
+        except (OSError, ValueError):
+            continue
+        if m := desen.search(metin):
+            sonuc.append(f"{yol}:{metin.count(chr(10), 0, m.start()) + 1}")
+            if len(sonuc) == _BELGE_SINIRI:
+                break
+    return sonuc
+
+
+def hata_baglami(kok: Path, iz: str) -> HataBaglami:
+    """Hata izinden proje → modül → dosya → etkilenen → karar / belge; içerik dökülmez."""
+    if not iz.strip():
+        raise YhHata("hata izi boş")
+    kok = kok.resolve()
+    ix = _oku(kok)
+    isabet = _iz_dosyalari(kok, iz, set(ix.dosyalar))
+    proje = f"proje: {kok.name}"
+    if not isabet:
+        return HataBaglami((proje, "izde projeye ait dosya yok"))
+    secilen = list(isabet)[:_DOSYA_SINIRI]
+    dosya_satirlari = []
+    for yol in secilen:
+        satir = isabet[yol]
+        # ponytail: sembolün bitiş satırı indekste yok; satırdan önce başlayan son sembol
+        ad = next((a for a, s in reversed(ix.semboller.get(yol, [])) if s <= satir), "")
+        dosya_satirlari.append("dosya: " + yol + (f":{satir}" if satir else "") + (f" · {ad}" if ad else ""))
+    etkilenen = sorted({k for k, h in ix.kenarlar if h in secilen and k not in secilen and "_durum/" not in k})
+    belgeler = _anan_belgeler(kok, secilen, ix.dosyalar)
+    satirlar = [
+        proje,
+        "modül: " + ", ".join(dict.fromkeys(_modul(y) for y in secilen)),
+        *dosya_satirlari,
+        *(f"etkilenen: {y}" for y in etkilenen[:_DOSYA_SINIRI]),
+        *(f"belge: {b}" for b in belgeler),
+    ]
+    if len(etkilenen) > _DOSYA_SINIRI:
+        satirlar.append(f"… {len(etkilenen) - _DOSYA_SINIRI} etkilenen dosya daha")
+    return HataBaglami(tuple(satirlar), tuple(secilen), tuple(etkilenen), tuple(belgeler))
 
 
 def baglam(kok: Path, eko_dizini: Path, soru: str, katman: int = 3) -> Baglam:
