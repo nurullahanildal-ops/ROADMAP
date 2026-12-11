@@ -54,6 +54,27 @@ class HesapKurTesti(unittest.TestCase):
         self.assertEqual(len(u), 1)
         self.assertIn("1 eski", u[0])
 
+    def test_baska_depo_yolundaki_kancalar_silinir(self) -> None:
+        """2026-12-11: depo taşındı, eski kopyadan kurulum eski yolun kancalarını geri ekledi; yeni kurulum onları
+        silmediği için her olayda iki kopya da çalıştı, eski klasöre yazıldı."""
+        import json
+
+        eski_depo = Path(self._t.name) / "eski-yer"
+        kur_kullanici.kur(KOK, cl=self.a, py="py -3", sor=lambda s: True)
+        ayar = self.a / "settings.json"
+        d = json.loads(ayar.read_text(encoding="utf-8"))
+        d["hooks"]["Notification"] = [{"hooks": [{"type": "command", "command": "baska"}]}]
+        # eski yerden kurulmuş gibi: bütün yh kancaları eski yolu gösterir
+        ayar.write_text(json.dumps(d).replace(KOK.as_posix(), eski_depo.as_posix()), encoding="utf-8")
+        kur_kullanici.kur(KOK, cl=self.a, py="py -3", sor=lambda s: True)
+        metin = (self.a / "settings.json").read_text(encoding="utf-8")
+        self.assertNotIn(eski_depo.as_posix(), metin)
+        self.assertIn(f"{KOK.as_posix()}/hooks/yh_kanca.py", metin)
+        d = json.loads(metin)
+        self.assertEqual(d["hooks"]["Notification"][0]["hooks"][0]["command"], "baska", "yh dışı kanca kalır")
+        for olay in ("SessionStart", "UserPromptSubmit", "Stop", "SessionEnd"):
+            self.assertEqual(len(d["hooks"][olay]), 1, olay)
+
 
 if __name__ == "__main__":
     unittest.main()

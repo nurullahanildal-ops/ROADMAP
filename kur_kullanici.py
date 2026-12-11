@@ -244,6 +244,8 @@ def kur(
     if kancalar:
         ayar = cl / "settings.json"
         d = json.loads(ayar.read_text(encoding="utf-8")) if ayar.is_file() else {}
+        if tasinan := yol_cevir(d, depo, yh):
+            print(f"başka depo yolundaki {tasinan} yh kancası bu depoya çevrildi")
         hooks = d.setdefault("hooks", {})
         olaylar = (
             ("SessionStart", "baslangic"),
@@ -301,6 +303,48 @@ def kur(
 
 def _yh_kancasi_mi(h: Any) -> bool:
     return isinstance(h, dict) and KANCA in str(h.get("command", ""))
+
+
+_KANCA_YOLU = re.compile(r'"([^"]*)' + re.escape(KANCA) + '"')
+
+
+def yol_cevir(d: dict[str, Any], depo: Path, yh: str) -> int:
+    """Başka depo yolunu gösteren yh kancalarını ve yh durum satırını bu depoya çevirir; çevirince aynı olayda iki kez
+    duran kancayı bir kez bırakır. 2026-12-11: depo taşındı, eski kopyadan kurulum eski yolu geri ekledi, yeni kurulum
+    onu silmedi; her olayda iki kopya da çalıştı, eski klasöre yazıldı. Döner: çevrilen kanca sayısı."""
+    hedef = depo.as_posix()
+    sayi = 0
+    hooks = d.get("hooks")
+    if isinstance(hooks, dict):
+        for olay, liste in list(hooks.items()):
+            if not isinstance(liste, list):
+                continue
+            gorulen: set[str] = set()
+            yeni = []
+            for g in liste:
+                if not (isinstance(g, dict) and isinstance(g.get("hooks"), list)):
+                    yeni.append(g)
+                    continue
+                kalan = []
+                for h in g["hooks"]:
+                    if _yh_kancasi_mi(h):
+                        k = str(h["command"])
+                        m = _KANCA_YOLU.search(k)
+                        if m and m.group(1) != hedef:
+                            k = k[: m.start(1)] + hedef + k[m.end(1) :]
+                            h = {**h, "command": k}
+                            sayi += 1
+                        anahtar = (g.get("matcher"), k[m.start() :] if m else k)
+                        if str(anahtar) in gorulen:
+                            continue
+                        gorulen.add(str(anahtar))
+                    kalan.append(h)
+                if kalan:
+                    yeni.append({**g, "hooks": kalan})
+            hooks[olay] = yeni
+    if _yh_durum_satiri_mi(d) and hedef not in str(d["statusLine"].get("command", "")):
+        d["statusLine"] = {**d["statusLine"], "command": f"{yh} durum-satiri"}
+    return sayi
 
 
 def _yh_durum_satiri_mi(d: dict[str, Any]) -> bool:
