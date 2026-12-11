@@ -1,4 +1,4 @@
-"""EKO-IDX-2a / 2b: metadata / hash indeksi ve artımlı tarama."""
+"""EKO-IDX-2a / 2b / 2c: metadata / hash indeksi, artımlı tarama ve import haritası."""
 
 from __future__ import annotations
 
@@ -94,6 +94,78 @@ class IndeksTest(unittest.TestCase):
         with closing(sqlite3.connect(db)) as bag:
             bag.execute("PRAGMA user_version = 99")
         self.assertEqual(self._okunanlar()[1], {".yolharitasi.toml"})
+
+    def _kenarlar(self) -> set[tuple[str, str, str]]:
+        with closing(sqlite3.connect(indeks.indeksle(self.kok).db)) as bag:
+            return {(s[0], s[1], s[2]) for s in bag.execute("SELECT kaynak, tur, hedef FROM kenar")}
+
+    def _bos(self, *adlar: str) -> None:
+        for ad in adlar:
+            self._yaz(ad, "")
+
+    def test_python_import_kenarlari(self) -> None:
+        self._bos("src/p/__init__.py", "src/p/b.py", "src/p/alt/__init__.py", "src/p/alt/c.py", "src/p/json.py")
+        self._bos("arac/yardim.py", "arac/tek.py")
+        self._yaz("src/p/a.py", "import json, os\nimport p.alt.c\nfrom . import b\nfrom .alt import yok\n")
+        self._yaz("src/p/alt/d.py", "from .. import b\nfrom ..alt.c import f\nfrom .... import tasma\n")
+        self._yaz("arac/kos.py", "def f():\n    import yardim\n")
+        self._yaz("test.py", "from p import b\nimport tek\n")
+        self.assertEqual(
+            self._kenarlar(),
+            {
+                ("src/p/a.py", "import", "src/p/alt/c.py"),
+                ("src/p/a.py", "import", "src/p/b.py"),
+                ("src/p/a.py", "import", "src/p/alt/__init__.py"),
+                ("src/p/alt/d.py", "import", "src/p/b.py"),
+                ("src/p/alt/d.py", "import", "src/p/alt/c.py"),
+                ("arac/kos.py", "import", "arac/yardim.py"),
+                ("test.py", "import", "src/p/b.py"),
+                ("test.py", "import", "arac/tek.py"),
+            },
+        )
+
+    def test_js_import_ve_require_kenarlari(self) -> None:
+        self._bos("js/b.js", "js/c/index.ts", "js/d.ts", "js/e.mjs", "js/f.json", "js/yorum.js", "g.js")
+        self._yaz(
+            "js/a.js",
+            "import x from './b';\nimport {\n y,\n} from \"./c\"\nexport * from './d.js'\n"
+            "const u = 'http://x/*'; await import('./e.mjs')\nrequire( './f.json' ); require('../g')\n"
+            "// require('./yorum')\n/* import './yorum' */\nimport react from 'react'\n",
+        )
+        hedefler = ("js/b.js", "js/c/index.ts", "js/d.ts", "js/e.mjs", "js/f.json", "g.js")
+        self.assertEqual(self._kenarlar(), {("js/a.js", "import", h) for h in hedefler})
+
+    def test_toml_ve_json_referanslari(self) -> None:
+        self._bos("belge/k.md", "belge/yan.txt", "kokte.py")
+        self._yaz("belge/a.toml", "x = ['yan.txt', 'kokte.py', 'yok/dosya.py', '../../dis.py']\n[y]\nz = 'a.toml'\n")
+        self._yaz("b.json", '{"belge/k.md": {"yol": "belge\\\\yan.txt"}, "surum": "1.2.3"}')
+        self.assertEqual(
+            self._kenarlar(),
+            {
+                ("belge/a.toml", "referans", "belge/yan.txt"),
+                ("belge/a.toml", "referans", "kokte.py"),
+                ("b.json", "referans", "belge/k.md"),
+                ("b.json", "referans", "belge/yan.txt"),
+            },
+        )
+
+    def test_kenarlar_artimli_taramada_korunur_ve_yeniden_cozulur(self) -> None:
+        self._yaz("a.py", "import b\n")
+        self.assertEqual(self._kenarlar(), set())
+        b = self._yaz("b.py", "")
+        self.assertEqual(self._okunanlar()[1], {"b.py"})  # a.py okunmadan yeni hedefe bağlanır
+        self.assertEqual(self._kenarlar(), {("a.py", "import", "b.py")})
+        b.unlink()
+        self.assertEqual(self._kenarlar(), set())
+
+    def test_ayristirilamayan_ve_buyuk_dosya_indekste_kalir(self) -> None:
+        self._bos("b.py")
+        self._yaz("bozuk.py", "import b\ndef (:\n")
+        self._yaz("bozuk.json", "{")
+        self._yaz("vekil.json", '["\\ud800.py"]')
+        self._yaz("buyuk.py", "import b\n" + "#" * indeks._SINIR)
+        self.assertEqual(self._kenarlar(), set())
+        self.assertEqual(indeks.indeksle(self.kok).dosya, 6)
 
     def test_metadata_ve_ozet(self) -> None:
         yol = self._yaz("alt/ğ.py", "x = 1\n")
