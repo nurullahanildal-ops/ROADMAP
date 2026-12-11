@@ -29,3 +29,9 @@ kilometre: "[[FAZ 8 VAREZ tam entegrasyon]]"
   - bulundu:: eko-vrz-6a
   - karar:: K-0895
   - oncelik:: P3
+- [ ] **13** Yönlendirici kısa sözcüğün ekli halini tanısın [id:: eko-vrz-13] ^eko-vrz-13
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/eko/yonlendir.py,tests/test_eko_yonlendir.py
+  - sade:: Cümlede kutulu yazınca kutu ile ilgili proje de aday olur
+  - kuyruk:: sonra
+  - bulundu:: eko-vrz-7d

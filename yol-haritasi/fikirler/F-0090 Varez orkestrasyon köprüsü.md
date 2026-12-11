@@ -8,7 +8,8 @@ merdiven: 1
 boyut: L
 dogrulandi: evet
 maddeler: eko-vrz-7, eko-vrz-7a, eko-vrz-7b, eko-vrz-7c, eko-vrz-7d
-ilerleme: 3/5
+ilerleme: 5/5
+uygulandi: 2026-12-11
 ---
 # F-0090 Varez orkestrasyon köprüsü
 

@@ -85,7 +85,7 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - oncelik:: P1
     - kanit:: test 39/39 (test_altsurec_kodlama, test_eko_grafik, test_eko_koord, test_eko_motor_kaydi_12b); ruff temiz; mypy 188 dosya temiz; dosya: motor/yolharitasi/eko/koordinator.py
     - bulunan:: 0/1
-- [ ] **7** Orkestrasyon köprüsü [id:: eko-vrz-7] ^eko-vrz-7
+- [x] **7** Orkestrasyon köprüsü [id:: eko-vrz-7] ^eko-vrz-7
   - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
   - efor:: sonnet-medium
   - [x] **7a** Durum ucu JSON [id:: eko-vrz-7a] ^eko-vrz-7a
@@ -110,12 +110,14 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: dosya: motor/yolharitasi/eko/yonlendir.py · dosya: tests/test_eko_yonlendir.py · test 11/11 (test_eko_yonlendir, test_altsurec_kodlama) ve 64/64 (tarama testleri, test_eko_grafik) · ruff temiz, mypy 192 dosya temiz · sınır: kitaplık işlevi (yonlendir.yonlendir), CLI komutu yok; kurgu veriyle sınandı, gerçek katalogda koşulmadı
-  - [ ] **7d** Senaryo testleri [id:: eko-vrz-7d] [dependsOn:: eko-vrz-7c] ^eko-vrz-7d
+  - [x] **7d** Senaryo testleri [id:: eko-vrz-7d] [dependsOn:: eko-vrz-7c] ^eko-vrz-7d
     - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
     - sade:: Arduino ve çok departman senaryosu kurgu veriyle uçtan uca geçer, motor deposu yazılmaz
     - dosyalar:: tests/test_eko_senaryo.py
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: dosya: tests/test_eko_senaryo.py · test 3/3 (test_eko_senaryo, test_altsurec_kodlama) · ruff ve mypy temiz · sınır: kurgu veri, sahte arbiter; gerçek VAREZ okunmadı; yönlendir/DAG CLI'ye bağlı değil, kitaplık işleviyle sınandı
+    - bulunan:: 0/1
 - [x] **8** VAREZ haritasına Jarvis ve model kataloğu fikirlerini yaz [id:: eko-vrz-8] ^eko-vrz-8
   - kabul:: Kişi onayıyla yh fikir --motor varez iki kez koşar (Jarvis proje listesi; model kataloğu birleşimi); K-0875 vekil cevabıdır, kişi onayı değildir.
   - efor:: sonnet-medium

@@ -1,7 +1,7 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~1 gün (en iyi ~1 gün, kötü ~1 gün).
-Güven: orta (1063 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (1064 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - ~~FAZ 0 Keşif ve ana plan~~: 48 / 48 madde · bitti (sıra 1, sıralı)
@@ -13,7 +13,7 @@ Güven: orta (1063 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 
 - FAZ 5 Bilgi indeksi ve token: 11 / 16 madde · kalan ~1 gün (sıra 6, sıralı)
 - FAZ 6 C diski ve fiziksel düzen: 47 / 49 madde · kalan ~1 gün (sıra 7, sıralı)
 - FAZ 6-C Eski kaynak temizliği: 0 / 2 madde · kalan ~1 gün (sıra 7, sıralı)
-- FAZ 8 VAREZ tam entegrasyon: 12 / 16 madde · kalan ~1 gün (sıra 7, sıralı)
+- FAZ 8 VAREZ tam entegrasyon: 13 / 17 madde · kalan ~1 gün (sıra 7, sıralı)
 - ~~v0.1 Özel yetenek reposu~~: 34 / 34 madde · bitti (sıra 7)
 - FAZ 9 Ortak doğrulama ve teslim: 3 / 10 madde · kalan ~1 gün (sıra 8, sıralı)
 - ~~v1.0 Açık sürüm~~: 4 / 4 madde · bitti (sıra 8)
@@ -35,8 +35,7 @@ gantt
   FAZ 6 C diski ve fiziksel düzen :a5, after a0 a1 a2 a3, 1d
   FAZ 6 C diski ve fiziksel düzen (4. parça) :a6, after a0 a1 a2, 1d
   section FAZ 8 VAREZ tam entegrasyon
-  FAZ 8 VAREZ tam entegrasyon :a7, after a0 a1 a2, 1d
-  FAZ 8 VAREZ tam entegrasyon (2. parça) :a8, after a0 a1 a2, 1d
+  FAZ 8 VAREZ tam entegrasyon (2. parça) :a7, after a0 a1 a2, 1d
   section FAZ 9 Ortak doğrulama ve teslim
-  FAZ 9 Ortak doğrulama ve teslim :a9, after a0 a1 a2 a3 a4 a5 a6 a7 a8, 1d
+  FAZ 9 Ortak doğrulama ve teslim :a8, after a0 a1 a2 a3 a4 a5 a6 a7, 1d
 ```
