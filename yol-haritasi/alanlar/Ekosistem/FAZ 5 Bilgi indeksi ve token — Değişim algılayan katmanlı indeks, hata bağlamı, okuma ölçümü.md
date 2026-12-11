@@ -59,11 +59,12 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
 - [ ] **3** Katmanlı bağlam [id:: eko-idx-3] [dependsOn:: eko-idx-2] ^eko-idx-3
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
-  - [ ] **3a** 0–4 katman [id:: eko-idx-3a] ^eko-idx-3a
+  - [x] **3a** 0–4 katman [id:: eko-idx-3a] ^eko-idx-3a
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: motor/yolharitasi/eko/baglam.py, motor/yolharitasi/katman.py, tests/test_eko_baglam.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 11/11 tests.test_eko_baglam · paket listesi 3303 test OK (13 atlandı) · ruff/mypy temiz · dosya: motor/yolharitasi/eko/baglam.py, tests/test_eko_baglam.py
   - [ ] **3b** Hata bağlamı [id:: eko-idx-3b] [dependsOn:: eko-idx-3a] ^eko-idx-3b
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: motor/yolharitasi/eko/baglam.py, motor/yolharitasi/cli.py, tests/test_eko_baglam.py

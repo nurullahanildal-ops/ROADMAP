@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (1287 / 1312 yaprak) · güncellendi 2026-12-11T09:21:53+03:00
+yol-haritasi · %98 (1288 / 1312 yaprak) · güncellendi 2026-12-11T09:52:00+03:00
 
 ▶ Sırada hazır madde yok.
 
@@ -21,4 +21,4 @@ yol-haritasi · %98 (1287 / 1312 yaprak) · güncellendi 2026-12-11T09:21:53+03:
 - [[S-0233 EKO-BYN-7a Genel kurallar proje içinden açılan otu]] (karar)
 - [[S-0235 Eski Intercom deposunun salt okunur koruması taşın]] (guvenlik)
 
-Biten / iptal yaprak: 1316
+Biten / iptal yaprak: 1317
