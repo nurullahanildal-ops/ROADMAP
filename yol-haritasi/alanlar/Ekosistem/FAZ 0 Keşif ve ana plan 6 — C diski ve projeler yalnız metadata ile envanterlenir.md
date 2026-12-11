@@ -67,3 +67,11 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - efor:: sonnet-medium
   - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
   - kanit:: dosya: motor/yolharitasi/koruma.py · dosya: tests/test_ayar_betik_ksf59.py · test 75/75 · ruff ve mypy temiz
+- [x] **60** Önlem: Oturum kaydından okuma baytı: toolUseResult değil tool_result içeriği [id:: eko-ksf-60] ^eko-ksf-60
+  - oncelik:: P1
+  - ders:: Oturum kaydından okuma baytı toolUseResult değil tool_result
+  - kaynak:: ders Oturum kaydından okuma baytı toolUseResult değil tool_result
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
+  - kanit:: dosya: motor/yolharitasi/eko/okuma.py · dosya: tests/test_eko_okuma.py · test 7/7 · ruff ve mypy temiz · ölçüm: yh eko.okuma oturum, üç taban oturumu 29493 / 43500 / 36927 bayt, rapor tablosuyla birebir

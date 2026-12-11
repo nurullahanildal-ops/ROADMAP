@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (1302 / 1322 yaprak) · güncellendi 2026-12-11T12:19:42+03:00
+yol-haritasi · %98 (1303 / 1323 yaprak) · güncellendi 2026-12-11T12:23:39+03:00
 
 ▶ Sırada hazır madde yok.
 
@@ -23,4 +23,4 @@ yol-haritasi · %98 (1302 / 1322 yaprak) · güncellendi 2026-12-11T12:19:42+03:
 - [[S-0235 Eski Intercom deposunun salt okunur koruması taşın]] (guvenlik)
 - [[S-0245 İndeks satırı kodu hâlâ commit'siz; EKO-IDX-12a ka]] (engel)
 
-Biten / iptal yaprak: 1331
+Biten / iptal yaprak: 1332

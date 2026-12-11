@@ -55,6 +55,34 @@ class OkumaTest(unittest.TestCase):
         self.assertFalse(okuma.yaz(self._girdi()))
         self.assertFalse(self._gunluk().exists())
 
+    def test_oturumdan_tool_result_icerigini_sayar_tooluseresult_degil(self) -> None:
+        def sonuc(kimlik: str, icerik: Any) -> dict[str, Any]:
+            return {
+                "type": "user",
+                "sessionId": "o1",
+                "timestamp": "2026-12-11T06:00:00.000Z",
+                "toolUseResult": {"stdout": "x" * 500},
+                "message": {"content": [{"type": "tool_result", "tool_use_id": kimlik, "content": icerik}]},
+            }
+
+        kullanim = [
+            {"type": "tool_use", "id": kimlik, "name": arac, "input": {"command": kimlik}}
+            for kimlik, arac in (("1", "Bash"), ("2", "Bash"), ("3", "Edit"))
+        ]
+        satirlar = [
+            {"type": "assistant", "message": {"content": kullanim}},
+            sonuc("1", "abcd"),
+            sonuc("2", [{"type": "text", "text": "ab"}, {"type": "image"}, {"type": "text", "text": "ş"}]),
+            sonuc("3", "sayılmaz"),
+            {"type": "assistant", "message": {"content": kullanim}},  # sürdürülen oturum satırı yineler
+            sonuc("1", "abcd"),
+        ]
+        yol = self.kok / "oturum.jsonl"
+        yol.write_text("bozuk\n" + "".join(json.dumps(s) + "\n" for s in satirlar), encoding="utf-8")
+        kayitlar = okuma.oturumdan(yol, self.kok)
+        self.assertEqual([(k["arac"], k["bayt"], k["oturum"]) for k in kayitlar], [("Bash", 4, "o1")] * 2)
+        self.assertFalse(self._gunluk().exists())
+
     def test_tekrar_ayni_oturum_ayni_istek(self) -> None:
         g = self._girdi()
         for girdi in (g, g, {**g, "session_id": "o2"}, {**g, "agent_id": "alt"}):

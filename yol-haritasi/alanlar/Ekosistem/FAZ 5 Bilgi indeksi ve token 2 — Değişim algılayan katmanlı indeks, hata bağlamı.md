@@ -45,6 +45,7 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
   - bulundu:: eko-idx-5a
   - karar:: K-0915
   - bulunan:: 0/1
+  - oncelik:: P3
 - [ ] **12** Yinelenen oturumlara indeks satırlarını ver (yeniden ölçüm için) [id:: eko-idx-12] ^eko-idx-12
   - kabul:: yineleme istemi indeks satırlarını içerir (test); üç görev yeniden koşulup tabloya yazılır
   - efor:: sonnet-medium
@@ -76,3 +77,4 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
     - efor:: sonnet-medium
     - dosyalar:: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
     - sade:: Yeni ölçüm sayıları rapora yazılsın, eskisiyle karşılaştırılsın
+    - oncelik:: P3

@@ -3,6 +3,7 @@
 `python -m yolharitasi.eko.okuma`: kanca (stdin JSON). Sessizdir ve aracı hiçbir hatada bozmaz.
 `… okuma ozet [--ctx-bayt N]`: günlük özeti; N, context-mode `ctx_stats`ın bağlama giren bayt sayısıdır.
 `… okuma gercek <oturum.jsonl>`: oturum kaydından gerçek token (`olcum.gercek_token`).
+`… okuma oturum <oturum.jsonl>`: bitmiş oturumun okuma özeti (`oturumdan`; günlüğe yazmaz).
 
 Yalnız `[eko]` bölümü olan projede yazar. Komut ve arama deseni saklanmaz (gizli değer taşıyabilir): yalnız özeti.
 """
@@ -74,6 +75,52 @@ def kayit(girdi: dict[str, Any], kok: Path, simdi: datetime | None = None) -> di
         "token": olcum.tahmin_token(bayt),
         "anahtar": ozet,
     }
+
+
+def oturumdan(yol: Path, kok: Path) -> list[dict[str, Any]]:
+    """Oturum kaydından (jsonl) günlük satırları; bayt, modelin gördüğü `tool_result` içeriğinden sayılır.
+
+    Kaydın `toolUseResult` alanı kullanılmaz: ham araç çıktısıdır, bağlama giren metinden sapar (ders, EKO-KSF-60).
+    Kayıtta yinelenen aynı çağrı kimliği bir kez sayılır.
+    """
+    cagrilar: dict[str, dict[str, Any]] = {}
+    sayilan: set[str] = set()
+    out: list[dict[str, Any]] = []
+    with yol.open(encoding="utf-8", errors="replace") as f:
+        for satir in f:
+            try:
+                k = json.loads(satir)
+            except ValueError:
+                continue
+            m = k.get("message") if isinstance(k, dict) else None
+            icerik = m.get("content") if isinstance(m, dict) else None
+            if not isinstance(icerik, list):
+                continue
+            for b in icerik:
+                if not isinstance(b, dict):
+                    continue
+                if b.get("type") == "tool_use":
+                    cagrilar[str(b.get("id"))] = b
+                    continue
+                cagri = cagrilar.pop(str(b.get("tool_use_id")), None) if b.get("type") == "tool_result" else None
+                if cagri is None or str(b.get("tool_use_id")) in sayilan:
+                    continue
+                sayilan.add(str(b.get("tool_use_id")))
+                sonuc = b.get("content")
+                if isinstance(sonuc, list):
+                    sonuc = "".join(str(x.get("text") or "") for x in sonuc if isinstance(x, dict))
+                girdi = {
+                    "session_id": k.get("sessionId"),
+                    "agent_id": k.get("agentId"),
+                    "tool_name": cagri.get("name"),
+                    "tool_input": cagri.get("input"),
+                    "tool_response": str(sonuc or ""),
+                }
+                zaman = str(k.get("timestamp") or "")
+                gunluk_satiri = kayit(girdi, kok, datetime.fromisoformat(zaman) if zaman else None)
+                if gunluk_satiri is not None:
+                    out.append(gunluk_satiri)
+    return out
 
 
 def yaz(girdi: dict[str, Any]) -> bool:
@@ -162,6 +209,7 @@ def main(argv: list[str] | None = None) -> int:
     alt = ap.add_subparsers(dest="eylem")
     alt.add_parser("ozet").add_argument("--ctx-bayt", type=int)
     alt.add_parser("gercek").add_argument("oturum", type=Path)
+    alt.add_parser("oturum").add_argument("oturum", type=Path)
     a = ap.parse_args(argv)
     if a.eylem is None:
         with contextlib.suppress(Exception):  # ölçüm aracı asla bozmaz
@@ -171,6 +219,9 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.reconfigure(encoding="utf-8")
     if a.eylem == "ozet":
         print(metin(ozet(oku(gunluk_yolu(yukle()))), a.ctx_bayt))
+        return 0
+    if a.eylem == "oturum":
+        print(metin(ozet(oturumdan(a.oturum, yukle().kod_kok))))
         return 0
     for k in olcum.gercek_token(a.oturum):
         print(json.dumps(k, ensure_ascii=False))
