@@ -191,6 +191,13 @@ def _baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
     with contextlib.suppress(Exception):  # MOT-VRM-20b: iki günden eski soru açılışta hatırlatılır
         hatir = _eski_soru(ayar, h)
     satirlar.append(hatir)
+    eski = ""
+    with contextlib.suppress(Exception):  # taşınan projenin eski kopyasından yazılmasın
+        from .yerimi import yeni_kopya
+
+        if yeni := yeni_kopya(ayar):
+            eski = f"UYARI: bu klasör eski kopya, buraya yazma. Güncel kopya: {yeni}"
+            satirlar.insert(0, eski)
     metin = "\n".join(x for x in satirlar if x)[:600]
     tanitim = _karsilama(ayar, h, s, girdi)
     from . import kur_git
@@ -200,6 +207,8 @@ def _baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
         tanitim = [*(tanitim or [f"yh: {metin.splitlines()[0][:200]}"]), *ilk]
     if hatir:  # eski soru kişiye de görünür
         tanitim = [*(tanitim or [f"yh: {metin.splitlines()[0][:200]}"]), f"yh: {hatir}"]
+    if eski:  # eski kopya uyarısı kişiye de görünür
+        tanitim = [eski, *(tanitim or [])]
     # tanıtım kişiye görünen systemMessage'a gider; bağlam (additionalContext) 3 satırlık imleç olarak kalır
     return {
         "systemMessage": "\n".join(tanitim) if tanitim else f"yh: {metin.splitlines()[0][:200]}",

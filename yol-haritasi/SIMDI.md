@@ -1,17 +1,16 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (1279 / 1311 yaprak) · güncellendi 2026-12-11T08:10:47+03:00
+yol-haritasi · %97 (1280 / 1311 yaprak) · güncellendi 2026-12-11T08:12:31+03:00
 
-▶ **[[FAZ 0 Keşif ve ana plan 6 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-58|EKO-KSF-58]]** Önlem: Taşınan depoda eski klasörden yazılmaz · sırada
-  Ekosistem › FAZ 0 Keşif ve ana plan (6. parça) › 58
+▶ **[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-5b|EKO-BYN-5b]]** Yetenek arama · sırada
+  Ekosistem › FAZ 4 Ortak beyin ve beceriler › 5 › 5b
 
 ## Sırada
 
-1. [[FAZ 0 Keşif ve ana plan 6 — C diski ve projeler yalnız metadata ile envanterlenir#^eko-ksf-58|EKO-KSF-58]] Önlem: Taşınan depoda eski klasörden yazılmaz
-2. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-5b|EKO-BYN-5b]] Yetenek arama
-3. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-10|EKO-BYN-10]] Çözüm: Skill önerisi: «eko-byn» iş türü tekrarlıyor
-4. [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-9|EKO-BYN-9]] Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun
+1. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-5b|EKO-BYN-5b]] Yetenek arama
+2. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-10|EKO-BYN-10]] Çözüm: Skill önerisi: «eko-byn» iş türü tekrarlıyor
+3. [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-9|EKO-BYN-9]] Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun
 
 ## Kişi kararı bekliyor
 
@@ -30,4 +29,4 @@ yol-haritasi · %97 (1279 / 1311 yaprak) · güncellendi 2026-12-11T08:10:47+03:
 - [[S-0235 Eski Intercom deposunun salt okunur koruması taşın]] (guvenlik)
 - [[S-0237 Skill önerisi «eko-byn» iş türü tekrarlıyor]] (skill)
 
-Biten / iptal yaprak: 1308
+Biten / iptal yaprak: 1309

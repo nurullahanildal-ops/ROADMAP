@@ -51,10 +51,11 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - efor:: sonnet-medium
   - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
   - kanit:: önlem commit 161468cd içinde: motor/yolharitasi/bilgi.py indeks_yaz boyutu not yerindeyken ölçer, tests/test_ders_indeks_arsiv.py test 4/4 OK; ölçüm: aynı test düzeltme öncesi bilgi.py ile 2046 > 2000 bayt KIRIK
-- [ ] **58** Önlem: Taşınan depoda eski klasörden yazılmaz [id:: eko-ksf-58] ^eko-ksf-58
+- [x] **58** Önlem: Taşınan depoda eski klasörden yazılmaz [id:: eko-ksf-58] ^eko-ksf-58
   - oncelik:: P1
   - ders:: Taşınan depoda eski klasörden yazılmaz
   - kaynak:: ders Taşınan depoda eski klasörden yazılmaz
   - sade:: Derse karşı önlem koda ya da teste girer.
   - efor:: sonnet-medium
   - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
+  - kanit:: dosya: tests/test_eski_kopya_ksf58.py · dosya: motor/yolharitasi/yerimi.py · test 76/76 (ayrıca 1 test atlandı) · ruff ve mypy temiz

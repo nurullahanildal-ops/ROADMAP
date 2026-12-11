@@ -94,6 +94,31 @@ def son_kayitlar() -> dict[str, dict[str, Any]]:
     return son
 
 
+def yeni_kopya(ayar: Ayar) -> Path | None:
+    """Açılan klasör taşınmış projenin eski kopyası mı: yer imlerinde aynı proje adıyla başka bir klasör, bu kopyanın
+    HEAD'ini içeren ve ilerisinde olan bir depodaysa o klasör, değilse None. Aynı deponun iş ağacı sayılmaz."""
+
+    def oku(kok: Path, *argv: str) -> str:
+        return (git._git(kok, *argv) or "").strip()
+
+    adaylar = [
+        Path(k["kok"])
+        for anahtar, k in son_kayitlar().items()
+        if anahtar != _anahtar(ayar.kok) and k.get("proje") == ayar.ad and Path(k["kok"]).is_dir()
+    ]
+    if not adaylar or not (bas := oku(ayar.kok, "rev-parse", "HEAD")):
+        return None
+    ortak = ("rev-parse", "--path-format=absolute", "--git-common-dir")
+    for diger in adaylar:
+        if (
+            oku(diger, "rev-parse", "HEAD") not in ("", bas)
+            and oku(diger, *ortak) != oku(ayar.kok, *ortak)
+            and git._git(diger, "merge-base", "--is-ancestor", bas, "HEAD") is not None
+        ):
+            return diger
+    return None
+
+
 def digerleri(ayar: Ayar) -> list[dict[str, Any]]:
     """Bu proje dışındaki projelerde yarım iş ya da commit'lenmemiş değişiklik; en yeni önce. Harita yeniden doğrulanır."""
     bu = _anahtar(ayar.kok)
