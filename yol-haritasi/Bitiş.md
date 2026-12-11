@@ -1,7 +1,7 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~1 gün (en iyi ~1 gün, kötü ~1 gün).
-Güven: orta (964 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (939 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - ~~FAZ 0 Keşif ve ana plan~~: 48 / 48 madde · bitti (sıra 1, sıralı)
@@ -24,7 +24,7 @@ gantt
   dateFormat YYYY-MM-DD
   axisFormat %d.%m
   section FAZ 4 Ortak beyin ve beceriler
-  FAZ 2 Laptop katılım kapısı (2. parça) :a0, 2026-12-11, 1d
+  FAZ 2 Laptop katılım kapısı (2. parça) :a0, 2026-12-12, 1d
   section FAZ 5 Bilgi indeksi ve token
   FAZ 5 Bilgi indeksi ve token (2. parça) :a1, after a0, 1d
   section FAZ 6 C diski ve fiziksel düzen
