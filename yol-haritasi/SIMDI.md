@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (1290 / 1313 yaprak) · güncellendi 2026-12-11T10:28:07+03:00
+yol-haritasi · %98 (1290 / 1315 yaprak) · güncellendi 2026-12-11T10:45:06+03:00
 
 ▶ Sırada hazır madde yok.
 
@@ -11,6 +11,7 @@ yol-haritasi · %98 (1290 / 1313 yaprak) · güncellendi 2026-12-11T10:28:07+03:
 
 ## Engelli
 
+- [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-5a|EKO-IDX-5a]] Gerçek karşılaştırma · S-0239
 - [[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-18|EKO-DSK-18]] Karantina 7 gün sonra kişi onayıyla silinir (2026-12-17) · S-0203
 - [[FAZ 6 C diski ve fiziksel düzen 4 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-33|EKO-DSK-33]] C kökü karantinasını kesin sil (2026-12-17 sonrası, ayrı onay) · S-0211
 
@@ -20,5 +21,6 @@ yol-haritasi · %98 (1290 / 1313 yaprak) · güncellendi 2026-12-11T10:28:07+03:
 - [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202]] (dis)
 - [[S-0233 EKO-BYN-7a Genel kurallar proje içinden açılan otu]] (karar)
 - [[S-0235 Eski Intercom deposunun salt okunur koruması taşın]] (guvenlik)
+- [[S-0239 yh kos teşhis (bağımlılık) ölçüm için üç görevin y]] (engel)
 
-Biten / iptal yaprak: 1319
+Biten / iptal yaprak: 1320

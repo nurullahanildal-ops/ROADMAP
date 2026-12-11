@@ -35,7 +35,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - soru_makine:: ana
   - bulunan:: 1/1
   - kanit:: dosya: yol-haritasi/rapor/c-diski-duzen-plani.md (§9) · ölçüm: 12 yedek klasörü silindi, sha256 farkı 0, boş alan 99 GB'dan 113 GB'a
-- [ ] **22** FAZ 6 kapanış denetimi: geri alma denemesi, eski yol taraması [id:: eko-dsk-22] [dependsOn:: eko-dsk-3d, eko-dsk-14, eko-dsk-15] ^eko-dsk-22
+- [x] **22** FAZ 6 kapanış denetimi: geri alma denemesi, eski yol taraması [id:: eko-dsk-22] [dependsOn:: eko-dsk-3d, eko-dsk-14, eko-dsk-15] ^eko-dsk-22
   - efor:: sonnet-medium
   - oncelik:: P1
   - dosyalar:: yol-haritasi/rapor/
@@ -43,6 +43,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - kuyruk:: sonra
   - bulundu:: eko-dsk-17
   - karar:: K-0801
+  - kanit:: test 45/45 tests/test_eko_tasima.py · ölçüm: 12 karantina 280413 dosya fark 0, 11 artık doğrulandı, 3 geri alma denemesi tamam, görev/kısayol/hizmet/süreçte eski yol 0, 13 depo fsck temiz · dosya: yol-haritasi/rapor/faz6-kapanis-denetimi.md
 - [x] **23** Gitea'da LFS sunucusunu aç, FiveM-Dev LFS nesnelerini it [id:: eko-dsk-23] ^eko-dsk-23
   - efor:: sonnet-low
   - oncelik:: P2

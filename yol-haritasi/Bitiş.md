@@ -10,9 +10,9 @@ Güven: orta (1061 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 
 - ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~: 42 / 42 madde · bitti (sıra 4, sıralı)
 - FAZ 4 Ortak beyin ve beceriler: 23 / 24 madde · kalan ~1 gün (sıra 5, sıralı)
 - ~~FAZ 7 Profesyonel kokpit~~: 27 / 27 madde · bitti (sıra 5)
-- FAZ 5 Bilgi indeksi ve token: 11 / 14 madde · kalan ~1 gün (sıra 6, sıralı)
-- FAZ 6 C diski ve fiziksel düzen: 46 / 49 madde · kalan ~1 gün (sıra 7, sıralı)
-- FAZ 6-C Eski kaynak temizliği: 0 / 1 madde · kalan ~1 gün (sıra 7, sıralı)
+- FAZ 5 Bilgi indeksi ve token: 11 / 16 madde · kalan ~1 gün (sıra 6, sıralı)
+- FAZ 6 C diski ve fiziksel düzen: 46 / 48 madde · kalan ~1 gün (sıra 7, sıralı)
+- FAZ 6-C Eski kaynak temizliği: 0 / 2 madde · kalan ~1 gün (sıra 7, sıralı)
 - FAZ 8 VAREZ tam entegrasyon: 8 / 16 madde · kalan ~1 gün (sıra 7, sıralı)
 - ~~v0.1 Özel yetenek reposu~~: 34 / 34 madde · bitti (sıra 7)
 - FAZ 9 Ortak doğrulama ve teslim: 3 / 10 madde · kalan ~1 gün (sıra 8, sıralı)
@@ -26,14 +26,14 @@ gantt
   section FAZ 4 Ortak beyin ve beceriler
   FAZ 4 Ortak beyin ve beceriler (2. parça) :a0, 2026-12-11, 1d
   section FAZ 5 Bilgi indeksi ve token
-  FAZ 5 Bilgi indeksi ve token :a1, after a0, 1d
-  FAZ 5 Bilgi indeksi ve token (2. parça) :a2, after a0, 1d
+  FAZ 5 Bilgi indeksi ve token (2. parça) :a1, after a0, 1d
+  FAZ 5 Bilgi indeksi ve token :a2, after a0 a1, 1d
   section FAZ 6 C diski ve fiziksel düzen
   FAZ 6 C diski ve fiziksel düzen (2. parça) :a3, after a0 a1 a2, 1d
-  FAZ 6 C diski ve fiziksel düzen (3. parça) :a4, after a0 a1 a2, 1d
-  FAZ 6 C diski ve fiziksel düzen (4. parça) :a5, after a0 a1 a2, 1d
+  FAZ 6 C diski ve fiziksel düzen (4. parça) :a4, after a0 a1 a2, 1d
   section FAZ 6-C Eski kaynak temizliği
-  FAZ 6 C diski ve fiziksel düzen :a6, after a0 a1 a2 a3, 1d
+  FAZ 6 C diski ve fiziksel düzen :a5, after a0 a1 a2 a3, 1d
+  FAZ 6 C diski ve fiziksel düzen (4. parça) :a6, after a0 a1 a2, 1d
   section FAZ 8 VAREZ tam entegrasyon
   FAZ 8 VAREZ tam entegrasyon :a7, after a0 a1 a2, 1d
   FAZ 8 VAREZ tam entegrasyon (2. parça) :a8, after a0 a1 a2, 1d

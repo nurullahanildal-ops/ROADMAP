@@ -13,3 +13,20 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
   - sade:: Sonu noktalı dosya, aynı adlı komşusunun içeriğiyle kaydedilmesin
   - kuyruk:: sonra
   - bulundu:: eko-idx-4a
+- [ ] **8** Üç taban görevini indeksle yeni oturumlarda yinele [id:: eko-idx-8] [dependsOn:: eko-idx-9] ^eko-idx-8
+  - efor:: sonnet-medium
+  - dosyalar:: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+  - sade:: Okuma azalıyor mu diye aynı üç iş yeni oturumlarda baştan yapılsın
+  - kuyruk:: sonra
+  - bulundu:: eko-idx-5a
+  - karar:: K-0907
+  - oncelik:: P0
+  - sorun:: S-0239
+  - bulunan:: 0/1
+- [ ] **9** Üç taban görevini eski kopyada yeni oturum olarak başlatan sürücü komutu [id:: eko-idx-9] ^eko-idx-9
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/eko/yineleme.py,tests/test_eko_yineleme.py,motor/yolharitasi/cli.py,yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+  - sade:: Okuma ölçümü için üç eski iş elle uğraşmadan yeni oturumlarda baştan koşulabilsin
+  - kuyruk:: sonra
+  - bulundu:: eko-idx-8
+  - karar:: K-0909
