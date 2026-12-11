@@ -3,9 +3,10 @@ tur: sorun
 id: S-0217
 madde: eko-dsk-3d
 sorun_turu: guvenlik
-durum: acik
+durum: kapali
 tarih: 2026-12-10
 ciddiyet: yuksek
+kapanis: 2026-12-11
 ---
 # S-0217 Doublepc harita kopyası herkese açık depoda izsiz ve yoksayılmamış duruyor
 
