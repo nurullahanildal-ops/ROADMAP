@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (1296 / 1317 yaprak) · güncellendi 2026-12-11T11:16:41+03:00
+yol-haritasi · %98 (1297 / 1317 yaprak) · güncellendi 2026-12-11T11:29:51+03:00
 
 ▶ Sırada hazır madde yok.
 
@@ -23,4 +23,4 @@ yol-haritasi · %98 (1296 / 1317 yaprak) · güncellendi 2026-12-11T11:16:41+03:
 - [[S-0235 Eski Intercom deposunun salt okunur koruması taşın]] (guvenlik)
 - [[S-0239 yh kos teşhis (bağımlılık) ölçüm için üç görevin y]] (engel)
 
-Biten / iptal yaprak: 1325
+Biten / iptal yaprak: 1326

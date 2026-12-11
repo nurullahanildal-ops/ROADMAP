@@ -411,9 +411,10 @@ def _ayristirici() -> argparse.ArgumentParser:
         "eko",
         help="ekosistem: tara [dizin] · saglik git · veri [bölüm] · kapi <makine> · proje [ad] · gec [proje]"
         " · etki <düğüm> · proje sinifla <klasör> · beyin denetle|sablon"
-        " · yetenek ara <metin> | yayimla <id> --surum X · ara <sembol> · hata <iz>",
+        " · yetenek ara <metin> | yayimla <id> --surum X · ara <sembol> · hata <iz> · yinele <taban.json> <tablo.md>",
     )
-    k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec", "etki", "beyin", "yetenek", "ara", "hata"),
+    k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec", "etki", "beyin", "yetenek", "ara", "hata",
+                                     "yinele"),
                    nargs="?", default="tara")
     k.add_argument("dizin", nargs="?", default="",
                    help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git) · veri: proje|makine|grafik|dosya|cikti|git"
@@ -421,10 +422,13 @@ def _ayristirici() -> argparse.ArgumentParser:
                    " · etki: düğüm (tür:ad ya da tek anlamlı ad)"
                    " · ara: sembol adı (def / function / class)"
                    " · hata: hata izi metni (- ise stdin'den)"
+                   " · yinele: taban ölçümü JSON'u (hedef: başlangıç commit tablosu)"
                    " · beyin: denetle (kayıtlı projelerin CLAUDE.md raporu, yazmaz) | sablon · yetenek: ara | yayimla")
     k.add_argument("hedef", nargs="?", default="",
                    help="proje sinifla: sınıflanacak klasör (salt okur, kaydetmez)"
                    " · yetenek ara: aranan metin · yayimla: yetenek kimliği")
+    k.add_argument("--gorev", action="append", default=[], help="yinele: yalnız bu görev (yinelenebilir)")
+    k.add_argument("--kuru", action="store_true", help="yinele: girdileri doğrula, kopya ve oturum açma")
     k.add_argument("--surum", dest="yayin_surumu", default="", metavar="SURUM",
                    help="yetenek yayimla: yayımlanacak sürüm (1.2.3)")
     k.add_argument("--karar", default="", help="yetenek yayimla: ilk yayında kişinin onay kararı (K-…)")
@@ -950,7 +954,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         yetenek_isi = a.eylem == "yetenek"
         if not yetenek_isi and (a.yayin_surumu or a.karar):
             raise YhHata("--surum ve --karar yalnız: yh eko yetenek yayimla <id> --surum X [--karar K-…]")
-        if not sinifla and (a.cevap or (a.hedef and not yetenek_isi)):
+        if not sinifla and (a.cevap or (a.hedef and not yetenek_isi and a.eylem != "yinele")):
             raise YhHata("klasör yolu ve --cevap yalnız: yh eko proje sinifla <klasör> [--cevap soru=evet|hayir]")
         if yetenek_isi:  # EKO-BYN-8: koşullar yayın kapısında (`yetenek.yayimla`)
             from .bilgi import kararlar
@@ -980,6 +984,14 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             iz = sys.stdin.buffer.read().decode("utf-8", "replace") if a.dizin == "-" else a.dizin
             hata = _baglam.hata_baglami(ayar.kok, iz)
             print(_json.dumps(hata._asdict(), ensure_ascii=False) if a.json else hata.metin())
+            return 0
+        if a.eylem == "yinele":  # EKO-IDX-9: taban görevlerini eski kopyada yeni oturumla yinele
+            from .eko import yineleme as _yineleme
+
+            if not a.dizin or not a.hedef:
+                raise YhHata("yh eko yinele <taban.json> <tablo.md> [--gorev X] [--kuru] [--json]")
+            yinelenen = _yineleme.yinele(ayar, Path(a.dizin), Path(a.hedef), gorevler=a.gorev, kuru=a.kuru)
+            print(_json.dumps(yinelenen, ensure_ascii=False) if a.json else _yineleme.metin(yinelenen))
             return 0
         if a.eylem == "ara":  # EKO-IDX-2d: sembol indeksi
             from .eko import indeks as _indeks

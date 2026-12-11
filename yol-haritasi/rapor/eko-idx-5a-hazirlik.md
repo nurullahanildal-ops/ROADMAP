@@ -34,3 +34,15 @@ Görev başına tek oturum: küçük farklar sonuç sayılmaz.
   yoluyla değiştirilir; yoksa oturum o yoldaki depoya yazar.
 - Her kopya depodan ayrı klasöre açılır (`git worktree add <klasör> <commit>`), oturum o klasörde başlatılır.
 - Oturumları işçi başlatamaz (alt ajan sözleşmesi); kişi ya da sürücü başlatır. 2026-12-11 itibarıyla başlatılmadı, ölçüm yok.
+
+## Sürücü komutu (EKO-IDX-9)
+
+```
+yh eko yinele yol-haritasi/rapor/eko-idx-1b-taban.json yol-haritasi/rapor/eko-idx-5a-hazirlik.md [--gorev <ad>] [--kuru]
+```
+
+- Yukarıdaki başlatma adımlarını kendisi yapar: görev metni, ayrı kopya (geçici klasör `yh-yineleme/`), kök değişimi,
+  indeks cümlesi. Oturumda git aktarımı kapalıdır. Kopyalar silinmez (`git worktree remove`).
+- Sonuç: `_durum/eko/yineleme.jsonl` (oturum kimliği, dönüş kodu, indeks çağrısı sayısı). Ölçümü yapmaz (EKO-IDX-5a).
+- `--kuru` 2026-12-11'de üç görevi doğruladı; gerçek oturum başlatılmadı (token harcar).
+- Sınır: kopyanın yolu tabandakinden farklı; üst klasör `CLAUDE.md` zinciri aynı olmayabilir, girdi toplamı birebir kıyaslanmaz.

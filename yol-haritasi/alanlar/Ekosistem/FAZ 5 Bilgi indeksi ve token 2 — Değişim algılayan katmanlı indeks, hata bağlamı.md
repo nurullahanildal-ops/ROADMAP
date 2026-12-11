@@ -23,8 +23,8 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
   - karar:: K-0907
   - oncelik:: P0
   - sorun:: S-0239
-  - bulunan:: 0/1
-- [ ] **9** Üç taban görevini eski kopyada yeni oturum olarak başlatan sürücü komutu [id:: eko-idx-9] ^eko-idx-9
+  - bulunan:: 1/1
+- [x] **9** Üç taban görevini eski kopyada yeni oturum olarak başlatan sürücü komutu [id:: eko-idx-9] ^eko-idx-9
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/eko/yineleme.py,tests/test_eko_yineleme.py,motor/yolharitasi/cli.py,yol-haritasi/rapor/eko-idx-5a-hazirlik.md
   - sade:: Okuma ölçümü için üç eski iş elle uğraşmadan yeni oturumlarda baştan koşulabilsin
@@ -32,3 +32,4 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
   - bulundu:: eko-idx-8
   - karar:: K-0909
   - oncelik:: P3
+  - kanit:: test 1546 koşu, tek hata (encoding) düzeltildi; sonra test 6/6 tests.test_eko_yineleme tests.test_altsurec_kodlama · ruff/mypy temiz · --kuru üç görevi doğruladı, gerçek oturum başlatılmadı · dosya: motor/yolharitasi/eko/yineleme.py, tests/test_eko_yineleme.py, motor/yolharitasi/cli.py, yol-haritasi/rapor/eko-idx-5a-hazirlik.md
