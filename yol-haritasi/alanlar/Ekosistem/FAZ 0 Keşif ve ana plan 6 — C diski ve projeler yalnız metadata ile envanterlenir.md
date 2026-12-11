@@ -83,3 +83,11 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - efor:: sonnet-medium
   - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
   - kanit:: dosya: motor/yolharitasi/eko/tasima.py · dosya: tests/test_eko_tasima.py · test 127/127 · ruff ve mypy temiz
+- [x] **62** Önlem: Commit'siz kod laptopta sanıldı, masaüstündeki ikinci klondaydı [id:: eko-ksf-62] ^eko-ksf-62
+  - oncelik:: P1
+  - ders:: Commit'siz kod laptopta sanıldı, masaüstündeki ikinci klonda
+  - kaynak:: ders Commit'siz kod laptopta sanıldı, masaüstündeki ikinci klonda
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
+  - kanit:: test 31/31 (tests.test_oteki_kopya 5, tests.test_kos_d 26); ruff + mypy temiz; dosya: motor/yolharitasi/oteki_kopya.py, motor/yolharitasi/kos.py teshis_paketi; gercek depoda ikinci klon 6 commit'siz dosyayla listelendi

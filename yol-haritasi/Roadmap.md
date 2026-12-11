@@ -3,18 +3,18 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%98 bitti** (1313 / 1328) · FAZ %96 · bitiş ~1 gün
+**%98 bitti** (1314 / 1329) · FAZ %96 · bitiş ~1 gün
 
 **Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~ · FAZ 4 Ortak beyin ve beceriler %96 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 5 Bilgi indeksi ve token %82 · FAZ 6 C diski ve fiziksel düzen %95 · FAZ 6-C Eski kaynak temizliği %50 · ~~FAZ 8 VAREZ tam entegrasyon~~ · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %30 · ~~v1.0 Açık sürüm~~
 
 ▶ **Şimdi:** [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|EKO-BYN-7a Alt projelerde genel beyin içe aktarma onayı]] · Ekosistem › FAZ 4 Ortak beyin ve beceriler (2. parça) › 7 › 7a
 **Açık sorunlar (3):** [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor|S-0203]] · [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202|S-0211]] · [[S-0245 İndeks satırı kodu hâlâ commit'siz; EKO-IDX-12a ka|S-0245]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (957 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (958 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
-  P --> K0["Ekosistem %94"]
+  P --> K0["Ekosistem %95"]
   P --> K1["Motor %100"]
   P --> K2["Eklenti %100"]
   P --> K3["Yayın · son evre %100"]

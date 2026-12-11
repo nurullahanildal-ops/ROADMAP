@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (1313 / 1328 yaprak) · güncellendi 2026-12-11T19:25:16+03:00
+yol-haritasi · %98 (1314 / 1329 yaprak) · güncellendi 2026-12-11T19:27:33+03:00
 
 ▶ **[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|EKO-BYN-7a]]** Alt projelerde genel beyin içe aktarma onayı · sırada
   Ekosistem › FAZ 4 Ortak beyin ve beceriler (2. parça) › 7 › 7a
@@ -22,4 +22,4 @@ yol-haritasi · %98 (1313 / 1328 yaprak) · güncellendi 2026-12-11T19:25:16+03:
 - [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202]] (dis)
 - [[S-0245 İndeks satırı kodu hâlâ commit'siz; EKO-IDX-12a ka]] (engel)
 
-Biten / iptal yaprak: 1342
+Biten / iptal yaprak: 1343
