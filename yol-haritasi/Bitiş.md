@@ -10,7 +10,7 @@ Güven: orta (959 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4
 - ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~: 42 / 42 madde · bitti (sıra 4, sıralı)
 - FAZ 4 Ortak beyin ve beceriler: 28 / 29 madde · kalan ~1 gün (sıra 5, sıralı)
 - ~~FAZ 7 Profesyonel kokpit~~: 27 / 27 madde · bitti (sıra 5)
-- FAZ 5 Bilgi indeksi ve token: 20 / 23 madde · kalan ~1 gün (sıra 6, sıralı)
+- FAZ 5 Bilgi indeksi ve token: 21 / 23 madde · kalan ~1 gün (sıra 6, sıralı)
 - FAZ 6 C diski ve fiziksel düzen: 47 / 49 madde · kalan ~1 gün (sıra 7, sıralı)
 - FAZ 6-C Eski kaynak temizliği: 1 / 2 madde · kalan ~1 gün (sıra 7, sıralı)
 - ~~FAZ 8 VAREZ tam entegrasyon~~: 17 / 17 madde · bitti (sıra 7, sıralı)

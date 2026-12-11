@@ -82,7 +82,7 @@ Sonuç: bu ölçümde indeks okumayı belirgin azaltmadı (−%5, okuma sınır�
 
 ## İndeks satırlı yeniden ölçüm (EKO-IDX-12, 2026-12-11)
 
-Durum: **istem hazır, oturumlar henüz koşulmadı; ölçüm tablosu yok.**
+Durum: **üç oturum indeks satırlı istemle koştu (EKO-IDX-12b); ölçüm tablosu henüz yok.**
 
 - Yineleme istemi artık eski kopyanın indeks satırlarını (`indeks: dosya · sembol satır aralığı`) doğrudan içerir (testli).
 - Görevin dosyaları başlangıç commit'inde yoksa görev başlığıyla aranır; hiç satır çıkmazsa oturum başlatılmaz.
@@ -91,3 +91,16 @@ Durum: **istem hazır, oturumlar henüz koşulmadı; ölçüm tablosu yok.**
 - Düzeltme: «Yineleme sonucu» tablosundaki oturum kimlikleri başlangıç commit'inin üstüne yazıyordu, sürücü yeniden koşamıyordu.
 - Eski kayıtlarda `indeks_satiri` yok: sürücü üç görevi yeniden başlatır. Bunun için EKO-IDX-12 maddesine
   EKO-IDX-8'deki `surucu::` alanı eklendi (2026-12-11); oturumlar sürücünün sonraki turunda koşar.
+
+### Koşu (EKO-IDX-12b, 2026-12-11)
+
+Sürücü `eko yinele`yi commit'li kodla (`1a0f3ae4`) koştu. Kayıt: `yol-haritasi/_durum/eko/yineleme.jsonl` (son üç satır).
+
+| görev | başlangıç commit'i | oturum | dönüş | indeks satırı | indeks çağrısı |
+|---|---|---|---|---|---|
+| EKO-IDX-2a | `0736ee33` | `7566bcf6` | 0 | 2 | 0 |
+| EKO-VRZ-1a | `4ba66923` | `da067eab` | 0 | 3 | 0 |
+| EKO-VRZ-3a | `fc9994d5` | `adef5e41` | 0 | 3 | 0 |
+
+Üçü de `claude-sonnet-5-5`, ölçüme sayılır. Oturumlar `eko ara` çağırmadı; indeks bilgisi yalnız istemdeki satırlardan geldi.
+
