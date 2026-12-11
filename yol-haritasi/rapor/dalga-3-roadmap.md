@@ -45,3 +45,14 @@ Dizüstünün masaüstüne `ssh` ile eski yoldan bağlanıp bağlanmadığı bur
 5. Yeni yerde test, `yh kos durum`, kanca denemesi; görev açılır. Eski klasör silinmez (karantina ayrı onay).
 
 Geri dönüş: ayar dosyaları ve görev XML yedeğinden döner, eski klasör kullanılır.
+
+## Hazırlık durumu (2026-12-11)
+
+- Adım 1: koşu durmuş (`DUR dur isteği`). `yh-ekip-dinle` görevi **hâlâ açık**: devre dışı bırakma kişiye kaldı
+  (`schtasks /Change /TN "\yh-ekip-dinle" /DISABLE`). Bu VS Code penceresi kapatılacak.
+- Adım 2: harita notları commit'lendi ve push edildi (`1eeb0d25`); ağaç temiz, itilmemiş commit 0.
+  `git bundle --all` → `C:\VAREZ-SIRKET\90-YEDEKLER\yol-haritasi-2026-12-11.bundle` (36 MB, `verify` geçti).
+- Hedef `C:\VAREZ-SIRKET\00-YOL-HARITASI\` boş. Kopya yedeği için `90-YEDEKLER\` altında yeni, boş bir klasör verilir.
+- Adım 4 için ek: zula 1 (`stash@{0}`), iş ağaçları 8 (`C:\Projeler\yh-op` ve geçici klasörlerdekiler);
+  `git worktree repair` hepsine yeni yolu yazar, geçici klasördekiler sonra `git worktree prune` ile temizlenebilir.
+- Adım 3–5 bu depodan açılan oturumda yapılamaz: kanca her istemde `.yolharitasi/` yazar, `kopyala` kaynak değişince durur.
