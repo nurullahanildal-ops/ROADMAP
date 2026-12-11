@@ -1,4 +1,4 @@
-"""EKO-IDX-2a / 2b / 2c: artımlı indeks — bir proje ağacının metadata / hash dökümü sqlite3'e yazılır.
+"""EKO-IDX-2a / 2b / 2c / 2d: artımlı indeks — bir proje ağacının metadata / hash dökümü sqlite3'e yazılır.
 
 İndeks makineye özeldir ve git'e girmez; kökü `.yolharitasi.toml` `[eko] indeks_koku` verir.
 Sembolik bağ ve junction izlenmez, böylece tarama kökün dışına çıkamaz. İçerik saklanmaz, yalnız özeti.
@@ -6,6 +6,8 @@ Sonraki taramada boyutu ve mtime'ı aynı olup git'in değişmiş saymadığı d
 
 Modül haritası: `anma` dosyada geçen ham adları tutar (artımlı taşınır), `kenar` bunların ağaçtaki bir dosyaya
 çözülenleridir; dosya eklenip silinebildiği için her taramada yeniden çözülür. Ağaç dışı modüller kenar olmaz.
+
+Sembol indeksi: `sembol` Python def / class ile JS function / class adlarını satır numarasıyla tutar; `ara` sorgular.
 """
 
 from __future__ import annotations
@@ -31,7 +33,7 @@ from ..ayar import AYAR_ADI
 from ..hata import YhHata
 
 ONTANIM_KOK = r"C:\VAREZ-SIRKET\04-INDEKS"
-SEMA_SURUMU = 2
+SEMA_SURUMU = 3
 
 _JS = (".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx")
 _VERI = (".toml", ".json")
@@ -40,6 +42,7 @@ _SINIR = 1 << 20  # bundan büyük dosya (paket kilidi, küçültülmüş demet)
 # dize ya da yorum; dize korunur ki içindeki `//` ve `/*` yorum sanılmasın
 _JS_YORUM = re.compile(r"""("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|//[^\n]*|/\*.*?\*/""", re.S)
 _JS_IMPORT = re.compile(r"""(?:\bfrom|\bimport|\brequire\s*\(|\bimport\s*\()\s*(["'])(\.{1,2}(?:/[^"'\n]*)?)\1""")
+_JS_SEMBOL = re.compile(r"(?<![.\w$])(function|class)(?:\s*\*\s*|\s+)(?!extends\b)([^\W\d][\w$]*|\$[\w$]*)")
 
 # Üretilen ya da dışarıdan gelen ağaçlar: indekslemek yalnız gürültü ekler.
 _ATLANAN = frozenset(
@@ -178,6 +181,35 @@ def _anilanlar(goreli: str, icerik: bytes) -> list[str]:
     return sorted(adlar)
 
 
+def _py_semboller(dugum: ast.AST, onek: str = "") -> Iterator[tuple[str, str, int]]:
+    for d in ast.iter_child_nodes(dugum):
+        if isinstance(d, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            ad = onek + d.name
+            yield ad, "class" if isinstance(d, ast.ClassDef) else "def", d.lineno
+            yield from _py_semboller(d, ad + ".")
+        else:  # `if` / `try` içindeki tanımlar
+            yield from _py_semboller(d, onek)
+
+
+def _semboller(goreli: str, icerik: bytes) -> list[tuple[str, str, int]]:
+    """(ad, tür, satır). Python'da ad niteliklidir (`Sinif.yontem`). Ayrıştırılamayan dosya boş döner."""
+    uzanti = posixpath.splitext(goreli)[1].lower()
+    try:
+        if uzanti == ".py":
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                return list(_py_semboller(ast.parse(icerik)))
+    except (SyntaxError, ValueError, RecursionError):
+        return []
+    if uzanti not in _JS:
+        return []
+
+    # yorum ve dize boşaltılır, satır sayısı korunur
+    # ponytail: regex; yalnız `function` / `class` adları (ok fonksiyonu ve yöntem yok), gerekirse ayrıştırıcı
+    metin = _JS_YORUM.sub(lambda m: " " + "\n" * m[0].count("\n"), icerik.decode("utf-8", "replace"))
+    return [(m[2], m[1], metin.count("\n", 0, m.start()) + 1) for m in _JS_SEMBOL.finditer(metin)]
+
+
 def _py_coz(goreli: str, ad: str, dosyalar: set[str], moduller: dict[str, list[str]]) -> str | None:
     modul, _, isim = ad.partition(":")
     duzey = len(modul) - len(modul.lstrip("."))
@@ -271,21 +303,27 @@ def _git_degisen(kok: Path) -> set[str]:
     return set(r.stdout.decode("utf-8", "replace").split("\0")) - {""}
 
 
-def _eski(db: Path) -> tuple[dict[str, tuple[int, int, str]], dict[str, list[str]]]:
+_Semboller = dict[str, list[tuple[str, str, int]]]
+
+
+def _eski(db: Path) -> tuple[dict[str, tuple[int, int, str]], dict[str, list[str]], _Semboller]:
     """Önceki taramanın kayıtları; indeks yoksa, bozuksa ya da şeması farklıysa boş (tam tarama)."""
     if not db.is_file():
-        return {}, {}
+        return {}, {}, {}
     try:
         with closing(sqlite3.connect(db)) as bag:
             if bag.execute("PRAGMA user_version").fetchone()[0] != SEMA_SURUMU:
-                return {}, {}
+                return {}, {}, {}
             kayitlar = {s[0]: (s[1], s[2], s[3]) for s in bag.execute("SELECT yol, boyut, mtime_ns, sha256 FROM dosya")}
             anilan: dict[str, list[str]] = {}
             for yol, ad in bag.execute("SELECT yol, ad FROM anma"):
                 anilan.setdefault(yol, []).append(ad)
-            return kayitlar, anilan
+            semboller: _Semboller = {}
+            for yol, ad, tur, satir in bag.execute("SELECT yol, ad, tur, satir FROM sembol"):
+                semboller.setdefault(yol, []).append((ad, tur, satir))
+            return kayitlar, anilan, semboller
     except sqlite3.Error:
-        return {}, {}
+        return {}, {}, {}
 
 
 def indeksle(kok: Path) -> Sonuc:
@@ -296,8 +334,9 @@ def indeksle(kok: Path) -> Sonuc:
     db = db_yolu(kok)
     atlanan: list[str] = []
     satirlar: list[tuple[str, int, int, str]] = []
-    eski, eski_anilan = _eski(db)
+    eski, eski_anilan, eski_sembol = _eski(db)
     anilan: dict[str, list[str]] = {}
+    semboller: _Semboller = {}
     degisen = _git_degisen(kok) if eski else set()
     okunan = 0
     for yol in _gez(kok, db.parent.resolve(), atlanan):
@@ -316,10 +355,14 @@ def indeksle(kok: Path) -> Sonuc:
                 kayit = (boyut, mtime, sha)
                 okunan += 1
                 adlar = [] if icerik is None else _anilanlar(goreli, icerik)
+                tanimlar = [] if icerik is None else _semboller(goreli, icerik)
             else:
                 adlar = eski_anilan.get(goreli, [])
+                tanimlar = eski_sembol.get(goreli, [])
             if adlar:
                 anilan[goreli] = adlar
+            if tanimlar:
+                semboller[goreli] = tanimlar
             satirlar.append((goreli, *kayit))
         except (OSError, UnicodeEncodeError):
             atlanan.append(goreli)
@@ -337,6 +380,9 @@ def indeksle(kok: Path) -> Sonuc:
             bag.execute("DROP TABLE IF EXISTS anma")
             bag.execute("CREATE TABLE anma (yol TEXT NOT NULL, ad TEXT NOT NULL)")
             bag.executemany("INSERT INTO anma VALUES (?, ?)", [(y, a) for y, adlar in anilan.items() for a in adlar])
+            bag.execute("DROP TABLE IF EXISTS sembol")
+            bag.execute("CREATE TABLE sembol (yol TEXT NOT NULL, ad TEXT NOT NULL, tur TEXT NOT NULL, satir INTEGER NOT NULL)")
+            bag.executemany("INSERT INTO sembol VALUES (?, ?, ?, ?)", [(y, *t) for y, ts in semboller.items() for t in ts])
             bag.execute("DROP TABLE IF EXISTS kenar")
             bag.execute(
                 "CREATE TABLE kenar (kaynak TEXT NOT NULL, tur TEXT NOT NULL, hedef TEXT NOT NULL,"
@@ -347,3 +393,23 @@ def indeksle(kok: Path) -> Sonuc:
     except (OSError, sqlite3.Error) as e:
         raise YhHata(f"indeks yazılamadı: {db}: {e}") from e
     return Sonuc(db, len(satirlar), sum(s[1] for s in satirlar), tuple(atlanan), okunan)
+
+
+class Sembol(NamedTuple):
+    yol: str
+    satir: int
+    tur: str  # "def" | "function" | "class"
+    ad: str
+
+
+def ara(kok: Path, metin: str) -> list[Sembol]:
+    """İndeksi tazeler, adında `metin` geçen sembolleri döner (büyük / küçük harf ayrımsız); tam ad eşleşmesi önde."""
+    db = indeksle(kok).db
+    try:
+        with closing(sqlite3.connect(db)) as bag:
+            hepsi = [Sembol(*s) for s in bag.execute("SELECT yol, satir, tur, ad FROM sembol")]
+    except sqlite3.Error as e:
+        raise YhHata(f"indeks okunamadı: {db}: {e}") from e
+    aranan = metin.casefold()
+    bulunan = [s for s in hepsi if aranan in s.ad.casefold()]
+    return sorted(bulunan, key=lambda s: (s.ad.casefold().rpartition(".")[2] != aranan, s.yol, s.satir))

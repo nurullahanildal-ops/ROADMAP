@@ -26,7 +26,7 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
     - oncelik:: P1
     - not:: ilgili: YAY-HER-13 (aynı ölçüm yöntemi; bağımlılık değil)
     - kanit:: test 6/6 (tests.test_eko_okuma); ölçüm: 3 indekssiz oturum, 36 okuma çağrısı, 109920 bayt; dosya: yol-haritasi/rapor/eko-idx-1b-taban.md, yol-haritasi/rapor/eko-idx-1b-taban.json
-- [ ] **2** Metadata / hash indeksi [id:: eko-idx-2] ^eko-idx-2
+- [x] **2** Metadata / hash indeksi [id:: eko-idx-2] ^eko-idx-2
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
   - [x] **2a** İlk indeks [id:: eko-idx-2a] [dependsOn:: eko-dsk-2a] ^eko-idx-2a
@@ -50,11 +50,12 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 18/18 (tests.test_altsurec_kodlama tests.test_eko_indeks); ruff ve mypy temiz (185 dosya); dosya: motor/yolharitasi/eko/indeks.py, tests/test_eko_indeks.py
-  - [ ] **2d** Sembol indeksi [id:: eko-idx-2d] [dependsOn:: eko-idx-2c] ^eko-idx-2d
+  - [x] **2d** Sembol indeksi [id:: eko-idx-2d] [dependsOn:: eko-idx-2c] ^eko-idx-2d
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: motor/yolharitasi/eko/indeks.py, motor/yolharitasi/cli.py, tests/test_eko_indeks.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 22/22 tests.test_eko_indeks · paket listesi 1513 test OK (6 atlandı) · ruff/mypy temiz · dosya: motor/yolharitasi/eko/indeks.py, motor/yolharitasi/cli.py, tests/test_eko_indeks.py
 - [ ] **3** Katmanlı bağlam [id:: eko-idx-3] [dependsOn:: eko-idx-2] ^eko-idx-3
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium

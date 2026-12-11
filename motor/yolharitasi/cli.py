@@ -409,14 +409,15 @@ def _ayristirici() -> argparse.ArgumentParser:
         "eko",
         help="ekosistem: tara [dizin] · saglik git · veri [bölüm] · kapi <makine> · proje [ad] · gec [proje]"
         " · etki <düğüm> · proje sinifla <klasör> · beyin denetle|sablon"
-        " · yetenek ara <metin> | yayimla <id> --surum X",
+        " · yetenek ara <metin> | yayimla <id> --surum X · ara <sembol>",
     )
-    k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec", "etki", "beyin", "yetenek"),
+    k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec", "etki", "beyin", "yetenek", "ara"),
                    nargs="?", default="tara")
     k.add_argument("dizin", nargs="?", default="",
                    help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git) · veri: proje|makine|grafik|dosya|cikti|git"
                    " · kapi: makine adı · proje: kaydedilecek ad (yoksa listeler) · gec: proje adı (yoksa bu proje)"
                    " · etki: düğüm (tür:ad ya da tek anlamlı ad)"
+                   " · ara: sembol adı (def / function / class)"
                    " · beyin: denetle (kayıtlı projelerin CLAUDE.md raporu, yazmaz) | sablon · yetenek: ara | yayimla")
     k.add_argument("hedef", nargs="?", default="",
                    help="proje sinifla: sınıflanacak klasör (salt okur, kaydetmez)"
@@ -969,6 +970,22 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 ayar.harita / "eko", a.hedef, a.yayin_surumu, _kapi.yerel_git(ayar.kok), kararlar(ayar), a.karar
             )
             print(f"yayımlandı: {a.hedef} {a.yayin_surumu} · {a.hedef}@{a.yayin_surumu}.toml")
+            return 0
+        if a.eylem == "ara":  # EKO-IDX-2d: sembol indeksi
+            from .eko import indeks as _indeks
+
+            if not a.dizin.strip():
+                raise YhHata("yh eko ara <sembol adı> [--json]")
+            semboller = _indeks.ara(ayar.kok, a.dizin.strip())
+            if a.json:
+                print(_json.dumps([x._asdict() for x in semboller], ensure_ascii=False))
+                return 0
+            for x in semboller[:50]:  # okuma tasarrufu: uzun liste basılmaz
+                print(f"{x.yol}:{x.satir} · {x.tur} · {x.ad}")
+            if not semboller:
+                print("eşleşen sembol yok")
+            elif len(semboller) > 50:
+                print(f"… {len(semboller) - 50} sonuç daha: adı daralt ya da --json")
             return 0
         if a.eylem == "veri":  # her zaman JSON: kokpit okur
             from . import haritaveri as _haritaveri

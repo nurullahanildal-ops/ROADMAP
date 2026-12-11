@@ -1,18 +1,21 @@
-"""EKO-IDX-2a / 2b / 2c: metadata / hash indeksi, artımlı tarama ve import haritası."""
+"""EKO-IDX-2a / 2b / 2c / 2d: metadata / hash indeksi, artımlı tarama, import haritası ve sembol indeksi."""
 
 from __future__ import annotations
 
 import hashlib
+import io
+import json
 import os
 import shutil
 import sqlite3
 import subprocess
 import tempfile
 import unittest
-from contextlib import closing
+from contextlib import closing, redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest import mock
 
+from yolharitasi import cli
 from yolharitasi.eko import indeks
 from yolharitasi.hata import YhHata
 
@@ -166,6 +169,71 @@ class IndeksTest(unittest.TestCase):
         self._yaz("buyuk.py", "import b\n" + "#" * indeks._SINIR)
         self.assertEqual(self._kenarlar(), set())
         self.assertEqual(indeks.indeksle(self.kok).dosya, 6)
+
+    def _semboller(self, metin: str = "") -> list[tuple[str, int, str, str]]:
+        return [tuple(s) for s in indeks.ara(self.kok, metin)]
+
+    def test_python_sembolleri(self) -> None:
+        self._yaz("a.py", "class Ev:\n    def kapi(self):\n        def ic(): pass\n\nasync def çatı():\n    pass\n")
+        self.assertEqual(
+            self._semboller(),
+            [
+                ("a.py", 1, "class", "Ev"),
+                ("a.py", 2, "def", "Ev.kapi"),
+                ("a.py", 3, "def", "Ev.kapi.ic"),
+                ("a.py", 5, "def", "çatı"),
+            ],
+        )
+
+    def test_js_sembolleri_yorum_ve_dize_sayilmaz(self) -> None:
+        self._yaz(
+            "a.ts",
+            "// function yorum() {}\n/*\nclass Blok {}\n*/\nconst s = 'function dize() {}'\n"
+            "export default class Ev {}\nexport async function kapi() {}\nfunction* uret() {}\n",
+        )
+        self.assertEqual(
+            self._semboller(),
+            [("a.ts", 6, "class", "Ev"), ("a.ts", 7, "function", "kapi"), ("a.ts", 8, "function", "uret")],
+        )
+
+    def test_arama_buyuk_kucuk_harf_ayirmaz_tam_ad_once_gelir(self) -> None:
+        self._yaz("a.py", "def okuyucu(): pass\n")
+        self._yaz("b.py", "class K:\n    def Oku(self): pass\n")
+        self.assertEqual([s[3] for s in self._semboller("OKU")], ["K.Oku", "okuyucu"])
+        self.assertEqual(self._semboller("yok"), [])
+
+    def test_semboller_artimli_taramada_korunur_ve_yenilenir(self) -> None:
+        yol = self._yaz("a.py", "def bir(): pass\n")
+        self._yaz("bozuk.py", "def (:\n")
+        indeks.indeksle(self.kok)
+        self.assertEqual(self._okunanlar()[1], set())
+        self.assertEqual(self._semboller(), [("a.py", 1, "def", "bir")])
+        yol.write_bytes(b"def uzunca(): pass\n")
+        self.assertEqual(self._semboller(), [("a.py", 1, "def", "uzunca")])
+        yol.unlink()
+        self.assertEqual(self._semboller(), [])
+
+    def _cli(self, *argv: str) -> tuple[int, str]:
+        cikti = io.StringIO()
+        with redirect_stdout(cikti), redirect_stderr(io.StringIO()):
+            kod = cli.main(["--kok", str(self.kok), "eko", "ara", *argv])
+        return kod, cikti.getvalue()
+
+    def test_eko_ara_komutu(self) -> None:
+        (self.kok / ".yolharitasi.toml").unlink()
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(cli.main(["--kok", str(self.kok), "init", "--ad", "p", "--kod", "PRJ"]), 0)
+        ayar = self.kok / ".yolharitasi.toml"
+        self._yaz(ayar.name, ayar.read_text(encoding="utf-8") + f"\n[eko]\nindeks_koku = '{self.depo}'\n")
+        self._yaz("alt/a.py", "def kapi(): pass\n" + "".join(f"def x_{i}(): pass\n" for i in range(60)))
+        self.assertEqual(self._cli("kapi"), (0, "alt/a.py:1 · def · kapi\n"))
+        self.assertEqual(self._cli("yoktur"), (0, "eşleşen sembol yok\n"))
+        kod, cikti = self._cli("x_")
+        self.assertEqual(len(cikti.splitlines()), 51)
+        self.assertIn("10 sonuç daha", cikti)
+        veri = json.loads(self._cli("kapi", "--json")[1])
+        self.assertEqual(veri, [{"yol": "alt/a.py", "satir": 1, "tur": "def", "ad": "kapi"}])
+        self.assertEqual(self._cli()[0], 2)
 
     def test_metadata_ve_ozet(self) -> None:
         yol = self._yaz("alt/ğ.py", "x = 1\n")
