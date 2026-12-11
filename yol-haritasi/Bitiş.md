@@ -1,14 +1,14 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~1 gün (en iyi ~1 gün, kötü ~1 gün).
-Güven: orta (963 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (964 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - ~~FAZ 0 Keşif ve ana plan~~: 48 / 48 madde · bitti (sıra 1, sıralı)
 - ~~FAZ 1 Ortak Git altyapısı~~: 39 / 39 madde · bitti (sıra 2, sıralı)
 - ~~FAZ 2 Laptop katılım kapısı~~: 14 / 14 madde · bitti (sıra 3)
 - ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~: 42 / 42 madde · bitti (sıra 4, sıralı)
-- FAZ 4 Ortak beyin ve beceriler: 29 / 31 madde · kalan ~1 gün (sıra 5, sıralı)
+- FAZ 4 Ortak beyin ve beceriler: 30 / 31 madde · kalan ~1 gün (sıra 5, sıralı)
 - ~~FAZ 7 Profesyonel kokpit~~: 27 / 27 madde · bitti (sıra 5)
 - FAZ 5 Bilgi indeksi ve token: 21 / 23 madde · kalan ~1 gün (sıra 6, sıralı)
 - FAZ 6 C diski ve fiziksel düzen: 47 / 49 madde · kalan ~1 gün (sıra 7, sıralı)
@@ -25,14 +25,13 @@ gantt
   axisFormat %d.%m
   section FAZ 4 Ortak beyin ve beceriler
   FAZ 2 Laptop katılım kapısı (2. parça) :a0, 2026-12-11, 1d
-  FAZ 4 Ortak beyin ve beceriler (2. parça) :a1, 2026-12-11, 1d
   section FAZ 5 Bilgi indeksi ve token
-  FAZ 5 Bilgi indeksi ve token (2. parça) :a2, after a0 a1, 1d
+  FAZ 5 Bilgi indeksi ve token (2. parça) :a1, after a0, 1d
   section FAZ 6 C diski ve fiziksel düzen
-  FAZ 6 C diski ve fiziksel düzen (2. parça) :a3, after a0 a1 a2, 1d
-  FAZ 6 C diski ve fiziksel düzen (4. parça) :a4, after a0 a1 a2, 1d
+  FAZ 6 C diski ve fiziksel düzen (2. parça) :a2, after a0 a1, 1d
+  FAZ 6 C diski ve fiziksel düzen (4. parça) :a3, after a0 a1, 1d
   section FAZ 6-C Eski kaynak temizliği
-  FAZ 6 C diski ve fiziksel düzen :a5, after a0 a1 a2 a3, 1d
+  FAZ 6 C diski ve fiziksel düzen :a4, after a0 a1 a2, 1d
   section FAZ 9 Ortak doğrulama ve teslim
-  FAZ 9 Ortak doğrulama ve teslim :a6, after a0 a1 a2 a3 a4 a5, 1d
+  FAZ 9 Ortak doğrulama ve teslim :a5, after a0 a1 a2 a3 a4, 1d
 ```

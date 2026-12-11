@@ -1,14 +1,9 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (1317 / 1331 yaprak) · güncellendi 2026-12-11T22:40:58+03:00
+yol-haritasi · %99 (1318 / 1331 yaprak) · güncellendi 2026-12-11T23:04:52+03:00
 
-▶ **[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-13|EKO-BYN-13]]** Gömülü genel beyin kopyasının GENEL.md'den ayrışmasını denetle · yapılıyor
-  Ekosistem › FAZ 4 Ortak beyin ve beceriler (2. parça) › 13
-
-## Sırada
-
-1. [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-13|EKO-BYN-13]] Gömülü genel beyin kopyasının GENEL.md'den ayrışmasını denetle
+▶ Sırada hazır madde yok.
 
 ## Kişi onayı bekliyor (kapı)
 
@@ -24,4 +19,4 @@ yol-haritasi · %98 (1317 / 1331 yaprak) · güncellendi 2026-12-11T22:40:58+03:
 - [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor]] (dis)
 - [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202]] (dis)
 
-Biten / iptal yaprak: 1346
+Biten / iptal yaprak: 1347

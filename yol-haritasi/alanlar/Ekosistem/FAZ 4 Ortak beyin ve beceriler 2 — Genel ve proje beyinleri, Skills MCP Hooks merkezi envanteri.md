@@ -29,7 +29,7 @@ kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
   - karar:: K-0935
   - onay:: kişi 2026-12-11: Evet, yap: 02-PROJELER altındaki bir projede açılan oturum (etkileşimli ve koşu… (panelden, 2026-12-11) (K-0921)
   - sorun:: S-0247
-  - bulunan:: 1/3
+  - bulunan:: 2/3
   - secenek:: Farkı ben elle uygularım, sonra koşu ölçsün
   - secenek:: O dosyaya koşunun yazmasına izin veriyorum
   - secenek:: Başka yol: her hesabın kendi kural dosyasına ekle
