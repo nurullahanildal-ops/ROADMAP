@@ -14,6 +14,9 @@ yazılmamış makinede yetenek bilinmiyor sayılır, iş elenmez.
 
 EKO-CKR-3b: proje geçiş kartı (`yh eko gec <proje>`): son durum, açık işler, kararlar, bağlı dosyalar / projeler,
 son test; en çok `KART_SINIR` satır, salt okunur. Projenin yolu yalnız ayardaki `[[motor]]` kaydından gelir (K-0403).
+
+EKO-VRZ-4a: arbiter görüntüsü (boş VRAM, commit belleği; `kaynak.oku`) koordinatör girdisine (`Dagitim.kaynak`) ve nabza
+(`nabiz_kaynagi`) katılır. İşi elemez, sırayı değiştirmez: dağıtım kuralı yukarıdaki dört koşuldur (K-0655).
 """
 
 from __future__ import annotations
@@ -29,7 +32,7 @@ from ..bicim import Madde
 from ..gorunum import sayilar
 from ..harita import Harita
 from ..hata import YhHata
-from . import katalog
+from . import katalog, kaynak
 
 KART_SINIR = 60
 SATIR_SINIR = 140
@@ -44,6 +47,7 @@ class Dagitim:
     madde: Madde | None
     faz_disi: bool = False  # istenen fazda uygun iş yoktu, öbür fazdan verildi
     elenen: tuple[tuple[str, str], ...] = ()  # (madde kodu, neden), sıra düzeninde
+    kaynak: kaynak.Kaynak | None = None  # dağıtım anındaki arbiter görüntüsü; okunamadıysa `var=False` + neden
 
 
 def yetenekler(ayar: Ayar) -> set[str] | None:
@@ -98,9 +102,11 @@ def dagit(
     oturum: str | None = None,
     sahiplikler: list[ekip.Sahiplik] | None = None,
     uzaklar: dict[str, makine.Makine] | None = None,
+    goruntu: kaynak.Kaynak | None = None,
 ) -> Dagitim:
     """Sıradaki uygun yeni iş. `faz`: tercih edilen alan ya da kategori kodu (boş = fark etmez).
-    Başlamış (`[/]`) iş dağıtılmaz. `[kos] yalniz` kapsamı aynen geçerli."""
+    Başlamış (`[/]`) iş dağıtılmaz. `[kos] yalniz` kapsamı aynen geçerli. `goruntu` verilmezse arbiter okunur."""
+    goruntu = kaynak.oku(ayar) if goruntu is None else goruntu
     adaylar = [m for m in sira.sirala(h, otomatik=True) if m.yaprak and m.kutu == " "]
     if faz:  # sıralama kararlı: faz içi ve faz dışı kendi sırasını korur
         adaylar.sort(key=lambda m: not sira.dalda_mi(h, m, [faz.upper()]))
@@ -108,9 +114,15 @@ def dagit(
     for m in adaylar:
         neden = engel(ayar, h, m, oturum, sahiplikler, uzaklar)
         if neden is None:
-            return Dagitim(m, bool(faz) and not sira.dalda_mi(h, m, [faz.upper()]), tuple(elenen))
+            return Dagitim(m, bool(faz) and not sira.dalda_mi(h, m, [faz.upper()]), tuple(elenen), goruntu)
         elenen.append((m.kod, neden))
-    return Dagitim(None, False, tuple(elenen))
+    return Dagitim(None, False, tuple(elenen), goruntu)
+
+
+def nabiz_kaynagi(ayar: Ayar) -> dict[str, Any]:
+    """Nabza giden arbiter görüntüsü (boş VRAM / commit, MB); arbiter yoksa ya da okunamazsa boş."""
+    k = kaynak.oku(ayar)
+    return dict(k.durum) if k.var else {}
 
 
 def entegrator_mu(ayar: Ayar) -> bool:

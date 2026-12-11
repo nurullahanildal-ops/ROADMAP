@@ -13,7 +13,7 @@ from tests.ornek import KasaTesti
 from yolharitasi import cli, ekip, olay, sira
 from yolharitasi.ayar import yukle
 from yolharitasi.bicim import Madde
-from yolharitasi.eko import katalog, koordinator
+from yolharitasi.eko import katalog, kaynak, koordinator
 from yolharitasi.hata import YhHata
 from yolharitasi.makine import Makine
 
@@ -111,6 +111,22 @@ class KoordTesti(KasaTesti):
         assert d.madde is not None
         self.assertEqual(d.madde.id, hazir[0].id)
         self.assertTrue(d.faz_disi)
+
+    def test_arbiter_goruntusu_girdiye_ve_nabza_girer(self) -> None:
+        olcum = kaynak.Kaynak(True, durum={"vram": 4096, "commit": 8192})
+        ilk = self.ilk()
+        with mock.patch("yolharitasi.eko.kaynak.oku", return_value=olcum):
+            d = koordinator.dagit(self.ayar, self.harita(), uzaklar={})
+            self.assertEqual(koordinator.nabiz_kaynagi(self.ayar), {"vram": 4096, "commit": 8192})
+        self.assertEqual(d.kaynak, olcum)
+        assert d.madde is not None
+        self.assertEqual(d.madde.id, ilk.id)  # görüntü dağıtım kuralını değiştirmez
+
+    def test_arbiter_yoksa_nabza_bir_sey_girmez(self) -> None:
+        d = koordinator.dagit(self.ayar, self.harita(), uzaklar={})
+        assert d.madde is not None and d.kaynak is not None
+        self.assertFalse(d.kaynak.var)
+        self.assertEqual(koordinator.nabiz_kaynagi(self.ayar), {})
 
     def test_entegrasyon_yalniz_ana(self) -> None:
         for rol, beklenen in (("ana", True), ("", True), ("uye", False)):

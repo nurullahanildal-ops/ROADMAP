@@ -13,3 +13,8 @@ konu: skill
 - Cevap: Üret: skill-creator ile bu iş türü için proje skill'i kur
 - Seçenekler: Üret: skill-creator ile bu iş türü için proje skill'i kur | Gerek yok, skill'siz sürsün | Sonra sor
 - Gerekçe: vekil: kritik değil, önerilen seçenek uygulandı
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[FAZ 8 VAREZ tam entegrasyon — Arbiter, model kataloğu, kaynak tabanlı yönlendirme#^eko-vrz-11|EKO-VRZ-11]]
+<!-- /yh:baglar -->

@@ -53,15 +53,18 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - soru_makine:: ana
     - karar:: K-0887
     - kanit:: dosya: motor/yolharitasi/eko/model.py, motor/yolharitasi/eko/sema.py (K-0887 onayı), yol-haritasi/eko/modeller.toml, tests/test_eko_model.py · test 92/92 (test_eko_model, test_altsurec_kodlama, test_eko_sema, test_eko_sema_uyari, test_eko_katalog, test_eko_yetenek, test_eko_motor_kaydi_12b) · ruff ve mypy temiz · ölçüm: gerçek makinede 2 model yazıldı, 0 hata, 0 yineleme
-- [ ] **4** Kaynak tabanlı yönlendirme [id:: eko-vrz-4] [dependsOn:: eko-vrz-2, eko-vrz-3] ^eko-vrz-4
+    - bulunan:: 0/1
+- [x] **4** Kaynak tabanlı yönlendirme [id:: eko-vrz-4] [dependsOn:: eko-vrz-2, eko-vrz-3] ^eko-vrz-4
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **4a** Dağıtım [id:: eko-vrz-4a] [dependsOn:: eko-ckr-3a, eko-vrz-2a] ^eko-vrz-4a
+  - [x] **4a** Dağıtım [id:: eko-vrz-4a] [dependsOn:: eko-ckr-3a, eko-vrz-2a] ^eko-vrz-4a
     - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
-    - dosyalar:: motor/yolharitasi/eko/koordinator.py, tests/test_eko_koord.py
+    - dosyalar:: motor/yolharitasi/eko/koordinator.py, tests/test_eko_koord.py, motor/yolharitasi/ekip_uzak.py
     - efor:: sonnet-medium
     - oncelik:: P1
     - not:: İkinci dağıtıcı yazılmaz: dağıtım kuralı EKO-CKR-3a'da; bu madde yalnız arbiter görüntüsünü (VRAM, commit belleği) nabza ve koordinatör girdisine katar (K-0655)
+    - karar:: K-0893
+    - kanit:: dosya: motor/yolharitasi/eko/koordinator.py, motor/yolharitasi/ekip_uzak.py (K-0893 onayı), tests/test_eko_koord.py · test 138/138 (test_altsurec_kodlama, test_eko_koord, test_ekip_uzak, test_ekip_kos, test_ekip_esit, test_ekip_gorunum, test_ekip_terk, test_operasyon) · ruff ve mypy temiz · sınır: nabızdaki kaynak alanı uçtan uca sınanmadı, nabiz_kaynagi sınandı
 - [ ] **5** Jarvis köprüsü [id:: eko-vrz-5] [dependsOn:: eko-vrz-1] ^eko-vrz-5
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium

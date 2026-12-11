@@ -20,3 +20,4 @@ kilometre: "[[FAZ 8 VAREZ tam entegrasyon]]"
   - kuyruk:: sonra
   - bulundu:: eko-vrz-3b
   - karar:: K-0889
+  - oncelik:: P3
