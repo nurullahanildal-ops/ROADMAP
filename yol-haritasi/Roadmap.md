@@ -3,14 +3,14 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%98 bitti** (1311 / 1327) · FAZ %92 · bitiş ~1 gün
+**%98 bitti** (1312 / 1327) · FAZ %96 · bitiş ~1 gün
 
-**Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~ · FAZ 4 Ortak beyin ve beceriler %92 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 5 Bilgi indeksi ve token %82 · FAZ 6 C diski ve fiziksel düzen %95 · FAZ 6-C Eski kaynak temizliği %50 · ~~FAZ 8 VAREZ tam entegrasyon~~ · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %30 · ~~v1.0 Açık sürüm~~
+**Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~ · FAZ 4 Ortak beyin ve beceriler %96 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 5 Bilgi indeksi ve token %82 · FAZ 6 C diski ve fiziksel düzen %95 · FAZ 6-C Eski kaynak temizliği %50 · ~~FAZ 8 VAREZ tam entegrasyon~~ · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %30 · ~~v1.0 Açık sürüm~~
 
 ▶ **Şimdi:** [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|EKO-BYN-7a Alt projelerde genel beyin içe aktarma onayı]] · Ekosistem › FAZ 4 Ortak beyin ve beceriler (2. parça) › 7 › 7a
-**Bekleyen sorular (1):** [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-11|EKO-BYN-11]]
-**Açık sorunlar (5):** [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor|S-0203]] · [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202|S-0211]] · [[S-0235 Eski Intercom deposunun salt okunur koruması taşın|S-0235]] · [[S-0245 İndeks satırı kodu hâlâ commit'siz; EKO-IDX-12a ka|S-0245]] · [[S-0251 EKO-BYN-11 Panelden gelen sorun isteği çözülür bu|S-0251]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (983 bitti kaydı, 14 gün)
+**Bekleyen sorular (1):** [[FAZ 5 Bilgi indeksi ve token 3 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-14|EKO-IDX-14]]
+**Açık sorunlar (3):** [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor|S-0203]] · [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202|S-0211]] · [[S-0245 İndeks satırı kodu hâlâ commit'siz; EKO-IDX-12a ka|S-0245]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (978 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -90,11 +90,7 @@ flowchart TD
   - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7|7 Kap CLAUDE.md genel beyni içe aktarsın]] · sıra 1
     - ▶ **[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|7a Alt projelerde genel beyin içe aktarma onayı]]** · sıra 1
   - ~~[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-10|10 Çözüm: Skill önerisi: «eko-byn» iş türü tekrarlıyor]]~~
-- -- **[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri|FAZ 4 Ortak beyin ve beceriler (2. parça)]]**
-  - ~~[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-8|8 Yayımla komutunu yh eko altına bağla]]~~
-  - ~~[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-9|9 Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun]]~~
-  - ❓ [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-11|11 İstek I-0025: sorun S-0235 için çözüm üret]]
-  - ~~[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-12|12 İstek I-0027: sorun S-0247 için çözüm üret]]~~
+- ~~[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri|FAZ 4 Ortak beyin ve beceriler (2. parça)]]~~
 - ~~[[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü|FAZ 5 Bilgi indeksi ve token]]~~
 - -- **[[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı|FAZ 5 Bilgi indeksi ve token (2. parça)]]**
   - ~~[[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-8|8 Üç taban görevini indeksle yeni oturumlarda yinele]]~~
@@ -106,7 +102,7 @@ flowchart TD
     - [[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-12c|12c Yeniden ölçüm sonucunu tabloya yaz ve tabanla kıyasla]] · sıra —
   - ~~[[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-13|13 Okuma kancasını kullanıcı kurulumuna da ekle (kur_kullanici)]]~~
 - **[[FAZ 5 Bilgi indeksi ve token 3 — Değişim algılayan katmanlı indeks, hata bağlamı|FAZ 5 Bilgi indeksi ve token (3. parça)]]**
-  - ★ [[FAZ 5 Bilgi indeksi ve token 3 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-14|14 İstek I-0026: sorun S-0245 için çözüm üret]] · sıra —
+  - ❓ [[FAZ 5 Bilgi indeksi ve token 3 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-14|14 İstek I-0026: sorun S-0245 için çözüm üret]]
 - -- **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir|FAZ 6 C diski ve fiziksel düzen]]**
   - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-1|1 Manifest motoru]]~~
   - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-2|2 Çalışma merkezi iskeleti]]~~

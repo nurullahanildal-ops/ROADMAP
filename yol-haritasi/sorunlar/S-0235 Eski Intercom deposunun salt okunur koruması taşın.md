@@ -3,10 +3,11 @@ tur: sorun
 id: S-0235
 madde: eko-byn-1c
 sorun_turu: guvenlik
-durum: acik
+durum: kapali
 tarih: 2026-12-11
 ciddiyet: orta
 cozum: eko-byn-11
+kapanis: 2026-12-11
 ---
 # S-0235 Eski Intercom deposunun salt okunur koruması taşınma sonrası yeni yolu tanımıyor
 

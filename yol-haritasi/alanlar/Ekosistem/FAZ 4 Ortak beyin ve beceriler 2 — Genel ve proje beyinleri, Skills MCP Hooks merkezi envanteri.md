@@ -24,16 +24,18 @@ kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
   - sade:: Genel kurallar proje içinden açılan oturumda da yüklensin; şu an yüklenmiyor
   - kuyruk:: sonra
   - bulundu:: eko-byn-7
-  - soru:: EKO-BYN-7a Genel kurallar proje içinden açılan oturumda da yüklensin; şu an yüklenmiyor: bu iş senin onayını istiyor (onay). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+  - soru:: Genel kurallar proje içinden açılan oturumda yüklenmiyor. Düzeltmek için şirket klasörünün üstündeki ana kural dosyasına genel kuralların metni gömülmeli. O dosya korumalı, koşu ona yazamaz. Hazır fark raporda duruyor. Nasıl ilerleyelim?
   - sorun:: S-0233
-  - secenek:: Evet, yap: 02-PROJELER altındaki bir projede açılan oturum (etkileşimli ve koşu…
-  - secenek:: Bekle: önce onay işini ben yapayım
-  - secenek:: Hayır: Genel kurallar proje içinden açılan oturumda da y… yapılmasın
-  - oneri:: Evet, yap: 02-PROJELER altındaki bir projede açılan oturum (etkileşimli ve koşu…
-  - karar:: K-0923
+  - karar:: K-0935
   - onay:: kişi 2026-12-11: Evet, yap: 02-PROJELER altındaki bir projede açılan oturum (etkileşimli ve koşu… (panelden, 2026-12-11) (K-0921)
   - sorun:: S-0247
   - bulunan:: 1/1
+  - secenek:: Farkı ben elle uygularım, sonra koşu ölçsün
+  - secenek:: O dosyaya koşunun yazmasına izin veriyorum
+  - secenek:: Başka yol: her hesabın kendi kural dosyasına ekle
+  - oneri:: Farkı ben elle uygularım, sonra koşu ölçsün
+  - soru_makine:: ana
+  - oturum:: elle
 - [x] **9** Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun [id:: eko-byn-9] ^eko-byn-9
   - efor:: sonnet-medium
   - dosyalar:: .yolharitasi.toml,motor/yolharitasi/eko/beyin.py,tests/test_eko_beyin.py
@@ -43,13 +45,13 @@ kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
   - karar:: K-0897
   - oncelik:: P3
   - kanit:: dosya: .yolharitasi.toml, tests/test_eko_beyin.py · test 3301/3301 (13 atlandı) · ruff ve mypy temiz · yh eko beyin denetle: 11 projenin 11'inin klasörü bulundu
-- [?] **11** İstek I-0025: sorun S-0235 için çözüm üret [id:: eko-byn-11] ^eko-byn-11
+- [x] **11** İstek I-0025: sorun S-0235 için çözüm üret [id:: eko-byn-11] ^eko-byn-11
   - oncelik:: P0
   - kaynak:: istek I-0025
   - sade:: Panelden gelen sorun isteği çözülür.
   - efor:: sonnet-medium
   - bulundu:: eko-byn-1c
-  - karar:: K-0931
+  - karar:: K-0933
   - soru:: EKO-BYN-11 Panelden gelen sorun isteği çözülür: bu iş senin onayını istiyor (VarezEternalcom'a koruma yamasını yazmak senin onayını ister). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
   - soru_makine:: ana
   - sorun:: S-0249
@@ -58,6 +60,7 @@ kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
   - secenek:: Bekle: önce VarezEternalcom'a koruma yamasını yazmak senin on… işini ben yapayım
   - secenek:: Hayır: Panelden gelen sorun isteği çözülür yapılmasın
   - oneri:: Evet, yap: Panelden gelen sorun isteği çözülür
+  - kanit:: K-0933 kişi onayı (kaynak: kisi) ile yama VarezEternalcom'a uygulandı (git apply, 3 dosya: .claude/settings.json, tools/orchestrator/guard.mjs, orchestrate.mjs; 9+/3-); test 149/149: node tools/orchestrator/orchestrate.mjs selftest PASS (yeni yola Write engeli dahil); settings.json JSON geçerli. VarezEternalcom'da commit edilmedi (alt ajana commit yasak), değişiklik o ağaçta bekliyor; dosya: yol-haritasi/rapor/eko-byn-11-intercom-koruma.patch
 - [x] **12** İstek I-0027: sorun S-0247 için çözüm üret [id:: eko-byn-12] ^eko-byn-12
   - oncelik:: P0
   - kaynak:: istek I-0027

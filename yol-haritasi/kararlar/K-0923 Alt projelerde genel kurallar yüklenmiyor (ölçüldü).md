@@ -12,8 +12,3 @@ dugum: eko-byn-7a
 - Cevap: Kural metni merkez talimat dosyasına gömülsün
 - Seçenekler: Kural metni merkez talimat dosyasına gömülsün | Her hesabın genel talimat dosyasına çağırma satırı eklensin | Dosyalar değişmesin, her projede izni ben vereyim
 - Gerekçe: vekil: kritik değil, önerilen seçenek uygulandı
-
-<!-- yh:baglar -->
-## Bağlar (yh üretti)
-- Maddeler: [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|EKO-BYN-7a]]
-<!-- /yh:baglar -->

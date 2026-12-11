@@ -3,9 +3,10 @@ tur: sorun
 id: S-0251
 madde: eko-byn-11
 sorun_turu: karar
-durum: acik
+durum: kapali
 tarih: 2026-12-11
 sinif: kapi
+kapanis: 2026-12-11
 ---
 # S-0251 EKO-BYN-11 Panelden gelen sorun isteği çözülür: bu iş senin onayını istiyor (VarezEternalcom'a koruma yamasını yazmak senin onayını ister). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır)
 

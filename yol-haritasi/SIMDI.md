@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %98 (1311 / 1327 yaprak) · güncellendi 2026-12-11T17:19:30+03:00
+yol-haritasi · %98 (1312 / 1327 yaprak) · güncellendi 2026-12-11T17:36:47+03:00
 
 ▶ **[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|EKO-BYN-7a]]** Alt projelerde genel beyin içe aktarma onayı · sırada
   Ekosistem › FAZ 4 Ortak beyin ve beceriler (2. parça) › 7 › 7a
@@ -9,10 +9,6 @@ yol-haritasi · %98 (1311 / 1327 yaprak) · güncellendi 2026-12-11T17:19:30+03:
 ## Sırada
 
 1. [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|EKO-BYN-7a]] Alt projelerde genel beyin içe aktarma onayı
-
-## Kişi kararı bekliyor
-
-- [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-11|EKO-BYN-11]] EKO-BYN-11 Panelden gelen sorun isteği çözülür: bu iş senin onayını istiyor (VarezEternalcom'a koruma yamasını yazmak senin onayını ister). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
 
 ## Engelli
 
@@ -24,8 +20,6 @@ yol-haritasi · %98 (1311 / 1327 yaprak) · güncellendi 2026-12-11T17:19:30+03:
 
 - [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor]] (dis)
 - [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202]] (dis)
-- [[S-0235 Eski Intercom deposunun salt okunur koruması taşın]] (guvenlik)
 - [[S-0245 İndeks satırı kodu hâlâ commit'siz; EKO-IDX-12a ka]] (engel)
-- [[S-0251 EKO-BYN-11 Panelden gelen sorun isteği çözülür bu]] (karar)
 
-Biten / iptal yaprak: 1340
+Biten / iptal yaprak: 1341
