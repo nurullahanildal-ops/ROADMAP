@@ -106,3 +106,7 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
   - sorun:: S-0223
   - karar:: K-0883
   - kanit:: test 28/28 tests.test_skill_sozlesme_eko40 tests.test_skill_tetik_25 tests.test_skill_tur_bag_119 tests.test_skill_saglik_64a tests.test_paket_skill_64c tests.test_skill_madde_155 · skill'de anılan yollar var · dosya: .claude/skills/eko-idx/SKILL.md
+- [x] **10** Çözüm: yh kos teşhis (hata): komut hazır ama koşu sürücüsü onu hiç çağırmıyor, madde yine oturum açamayan işçiye gidiyor; üç ot [id:: eko-idx-10] ^eko-idx-10
+  - oncelik:: P0
+  - sorun:: S-0241
+  - kanit:: test 300/300 (kos.sur ve esdongu kullanan modüller, 2 atlama) ve 10/10 tests.test_eko_yineleme tests.test_altsurec_kodlama · ruff/mypy temiz · --kuru üç görevi doğruladı, gerçek oturum başlatılmadı · dosya: motor/yolharitasi/eko/yineleme.py, motor/yolharitasi/kos.py, tests/test_eko_yineleme.py, yol-haritasi/rapor/eko-idx-5a-hazirlik.md

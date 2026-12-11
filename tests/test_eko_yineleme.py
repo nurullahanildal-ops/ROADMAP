@@ -126,6 +126,66 @@ class YinelemeTest(unittest.TestCase):
         with self.assertRaisesRegex(YhHata, "X-9"):
             self._yinele(gorevler=["X-9"])
 
+    def _surucu_maddesi(self, komut: str) -> str:
+        """Haritada `surucu::` alanlı X-1 maddesi; dönen: onun işçi paketi."""
+        _git(self.kok, "status")
+        harita = self.kok / "yol-haritasi" / "alanlar" / "A"
+        harita.mkdir(parents=True, exist_ok=True)
+        (harita / "FAZ 1 X.md").write_text(
+            f"---\ntur: alan\nkod: X\nad: A\n---\n# X\n\n- [/] **1** yinele [id:: x-1] ^x-1\n  - surucu:: {komut}\n",
+            encoding="utf-8",
+        )
+        return "PAKET X-1\nmodel: sonnet · efor: low\ngörev: yinele"
+
+    def _ek(self, istem: str) -> str:
+        return yineleme.surucu_eki(yukle(self.kok), istem, calistir=self._calistir, kopya_koku=self.kopya_koku)
+
+    def test_surucu_komutunu_surucu_kosar_ve_bir_kez(self) -> None:
+        (self.kok / "taban.json").write_bytes(self.taban.read_bytes())
+        (self.kok / "tablo.md").write_bytes(self.tablo.read_bytes())
+        p = self._surucu_maddesi("eko yinele taban.json tablo.md")
+        ilk = self._ek(p)
+        self.assertEqual(len(self.cagrilar), 1)
+        self.assertTrue(ilk.startswith(p))
+        self.assertIn("oturum yeni-1", ilk)
+        ikinci = self._ek(p)
+        self.assertEqual(len(self.cagrilar), 1, "geçerli ölçümü olan görev yeniden başlatılmaz")
+        self.assertIn("oturum yeni-1", ikinci)
+
+    def test_surucu_komutu_tehis_turunda_ve_alansiz_maddede_kosmaz(self) -> None:
+        p = self._surucu_maddesi("eko yinele taban.json tablo.md")
+        for istem in (p.replace("görev: ", "görev: TEŞHİS "), "PAKET X-9\n", "DUR yok"):
+            self.assertEqual(self._ek(istem), istem)
+        self.assertEqual(self.cagrilar, [])
+
+    def test_surucu_komutu_izinsizse_ya_da_hataliysa_pakete_yazilir(self) -> None:
+        for komut, beklenen in (("rm -rf /", "izinli değil"), ("eko yinele yok.json yok.md", "okunamadı"),
+                                ("eko yinele ../taban.json ../tablo.md", "depo dışı")):
+            with self.subTest(komut):
+                p = self._surucu_maddesi(komut)
+                self.assertIn(beklenen, self._ek(p))
+                self.assertEqual(self.cagrilar, [])
+
+    def test_kos_sur_komutu_isciden_once_kosar(self) -> None:
+        from yolharitasi import kos
+
+        gorulen: list[str] = []
+        ayar = yukle(self.kok)
+        self._surucu_maddesi("eko yinele taban.json tablo.md")
+
+        def ek(a: object, p: str) -> str:
+            return p + " SÜRÜCÜ-EKİ"
+
+        def isci(a: object, istem: str, model: str, efor: str) -> tuple[int, str]:
+            gorulen.append(istem)
+            return 0, "durum: kapanmadı"
+
+        paket = ["PAKET X-1\nmodel: sonnet · efor: low"]
+        with mock.patch.object(kos, "sonraki", lambda *a, **k: paket.pop(0) if paket else "DUR bitti"), \
+                mock.patch.object(yineleme, "surucu_eki", ek):
+            kos.sur(ayar, calistir=isci, azami=1, bekle=False, dal_ac=False, uyku_engeli_cagri=lambda *a: None)
+        self.assertIn("SÜRÜCÜ-EKİ", gorulen[0])
+
     def test_komut_satiri_kuru(self) -> None:
         cikti, hata = io.StringIO(), io.StringIO()
         with redirect_stdout(cikti), redirect_stderr(hata):

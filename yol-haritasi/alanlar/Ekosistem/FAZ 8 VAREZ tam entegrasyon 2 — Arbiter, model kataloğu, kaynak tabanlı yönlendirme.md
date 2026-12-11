@@ -35,3 +35,4 @@ kilometre: "[[FAZ 8 VAREZ tam entegrasyon]]"
   - sade:: Cümlede kutulu yazınca kutu ile ilgili proje de aday olur
   - kuyruk:: sonra
   - bulundu:: eko-vrz-7d
+  - oncelik:: P3

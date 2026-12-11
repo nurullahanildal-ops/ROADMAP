@@ -46,3 +46,5 @@ yh eko yinele yol-haritasi/rapor/eko-idx-1b-taban.json yol-haritasi/rapor/eko-id
 - Sonuç: `_durum/eko/yineleme.jsonl` (oturum kimliği, dönüş kodu, indeks çağrısı sayısı). Ölçümü yapmaz (EKO-IDX-5a).
 - `--kuru` 2026-12-11'de üç görevi doğruladı; gerçek oturum başlatılmadı (token harcar).
 - Sınır: kopyanın yolu tabandakinden farklı; üst klasör `CLAUDE.md` zinciri aynı olmayabilir, girdi toplamı birebir kıyaslanmaz.
+- EKO-IDX-10: EKO-IDX-8 maddesindeki `surucu::` alanıyla koşu sürücüsü bu komutu işçiden önce kendisi koşar; dönüşü 0 ve
+  indeks çağrısı olan görev yeniden başlatılmaz.

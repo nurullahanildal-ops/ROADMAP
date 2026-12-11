@@ -5,6 +5,9 @@
 - `tablo.md`: `| görev | `commit` | …` satırları (başlangıç commit'i).
 
 Her görev depo dışında ayrı bir `git worktree` kopyasında koşar; metindeki eski kök kopyanın yoluyla değiştirilir.
+Maddede `surucu:: eko yinele <taban.json> <tablo.md>` varsa koşu sürücüsü komutu işçiden önce kendisi koşar
+(`surucu_eki`, EKO-IDX-10): oturum açamayan işçi yalnız sonucu alır.
+
 Bütün görevlerin girdisi doğrulanmadan hiçbir oturum başlamaz. Oturumda git ağ / dosya aktarımı kapalıdır
 (`protocol.allow=never`): kopya depoyla aynı uzakları paylaşır. Kopyalar silinmez. Ölçüm yapmaz, oturum kimliğini kaydeder.
 """
@@ -23,6 +26,7 @@ import yolharitasi
 
 from .. import saglayici
 from ..ayar import Ayar
+from ..harita import Harita
 from ..hata import YhHata
 
 Calistir = Callable[[list[str], str, Path, dict[str, str], int], "tuple[int, str]"]
@@ -204,3 +208,62 @@ def metin(sonuclar: list[dict[str, Any]]) -> str:
                 satir += " · ÖLÇÜME SAYILMAZ"
         satirlar.append(satir)
     return "\n".join(satirlar)
+
+
+def _olcumu_olan(gunluk: Path) -> dict[tuple[str, str], dict[str, Any]]:
+    """Günlükte ölçüme sayılan (dönüş 0, indeks çağrılmış) oturumu olan (görev, commit) çiftleri."""
+    try:
+        satirlar = gunluk.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return {}
+    olan = {}
+    for satir in satirlar:
+        try:
+            s = json.loads(satir)
+            if not s["donus"] and s["indeks_cagrisi"]:
+                olan[(s["gorev"], s["commit"])] = s
+        except (ValueError, KeyError, TypeError):
+            continue
+    return olan
+
+
+def _surucu_komutu(ayar: Ayar, komut: str, calistir: Calistir, kopya_koku: Path | None) -> list[dict[str, Any]]:
+    """Yalnız `eko yinele <taban> <tablo>` koşulur: alan harita notundan gelir, serbest komut çalıştırılmaz."""
+    parcalar = komut.split()
+    if len(parcalar) != 4 or parcalar[:2] != ["eko", "yinele"]:
+        raise YhHata(f"sürücü komutu izinli değil: {komut[:80]} (yalnız `eko yinele <taban.json> <tablo.md>`)")
+    kok = ayar.kod_kok.resolve()
+    taban, tablo = ((kok / x).resolve() for x in parcalar[2:])
+    if not (taban.is_relative_to(kok) and tablo.is_relative_to(kok)):
+        raise YhHata("sürücü komutunun dosyası depo dışı")
+    from ..kos import canli_nabiz
+
+    gunluk = ayar.durum_dizini / "eko" / "yineleme.jsonl"
+    sonuclar = []
+    for g in gorevler_oku(ayar, taban, tablo):
+        if not (s := _olcumu_olan(gunluk).get((g.gorev, g.commit))):
+            canli_nabiz(ayar, None, f"sürücü komutu: {g.gorev} yeni oturumda")  # her oturum ayrı nabız: takıldı sanılmaz
+            (s,) = yinele(ayar, taban, tablo, gorevler=[g.gorev], kopya_koku=kopya_koku, calistir=calistir)
+        sonuclar.append(s)
+    return sonuclar
+
+
+def surucu_eki(ayar: Ayar, istem: str, *, calistir: Calistir = _calistir, kopya_koku: Path | None = None) -> str:
+    """İşçi paketindeki maddede `surucu::` varsa komutu koşar ve sonucu pakete ekler; yoksa paketi aynen döner.
+
+    Teşhis turunda koşmaz. Hata sürücüyü durdurmaz, pakete yazılır."""
+    m = re.search(r"^PAKET (\S+)", istem, re.MULTILINE)
+    if not m or "görev: TEŞHİS" in istem:
+        return istem
+    madde = next((x for x in Harita.yukle(ayar).maddeler.values() if x.kod == m.group(1)), None)
+    komut = next(iter(madde.alanlar.get("surucu", [])), "") if madde else ""
+    if not komut:
+        return istem
+    try:
+        sonuc = metin(_surucu_komutu(ayar, komut, calistir, kopya_koku))
+    except (YhHata, OSError) as e:
+        sonuc = f"HATA: {e}"
+    return (
+        f"{istem}\n\nsürücü komutu `{komut}` işçiden önce koşuldu; oturumları yeniden başlatma, sonucu kullan "
+        f"(ayrıntı: _durum/eko/yineleme.jsonl):\n{sonuc}"
+    )

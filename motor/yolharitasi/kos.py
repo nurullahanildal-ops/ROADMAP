@@ -3996,8 +3996,10 @@ def _sur(
 
         def _yuva_calistir(a: Ayar, istem: str, mdl: str, efr: str, k: int) -> tuple[int, str]:
             from . import yuva
+            from .eko import yineleme
 
             ozgun = calistir is claude_calistir
+            istem = yineleme.surucu_eki(a, istem)  # EKO-IDX-10: `surucu::` komutu işçiden önce koşar
             sonuc = claude_calistir(a, istem, mdl, efr, k) if ozgun else calistir(a, istem, mdl, efr)
             # MOT-HRT-48b: işçi döndü, sıra sürücüde; iş ağacındaki iş birleştirilir. Yuva kapanınca aşama gider.
             yuva.asama_yaz(ayar, "birlestirme" if a.kod_kok != ayar.kod_kok else "kayit", saat, k=k)
@@ -4069,7 +4071,10 @@ def _sur(
         git_once = koruma.git_durumu(ayar)
         koruma_ref = koruma.nokta(ayar, f"{m.kod} öncesi", saat())  # ağaca dokunmaz; kayıpta dönüş noktası
         with _ortam_gecici("YH_KOS_SURUCU", "1"):  # işçinin `yh bitti`si elle commit atmasın: commit'i sürücü atar
-            rc, cikti = calistir(ayar, f"[ctx:atla]\n{p}\n\n{SOZLESME}", model, efor)
+            from .eko import yineleme
+
+            istek = yineleme.surucu_eki(ayar, p)  # EKO-IDX-10: `surucu::` komutu işçiden önce koşar
+            rc, cikti = calistir(ayar, f"[ctx:atla]\n{istek}\n\n{SOZLESME}", model, efor)
         from . import yuva
 
         yuva.asama_yaz(ayar, "kayit", saat)  # MOT-HRT-48b: işçi döndü; denetim, kayıt, commit sürücüde
