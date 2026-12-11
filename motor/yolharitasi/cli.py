@@ -412,11 +412,11 @@ def _ayristirici() -> argparse.ArgumentParser:
         help="ekosistem: tara [dizin] · saglik git · veri [bölüm] · kapi <makine> · proje [ad] · gec [proje]"
         " · etki <düğüm> · proje sinifla <klasör> · beyin denetle|sablon"
         " · yetenek ara <metin> | yayimla <id> --surum X · ara <sembol> · hata <iz> · yinele <taban.json> <tablo.md> "
-        " · model yenile | sorgu <ad|sha256>",
+        " · model yenile | sorgu <ad|sha256> · dogrula <sorun> [kapat]",
     )
     k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec", "etki", "beyin", "yetenek", "ara", "hata",
                                      "yinele",
-                                     "model"),
+                                     "model", "dogrula"),
                    nargs="?", default="tara")
     k.add_argument("dizin", nargs="?", default="",
                    help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git) · veri: proje|makine|grafik|dosya|cikti|git"
@@ -424,13 +424,15 @@ def _ayristirici() -> argparse.ArgumentParser:
                    " · etki: düğüm (tür:ad ya da tek anlamlı ad)"
                    " · ara: sembol adı (def / function / class)"
                    " · hata: hata izi metni (- ise stdin'den)"
+                   " · dogrula: sorun kimliği"
                    " · model: yenile (kataloğu tarayıp yazar) | sorgu (salt okur)"
                    " · yinele: taban ölçümü JSON'u (hedef: başlangıç commit tablosu)"
                    " · beyin: denetle (kayıtlı projelerin CLAUDE.md raporu, yazmaz) | sablon · yetenek: ara | yayimla")
     k.add_argument("hedef", nargs="?", default="",
                    help="proje sinifla: sınıflanacak klasör (salt okur, kaydetmez)"
                    " · yetenek ara: aranan metin · yayimla: yetenek kimliği"
-                   " · model sorgu: model adı ya da sha256")
+                   " · model sorgu: model adı ya da sha256"
+                   " · dogrula: kapat (verilmezse salt okur)")
     k.add_argument("--gorev", action="append", default=[], help="yinele: yalnız bu görev (yinelenebilir)")
     k.add_argument("--kuru", action="store_true", help="yinele: girdileri doğrula, kopya ve oturum açma")
     k.add_argument("--surum", dest="yayin_surumu", default="", metavar="SURUM",
@@ -958,7 +960,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         yetenek_isi = a.eylem == "yetenek"
         if not yetenek_isi and (a.yayin_surumu or a.karar):
             raise YhHata("--surum ve --karar yalnız: yh eko yetenek yayimla <id> --surum X [--karar K-…]")
-        if not sinifla and (a.cevap or (a.hedef and not yetenek_isi and a.eylem not in ("yinele", "model"))):
+        if not sinifla and (a.cevap or (a.hedef and not yetenek_isi and a.eylem not in ("yinele", "model", "dogrula"))):
             raise YhHata("klasör yolu ve --cevap yalnız: yh eko proje sinifla <klasör> [--cevap soru=evet|hayir]")
         if yetenek_isi:  # EKO-BYN-8: koşullar yayın kapısında (`yetenek.yayimla`)
             from .bilgi import kararlar
@@ -1055,6 +1057,15 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
             kart = _koordinator.gecis_verisi(ayar, a.dizin)
             print(_json.dumps(kart, ensure_ascii=False) if a.json else _koordinator.gecis_karti(kart))
+            return 0
+        if a.eylem == "dogrula":  # EKO-VRZ-12: yalnız `kapat` yazar
+            from .eko import koordinator as _koordinator
+
+            if not a.dizin or a.hedef not in ("", "kapat"):
+                raise YhHata("yh eko dogrula <sorun> [kapat]")
+            islev = _koordinator.sorun_kapat if a.hedef else _koordinator.dogrulama_verisi
+            v = islev(ayar, a.dizin)
+            print(_json.dumps(v, ensure_ascii=False) if a.json else _dogrulama_metni(v))
             return 0
         if a.eylem == "etki":  # EKO-CKR-2b: geçişli etki, salt okunur
             from .eko import grafik as _grafik
@@ -2102,6 +2113,21 @@ def _durum_verisi(a: argparse.Namespace) -> dict[str, Any]:
             if x.durum == "acik"
         ],
     }
+
+
+def _dogrulama_metni(v: dict[str, Any]) -> str:
+    satirlar = [f"{v['sorun']} · {v['baslik']} · {'kapandı' if v['kapali'] else 'açık'}"]
+    for p in v["projeler"]:
+        satirlar.append(f"- {p['proje']}: {p['durum']}" + (f" · {p['ayrinti']}" if p["ayrinti"] else ""))
+        if "komut" in p:
+            satirlar.append(f"  görev aç: {p['komut']}")
+    if not v["kapali"]:
+        satirlar.append(
+            f"kapatmak için: yh eko dogrula {v['sorun']} kapat"
+            if v["kapanabilir"]
+            else "kapanamaz: etkilenen her proje doğrulanmalı"
+        )
+    return "\n".join(satirlar)
 
 
 def _projeler_verisi(a: argparse.Namespace) -> dict[str, Any]:

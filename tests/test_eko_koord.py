@@ -211,6 +211,45 @@ class DogrulamaTesti(KasaTesti):
             with self.assertRaisesRegex(YhHata, "görev yok"):
                 koordinator.sorun_kapat(self.ayar, "S-1")
 
+    def komut(self, *argv: str) -> tuple[int, str, str]:
+        cikti, hata = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(cikti), contextlib.redirect_stderr(hata):
+            kod = cli.main(["--kok", str(self.kok), "eko", "dogrula", *argv])
+        return kod, cikti.getvalue(), hata.getvalue()
+
+    def test_komut_durumu_gosterir_ve_yazmaz(self) -> None:
+        once = self.kayit.read_bytes()
+        kod, cikti, _ = self.komut("S-1")
+        self.assertEqual(kod, 0)
+        self.assertIn("S-1 · ortak hata · açık", cikti)
+        self.assertIn("- Oteki: görev yok", cikti)
+        self.assertIn('yh fikir "[S-1] ortak hata" --motor "Oteki"', cikti)
+        self.assertIn("kapanamaz", cikti)
+        self.assertFalse(json.loads(self.komut("S-1", "--json")[1])["kapanabilir"])
+        self.assertEqual(self.kayit.read_bytes(), once)
+
+    def test_komut_eksik_projede_kapatmaz(self) -> None:
+        once = self.kayit.read_bytes()
+        kod, _, hata = self.komut("S-1", "kapat")
+        self.assertNotEqual(kod, 0)
+        self.assertIn("Oteki (görev yok)", hata)
+        self.assertEqual(self.kayit.read_bytes(), once)
+
+    def test_komut_dogrulaninca_kapatir(self) -> None:
+        self.gorev_ekle(self.diger, "x", "commit abc1234 · test 3/3")
+        with mock.patch("yolharitasi.kanit.commit_var", return_value=True):
+            self.assertIn("yh eko dogrula S-1 kapat", self.komut("S-1")[1])
+            kod, cikti, _ = self.komut("S-1", "kapat")
+        self.assertEqual(kod, 0)
+        self.assertIn("S-1 · ortak hata · kapandı", cikti)
+        self.assertIn('durum = "kapandı"', self.kayit.read_text(encoding="utf-8"))
+
+    def test_komut_eksik_ya_da_yanlis_arguman(self) -> None:
+        for argv in ((), ("S-1", "sil")):
+            kod, _, hata = self.komut(*argv)
+            self.assertNotEqual(kod, 0)
+            self.assertIn("yh eko dogrula <sorun> [kapat]", hata)
+
     def test_bilinmeyen_sorun(self) -> None:
         with self.assertRaisesRegex(YhHata, "bilinmeyen düğüm"):
             koordinator.dogrulama_verisi(self.ayar, "S-9")

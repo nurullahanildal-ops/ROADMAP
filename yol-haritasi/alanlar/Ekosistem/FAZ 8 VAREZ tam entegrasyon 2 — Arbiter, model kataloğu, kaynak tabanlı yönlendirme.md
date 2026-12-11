@@ -23,7 +23,7 @@ kilometre: "[[FAZ 8 VAREZ tam entegrasyon]]"
   - karar:: K-0889
   - oncelik:: P3
   - kanit:: dosya: motor/yolharitasi/cli.py, motor/yolharitasi/eko/model.py, tests/test_eko_model.py · test 45/45 (test_eko_model, test_eko_json, test_cli_esleme, test_altsurec_kodlama); eko-vrz-10 listesi 1571/1571 (6 atlandı; sonrasında yalnız cli.py'de değişken adı ve satır bölme değişti) · ruff ve mypy temiz · ölçüm: bu makinede 'yh eko model sorgu gemma' 1 kayıt döndü · sınır: 'yh eko model yenile' gerçek katalogda koşulmadı, yalnız sahte klasörle sınandı
-- [ ] **12** Çapraz proje sorun doğrulaması komuttan çalışsın [id:: eko-vrz-12] ^eko-vrz-12
+- [x] **12** Çapraz proje sorun doğrulaması komuttan çalışsın [id:: eko-vrz-12] ^eko-vrz-12
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/cli.py,tests/test_eko_koord.py
   - sade:: Bir sorunun hangi projede doğrulandığı komutla görülüp sorun komutla kapatılabilsin.
@@ -31,6 +31,7 @@ kilometre: "[[FAZ 8 VAREZ tam entegrasyon]]"
   - bulundu:: eko-vrz-6a
   - karar:: K-0895
   - oncelik:: P3
+  - kanit:: dosya: motor/yolharitasi/cli.py, tests/test_eko_koord.py · test 1575/1575 (6 atlandı, pakette eko-vrz-12 listesi) · ruff ve mypy temiz · sınır: gerçek haritada [[sorun]] kaydı yok, kapatma yalnız sahte iki projeli testte sınandı
 - [ ] **13** Yönlendirici kısa sözcüğün ekli halini tanısın [id:: eko-vrz-13] ^eko-vrz-13
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/eko/yonlendir.py,tests/test_eko_yonlendir.py

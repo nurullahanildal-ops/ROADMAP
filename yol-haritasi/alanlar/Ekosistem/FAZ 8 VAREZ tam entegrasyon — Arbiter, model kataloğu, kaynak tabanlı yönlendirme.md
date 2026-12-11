@@ -84,7 +84,7 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 39/39 (test_altsurec_kodlama, test_eko_grafik, test_eko_koord, test_eko_motor_kaydi_12b); ruff temiz; mypy 188 dosya temiz; dosya: motor/yolharitasi/eko/koordinator.py
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [x] **7** Orkestrasyon köprüsü [id:: eko-vrz-7] ^eko-vrz-7
   - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
   - efor:: sonnet-medium
