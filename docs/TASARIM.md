@@ -1684,8 +1684,9 @@ Kategori `EKO`, FAZ başına bir fikir, bir alan, bir kilometre taşı.
   - İskelet (EKO-DSK-2a, ana makine): üst klasörler kuruldu, kökte `.git` yok. `00`, `01`, `02`, `04` boştur;
     içerik taşıma dalgalarıyla (EKO-DSK-3) ve indeksle gelir. `ROADMAP\` alt klasörü taşımada oluşur.
 - **Beyin:**
-  - Genel beyin metni `eko/beyin/GENEL.md` (≤150 satır). `C:\VAREZ-SIRKET\CLAUDE.md` onu yalnız `@` ile içe aktarır;
-    üst dizin yükleme ve `@` resmî belgeyle doğrulanır (EKO-BYN-1a).
+  - Genel beyin metni `eko/beyin/GENEL.md` (≤150 satır). `C:\VAREZ-SIRKET\CLAUDE.md` onu gömülü taşır (başlıklar bir
+    düzey aşağı), `@` ile içe aktarmaz: çalışma dizini dışına çıkan `@` onaysız projede ve `claude -p` işçisinde yüklenmez
+    (EKO-BYN-7a ölçümü). Asıl kaynak GENEL.md; gömülü kopya elle güncellenir (korunan yol), ayrışmayı denetim yakalar.
   - Her projenin kökünde tek kanonik CLAUDE.md (şablon + `yh eko beyin denetle`). `~/.claude/CLAUDE.md` ile tekrar yok.
   - BEYİN yalnız okunur (K-0012).
 - **Kayıtlar:** `yol-haritasi/eko/*.toml`, sürümlü şemayla tutulur (`bicim = 1`): projeler, ajanlar, skills, MCP, hooks,

@@ -68,3 +68,9 @@ kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
   - efor:: sonnet-medium
   - bulundu:: eko-byn-7a
   - kanit:: S-0247: korunan dosyayı/yolu anan soruyu vekil artık cevaplamaz, kişiye gider (motor/yolharitasi/suzgec.py _korunan_anar); test 781/781 (suzgec, vekil, korunan anan modüller), ruff ve mypy temiz
+- [ ] **13** Gömülü genel beyin kopyasının GENEL.md'den ayrışmasını denetle [id:: eko-byn-13] ^eko-byn-13
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/cli.py
+  - sade:: Asıl genel kurallar değişip kopya eski kalırsa denetim uyarı versin
+  - kuyruk:: sonra
+  - bulundu:: eko-byn-7a

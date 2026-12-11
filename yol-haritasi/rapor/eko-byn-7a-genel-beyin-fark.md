@@ -25,3 +25,10 @@
 ## Öteki yollar
 - B: her hesabın kendi `CLAUDE.md` dosyasına `@` satırı. Kopya yok; çalışma merkezi dışındaki projelerde de yüklenir. Ölçülmedi.
 - C: kişi her projede bir kez dış içe aktarmaya izin verir. Dosya değişmez; yeni projede ve ikinci hesapta yeniden gerekir. Ölçülmedi.
+
+## Sonuç (2026-12-11, A uygulandı)
+- Kişi farkı elle uyguladı (K-0935). `C:\VAREZ-SIRKET\CLAUDE.md` 44 satır; gömülü kısım başlıklar geri alınınca GENEL.md ile birebir aynı, LF.
+- Yeniden ölçüm (claude -p, haiku, araçlar kapalı, ana hesap): `02-PROJELER/varez-atolye` ve `02-PROJELER/Varez Robotics`
+  ikisi de "Katmanlar" ilk maddesini aynen verdi (`- **Yol Haritası = beyin:** …`). Önce `YOK` dönüyordu.
+- İkinci hesap ölçülemedi: giriş süresi dolmuş (`Failed to authenticate`). Ayrı madde: EKO-KTL-11.
+- Kopyanın ayrışma denetimi: EKO-BYN-13. TASARIM "Beyin" maddesi gömülü düzene göre güncellendi.

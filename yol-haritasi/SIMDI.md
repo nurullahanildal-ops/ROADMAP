@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %99 (1316 / 1329 yaprak) · güncellendi 2026-12-11T20:03:07+03:00
+yol-haritasi · %98 (1316 / 1331 yaprak) · güncellendi 2026-12-11T21:49:47+03:00
 
 ▶ **[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|EKO-BYN-7a]]** Alt projelerde genel beyin içe aktarma onayı · sırada
   Ekosistem › FAZ 4 Ortak beyin ve beceriler (2. parça) › 7 › 7a
@@ -9,6 +9,8 @@ yol-haritasi · %99 (1316 / 1329 yaprak) · güncellendi 2026-12-11T20:03:07+03:
 ## Sırada
 
 1. [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|EKO-BYN-7a]] Alt projelerde genel beyin içe aktarma onayı
+2. [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-13|EKO-BYN-13]] Gömülü genel beyin kopyasının GENEL.md'den ayrışmasını denetle
+3. [[FAZ 2 Laptop katılım kapısı 2 — Laptop ortak depo ve görev ağacına bağlanır#^eko-ktl-11|EKO-KTL-11]] İkinci Claude hesabının süresi dolan girişini yenile
 
 ## Engelli
 
