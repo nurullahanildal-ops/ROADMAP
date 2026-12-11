@@ -1,6 +1,6 @@
 # EKO-IDX-5a: indeksli yineleme hazırlığı (2026-12-11)
 
-Durum: **ölçüm yapılmadı**. Karşılaştırma sonucu ve vektör DB kararı yok.
+Durum: **üç oturum yinelendi ve ölçüldü** (EKO-IDX-8, aşağıda «Yineleme sonucu»). Vektör DB kararı yok (EKO-IDX-5a).
 
 ## Neden
 
@@ -33,7 +33,7 @@ Görev başına tek oturum: küçük farklar sonuç sayılmaz.
 - **Dikkat:** metinlerdeki kök `C:\Projeler\yol-haritasi`. Başlatmadan önce hem `kök:` satırı hem `--kok` değeri eski kopyanın
   yoluyla değiştirilir; yoksa oturum o yoldaki depoya yazar.
 - Her kopya depodan ayrı klasöre açılır (`git worktree add <klasör> <commit>`), oturum o klasörde başlatılır.
-- Oturumları işçi başlatamaz (alt ajan sözleşmesi); kişi ya da sürücü başlatır. 2026-12-11 itibarıyla başlatılmadı, ölçüm yok.
+- Oturumları işçi başlatamaz (alt ajan sözleşmesi); kişi ya da sürücü başlatır. 2026-12-11'de sürücü başlattı (EKO-IDX-10).
 
 ## Sürücü komutu (EKO-IDX-9)
 
@@ -48,3 +48,34 @@ yh eko yinele yol-haritasi/rapor/eko-idx-1b-taban.json yol-haritasi/rapor/eko-id
 - Sınır: kopyanın yolu tabandakinden farklı; üst klasör `CLAUDE.md` zinciri aynı olmayabilir, girdi toplamı birebir kıyaslanmaz.
 - EKO-IDX-10: EKO-IDX-8 maddesindeki `surucu::` alanıyla koşu sürücüsü bu komutu işçiden önce kendisi koşar; dönüşü 0 ve
   indeks çağrısı olan görev yeniden başlatılmaz.
+
+## Yineleme sonucu (EKO-IDX-8, 2026-12-11)
+
+Sürücü (`yh eko yinele`) üç oturumu başlattı; üçü de dönüş 0, model `claude-sonnet-5-5`, her biri indeksi bir kez çağırdı
+(`_durum/eko/yineleme.jsonl`). Ölçüm tabanla aynı yöntem: oturum kaydındaki `tool_result` içeriği `eko/okuma.py`
+(`kayit`, `ozet`) ile, oturum toplamı `usage`'dan, gerçek token `olcum.gercek_token` ile. Yöntem önce taban oturumlarında
+koşuldu ve taban tablosunu birebir verdi (36 çağrı, 109920 bayt, 1292542 girdi).
+
+| görev | oturum | okuma çağrısı | okuma baytı | tahmini token | tekrar | tur | girdi toplam | cache okuma | çıktı |
+|---|---|---|---|---|---|---|---|---|---|
+| EKO-IDX-2a | `bc2bd3c1` | 10 | 32062 | 9161 | 0 | 10 | 378226 | 335347 | 11754 |
+| EKO-VRZ-1a | `4ceb5aba` | 16 | 44159 | 12617 | 0 | 16 | 726833 | 677999 | 9680 |
+| EKO-VRZ-3a | `1feb0c68` | 9 | 28178 | 8051 | 0 | 9 | 333380 | 292864 | 10934 |
+| **toplam** | | **35** | **104399** | **29829** | **0** | **35** | **1438439** | **1306210** | **32368** |
+| taban toplam | | 36 | 109920 | 31407 | 0 | 34 | 1292542 | 1167792 | 26665 |
+
+Gerçek token örneği: 18 çağrı, 47251 bayt, 26833 token (taban: 17 çağrı, 44475 bayt, 23535 token).
+
+Okuma: toplam −1 çağrı, −5521 bayt (−%5). Oturum girdi toplamı +%11, çıktı +%21. Görev başına dağılım büyük
+(EKO-VRZ-3a okuma −%24, EKO-VRZ-1a girdi +%69): tek oturumda bu fark dalgalanmadan ayrılmaz.
+
+Gözlemler:
+
+- İndeks her oturumda yalnız bir kez, başka komutlarla aynı Bash çağrısında kullanıldı; sonraki okumalar yine `grep` / `sed`.
+  EKO-IDX-2a'da sonuç «eşleşen sembol yok» (eski kopyada indeks boş ya da sembol yok): indeksin okumayı yönlendirdiği görülmedi.
+- Üç oturum da işi yaptı, testleri geçti ama madde kapatılamadı (eski kopyada FAZ 4 kapısı). Taban oturumlarının
+  kapanışı bu ölçümde karşılaştırılmadı; kapanış adımları farklıysa kıyas birebir değildir.
+- İndeks sonucunun eski kopyayı mı, ortak indeks kökündeki güncel depoyu mu yansıttığı denetlenmedi
+  (`[eko] indeks_koku` ortak).
+
+Sonuç: bu ölçümde indeks okumayı belirgin azaltmadı (−%5, okuma sınırı içinde). Vektör DB kararı EKO-IDX-5a'nın işi.

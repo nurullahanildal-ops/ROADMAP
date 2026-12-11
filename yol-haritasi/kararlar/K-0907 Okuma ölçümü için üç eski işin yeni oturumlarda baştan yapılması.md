@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-11
 dugum: eko-idx-8
+uygulandi: 2026-12-11
 ---
 # K-0907 Okuma ölçümü için üç eski işin yeni oturumlarda baştan yapılması gerekiyor; ben oturum açamıyorum. Üç oturumu kim başlatsın?
 

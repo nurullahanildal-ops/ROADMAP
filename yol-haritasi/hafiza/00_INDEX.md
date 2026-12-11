@@ -2,7 +2,6 @@
 
 Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde).
 
-- [[Kanıtta boşluklu dosya yolu kesilir]] — yh bitti: kanıt dosyası yok: yol-haritasi/kararlar/K-0160 (ad boşlukta kesildi)
 - [[Şablon TOML dosya sonuna eklenen düz anahtar son tabloya düş]] — sablon.toml sonuna yazılan faktor_bolum üst düzeyde yok; son [[son_madde]] kaydı
 - [[Onay turunda imzalı liste değişince konu sonsuza dek bekler]] — yh cevap TUR hepsi her seferinde '0 uygulandı, 1 kaldı; liste sorulduktan sonra 
 - [[Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sana]] — onay turundan sonra her yh komutu '.yolharitasi.toml bulunamadı'; ayar dosyası y
@@ -119,3 +118,4 @@ Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde
 - [[Taşınan depoda eski klasörden yazılmaz]] — Depo yeni yere taşındıktan sonra oturum eski klasörde açıldı; yh kapat eski kopy
 - [[Dizin sınırı ek satır eklenmeden ölçülürse aşılır]] — hafiza/00_INDEX.md 18 488 bayt, sınır 18 432; test_depo_dizini_sinirda kırık, ar
 - [[Kancanın okuduğu ayar dosyası betikle bozulursa komut çalışm]] — .yolharitasi.toml heredoc içindeki betikle yazıldı; ters bölülü yol denetim kara
+- [[Oturum kaydından okuma baytı toolUseResult değil tool_result]] — Taban oturumları yeniden ölçülünce okuma baytı tabandan birkaç yüz bayt sapıyor 

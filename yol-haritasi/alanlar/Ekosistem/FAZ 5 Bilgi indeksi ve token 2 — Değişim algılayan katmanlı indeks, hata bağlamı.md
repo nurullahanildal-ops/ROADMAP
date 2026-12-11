@@ -14,7 +14,7 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
   - kuyruk:: sonra
   - bulundu:: eko-idx-4a
   - oncelik:: P3
-- [ ] **8** Üç taban görevini indeksle yeni oturumlarda yinele [id:: eko-idx-8] [dependsOn:: eko-idx-9, eko-idx-10] ^eko-idx-8
+- [x] **8** Üç taban görevini indeksle yeni oturumlarda yinele [id:: eko-idx-8] [dependsOn:: eko-idx-9, eko-idx-10] ^eko-idx-8
   - efor:: sonnet-medium
   - dosyalar:: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
   - sade:: Okuma azalıyor mu diye aynı üç iş yeni oturumlarda baştan yapılsın
@@ -26,6 +26,7 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
   - bulunan:: 1/1
   - sorun:: S-0241
   - surucu:: eko yinele yol-haritasi/rapor/eko-idx-1b-taban.json yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+  - kanit:: ölçüm: 3 oturum, 35 okuma çağrısı, 104399 bayt (taban 36 çağrı, 109920 bayt; −%5); yöntem taban oturumlarında birebir doğrulandı · dosya: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
 - [x] **9** Üç taban görevini eski kopyada yeni oturum olarak başlatan sürücü komutu [id:: eko-idx-9] ^eko-idx-9
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/eko/yineleme.py,tests/test_eko_yineleme.py,motor/yolharitasi/cli.py,yol-haritasi/rapor/eko-idx-5a-hazirlik.md

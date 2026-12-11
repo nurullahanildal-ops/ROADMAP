@@ -3,10 +3,11 @@ tur: sorun
 id: S-0239
 madde: eko-idx-5a
 sorun_turu: engel
-durum: acik
+durum: kapali
 tarih: 2026-12-11
 sinif: bagimlilik
 cozum: eko-idx-8
+kapanis: 2026-12-11
 ---
 # S-0239 yh kos teşhis (bağımlılık): ölçüm için üç görevin yeni oturumda indeksle yinelenmesi gerekiyor; bu iş ayrı maddeye (EKO-
 
