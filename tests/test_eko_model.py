@@ -9,6 +9,7 @@ from unittest import mock
 
 from yolharitasi.ayar import AYAR_ADI, yukle
 from yolharitasi.eko import model
+from yolharitasi.hata import YhHata
 
 
 def _yaz(yol: Path, veri: bytes) -> Path:
@@ -91,6 +92,79 @@ class ModelTaramaTesti(unittest.TestCase):
         _yaz(kok / "manifests" / "registry" / "library" / "qwen" / "8b", json.dumps(manifest).encode())
         (m,) = self._tara().modeller
         self.assertEqual((m.ad, m.surum, m.sha256, m.boyut, m.calistirici), ("qwen", "8b", ozet, 2, model.OLLAMA))
+
+
+class ModelKatalogTesti(unittest.TestCase):
+    def setUp(self) -> None:
+        gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(gecici.cleanup)
+        self.kok = Path(gecici.name).resolve() / "proje"
+        self.ev = Path(gecici.name).resolve() / "ev"
+        self.kok.mkdir()
+        (self.kok / AYAR_ADI).write_text('[eko]\nmodel_klasorleri = ["ai"]\n', encoding="utf-8")
+        self.ayar = yukle(self.kok)
+        self.yol = model.katalog_yolu(self.ayar)
+
+    def _yazdir(self, makine: str = "m1") -> model.Tarama:
+        return model.kataloga_yaz(self.ayar, makine=makine, ev=self.ev, listele=lambda: None, ortam={})
+
+    def test_katalog_alanlari_yazilir_ve_tam_yol_girmez(self) -> None:
+        _yaz(self.kok / "ai" / "a.gguf", b"abc")
+        self.assertEqual(self._yazdir().hatalar, ())
+        (m,) = model.katalog_oku(self.yol)
+        self.assertEqual(
+            (m.ad, m.sha256, m.boyut, m.makine, m.calistirici, m.yol), ("a", _sha(b"abc"), 3, "m1", "ai", "a.gguf")
+        )
+        veri = self.yol.read_bytes()
+        self.assertNotIn(b"\r", veri)
+        self.assertNotIn(self.kok.name.encode() + b"/", veri.replace(b"\\", b"/"))
+
+    def test_makine_yalniz_kendi_kayitlarini_degistirir(self) -> None:
+        eski = _yaz(self.kok / "ai" / "a.gguf", b"a")
+        self._yazdir("m1")
+        self._yazdir("m2")
+        eski.unlink()
+        _yaz(self.kok / "ai" / "b.gguf", b"b")
+        self._yazdir("m2")
+        self.assertEqual([(m.makine, m.ad) for m in model.katalog_oku(self.yol)], [("m1", "a"), ("m2", "b")])
+
+    def test_hatali_taramada_eski_kayit_silinmez(self) -> None:
+        _yaz(self.kok / "ai" / "a.gguf", b"a")
+        self._yazdir()
+        model.katalog_yaz(self.yol, model.Tarama(hatalar=("okunamadı",)), "m1")
+        self.assertEqual(len(model.katalog_oku(self.yol)), 1)
+        model.katalog_yaz(self.yol, model.Tarama(), "m1")
+        self.assertEqual(model.katalog_oku(self.yol), ())
+
+    def test_ikinci_yazimda_ozet_onbellekten_gelir(self) -> None:
+        _yaz(self.kok / "ai" / "a.gguf", b"abc")
+        self._yazdir()
+        with mock.patch.object(model, "_ozet") as ozet:
+            self._yazdir()
+        ozet.assert_not_called()
+
+    def test_yineleme_raporu_ve_indirmeden_once_sorgu(self) -> None:
+        _yaz(self.kok / "ai" / "bir" / "Qwen-8B.gguf", b"ayni")
+        _yaz(self.kok / "ai" / "iki" / "kopya.gguf", b"ayni")
+        _yaz(self.kok / "ai" / "tek.gguf", b"baska")
+        self._yazdir()
+        kayitlar = model.katalog_oku(self.yol)
+        ((x, y),) = model.yinelenenler(kayitlar)
+        self.assertEqual({x.yol, y.yol}, {"Qwen-8B.gguf", "kopya.gguf"})
+        self.assertIn("kopya.gguf", model.yineleme_raporu(kayitlar))
+        self.assertEqual(model.yineleme_raporu([x]), "Yinelenen model yok.")
+        self.assertEqual([m.yol for m in model.sorgu(kayitlar, "qwen 8b")], ["Qwen-8B.gguf"])
+        self.assertEqual(len(model.sorgu(kayitlar, sha256="sha256:" + _sha(b"ayni").upper())), 2)
+        self.assertEqual(model.sorgu(kayitlar, "flux"), ())
+        self.assertEqual(model.sorgu(kayitlar), ())
+
+    def test_ayracli_ad_semaya_uyar_ve_bozuk_katalog_hata_verir(self) -> None:
+        m = model.Model("yayinci/m:8b", "", "00", 1, "m1", "x", "d.gguf")
+        self.assertEqual(model.katalog_yaz(self.yol, model.Tarama((m,)), "m1"), [])
+        self.assertEqual(model.katalog_oku(self.yol)[0].ad, "yayinci-m-8b")
+        self.yol.write_text("bozuk =", encoding="utf-8")
+        with self.assertRaises(YhHata):
+            model.katalog_oku(self.yol)
 
 
 if __name__ == "__main__":

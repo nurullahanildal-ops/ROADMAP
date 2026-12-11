@@ -31,7 +31,7 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - oncelik:: P1
     - makine:: ana
     - kanit:: dosya: motor/yolharitasi/eko/kaynak.py, tests/test_eko_kaynak.py · test 6/6 (test_eko_kaynak + test_altsurec_kodlama) · ruff ve mypy temiz · gerçek VAREZ arbiter'ı okundu: ölçüm: vram_free 9135 MB, flux sığmıyor
-- [ ] **3** Model kataloğu [id:: eko-vrz-3] [dependsOn:: eko-vrz-1] ^eko-vrz-3
+- [x] **3** Model kataloğu [id:: eko-vrz-3] [dependsOn:: eko-vrz-1] ^eko-vrz-3
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
   - [x] **3a** Tarayıcı [id:: eko-vrz-3a] ^eko-vrz-3a
@@ -41,9 +41,9 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - oncelik:: P1
     - kanit:: dosya: motor/yolharitasi/eko/model.py, tests/test_eko_model.py · test 8/8 (test_eko_model + test_altsurec_kodlama) · ruff ve mypy temiz · gerçek makinede ölçüm: 2 LM Studio modeli, 0 hata; Ollama manifesti yok, ek klasör ayarı henüz boş
     - bulunan:: 0/1
-  - [ ] **3b** Katalog ve yineleme [id:: eko-vrz-3b] [dependsOn:: eko-vrz-3a] ^eko-vrz-3b
+  - [x] **3b** Katalog ve yineleme [id:: eko-vrz-3b] [dependsOn:: eko-vrz-3a] ^eko-vrz-3b
     - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
-    - dosyalar:: motor/yolharitasi/eko/model.py, yol-haritasi/eko/modeller.toml, tests/test_eko_model.py
+    - dosyalar:: motor/yolharitasi/eko/model.py, yol-haritasi/eko/modeller.toml, tests/test_eko_model.py, motor/yolharitasi/eko/sema.py
     - efor:: sonnet-medium
     - oncelik:: P1
     - soru:: Bilgisayarlardaki yapay zekâ modellerinin listesini tutacağım. Her modelin parmak izi, boyutu ve hangi bilgisayarda olduğu da yazılacak. Listenin kurallarını tutan ortak dosya bu bilgileri henüz tanımıyor ve o dosya bu işe verilenler arasında değil. Ona da küçük bir ekleme yapayım mı?
@@ -52,6 +52,7 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - oneri:: Evet, ortak kural dosyasına bu bilgileri ekle
     - soru_makine:: ana
     - karar:: K-0887
+    - kanit:: dosya: motor/yolharitasi/eko/model.py, motor/yolharitasi/eko/sema.py (K-0887 onayı), yol-haritasi/eko/modeller.toml, tests/test_eko_model.py · test 92/92 (test_eko_model, test_altsurec_kodlama, test_eko_sema, test_eko_sema_uyari, test_eko_katalog, test_eko_yetenek, test_eko_motor_kaydi_12b) · ruff ve mypy temiz · ölçüm: gerçek makinede 2 model yazıldı, 0 hata, 0 yineleme
 - [ ] **4** Kaynak tabanlı yönlendirme [id:: eko-vrz-4] [dependsOn:: eko-vrz-2, eko-vrz-3] ^eko-vrz-4
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
@@ -116,3 +117,7 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
   - karar:: K-0877
   - onay:: kişi 2026-12-11 panelden: onay
   - kanit:: dosya: C:/Projeler/Varez Şirket/docs/yol-haritasi/fikirler/F-0002 Jarvis proje listesini yh'den okusun.md; dosya: C:/Projeler/Varez Şirket/docs/yol-haritasi/fikirler/F-0003 Model kataloğu yerel model envanteri ve dosya düzeniyle birleşsin.md; kişi onayı 2026-12-11 panelden; yh fikir --motor varez iki kez koştu
+- [ ] **11** Çözüm: Skill önerisi: «eko-vrz» iş türü tekrarlıyor [id:: eko-vrz-11] ^eko-vrz-11
+  - oncelik:: P2
+  - sorun:: S-0231
+  - karar:: K-0891

@@ -7,6 +7,10 @@ yeniden hesaplanır; `onceki` kayıtlar verilir. Ollama özeti kendi manifestind
 
     [eko]
     model_klasorleri = ["<klasör>", { yol = "<klasör>", calistirici = "ComfyUI" }]
+
+EKO-VRZ-3b: katalog `yol-haritasi/eko/modeller.toml` (bütün makineler; tam yol yazılmaz, yalnız dosya adı). Tam yol ve
+değişim zamanı yalnız bu makinenin git'e girmeyen önbelleğinde durur. `kataloga_yaz` yeniler, `yineleme_raporu`
+aynı özetli dosyaları gösterir, `sorgu` indirmeden önce modelin zaten bulunup bulunmadığını söyler.
 """
 
 from __future__ import annotations
@@ -14,21 +18,28 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
+import tomllib
 from collections.abc import Callable, Iterable, Iterator
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
 from .. import ekip
 from ..ayar import Ayar
+from ..hata import YhHata
+from . import katalog, sema
 
 UZANTILAR = frozenset({".gguf", ".safetensors", ".ckpt", ".pt", ".pth", ".bin", ".onnx"})
 LMS = "LM Studio"
 OLLAMA = "Ollama"
 OLLAMA_KATMAN = "application/vnd.ollama.image.model"
 ZAMAN_ASIMI = 60.0
+KATALOG = ("eko", "modeller.toml")  # harita dizinine göre
+ONBELLEK = (".yolharitasi", "model_onbellek.json")  # proje köküne göre, git'e girmez
+_ALANLAR = ("ad", "surum", "sha256", "boyut", "makine", "calistirici", "dosya")
 
 
 @dataclass(frozen=True)
@@ -189,3 +200,133 @@ def tara(
     _ollama(t, Path(ortam.get("OLLAMA_MODELS") or ev / ".ollama" / "models"))
     _klasorler(t, ayar)
     return Tarama(tuple(t.modeller.values()), tuple(t.hatalar))
+
+
+def katalog_yolu(ayar: Ayar) -> Path:
+    return ayar.harita.joinpath(*KATALOG)
+
+
+def katalog_oku(yol: Path) -> tuple[Model, ...]:
+    """Katalogdaki kayıtlar (`yol` alanında yalnız dosya adı). Dosya yoksa boş; bozuk dosya YhHata."""
+    if not yol.is_file():
+        return ()
+    try:
+        belge = tomllib.loads(yol.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise YhHata(f"model kataloğu okunamadı: {yol.name} ({type(e).__name__})") from e
+    hatalar = sema.dogrula(belge)
+    if hatalar:
+        raise YhHata(f"model kataloğu geçersiz: {yol.name}: " + "; ".join(hatalar[:3]))
+    return tuple(
+        Model(
+            k["ad"], k.get("surum", ""), k.get("sha256", ""), k.get("boyut", 0), k.get("makine", ""),
+            k.get("calistirici", ""), k.get("dosya", ""),
+        )
+        for k in belge.get("model", [])
+    )
+
+
+def _kayit(m: Model) -> dict[str, Any]:
+    """Katalog kaydı: tam yol atılır, adda şemanın yasakladığı karakterler `-` olur."""
+    return {
+        "ad": re.sub(r'[\\/:*?"<>|]+', "-", m.ad).strip() or "adsiz",
+        "surum": m.surum,
+        "sha256": m.sha256,
+        "boyut": m.boyut,
+        "makine": m.makine,
+        "calistirici": m.calistirici,
+        "dosya": Path(m.yol).name,
+    }
+
+
+def _sira(k: dict[str, Any]) -> tuple[str, ...]:
+    return tuple(str(k[a]) for a in ("makine", "calistirici", "ad", "dosya", "sha256"))
+
+
+def katalog_yaz(yol: Path, tarama: Tarama, makine: str) -> list[str]:
+    """`makine` kayıtlarını taramayla değiştirir, öteki makinelerinkine dokunmaz; dönen: yazılamayan kayıt hataları.
+
+    Tarama hatalıysa (bir kaynak okunamadıysa) görülmeyen eski kayıtlar silinmez.
+    """
+    eski = [_kayit(m) for m in katalog_oku(yol)]
+    yeni = [_kayit(m) for m in tarama.modeller]
+    gorulen = {(k["calistirici"], k["dosya"]) for k in yeni}
+    kayitlar = [
+        k
+        for k in eski
+        if k["makine"] != makine or (tarama.hatalar and (k["calistirici"], k["dosya"]) not in gorulen)
+    ]
+    hatalar: list[str] = []
+    for k in yeni:
+        sorun = sema.kayit_dogrula("model", k)
+        if sorun:
+            hatalar.append(f"{k['ad']}: " + "; ".join(sorun))
+        else:
+            kayitlar.append(k)
+    satirlar = ["# Model kataloğu (motor yazar; elle düzenleme). Tam yol kayda girmez.", f"bicim = {sema.BICIM}"]
+    for k in sorted(kayitlar, key=_sira):
+        satirlar += ["", "[[model]]"]
+        satirlar += [
+            f"{a} = {k[a] if a == 'boyut' else katalog._toml_metin(k[a])}" for a in _ALANLAR if k[a] != ""
+        ]
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    yol.write_bytes(("\n".join(satirlar) + "\n").encode("utf-8"))
+    return hatalar
+
+
+def _onbellek_oku(yol: Path) -> list[Model]:
+    try:
+        return [Model(**k) for k in json.loads(yol.read_text(encoding="utf-8"))]
+    except (OSError, ValueError, TypeError):
+        return []  # yoksa ya da bozuksa özetler yeniden hesaplanır
+
+
+def kataloga_yaz(ayar: Ayar, makine: str = "", **ek: Any) -> Tarama:
+    """Bu makineyi tarar, önbelleği ve kataloğu yeniler. `ek` doğrudan `tara`ya gider."""
+    makine = makine or ekip.makine_adi(ayar.kok)
+    onbellek = ayar.kok.joinpath(*ONBELLEK)
+    t = tara(ayar, onceki=_onbellek_oku(onbellek), makine=makine, **ek)
+    hatalar = katalog_yaz(katalog_yolu(ayar), t, makine)
+    onbellek.parent.mkdir(parents=True, exist_ok=True)
+    onbellek.write_bytes(json.dumps([asdict(m) for m in t.modeller]).encode("utf-8"))
+    return Tarama(t.modeller, (*t.hatalar, *hatalar))
+
+
+def yinelenenler(modeller: Iterable[Model]) -> tuple[tuple[Model, ...], ...]:
+    """Aynı sha256'ya sahip birden çok kayıt; en çok yer tutan önce."""
+    gruplar: dict[str, list[Model]] = {}
+    for m in modeller:
+        if m.sha256:
+            gruplar.setdefault(m.sha256, []).append(m)
+    cok = (tuple(g) for g in gruplar.values() if len(g) > 1)
+    return tuple(sorted(cok, key=lambda g: (-g[0].boyut * (len(g) - 1), g[0].sha256)))
+
+
+def yineleme_raporu(modeller: Iterable[Model]) -> str:
+    """Düz metin rapor. Boşa yer yalnız aynı makinedeki kopyalardan sayılır; hiçbir dosya silinmez."""
+    gruplar = yinelenenler(modeller)
+    if not gruplar:
+        return "Yinelenen model yok."
+    satirlar: list[str] = []
+    bosa = 0
+    for g in gruplar:
+        bosa += g[0].boyut * (len(g) - len({m.makine for m in g}))
+        satirlar.append(f"{g[0].ad} · {g[0].boyut / 1e9:.2f} GB · sha256 {g[0].sha256[:12]}")
+        satirlar += [f"  - {m.makine} · {m.calistirici} · {m.yol}" for m in g]
+    satirlar.append(f"{len(gruplar)} model birden çok yerde; aynı bilgisayardaki fazla kopyalar: {bosa / 1e9:.2f} GB")
+    return "\n".join(satirlar)
+
+
+def _sade(metin: str) -> str:
+    return re.sub(r"[^0-9a-z]+", "", metin.casefold())
+
+
+def sorgu(modeller: Iterable[Model], ad: str = "", sha256: str = "") -> tuple[Model, ...]:
+    """İndirmeden önce: bu model zaten var mı? Özet tam, ad (ya da dosya adı) ayraç ve harf duyarsız parça eşleşir."""
+    ozet = sha256.strip().casefold().removeprefix("sha256:")
+    aranan = _sade(ad)
+    return tuple(
+        m
+        for m in modeller
+        if (ozet and m.sha256 == ozet) or (aranan and (aranan in _sade(m.ad) or aranan in _sade(Path(m.yol).name)))
+    )

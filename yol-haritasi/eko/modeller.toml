@@ -1,0 +1,20 @@
+# Model kataloğu (motor yazar; elle düzenleme). Tam yol kayda girmez.
+bicim = 1
+
+[[model]]
+ad = "gemma-4-12b-it-qat"
+surum = "Q4_0"
+sha256 = "f568ac5de71c8fcac5d5794494388ad94db9e18b4368ca897e21b30d2448eeec"
+boyut = 6975879008
+makine = "ana"
+calistirici = "LM Studio"
+dosya = "gemma-4-12B-it-QAT-Q4_0.gguf"
+
+[[model]]
+ad = "text-embedding-nomic-embed-text-v1.5"
+surum = "Q4_K_M"
+sha256 = "d4e388894e09cf3816e8b0896d81d265b55e7a9fff9ab03fe8bf4ef5e11295ac"
+boyut = 84106624
+makine = "ana"
+calistirici = "LM Studio"
+dosya = "nomic-embed-text-v1.5.Q4_K_M.gguf"

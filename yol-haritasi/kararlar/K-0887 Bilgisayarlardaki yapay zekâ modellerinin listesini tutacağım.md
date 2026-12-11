@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-11
 dugum: eko-vrz-3b
+uygulandi: 2026-12-11
 ---
 # K-0887 Bilgisayarlardaki yapay zekâ modellerinin listesini tutacağım. Her modelin parmak izi, boyutu ve hangi bilgisayarda olduğu da yazılacak. Listenin kurallarını tutan ortak dosya bu bilgileri henüz tanımıyor ve o dosya bu işe verilenler arasında değil. Ona da küçük bir ekleme yapayım mı?
 

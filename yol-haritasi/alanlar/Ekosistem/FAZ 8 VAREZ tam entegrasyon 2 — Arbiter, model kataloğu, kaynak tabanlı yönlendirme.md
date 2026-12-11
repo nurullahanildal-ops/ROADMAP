@@ -13,3 +13,10 @@ kilometre: "[[FAZ 8 VAREZ tam entegrasyon]]"
   - kuyruk:: sonra
   - bulundu:: eko-vrz-3a
   - oncelik:: P3
+- [ ] **10** Model kataloğunu komuttan yenile ve indirmeden önce sorgula [id:: eko-vrz-10] ^eko-vrz-10
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/cli.py,motor/yolharitasi/eko/model.py,tests/test_eko_model.py
+  - sade:: Model listesini yenile, indirmeden önce zaten var mı diye sor
+  - kuyruk:: sonra
+  - bulundu:: eko-vrz-3b
+  - karar:: K-0889

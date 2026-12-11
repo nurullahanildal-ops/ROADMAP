@@ -7,6 +7,16 @@
    "ad": "ekosistem"
   },
   {
+   "id": "model:gemma-4-12b-it-qat",
+   "tur": "model",
+   "ad": "gemma-4-12b-it-qat"
+  },
+  {
+   "id": "model:text-embedding-nomic-embed-text-v1.5",
+   "tur": "model",
+   "ad": "text-embedding-nomic-embed-text-v1.5"
+  },
+  {
    "id": "proje:Doublepc",
    "tur": "proje",
    "ad": "Varez Göz"
