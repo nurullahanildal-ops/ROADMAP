@@ -74,12 +74,13 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
 - [ ] **4** Büyük ağaç ve uç durum testleri [id:: eko-idx-4] [dependsOn:: eko-idx-2] ^eko-idx-4
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
-  - [ ] **4a** 100k dosya [id:: eko-idx-4a] ^eko-idx-4a
+  - [x] **4a** 100k dosya [id:: eko-idx-4a] ^eko-idx-4a
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - sade:: ilk ve artımlı süre; Windows yol uç durumları
     - dosyalar:: tests/test_eko_indeks_buyuk.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 7/7 tests.test_eko_indeks_buyuk (YH_BUYUK_DOSYA=100000) · ölçüm: 100001 dosya, ilk 35.0 sn, artımlı değişiklik yok 3.8 sn, 11 değişen 3.7 sn · tests.test_altsurec_kodlama 1/1 · ruff/mypy temiz · dosya: tests/test_eko_indeks_buyuk.py
 - [ ] **5** Tasarruf karşılaştırması [id:: eko-idx-5] [dependsOn:: eko-idx-1, eko-idx-3] ^eko-idx-5
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
