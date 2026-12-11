@@ -93,7 +93,7 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
     - oncelik:: P1
     - karar:: K-0903
     - sorun:: S-0239
-    - bulunan:: 1/1
+    - bulunan:: 1/2
     - kanit:: ölçüm: 3 görev indeksli 35 okuma çağrısı 104399 bayt, taban 36 çağrı 109920 bayt (−%5); oturum girdisi 1438439 / 1292542 (+%11); yüzdeler yeniden hesaplandı · karar: vektör DB kurulmaz (kazanç ölçülmedi, indeks okuma akışına girmiyor) · dosya: yol-haritasi/rapor/eko-idx-5a-karsilastirma.md
 - [ ] **6** Okuma günlüğü kancasını bağla (PostToolUse) [id:: eko-idx-6] ^eko-idx-6
   - efor:: sonnet-medium

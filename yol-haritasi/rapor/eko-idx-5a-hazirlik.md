@@ -47,7 +47,7 @@ yh eko yinele yol-haritasi/rapor/eko-idx-1b-taban.json yol-haritasi/rapor/eko-id
 - `--kuru` 2026-12-11'de üç görevi doğruladı; gerçek oturum başlatılmadı (token harcar).
 - Sınır: kopyanın yolu tabandakinden farklı; üst klasör `CLAUDE.md` zinciri aynı olmayabilir, girdi toplamı birebir kıyaslanmaz.
 - EKO-IDX-10: EKO-IDX-8 maddesindeki `surucu::` alanıyla koşu sürücüsü bu komutu işçiden önce kendisi koşar; dönüşü 0 ve
-  indeks çağrısı olan görev yeniden başlatılmaz.
+  isteme indeks satırı girmiş görev yeniden başlatılmaz (EKO-IDX-12).
 
 ## Yineleme sonucu (EKO-IDX-8, 2026-12-11)
 
@@ -79,3 +79,15 @@ Gözlemler:
   (`[eko] indeks_koku` ortak).
 
 Sonuç: bu ölçümde indeks okumayı belirgin azaltmadı (−%5, okuma sınırı içinde). Vektör DB kararı EKO-IDX-5a'nın işi.
+
+## İndeks satırlı yeniden ölçüm (EKO-IDX-12, 2026-12-11)
+
+Durum: **istem hazır, oturumlar henüz koşulmadı; ölçüm tablosu yok.**
+
+- Yineleme istemi artık eski kopyanın indeks satırlarını (`indeks: dosya · sembol satır aralığı`) doğrudan içerir (testli).
+- Görevin dosyaları başlangıç commit'inde yoksa görev başlığıyla aranır; hiç satır çıkmazsa oturum başlatılmaz.
+- Üç gerçek görevde (eski commit arşivinde denendi) satır çıktı. Sınır: EKO-IDX-2a ve EKO-VRZ-3a satırları başlıkla aramadan
+  gelen ilgisiz test dosyaları; okumayı azaltması beklenmemeli.
+- Düzeltme: «Yineleme sonucu» tablosundaki oturum kimlikleri başlangıç commit'inin üstüne yazıyordu, sürücü yeniden koşamıyordu.
+- Eski kayıtlarda `indeks_satiri` yok: sürücü üç görevi yeniden başlatır. Bunun için EKO-IDX-12 maddesine
+  EKO-IDX-8'deki `surucu::` alanı eklendi (2026-12-11); oturumlar sürücünün sonraki turunda koşar.

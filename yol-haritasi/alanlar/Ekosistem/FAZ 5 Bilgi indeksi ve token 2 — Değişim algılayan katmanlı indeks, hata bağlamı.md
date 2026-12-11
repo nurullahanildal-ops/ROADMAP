@@ -36,10 +36,41 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
   - karar:: K-0909
   - oncelik:: P3
   - kanit:: test 1546 koşu, tek hata (encoding) düzeltildi; sonra test 6/6 tests.test_eko_yineleme tests.test_altsurec_kodlama · ruff/mypy temiz · --kuru üç görevi doğruladı, gerçek oturum başlatılmadı · dosya: motor/yolharitasi/eko/yineleme.py, tests/test_eko_yineleme.py, motor/yolharitasi/cli.py, yol-haritasi/rapor/eko-idx-5a-hazirlik.md
-- [ ] **11** İndeksi okuma akışına sok ve yeniden ölç [id:: eko-idx-11] ^eko-idx-11
+- [ ] **11** İndeksi okuma akışına sok ve yeniden ölç [id:: eko-idx-11] [dependsOn:: eko-idx-12] ^eko-idx-11
   - efor:: sonnet-medium
-  - dosyalar:: motor/yolharitasi/eko/baglam.py,motor/yolharitasi/eko/indeks.py
+  - dosyalar:: motor/yolharitasi/eko/baglam.py, motor/yolharitasi/eko/indeks.py, motor/yolharitasi/kos.py, tests/test_eko_baglam.py
   - sade:: Ajanlar indeksi bir kez kullanıp bırakıyor; sonuç işe girsin, sonra yeniden ölçülsün
   - kuyruk:: sonra
   - bulundu:: eko-idx-5a
-  - karar:: K-0913
+  - karar:: K-0915
+  - bulunan:: 0/1
+- [ ] **12** Yinelenen oturumlara indeks satırlarını ver (yeniden ölçüm için) [id:: eko-idx-12] ^eko-idx-12
+  - kabul:: yineleme istemi indeks satırlarını içerir (test); üç görev yeniden koşulup tabloya yazılır
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/eko/yineleme.py,tests/test_eko_yineleme.py,yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+  - sade:: Yeni ölçüm oturumları da okunacak satır bilgisini baştan alsın
+  - kuyruk:: sonra
+  - bulundu:: eko-idx-11
+  - karar:: K-0917
+  - surucu:: eko yinele yol-haritasi/rapor/eko-idx-1b-taban.json yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+  - sorun:: S-0243
+  - [x] **12a** Hazır indeks satırı kodunu doğrula, commit'e hazırla [id:: eko-idx-12a] ^eko-idx-12a
+    - kabul:: test_eko_yineleme ve test_eko_baglam geçer; ruff ve mypy temiz; çalışma ağacından 'eko yinele --kuru' üç görevi hatasız listeler (EKO-IDX-2a commit 0736ee33, oturum kimliği değil)
+    - boyut:: S
+    - efor:: sonnet-medium
+    - dosyalar:: motor/yolharitasi/eko/yineleme.py,tests/test_eko_yineleme.py
+    - sade:: Yazılmış ama kaydedilmemiş düzeltme sınansın ki sürücü eski hatalı kodu koşmasın
+    - kanit:: test 440/440 tests.test_eko*, test_kos, test_kos_d, test_kos_isabet (yineleme ve baglam dahil) · test 32/32 tests.test_eko_yineleme, test_eko_baglam, test_altsurec_kodlama · ruff/mypy temiz · eko yinele --kuru rc=0: EKO-IDX-2a 0736ee33, EKO-VRZ-1a 4ba66923, EKO-VRZ-3a fc9994d5 · yineleme.py commit'siz baglam.paket_satirlari'na bağlı, birlikte commit'lenmeli · dosya: motor/yolharitasi/eko/yineleme.py, tests/test_eko_yineleme.py, motor/yolharitasi/eko/baglam.py, motor/yolharitasi/eko/indeks.py, motor/yolharitasi/kos.py, tests/test_eko_baglam.py
+  - [ ] **12b** Üç taban görevini indeks satırlı istemle yeniden koş [id:: eko-idx-12b] [dependsOn:: eko-idx-12a] ^eko-idx-12b
+    - kabul:: commit'li kodla 'eko yinele' koşulur; _durum/eko/yineleme.jsonl'de üç görev dönüş 0 ve indeks_satiri > 0; ÖLÇÜME SAYILMAZ satırı yok
+    - boyut:: M
+    - efor:: sonnet-medium
+    - dosyalar:: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+    - sade:: Üç eski görev, okunacak satırlar baştan verilerek yeniden çalıştırılsın
+    - karar:: K-0919
+  - [ ] **12c** Yeniden ölçüm sonucunu tabloya yaz ve tabanla kıyasla [id:: eko-idx-12c] [dependsOn:: eko-idx-12b] ^eko-idx-12c
+    - kabul:: raporun 'İndeks satırlı yeniden ölçüm' bölümünde üç görevin okuma çağrısı / baytı / token tablosu ve taban ile yüzde fark; 'henüz koşulmadı' notu kalkar
+    - boyut:: S
+    - efor:: sonnet-medium
+    - dosyalar:: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+    - sade:: Yeni ölçüm sayıları rapora yazılsın, eskisiyle karşılaştırılsın

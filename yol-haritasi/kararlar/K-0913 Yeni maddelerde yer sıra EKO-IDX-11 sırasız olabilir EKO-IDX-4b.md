@@ -12,8 +12,3 @@ dugum: eko-idx-11
 - Cevap: Maddeler böyle kalsın
 - Seçenekler: Maddeler böyle kalsın | Bulgudaki taşıma / sıra düzeltmesi yapılsın
 - Gerekçe: vekil: kritik değil, önerilen seçenek uygulandı
-
-<!-- yh:baglar -->
-## Bağlar (yh üretti)
-- Maddeler: [[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-11|EKO-IDX-11]]
-<!-- /yh:baglar -->
