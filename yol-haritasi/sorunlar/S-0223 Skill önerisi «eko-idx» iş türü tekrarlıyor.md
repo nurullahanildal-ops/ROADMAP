@@ -11,3 +11,8 @@ cozum: eko-idx-7
 
 - Madde: [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-1b|EKO-IDX-1b]]
 - Belirti: 5 iş skill'siz bitti (eşik: 5); aynı tür işe özel skill süreyi kısaltabilir
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-7|EKO-IDX-7]]
+<!-- /yh:baglar -->

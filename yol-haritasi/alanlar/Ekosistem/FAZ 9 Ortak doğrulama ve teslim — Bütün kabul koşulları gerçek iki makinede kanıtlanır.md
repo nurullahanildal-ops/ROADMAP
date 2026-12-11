@@ -73,20 +73,21 @@ Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ek
   - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
   - efor:: sonnet-medium
   - [ ] **6a** Teslim raporu ve ekleme rehberi [id:: eko-dog-6a] [dependsOn:: eko-dog-7, eko-dog-8] ^eko-dog-6a
-    - not:: Eksik analizi 2026-12-09: Ekosistem bitince .yolharitasi.toml [kos] `yalniz = ["EKO"]` satırı silinir (satırın kendi yorumu), FAZ 3–9 kilometre kapıları doğrulanır.
+    - not:: Eksik analizi 2026-12-09, düzeltme K-0641 (EKO-DOG-7 sınaması): genel [kos] `yalniz = ["EKO"]` satırı tek başına silinirse kapsam değişmez; ana (`yalniz = []`) ve laptop (`["MOT","EKL","YAY"]`) kendi makine tablosunu kullanır, yalnız tablosuz makine bütün projeye geçer. Teslimde genel satır silinir ve `[kos.makine.laptop] yalniz` satırı da kaldırılır (ya da EKO eklenir); masaüstü sınırı (`makine_alan`, `makine_faz`) bu satırlara bağlı değil, kalır. FAZ 3–9 kilometre kapıları doğrulanır.
     - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
     - sade:: yeni proje / model / ajan / özellik ekleme adımları (TASARIM §32), son devir
     - dosyalar:: docs/TASARIM.md, yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
-    - bulunan:: 0/1
-- [ ] **7** Teslimde genel yalniz satırı silinince koşunun hangi alanları alacağını sına [id:: eko-dog-7] ^eko-dog-7
+    - bulunan:: 1/1
+- [x] **7** Teslimde genel yalniz satırı silinince koşunun hangi alanları alacağını sına [id:: eko-dog-7] ^eko-dog-7
   - efor:: sonnet-medium
   - bulundu:: eko-dog-6a
   - kaynak:: K-0769
   - alinti:: yol-haritasi/alanlar/Ekosistem/FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır.md:67#8d590c76
   - oncelik:: P3
-  - bulunan:: 0/1
+  - bulunan:: 0/2
+  - kanit:: test 2/2 · dosya: tests/test_teslim_kapsam_dog7.py · genel yalniz silinince ana ve laptop kendi tablosunu kullanır, kapsam değişmez; yalnız tablosuz makine bütün projeye geçer; masaüstü sınırı satıra bağlı değil · K-0641'e göre EKO-DOG-6a notu düzeltildi (alıntılanan satır değişti) · ruff temiz
 - [ ] **8** Genel kullanıcı yolu denemesi: eko kapalıyken temiz kurulum [id:: eko-dog-8] ^eko-dog-8
   - kabul:: eko tablosu olmayan geçici projede yh kur ve yh hat ilk adımlar hatasız; çıktıda kişisel yol, makine adı ya da VAREZ geçmez; sonuç rapora yazılır
   - efor:: sonnet-medium
