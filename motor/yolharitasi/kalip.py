@@ -306,11 +306,12 @@ def tekrar_onerisi(ayar: Ayar, tur: str, baslik: str, sinif: str = "") -> str | 
 
 # --- ders kapsamı (MOT-VRM-7a, K-0178, R-15) ---
 #
-# Ders notunun ön bilgisinde `kapsam:` alanı: proje | süreç | genel-aday (| genel, yalnız kişi kararıyla).
+# Ders notunun ön bilgisinde `kapsam:` alanı: proje | süreç | ekosistem | makine | genel-aday
+# (| genel, yalnız kişi kararıyla).
 # Etiketsiz eski ders `belirsiz` sayılır: kaybolmaz, yeniden sınıflanmaz, raporda ayrı durur. Otomatik terfi yok:
 # genel-aday ancak kişinin K- kararıyla (`kaynak: kisi`) `genel` olur. BEYİN'e hiçbir şey yazılmaz (K-0012).
 
-KAPSAMLAR = ("proje", "süreç", "genel-aday")
+KAPSAMLAR = ("proje", "süreç", "ekosistem", "makine", "genel-aday")
 GENEL = "genel"
 BELIRSIZ = "belirsiz"
 ESKIME_GUN = 180
@@ -319,6 +320,8 @@ _KAPSAM_ES = {
     "proje": "proje",
     "süreç": "süreç",
     "surec": "süreç",
+    "ekosistem": "ekosistem",
+    "makine": "makine",
     "genel-aday": "genel-aday",
     "genel aday": "genel-aday",
     "genel_aday": "genel-aday",
@@ -374,7 +377,7 @@ def _onay_gecerli(ayar: Ayar, karar: str) -> bool:
 def kapsam_raporu(ayar: Ayar) -> dict[str, Any]:
     """Hafızadaki derslerin kapsam dökümü. Yan etkisiz.
 
-    dersler: kapsam → [ad] (proje, süreç, genel-aday, genel, belirsiz; beşi de her zaman var);
+    dersler: kapsam → [ad] (KAPSAMLAR, genel, belirsiz; hepsi her zaman var);
     belirsiz: etiketsiz eski dersler (ayrı rapor); onay_bekleyen: genel-aday (kişi kararı bekler);
     uyarilar: kişi kararına dayanmayan `genel` (genel-aday sayıldı).
     """

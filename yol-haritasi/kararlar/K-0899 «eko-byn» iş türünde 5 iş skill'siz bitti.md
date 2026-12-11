@@ -13,3 +13,8 @@ konu: skill
 - Cevap: Üret: skill-creator ile bu iş türü için proje skill'i kur
 - Seçenekler: Üret: skill-creator ile bu iş türü için proje skill'i kur | Gerek yok, skill'siz sürsün | Sonra sor
 - Gerekçe: vekil: kritik değil, önerilen seçenek uygulandı
+
+<!-- yh:baglar -->
+## Bağlar (yh üretti)
+- Maddeler: [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-10|EKO-BYN-10]]
+<!-- /yh:baglar -->
