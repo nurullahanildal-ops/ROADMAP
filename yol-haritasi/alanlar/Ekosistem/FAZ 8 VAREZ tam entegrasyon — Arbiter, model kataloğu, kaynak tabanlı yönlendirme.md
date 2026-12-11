@@ -122,7 +122,8 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
   - karar:: K-0877
   - onay:: kişi 2026-12-11 panelden: onay
   - kanit:: dosya: C:/Projeler/Varez Şirket/docs/yol-haritasi/fikirler/F-0002 Jarvis proje listesini yh'den okusun.md; dosya: C:/Projeler/Varez Şirket/docs/yol-haritasi/fikirler/F-0003 Model kataloğu yerel model envanteri ve dosya düzeniyle birleşsin.md; kişi onayı 2026-12-11 panelden; yh fikir --motor varez iki kez koştu
-- [ ] **11** Çözüm: Skill önerisi: «eko-vrz» iş türü tekrarlıyor [id:: eko-vrz-11] ^eko-vrz-11
+- [x] **11** Çözüm: Skill önerisi: «eko-vrz» iş türü tekrarlıyor [id:: eko-vrz-11] ^eko-vrz-11
   - oncelik:: P2
   - sorun:: S-0231
   - karar:: K-0891
+  - kanit:: dosya: .claude/skills/eko-vrz/SKILL.md · andığı kod ve test yolları denetlendi (eksik yok), satır sonu LF · test 6/6 (test_eko_kaynak + test_altsurec_kodlama) · skill-creator eval'i koşulmadı

@@ -3,9 +3,10 @@ tur: sorun
 id: S-0231
 madde: eko-vrz-3b
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-11
 cozum: eko-vrz-11
+kapanis: 2026-12-11
 ---
 # S-0231 Skill önerisi: «eko-vrz» iş türü tekrarlıyor
 
