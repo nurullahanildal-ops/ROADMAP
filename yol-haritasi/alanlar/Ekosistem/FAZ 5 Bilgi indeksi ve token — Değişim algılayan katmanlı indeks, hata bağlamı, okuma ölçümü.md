@@ -93,7 +93,8 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
   - kuyruk:: sonra
   - bulundu:: eko-idx-1a
   - oncelik:: P3
-- [ ] **7** Çözüm: Skill önerisi: «eko-idx» iş türü tekrarlıyor [id:: eko-idx-7] ^eko-idx-7
+- [x] **7** Çözüm: Skill önerisi: «eko-idx» iş türü tekrarlıyor [id:: eko-idx-7] ^eko-idx-7
   - oncelik:: P2
   - sorun:: S-0223
   - karar:: K-0883
+  - kanit:: test 28/28 tests.test_skill_sozlesme_eko40 tests.test_skill_tetik_25 tests.test_skill_tur_bag_119 tests.test_skill_saglik_64a tests.test_paket_skill_64c tests.test_skill_madde_155 · skill'de anılan yollar var · dosya: .claude/skills/eko-idx/SKILL.md
