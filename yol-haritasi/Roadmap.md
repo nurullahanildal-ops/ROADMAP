@@ -3,15 +3,14 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%97 bitti** (1283 / 1311) · FAZ %86 · bitiş ~1 gün
+**%97 bitti** (1284 / 1311) · FAZ %91 · bitiş ~1 gün
 
-**Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~ · FAZ 4 Ortak beyin ve beceriler %86 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 5 Bilgi indeksi ve token %53 · FAZ 6 C diski ve fiziksel düzen %93 · FAZ 6-C Eski kaynak temizliği %0 · FAZ 8 VAREZ tam entegrasyon %50 · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %30 · ~~v1.0 Açık sürüm~~
+**Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~ · FAZ 4 Ortak beyin ve beceriler %91 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 5 Bilgi indeksi ve token %53 · FAZ 6 C diski ve fiziksel düzen %93 · FAZ 6-C Eski kaynak temizliği %0 · FAZ 8 VAREZ tam entegrasyon %50 · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %30 · ~~v1.0 Açık sürüm~~
 
-▶ **Şimdi:** [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-10|EKO-BYN-10 Çözüm: Skill önerisi: «eko-byn» iş türü tekrarlıyor]] · Ekosistem › FAZ 4 Ortak beyin ve beceriler › 10
-**Sıradaki:** 2. [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-9|EKO-BYN-9]]
+▶ **Şimdi:** [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-9|EKO-BYN-9 Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun]] · Ekosistem › FAZ 4 Ortak beyin ve beceriler (2. parça) › 9
 **Bekleyen sorular (1):** [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|EKO-BYN-7a]]
-**Açık sorunlar (5):** [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor|S-0203]] · [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202|S-0211]] · [[S-0233 EKO-BYN-7a Genel kurallar proje içinden açılan otu|S-0233]] · [[S-0235 Eski Intercom deposunun salt okunur koruması taşın|S-0235]] · [[S-0237 Skill önerisi «eko-byn» iş türü tekrarlıyor|S-0237]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (1065 bitti kaydı, 14 gün)
+**Açık sorunlar (4):** [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor|S-0203]] · [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202|S-0211]] · [[S-0233 EKO-BYN-7a Genel kurallar proje içinden açılan otu|S-0233]] · [[S-0235 Eski Intercom deposunun salt okunur koruması taşın|S-0235]]
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (1066 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -90,10 +89,10 @@ flowchart TD
   - ~~[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-6|6 Yayın kapısı]]~~
   - ★ [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7|7 Kap CLAUDE.md genel beyni içe aktarsın]] · sıra —
     - ❓ [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|7a Alt projelerde genel beyin içe aktarma onayı]]
-  - ▶ **[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-10|10 Çözüm: Skill önerisi: «eko-byn» iş türü tekrarlıyor]]** · sıra 1
+  - ~~[[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-10|10 Çözüm: Skill önerisi: «eko-byn» iş türü tekrarlıyor]]~~
 - -- **[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri|FAZ 4 Ortak beyin ve beceriler (2. parça)]]**
   - ~~[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-8|8 Yayımla komutunu yh eko altına bağla]]~~
-  - ★ [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-9|9 Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun]] · sıra 2
+  - ▶ **[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-9|9 Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun]]** · sıra 1
 - -- **[[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü|FAZ 5 Bilgi indeksi ve token]]**
   - ~~[[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-1|1 Taban ölçüm]]~~
   - -- [[FAZ 5 Bilgi indeksi ve token — Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü#^eko-idx-2|2 Metadata / hash indeksi]] · sıra —

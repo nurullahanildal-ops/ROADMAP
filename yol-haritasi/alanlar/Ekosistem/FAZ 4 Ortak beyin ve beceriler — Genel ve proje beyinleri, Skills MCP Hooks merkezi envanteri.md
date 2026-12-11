@@ -123,7 +123,8 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
   - sorun:: S-0230
   - kanit:: dosya: C:\VAREZ-SIRKET\CLAUDE.md (5 satır, 0 CR, tek @ içe aktarma: 00-YOL-HARITASI/ROADMAP/eko/beyin/GENEL.md) · ölçüm: claude -p (haiku) cwd C:\VAREZ-SIRKET GENEL.md 'Katmanlar' ilk maddesini okudu; cwd 02-PROJELER'de dış içe aktarma onaysız yüklenmedi (yeni madde)
   - bulunan:: 0/1
-- [ ] **10** Çözüm: Skill önerisi: «eko-byn» iş türü tekrarlıyor [id:: eko-byn-10] ^eko-byn-10
+- [x] **10** Çözüm: Skill önerisi: «eko-byn» iş türü tekrarlıyor [id:: eko-byn-10] ^eko-byn-10
   - oncelik:: P2
   - sorun:: S-0237
   - karar:: K-0899
+  - kanit:: dosya: .claude/skills/eko-byn/SKILL.md · test 16/16 (tests.test_skill_sozlesme_eko40 tests.test_eko_grafik) · ölçüm: skillde anılan 10 dosya yolu var, 0 CR

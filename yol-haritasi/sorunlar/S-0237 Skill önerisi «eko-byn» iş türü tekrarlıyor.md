@@ -3,9 +3,10 @@ tur: sorun
 id: S-0237
 madde: eko-byn-1c
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-11
 cozum: eko-byn-10
+kapanis: 2026-12-11
 ---
 # S-0237 Skill önerisi: «eko-byn» iş türü tekrarlıyor
 
