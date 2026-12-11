@@ -82,10 +82,10 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
     - oncelik:: P1
     - kanit:: test 7/7 tests.test_eko_indeks_buyuk (YH_BUYUK_DOSYA=100000) · ölçüm: 100001 dosya, ilk 35.0 sn, artımlı değişiklik yok 3.8 sn, 11 değişen 3.7 sn · tests.test_altsurec_kodlama 1/1 · ruff/mypy temiz · dosya: tests/test_eko_indeks_buyuk.py
     - bulunan:: 0/1
-- [ ] **5** Tasarruf karşılaştırması [id:: eko-idx-5] [dependsOn:: eko-idx-1, eko-idx-3] ^eko-idx-5
+- [x] **5** Tasarruf karşılaştırması [id:: eko-idx-5] [dependsOn:: eko-idx-1, eko-idx-3] ^eko-idx-5
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
-  - [ ] **5a** Gerçek karşılaştırma [id:: eko-idx-5a] [dependsOn:: eko-idx-8] ^eko-idx-5a
+  - [x] **5a** Gerçek karşılaştırma [id:: eko-idx-5a] [dependsOn:: eko-idx-8] ^eko-idx-5a
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - sade:: aynı 3 görev indeksle; okunan bayt / token farkı; vektör DB kararı ancak ölçümle
     - dosyalar:: yol-haritasi/rapor/
@@ -94,6 +94,7 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
     - karar:: K-0903
     - sorun:: S-0239
     - bulunan:: 1/1
+    - kanit:: ölçüm: 3 görev indeksli 35 okuma çağrısı 104399 bayt, taban 36 çağrı 109920 bayt (−%5); oturum girdisi 1438439 / 1292542 (+%11); yüzdeler yeniden hesaplandı · karar: vektör DB kurulmaz (kazanç ölçülmedi, indeks okuma akışına girmiyor) · dosya: yol-haritasi/rapor/eko-idx-5a-karsilastirma.md
 - [ ] **6** Okuma günlüğü kancasını bağla (PostToolUse) [id:: eko-idx-6] ^eko-idx-6
   - efor:: sonnet-medium
   - dosyalar:: hooks/hooks.json,hooks/yh_kanca.py

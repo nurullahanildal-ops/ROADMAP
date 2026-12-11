@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-11
 dugum: eko-idx-5a
+uygulandi: 2026-12-11
 ---
 # K-0903 Dosya dizininin okumayı gerçekten azaltıp azaltmadığını ölçmek istiyorum. Gerçek ölçüm için aynı üç eski işin yeni oturumlarda baştan yapılması gerekiyor; bunu ben başlatamıyorum. Nasıl ölçelim?
 

@@ -36,3 +36,10 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
   - karar:: K-0909
   - oncelik:: P3
   - kanit:: test 1546 koşu, tek hata (encoding) düzeltildi; sonra test 6/6 tests.test_eko_yineleme tests.test_altsurec_kodlama · ruff/mypy temiz · --kuru üç görevi doğruladı, gerçek oturum başlatılmadı · dosya: motor/yolharitasi/eko/yineleme.py, tests/test_eko_yineleme.py, motor/yolharitasi/cli.py, yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+- [ ] **11** İndeksi okuma akışına sok ve yeniden ölç [id:: eko-idx-11] ^eko-idx-11
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/eko/baglam.py,motor/yolharitasi/eko/indeks.py
+  - sade:: Ajanlar indeksi bir kez kullanıp bırakıyor; sonuç işe girsin, sonra yeniden ölçülsün
+  - kuyruk:: sonra
+  - bulundu:: eko-idx-5a
+  - karar:: K-0913
