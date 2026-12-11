@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-11
 dugum: eko-idx-14
+uygulandi: 2026-12-11
 ---
 # K-0937 Yeniden ölçüm için gereken kod bu bilgisayarda yok; büyük olasılıkla laptopta kaydedilmeden duruyor. O kayıt buraya gelmeden ölçüm yapılamaz. Nasıl alalım?
 
