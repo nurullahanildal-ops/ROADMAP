@@ -11,6 +11,7 @@ import os
 import re
 import sys
 import tempfile
+import tomllib
 from pathlib import Path
 from typing import Any
 
@@ -470,7 +471,8 @@ def _dis_eylem_nedeni(kok: Path, komut: str) -> str | None:
                 olay.yaz(ayar.durum_dizini, "dis_eylem_komut", id=m.id, komut=_komut_kaydi(komut))  # MOT-KOS-109
                 return None
     except Exception as e:  # noqa: BLE001 — kapı okunamıyorsa açılmaz
-        return f"yh: dış eylem kapısı denetlenemedi ({type(e).__name__}: {e}); komut çalışmaz."[:400]
+        ipucu = " Ayarı Edit / Write aracıyla düzelt." if isinstance(e, tomllib.TOMLDecodeError) else ""
+        return f"yh: dış eylem kapısı denetlenemedi ({type(e).__name__}: {e}); komut çalışmaz.{ipucu}"[:400]
     if veri and not dis:
         return (
             f"{koruma.veri_nedeni(veri[0])} Dış eylem kapısı: komutu başka yoldan deneme; "
@@ -522,6 +524,8 @@ def git(girdi: dict[str, Any]) -> dict[str, Any] | None:
     if kok is None or not isinstance(komut, str):
         return None
     karar, olay_adi, neden = "deny", "git_red", koruma.red_nedeni(komut)
+    if not neden:
+        olay_adi, neden = "ayar_red", koruma.ayar_yazma_nedeni(komut)
     if not neden:
         olay_adi, neden = "dis_eylem_red", _dis_eylem_nedeni(kok, komut)
     if not neden and (yarim := _yarim_nedeni(kok, komut)):  # en sonda: red varken onay sorulmaz

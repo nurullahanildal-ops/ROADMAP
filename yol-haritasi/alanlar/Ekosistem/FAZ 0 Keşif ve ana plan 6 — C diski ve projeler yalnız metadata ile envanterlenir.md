@@ -59,3 +59,11 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - efor:: sonnet-medium
   - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
   - kanit:: dosya: tests/test_eski_kopya_ksf58.py · dosya: motor/yolharitasi/yerimi.py · test 76/76 (ayrıca 1 test atlandı) · ruff ve mypy temiz
+- [x] **59** Önlem: Kancanın okuduğu ayar dosyası betikle bozulursa komut çalışmaz [id:: eko-ksf-59] ^eko-ksf-59
+  - oncelik:: P1
+  - ders:: Kancanın okuduğu ayar dosyası betikle bozulursa komut çalışm
+  - kaynak:: ders Kancanın okuduğu ayar dosyası betikle bozulursa komut çalışm
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
+  - kanit:: dosya: motor/yolharitasi/koruma.py · dosya: tests/test_ayar_betik_ksf59.py · test 75/75 · ruff ve mypy temiz

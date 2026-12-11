@@ -285,6 +285,28 @@ def veri_nedeni(ad: str) -> str:
     )
 
 
+# EKO-KSF-59: yalnız kökteki ayar (çıplak ad ya da `./`); geçici klasöre kurulan deneme ayarı serbest.
+_AYAR_YOLU = r"(?:\.[\\/])?\.yolharitasi\.toml"
+_AYAR_METNI = rf"""["']{_AYAR_YOLU}["']"""
+_AYAR_YAZAN = re.compile(
+    rf"""(?:>|\btee\s+(?:-a\s+)?|\b(?:Set-Content|Add-Content|Out-File)\s+(?:-(?:Path|FilePath)\s+)?)\s*["']?{_AYAR_YOLU}(?![\w.])"""
+    rf"""|{_AYAR_METNI}\s*\)\s*\.write_(?:text|bytes)\("""
+    rf"""|\bopen\(\s*{_AYAR_METNI}\s*,\s*["'][wax]"""
+    rf"""|\b(?P<ad>\w+)\s*=\s*(?:pathlib\.)?Path\(\s*{_AYAR_METNI}\s*\)[\s\S]*?\b(?P=ad)\.write_(?:text|bytes)\(""",
+    re.IGNORECASE,
+)
+
+
+def ayar_yazma_nedeni(komut: str) -> str | None:
+    """EKO-KSF-59: betik ayarı sınamadan yazar; bozulan ayar sürücü işçisinde her komutu durdurur."""
+    if not _AYAR_YAZAN.search(komut):
+        return None
+    return (
+        "yh koruma: `.yolharitasi.toml` kancaların okuduğu ayar; betikle ya da yönlendirmeyle yazılmaz (bozulursa komutlar "
+        "durur). Edit / Write aracıyla değiştir; yolları tek tırnak içinde düz bölüyle yaz."
+    )
+
+
 def red_nedeni(komut: str) -> str | None:
     ad = yikici_git(komut)
     if ad is None:
