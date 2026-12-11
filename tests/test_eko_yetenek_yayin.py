@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import json
 import tempfile
 import tomllib
 import unittest
@@ -151,11 +152,60 @@ class Komut(unittest.TestCase):
             (("yetenek", "yayimla", "plan.ozet"), "yh eko yetenek yayimla"),
             (("yetenek", "sil", "plan.ozet", "--surum", "1.0.0"), "yh eko yetenek yayimla"),
             (("beyin", "sablon", "--surum", "1.0.0"), "--surum ve --karar yalnız"),
+            (("yetenek", "ara"), "aranan metin boş"),
+            (("yetenek", "ara", "plan", "--surum", "1.0.0"), "yh eko yetenek ara"),
         ):
             with self.subTest(arg=arg):
                 kod, cikti = self._kos(*arg)
                 self.assertNotEqual(kod, 0)
                 self.assertIn(beklenen, cikti)
+
+
+    def test_ara_kisa_ozet_ve_json(self) -> None:
+        bulunan = [{"id": "plan.ozet", "ozet": "Plan özetler"}, {"id": "temel", "ozet": ""}]
+        with mock.patch.object(yetenek, "ara", return_value=bulunan) as ara:
+            kod, cikti = self._kos("yetenek", "ara", "plan")
+            kod_json, cikti_json = self._kos("yetenek", "ara", "plan", "--json")
+
+        self.assertEqual((kod, cikti), (0, "plan.ozet · Plan özetler\ntemel\n"))
+        self.assertEqual((kod_json, json.loads(cikti_json)), (0, bulunan))
+        self.assertEqual(ara.call_args.args[1], "plan")
+
+    def test_ara_sonucsuz(self) -> None:
+        self.assertEqual(self._kos("yetenek", "ara", "yok"), (0, "eşleşen hazır yetenek yok\n"))
+        self.assertEqual(self._kos("yetenek", "ara", "yok", "--json"), (0, "[]\n"))
+
+
+class Arama(unittest.TestCase):
+    """EKO-BYN-5b: yalnız hazır yetenek bulunur; kimlik ve özet döner."""
+
+    def setUp(self) -> None:
+        gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(gecici.cleanup)
+        self.dizin = Path(gecici.name)
+        (self.dizin / "yayin" / "yayimlanan").mkdir(parents=True)
+
+    def _kayit(self, kimlik: str, surum: str, ozet: str, durum: str = "hazir", klasor: str = "yayin/yayimlanan") -> None:
+        alanlar = {**ADAY, "id": f'"{kimlik}"', "surum": f'"{surum}"', "durum": f'"{durum}"', "ozet": f'"{ozet}"'}
+        metin = "".join(f"{a} = {d}\n" for a, d in alanlar.items())
+        (self.dizin / klasor / f"{kimlik}@{surum}.toml").write_text(metin, encoding="utf-8")
+
+    def test_son_hazir_surumun_kimlik_ve_ozeti(self) -> None:
+        self._kayit("plan.ozet", "1.2.0", "Eski özet")
+        self._kayit("plan.ozet", "1.10.0", "İş planı özetler")
+        self._kayit("plan.ozet", "2.0.0-rc.1", "Deneme özeti")
+        self._kayit("ag.onar", "1.0.0", "Ağ onarır")
+        self._kayit("plan.taslak", "1.0.0", "İş taslağı", durum="taslak")
+        self._kayit("plan.aday", "1.0.0", "İş adayı", klasor="yayin")
+
+        beklenen = [{"id": "plan.ozet", "ozet": "İş planı özetler"}]
+        self.assertEqual(yetenek.ara(self.dizin, "iş PLAN"), beklenen)
+        self.assertEqual(yetenek.ara(self.dizin, "eski"), [])
+        self.assertEqual([b["id"] for b in yetenek.ara(self.dizin, "motor skill")], ["ag.onar", "plan.ozet"])
+
+    def test_bos_metin_reddedilir(self) -> None:
+        with self.assertRaisesRegex(YhHata, "boş"):
+            yetenek.ara(self.dizin, "  ")
 
 
 class Secim(unittest.TestCase):

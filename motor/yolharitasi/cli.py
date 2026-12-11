@@ -409,7 +409,7 @@ def _ayristirici() -> argparse.ArgumentParser:
         "eko",
         help="ekosistem: tara [dizin] · saglik git · veri [bölüm] · kapi <makine> · proje [ad] · gec [proje]"
         " · etki <düğüm> · proje sinifla <klasör> · beyin denetle|sablon"
-        " · yetenek yayimla <id> --surum X",
+        " · yetenek ara <metin> | yayimla <id> --surum X",
     )
     k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec", "etki", "beyin", "yetenek"),
                    nargs="?", default="tara")
@@ -417,9 +417,10 @@ def _ayristirici() -> argparse.ArgumentParser:
                    help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git) · veri: proje|makine|grafik|dosya|cikti|git"
                    " · kapi: makine adı · proje: kaydedilecek ad (yoksa listeler) · gec: proje adı (yoksa bu proje)"
                    " · etki: düğüm (tür:ad ya da tek anlamlı ad)"
-                   " · beyin: denetle (kayıtlı projelerin CLAUDE.md raporu, yazmaz) | sablon · yetenek: yayimla")
+                   " · beyin: denetle (kayıtlı projelerin CLAUDE.md raporu, yazmaz) | sablon · yetenek: ara | yayimla")
     k.add_argument("hedef", nargs="?", default="",
-                   help="proje sinifla: sınıflanacak klasör (salt okur, kaydetmez) · yetenek yayimla: yetenek kimliği")
+                   help="proje sinifla: sınıflanacak klasör (salt okur, kaydetmez)"
+                   " · yetenek ara: aranan metin · yayimla: yetenek kimliği")
     k.add_argument("--surum", dest="yayin_surumu", default="", metavar="SURUM",
                    help="yetenek yayimla: yayımlanacak sürüm (1.2.3)")
     k.add_argument("--karar", default="", help="yetenek yayimla: ilk yayında kişinin onay kararı (K-…)")
@@ -952,8 +953,18 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             from .eko import kapi as _kapi
             from .eko import yetenek as _yetenek
 
+            if a.dizin == "ara":  # EKO-BYN-5b: salt okur, yalnız kimlik + özet
+                if a.yayin_surumu or a.karar:
+                    raise YhHata('yh eko yetenek ara "<metin>" [--json]')
+                bulunan = _yetenek.ara(ayar.harita / "eko", a.hedef)
+                if a.json:
+                    print(_json.dumps(bulunan, ensure_ascii=False))
+                else:
+                    satirlar = [f"{b['id']} · {b['ozet']}" if b["ozet"] else b["id"] for b in bulunan]
+                    print("\n".join(satirlar) or "eşleşen hazır yetenek yok")
+                return 0
             if a.dizin != "yayimla" or not a.hedef or not a.yayin_surumu:
-                raise YhHata("yh eko yetenek yayimla <id> --surum X [--karar K-…]")
+                raise YhHata('yh eko yetenek yayimla <id> --surum X [--karar K-…] | ara "<metin>" [--json]')
             _yetenek.yayimla(
                 ayar.harita / "eko", a.hedef, a.yayin_surumu, _kapi.yerel_git(ayar.kok), kararlar(ayar), a.karar
             )
