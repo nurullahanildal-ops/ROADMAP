@@ -10,7 +10,8 @@ import unittest
 from pathlib import Path
 
 from tests.ornek import KasaTesti
-from yolharitasi import cli
+from yolharitasi import cli, proje
+from yolharitasi.ayar import yukle
 from yolharitasi.eko import beyin
 
 
@@ -90,6 +91,19 @@ class DenetleTestleri(KasaTesti):
         kod, cikti = self.kos("yaz")
         self.assertNotEqual(kod, 0)
         self.assertIn("denetle", cikti)
+
+
+class DepoAyariTesti(unittest.TestCase):
+    """EKO-BYN-9: depodaki ayar, taşınan proje klasörlerini yeni yerlerinde gösterir."""
+
+    def test_kayitli_her_projenin_klasoru_bulunur(self) -> None:
+        ayar = yukle(Path(__file__).resolve().parents[1])
+        koku, ayardan = proje.projeler_koku(ayar)
+        self.assertTrue(ayardan, "[eko] projeler_koku ayarda yok")
+        if not koku.is_dir():
+            self.skipTest("bu makinede projeler klasörü yok")
+        bulunamayan = [p.ad for p in beyin.denetle(ayar).projeler if "bulunamadı" in p.hata]
+        self.assertEqual(bulunamayan, [])
 
 
 if __name__ == "__main__":

@@ -1,14 +1,9 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (1284 / 1311 yaprak) · güncellendi 2026-12-11T08:35:36+03:00
+yol-haritasi · %98 (1285 / 1311 yaprak) · güncellendi 2026-12-11T09:06:21+03:00
 
-▶ **[[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-9|EKO-BYN-9]]** Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun · sırada
-  Ekosistem › FAZ 4 Ortak beyin ve beceriler (2. parça) › 9
-
-## Sırada
-
-1. [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-9|EKO-BYN-9]] Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun
+▶ Sırada hazır madde yok.
 
 ## Kişi kararı bekliyor
 
@@ -26,4 +21,4 @@ yol-haritasi · %97 (1284 / 1311 yaprak) · güncellendi 2026-12-11T08:35:36+03:
 - [[S-0233 EKO-BYN-7a Genel kurallar proje içinden açılan otu]] (karar)
 - [[S-0235 Eski Intercom deposunun salt okunur koruması taşın]] (guvenlik)
 
-Biten / iptal yaprak: 1313
+Biten / iptal yaprak: 1314

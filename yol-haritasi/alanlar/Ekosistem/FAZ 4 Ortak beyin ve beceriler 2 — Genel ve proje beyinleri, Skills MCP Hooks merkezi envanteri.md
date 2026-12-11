@@ -30,7 +30,7 @@ kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
   - secenek:: Bekle: önce onay işini ben yapayım
   - secenek:: Hayır: Genel kurallar proje içinden açılan oturumda da y… yapılmasın
   - oneri:: Evet, yap: 02-PROJELER altındaki bir projede açılan oturum (etkileşimli ve koşu…
-- [ ] **9** Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun [id:: eko-byn-9] ^eko-byn-9
+- [x] **9** Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun [id:: eko-byn-9] ^eko-byn-9
   - efor:: sonnet-medium
   - dosyalar:: .yolharitasi.toml,motor/yolharitasi/eko/beyin.py,tests/test_eko_beyin.py
   - sade:: Beyin denetimi öteki projeleri bulamıyor; ayardaki yollar yeni düzene çevrilsin.
@@ -38,3 +38,4 @@ kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
   - bulundu:: eko-byn-1c
   - karar:: K-0897
   - oncelik:: P3
+  - kanit:: dosya: .yolharitasi.toml, tests/test_eko_beyin.py · test 3301/3301 (13 atlandı) · ruff ve mypy temiz · yh eko beyin denetle: 11 projenin 11'inin klasörü bulundu

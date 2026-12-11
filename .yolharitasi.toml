@@ -136,6 +136,8 @@ saglayici = "gitea"
 gitea_adres = "http://localhost:3000"
 ssh_port = 2222
 katilim_makine = "laptop"
+# Projelerin yan yana durduğu klasör (EKO-BYN-9); olmayan makinede denetim «klasör bulunamadı» der.
+projeler_koku = 'C:/VAREZ-SIRKET/02-PROJELER'
 # Gitea betikleri (araclar/gitea) ve laptop katılım kartı bu makinenin değerlerini buradan okur (EKO-GIT-29). Klasör yolları tek tırnakla yazılır.
 lan_ip = "10.77.0.1"
 laptop_ip = "10.77.0.2"
@@ -157,11 +159,21 @@ katalog = 'C:\VAREZ\99-sistem\katalog.db'
 [commit]
 oto = true
 
+# EKO-BYN-9: proje klasörleri taşınma sonrası yeni yerlerinde. Yollar tam: iş ağacında da aynı yere çözülür.
+# Adı klasörüyle aynı olan projeler `[eko] projeler_koku` altında bulunur; burada yalnız ötekiler durur.
 [[motor]]
 ad = "Doublepc"
-kok = "../Doublepc"
+kok = 'C:/Projeler/Doublepc'
 
 [[motor]]
 ad = "VAREZ"
-kok = "../Varez Şirket"
+kok = 'C:/VAREZ-SIRKET/01-VAREZ-MOTORU'
 takma = ["Varez Şirket"]
+
+[[motor]]
+ad = "XR çalışma alanı"
+kok = 'C:/VAREZ-SIRKET/02-PROJELER/Quest3-Workspace'
+
+[[motor]]
+ad = "GTA 5 FİVEM CLOTHİNG"
+kok = 'C:/VAREZ-SIRKET/02-PROJELER/FiveM-Dev'

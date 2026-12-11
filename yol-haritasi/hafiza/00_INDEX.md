@@ -2,7 +2,6 @@
 
 Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde).
 
-- [[Yarım hat zinciri elle değil tek komutla denenmeli]] — Adımlar tek tek testli olduğu halde yeni yarım projede amaç adımı ağaçtan önce d
 - [[Kanıtta boşluklu dosya yolu kesilir]] — yh bitti: kanıt dosyası yok: yol-haritasi/kararlar/K-0160 (ad boşlukta kesildi)
 - [[Şablon TOML dosya sonuna eklenen düz anahtar son tabloya düş]] — sablon.toml sonuna yazılan faktor_bolum üst düzeyde yok; son [[son_madde]] kaydı
 - [[Onay turunda imzalı liste değişince konu sonsuza dek bekler]] — yh cevap TUR hepsi her seferinde '0 uygulandı, 1 kaldı; liste sorulduktan sonra 
@@ -119,3 +118,4 @@ Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde
 - [[Junction denetimi stat ile yapılırsa bağ görünmez]] — Junction altındaki dosyalar taranıyor, atlanan listesi boş
 - [[Taşınan depoda eski klasörden yazılmaz]] — Depo yeni yere taşındıktan sonra oturum eski klasörde açıldı; yh kapat eski kopy
 - [[Dizin sınırı ek satır eklenmeden ölçülürse aşılır]] — hafiza/00_INDEX.md 18 488 bayt, sınır 18 432; test_depo_dizini_sinirda kırık, ar
+- [[Kancanın okuduğu ayar dosyası betikle bozulursa komut çalışm]] — .yolharitasi.toml heredoc içindeki betikle yazıldı; ters bölülü yol denetim kara

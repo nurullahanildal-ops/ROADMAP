@@ -40,3 +40,4 @@
 - [[Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak]] — Koşudan sonra haritada biten maddeler, kod ve olay kayıtları yok; çalışma ağacı 
 - [[Harita koşuda eski kalıyor]] — Koşu maddeyi commit'leyip durdu; panel eski sırayı ve 'çalışıyor' gösterdi
 - [[Windows'ta git stdin'e metin kipiyle yol verilince git yolu]] — git update-index --index-info 'Ignoring path raf.txt' der, rc 0; stash'in izlenm
+- [[Yarım hat zinciri elle değil tek komutla denenmeli]] — Adımlar tek tek testli olduğu halde yeni yarım projede amaç adımı ağaçtan önce d
