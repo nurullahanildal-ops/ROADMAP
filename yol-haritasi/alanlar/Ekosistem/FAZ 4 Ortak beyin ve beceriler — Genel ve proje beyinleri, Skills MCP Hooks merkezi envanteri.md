@@ -106,7 +106,7 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 22/22 (tests.test_altsurec_kodlama + tests.test_eko_yetenek + tests.test_eko_yetenek_yayin); ruff ve mypy motor temiz; dosya: motor/yolharitasi/eko/yetenek.py (sec, surum_uyar), dosya: tests/test_eko_yetenek_yayin.py (Secim)
-- [!] **7** Kap CLAUDE.md genel beyni içe aktarsın [id:: eko-byn-7] ^eko-byn-7
+- [x] **7** Kap CLAUDE.md genel beyni içe aktarsın [id:: eko-byn-7] ^eko-byn-7
   - efor:: sonnet-medium
   - dosyalar:: eko/beyin/GENEL.md
   - sade:: Çalışma merkezinin talimat dosyası genel beyni tek satırla çağırır
@@ -114,3 +114,4 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
   - karar:: K-0867
   - oncelik:: P3
   - sorun:: S-0230
+  - kanit:: dosya: C:\VAREZ-SIRKET\CLAUDE.md (5 satır, 0 CR, tek @ içe aktarma: 00-YOL-HARITASI/ROADMAP/eko/beyin/GENEL.md) · ölçüm: claude -p (haiku) cwd C:\VAREZ-SIRKET GENEL.md 'Katmanlar' ilk maddesini okudu; cwd 02-PROJELER'de dış içe aktarma onaysız yüklenmedi (yeni madde)
