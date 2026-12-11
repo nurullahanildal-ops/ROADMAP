@@ -653,6 +653,9 @@ def teshis_paketi(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
         for v in m.alanlar.get(ad, []):
             st.append(f"{ad}: {v}")
     st += [f"deneme {i}: {o}" for i, o in enumerate(_deneme_ozetleri(ayar, m.id), 1)]
+    from . import oteki_kopya
+
+    st += oteki_kopya.satirlar(ayar)  # EKO-KSF-62: kayıp kod önce bu makinedeki öteki klonlarda aranır
     tarif = ayar.ham.get("tarif", {})
     if tarif:
         st.append("komutlar: " + " · ".join(f"{k}: {v}" for k, v in tarif.items()))
