@@ -96,6 +96,15 @@ class Yonlendirici(unittest.TestCase):
         self._yayimla("video-kes", "kurgu", "video keser")
         self.assertEqual("kurgu", yonlendir.yonlendir(self.dizin, "videoyu kes").proje)
 
+    def test_kisa_sozcugun_ekli_hali(self) -> None:
+        for cumle in ("kutulu bir şey", "kutuları göster", "kutusuz olsun", "kutuyu aç"):
+            self.assertEqual("bicim", yonlendir.yonlendir(self.dizin, cumle).proje, cumle)
+        self.assertEqual("ses", yonlendir.yonlendir(self.dizin, "sesli anlatım").proje)
+
+    def test_kisa_sozcukle_baslayan_baska_sozcuk_eslesmez(self) -> None:
+        for cumle in ("kutup gezisi", "sesame al", "sese"):
+            self.assertEqual((), yonlendir.yonlendir(self.dizin, cumle).adaylar, cumle)
+
     def test_bos_cumle(self) -> None:
         with self.assertRaises(YhHata):
             yonlendir.yonlendir(self.dizin, "  ")

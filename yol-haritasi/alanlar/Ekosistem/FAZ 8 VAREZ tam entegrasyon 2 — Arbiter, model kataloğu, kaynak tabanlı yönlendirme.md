@@ -32,10 +32,11 @@ kilometre: "[[FAZ 8 VAREZ tam entegrasyon]]"
   - karar:: K-0895
   - oncelik:: P3
   - kanit:: dosya: motor/yolharitasi/cli.py, tests/test_eko_koord.py · test 1575/1575 (6 atlandı, pakette eko-vrz-12 listesi) · ruff ve mypy temiz · sınır: gerçek haritada [[sorun]] kaydı yok, kapatma yalnız sahte iki projeli testte sınandı
-- [ ] **13** Yönlendirici kısa sözcüğün ekli halini tanısın [id:: eko-vrz-13] ^eko-vrz-13
+- [x] **13** Yönlendirici kısa sözcüğün ekli halini tanısın [id:: eko-vrz-13] ^eko-vrz-13
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/eko/yonlendir.py,tests/test_eko_yonlendir.py
   - sade:: Cümlede kutulu yazınca kutu ile ilgili proje de aday olur
   - kuyruk:: sonra
   - bulundu:: eko-vrz-7d
   - oncelik:: P3
+  - kanit:: dosya: motor/yolharitasi/eko/yonlendir.py · test 15/15 (tests.test_altsurec_kodlama tests.test_eko_senaryo tests.test_eko_yonlendir) · ruff ve mypy temiz · sınır: 3-4 harfli kök, sabit ek listesi

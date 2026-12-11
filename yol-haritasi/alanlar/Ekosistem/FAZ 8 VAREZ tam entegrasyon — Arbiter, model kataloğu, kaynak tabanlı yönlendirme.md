@@ -117,7 +117,7 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: dosya: tests/test_eko_senaryo.py · test 3/3 (test_eko_senaryo, test_altsurec_kodlama) · ruff ve mypy temiz · sınır: kurgu veri, sahte arbiter; gerçek VAREZ okunmadı; yönlendir/DAG CLI'ye bağlı değil, kitaplık işleviyle sınandı
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [x] **8** VAREZ haritasına Jarvis ve model kataloğu fikirlerini yaz [id:: eko-vrz-8] ^eko-vrz-8
   - kabul:: Kişi onayıyla yh fikir --motor varez iki kez koşar (Jarvis proje listesi; model kataloğu birleşimi); K-0875 vekil cevabıdır, kişi onayı değildir.
   - efor:: sonnet-medium

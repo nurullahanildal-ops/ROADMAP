@@ -7,12 +7,19 @@ geçer. Salt okur; kararı ve dağıtımı çağıran (Varez, koordinatör) yapa
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
 from ..hata import YhHata
-from ..metin import kokler
+from ..metin import kokler, sade
 from . import katalog, yetenek
+
+# sadeleşmiş Türkçe ekler (çoğul, yapım, iyelik, hâl), sırayla; `kokler` 5 harften kısa kökü ekinden ayıramaz
+_EK = re.compile(
+    r"(?:lar|ler)?(?:li|lu|lik|luk|siz|suz|ci|cu)?(?:lar|ler)?(?:miz|muz|m|si|su)?"
+    r"(?:nin|nun|in|un|yi|yu|ya|ye|de|da|te|ta|den|dan|ten|tan|yle|yla|le|la|i|u|e|a)?"
+)
 
 
 @dataclass(frozen=True)
@@ -31,11 +38,23 @@ class Yonlendirme:
     hatalar: tuple[str, ...] = ()  # okunamayan proje kayıtları
 
 
+def _kisa_kokler(cumle: str) -> set[str]:
+    """Ekli sözcüğün 3-4 harfli olası kökleri (kutulu → kutu); 3 harfli kökte tek harfli ek sayılmaz."""
+    adaylar = (
+        s[:n]
+        for s in re.findall(r"[a-z0-9]+", sade(cumle))
+        for n in (3, 4)
+        if len(s) - n >= 5 - n and _EK.fullmatch(s, n)
+    )
+    return kokler(" ".join(adaylar))
+
+
 def yonlendir(dizin: Path, cumle: str) -> Yonlendirme:
     """`cumle` için aday projeler ve yetenekleri; `dizin` proje kaydı ve yetenek yayınının bulunduğu `eko` klasörü."""
     aranan = kokler(cumle)
     if not aranan:
         raise YhHata("cümlede aranacak sözcük yok")
+    aranan |= _kisa_kokler(cumle)
     kat = katalog.projeler(dizin, gunluk=False)
 
     # harf duyarsız proje adı -> (görünen ad, eşleşen kökler, yetenekler)
