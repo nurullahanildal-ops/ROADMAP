@@ -18,3 +18,5 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
   - oneri:: Laptoptaki değişiklik kaydedilip buraya gönderilsin
   - soru_makine:: ana
   - karar:: K-0937
+  - sorun:: S-0253
+  - bekle:: FAZ 4 faz kapısı (26/28). Kod commit 1a0f3ae4 ile girdi (laptopta değil, masaüstü C:/VAREZ-SIRKET/00-YOL-HARITASI/ROADMAP klonundaydı); test 4372 geçti, ruff/mypy temiz, eko yinele --kuru rc=0. Kapı açılınca: yh bitti EKO-IDX-14, sonra yh kapat S-0245
