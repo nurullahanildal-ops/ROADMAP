@@ -96,12 +96,13 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - karar:: K-0663
     - oncelik:: P2
     - kanit:: dosya: motor/yolharitasi/cli.py, tests/test_eko_json.py · test 1536/1536 (eko-vrz-7a etkilenen takım, 6 atlandı) · ruff ve mypy temiz · ölçüm: gerçek haritada sor durum --json 1291/1316 madde döndürdü · sınır: Varez tarafından çağrılarak denenmedi (EKO-VRZ-5a)
-  - [ ] **7b** Üst iş DAG'ı [id:: eko-vrz-7b] [dependsOn:: eko-vrz-7a, eko-ckr-11a] ^eko-vrz-7b
+  - [x] **7b** Üst iş DAG'ı [id:: eko-vrz-7b] [dependsOn:: eko-vrz-7a, eko-ckr-11a] ^eko-vrz-7b
     - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
     - sade:: şirket üst işi alt işleri proje haritalarında açar, bağımsız dallar paralel
     - dosyalar:: motor/yolharitasi/eko/dag.py, tests/test_eko_dag.py
     - efor:: sonnet-medium
     - oncelik:: P2
+    - kanit:: dosya: motor/yolharitasi/eko/dag.py · dosya: tests/test_eko_dag.py · test 21/21 (test_eko_dag, test_eko_sirket, test_altsurec_kodlama) · ruff ve mypy 191 dosya temiz · sınır: kitaplık işlevi (dag.ac, dag.ilerlet), CLI komutu yok; kurgu projelerle sınandı, gerçek şirket haritasında koşulmadı; yeni alt iş açılışı ile [!] yazılması arasında kısa aralık var
   - [ ] **7c** Proje yönlendirici [id:: eko-vrz-7c] [dependsOn:: eko-vrz-7b, eko-byn-5b] ^eko-vrz-7c
     - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
     - sade:: cümleden aday proje ve yetenek bulunur, belirsizse tek soru

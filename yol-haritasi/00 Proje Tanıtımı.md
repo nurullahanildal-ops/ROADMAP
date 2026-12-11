@@ -8,7 +8,7 @@
 
 **Tarif:** lint: `uvx ruff check .` · tip: `uvx --python 3.12 mypy motor` · test: `py -3.12 -m unittest discover -s tests -t .` ([[Tarif]])
 
-**Kilometre taşları:** FAZ 0 Keşif ve ana plan (48/48) · FAZ 1 Ortak Git altyapısı (39/39) · FAZ 2 Laptop katılım kapısı (14/14) · FAZ 3 Ortak sözleşmeler ve çekirdek (42/42) · FAZ 4 Ortak beyin ve beceriler (23/24) · FAZ 7 Profesyonel kokpit (27/27) · FAZ 5 Bilgi indeksi ve token (11/16) · FAZ 6 C diski ve fiziksel düzen (47/49) · FAZ 6-C Eski kaynak temizliği (0/2) · FAZ 8 VAREZ tam entegrasyon (10/16) · v0.1 Özel yetenek reposu (34/34) · FAZ 9 Ortak doğrulama ve teslim (3/10) · v1.0 Açık sürüm (4/4)
+**Kilometre taşları:** FAZ 0 Keşif ve ana plan (48/48) · FAZ 1 Ortak Git altyapısı (39/39) · FAZ 2 Laptop katılım kapısı (14/14) · FAZ 3 Ortak sözleşmeler ve çekirdek (42/42) · FAZ 4 Ortak beyin ve beceriler (23/24) · FAZ 7 Profesyonel kokpit (27/27) · FAZ 5 Bilgi indeksi ve token (11/16) · FAZ 6 C diski ve fiziksel düzen (47/49) · FAZ 6-C Eski kaynak temizliği (0/2) · FAZ 8 VAREZ tam entegrasyon (11/16) · v0.1 Özel yetenek reposu (34/34) · FAZ 9 Ortak doğrulama ve teslim (3/10) · v1.0 Açık sürüm (4/4)
 
 **Kod haritası:** keşif (Y4) kurunca ilk 10 modül burada.
 
