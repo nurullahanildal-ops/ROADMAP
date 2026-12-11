@@ -56,3 +56,21 @@ Geri dönüş: ayar dosyaları ve görev XML yedeğinden döner, eski klasör ku
 - Adım 4 için ek: zula 1 (`stash@{0}`), iş ağaçları 8 (`C:\Projeler\yh-op` ve geçici klasörlerdekiler);
   `git worktree repair` hepsine yeni yolu yazar, geçici klasördekiler sonra `git worktree prune` ile temizlenebilir.
 - Adım 3–5 bu depodan açılan oturumda yapılamaz: kanca her istemde `.yolharitasi/` yazar, `kopyala` kaynak değişince durur.
+
+## Taşıma sonucu (2026-12-11, adım 3–5)
+
+- Adım 3: oturum depo dışından (`C:\VAREZ-SIRKET`). Yeni manifest: 5 620 dosya, 125 MB, ağaç `e3a32b57ed3a…`, bağlantı 0.
+  Manifest ve yedek `C:\VAREZ_BACKUPS\tasima\2026-12-11\` altında (`90-YEDEKLER\README.md` kuralı). Kaynak ve yedek
+  manifestle birebir. Hedefte 3 fark, yalnız türetilmiş git verisi: kopyadan sonra VS Code GitLens depoyu açtı
+  (`.git/gk/config` erişim zamanı, `.git/objects/info/commit-graphs/*`). `git commit-graph verify` ve `git fsck` temiz.
+- Adım 4: iki `settings.json` (9 + 8 satır), `yh-kurulum.json` (iki hesap, kurulum yeni yerden `--guncelle` ile
+  yenilendi), `~/.claude.json` yeni proje kaydı, görev `\yh-ekip-dinle`, `.git/config` iki birleştirme sürücüsü,
+  `.claude/settings.local.json`, `.yolharitasi.toml` `klon_klasoru` yeni yola çevrildi. `makineler.toml` `kok` laptop'un
+  kendi kopyası: değişmedi. Hafıza 14 dosya `c--VAREZ-SIRKET-00-YOL-HARITASI-ROADMAP` altına kopyalandı (ikinci hesapta
+  hafıza yok). `git worktree repair`: 8 iş ağacı yeni yolu gösteriyor. `git log --all` iki yerde eşit (1 907 satır);
+  `git status` farkı yalnız `.yolharitasi.toml`. Ayar ve görev yedekleri: `C:\VAREZ_BACKUPS\tasima\2026-12-11\ayarlar\`.
+- Adım 5: unittest 4 267 test, 1 başarısız: `test_depo_dizini_sinirda` (`hafiza/00_INDEX.md` 18 488 > 18 432 bayt),
+  eski yerde de aynı şekilde düşüyor; taşımadan bağımsız. `yh kos durum`, kanca (`istek`), durum satırı yeni yoldan
+  çalışıyor. Görev açıldı (Ready). Eski klasör `C:\Projeler\yol-haritasi` yerinde; karantina ayrı onay.
+- Açık: `.yolharitasi.toml` commit'lenmedi; laptop'ta `ssh` ile eski yola bağlantı bakılmadı; bundle
+  `90-YEDEKLER\` içinde, oradaki README yedeği `C:\VAREZ_BACKUPS` ister.
