@@ -9,7 +9,7 @@ oncelik: hemen
 merdiven: 2
 dogrulandi: evet
 maddeler: eko-byn-1, eko-byn-1a, eko-byn-1b, eko-byn-1c, eko-byn-2, eko-byn-2a, eko-byn-2b, eko-byn-2c, eko-byn-3, eko-byn-3a, eko-byn-4, eko-byn-4a
-ilerleme: 3/12
+ilerleme: 4/12
 ---
 # F-0076 FAZ 4 Ortak beyin ve beceriler: genel beyin, proje beyinleri, skills MCP hooks envanteri
 

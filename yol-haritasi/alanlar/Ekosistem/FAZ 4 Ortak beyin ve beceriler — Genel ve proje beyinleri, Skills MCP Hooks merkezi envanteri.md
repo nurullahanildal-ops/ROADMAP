@@ -18,11 +18,12 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - oncelik:: P1
     - kanit:: dosya: eko/beyin/GENEL.md · ölçüm: 40 satır (sınır 150), 0 CR, 0 kişisel yol; üst dizin yükleme ve @ içe aktarma Claude Code 2.1.336 ile gelen satıcı metninden doğrulandı (web belge sayfası okunmadı, ağ yasak)
     - bulunan:: 0/1
-  - [ ] **1b** Proje beyni şablonu ve denetim [id:: eko-byn-1b] [dependsOn:: eko-byn-1a] ^eko-byn-1b
+  - [x] **1b** Proje beyni şablonu ve denetim [id:: eko-byn-1b] [dependsOn:: eko-byn-1a] ^eko-byn-1b
     - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
     - dosyalar:: motor/yolharitasi/eko/beyin.py, motor/yolharitasi/cli.py, tests/test_eko_beyin.py
     - efor:: sonnet-medium
     - oncelik:: P1
+    - kanit:: test 6/6 tests.test_eko_beyin; test 183/183 eko+cli testleri (14 dosya); ruff temiz; mypy 184 dosya temiz; dosya: motor/yolharitasi/eko/beyin.py; dosya: tests/test_eko_beyin.py; ölçüm: yh eko beyin denetle 11 proje raporladı, hiçbir şey yazılmadı
   - [ ] **1c** Proje beyinlerini güncelle [id:: eko-byn-1c] [dependsOn:: eko-byn-1b] ^eko-byn-1c
     - kisi:: onay
     - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
