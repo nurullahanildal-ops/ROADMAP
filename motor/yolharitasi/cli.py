@@ -411,10 +411,12 @@ def _ayristirici() -> argparse.ArgumentParser:
         "eko",
         help="ekosistem: tara [dizin] · saglik git · veri [bölüm] · kapi <makine> · proje [ad] · gec [proje]"
         " · etki <düğüm> · proje sinifla <klasör> · beyin denetle|sablon"
-        " · yetenek ara <metin> | yayimla <id> --surum X · ara <sembol> · hata <iz> · yinele <taban.json> <tablo.md>",
+        " · yetenek ara <metin> | yayimla <id> --surum X · ara <sembol> · hata <iz> · yinele <taban.json> <tablo.md> "
+        " · model yenile | sorgu <ad|sha256>",
     )
     k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec", "etki", "beyin", "yetenek", "ara", "hata",
-                                     "yinele"),
+                                     "yinele",
+                                     "model"),
                    nargs="?", default="tara")
     k.add_argument("dizin", nargs="?", default="",
                    help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git) · veri: proje|makine|grafik|dosya|cikti|git"
@@ -422,11 +424,13 @@ def _ayristirici() -> argparse.ArgumentParser:
                    " · etki: düğüm (tür:ad ya da tek anlamlı ad)"
                    " · ara: sembol adı (def / function / class)"
                    " · hata: hata izi metni (- ise stdin'den)"
+                   " · model: yenile (kataloğu tarayıp yazar) | sorgu (salt okur)"
                    " · yinele: taban ölçümü JSON'u (hedef: başlangıç commit tablosu)"
                    " · beyin: denetle (kayıtlı projelerin CLAUDE.md raporu, yazmaz) | sablon · yetenek: ara | yayimla")
     k.add_argument("hedef", nargs="?", default="",
                    help="proje sinifla: sınıflanacak klasör (salt okur, kaydetmez)"
-                   " · yetenek ara: aranan metin · yayimla: yetenek kimliği")
+                   " · yetenek ara: aranan metin · yayimla: yetenek kimliği"
+                   " · model sorgu: model adı ya da sha256")
     k.add_argument("--gorev", action="append", default=[], help="yinele: yalnız bu görev (yinelenebilir)")
     k.add_argument("--kuru", action="store_true", help="yinele: girdileri doğrula, kopya ve oturum açma")
     k.add_argument("--surum", dest="yayin_surumu", default="", metavar="SURUM",
@@ -954,7 +958,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         yetenek_isi = a.eylem == "yetenek"
         if not yetenek_isi and (a.yayin_surumu or a.karar):
             raise YhHata("--surum ve --karar yalnız: yh eko yetenek yayimla <id> --surum X [--karar K-…]")
-        if not sinifla and (a.cevap or (a.hedef and not yetenek_isi and a.eylem != "yinele")):
+        if not sinifla and (a.cevap or (a.hedef and not yetenek_isi and a.eylem not in ("yinele", "model"))):
             raise YhHata("klasör yolu ve --cevap yalnız: yh eko proje sinifla <klasör> [--cevap soru=evet|hayir]")
         if yetenek_isi:  # EKO-BYN-8: koşullar yayın kapısında (`yetenek.yayimla`)
             from .bilgi import kararlar
@@ -992,6 +996,38 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 raise YhHata("yh eko yinele <taban.json> <tablo.md> [--gorev X] [--kuru] [--json]")
             yinelenen = _yineleme.yinele(ayar, Path(a.dizin), Path(a.hedef), gorevler=a.gorev, kuru=a.kuru)
             print(_json.dumps(yinelenen, ensure_ascii=False) if a.json else _yineleme.metin(yinelenen))
+            return 0
+        if a.eylem == "model":  # EKO-VRZ-10: kataloğu yenile; indirmeden önce sorgula
+            from .eko import model as _model
+
+            if a.dizin == "yenile" and not a.hedef:
+                tarama = _model.kataloga_yaz(ayar)
+                dosya_m = _model.katalog_yolu(ayar).relative_to(ayar.kok).as_posix()
+                if a.json:
+                    ozet = {"model": len(tarama.modeller), "hatalar": list(tarama.hatalar), "katalog": dosya_m}
+                    print(_json.dumps(ozet, ensure_ascii=False))
+                else:
+                    print(f"katalog yenilendi: bu makinede {len(tarama.modeller)} model · {dosya_m}")
+                    for hata_m in tarama.hatalar:
+                        print(f"  ! {hata_m}")
+                return 1 if tarama.hatalar else 0
+            if a.dizin != "sorgu" or not a.hedef.strip():
+                raise YhHata("yh eko model yenile | sorgu <ad|sha256> [--json]")
+            bulunan_m = _model.sorgu_metni(_model.katalog_oku(_model.katalog_yolu(ayar)), a.hedef)
+            if a.json:
+                kayitlar = [
+                    {"ad": kayit_m.ad, "surum": kayit_m.surum, "sha256": kayit_m.sha256, "boyut": kayit_m.boyut,
+                     "makine": kayit_m.makine, "calistirici": kayit_m.calistirici, "dosya": kayit_m.yol}
+                    for kayit_m in bulunan_m
+                ]
+                print(_json.dumps({"bulunan": kayitlar}, ensure_ascii=False))
+                return 0
+            for kayit_m in bulunan_m[:50]:
+                print(f"{kayit_m.ad} · {kayit_m.boyut / 1e9:.2f} GB · {kayit_m.makine} · {kayit_m.calistirici} · {kayit_m.yol}")
+            if not bulunan_m:
+                print("katalogda yok: indirilebilir (güncel değilse önce yh eko model yenile)")
+            elif len(bulunan_m) > 50:
+                print(f"… {len(bulunan_m) - 50} sonuç daha: adı daralt ya da --json")
             return 0
         if a.eylem == "ara":  # EKO-IDX-2d: sembol indeksi
             from .eko import indeks as _indeks

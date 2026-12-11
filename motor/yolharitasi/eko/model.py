@@ -11,6 +11,8 @@ yeniden hesaplanır; `onceki` kayıtlar verilir. Ollama özeti kendi manifestind
 EKO-VRZ-3b: katalog `yol-haritasi/eko/modeller.toml` (bütün makineler; tam yol yazılmaz, yalnız dosya adı). Tam yol ve
 değişim zamanı yalnız bu makinenin git'e girmeyen önbelleğinde durur. `kataloga_yaz` yeniler, `yineleme_raporu`
 aynı özetli dosyaları gösterir, `sorgu` indirmeden önce modelin zaten bulunup bulunmadığını söyler.
+
+EKO-VRZ-10: `yh eko model yenile` kataloğu yeniler, `yh eko model sorgu <ad|sha256>` indirmeden önce sorar.
 """
 
 from __future__ import annotations
@@ -319,6 +321,14 @@ def yineleme_raporu(modeller: Iterable[Model]) -> str:
 
 def _sade(metin: str) -> str:
     return re.sub(r"[^0-9a-z]+", "", metin.casefold())
+
+
+def sorgu_metni(modeller: Iterable[Model], aranan: str) -> tuple[Model, ...]:
+    """Komut girdisi: 64 onaltılık hane (ya da `sha256:`) özet, ötesi ad sayılır."""
+    metin = aranan.strip()
+    if metin.casefold().startswith("sha256:") or re.fullmatch(r"[0-9a-fA-F]{64}", metin):
+        return sorgu(modeller, sha256=metin)
+    return sorgu(modeller, ad=metin)
 
 
 def sorgu(modeller: Iterable[Model], ad: str = "", sha256: str = "") -> tuple[Model, ...]:

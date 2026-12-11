@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-11
 dugum: eko-vrz-10
+uygulandi: 2026-12-11
 ---
 # K-0889 Yeni maddelerde yer / sıra: EKO-VRZ-10 sırasız olabilir: EKO-BYN-1b ile aynı dosya (motor/yolharitasi/cli.py), aralarında bağ yok (+6 madde daha). Ne yapılsın?
 

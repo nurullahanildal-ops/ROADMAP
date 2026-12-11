@@ -53,7 +53,7 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - soru_makine:: ana
     - karar:: K-0887
     - kanit:: dosya: motor/yolharitasi/eko/model.py, motor/yolharitasi/eko/sema.py (K-0887 onayı), yol-haritasi/eko/modeller.toml, tests/test_eko_model.py · test 92/92 (test_eko_model, test_altsurec_kodlama, test_eko_sema, test_eko_sema_uyari, test_eko_katalog, test_eko_yetenek, test_eko_motor_kaydi_12b) · ruff ve mypy temiz · ölçüm: gerçek makinede 2 model yazıldı, 0 hata, 0 yineleme
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [x] **4** Kaynak tabanlı yönlendirme [id:: eko-vrz-4] [dependsOn:: eko-vrz-2, eko-vrz-3] ^eko-vrz-4
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium

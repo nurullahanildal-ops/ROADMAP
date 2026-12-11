@@ -1,12 +1,15 @@
 """EKO-VRZ-3a: model tarayıcı, sahte LM Studio / Ollama / klasörlere karşı."""
 
+import contextlib
 import hashlib
+import io
 import json
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
+from yolharitasi import cli
 from yolharitasi.ayar import AYAR_ADI, yukle
 from yolharitasi.eko import model
 from yolharitasi.hata import YhHata
@@ -165,6 +168,36 @@ class ModelKatalogTesti(unittest.TestCase):
         self.yol.write_text("bozuk =", encoding="utf-8")
         with self.assertRaises(YhHata):
             model.katalog_oku(self.yol)
+
+    def _komut(self, *argv: str) -> tuple[int, str]:
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti), contextlib.redirect_stderr(cikti):
+            kod = cli.main(["--kok", str(self.kok), "eko", "model", *argv])
+        return kod, cikti.getvalue()
+
+    def test_komut_katalogu_yeniler_ve_sorgular(self) -> None:
+        _yaz(self.kok / "ai" / "Qwen-8B.gguf", b"abc")
+        with (
+            mock.patch.object(model.shutil, "which", return_value=None),  # lms kurulu değil
+            mock.patch.object(Path, "home", return_value=self.ev),
+            mock.patch.dict("os.environ", {"OLLAMA_MODELS": str(self.ev / "yok")}),
+        ):
+            kod, metin = self._komut("yenile", "--json")
+        self.assertEqual((kod, json.loads(metin)["model"], json.loads(metin)["hatalar"]), (0, 1, []))
+        once = self.yol.read_bytes()
+        for aranan in ("qwen 8b", _sha(b"abc").upper(), "sha256:" + _sha(b"abc")):
+            kod, metin = self._komut("sorgu", aranan, "--json")
+            self.assertEqual((kod, [m["dosya"] for m in json.loads(metin)["bulunan"]]), (0, ["Qwen-8B.gguf"]))
+        self.assertIn("Qwen-8B.gguf", self._komut("sorgu", "qwen")[1])
+        self.assertIn("indirilebilir", self._komut("sorgu", "flux")[1])
+        self.assertEqual(self.yol.read_bytes(), once)  # sorgu hiçbir şey yazmaz
+
+    def test_komut_yanlis_kullanimda_hata_verir(self) -> None:
+        for argv in ((), ("sil",), ("sorgu",), ("sorgu", "  "), ("yenile", "fazla")):
+            kod, metin = self._komut(*argv)
+            self.assertEqual(kod, 2, argv)
+            self.assertIn("yh eko model", metin)
+        self.assertFalse(self.yol.exists())
 
 
 if __name__ == "__main__":
