@@ -1,7 +1,7 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %97 (1275 / 1307 yaprak) · güncellendi 2026-12-11T07:39:02+03:00
+yol-haritasi · %97 (1275 / 1307 yaprak) · güncellendi 2026-12-11T07:40:01+03:00
 
 ▶ **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|EKO-DSK-3d]]** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP · yapılıyor
   Ekosistem › FAZ 6 C diski ve fiziksel düzen › 3 › 3d
@@ -11,7 +11,10 @@ yol-haritasi · %97 (1275 / 1307 yaprak) · güncellendi 2026-12-11T07:39:02+03:
 1. [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-3d|EKO-DSK-3d]] Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP
 2. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-1c|EKO-BYN-1c]] Proje beyinlerini güncelle
 3. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-5b|EKO-BYN-5b]] Yetenek arama
-4. [[FAZ 4 Ortak beyin ve beceriler — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7|EKO-BYN-7]] Kap CLAUDE.md genel beyni içe aktarsın
+
+## Kişi onayı bekliyor (kapı)
+
+- [[FAZ 4 Ortak beyin ve beceriler 2 — Genel ve proje beyinleri, Skills MCP Hooks merkezi envanteri#^eko-byn-7a|EKO-BYN-7a]] Alt projelerde genel beyin içe aktarma onayı · kapı: kişi (onay)
 
 ## Engelli
 
@@ -22,6 +25,5 @@ yol-haritasi · %97 (1275 / 1307 yaprak) · güncellendi 2026-12-11T07:39:02+03:
 
 - [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor]] (dis)
 - [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202]] (dis)
-- [[S-0213 Depo taşıma koşu dururken, depo dışından açılan ot]] (dis)
 
 Biten / iptal yaprak: 1304

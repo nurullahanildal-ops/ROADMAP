@@ -17,7 +17,7 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: dosya: eko/beyin/GENEL.md · ölçüm: 40 satır (sınır 150), 0 CR, 0 kişisel yol; üst dizin yükleme ve @ içe aktarma Claude Code 2.1.336 ile gelen satıcı metninden doğrulandı (web belge sayfası okunmadı, ağ yasak)
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **1b** Proje beyni şablonu ve denetim [id:: eko-byn-1b] [dependsOn:: eko-byn-1a] ^eko-byn-1b
     - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
     - dosyalar:: motor/yolharitasi/eko/beyin.py, motor/yolharitasi/cli.py, tests/test_eko_beyin.py
@@ -106,7 +106,7 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 22/22 (tests.test_altsurec_kodlama + tests.test_eko_yetenek + tests.test_eko_yetenek_yayin); ruff ve mypy motor temiz; dosya: motor/yolharitasi/eko/yetenek.py (sec, surum_uyar), dosya: tests/test_eko_yetenek_yayin.py (Secim)
-- [x] **7** Kap CLAUDE.md genel beyni içe aktarsın [id:: eko-byn-7] ^eko-byn-7
+- [ ] **7** Kap CLAUDE.md genel beyni içe aktarsın [id:: eko-byn-7] ^eko-byn-7
   - efor:: sonnet-medium
   - dosyalar:: eko/beyin/GENEL.md
   - sade:: Çalışma merkezinin talimat dosyası genel beyni tek satırla çağırır

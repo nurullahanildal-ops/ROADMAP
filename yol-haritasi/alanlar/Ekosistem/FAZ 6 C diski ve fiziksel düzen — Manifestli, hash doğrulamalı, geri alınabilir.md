@@ -40,7 +40,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: dosya: docs/TASARIM.md; C:\VAREZ-SIRKET altında 7 üst klasör var (00,01,02,03,04,80,90), kökte .git yok, 03 ve 90 README kopyasız yeri gösteriyor; test 330/330
-- [ ] **3** Onaylı taşıma dalgaları [id:: eko-dsk-3] [dependsOn:: eko-dsk-1, eko-dsk-2] ^eko-dsk-3
+- [x] **3** Onaylı taşıma dalgaları [id:: eko-dsk-3] [dependsOn:: eko-dsk-1, eko-dsk-2] ^eko-dsk-3
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium
   - makine:: ana
@@ -78,7 +78,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - karar:: K-0821
     - onay:: kişi 2026-12-10: Evet, yap: servisler (LM Studio, tray, görevler) durur, taşınır, yolla… (panelden, 2026-12-10) (K-0821)
     - kanit:: ölçüm: 49354 dosya 3,95 GB, ağaç sha256 kaynak/yedek/hedef üçünde eşit, git log/status/HEAD eşit, 3 görev + 3 kısayol yeni yola, 5 birim yeni yerden çalışıyor (ops health 0 hata, ops gate OK 7/7 SAME); test 59/59 VAREZ tests.test_security_backup+test_ops_supervisor yeni yerde; kişi: K-0821 onay; ad değiştirme Gezgin tanıtıcısına takıldı, doğrulamalı kopya yapıldı, eski klasör duruyor, push yok (EKO-DSK-27); dosya: yol-haritasi/rapor/dalga-2-varez-motoru.md
-  - [/] **3d** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP [id:: eko-dsk-3d] [dependsOn:: eko-dsk-3c, eko-dsk-5b, eko-dsk-3e, eko-dsk-13, eko-dsk-12] ^eko-dsk-3d
+  - [x] **3d** Dalga 3 ROADMAP → 00-YOL-HARITASI\ROADMAP [id:: eko-dsk-3d] [dependsOn:: eko-dsk-3c, eko-dsk-5b, eko-dsk-3e, eko-dsk-13, eko-dsk-12] ^eko-dsk-3d
     - not:: Eksik analizi 2026-12-09: bu depo taşınırken /yh-kos sürücüsü bu klasörden çalışır; taşıma koşu durmuşken, ayrı oturumda kişiyle yapılır. Önce eko/tasima.py ile kuru deneme (manifest) raporu.
     - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
@@ -98,6 +98,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - oneri:: Kuyruktan çıkarılsın, uygun bir günde koşu durdurulup birlikte yapılsın
     - oturum:: elle
     - bulunan:: 1/1
+    - kanit:: commit fd84eb5c, 054b24df · ölçüm: manifest 5 620 dosya, kaynak ve yedek ağaç özeti eşit, git fsck temiz, git log --all iki yerde 1 907 satır; laptop uzakları GitHub ve Gitea, masaüstü eski yolu göstermiyor · rapor: yol-haritasi/rapor/dalga-3-roadmap.md · kişi: onay K-0841
   - [x] **3e** Ortak varlıklar ve referanslar [id:: eko-dsk-3e] [dependsOn:: eko-dsk-3b] ^eko-dsk-3e
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - dosyalar:: yol-haritasi/rapor/
