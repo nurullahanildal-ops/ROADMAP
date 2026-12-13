@@ -5,7 +5,10 @@ Kişinin metnine dokunulmaz: yalnız kutucuk, alan satırları, satır içi alan
 
 from __future__ import annotations
 
+import os
 import re
+import threading
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -316,8 +319,23 @@ def _madde_kur(g: re.Match[str], satir: int, alan_kod: str, not_: Not) -> Madde:
     )
 
 
+YER_DEGISTIRME_DENEME = 50  # Windows: dosya yer değiştirirken açma / os.replace PermissionError verir; yeniden denenir
+
+
+def _bayt_oku(yol: Path) -> bytes:
+    """Windows'ta `not_yaz` notu yerine koyduğu an açılan dosya PermissionError verir: kısa arayla yeniden denenir."""
+    for i in range(YER_DEGISTIRME_DENEME):
+        try:
+            return yol.read_bytes()
+        except PermissionError:
+            if i == YER_DEGISTIRME_DENEME - 1:
+                raise
+            time.sleep(0.01 if i < 10 else 0.05)
+    raise AssertionError("erişilmez")  # pragma: no cover - döngü ya döner ya yükseltir
+
+
 def metin_oku(yol: Path) -> tuple[list[str], bool, int]:
-    ham = yol.read_bytes()
+    ham = _bayt_oku(yol)
     metin = ham.decode("utf-8-sig").replace("\r\n", "\n")
     satirlar = metin.split("\n")
     if satirlar and satirlar[-1] == "":
@@ -371,9 +389,25 @@ def not_ayristir(yol: Path) -> Not:
 
 
 def not_yaz(yol: Path, satirlar: list[str]) -> None:
-    """Notu LF ile yazar (TASARIM §18)."""
+    """Notu LF ile yazar (TASARIM §18).
+
+    Atomik: önce aynı dizinde geçici dosyaya yazılır, sonra tek adımda yerine konur. Yerinde yazım (önce boşalt, sonra yaz)
+    paralel koşuda öbür yuvanın okuyucusuna boş / yarım not gösteriyordu: sürücü `madde yok` sanıyordu (CI, 2026-12-13).
+    Hata olursa eski not olduğu gibi kalır, geçici dosya silinir."""
     yol.parent.mkdir(parents=True, exist_ok=True)
-    yol.write_text("\n".join(satirlar) + "\n", encoding="utf-8", newline="\n")
+    gecici = yol.with_name(f".{yol.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    try:
+        gecici.write_text("\n".join(satirlar) + "\n", encoding="utf-8", newline="\n")
+        for i in range(YER_DEGISTIRME_DENEME):
+            try:
+                os.replace(gecici, yol)
+                break
+            except PermissionError:
+                if i == YER_DEGISTIRME_DENEME - 1:
+                    raise
+                time.sleep(0.01 if i < 10 else 0.05)
+    finally:
+        gecici.unlink(missing_ok=True)
 
 
 # --- satır düzeyi değişiklikler (yalnız bellekteki satır listesine) ---
