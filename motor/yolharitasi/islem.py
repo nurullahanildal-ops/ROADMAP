@@ -246,6 +246,14 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
                 _olay(ayar, "bitti_reddi", id=m.id, neden=f"doğrulama geçmedi: {komut}")
             raise YhHata(f"doğrulama geçmedi, madde kapanmadı: {komut}\n{cikti}")
     _kapanis_denetimi(ayar, m)  # MOT-DVR-19a: büyük iş ikinci gözden geçer (kilit dışında)
+    from . import bitis_kapisi
+
+    try:  # P20: bitmiş iş kapısı (git okur, kilit dışında); sert kipte eksik varsa madde açık kalır
+        eksik = bitis_kapisi.uygula(ayar, m, kanit)
+    except YhHata as e:
+        with olay.Kilit(ayar.durum_dizini):
+            _olay(ayar, "bitti_reddi", id=m.id, neden=str(e).splitlines()[0])
+        raise
     with olay.Kilit(ayar.durum_dizini):
         m2, komutlar2, _t, iz2 = _bitti_kontrol(ayar, kimlik, kanit)
         if iz2 != iz:
@@ -253,7 +261,11 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
             _olay(ayar, "bitti_reddi", id=m.id, neden=neden)
             raise YhHata(f"{m.kod} kapatılamaz: {neden}")
         m = m2
-        return _bitti_kapat(ayar, m, kanit, turler, komutlar, sonuclar)
+        r = _bitti_kapat(ayar, m, kanit, turler, komutlar, sonuclar)
+        if eksik:  # uyarı kipi: madde kapandı, eksikler kayıtta ve çıktıda
+            _olay(ayar, "bitis_eksik", id=m.id, **bitis_kapisi.olay_verisi(eksik))
+            r["uyari"] = [*r.get("uyari", []), *(f"bitmiş iş kapısı: {e}" for e in eksik)]
+        return r
 
 
 DENETIM_ETIKETI = "kapanis-denetimi"

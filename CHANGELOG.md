@@ -20,6 +20,11 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- Bitmiş iş kapısı (P20, `bitis_kapisi.py`): `yh bitti` maddeyi kapatmadan önce bakar: `motor/` değiştiyse `tests/` de
+  değişmiş mi, kanıtta test izi (`tests.paralel` özeti ya da unittest `OK`) var mı, kod değiştiyse `CHANGELOG.md`
+  `[Yayımlanmamış]` bölümü değişmiş mi, L / XL işte `arastirma::` alanı ya da hafızada maddeyi anan not var mı. Git
+  okunamazsa "denetlenemedi" eksik sayılır. `[kos] bitis_kapisi = kapali | uyari | sert`; öntanım `uyari`: madde kapanır,
+  eksikler `bitis_eksik` olayına ve çıktıya yazılır. `sert`: eksik varsa madde açık kalır, eksikler sayılır.
 - Harita paneli sekmelere ayrıldı (MOT-HRT-55): Pano'da canlı koşu, senden beklenen, nerede kaldık, sorunlar, yol haritası
   ve ayrıntı birlikte; Genel bakış, Projeler, İşler ve kararlar, Araçlar ve Komutlar ayrı sekmede, paneller tam boy okunur.
   Sekmeler okla gezilir, son açılan sekme saklanır. Ekosistem Haritası artık çizilir (cytoscape panele yükleniyor), eklenti
