@@ -9,11 +9,12 @@ Soruların kişinin telefonuna gidişi ayrı sayfada: [kanal.md](kanal.md).
 |---|---|
 | `yh fikir baslat "<not>" --json [--ajan AD] [--soru-turu]` | sürücü kaydı açar, `benzer` adımını koşar |
 | `yh fikir surdur <kimlik> --json` | kaldığı adımdan sürer; çağrı başına en çok bir adım |
-| `yh kutu --json` | bütün projelerin bekleyen soruları (liste) |
+| `yh kutu --json` | bütün projelerin bekleyen soruları: `{"sozlesme": "v1", "sorular": [...]}` |
 | `yh cevap <Q-kimlik> "<cevap>" [--kanal AD]` | kutu sorusunu kapatır; çıktı düz metin |
 | `yh kos durum` | yürüyen koşunun durumu; çıktı düz metin |
 
 Proje klasörü dışından: `yh --kok <proje kökü> …`. Çıktı UTF-8. `--json` komutları stdout'a tek satır JSON yazar.
+Her JSON çıktı `"sozlesme": "v1"` taşır; uçların tam alan listesi ve kuralları: `docs/sozlesme.v1.md`.
 
 ## Döngü
 
@@ -74,7 +75,7 @@ Duruma göre eklenen:
 
 Madde `durum` değerleri: `bekliyor`, `suruyor`, `soru`, `engel`, `bitti`, `iptal`. Tanımadığın alanı yok say.
 
-`yh kutu --json` kayıt alanları kanal sözleşmesindekilerle aynıdır ([kanal.md](kanal.md)): `kimlik` (`Q-…`), `proje`, `kok`,
+`yh kutu --json` çıktısındaki `sorular` listesinin kayıt alanları kanal sözleşmesindekilerle aynıdır ([kanal.md](kanal.md)): `kimlik` (`Q-…`), `proje`, `kok`,
 `ajan`, `madde` (sürücü sorusunda `FS-…`), `soru`, `oneri`, `secenekler`, `serbest`, `zaman`, `durum`.
 
 `yh cevap`: `<cevap>` şık numarası (`1`, `2`), şık metni ya da serbest metin.

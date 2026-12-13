@@ -20,6 +20,10 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- Sürümlü dış sözleşme v1 (P06): `yh sor durum --json`, `yh sor projeler --json`, `yh kutu --json` ve `yh fikir baslat
+  --json` (ve `surdur`) her çıktıda `"sozlesme": "v1"` taşır. Alanlar, tipler, örnekler ve hata biçimi
+  `docs/sozlesme.v1.md`'de; `tests/test_sozlesme_v1.py` her ucu örnek haritada denetler, alan silinir ya da tipi
+  değişirse düşer. Uyumu bozan: `yh kutu --json` artık düz liste değil, `{"sozlesme": "v1", "sorular": [...]}`.
 - Harita paneli sekmelere ayrıldı (MOT-HRT-55): Pano'da canlı koşu, senden beklenen, nerede kaldık, sorunlar, yol haritası
   ve ayrıntı birlikte; Genel bakış, Projeler, İşler ve kararlar, Araçlar ve Komutlar ayrı sekmede, paneller tam boy okunur.
   Sekmeler okla gezilir, son açılan sekme saklanır. Ekosistem Haritası artık çizilir (cytoscape panele yükleniyor), eklenti

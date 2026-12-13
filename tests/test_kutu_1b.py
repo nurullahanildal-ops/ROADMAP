@@ -44,15 +44,16 @@ class KutuListeTest(unittest.TestCase):
 
     def test_json(self) -> None:
         kutu.ekle("pa", self.kok / "a", "Soru?", ["X", "Y"], "X")
-        veri = json.loads(kutu.komut(True))
-        self.assertEqual(len(veri), 1)
-        self.assertEqual(veri[0]["soru"], "Soru?")
+        veri = json.loads(kutu.komut(True))  # P06: {"sozlesme": "v1", "sorular": [...]}
+        self.assertEqual(veri["sozlesme"], "v1")
+        self.assertEqual(len(veri["sorular"]), 1)
+        self.assertEqual(veri["sorular"][0]["soru"], "Soru?")
 
     def test_komut_girisi(self) -> None:
         kutu.ekle("pa", self.kok / "a", "Soru?", ["X", "Y"], "X")
         kod, cikti = self._cli("--kok", str(self.kok), "kutu", "--json")
         self.assertEqual(kod, 0)
-        self.assertEqual(json.loads(cikti)[0]["proje"], "pa")
+        self.assertEqual(json.loads(cikti)["sorular"][0]["proje"], "pa")
 
 
 if __name__ == "__main__":
