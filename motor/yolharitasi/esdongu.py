@@ -413,7 +413,7 @@ class Dongu:
         dal = is_agaci.dal(m.kod)
         self.seri.add(m.kod)
         ara.ekle(
-            ayar, m.kod, m.kod,
+            ayar, m.id, m.kod,
             f"canlı çakışma: {', '.join(yollar[:3])} önce commit'leyen {kaynak} işiyle ortak; dal {dal} korundu",
             sirada=f"tek başına (seri): dal {dal} işini ana dala al ya da yeniden yap",
         )
@@ -430,7 +430,7 @@ class Dongu:
         if fark is None:  # MOT-BAS-116: dal farkı okunamadı: denetim körse birleşim yok (sessiz geçiş = sınır kapalı)
             olay.yaz(ayar.durum_dizini, "yazma_denetlenemedi", id=m.id)
             ara.ekle(
-                ayar, m.kod, m.kod, f"yazma sınırı denetlenemedi: dal {is_agaci.dal(m.kod)} farkı okunamadı",
+                ayar, m.id, m.kod, f"yazma sınırı denetlenemedi: dal {is_agaci.dal(m.kod)} farkı okunamadı",
                 sirada="tek başına (seri) yeniden yap",
             )
             is_agaci.kapat(ayar.kok, m.kod)
@@ -449,7 +449,7 @@ class Dongu:
             dal = is_agaci.dal(m.kod)
             yollar = ", ".join(y for y, _ in ihlal[:3])
             ara.ekle(
-                ayar, m.kod, m.kod,
+                ayar, m.id, m.kod,
                 f"yazma sınırı: {yollar} çalışan {', '.join(sahip)} işinin dosyası; dal {dal} korundu",
                 sirada=f"tek başına (seri): dal {dal} işini ana dala al ya da yeniden yap",
             )

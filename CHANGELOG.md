@@ -40,6 +40,11 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Düzeltildi
 
+- Ara kayıt madde kimliğiyle yazılır: eşzamanlı döngünün canlı çakışma / yazma sınırı / denetlenemedi kayıtları, sahte
+  engel teşhisi ve birleşim çakışması kodla (`BE-KOS-1.md`) yazıyordu, paket kimlikle (`be-kos-1.md`) okuyordu. Windows
+  harf ayırmadığından görünmüyordu; Linux'ta işçi "sırada" notunu hiç görmezdi.
+- Linux'ta zombi süreç canlı sayılmaz (`olay.pid_canli`): sahibi ölmüş ama toplanmamış kilit bayat sayılır.
+- Harita notu atomik yazılır (`bicim.not_yaz`): paralel yuvada okuyucu yarım not görüp "madde yok" sanıyordu (CI, PR #30).
 - `yh guncelle` ekip üyesinin iş dalında (`yh/laptop/...`) durmaz: uzakta izlenen dal yoksa `origin/main` bu dala
   birleştirilir ("git pull --ff-only başarısız: set-upstream-to" diye duruyordu).
 - Eklenti güncellenip pencere yeniden yüklenmeden açılan panelde de Ekosistem Haritası çizilir: çizim kütüphanesi
