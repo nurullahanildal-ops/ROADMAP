@@ -165,3 +165,52 @@ cevabında da vardır.
  "sonraki_komut": "yh fikir surdur FS-0001 --json", "benzer": [],
  "adimlar": ["benzer", "soru", "arastir", "kart", "dogrula", "yerlestir", "kos"]}
 ```
+
+## `yh gorevler --json`
+
+Girdi: yok. Bütün kayıtlı projelerin (bulunulan proje, şirket deposunda `projeler/` altındaki kardeşleri, `[[motor]]`
+kayıtları) açık işleri dört grupta. Salt okur. Bir proje okunamazsa `hatalar`a düşer, öbürleri raporlanır.
+
+| alan | tip | anlam |
+|---|---|---|
+| `sozlesme` | metin | `v1` |
+| `uretildi` | metin | ISO 8601 |
+| `projeler` | liste | okunan projelerin adları (metin) |
+| `hatalar` | liste | okunamayan projeler (metin) |
+| `calisiyor` | liste | `[/]` ya da canlı işçideki maddeler; en yeni değişiklik önde |
+| `calisiyor[].proje` | metin | proje adı |
+| `calisiyor[].kod` | metin | madde kodu |
+| `calisiyor[].baslik` | metin |  |
+| `calisiyor[].durum` | metin | grubun adı |
+| `calisiyor[].bekledigi` | metin | neyi beklediği, tek cümle |
+| `calisiyor[].son_degisiklik` | metin | maddenin son olayının zamanı (ISO 8601; yoksa boş) |
+| `seni_bekliyor` | liste | `[?]`, kutuda sorusu olan, `kisi::` taşıyan ya da onay bekleyen maddeler; en yeni değişiklik önde |
+| `seni_bekliyor[].proje` | metin | proje adı |
+| `seni_bekliyor[].kod` | metin | madde kodu |
+| `seni_bekliyor[].baslik` | metin |  |
+| `seni_bekliyor[].durum` | metin | grubun adı |
+| `seni_bekliyor[].bekledigi` | metin | neyi beklediği, tek cümle |
+| `seni_bekliyor[].son_degisiklik` | metin | maddenin son olayının zamanı (ISO 8601; yoksa boş) |
+| `durdu` | liste | `[!]` ya da açık sorunu olan maddeler; en yeni değişiklik önde |
+| `durdu[].proje` | metin | proje adı |
+| `durdu[].kod` | metin | madde kodu |
+| `durdu[].baslik` | metin |  |
+| `durdu[].durum` | metin | grubun adı |
+| `durdu[].bekledigi` | metin | neyi beklediği, tek cümle |
+| `durdu[].son_degisiklik` | metin | maddenin son olayının zamanı (ISO 8601; yoksa boş) |
+| `bitti_son_24s` | liste | son 24 saatte kapanan maddeler; en yeni değişiklik önde |
+| `bitti_son_24s[].proje` | metin | proje adı |
+| `bitti_son_24s[].kod` | metin | madde kodu |
+| `bitti_son_24s[].baslik` | metin |  |
+| `bitti_son_24s[].durum` | metin | grubun adı |
+| `bitti_son_24s[].bekledigi` | metin | neyi beklediği, tek cümle |
+| `bitti_son_24s[].son_degisiklik` | metin | maddenin son olayının zamanı (ISO 8601; yoksa boş) |
+
+Örnek:
+
+```json
+{"sozlesme": "v1", "uretildi": "2026-12-13T15:10:00+03:00", "projeler": ["a", "b"], "hatalar": [],
+ "calisiyor": [{"proje": "a", "kod": "BE-SES-2", "baslik": "Node yolunu kapat", "durum": "calisiyor",
+                "bekledigi": "Yürüyor; kapanış kanıtı bekleniyor.", "son_degisiklik": "2026-12-13T15:05:00+03:00"}],
+ "seni_bekliyor": [], "durdu": [], "bitti_son_24s": []}
+```

@@ -20,6 +20,10 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- `yh gorevler [--json]` (P08): bütün kayıtlı projelerin (bulunulan proje, şirket deposunda `projeler/` kardeşleri,
+  `[[motor]]` kayıtları) açık işleri dört grupta: çalışıyor, seni bekliyor (`[?]`, kutudaki soru, `kisi::`, onay kapısı),
+  durdu (`[!]` ya da açık sorun), son 24 saatte biten. Her satırda proje, kod, başlık, neyi beklediği (tek cümle) ve
+  son değişiklik. `--json` sözleşme v1'e eklendi (belge ve sözleşme testi).
 - Sürümlü dış sözleşme v1 (P06): `yh sor durum --json`, `yh sor projeler --json`, `yh kutu --json` ve `yh fikir baslat
   --json` (ve `surdur`) her çıktıda `"sozlesme": "v1"` taşır. Alanlar, tipler, örnekler ve hata biçimi
   `docs/sozlesme.v1.md`'de; `tests/test_sozlesme_v1.py` her ucu örnek haritada denetler, alan silinir ya da tipi

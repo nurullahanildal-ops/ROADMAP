@@ -635,6 +635,8 @@ def _ayristirici() -> argparse.ArgumentParser:
         help="bağlamsız gözden geçirme (MOT-SRG-10a): yalnız kart + atıf dosyaları ve rubrikler; sohbet, _durum/ girmez;"
         " `bulgu --taze KART --dosya X`: alt ajan sonucunu _durum/taze/ altına yaz, sorgu kaydına birleştir (MOT-SRG-10b)",
     )
+    k = alt.add_parser("gorevler", help="kayıtlı projelerin açık işleri: çalışıyor · seni bekliyor · durdu · son 24 saat (P08)")
+    k.add_argument("--json", action="store_true", help="makine okur biçim (sözleşme v1)")
     k = alt.add_parser("teshis", help="ters giden konuya olay günlüğünden kanıtlı ölçüm özeti, en çok 4 KB (MOT-SRG-13b)")
     k.add_argument("konu", nargs="*", help="şikâyet sözcükleri (ör. yavaşladı, ret tekrar); ilgili ölçü önde")
     k.add_argument("--gun", type=int, default=7, help="son kaç gün (0: tüm günlük; varsayılan 7)")
@@ -1435,6 +1437,13 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         return _makine_denetle(a, ayar)
     elif a.komut == "uzak":
         return _uzak_kos(a, ayar)
+    elif a.komut == "gorevler":
+        import json as _json
+
+        from . import gorevler
+
+        veri = gorevler.topla(ayar)
+        print(_json.dumps(veri, ensure_ascii=False) if a.json else gorevler.metin(veri))
     elif a.komut == "teshis":
         import json
 
