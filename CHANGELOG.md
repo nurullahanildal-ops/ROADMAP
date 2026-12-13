@@ -55,6 +55,9 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Düzeltildi
 
+- Canlı koşu kaydı (`kos_canli.json`) Windows'ta yer değiştirirken okuyucu boş kayıt görüyor, yazıcı tek denemede
+  vazgeçiyordu: yuva özeti boş görünüyor, oku-değiştir-yaz çağıranları öteki alanları silebiliyordu. Okuyucu ve
+  yazıcı kısa arayla yeniden dener; dosya gerçekten yoksa okuyucu beklemeden boş döner.
 - Windows'ta not yer değiştirirken okuyucu hedefi bir an "yok" görüyordu (CI, Python 3.11): okuyucu, yazıcının
   geçici dosyası duruyorsa yeniden dener; gerçekten olmayan not eskisi gibi hemen hata verir.
 - `yh guncelle` ekip üyesinin iş dalında (`yh/laptop/...`) durmaz: uzakta izlenen dal yoksa `origin/main` bu dala

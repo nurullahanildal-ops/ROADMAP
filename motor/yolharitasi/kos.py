@@ -7,6 +7,7 @@ Motor yalnız ne yapılacağını söyler ve sonucu kanıttan doğrular; işi or
 from __future__ import annotations
 
 import contextlib
+import glob
 import json
 import os
 import re
@@ -1624,21 +1625,45 @@ def canli_yolu(ayar: Ayar) -> Path:
 
 
 def canli_oku(ayar: Ayar) -> dict[str, object]:
-    """Canlı durum: `{madde: {...} | yok, surucu: {...} | yok, guncelleme: zaman}`. Dosya yok / bozuksa boş."""
-    try:
-        v = json.loads(canli_yolu(ayar).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-    return v if isinstance(v, dict) else {}
+    """Canlı durum: `{madde: {...} | yok, surucu: {...} | yok, guncelleme: zaman}`. Dosya yok / bozuksa boş.
+
+    Windows'ta `_canli_kaydet` dosyayı yerine koyduğu an okuyucu PermissionError, hedef bir an yoksa FileNotFoundError alır:
+    kısa arayla yeniden denenir (yazıcının geçici dosyası duruyorsa). Eskiden boş döndü: yuva özeti boş göründü, oku-değiştir-
+    yaz çağıranları öteki alanları silebiliyordu (P23 tam takımı, test_yuva_ozet_77a, 2026-12-14)."""
+    from .bicim import YER_DEGISTIRME_DENEME
+
+    yol = canli_yolu(ayar)
+    for i in range(YER_DEGISTIRME_DENEME):
+        try:
+            v = json.loads(yol.read_text(encoding="utf-8"))
+            return v if isinstance(v, dict) else {}
+        except PermissionError:
+            pass
+        except FileNotFoundError:
+            if not any(yol.parent.glob(f"{glob.escape(yol.name)}.*.tmp")):
+                return {}
+        except (OSError, ValueError):
+            return {}
+        time.sleep(0.01 if i < 10 else 0.05)
+    return {}
 
 
 def _canli_kaydet(ayar: Ayar, v: dict[str, object], simdi: float) -> None:
     v["guncelleme"] = simdi
     yol = canli_yolu(ayar)
-    gecici = yol.with_name(yol.name + f".{os.getpid()}.tmp")
+    gecici = yol.with_name(yol.name + f".{os.getpid()}.{threading.get_ident()}.tmp")
+    from .bicim import YER_DEGISTIRME_DENEME
+
     with contextlib.suppress(OSError):  # gösterge: yazılamasa da koşu aksamaz
         gecici.write_text(json.dumps(v, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-        os.replace(gecici, yol)
+        for i in range(YER_DEGISTIRME_DENEME):  # Windows: okuyucu dosyayı açıkken os.replace PermissionError verir
+            try:
+                os.replace(gecici, yol)
+                break
+            except PermissionError:
+                if i == YER_DEGISTIRME_DENEME - 1:
+                    raise
+                time.sleep(0.01 if i < 10 else 0.05)
     with contextlib.suppress(OSError):
         gecici.unlink()
 
