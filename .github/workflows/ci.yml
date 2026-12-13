@@ -1,6 +1,7 @@
 # main'e push'ta, pull request'te ve elle tetiklemede testler, ruff ve mypy Windows'ta çalışır (YAY-HER-1h).
 # Ubuntu matristen çıktı: iki bilgisayar da Windows, Linux kullanılmıyor (kişi kararı 2026-12-07).
-# Yerel komutlarla aynı: py -3.12 -m unittest discover -s tests -t . · uvx ruff check . · uvx --python 3.12 mypy motor
+# Yerel komutlarla aynı: py -3.12 -m tests.paralel · uvx ruff check . · uvx --python 3.12 mypy motor
+# (sıralı eşi: py -3.12 -m unittest discover -s tests -t .)
 # Dal push'ları tetiklemez: dal ya PR'la sınanır ya main'e alınınca. Böylece aynı iş iki kez koşmaz.
 name: CI
 
@@ -22,8 +23,9 @@ jobs:
   test:
     name: ${{ matrix.os }} · Python ${{ matrix.python }}
     runs-on: ${{ matrix.os }}
-    # Windows koşucusunda tam takım 24-30 dk sürüyor; 30 dk sınırı işi bitmeden kesiyordu (MOT-VRM-21e).
-    timeout-minutes: 60
+    # Sıralı takım Windows koşucusunda 28-42 dk sürüyordu (MOT-VRM-21e); 2026-12-13'ten beri testler çekirdek sayısı kadar
+    # süreçte koşar (tests/paralel.py), takım ~10 dk. Sınır takılan koşuyu erken keser.
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -45,9 +47,10 @@ jobs:
           git --version
           node --version || echo "node yok: eklenti testleri atlanır"
 
-      - name: Testler (unittest)
+      # Her test modülü bir işçi süreçte bütün olarak koşar; çıktı ve çıkış kodu unittest ile aynı.
+      - name: Testler (unittest, paralel)
         shell: bash
-        run: python -m unittest discover -s tests -t .
+        run: python -m tests.paralel
 
       # MOT-VRM-1b (K-0181): testler depoya yazmaz; checkout temiz olduğundan her değişen / yeni dosya hatadır.
       - name: Çalışma ağacı değişmedi
