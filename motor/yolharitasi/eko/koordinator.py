@@ -410,3 +410,70 @@ def sorun_kapat(ayar: Ayar, aranan: str) -> dict[str, Any]:
     yol, i, _ = _sorun_kaydi(ayar.harita / "eko", v["sorun"])
     _durum_yaz(yol, i)
     return {**v, "kapali": True}
+
+
+# --- P21: yerleştirme puanı -----------------------------------------------------------------------------------------------
+# Düğüm nabzı (`nabiz.olc`) ile maddenin gereksinimi karşılaştırılır. Puan yüksekse iş o düğüme yakışır; None: o düğüme
+# verilmez (çevrim dışı, gereksinim karşılanmıyor, aynı GPU'da başka ağır iş var).
+
+AGIR_EKSI = 100.0  # kullanıcı başındayken ağır iş
+DEPO_ARTI = 15.0  # depo o makinede
+IS_EKSI = 5.0  # yürüyen her iş için
+_RAM_TAVAN_MB, _GPU_TAVAN_MB = 32 * 1024, 24 * 1024
+
+
+def madde_gerek(ayar: Ayar, m: Madde) -> dict[str, Any]:
+    """Maddenin yerleştirme gereksinimi: `gerek::` yetenekleri, GPU, ağır mı (GPU ya da boyut L / XL), deposu."""
+    from .. import nabiz
+
+    gerek = uzak.gerekler(m.alanlar)
+    return {"yetenek": sorted(gerek), "gpu": "gpu" in gerek, "agir": nabiz.agir_mi(m), "depo": (ayar.ad or "").casefold()}
+
+
+def _sayi(v: Any) -> float | None:
+    return float(v) if isinstance(v, int | float) and not isinstance(v, bool) else None
+
+
+def puan(madde_gerek: dict[str, Any] | None, nabiz: dict[str, Any], simdi: float | None = None) -> float | None:
+    """Düğümün bu işe uygunluğu. None: gereksinim verilmedi, nabız `nabiz.CEVRIMDISI_SN`'den eski, `gerek::` yeteneği ya da
+    GPU belleği yok, iş GPU istiyor ve o GPU'da başka ağır iş yürüyor. Yoksa: boş CPU / RAM (GPU işinde boş GPU) artı,
+    yürüyen iş başına eksi, kullanıcı başındayken ağır işe büyük eksi, depo o makinedeyse artı."""
+    from .. import nabiz as nabiz_mod
+
+    if madde_gerek is None or not nabiz_mod.cevrimici(nabiz, simdi):
+        return None
+    yetenek = nabiz.get("yetenek")
+    istenen = {str(x).lower() for x in madde_gerek.get("yetenek", [])} - {"gpu"}
+    if isinstance(yetenek, list) and not istenen <= {str(x).lower() for x in yetenek}:
+        return None  # yetenek listesi yazılmamış düğümde bilinmiyor sayılır, elenmez (`makine_engeli` ile aynı)
+    gpu_bos = _sayi(nabiz.get("gpu_bos_mb"))
+    if madde_gerek.get("gpu"):
+        if gpu_bos is None or gpu_bos < float(madde_gerek.get("vram_mb") or 0):
+            return None
+        if nabiz.get("gpu_isler"):
+            return None  # aynı GPU'da başka ağır iş
+    p = 0.0
+    if (cpu := _sayi(nabiz.get("cpu_yuzde"))) is not None:
+        p += (100.0 - min(100.0, cpu)) / 10.0
+    if (ram := _sayi(nabiz.get("bos_ram_mb"))) is not None:
+        p += min(ram, _RAM_TAVAN_MB) / _RAM_TAVAN_MB * 10.0
+    if madde_gerek.get("gpu") and gpu_bos is not None:
+        p += min(gpu_bos, _GPU_TAVAN_MB) / _GPU_TAVAN_MB * 10.0
+    p -= IS_EKSI * int(_sayi(nabiz.get("calisan_is")) or 0)
+    if madde_gerek.get("agir") and nabiz.get("kullanici_aktif") is True:
+        p -= AGIR_EKSI
+    depo = str(madde_gerek.get("depo") or "").casefold()
+    if depo and depo in {str(d).casefold() for d in nabiz.get("depolar") or []}:
+        p += DEPO_ARTI
+    return round(p, 2)
+
+
+def en_uygun(
+    madde_gerek: dict[str, Any] | None, dugumler: dict[str, dict[str, Any]], simdi: float | None = None
+) -> tuple[str, float] | None:
+    """En yüksek puanlı düğüm (eşitlikte ada göre ilk); hiçbiri uygun değilse None."""
+    puanlar = [(p, ad) for ad, n in dugumler.items() if (p := puan(madde_gerek, n, simdi)) is not None]
+    if not puanlar:
+        return None
+    p, ad = min(puanlar, key=lambda x: (-x[0], x[1]))
+    return ad, p

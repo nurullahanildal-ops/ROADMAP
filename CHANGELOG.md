@@ -20,6 +20,11 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- Düğüm nabzı ve yerleştirme puanı (P21): `nabiz.py` makinenin CPU yüzdesini, boş RAM'ini, GPU boş belleğini (`nvidia-smi`
+  yoksa boş), yürüyen işlerini ve kullanıcının başında olup olmadığını (Windows'ta son 2 dk giriş) `dugumler/<makine>.json`'a
+  atomik yazar; ekip nabzı aynı ölçümü taşır, eşler tabloya yansır. `yh dugum nabiz [--surekli --aralik 30]`, `yh dugum
+  durum`. `koordinator.puan` boş kapasiteye artı, yürüyen işe ve kişi başındayken ağır işe eksi, depo o makinedeyse artı
+  verir; gereksinimi karşılamayan, 120 sn'den eski nabızlı ya da GPU'su başka ağır işle dolu düğüm seçilmez.
 - Harita paneli sekmelere ayrıldı (MOT-HRT-55): Pano'da canlı koşu, senden beklenen, nerede kaldık, sorunlar, yol haritası
   ve ayrıntı birlikte; Genel bakış, Projeler, İşler ve kararlar, Araçlar ve Komutlar ayrı sekmede, paneller tam boy okunur.
   Sekmeler okla gezilir, son açılan sekme saklanır. Ekosistem Haritası artık çizilir (cytoscape panele yükleniyor), eklenti
