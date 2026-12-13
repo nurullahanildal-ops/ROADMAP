@@ -82,12 +82,13 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - karar:: K-0667
     - oncelik:: P3
     - kanit:: test 14/14 (tests.test_altsurec_kodlama + tests.test_eko_yetenek); ruff ve mypy motor temiz; dosya: motor/yolharitasi/eko/yetenek.py (yetenek_dogrula), dosya: tests/test_eko_yetenek.py (YetenekSemasi)
-  - [ ] **5b** Yetenek arama [id:: eko-byn-5b] [dependsOn:: eko-byn-5a] ^eko-byn-5b
+  - [!] **5b** Yetenek arama [id:: eko-byn-5b] [dependsOn:: eko-byn-5a, eko-byn-9] ^eko-byn-5b
     - kaynak:: [[F-0089 Yetenek kataloğu ve yayın]]
     - sade:: yetenek araması kısa özet döner, istenince makine okur biçimde
     - dosyalar:: motor/yolharitasi/eko/yetenek.py, motor/yolharitasi/cli.py, tests/test_eko_yetenek.py
     - efor:: sonnet-medium
     - oncelik:: P3
+    - sorun:: S-0240
 - [x] **6** Yayın kapısı [id:: eko-byn-6] ^eko-byn-6
   - kaynak:: [[F-0089 Yetenek kataloğu ve yayın]]
   - efor:: sonnet-medium
@@ -114,3 +115,6 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
   - karar:: K-0867
   - oncelik:: P3
   - sorun:: S-0230
+- [ ] **9** Çözüm: yh kos teşhis (hata): Maddenin kodu ve kendi 16 testi ilk denemenin 2. dakikasında hazırdı. Ruff ve mypy de temiz. İşçi  [id:: eko-byn-9] ^eko-byn-9
+  - oncelik:: P0
+  - sorun:: S-0240

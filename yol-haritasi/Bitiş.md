@@ -1,6 +1,6 @@
 # Bitiş
 
-Bugünden son kilometre taşına kalan alanlar. Olası ~2 gün (en iyi ~2 gün, kötü ~3 gün).
+Bugünden son kilometre taşına kalan alanlar. Olası ~3 gün (en iyi ~2 gün, kötü ~4 gün).
 Güven: orta (117 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
@@ -8,14 +8,14 @@ Güven: orta (117 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4
 - ~~FAZ 1 Ortak Git altyapısı~~: 39 / 39 madde · bitti (sıra 2, sıralı)
 - ~~FAZ 2 Laptop katılım kapısı~~: 14 / 14 madde · bitti (sıra 3)
 - ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~: 42 / 42 madde · bitti (sıra 4, sıralı)
-- FAZ 4 Ortak beyin ve beceriler: 10 / 16 madde · kalan ~1 gün (sıra 5, sıralı)
+- FAZ 4 Ortak beyin ve beceriler: 13 / 20 madde · kalan ~1 gün (sıra 5, sıralı)
 - ~~FAZ 7 Profesyonel kokpit~~: 27 / 27 madde · bitti (sıra 5)
-- FAZ 5 Bilgi indeksi ve token: 1 / 11 madde · kalan ~1 gün (sıra 6, sıralı)
+- FAZ 5 Bilgi indeksi ve token: 6 / 13 madde · kalan ~1 gün (sıra 6, sıralı)
 - FAZ 6 C diski ve fiziksel düzen: 45 / 49 madde · kalan ~1 gün (sıra 7, sıralı)
 - FAZ 6-C Eski kaynak temizliği: 0 / 1 madde · kalan ~1 gün (sıra 7, sıralı)
-- FAZ 8 VAREZ tam entegrasyon: 0 / 11 madde · kalan ~1 gün (sıra 7, sıralı)
+- FAZ 8 VAREZ tam entegrasyon: 4 / 13 madde · kalan ~1 gün (sıra 7, sıralı)
 - ~~v0.1 Özel yetenek reposu~~: 34 / 34 madde · bitti (sıra 7)
-- FAZ 9 Ortak doğrulama ve teslim: 0 / 10 madde · kalan ~1 gün (sıra 8, sıralı)
+- FAZ 9 Ortak doğrulama ve teslim: 1 / 10 madde · kalan ~1 gün (sıra 8, sıralı)
 - ~~v1.0 Açık sürüm~~: 4 / 4 madde · bitti (sıra 8)
 
 ```mermaid
@@ -24,7 +24,7 @@ gantt
   dateFormat YYYY-MM-DD
   axisFormat %d.%m
   section FAZ 4 Ortak beyin ve beceriler
-  FAZ 4 Ortak beyin ve beceriler :a0, 2026-12-11, 1d
+  FAZ 4 Ortak beyin ve beceriler :a0, 2026-12-13, 1d
   section FAZ 5 Bilgi indeksi ve token
   FAZ 5 Bilgi indeksi ve token :a1, after a0, 1d
   section FAZ 6 C diski ve fiziksel düzen
@@ -36,6 +36,9 @@ gantt
   FAZ 6 C diski ve fiziksel düzen :a6, after a0 a1 a3, 1d
   section FAZ 8 VAREZ tam entegrasyon
   FAZ 8 VAREZ tam entegrasyon :a7, after a0 a1, 1d
+  FAZ 8 VAREZ tam entegrasyon (2. parça) :a8, after a0 a1, 1d
   section FAZ 9 Ortak doğrulama ve teslim
-  FAZ 9 Ortak doğrulama ve teslim :a8, after a0 a1 a2 a3 a4 a5 a6 a7, 1d
+  FAZ 9 Ortak doğrulama ve teslim :a9, after a0 a1 a2 a3 a4 a5 a6 a7 a8, 1d
+  section Kilometre taşı yok
+  Sorgu (5. parça) :a10, 2026-12-13, 1d
 ```
