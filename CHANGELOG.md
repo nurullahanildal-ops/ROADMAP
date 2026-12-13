@@ -20,6 +20,10 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- Paralel test çalıştırıcı (`python -m tests.paralel`): her test modülü bir işçi süreçte; Windows CI 28-42 dk'dan ~12 dk'ya.
+  `--yeniden N` düşen modülü sonda tek başına yeniden koşar, geçerse "Kararsız (yeniden koşunca geçti)" yazar ve yeşil
+  kalır; `--gh` düşen modüle `::error`, kararsıza `::warning` ve adım özeti tablosu yazar; `--ozet` JSON özet. GitHub ve
+  Gitea CI bunu kullanır; ruff (0.17.7) ve mypy (2.4.1) sürümleri iki iş akışında sabit.
 - Harita paneli sekmelere ayrıldı (MOT-HRT-55): Pano'da canlı koşu, senden beklenen, nerede kaldık, sorunlar, yol haritası
   ve ayrıntı birlikte; Genel bakış, Projeler, İşler ve kararlar, Araçlar ve Komutlar ayrı sekmede, paneller tam boy okunur.
   Sekmeler okla gezilir, son açılan sekme saklanır. Ekosistem Haritası artık çizilir (cytoscape panele yükleniyor), eklenti
