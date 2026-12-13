@@ -20,6 +20,10 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- `yh motor durum [--json]` (P05): işçi motorlarının hazırlığı, salt okur. OmniRoute `[kos] omniroute_url` (varsayılan
+  `http://localhost:20128/v1`) `GET /models`, 3 sn: ayakta mı, kaç model. Anahtar yalnız `OMNIROUTE_API_KEY` ortam
+  değişkeninden istek başlığına gider; çıktıya ve günlüğe yazılmaz. OpenCode PATH'te mi; Claude limiti var olan kayıttan
+  (`limit_satirlari`, `limit_doldu`), canlı `claude` çağrısı yok.
 - İşçi ajan motoru seçilebilir (P03): `[kos] motor = claude | opencode` (varsayılan claude, eski davranış aynen).
   `motor/yolharitasi/ajan_motoru.py`: `ClaudeMotoru` bugünkü `claude -p` oturumu; `OpencodeMotoru`
   `opencode run <istem> --model <sağlayıcı/model> --format json` çalıştırır, NDJSON'dan son metni özet, `step_finish`

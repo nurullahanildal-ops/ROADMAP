@@ -505,6 +505,9 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument(
         "--sahipsiz", nargs="*", default=None, metavar="YOL", help="uygula: sahipsizleri de commit'le (YOL: yalnız onlar)"
     )
+    k = alt.add_parser("motor", help="işçi motorları: durum (OmniRoute, OpenCode, Claude limit; salt okur, P05)")
+    k.add_argument("eylem", choices=["durum"])
+    k.add_argument("--json", action="store_true", help="durumu JSON olarak yaz")
     k = alt.add_parser("duraklat", help="başlamış maddeyi hemen duraklat: işaret yazar, KOD yoksa canlı madde (MOT-HRT-37a)")
     k.add_argument("id", nargs="?", default="")
     k = alt.add_parser("toplama", help="toplama kalemine kişi kararı: onay | ret KALEM [--soz] (MOT-BAS-35a)")
@@ -2408,9 +2411,20 @@ def _ice_kapsam_ayarla(a: argparse.Namespace, ayar: Ayar) -> int:
     return 0
 
 
+def _motor(a: argparse.Namespace, ayar: Ayar) -> int:
+    """`yh motor durum [--json]` (P05): salt okur; OMNIROUTE_API_KEY çıktıya yazılmaz."""
+    from . import motor_durum
+
+    d = motor_durum.durum(ayar)
+    print(json.dumps(d, ensure_ascii=False, indent=1) if a.json else motor_durum.metin(d))
+    return 0
+
+
 def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
     from . import katman
 
+    if a.komut == "motor":
+        return _motor(a, ayar)
     if a.komut in ("ice", "kapsam", "ayarla"):
         return _ice_kapsam_ayarla(a, ayar)
     if a.komut == "yarim":
