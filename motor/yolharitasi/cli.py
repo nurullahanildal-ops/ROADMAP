@@ -637,6 +637,15 @@ def _ayristirici() -> argparse.ArgumentParser:
     )
     k = alt.add_parser("gorevler", help="kayıtlı projelerin açık işleri: çalışıyor · seni bekliyor · durdu · son 24 saat (P08)")
     k.add_argument("--json", action="store_true", help="makine okur biçim (sözleşme v1)")
+    k = alt.add_parser("rutin", help="rutinler (P10): ekle <ad> --zaman --komut|--istem · listele · sil <ad> · kos · gorev")
+    k.add_argument("eylem_adi", nargs="?", default="listele", choices=("ekle", "listele", "sil", "kos", "gorev"))
+    k.add_argument("ad", nargs="?", default="")
+    k.add_argument("--zaman", default="", help='"her gun 08:30" · "pazartesi 09:00" · "her 6 saat" · "her 15 dakika"')
+    k.add_argument("--komut", default="", help='yh komutu: "yh ozet sabah"')
+    k.add_argument("--istem", default="", help="kanala gidecek metin")
+    k.add_argument("--kanal", default="yok", choices=("ntfy", "varez", "yok"))
+    k.add_argument("--simdi", default="", help="kos: bu anı kullan (ISO, sınama için)")
+    k.add_argument("--onay", action="store_true", help="gorev: Windows görevini gerçekten kur")
     k = alt.add_parser("teshis", help="ters giden konuya olay günlüğünden kanıtlı ölçüm özeti, en çok 4 KB (MOT-SRG-13b)")
     k.add_argument("konu", nargs="*", help="şikâyet sözcükleri (ör. yavaşladı, ret tekrar); ilgili ölçü önde")
     k.add_argument("--gun", type=int, default=7, help="son kaç gün (0: tüm günlük; varsayılan 7)")
@@ -1444,6 +1453,23 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
         veri = gorevler.topla(ayar)
         print(_json.dumps(veri, ensure_ascii=False) if a.json else gorevler.metin(veri))
+    elif a.komut == "rutin":
+        from datetime import datetime as _dt
+
+        from . import rutin
+
+        if a.eylem_adi == "ekle":
+            yr = rutin.ekle(ayar, a.ad, a.zaman, a.komut, a.istem, a.kanal)
+            print(f"rutin eklendi: {yr.ad} · {yr.zaman} · {yr.tur}: {yr.is_} · kanal {yr.kanal}")
+        elif a.eylem_adi == "sil":
+            print(f"rutin silindi: {a.ad}" if rutin.sil(ayar, a.ad) else f"rutin yok: {a.ad}")
+        elif a.eylem_adi == "kos":
+            satirlar = rutin.kos(ayar, _dt.fromisoformat(a.simdi) if a.simdi else None)
+            print("\n".join(satirlar) if satirlar else "rutin: vakti gelen yok")
+        elif a.eylem_adi == "gorev":
+            print(rutin.gorev_kur(ayar, a.onay))
+        else:
+            print(rutin.liste_metni(ayar))
     elif a.komut == "teshis":
         import json
 

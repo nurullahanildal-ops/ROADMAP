@@ -20,6 +20,11 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- Rutinler (P10): `yh rutin ekle <ad> --zaman "her gun 08:30" --komut "yh …" | --istem "…" [--kanal ntfy|varez]`,
+  `listele`, `sil`, `kos`. Zaman: `her gun HH:MM`, `<gün adı> HH:MM`, `her N saat`, `her N dakika`. Kayıtlar
+  `yol-haritasi/rutinler.md`'de. `yh rutin kos` dakikada bir vakti geleni koşar (kaçırılan dakikayı 10 dk geriye kadar
+  yakalar), aynı rutin aynı dakikada iki kez koşmaz (kilit + son koşu kaydı), her koşu olay günlüğüne yazılır. Komut
+  yalnız `yh …` olabilir. Windows görevi `yh rutin gorev` ile gösterilir, `--onay` ile kurulur (kendiliğinden kurulmaz).
 - `yh gorevler [--json]` (P08): bütün kayıtlı projelerin (bulunulan proje, şirket deposunda `projeler/` kardeşleri,
   `[[motor]]` kayıtları) açık işleri dört grupta: çalışıyor, seni bekliyor (`[?]`, kutudaki soru, `kisi::`, onay kapısı),
   durdu (`[!]` ya da açık sorun), son 24 saatte biten. Her satırda proje, kod, başlık, neyi beklediği (tek cümle) ve
