@@ -40,6 +40,12 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Düzeltildi
 
+- Paralel koşuda kaybolan `[x]` (P02, test_limit_dur_71d kararsızlığı): sürücünün bazı yolları harita notunu kilitsiz
+  oku-değiştir-yaz yapıyordu (`kos._sonraki` geri bırakma, `_ssh_elle_isaretle`, `_sinir_genislet` → `islem._kutu` /
+  `_alan`; ayrıca `suzgec` soru alanları, `guvenlik_paket`, `sonmadde.kurulum_sor`, `kapanis.bulunanlar`,
+  `brandkit_surum.bagla`, `hat.maddeler_sor`). Okuma ile yazma arasında öbür yuvanın `yh bitti` yazısı gelirse eski not
+  geri yazılıp `[x]` siliniyordu. `olay.harita_kilidi` (aynı iş parçacığında iç içe alınabilir) eklendi; bu yollar notu
+  kilit alındıktan sonra okur. Testlerde `YH_KILIT_DENETIMI=1`: kilitsiz alan notu yazısı hemen `YhHata` verir.
 - `yh guncelle` ekip üyesinin iş dalında (`yh/laptop/...`) durmaz: uzakta izlenen dal yoksa `origin/main` bu dala
   birleştirilir ("git pull --ff-only başarısız: set-upstream-to" diye duruyordu).
 - Eklenti güncellenip pencere yeniden yüklenmeden açılan panelde de Ekosistem Haritası çizilir: çizim kütüphanesi

@@ -23,6 +23,10 @@ from yolharitasi import bicim
 class NotYazAtomikTesti(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
+        # Burada yazımın atomikliği sınanır, kilit değil (kilit denetimi: test_kayip_guncelleme)
+        yama = mock.patch.dict(os.environ, {bicim.KILIT_DENETIMI: "0"})
+        yama.start()
+        self.addCleanup(yama.stop)
         self.yol = Path(self._tmp.name) / "alanlar" / "Alan.md"
         self.satirlar = ["# Alan", *[f"- [ ] İş {i} ^id-{i}" for i in range(200)]]
 

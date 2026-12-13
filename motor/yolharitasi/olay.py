@@ -12,9 +12,11 @@ import hashlib
 import json
 import os
 import re
+import threading
 import time
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 from types import TracebackType
@@ -221,6 +223,32 @@ def pid_canli(pid: int) -> bool:
     return True
 
 
+_TUTULAN: dict[str, int] = {}  # P02: kilit dosyası -> onu tutan iş parçacığı (bu süreçte)
+_TUTULAN_KORU = threading.Lock()
+
+
+def _anahtar(yol: Path) -> str:
+    return os.path.normcase(os.path.abspath(yol))
+
+
+def tutuyor_mu(durum_dizini: Path, ad: str = KILIT) -> bool:
+    """Bu iş parçacığı `durum_dizini` kilidini tutuyor mu."""
+    with _TUTULAN_KORU:
+        return _TUTULAN.get(_anahtar(Path(durum_dizini) / ad)) == threading.get_ident()
+
+
+@contextmanager
+def harita_kilidi(durum_dizini: Path, bekle: float = 60.0) -> Iterator[None]:
+    """Harita notunu oku-değiştir-yaz için kilit (P02 kayıp güncelleme). Bu iş parçacığı kilidi zaten tutuyorsa yeniden
+    almaz (iç içe çağrı beklemez); tutmuyorsa alır. Okuma kilit alındıktan SONRA yapılmalı: kilitten önce okunan not
+    öbür yazıcının araya giren yazısını geri siler."""
+    if tutuyor_mu(durum_dizini):
+        yield
+        return
+    with Kilit(durum_dizini, bekle=bekle):
+        yield
+
+
 class Kilit:
     """Aynı anda iki yazıcıyı önler. Bayat kilit: sahibi (pid) ölüyse silinir; pid okunamazsa `bayat` sn.
 
@@ -256,6 +284,8 @@ class Kilit:
                 pass  # Windows: silinmeyi bekleyen dosya yeniden açılamaz; meşgul
             else:
                 self._fd = fd
+                with _TUTULAN_KORU:
+                    _TUTULAN[_anahtar(self.yol)] = threading.get_ident()
                 try:
                     os.write(fd, str(os.getpid()).encode())
                 except BaseException:
@@ -282,6 +312,8 @@ class Kilit:
             return
         os.close(self._fd)
         self._fd = None
+        with _TUTULAN_KORU:
+            _TUTULAN.pop(_anahtar(self.yol), None)
         son = time.monotonic() + self.silme_suresi
         while True:
             try:
