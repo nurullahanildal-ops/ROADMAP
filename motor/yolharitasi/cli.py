@@ -505,6 +505,10 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument(
         "--sahipsiz", nargs="*", default=None, metavar="YOL", help="uygula: sahipsizleri de commit'le (YOL: yalnız onlar)"
     )
+    k = alt.add_parser("geri-al", help="son eylemleri geri al: tersi kayıtlı olanlar (git revert); birleştirmeye öneri (P29)")
+    k.add_argument("--son", type=int, default=1, metavar="N", help="son N eylem (varsayılan 1)")
+    k.add_argument("--kimlik", default=None, metavar="E-NNNN", help="yalnız bu eylem")
+    k.add_argument("--liste", action="store_true", help="son eylemleri göster, bir şey değiştirme")
     k = alt.add_parser("duraklat", help="başlamış maddeyi hemen duraklat: işaret yazar, KOD yoksa canlı madde (MOT-HRT-37a)")
     k.add_argument("id", nargs="?", default="")
     k = alt.add_parser("toplama", help="toplama kalemine kişi kararı: onay | ret KALEM [--soz] (MOT-BAS-35a)")
@@ -2408,9 +2412,23 @@ def _ice_kapsam_ayarla(a: argparse.Namespace, ayar: Ayar) -> int:
     return 0
 
 
+def _geri_al(a: argparse.Namespace, ayar: Ayar) -> int:
+    """`yh geri-al [--son N] [--kimlik X] [--liste]` (P29). Force push hiçbir yoldan koşmaz (eylem.yasak_nedeni)."""
+    from . import eylem
+
+    if a.liste:
+        print(eylem.liste(ayar))
+        return 0
+    kod, metin = eylem.geri_al(ayar, a.son, a.kimlik)
+    print(metin)
+    return kod
+
+
 def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
     from . import katman
 
+    if a.komut == "geri-al":
+        return _geri_al(a, ayar)
     if a.komut in ("ice", "kapsam", "ayarla"):
         return _ice_kapsam_ayarla(a, ayar)
     if a.komut == "yarim":
