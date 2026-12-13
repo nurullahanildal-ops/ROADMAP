@@ -20,6 +20,11 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- Soru kapısı türleri (P23): kutu kaydı `tur` taşır: `bitmis_hal` (kişiye; en az iki seçenek ve öneri yoksa hata),
+  `ara_adim` (kişiye gitmez; işçinin ara kaydına "makul varsayılanı seç, gerekçeyi karar notuna yaz, geri alınabilir
+  uygula" notu, `yh sor` `ARA` döner), `geri_alinamaz` (her zaman kişiye; önceki karar, otonom kapsam ve vekil
+  cevaplamaz). Türü olmayan eski kayıt `bitmis_hal` okunur. `yh sor --soru-turu`; `surucu.md` ve işçi istemine kısa
+  bölüm; `yh kutu --json` kayıtları `tur` alanını taşır (sözleşme v1'e eklendi).
 - Onay kuralları (P09): `kurallar/onay.md` hangi eylemin kişiye sorulacağını tablo olarak tutar (insan okur, motor
   ayrıştırır). `yayin`, `mesaj_gonder`, `para`, `satin_al`, `sil`, `baski_baslat`, `ana_dala_birlestir`,
   `disari_dosya_paylas` her zaman sorulur ve gevşetilemez; bilinmeyen eylem de sorulur (`onay.gerekli_mi`). Dosya yalnız

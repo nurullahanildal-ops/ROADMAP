@@ -322,6 +322,8 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--tur", default="", help="karar türü (otonom_kapsam / her_zaman_sor ile eşlenir)")
     k.add_argument("--konu", default="")
     k.add_argument("--geri-donussuz", action="store_true")
+    k.add_argument("--soru-turu", default="", choices=("", "bitmis_hal", "ara_adim", "geri_alinamaz"),
+                   help="P23: bitmis_hal (iki şık + öneri) · ara_adim (kişiye gitmez) · geri_alinamaz (hep kişiye)")
     k.add_argument("--dogrula", action="store_true", help="kaldigimiz_yer: doğrulama komutunu yeniden çalıştır")
     k.add_argument("--json", action="store_true", help="yalnız `sor durum` / `sor projeler`: makine okur (salt okur)")
 
@@ -788,7 +790,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         ayar = _kod_ayari(ayar)  # EKO-CKR-18: envanter ve güvence kod deposunda
     if a.komut == "sor":
         if a.kisiye:
-            r = suzgec.suz(ayar, a.kisiye, a.dugum, a.secenek, a.oneri, a.tur, a.konu, a.geri_donussuz)
+            r = suzgec.suz(ayar, a.kisiye, a.dugum, a.secenek, a.oneri, a.tur, a.konu, a.geri_donussuz, a.soru_turu)
             ek = f" · kaynak {r.kaynak}" if r.kaynak else ""
             ek += f" · seçenek: {' | '.join(r.secenekler)}" if r.secenekler else ""
             print(f"{r.karar}: {r.metin}{ek}")
