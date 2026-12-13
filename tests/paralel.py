@@ -22,6 +22,7 @@ import argparse
 import io
 import json
 import os
+import re
 import sys
 import time
 import unittest
@@ -103,10 +104,21 @@ def _hepsi(secilen: Iterable[str], is_sayisi: int, calistirici: Calistirici | No
     return sonuclar
 
 
+ISTISNA_SATIRI = re.compile(r"^[A-Za-z_][\w.]*(?::\s|:?$)")
+
+
+def istisna_satiri(iz: str) -> str:
+    """İzdeki son istisna satırı (`AssertionError: …`, `yolharitasi.hata.YhHata: …`). assertEqual izinde istisnadan sonra
+    gelen `- a` / `+ b` fark satırları ve girintili çerçeve satırları atlanır; bulunamazsa son dolu satır."""
+    satirlar = [x for x in str(iz).splitlines() if x.strip()]
+    adaylar = [x for x in satirlar if ISTISNA_SATIRI.match(x) and not x.startswith("Traceback (")]
+    return (adaylar or satirlar or [""])[-1].strip()
+
+
 def ilk_hata(s: dict[str, Any]) -> str:
-    """Modülün ilk hatası: test adı ve izin son satırı (bildirim için kısa)."""
+    """Modülün ilk hatası: test adı ve istisna satırı (bildirim için kısa)."""
     for ad, iz in [*s["hatalar"], *s["basarisiz"]]:
-        son = next((x for x in reversed(str(iz).strip().splitlines()) if x.strip()), "")
+        son = istisna_satiri(iz)
         return f"{ad}: {son}" if son else str(ad)
     if s["beklenmeyen_basari"]:
         return f"{s['beklenmeyen_basari'][0]}: beklenmeyen başarı"

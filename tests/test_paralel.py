@@ -45,6 +45,16 @@ class Sahte:
 
 
 class ParalelTesti(unittest.TestCase):
+    def setUp(self) -> None:
+        # CI'da GITHUB_STEP_SUMMARY gerçek adım özetidir: sahte koşular oraya tablo yazmasın (2026-12-13'te yakalandı)
+        ortam = mock.patch.dict(os.environ)
+        ortam.start()
+        self.addCleanup(ortam.stop)
+        os.environ.pop("GITHUB_STEP_SUMMARY", None)
+
+    def test_gercek_adim_ozeti_kirlenmez(self) -> None:
+        self.assertNotIn("GITHUB_STEP_SUMMARY", os.environ)
+
     def kos(self, plan: dict[str, list[dict[str, Any]]], **ek: Any) -> tuple[int, str, str, Sahte]:
         sahte = Sahte(plan)
         akis, cikti = io.StringIO(), io.StringIO()
@@ -151,6 +161,18 @@ class ParalelTesti(unittest.TestCase):
     def test_ilk_hata_cok_satirli_izden_son_satir(self) -> None:
         s = sonuc("tests.test_a", hata="AssertionError: x\n\n")
         self.assertEqual(paralel.ilk_hata(s), "test_x (tests.test_a.T.test_x): AssertionError: x")
+
+    def test_ilk_hata_istisna_satiri_fark_satiri_degil(self) -> None:
+        """assertEqual izi istisna satırından sonra `- a` / `+ b` fark satırları taşır: bildirim istisna satırını gösterir."""
+        iz = (
+            "Traceback (most recent call last):\n  File \"t.py\", line 3, in test_x\n    self.assertEqual(a, b)\n"
+            "AssertionError: 'tests/test_kos.py' != 'BOZUK'\n- tests/test_kos.py\n+ BOZUK\n"
+        )
+        s = {**sonuc("tests.test_a"), "basarisiz": [("test_x (tests.test_a.T.test_x)", iz)]}
+        self.assertEqual(paralel.ilk_hata(s), "test_x (tests.test_a.T.test_x): AssertionError: 'tests/test_kos.py' != 'BOZUK'")
+        zincir = "Traceback (most recent call last):\n  File \"m.py\", line 1\nyolharitasi.hata.YhHata: madde yok: BE-YUV-2\n"
+        s = {**sonuc("tests.test_a"), "hatalar": [("test_y (tests.test_a.T.test_y)", zincir)]}
+        self.assertEqual(paralel.ilk_hata(s), "test_y (tests.test_a.T.test_y): yolharitasi.hata.YhHata: madde yok: BE-YUV-2")
 
     def test_coken_isci_hata_sayilir(self) -> None:
         def coker(modul: str) -> dict[str, Any]:
