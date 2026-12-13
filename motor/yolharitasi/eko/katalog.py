@@ -199,13 +199,16 @@ def _proje(ham: dict[str, Any]) -> ProjeKaydi:
     )
 
 
-def projeler(dizin: Path) -> ProjeKatalogu:
-    """`dizin/*.toml` içindeki `[[proje]]` kayıtlarını okur; bozuk dosya/kayıt hataya düşer, dizin yoksa boş."""
+def projeler(dizin: Path, gunluk: bool = True) -> ProjeKatalogu:
+    """`dizin/*.toml` içindeki `[[proje]]` kayıtlarını okur; bozuk dosya/kayıt hataya düşer, dizin yoksa boş.
+
+    `gunluk=False`: olay günlüğüne de yazmaz (salt okuma uçları)."""
     if not dizin.is_dir():
         return ProjeKatalogu()
     belgeler, okuma = _oku(dizin)
     kayitlar, hatalar = _kayitlar("proje", belgeler, _proje)
-    _gunluge(dizin, "proje", okuma + hatalar)
+    if gunluk:
+        _gunluge(dizin, "proje", okuma + hatalar)
     return ProjeKatalogu(tuple(kayitlar), tuple(okuma + hatalar))
 
 

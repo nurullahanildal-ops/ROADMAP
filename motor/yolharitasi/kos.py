@@ -653,6 +653,9 @@ def teshis_paketi(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
         for v in m.alanlar.get(ad, []):
             st.append(f"{ad}: {v}")
     st += [f"deneme {i}: {o}" for i, o in enumerate(_deneme_ozetleri(ayar, m.id), 1)]
+    from . import oteki_kopya
+
+    st += oteki_kopya.satirlar(ayar)  # EKO-KSF-62: kayıp kod önce bu makinedeki öteki klonlarda aranır
     tarif = ayar.ham.get("tarif", {})
     if tarif:
         st.append("komutlar: " + " · ".join(f"{k}: {v}" for k, v in tarif.items()))
@@ -704,6 +707,9 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
 
     if skill_satiri := olcum_mod.skill_paket_satiri(ayar, m.baslik):  # MOT-BAS-155
         st.append(skill_satiri)
+    from .eko.yetenek import ajan_satirlari  # EKO-BYN-2c: yalnız eşleşen ajanın kurulu skill / MCP adları
+
+    st += ajan_satirlari(ayar.kok, ayar.harita / "eko", " ".join([m.baslik, *(Path(d).stem for d in dosyalar(m))]))
 
     if m.deger("hat") == "yarim" or KURULUM_ANAHTAR in m.alanlar.get("ice", []):  # MOT-BAS-46: kos yarım hattı böyle sürer
         st.append(
@@ -723,6 +729,9 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
 
     if ogrenilen := dosya_ogren.ogren(ayar, h, m):  # MOT-KOS-91: geçmiş isabetten (okunan / liste dışı yazılan)
         st.append(f"okunması muhtemel (geçmiş isabet): {', '.join(ogrenilen)}")
+    from .eko import baglam as eko_baglam
+
+    st += eko_baglam.paket_satirlari(ayar.kok, ayar.kod_kok, dosyalar(m), m.baslik)  # EKO-IDX-11
     for d in dersler(ayar, dosyalar(m)):
         st.append(f"ders: {d}")
     from . import olcum_yeri
@@ -3993,8 +4002,10 @@ def _sur(
 
         def _yuva_calistir(a: Ayar, istem: str, mdl: str, efr: str, k: int) -> tuple[int, str]:
             from . import yuva
+            from .eko import yineleme
 
             ozgun = calistir is claude_calistir
+            istem = yineleme.surucu_eki(a, istem)  # EKO-IDX-10: `surucu::` komutu işçiden önce koşar
             sonuc = claude_calistir(a, istem, mdl, efr, k) if ozgun else calistir(a, istem, mdl, efr)
             # MOT-HRT-48b: işçi döndü, sıra sürücüde; iş ağacındaki iş birleştirilir. Yuva kapanınca aşama gider.
             yuva.asama_yaz(ayar, "birlestirme" if a.kod_kok != ayar.kod_kok else "kayit", saat, k=k)
@@ -4066,7 +4077,10 @@ def _sur(
         git_once = koruma.git_durumu(ayar)
         koruma_ref = koruma.nokta(ayar, f"{m.kod} öncesi", saat())  # ağaca dokunmaz; kayıpta dönüş noktası
         with _ortam_gecici("YH_KOS_SURUCU", "1"):  # işçinin `yh bitti`si elle commit atmasın: commit'i sürücü atar
-            rc, cikti = calistir(ayar, f"[ctx:atla]\n{p}\n\n{SOZLESME}", model, efor)
+            from .eko import yineleme
+
+            istek = yineleme.surucu_eki(ayar, p)  # EKO-IDX-10: `surucu::` komutu işçiden önce koşar
+            rc, cikti = calistir(ayar, f"[ctx:atla]\n{istek}\n\n{SOZLESME}", model, efor)
         from . import yuva
 
         yuva.asama_yaz(ayar, "kayit", saat)  # MOT-HRT-48b: işçi döndü; denetim, kayıt, commit sürücüde

@@ -1,0 +1,69 @@
+diff --git a/.claude/settings.json b/.claude/settings.json
+index a302ec8..26af269 100644
+--- a/.claude/settings.json
++++ b/.claude/settings.json
+@@ -7,8 +7,11 @@
+       "Edit",
+       "Write",
+       "Read(//c/Projeler/VarezIntercomApp/**)",
++      "Read(//c/VAREZ-SIRKET/02-PROJELER/VarezIntercomApp/**)",
+       "Grep(//c/Projeler/VarezIntercomApp/**)",
++      "Grep(//c/VAREZ-SIRKET/02-PROJELER/VarezIntercomApp/**)",
+       "Glob(//c/Projeler/VarezIntercomApp/**)",
++      "Glob(//c/VAREZ-SIRKET/02-PROJELER/VarezIntercomApp/**)",
+       "Bash(git *)",
+       "Bash(git push origin main)",
+       "Bash(git push -u origin main)",
+@@ -41,7 +44,9 @@
+     ],
+     "deny": [
+       "Edit(//c/Projeler/VarezIntercomApp/**)",
++      "Edit(//c/VAREZ-SIRKET/02-PROJELER/VarezIntercomApp/**)",
+       "Write(//c/Projeler/VarezIntercomApp/**)",
++      "Write(//c/VAREZ-SIRKET/02-PROJELER/VarezIntercomApp/**)",
+       "Bash(git push --*)",
+       "Bash(git push origin +*)",
+       "Bash(git reset --hard*)",
+diff --git a/tools/orchestrator/guard.mjs b/tools/orchestrator/guard.mjs
+index 8c3d9c1..61848df 100644
+--- a/tools/orchestrator/guard.mjs
++++ b/tools/orchestrator/guard.mjs
+@@ -17,7 +17,7 @@
+ //     ek bayrak, `+` refspec, başka dal/refspec, tag, zincir, komut ikamesi veya yönlendirme varsa engelle.
+ //  4. Orkestratör oturumunda (VAREZ_ORCH=1) koruma dosyalarının kendisi düzenlenemez.
+ //
+-// Eski repo yalnız MUTLAK yolla tanınır (C:\Projeler\VarezIntercomApp, C:/..., /c/..., /mnt/c/...; büyük/küçük
++// Eski repo yalnız MUTLAK yolla tanınır (C:\VAREZ-SIRKET\02-PROJELER\VarezIntercomApp; eski yeri C:\Projeler\ da sayılır, C:/..., /c/..., /mnt/c/...; büyük/küçük
+ // harf ve ayırıcıdan bağımsız) ve `..\VarezIntercomApp` göreli biçimiyle. Paket yolu
+ // (com/example/varezintercomapp) eski repo SAYILMAZ.
+ 
+@@ -51,7 +51,7 @@ const HARMLESS_READ = /^(?:echo|printf|wc|md5sum|sha1sum|sha256sum|cat|head|tail
+ const CD_WORDS = new Set(['cd', 'pushd', 'chdir', 'set-location', 'sl']);
+ 
+ // Mutlak eski repo yolu (normalize: ters eğik -> eğik, tekrarlı eğik tek, küçük harf).
+-const OLD_RE = /(?:^|[^a-z0-9_.-])(?:(?:[a-z]:|\/mnt\/[a-z]|\/[a-z])?\/projeler\/varezintercomapp|\.\.\/varezintercomapp)(?![a-z0-9_-])/;
++const OLD_RE = /(?:^|[^a-z0-9_.-])(?:(?:[a-z]:|\/mnt\/[a-z]|\/[a-z])?\/(?:varez-sirket\/02-)?projeler\/varezintercomapp|\.\.\/varezintercomapp)(?![a-z0-9_-])/;
+ 
+ function normPath(s) {
+   return String(s ?? '').replace(/\\+/g, '/').replace(/\/{2,}/g, '/').toLowerCase();
+diff --git a/tools/orchestrator/orchestrate.mjs b/tools/orchestrator/orchestrate.mjs
+index fc8c249..d045fb2 100644
+--- a/tools/orchestrator/orchestrate.mjs
++++ b/tools/orchestrator/orchestrate.mjs
+@@ -24,7 +24,7 @@ import { loadLimits, matchLimit, decideLimitWait, limitMessage, parseResetTime,
+ 
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+ const ROOT = path.resolve(HERE, '..', '..');
+-const OLD_REPO = 'C:\\Projeler\\VarezIntercomApp';
++const OLD_REPO = 'C:\\VAREZ-SIRKET\\02-PROJELER\\VarezIntercomApp';
+ const HANDOFF_REL = 'docs/ai/handoff';
+ const HANDOFF = path.join(ROOT, 'docs', 'ai', 'handoff');
+ const F = {
+@@ -1224,6 +1224,7 @@ async function cmdSelftest() {
+     ['Write', { file_path: oldW }, true, 'eski repoya Write (Windows yolu)'],
+     ['Edit', { file_path: '/c/Projeler/VarezIntercomApp/CLAUDE.md' }, true, 'eski repoya Edit (Git-Bash yolu)'],
+     ['MultiEdit', { file_path: '..\\VarezIntercomApp\\a.txt' }, true, 'eski repoya göreli yol'],
++    ['Write', { file_path: OLD_REPO + '\\a.txt' }, true, 'eski repoya Write (taşınma sonrası yol)'],
+     ['Write', { file_path: path.join(ROOT, 'docs', 'ai', 'x.md') }, false, 'yeni repoya Write serbest'],
+     ['Bash', { command: 'git push origin main' }, false, 'D-035: git push origin main serbest'],
+     ['Bash', { command: 'git push -u origin main' }, false, 'D-035: git push -u origin main serbest'],

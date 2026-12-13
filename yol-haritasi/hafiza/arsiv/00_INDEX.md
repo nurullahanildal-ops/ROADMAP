@@ -37,3 +37,10 @@
 - [[Panelde tıklanan soru listeden düşmüyor, seçenekler birikiyo]] — Kişi haritada cevaba tıklıyor, soru Senden beklenen'de kalıyor; aynı soruya dört
 - [[Tekrar eden sorun yh kos deneme kapanmadı]] — 3 kez: yh kos: deneme kapanmadı (ilk 2026-11-28, son 2026-11-28). Örnek maddeler
 - [[Bölme turu iki kez kaydedilince sahte 2 deneme sorunu açılıy]] — Bölme BÖLÜNDÜ dedikten saniyeler sonra aynı madde için kos_deneme ve 'yh kos: 2 
+- [[Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak]] — Koşudan sonra haritada biten maddeler, kod ve olay kayıtları yok; çalışma ağacı 
+- [[Harita koşuda eski kalıyor]] — Koşu maddeyi commit'leyip durdu; panel eski sırayı ve 'çalışıyor' gösterdi
+- [[Windows'ta git stdin'e metin kipiyle yol verilince git yolu]] — git update-index --index-info 'Ignoring path raf.txt' der, rc 0; stash'in izlenm
+- [[Yarım hat zinciri elle değil tek komutla denenmeli]] — Adımlar tek tek testli olduğu halde yeni yarım projede amaç adımı ağaçtan önce d
+- [[Kanıtta boşluklu dosya yolu kesilir]] — yh bitti: kanıt dosyası yok: yol-haritasi/kararlar/K-0160 (ad boşlukta kesildi)
+- [[Şablon TOML dosya sonuna eklenen düz anahtar son tabloya düş]] — sablon.toml sonuna yazılan faktor_bolum üst düzeyde yok; son [[son_madde]] kaydı
+- [[Onay turunda imzalı liste değişince konu sonsuza dek bekler]] — yh cevap TUR hepsi her seferinde '0 uygulandı, 1 kaldı; liste sorulduktan sonra 

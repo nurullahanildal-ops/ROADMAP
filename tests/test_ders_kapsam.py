@@ -105,6 +105,23 @@ class DersKapsamTesti(KasaTesti):
         self.assertEqual(r["dersler"]["genel"], ["Aday"])
         self.assertEqual(kalip.ust_bilgi((self.hafiza / "Aday.md").read_text(encoding="utf-8"))["onay"], "K-0902")
 
+    def test_ekosistem_ve_makine_kapsami_genele_kendiliginden_donmez(self) -> None:
+        self.ders("Eko dersi", "kapsam: ekosistem")
+        self.ders("Makine dersi", "kapsam: Makine")
+        self.karar("K-0903", "kisi")
+        once = self.beyin_durumu()
+        r = kalip.kapsam_raporu(self.ayar)
+        self.assertEqual((r["dersler"]["ekosistem"], r["dersler"]["makine"]), (["Eko dersi"], ["Makine dersi"]))
+        self.assertEqual((r["belirsiz"], r["onay_bekleyen"], r["dersler"]["genel"]), ([], [], []))
+        self.assertIn("ekosistem 1 · makine 1", kalip.kapsam_metni(r)[0])
+        for ad in ("Eko dersi", "Makine dersi"):
+            with self.assertRaises(YhHata):
+                kalip.kapsam_ata(self.ayar, ad, "genel", "x", karar="K-0903")  # önce genel-aday
+        self.ders("Eski ders")
+        self.assertEqual(kalip.kapsam_ata(self.ayar, "Eski ders", "makine", "yalnız bu makinede"), "makine")
+        self.assertEqual(kalip.kapsam_ata(self.ayar, "Eski ders", "ekosistem", "ortak araçta çıktı"), "ekosistem")
+        self.assertEqual(self.beyin_durumu(), once, "BEYİN'e yazım yok")
+
     def test_kapsam_ata_kimlik_ve_gecmis_korunur(self) -> None:
         p = self.ders("Eski ders")
         govde = p.read_text(encoding="utf-8")

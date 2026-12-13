@@ -1,0 +1,39 @@
+# EKO-BYN-2c: ajan -> beceri eşlemesi. `skiller` skill ya da MCP adıdır; koşu paketine yalnız kurulu olanlar girer.
+# Ajan, madde başlığı ve dosya adlarında `ad` + `rol` + `aciklama` sözcükleri en çok geçendir; eşit puanda üstteki.
+bicim = 1
+
+[[ajan]]
+ad = "Modelleme"
+rol = "3B model, ağ ve tarama işleri"
+aciklama = "modelleme model mesh blender tarama kabartma baskı stl"
+skiller = ["blender"]
+
+[[ajan]]
+ad = "Yazılım"
+rol = "kod yazma, hata giderme, test"
+aciklama = "yazılım kod komut test hata düzeltme fonksiyon arayüz"
+skiller = ["test-driven-development", "systematic-debugging", "verification-before-completion"]
+
+[[ajan]]
+ad = "Altyapı"
+rol = "kurulum, makineler, git ve kaynak paylaşımı"
+aciklama = "altyapı kurulum makine git depo senkron servis kaynak kanca hook"
+skiller = ["using-git-worktrees", "eko-git", "eko-ksf"]
+
+[[ajan]]
+ad = "Araştırma"
+rol = "araştırma, karşılaştırma, kaynak tarama"
+aciklama = "araştırma inceleme karşılaştırma benzer literatür fikir"
+skiller = ["content-research-writer", "find-skills"]
+
+[[ajan]]
+ad = "Dosya"
+rol = "dosya düzeni, taşıma, indeks"
+aciklama = "dosya klasör disk taşıma temizlik yedek indeks arşiv"
+skiller = ["file-organizer", "eko-dsk", "eko-idx"]
+
+[[ajan]]
+ad = "Yönetim"
+rol = "plan, karar, yol haritası, rapor"
+aciklama = "yönetim plan karar harita rapor öncelik proje"
+skiller = ["writing-plans", "mot-prj", "mot-bas"]

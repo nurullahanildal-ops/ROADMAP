@@ -184,6 +184,7 @@ def _nabiz(ayar: Ayar, kosu: bool, kip: str, saat: Callable[[], float]) -> str:
     (koşu varken `NABIZ_AKTIF_SN`, boşta `NABIZ_SN`).
     Adım sayısı ve ölçüm durum sayılmaz (her turda itilmesin); madde değişince ya da süre dolunca gider."""
     from . import ekip_kos, haritaveri, operasyon
+    from .eko import koordinator
 
     kok, biz = ayar.kok, ekip.makine_adi(ayar.kok)
     yol = ayar.durum_dizini / SON_NABIZ
@@ -203,8 +204,9 @@ def _nabiz(ayar: Ayar, kosu: bool, kip: str, saat: Callable[[], float]) -> str:
         return ""
     ref = NABIZ + biz
     veri = {k: v for k, v in durum.items() if k != "op"}
+    kaynak = koordinator.nabiz_kaynagi(ayar)  # yalnız itilirken okunur; imzaya girmez
     sha = _commit(kok, {**veri, "adim": adim, "olcum": haritaveri.olcum_al(), "makine": biz, "zaman": _zaman(),
-                        **({"op": op} if op else {})})
+                        **({"op": op} if op else {}), **({"kaynak": kaynak} if kaynak else {})})
     kod, _, e = ekip._git(kok, "push", "--quiet", "--force", ekip.uzak_adi(ayar.kok), f"{sha}:{ref}")  # yalnız kendi nabız ref'i
     if kod != 0:
         return f"nabız itilemedi: {e[:120]}"

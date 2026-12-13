@@ -3,8 +3,9 @@ tur: sorun
 id: S-0213
 madde: eko-dsk-3d
 sorun_turu: dis
-durum: acik
+durum: kapali
 tarih: 2026-12-10
+kapanis: 2026-12-11
 ---
 # S-0213 Depo taşıma koşu dururken, depo dışından açılan oturumda kişiyle yapılır
 

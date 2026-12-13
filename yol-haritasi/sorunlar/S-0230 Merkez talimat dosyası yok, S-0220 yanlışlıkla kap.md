@@ -3,8 +3,9 @@ tur: sorun
 id: S-0230
 madde: eko-byn-7
 sorun_turu: engel
-durum: acik
+durum: kapali
 tarih: 2026-12-11
+kapanis: 2026-12-11
 ---
 # S-0230 Merkez talimat dosyası yok, S-0220 yanlışlıkla kapandı
 

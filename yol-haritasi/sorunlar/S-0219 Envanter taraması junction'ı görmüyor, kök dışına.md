@@ -3,9 +3,10 @@ tur: sorun
 id: S-0219
 madde: eko-idx-2a
 sorun_turu: guvenlik
-durum: acik
+durum: kapali
 tarih: 2026-12-11
 ciddiyet: orta
+kapanis: 2026-12-11
 ---
 # S-0219 Envanter taraması junction'ı görmüyor, kök dışına çıkabilir
 

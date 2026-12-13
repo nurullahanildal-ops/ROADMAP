@@ -13,11 +13,12 @@ from typing import Any
 
 from . import __version__, ag, gorunum, islem, kalip, kurulum, olay
 from .ayar import Ayar, kok_bul, yukle
+from .bicim import Madde
 from .dogrula import dogrula
 from .harita import Harita
 from .hata import YhHata
 from .metin import benzerlik
-from .sira import bekleme_nedeni, sirala
+from .sira import bekleme_nedeni, imlec, sirala
 
 _DUGUMLU = ("backend", "yapi", "bulgular", "amac", "taban", "bosluk", "topla", "ayikla", "sira", "tur")
 
@@ -312,7 +313,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--toplu", action="store_true", help="alan / karar / fikir notlarının amaç adlarını planla")
     k.add_argument("--uygula", action="store_true", help="--toplu planını uygula (yoksa yalnız listeler)")
 
-    k = alt.add_parser("sor", help="sorgulama beyni: niyet ya da serbest metin (§8)")
+    k = alt.add_parser("sor", help="sorgulama beyni: niyet ya da serbest metin (§8) · durum | projeler --json")
     k.add_argument("metin", nargs="*")
     k.add_argument("--kisiye", help="süzgeç: kişiye sorulacak soru (§8.3)")
     k.add_argument("--dugum", default="")
@@ -322,6 +323,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--konu", default="")
     k.add_argument("--geri-donussuz", action="store_true")
     k.add_argument("--dogrula", action="store_true", help="kaldigimiz_yer: doğrulama komutunu yeniden çalıştır")
+    k.add_argument("--json", action="store_true", help="yalnız `sor durum` / `sor projeler`: makine okur (salt okur)")
 
     k = alt.add_parser("cevap", help="kişinin cevabı: karar notu, madde [?] -> [ ]")
     k.add_argument("id")
@@ -409,18 +411,30 @@ def _ayristirici() -> argparse.ArgumentParser:
         "eko",
         help="ekosistem: tara [dizin] · saglik git · veri [bölüm] · kapi <makine> · proje [ad] · gec [proje]"
         " · etki <düğüm> · proje sinifla <klasör> · beyin denetle|sablon"
-        " · yetenek ara <metin> | yayimla <id> --surum X",
+        " · yetenek ara <metin> | yayimla <id> --surum X · ara <sembol> · hata <iz> · yinele <taban.json> <tablo.md> "
+        " · model yenile | sorgu <ad|sha256> · dogrula <sorun> [kapat]",
     )
-    k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec", "etki", "beyin", "yetenek"),
+    k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec", "etki", "beyin", "yetenek", "ara", "hata",
+                                     "yinele",
+                                     "model", "dogrula"),
                    nargs="?", default="tara")
     k.add_argument("dizin", nargs="?", default="",
                    help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git) · veri: proje|makine|grafik|dosya|cikti|git"
                    " · kapi: makine adı · proje: kaydedilecek ad (yoksa listeler) · gec: proje adı (yoksa bu proje)"
                    " · etki: düğüm (tür:ad ya da tek anlamlı ad)"
-                   " · beyin: denetle (kayıtlı projelerin CLAUDE.md raporu, yazmaz) | sablon · yetenek: ara | yayimla")
+                   " · ara: sembol adı (def / function / class)"
+                   " · hata: hata izi metni (- ise stdin'den)"
+                   " · dogrula: sorun kimliği"
+                   " · model: yenile (kataloğu tarayıp yazar) | sorgu (salt okur)"
+                   " · yinele: taban ölçümü JSON'u (hedef: başlangıç commit tablosu)"
+                   " · beyin: denetle (proje CLAUDE.md + genel beyin kopyası, yazmaz) | sablon · yetenek: ara | yayimla")
     k.add_argument("hedef", nargs="?", default="",
-                   help="proje sinifla: sınıflanacak klasör (salt okur, kaydetmez) · yetenek yayimla: yetenek kimliği"
-                        " · yetenek ara: aranacak metin")
+                   help="proje sinifla: sınıflanacak klasör (salt okur, kaydetmez)"
+                   " · yetenek ara: aranan metin · yayimla: yetenek kimliği"
+                   " · model sorgu: model adı ya da sha256"
+                   " · dogrula: kapat (verilmezse salt okur)")
+    k.add_argument("--gorev", action="append", default=[], help="yinele: yalnız bu görev (yinelenebilir)")
+    k.add_argument("--kuru", action="store_true", help="yinele: girdileri doğrula, kopya ve oturum açma")
     k.add_argument("--surum", dest="yayin_surumu", default="", metavar="SURUM",
                    help="yetenek yayimla: yayımlanacak sürüm (1.2.3)")
     k.add_argument("--karar", default="", help="yetenek yayimla: ilk yayında kişinin onay kararı (K-…)")
@@ -946,20 +960,22 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         yetenek_isi = a.eylem == "yetenek"
         if not yetenek_isi and (a.yayin_surumu or a.karar):
             raise YhHata("--surum ve --karar yalnız: yh eko yetenek yayimla <id> --surum X [--karar K-…]")
-        if not sinifla and (a.cevap or (a.hedef and not yetenek_isi)):
+        if not sinifla and (a.cevap or (a.hedef and not yetenek_isi and a.eylem not in ("yinele", "model", "dogrula"))):
             raise YhHata("klasör yolu ve --cevap yalnız: yh eko proje sinifla <klasör> [--cevap soru=evet|hayir]")
         if yetenek_isi:  # EKO-BYN-8: koşullar yayın kapısında (`yetenek.yayimla`)
             from .bilgi import kararlar
             from .eko import kapi as _kapi
             from .eko import yetenek as _yetenek
 
-            if a.dizin == "ara" and a.hedef and not (a.yayin_surumu or a.karar):  # EKO-BYN-5b
+            if a.dizin == "ara":  # EKO-BYN-5b: salt okur, yalnız kimlik + özet
+                if a.yayin_surumu or a.karar:
+                    raise YhHata('yh eko yetenek ara "<metin>" [--json]')
                 bulunan = _yetenek.ara(ayar.harita / "eko", a.hedef)
                 if a.json:
                     print(_json.dumps(bulunan, ensure_ascii=False))
                 else:
-                    print("\n".join(f"{y['id']} — {y['ozet']}" if y["ozet"] else y["id"] for y in bulunan)
-                          or "eşleşen hazır yetenek yok")
+                    satirlar = [f"{b['id']} · {b['ozet']}" if b["ozet"] else b["id"] for b in bulunan]
+                    print("\n".join(satirlar) or "eşleşen hazır yetenek yok")
                 return 0
             if a.dizin != "yayimla" or not a.hedef or not a.yayin_surumu:
                 raise YhHata('yh eko yetenek yayimla <id> --surum X [--karar K-…] | ara "<metin>" [--json]')
@@ -967,6 +983,69 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 ayar.harita / "eko", a.hedef, a.yayin_surumu, _kapi.yerel_git(ayar.kok), kararlar(ayar), a.karar
             )
             print(f"yayımlandı: {a.hedef} {a.yayin_surumu} · {a.hedef}@{a.yayin_surumu}.toml")
+            return 0
+        if a.eylem == "hata":  # EKO-IDX-3b: hata izinden gereken dosyalar
+            from .eko import baglam as _baglam
+
+            iz = sys.stdin.buffer.read().decode("utf-8", "replace") if a.dizin == "-" else a.dizin
+            hata = _baglam.hata_baglami(ayar.kok, iz)
+            print(_json.dumps(hata._asdict(), ensure_ascii=False) if a.json else hata.metin())
+            return 0
+        if a.eylem == "yinele":  # EKO-IDX-9: taban görevlerini eski kopyada yeni oturumla yinele
+            from .eko import yineleme as _yineleme
+
+            if not a.dizin or not a.hedef:
+                raise YhHata("yh eko yinele <taban.json> <tablo.md> [--gorev X] [--kuru] [--json]")
+            yinelenen = _yineleme.yinele(ayar, Path(a.dizin), Path(a.hedef), gorevler=a.gorev, kuru=a.kuru)
+            print(_json.dumps(yinelenen, ensure_ascii=False) if a.json else _yineleme.metin(yinelenen))
+            return 0
+        if a.eylem == "model":  # EKO-VRZ-10: kataloğu yenile; indirmeden önce sorgula
+            from .eko import model as _model
+
+            if a.dizin == "yenile" and not a.hedef:
+                tarama = _model.kataloga_yaz(ayar)
+                dosya_m = _model.katalog_yolu(ayar).relative_to(ayar.kok).as_posix()
+                if a.json:
+                    ozet = {"model": len(tarama.modeller), "hatalar": list(tarama.hatalar), "katalog": dosya_m}
+                    print(_json.dumps(ozet, ensure_ascii=False))
+                else:
+                    print(f"katalog yenilendi: bu makinede {len(tarama.modeller)} model · {dosya_m}")
+                    for hata_m in tarama.hatalar:
+                        print(f"  ! {hata_m}")
+                return 1 if tarama.hatalar else 0
+            if a.dizin != "sorgu" or not a.hedef.strip():
+                raise YhHata("yh eko model yenile | sorgu <ad|sha256> [--json]")
+            bulunan_m = _model.sorgu_metni(_model.katalog_oku(_model.katalog_yolu(ayar)), a.hedef)
+            if a.json:
+                kayitlar = [
+                    {"ad": kayit_m.ad, "surum": kayit_m.surum, "sha256": kayit_m.sha256, "boyut": kayit_m.boyut,
+                     "makine": kayit_m.makine, "calistirici": kayit_m.calistirici, "dosya": kayit_m.yol}
+                    for kayit_m in bulunan_m
+                ]
+                print(_json.dumps({"bulunan": kayitlar}, ensure_ascii=False))
+                return 0
+            for kayit_m in bulunan_m[:50]:
+                print(f"{kayit_m.ad} · {kayit_m.boyut / 1e9:.2f} GB · {kayit_m.makine} · {kayit_m.calistirici} · {kayit_m.yol}")
+            if not bulunan_m:
+                print("katalogda yok: indirilebilir (güncel değilse önce yh eko model yenile)")
+            elif len(bulunan_m) > 50:
+                print(f"… {len(bulunan_m) - 50} sonuç daha: adı daralt ya da --json")
+            return 0
+        if a.eylem == "ara":  # EKO-IDX-2d: sembol indeksi
+            from .eko import indeks as _indeks
+
+            if not a.dizin.strip():
+                raise YhHata("yh eko ara <sembol adı> [--json]")
+            semboller = _indeks.ara(ayar.kok, a.dizin.strip())
+            if a.json:
+                print(_json.dumps([x._asdict() for x in semboller], ensure_ascii=False))
+                return 0
+            for x in semboller[:50]:  # okuma tasarrufu: uzun liste basılmaz
+                print(f"{x.yol}:{x.satir} · {x.tur} · {x.ad}")
+            if not semboller:
+                print("eşleşen sembol yok")
+            elif len(semboller) > 50:
+                print(f"… {len(semboller) - 50} sonuç daha: adı daralt ya da --json")
             return 0
         if a.eylem == "veri":  # her zaman JSON: kokpit okur
             from . import haritaveri as _haritaveri
@@ -978,6 +1057,15 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
             kart = _koordinator.gecis_verisi(ayar, a.dizin)
             print(_json.dumps(kart, ensure_ascii=False) if a.json else _koordinator.gecis_karti(kart))
+            return 0
+        if a.eylem == "dogrula":  # EKO-VRZ-12: yalnız `kapat` yazar
+            from .eko import koordinator as _koordinator
+
+            if not a.dizin or a.hedef not in ("", "kapat"):
+                raise YhHata("yh eko dogrula <sorun> [kapat]")
+            islev = _koordinator.sorun_kapat if a.hedef else _koordinator.dogrulama_verisi
+            v = islev(ayar, a.dizin)
+            print(_json.dumps(v, ensure_ascii=False) if a.json else _dogrulama_metni(v))
             return 0
         if a.eylem == "etki":  # EKO-CKR-2b: geçişli etki, salt okunur
             from .eko import grafik as _grafik
@@ -1994,8 +2082,85 @@ def _ayristir(argv: list[str]) -> argparse.Namespace:
     return _ayristirici().parse_args(argv)
 
 
+DURUM_SEMA = 1  # `yh sor durum --json` biçimi; alan silinir ya da anlamı değişirse artar
+PROJELER_SEMA = 1  # `yh sor projeler --json` biçimi; aynı kural
+
+
+def _durum_verisi(a: argparse.Namespace) -> dict[str, Any]:
+    if a.metin != ["durum"] or a.kisiye:
+        raise YhHata("--json yalnız: yh sor durum --json | yh sor projeler --json")
+    ayar = _ayar(a)
+    h = Harita.yukle(ayar)
+
+    def ozet(m: Madde) -> dict[str, str]:
+        return {"id": m.id, "kod": m.kod, "baslik": m.baslik, "yol": h.yol_adi(m)}
+
+    s = gorunum.sayilar(h)
+    sirada = imlec(h)
+    return {
+        "sema": DURUM_SEMA,
+        "var": True,
+        "uretildi": olay.simdi(),
+        "proje": ayar.ad,
+        "yuzde": 100 * s["biten"] // s["toplam"] if s["toplam"] else 0,
+        "sayilar": s,
+        "yapilan": [ozet(m) for m in h.maddeler.values() if m.kutu == "/" and m.yaprak],
+        "siradaki": ozet(sirada) if sirada else None,
+        "sorular": [{**ozet(m), "soru": m.deger("soru") or ""} for m in h.maddeler.values() if m.kutu == "?"],
+        "sorunlar": [
+            {"id": x.id, "tur": x.tur, "baslik": x.baslik, "madde": x.madde}
+            for x in h.sorunlar.values()
+            if x.durum == "acik"
+        ],
+    }
+
+
+def _dogrulama_metni(v: dict[str, Any]) -> str:
+    satirlar = [f"{v['sorun']} · {v['baslik']} · {'kapandı' if v['kapali'] else 'açık'}"]
+    for p in v["projeler"]:
+        satirlar.append(f"- {p['proje']}: {p['durum']}" + (f" · {p['ayrinti']}" if p["ayrinti"] else ""))
+        if "komut" in p:
+            satirlar.append(f"  görev aç: {p['komut']}")
+    if not v["kapali"]:
+        satirlar.append(
+            f"kapatmak için: yh eko dogrula {v['sorun']} kapat"
+            if v["kapanabilir"]
+            else "kapanamaz: etkilenen her proje doğrulanmalı"
+        )
+    return "\n".join(satirlar)
+
+
+def _projeler_verisi(a: argparse.Namespace) -> dict[str, Any]:
+    from dataclasses import asdict
+
+    from .eko import katalog
+
+    # günlüksüz okuma (EKO-VRZ-5a): `katalog.projeler` varsayılan olarak bozuk kayıtta olay günlüğüne yazar
+    kat = katalog.projeler(_ayar(a).harita / "eko", gunluk=False)
+    return {
+        "sema": PROJELER_SEMA,
+        "var": True,
+        "uretildi": olay.simdi(),
+        "projeler": [asdict(p) for p in kat.projeler],
+        "hatalar": list(kat.hatalar),
+    }
+
+
+def _durum_json(a: argparse.Namespace) -> int:
+    """Varez salt okuma aracı (EKO-VRZ-7a / 5a): hiçbir şey yazmaz; hata da aynı biçimde JSON döner."""
+    projeler = a.metin == ["projeler"] and not a.kisiye
+    try:
+        veri, kod = (_projeler_verisi if projeler else _durum_verisi)(a), 0
+    except (YhHata, OSError, ValueError) as e:
+        veri, kod = {"sema": PROJELER_SEMA if projeler else DURUM_SEMA, "var": False, "neden": str(e)}, 2
+    print(json.dumps(veri, ensure_ascii=False))
+    return kod
+
+
 def calistir(argv: list[str]) -> int:
     a = _ayristir(argv)
+    if a.komut == "sor" and a.json:  # kuyruk, ağ yayımı ve günlük arşivi yok: salt okur
+        return _durum_json(a)
     if (ayarsiz := AYARSIZ_KOMUTLAR.get(a.komut)) is not None:
         return ayarsiz(a)
     if a.komut == "surum":

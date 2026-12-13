@@ -187,7 +187,6 @@ class SadeDenetimTesti(KasaTesti):
         for ad, bayrak in (
             ("yh-yapilanlar.md", "--denetle"),
             ("yh-yapilanlar.md", "--tum --denetle"),
-            ("yh-tumyapilanlar.md", "--tum --denetle"),
         ):
             m = (kok / "commands" / ad).read_text(encoding="utf-8")
             self.assertTrue(m.startswith("---\ndescription:"))
@@ -196,7 +195,7 @@ class SadeDenetimTesti(KasaTesti):
                 self.assertIn(ifade.lower(), m.lower(), (ad, ifade))
 
     def test_komut_sadelesmesi(self) -> None:
-        """MOT-HRT-27b / MOT-KOS-128c: tum asıl komutun argümanı, koşu tek kip; eski adlar takma ad olarak yeni adı gösterir."""
+        """MOT-HRT-27b / MOT-KOS-128c: tum asıl komutun argümanı, koşu tek kip; eski takma adlar yok."""
         from pathlib import Path
 
         kok = Path(__file__).resolve().parent.parent / "commands"
@@ -205,8 +204,8 @@ class SadeDenetimTesti(KasaTesti):
         self.assertIn("dur", kos.split("argument-hint:")[1].splitlines()[0])  # MOT-KOS-128c: tek kip, dur kişide
         yap = (kok / "yh-yapilanlar.md").read_text(encoding="utf-8")
         self.assertIn("tum", yap.split("argument-hint:")[1].splitlines()[0])
-        for eski, yeni in (("yh-gece.md", "/yh-kos"), ("yh-tumyapilanlar.md", "/yh-yapilanlar tum")):
-            self.assertIn(yeni, (kok / eski).read_text(encoding="utf-8"), eski)
+        for eski in ("yh-gece.md", "yh-tumyapilanlar.md"):  # takma adlar kaldırıldı: tek ad, tek komut
+            self.assertFalse((kok / eski).exists(), eski)
 
 
 if __name__ == "__main__":

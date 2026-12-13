@@ -182,7 +182,11 @@ def kok_bul(baslangic: Path) -> Path:
     for aday in (yol, *yol.parents):
         if (aday / AYAR_ADI).is_file():
             return aday
-    raise YhHata(f"{AYAR_ADI} bulunamadı ({baslangic} ve üstleri). Önce `yh init`.")
+    # Kayıtsız projede `yh init` projeye eski düzen harita açar (F-0082); doğru yol kayıt: /yh-kur
+    raise YhHata(
+        f"{AYAR_ADI} bulunamadı ({baslangic} ve üstleri). Bu proje yh'ye kayıtlı değil: "
+        "önce /yh-kur (\"projeme kur\"), sonra /yh-kos."
+    )
 
 
 def kimlik_coz(kok: Path) -> Path:

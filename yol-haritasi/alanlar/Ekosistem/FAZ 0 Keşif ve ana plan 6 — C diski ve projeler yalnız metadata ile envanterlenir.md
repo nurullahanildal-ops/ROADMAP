@@ -43,3 +43,51 @@ kilometre: "[[FAZ 0 Keşif ve ana plan]]"
   - karar:: K-0873
   - oncelik:: P3
   - kanit:: py -3.12 -m unittest (paket listesi + katman_junction, toplama_kopya, kesif_plan, envanter): Ran 3269, OK (skipped=13); satır bölme sonrası test_katman_junction+kesif_plan+toplama_kopya 18/18 OK; ruff temiz; mypy 185 dosya temiz; dosya: tests/test_katman_junction.py
+- [x] **57** Önlem: Dizin sınırı ek satır eklenmeden ölçülürse aşılır [id:: eko-ksf-57] ^eko-ksf-57
+  - oncelik:: P1
+  - ders:: Dizin sınırı ek satır eklenmeden ölçülürse aşılır
+  - kaynak:: ders Dizin sınırı ek satır eklenmeden ölçülürse aşılır
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
+  - kanit:: önlem commit 161468cd içinde: motor/yolharitasi/bilgi.py indeks_yaz boyutu not yerindeyken ölçer, tests/test_ders_indeks_arsiv.py test 4/4 OK; ölçüm: aynı test düzeltme öncesi bilgi.py ile 2046 > 2000 bayt KIRIK
+- [x] **58** Önlem: Taşınan depoda eski klasörden yazılmaz [id:: eko-ksf-58] ^eko-ksf-58
+  - oncelik:: P1
+  - ders:: Taşınan depoda eski klasörden yazılmaz
+  - kaynak:: ders Taşınan depoda eski klasörden yazılmaz
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
+  - kanit:: dosya: tests/test_eski_kopya_ksf58.py · dosya: motor/yolharitasi/yerimi.py · test 76/76 (ayrıca 1 test atlandı) · ruff ve mypy temiz
+- [x] **59** Önlem: Kancanın okuduğu ayar dosyası betikle bozulursa komut çalışmaz [id:: eko-ksf-59] ^eko-ksf-59
+  - oncelik:: P1
+  - ders:: Kancanın okuduğu ayar dosyası betikle bozulursa komut çalışm
+  - kaynak:: ders Kancanın okuduğu ayar dosyası betikle bozulursa komut çalışm
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
+  - kanit:: dosya: motor/yolharitasi/koruma.py · dosya: tests/test_ayar_betik_ksf59.py · test 75/75 · ruff ve mypy temiz
+- [x] **60** Önlem: Oturum kaydından okuma baytı: toolUseResult değil tool_result içeriği [id:: eko-ksf-60] ^eko-ksf-60
+  - oncelik:: P1
+  - ders:: Oturum kaydından okuma baytı toolUseResult değil tool_result
+  - kaynak:: ders Oturum kaydından okuma baytı toolUseResult değil tool_result
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
+  - kanit:: dosya: motor/yolharitasi/eko/okuma.py · dosya: tests/test_eko_okuma.py · test 7/7 · ruff ve mypy temiz · ölçüm: yh eko.okuma oturum, üç taban oturumu 29493 / 43500 / 36927 bayt, rapor tablosuyla birebir
+- [x] **61** Önlem: Klasör taşınınca mutlak yollu korumalar boşa düşer [id:: eko-ksf-61] ^eko-ksf-61
+  - oncelik:: P1
+  - ders:: Klasör taşınınca mutlak yollu korumalar boşa düşer
+  - kaynak:: ders Klasör taşınınca mutlak yollu korumalar boşa düşer
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
+  - kanit:: dosya: motor/yolharitasi/eko/tasima.py · dosya: tests/test_eko_tasima.py · test 127/127 · ruff ve mypy temiz
+- [x] **62** Önlem: Commit'siz kod laptopta sanıldı, masaüstündeki ikinci klondaydı [id:: eko-ksf-62] ^eko-ksf-62
+  - oncelik:: P1
+  - ders:: Commit'siz kod laptopta sanıldı, masaüstündeki ikinci klonda
+  - kaynak:: ders Commit'siz kod laptopta sanıldı, masaüstündeki ikinci klonda
+  - sade:: Derse karşı önlem koda ya da teste girer.
+  - efor:: sonnet-medium
+  - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
+  - kanit:: test 31/31 (tests.test_oteki_kopya 5, tests.test_kos_d 26); ruff + mypy temiz; dosya: motor/yolharitasi/oteki_kopya.py, motor/yolharitasi/kos.py teshis_paketi; gercek depoda ikinci klon 6 commit'siz dosyayla listelendi

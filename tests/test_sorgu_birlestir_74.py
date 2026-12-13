@@ -32,6 +32,27 @@ class SorguBirlestirTesti(KasaTesti):
         self.kaynak.write_text("BE-SES-2 yalnız yapay testte denendi\n", encoding="utf-8", newline="\n")
         self.assertFalse(sorgu_uygula.alinti_duruyor(self.ayar, iz))
 
+    def test_baslik_alinti_ortasinda_kesilmez(self) -> None:
+        """K-0769: başlık `[kos] yalniz = ["EKO"` ortasında kesilmişti."""
+        ozet = (
+            "FAZ 9 teslim planı (BE-SES-2 6a), Ekosistem bitince global `[kos] yalniz = ["
+            '"EKO"]` satırını silmeyi sınamıyor'
+        )
+        self.cevapla(ozet)
+        beklenen = "FAZ 9 teslim planı (BE-SES-2 6a), Ekosistem bitince global"
+        self.assertEqual(self.duzeltmeler()[0].baslik, sorgu_uygula.ONEK + beklenen)
+
+    def test_baslik_kes(self) -> None:
+        kes = sorgu_uygula.baslik_kes
+        self.assertEqual(kes("kısa (açık", 80), "kısa (açık")  # kesilmiyorsa dokunulmaz
+        self.assertEqual(kes("bir iki üç", 7), "bir iki")  # sınır kelime sonuna denk
+        self.assertEqual(kes("bir iki üç", 6), "bir")
+        self.assertEqual(kes("ayar (a b c d) son", 10), "ayar")
+        self.assertEqual(kes("ayar [a b c d] son", 10), "ayar")
+        self.assertEqual(kes("ayar f(a b) son", 9), "ayar")
+        self.assertEqual(kes("kod `a(` kapalı uzun söz", 15), "kod `a(` kapalı")
+        self.assertEqual(kes("(baştan açık uzun söz", 12), "baştan açık")
+
     def test_ayni_alinti_tek_madde(self) -> None:
         self.cevapla("BE-SES-2 kanıtı yapay: gerçek deneme yok")
         m = self.cevapla("BE-SES-2 özeti gerçek projede denendi diyor ama kanıt sahte veri")

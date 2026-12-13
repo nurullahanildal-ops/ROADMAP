@@ -1,15 +1,7 @@
 # Hafıza dersleri
 
-
 Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde).
 
-- [[Paylaşılan çalışma ağacında git stash ile önceki hâle bakmak]] — Koşudan sonra haritada biten maddeler, kod ve olay kayıtları yok; çalışma ağacı 
-- [[Harita koşuda eski kalıyor]] — Koşu maddeyi commit'leyip durdu; panel eski sırayı ve 'çalışıyor' gösterdi
-- [[Windows'ta git stdin'e metin kipiyle yol verilince git yolu]] — git update-index --index-info 'Ignoring path raf.txt' der, rc 0; stash'in izlenm
-- [[Yarım hat zinciri elle değil tek komutla denenmeli]] — Adımlar tek tek testli olduğu halde yeni yarım projede amaç adımı ağaçtan önce d
-- [[Kanıtta boşluklu dosya yolu kesilir]] — yh bitti: kanıt dosyası yok: yol-haritasi/kararlar/K-0160 (ad boşlukta kesildi)
-- [[Şablon TOML dosya sonuna eklenen düz anahtar son tabloya düş]] — sablon.toml sonuna yazılan faktor_bolum üst düzeyde yok; son [[son_madde]] kaydı
-- [[Onay turunda imzalı liste değişince konu sonsuza dek bekler]] — yh cevap TUR hepsi her seferinde '0 uygulandı, 1 kaldı; liste sorulduktan sonra 
 - [[Toplama yh'nin kendi dosyalarını kişinin commit'siz işi sana]] — onay turundan sonra her yh komutu '.yolharitasi.toml bulunamadı'; ayar dosyası y
 - [[mypy uvx ile Uygulama Denetimi'ne takılır]] — uvx mypy motor: 'Failed to spawn: mypy · Uygulama Denetimi ilkesi bu dosyayı eng
 - [[Tekrar eden sorun dokunulacak dosyada başka oturumun commit']] — 3 kez: dokunulacak dosyada başka oturumun commit'siz değişikliği var (ilk 2026-1
@@ -121,3 +113,9 @@ Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde
 - [[Koşu hazır iş varken boşta sessiz koruma ve makineler arası]] — Masaüstü sürücüsü canlı, sırada 45 madde, saatlerce 'bu makineye hazır iş yok' d
 - [[Uzağa giden özete yeni alan öntanımlı boş]] — ajan terminal çıktısı nabızla herkese açık depoya gidiyordu (S-0190)
 - [[Junction denetimi stat ile yapılırsa bağ görünmez]] — Junction altındaki dosyalar taranıyor, atlanan listesi boş
+- [[Taşınan depoda eski klasörden yazılmaz]] — Depo yeni yere taşındıktan sonra oturum eski klasörde açıldı; yh kapat eski kopy
+- [[Dizin sınırı ek satır eklenmeden ölçülürse aşılır]] — hafiza/00_INDEX.md 18 488 bayt, sınır 18 432; test_depo_dizini_sinirda kırık, ar
+- [[Kancanın okuduğu ayar dosyası betikle bozulursa komut çalışm]] — .yolharitasi.toml heredoc içindeki betikle yazıldı; ters bölülü yol denetim kara
+- [[Oturum kaydından okuma baytı toolUseResult değil tool_result]] — Taban oturumları yeniden ölçülünce okuma baytı tabandan birkaç yüz bayt sapıyor 
+- [[Klasör taşınınca mutlak yollu korumalar boşa düşer]] — Depo yeni klasöre taşındı; settings.json deny ve guard.mjs eski mutlak yolu tanı
+- [[Commit'siz kod laptopta sanıldı, masaüstündeki ikinci klonda]] — yh kos teşhisi 'kod laptopta 6 dosya, laptop 13:18'den beri sessiz' dedi; laptop

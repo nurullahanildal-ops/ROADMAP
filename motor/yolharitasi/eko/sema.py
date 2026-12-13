@@ -31,7 +31,14 @@ SEMA: dict[str, tuple[dict[str, type | tuple[type, ...]], dict[str, type | tuple
     "skill": ({"ad": str}, {"surum": str, "kapsam": str, "aciklama": str}),
     "mcp": ({"ad": str}, {"tur": str, "araclar": list, "aciklama": str}),
     "hook": ({"ad": str, "olay": str}, {"aciklama": str, "acik": bool}),
-    "model": ({"ad": str}, {"saglayici": str, "efor": str, "aciklama": str}),
+    "model": (
+        {"ad": str},
+        {
+            "saglayici": str, "efor": str, "aciklama": str,
+            # model kataloğu (EKO-VRZ-3b, K-0887); `dosya` yalnız dosya adıdır, yol değil
+            "surum": str, "sha256": str, "boyut": int, "makine": str, "calistirici": str, "dosya": str,
+        },
+    ),
     "sorun": ({"id": str, "baslik": str}, {"ciddiyet": str, "durum": str, "proje": str, "aciklama": str}),
     "varlik": ({"ad": str}, {"tur": str, "proje": str, "aciklama": str, "etiketler": list}),
 }

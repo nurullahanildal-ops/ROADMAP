@@ -3,9 +3,10 @@ tur: sorun
 id: S-0223
 madde: eko-idx-1b
 sorun_turu: skill
-durum: acik
+durum: kapali
 tarih: 2026-12-11
 cozum: eko-idx-7
+kapanis: 2026-12-11
 ---
 # S-0223 Skill önerisi: «eko-idx» iş türü tekrarlıyor
 

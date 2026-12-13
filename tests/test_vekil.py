@@ -143,6 +143,29 @@ class VekilMakineSorusuTesti(_Ev, KasaTesti):
         self.assertIsNone(suzgec.kritik(self.ayar, "Liste kaç gün tutulsun?"))
 
 
+class VekilKorunanDosyaTesti(_Ev, KasaTesti):
+    """S-0247: korunan dosyaya yazım isteyen soruyu vekil cevaplamaz; cevap koşuyu boşuna yeniden denetirdi."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.ev_kur()
+        vekil.ac()
+
+    def test_korunan_dosya_sorusu_kisiye_kalir(self) -> None:
+        secenekler = ("Kural metni merkez dosyaya gömülsün", "Her hesabın dosyasına çağırma satırı eklensin")
+        soru = "Merkezdeki talimat dosyası proje dışında ve korunan; hangi yolla düzeltelim?"
+        soru_koy(self.ayar, soru, secenekler, secenekler[0])
+        r = vekil.gecis(self.ayar)
+        self.assertEqual(r["cevaplanan"], [])
+        self.assertIn("kritik: korunan yol", [n for _, n in r["kalan"]])
+        self.assertEqual(bilgi.kararlar(self.ayar), [])
+
+    def test_korunan_yol_adi_da_kritik(self) -> None:
+        ayar = self.ayar  # örnek ayarın korunan listesinde `çekirdek/` var
+        self.assertEqual(suzgec.kritik(ayar, "Değer çekirdek/sabit.txt dosyasına mı yazılsın?"), "korunan yol")
+        self.assertIsNone(suzgec.kritik(ayar, "Değer docs/TASARIM.md dosyasına mı yazılsın?"))
+
+
 class SahteModel:
     """Katman 2 taklidi: istemleri toplar, verilen cevabı ve token sayısını döner."""
 

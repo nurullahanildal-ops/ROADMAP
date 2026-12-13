@@ -46,12 +46,10 @@ The commands and notes are in Turkish.
 | `/yh <note>` | Add a note to the previous output |
 | `/yh-fikir <note>` | New idea: questions, research, placement on the map |
 | `/yh-kos` | Day run: subagent chain, stops when you type |
-| `/yh-gece` | Night run: waits at limits, leaves a morning report |
 | `/yh-ikinci` | Second agent: runs the item you pick while a run is live, with a conflict check |
 | `/yh-sorgula` | Catch wrong decisions and misleading docs before code is written |
 | `/yh-soru` | Diagnose what keeps going wrong: evidence, root cause, question round, hand-off to an idea |
 | `/yh-yapilanlar` | What the last run did, in plain words |
-| `/yh-tumyapilanlar` | Everything done since the start |
 | "projeme kur" | `yh-kur` skill: scan + install plan |
 
 Common engine commands: `yh sor kaldigimiz_yer` · `yh sira` · `yh basla` · `yh bitti <ID> --kanit "…"` · `yh ekle` ·

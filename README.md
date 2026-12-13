@@ -37,13 +37,11 @@ ayrıştırmaz.
 | Komut | Ne yapar |
 |---|---|
 | `/yh-fikir` | Yeni fikir: soru turu, araştırma, haritaya yerleştirme |
-| `/yh-gece` | Gece koşusu: limitte bekler, sabaha rapor bırakır |
 | `/yh-ikinci` | İkinci ajan: koşu sürerken seçtiğin madde, çakışma denetimiyle |
-| `/yh-kos` | Gündüz koşusu: alt ajan zinciri, sen yazınca durur |
+| `/yh-kos` | Koşu: işler sırayla yürür, sen durdurana kadar sürer (dur, durum) |
 | `/yh-sorgula` | Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala |
 | `/yh-soru` | Ters giden konuyu teşhis et: kanıt, kök neden, soru turu, fikre devir |
-| `/yh-tumyapilanlar` | Başından beri yapılanların tamamı |
-| `/yh-yapilanlar` | Son koşuda yapılanlar, sade dille |
+| `/yh-yapilanlar` | Son koşuda yapılanlar, sade dille (tum = başından beri) |
 | `/yh` | Kaldığın yerden sür (boş = devam) |
 | `/yh <ID>` | O maddeyi başlat |
 | `/yh sorular` | Bekleyen soruları tek turda sor |
@@ -78,7 +76,19 @@ Biçim yükseldiyse kurulum söyler: her projede `yh goc` (bakar), sonra `yh goc
 Kaldırma: `python3 "$HOME/.yol-haritasi/kur_kullanici.py" --kaldir` (Windows `py -3`). Yalnız kurulumun eklediği
 silinir (kayıt `~/.claude/yh-kurulum.json`); `~/.claude` kurulum öncesine döner. Sonra `~/.yol-haritasi` elle silinir.
 
-İlk adım: projende Claude Code'u aç, "projeme kur" yaz (yarım proje) ya da `/yh-fikir <fikrin>` ile başla (yeni proje).
+## Kullanım sırası
+
+Yeni ya da yarım, her projede aynı üç adım. Projende Claude Code'u aç:
+
+1. `/yh-kur` (ya da "projeme kur"): salt okuma keşif, onayınla kayıt. Yarım projede kayıt onayı devralma zincirini
+   kendiliğinden başlatır (amaç, ağaç, test tabanı, karar sorgusu, güvenlik, toplama, yeni sıra). Yeni projede plan hattı
+   açılır; plan bitmeden kod başlamaz.
+2. `/yh sorular`: zincirin biriktirdiği onaylar ve plan soruları tek turda. Cevap gelince zincir sürer.
+3. `/yh-kos`: kalan işler sırayla yürür, sen `/yh-kos dur` diyene kadar. İzleme `/yh-kos durum`. Yeni soru çıkarsa 2'ye dön.
+
+`/yh-sorgula` bu sıraya girmez: yarım projede zincir sorguyu kendisi yapar, koşu açık kritik bulguda kendisi durur.
+Sonradan şüphe olursa elle çalıştırılır. Gün içinde: `/yh` (kaldığın yer), `/yh-fikir <not>` (yeni iş), `/yh-soru
+<şikâyet>` (ters giden), `/yh-yapilanlar [tum]` (ne yapıldı), `/yh-ikinci KOD` (koşu sürerken ek iş).
 
 ## Uzak makine (F-0060)
 

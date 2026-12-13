@@ -8,7 +8,7 @@ kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
 
 Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başına beceri · Kısıt (K-0403): eko kodu isteğe bağlı, makine adı / adres / port / kişisel yol sabiti yok, ayardan okunur; yalnız maddeye bağlı testleri koş, tam takım yok.
 
-- [ ] **1** Beyin modeli [id:: eko-byn-1] ^eko-byn-1
+- [x] **1** Beyin modeli [id:: eko-byn-1] ^eko-byn-1
   - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
   - efor:: sonnet-medium
   - [x] **1a** Genel beyin [id:: eko-byn-1a] [dependsOn:: eko-dsk-2a] ^eko-byn-1a
@@ -17,14 +17,14 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: dosya: eko/beyin/GENEL.md · ölçüm: 40 satır (sınır 150), 0 CR, 0 kişisel yol; üst dizin yükleme ve @ içe aktarma Claude Code 2.1.336 ile gelen satıcı metninden doğrulandı (web belge sayfası okunmadı, ağ yasak)
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **1b** Proje beyni şablonu ve denetim [id:: eko-byn-1b] [dependsOn:: eko-byn-1a] ^eko-byn-1b
     - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
     - dosyalar:: motor/yolharitasi/eko/beyin.py, motor/yolharitasi/cli.py, tests/test_eko_beyin.py
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 6/6 tests.test_eko_beyin; test 183/183 eko+cli testleri (14 dosya); ruff temiz; mypy 184 dosya temiz; dosya: motor/yolharitasi/eko/beyin.py; dosya: tests/test_eko_beyin.py; ölçüm: yh eko beyin denetle 11 proje raporladı, hiçbir şey yazılmadı
-  - [ ] **1c** Proje beyinlerini güncelle [id:: eko-byn-1c] [dependsOn:: eko-byn-1b] ^eko-byn-1c
+  - [x] **1c** Proje beyinlerini güncelle [id:: eko-byn-1c] [dependsOn:: eko-byn-1b] ^eko-byn-1c
     - kisi:: onay
     - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
     - sade:: proje başına fark önerisi; başka depoya yazma her projede kişi onayı
@@ -33,7 +33,9 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - oncelik:: P1
     - makine:: ana
     - onay:: kişi 2026-12-10 önceden: onay (panelden, 2026-12-10) (K-0843)
-- [ ] **2** Skills / MCP / Hooks kataloğu [id:: eko-byn-2] ^eko-byn-2
+    - kanit:: dosya: yol-haritasi/rapor/eko-byn-1c-proje-beyinleri.md; test 10/10 tests.test_bekci tests.test_eko_beyin (1 atlandı); ölçüm: 14 proje, 8 fark + 6 yeni dosya önerisi, öneriler eksik_bolumler ile sınandı, başka depoya yazılmadı
+    - bulunan:: 2/2
+- [x] **2** Skills / MCP / Hooks kataloğu [id:: eko-byn-2] ^eko-byn-2
   - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
   - efor:: sonnet-medium
   - [x] **2a** Envanter [id:: eko-byn-2a] ^eko-byn-2a
@@ -50,28 +52,32 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: dosya: motor/yolharitasi/eko/yetenek.py, tests/test_eko_yetenek.py · test 9/9 (test_eko_yetenek + test_altsurec_kodlama) · ruff temiz · mypy 183 dosya temiz
-  - [ ] **2c** Ajan → beceri eşlemesi [id:: eko-byn-2c] [dependsOn:: eko-byn-2b, eko-byn-5b] ^eko-byn-2c
+  - [x] **2c** Ajan → beceri eşlemesi [id:: eko-byn-2c] [dependsOn:: eko-byn-2b, eko-byn-5b] ^eko-byn-2c
     - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
-    - dosyalar:: motor/yolharitasi/eko/yetenek.py, yol-haritasi/eko/ajanlar.toml, tests/test_eko_yetenek.py
+    - dosyalar:: motor/yolharitasi/eko/yetenek.py, yol-haritasi/eko/ajanlar.toml, tests/test_eko_yetenek.py, motor/yolharitasi/kos.py
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **3** Hafıza ve ders kapsamı [id:: eko-byn-3] [dependsOn:: eko-byn-1] ^eko-byn-3
+    - karar:: K-0901
+    - kanit:: py -3.12 -m unittest tests.test_altsurec_kodlama tests.test_eko_yetenek tests.test_eko_yetenek_yayin ve paket/grafik testleri: 478 test koştu, tek düşen grafik.json güncelliği; grafik yeniden üretildi, grafik testleri 79/79 OK; ruff ve mypy (189 dosya) temiz. dosya: motor/yolharitasi/eko/yetenek.py, dosya: motor/yolharitasi/kos.py (K-0901), dosya: yol-haritasi/eko/ajanlar.toml, dosya: tests/test_eko_yetenek.py
+- [x] **3** Hafıza ve ders kapsamı [id:: eko-byn-3] [dependsOn:: eko-byn-1] ^eko-byn-3
   - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
   - efor:: sonnet-medium
-  - [ ] **3a** Kapsam genişler [id:: eko-byn-3a] ^eko-byn-3a
+  - [x] **3a** Kapsam genişler [id:: eko-byn-3a] ^eko-byn-3a
     - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
     - dosyalar:: motor/yolharitasi/kalip.py, tests/test_ders_kapsam.py
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **4** Hooks merkezi [id:: eko-byn-4] [dependsOn:: eko-byn-2] ^eko-byn-4
+    - kanit:: dosya: motor/yolharitasi/kalip.py, tests/test_ders_kapsam.py · test 36/36 (test_altsurec_kodlama + test_ders_kapsam + test_kalip + test_kalip_tara) · ruff temiz · mypy 189 dosya temiz
+- [x] **4** Hooks merkezi [id:: eko-byn-4] [dependsOn:: eko-byn-2] ^eko-byn-4
   - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
   - efor:: sonnet-medium
-  - [ ] **4a** Olay-hook eşlemesi [id:: eko-byn-4a] ^eko-byn-4a
+  - [x] **4a** Olay-hook eşlemesi [id:: eko-byn-4a] ^eko-byn-4a
     - kaynak:: [[F-0076 FAZ 4 Ortak beyin ve beceriler genel beyin, proje beyinleri]]
     - dosyalar:: motor/yolharitasi/eko/yetenek.py, tests/test_eko_yetenek.py
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **5** Yetenek kaydı [id:: eko-byn-5] ^eko-byn-5
+    - kanit:: test 35/35 (tests.test_altsurec_kodlama tests.test_eko_yetenek tests.test_eko_yetenek_yayin) · ruff temiz · mypy 189 dosya temiz · dosya: motor/yolharitasi/eko/yetenek.py, tests/test_eko_yetenek.py
+- [x] **5** Yetenek kaydı [id:: eko-byn-5] ^eko-byn-5
   - kaynak:: [[F-0089 Yetenek kataloğu ve yayın]]
   - efor:: sonnet-medium
   - [x] **5a** Yetenek şeması [id:: eko-byn-5a] [dependsOn:: eko-ckr-10a] ^eko-byn-5a
@@ -82,13 +88,13 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - karar:: K-0667
     - oncelik:: P3
     - kanit:: test 14/14 (tests.test_altsurec_kodlama + tests.test_eko_yetenek); ruff ve mypy motor temiz; dosya: motor/yolharitasi/eko/yetenek.py (yetenek_dogrula), dosya: tests/test_eko_yetenek.py (YetenekSemasi)
-  - [!] **5b** Yetenek arama [id:: eko-byn-5b] [dependsOn:: eko-byn-5a, eko-byn-9] ^eko-byn-5b
+  - [x] **5b** Yetenek arama [id:: eko-byn-5b] [dependsOn:: eko-byn-5a] ^eko-byn-5b
     - kaynak:: [[F-0089 Yetenek kataloğu ve yayın]]
     - sade:: yetenek araması kısa özet döner, istenince makine okur biçimde
-    - dosyalar:: motor/yolharitasi/eko/yetenek.py, motor/yolharitasi/cli.py, tests/test_eko_yetenek.py
+    - dosyalar:: motor/yolharitasi/eko/yetenek.py, motor/yolharitasi/cli.py, tests/test_eko_yetenek.py, tests/test_eko_yetenek_yayin.py
     - efor:: sonnet-medium
     - oncelik:: P3
-    - sorun:: S-0240
+    - kanit:: yh eko yetenek ara <metin> [--json] eklendi; test 1517/1517 (skipped=6): etkilenen liste + tests.test_eko_yetenek_yayin; ruff temiz; mypy temiz (189 dosya); dosya: motor/yolharitasi/eko/yetenek.py
 - [x] **6** Yayın kapısı [id:: eko-byn-6] ^eko-byn-6
   - kaynak:: [[F-0089 Yetenek kataloğu ve yayın]]
   - efor:: sonnet-medium
@@ -107,7 +113,7 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
     - efor:: sonnet-medium
     - oncelik:: P3
     - kanit:: test 22/22 (tests.test_altsurec_kodlama + tests.test_eko_yetenek + tests.test_eko_yetenek_yayin); ruff ve mypy motor temiz; dosya: motor/yolharitasi/eko/yetenek.py (sec, surum_uyar), dosya: tests/test_eko_yetenek_yayin.py (Secim)
-- [!] **7** Kap CLAUDE.md genel beyni içe aktarsın [id:: eko-byn-7] ^eko-byn-7
+- [x] **7** Kap CLAUDE.md genel beyni içe aktarsın [id:: eko-byn-7] ^eko-byn-7
   - efor:: sonnet-medium
   - dosyalar:: eko/beyin/GENEL.md
   - sade:: Çalışma merkezinin talimat dosyası genel beyni tek satırla çağırır
@@ -115,6 +121,10 @@ Amaç: Genel ve proje beyinleri, Skills/MCP/Hooks merkezi envanteri, ajan başı
   - karar:: K-0867
   - oncelik:: P3
   - sorun:: S-0230
-- [ ] **9** Çözüm: yh kos teşhis (hata): Maddenin kodu ve kendi 16 testi ilk denemenin 2. dakikasında hazırdı. Ruff ve mypy de temiz. İşçi  [id:: eko-byn-9] ^eko-byn-9
-  - oncelik:: P0
-  - sorun:: S-0240
+  - kanit:: dosya: C:\VAREZ-SIRKET\CLAUDE.md (5 satır, 0 CR, tek @ içe aktarma: 00-YOL-HARITASI/ROADMAP/eko/beyin/GENEL.md) · ölçüm: claude -p (haiku) cwd C:\VAREZ-SIRKET GENEL.md 'Katmanlar' ilk maddesini okudu; cwd 02-PROJELER'de dış içe aktarma onaysız yüklenmedi (yeni madde)
+  - bulunan:: 1/1
+- [x] **10** Çözüm: Skill önerisi: «eko-byn» iş türü tekrarlıyor [id:: eko-byn-10] ^eko-byn-10
+  - oncelik:: P2
+  - sorun:: S-0237
+  - karar:: K-0899
+  - kanit:: dosya: .claude/skills/eko-byn/SKILL.md · test 16/16 (tests.test_skill_sozlesme_eko40 tests.test_eko_grafik) · ölçüm: skillde anılan 10 dosya yolu var, 0 CR

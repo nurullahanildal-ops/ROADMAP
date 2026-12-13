@@ -481,6 +481,53 @@ class KarantinaTestleri(_Gecici):
         self.assertTrue(self.kaynak.is_dir())
 
 
+class KorumaKuraliTestleri(_Gecici):
+    """Ders «Klasör taşınınca mutlak yollu korumalar boşa düşer»: yeni yolu tanımayan koruma taşımayı durdurur."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.eski = self.kaynak.as_posix()
+        self.ayar = f'{{"deny": ["Edit({self.eski}/**)"]}}\n'
+        _yaz(self.kaynak / ".claude" / "settings.json", self.ayar.encode())
+        _yaz(self.kaynak / "tools" / "guard.mjs", f'const KOK = "{self.eski}";\n'.encode())
+        self.m = tasima.cikar(self.kaynak, self.hedef, zaman="2026-01-02T03:04:05+00:00")
+        tasima.kopyala(self.m, self.ust / "yedek")
+        self.degisen = [".claude/settings.json", "tools/guard.mjs"]
+
+    def _al(self) -> None:
+        tasima.karantinaya_al(self.m, self.hedef, self.ust / "karantina", hedefte_degisen=self.degisen)
+
+    def test_manifest_riski_koruma_dosyalarini_adlandirir(self) -> None:
+        risk = [r for r in self.m.riskler if "koruma kuralı eski mutlak yolu" in r]
+        self.assertEqual(len(risk), 1)
+        self.assertIn(".claude/settings.json, tools/guard.mjs", risk[0])
+
+    def test_yeni_yol_eklenmeden_karantina_yok(self) -> None:
+        with self.assertRaisesRegex(YhHata, r"yeni yol yok .*\.claude/settings\.json, tools/guard\.mjs"):
+            self._al()
+        self.assertTrue(self.kaynak.is_dir())
+
+    def test_yeni_yol_eklenince_gecer(self) -> None:
+        yeni = self.hedef.as_posix()
+        for ad in self.degisen:
+            yol = self.hedef / ad
+            metin = yol.read_text(encoding="utf-8")
+            _yaz(yol, (metin + metin.replace(self.eski, yeni)).encode())
+        self._al()
+        self.assertFalse(self.kaynak.exists())
+
+    def test_proje_disi_ayar_da_denetlenir(self) -> None:
+        disari = self.ust / "ev" / ".claude" / "settings.json"
+        _yaz(disari, self.ayar.encode())
+        self.m = tasima.cikar(self.kaynak, self.hedef, zaman="2026-01-02T03:04:05+00:00", ek=[disari])
+        for ad in self.degisen:
+            _yaz(self.hedef / ad, b"temiz\n")
+        with self.assertRaisesRegex(YhHata, "yeni yol yok"):
+            self._al()
+        _yaz(disari, f"{self.ayar}{self.hedef.as_posix()}\n".encode())
+        self._al()
+
+
 class ArtikTestleri(_Gecici):
     def setUp(self) -> None:
         super().setUp()

@@ -160,6 +160,60 @@ dogrulama = { durum = "gecti", kanit = "test 5/5", sha = "abc1234", tarih = 2026
 """ % ("a" * 64)
 
 
+class KancaEslemesi(unittest.TestCase):
+    def setUp(self) -> None:
+        gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(gecici.cleanup)
+        kok = Path(gecici.name)
+        self.proje, self.ev, self.dizin = kok / "proje", kok / "ev", kok / "harita" / "eko"
+
+    def _ayar(self, kok: Path, olaylar: dict[str, list[tuple[str, str]]]) -> Path:
+        yol = kok / ".claude" / "settings.json"
+        kancalar = {
+            olay: [{"matcher": m, "hooks": [{"type": "command", "command": k}]} for m, k in kayitlar]
+            for olay, kayitlar in olaylar.items()
+        }
+        _yaz(yol, json.dumps({"hooks": kancalar}))
+        return yol
+
+    def _rapor(self) -> str:
+        yetenek.kaydet(self.proje, self.dizin, self.ev)
+        return (self.dizin / yetenek.KANCALAR).read_bytes().decode("utf-8")
+
+    def test_olaya_gore_eslesme_ve_komut_yazilmaz(self) -> None:
+        self._ayar(self.proje, {"PreToolUse": [("Bash", "py C:/gizli/bekci.py")], "Stop": [("", "py son.py")]})
+
+        rapor = self._rapor()
+
+        self.assertIn("## PreToolUse\n\n- bekci (proje) · eşleştirici: `Bash`\n", rapor)
+        self.assertIn("## Stop\n\n- son (proje)\n", rapor)
+        self.assertNotIn("gizli", rapor)
+        self.assertNotIn("eşleştirici yok", rapor)
+        self.assertNotIn("\r", rapor)
+
+    def test_eslestiricisiz_arac_kancasi_isaretlenir(self) -> None:
+        self._ayar(self.proje, {"PreToolUse": [("", "py a.py")], "PostToolUse": [("*", "py b.py")]})
+
+        rapor = self._rapor()
+
+        self.assertIn("- a (proje) · eşleştirici yok: her araç çağrısında çalışır", rapor)
+        self.assertIn("- b (proje) · eşleştirici yok: her araç çağrısında çalışır", rapor)
+
+    def test_ayni_kanca_iki_kez_raporlanir_ayar_degismez(self) -> None:
+        yol = self._ayar(self.proje, {"Stop": [("", "py bekci.py"), ("", "py bekci.py")]})
+        once = yol.read_bytes()
+
+        rapor = self._rapor()
+
+        self.assertIn("- bekci (proje) ×2", rapor)
+        self.assertIn("## Yinelenen\n\n- bekci (proje, Stop) + bekci (proje, Stop) → ", rapor)
+        self.assertIn("önce fark gösterilir, onay alınır", rapor)
+        self.assertEqual(yol.read_bytes(), once)
+
+    def test_kanca_yoksa_bos_rapor(self) -> None:
+        self.assertIn("Kanca yok.", self._rapor())
+
+
 class YetenekSemasi(unittest.TestCase):
     def setUp(self) -> None:
         self.kayit = tomllib.loads(_KAYIT)
@@ -204,7 +258,47 @@ class YetenekSemasi(unittest.TestCase):
         self.assertEqual(yetenek.yetenek_dogrula("x"), ["kayıt tablo olmalı"])
 
 
+class AjanEslemesi(unittest.TestCase):
+    def setUp(self) -> None:
+        gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(gecici.cleanup)
+        kok = Path(gecici.name)
+        self.proje, self.ev, self.dizin = kok / "proje", kok / "ev", kok / "harita" / "eko"
+        _yaz(
+            self.dizin / yetenek.AJANLAR,
+            'bicim = 1\n\n[[ajan]]\nad = "Yazılım"\naciklama = "kod test"\nskiller = ["hata-bul", "ara", "yok"]\n'
+            '\n[[ajan]]\nad = "Dosya"\naciklama = "dosya klasör"\nskiller = ["duzen"]\n',
+        )
+        for ad in ("hata-bul", "duzen", "ilgisiz"):
+            _yaz(self.ev / ".claude" / "skills" / ad / "SKILL.md", f"---\nname: {ad}\n---\n")
+        _yaz(self.proje / ".mcp.json", json.dumps({"mcpServers": {"ara": {}, "baska": {}}}))
+
+    def _satirlar(self, sorgu: str) -> list[str]:
+        return yetenek.ajan_satirlari(self.proje, self.dizin, sorgu, self.ev)
+
+    def test_yalniz_eslesen_ajanin_kurulu_adlari(self) -> None:
+        self.assertEqual(self._satirlar("Kod testi ekle"), ["ajan: Yazılım · beceri: hata-bul · mcp: ara"])
+        self.assertEqual(self._satirlar("Klasör düzeni"), ["ajan: Dosya · beceri: duzen"])
+
+    def test_eslesme_kurulu_ad_ya_da_dosya_yoksa_satir_yok(self) -> None:
+        self.assertEqual(self._satirlar("Bahçe sulama"), [])
+        self.assertEqual(yetenek.ajan_satirlari(self.proje, self.dizin, "Klasör düzeni", self.proje), [])
+        (self.dizin / yetenek.AJANLAR).write_text("bozuk = [", encoding="utf-8")
+        self.assertEqual(self._satirlar("Kod testi ekle"), [])
+
+    def test_depo_eslemesi_semaya_uygun_ve_alti_ajanli(self) -> None:
+        yol = Path(__file__).resolve().parents[1] / "yol-haritasi" / "eko" / yetenek.AJANLAR
+        belge = tomllib.loads(yol.read_text(encoding="utf-8"))
+        self.assertEqual(sema.dogrula(belge), [])
+        self.assertEqual(
+            [a["ad"] for a in belge["ajan"]],
+            ["Modelleme", "Yazılım", "Altyapı", "Araştırma", "Dosya", "Yönetim"],
+        )
+
+
 class YetenekArama(unittest.TestCase):
+    """EKO-BYN-5b: laptop dalındaki arama testleri (2026-12-13 birleştirmede ana dalın koduna uyarlandı)."""
+
     def setUp(self) -> None:
         gecici = tempfile.TemporaryDirectory()
         self.addCleanup(gecici.cleanup)
@@ -250,7 +344,7 @@ class YetenekArama(unittest.TestCase):
     def test_komut_metin_ve_json(self) -> None:
         self._yayimlanan("a.onar", "1.0.0", "onarım")
 
-        self.assertEqual(self._komut("ara", "onar"), (0, "a.onar — onarım\n"))
+        self.assertEqual(self._komut("ara", "onar"), (0, "a.onar · onarım\n"))
         kod, cikti = self._komut("ara", "onar", "--json")
         self.assertEqual((kod, json.loads(cikti)), (0, [{"id": "a.onar", "ozet": "onarım"}]))
         self.assertEqual(self._komut("ara", "yokboyle"), (0, "eşleşen hazır yetenek yok\n"))

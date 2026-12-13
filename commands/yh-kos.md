@@ -31,4 +31,3 @@ dalında ve yalnız ilgili bölümü okunur (MOT-VRM-3a).
   gerekiyorsa `reference/kos.md` içinde yalnız "Durma" bölümünü oku (`grep -n` ile bul), bütün dosyayı değil.
 
 Biten her madde kendiliğinden commit'lenir (K-0139); ekip kipinde ana makine iter. Yıkıcı git komutu kancada reddedilir (K-0141).
-Eski ad `/yh-gece` takma ad olarak çalışır.

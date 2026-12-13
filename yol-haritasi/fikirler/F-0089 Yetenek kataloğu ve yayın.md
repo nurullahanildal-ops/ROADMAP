@@ -8,7 +8,8 @@ merdiven: 2
 boyut: M
 dogrulandi: hayir
 maddeler: eko-byn-5, eko-byn-5a, eko-byn-5b, eko-byn-6, eko-byn-6a, eko-byn-6b
-ilerleme: 4/6
+ilerleme: 6/6
+uygulandi: 2026-12-11
 ---
 # F-0089 Yetenek kataloğu ve yayın
 

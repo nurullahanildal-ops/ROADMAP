@@ -6,6 +6,7 @@ kaynak: vekil
 tarih: 2026-12-11
 dugum: eko-idx-7
 konu: skill
+uygulandi: 2026-12-11
 ---
 # K-0883 «eko-idx» iş türünde 5 iş skill'siz bitti. Bu tür için skill üretilsin mi?
 

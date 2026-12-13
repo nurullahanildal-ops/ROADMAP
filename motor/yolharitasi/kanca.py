@@ -11,6 +11,7 @@ import os
 import re
 import sys
 import tempfile
+import tomllib
 from pathlib import Path
 from typing import Any
 
@@ -191,6 +192,13 @@ def _baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
     with contextlib.suppress(Exception):  # MOT-VRM-20b: iki günden eski soru açılışta hatırlatılır
         hatir = _eski_soru(ayar, h)
     satirlar.append(hatir)
+    eski = ""
+    with contextlib.suppress(Exception):  # taşınan projenin eski kopyasından yazılmasın
+        from .yerimi import yeni_kopya
+
+        if yeni := yeni_kopya(ayar):
+            eski = f"UYARI: bu klasör eski kopya, buraya yazma. Güncel kopya: {yeni}"
+            satirlar.insert(0, eski)
     metin = "\n".join(x for x in satirlar if x)[:600]
     tanitim = _karsilama(ayar, h, s, girdi)
     from . import kur_git
@@ -200,6 +208,8 @@ def _baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
         tanitim = [*(tanitim or [f"yh: {metin.splitlines()[0][:200]}"]), *ilk]
     if hatir:  # eski soru kişiye de görünür
         tanitim = [*(tanitim or [f"yh: {metin.splitlines()[0][:200]}"]), f"yh: {hatir}"]
+    if eski:  # eski kopya uyarısı kişiye de görünür
+        tanitim = [eski, *(tanitim or [])]
     # tanıtım kişiye görünen systemMessage'a gider; bağlam (additionalContext) 3 satırlık imleç olarak kalır
     return {
         "systemMessage": "\n".join(tanitim) if tanitim else f"yh: {metin.splitlines()[0][:200]}",
@@ -461,7 +471,8 @@ def _dis_eylem_nedeni(kok: Path, komut: str) -> str | None:
                 olay.yaz(ayar.durum_dizini, "dis_eylem_komut", id=m.id, komut=_komut_kaydi(komut))  # MOT-KOS-109
                 return None
     except Exception as e:  # noqa: BLE001 — kapı okunamıyorsa açılmaz
-        return f"yh: dış eylem kapısı denetlenemedi ({type(e).__name__}: {e}); komut çalışmaz."[:400]
+        ipucu = " Ayarı Edit / Write aracıyla düzelt." if isinstance(e, tomllib.TOMLDecodeError) else ""
+        return f"yh: dış eylem kapısı denetlenemedi ({type(e).__name__}: {e}); komut çalışmaz.{ipucu}"[:400]
     if veri and not dis:
         return (
             f"{koruma.veri_nedeni(veri[0])} Dış eylem kapısı: komutu başka yoldan deneme; "
@@ -513,6 +524,8 @@ def git(girdi: dict[str, Any]) -> dict[str, Any] | None:
     if kok is None or not isinstance(komut, str):
         return None
     karar, olay_adi, neden = "deny", "git_red", koruma.red_nedeni(komut)
+    if not neden:
+        olay_adi, neden = "ayar_red", koruma.ayar_yazma_nedeni(komut)
     if not neden:
         olay_adi, neden = "dis_eylem_red", _dis_eylem_nedeni(kok, komut)
     if not neden and (yarim := _yarim_nedeni(kok, komut)):  # en sonda: red varken onay sorulmaz

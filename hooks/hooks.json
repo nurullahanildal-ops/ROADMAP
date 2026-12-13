@@ -87,6 +87,16 @@
             "timeout": 20
           }
         ]
+      },
+      {
+        "matcher": "Read|Grep|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py -3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" okuma || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/yh_kanca.py\" okuma",
+            "timeout": 20
+          }
+        ]
       }
     ]
   }

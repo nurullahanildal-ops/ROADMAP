@@ -8,6 +8,9 @@ EKO-BYN-2b: yinelemeler `<harita>/eko/yineleme.md` raporuna yazılır. Ölçüt:
 (skill / ajan açıklaması birebir aynı). Kancada yalnız içerik (olay + eşleştirici + komut) sayılır: kanca adı komuttan
 türetilir, ayrı işler aynı adı alabilir. Hiçbir araç silinmez ya da değiştirilmez; rapor yalnız öneri verir.
 
+EKO-BYN-4a: olay-kanca eşlemesi `<harita>/eko/kancalar.md` dosyasına yazılır: hangi olayda hangi kanca, eşleştiricisiz
+araç kancaları ve yinelenenler. Komut yazılmaz, ayar dosyası değiştirilmez. Eklenti kancaları envanterde yok.
+
 EKO-BYN-5a: yayımlanan yeteneğin kayıt şeması (`yetenek_dogrula`): kimlik, sürüm, izin ve doğrulama kanıtı tek kayıtta.
 Yayın koşulları (hazır sayılma) şemada değil, yayın kapısındadır (`yayimla`).
 
@@ -17,7 +20,10 @@ Komut: `python -m yolharitasi.eko.yetenek yayimla <id> --surum X [--karar K-…]
 
 EKO-BYN-6b: çağıracak taraf yeteneği yalnız `sec` ile alır; hazır olmayan ya da sürümü uymayan dönmez.
 
-EKO-BYN-5b: `ara` yayımlanmış katalogda arar, yalnız kimlik + özet döner (`yh eko yetenek ara "<metin>" [--json]`).
+EKO-BYN-5b: `ara` hazır yetenekleri metinle arar; yalnız kimlik ve özet döner.
+
+EKO-BYN-2c: `<harita>/eko/ajanlar.toml` ajanları skill / MCP adlarıyla eşler. `ajan_satirlari` koşu paketine yalnız işe
+eşleşen ajanın kurulu adlarını koyar; dosya yoksa ya da eşleşme yoksa satır çıkmaz.
 """
 
 from __future__ import annotations
@@ -28,7 +34,7 @@ import json
 import re
 import sys
 import tomllib
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
@@ -38,11 +44,16 @@ from .. import arac_envanter
 from ..ayar import yukle as ayar_yukle
 from ..bilgi import Karar, kararlar
 from ..hata import YhHata
+from ..metin import kokler
 from . import sema
 from .kapi import yerel_git
 
 DOSYA = "yetenekler.toml"
 RAPOR = "yineleme.md"
+AJANLAR = "ajanlar.toml"
+KANCALAR = "kancalar.md"
+# eşleştiricisi araç adını süzen olaylar: boş eşleştirici her araç çağrısında çalışır
+ARAC_OLAYLARI = ("PreToolUse", "PostToolUse", "PostToolUseFailure", "PermissionRequest")
 OLCUTLER = ("ad", "içerik", "işlev")
 YAYIN_DIZINI = "yayin"
 YAYIMLANAN = "yayimlanan"
@@ -240,6 +251,15 @@ def _islev(yol: Path) -> str:
     return " ".join(" ".join(parcalar).split()).strip("'\"").casefold()
 
 
+def _kanca_kayitlari(veri: Any) -> Iterator[tuple[str, str, str]]:
+    """Ayar belgesindeki (olay, eşleştirici, komut) üçlüleri; komutu boş kayıt sayılmaz."""
+    for olay, kumeler in veri["hooks"].items():
+        for kume in kumeler:
+            for h in kume.get("hooks", []):
+                if str(h.get("command", "")).strip():
+                    yield olay, kume.get("matcher", ""), str(h["command"])
+
+
 def _ayar_ozetleri(kalem: arac_envanter.Kalem) -> list[tuple[str, str]]:
     """MCP / kanca için (olay, hash): `Kalem.ayrinti` komutu kısalttığı için ayar dosyası yeniden okunur."""
     try:
@@ -248,11 +268,9 @@ def _ayar_ozetleri(kalem: arac_envanter.Kalem) -> list[tuple[str, str]]:
             ayar = veri["mcpServers"][kalem.ad]
             return [("", _hash(json.dumps(ayar, sort_keys=True).encode("utf-8")))] if ayar else [("", "")]
         return [
-            (olay, _hash(json.dumps([olay, kume.get("matcher", ""), h["command"]]).encode("utf-8")))
-            for olay, kumeler in veri["hooks"].items()
-            for kume in kumeler
-            for h in kume.get("hooks", [])
-            if str(h.get("command", "")).strip() and arac_envanter.kanca_adi(str(h["command"])) == kalem.ad
+            (olay, _hash(json.dumps([olay, eslestirici, komut]).encode("utf-8")))
+            for olay, eslestirici, komut in _kanca_kayitlari(veri)
+            if arac_envanter.kanca_adi(komut) == kalem.ad
         ]
     except (OSError, ValueError, LookupError, TypeError, AttributeError):
         return [("", "")]
@@ -326,6 +344,46 @@ def rapor(yinelenen: Iterable[Yineleme]) -> str:
     return "\n".join(satirlar + (bulgular or ["Yineleme yok."])) + "\n"
 
 
+def kanca_raporu(kalemler: Iterable[arac_envanter.Kalem], yinelenen: Iterable[Yineleme]) -> str:
+    """EKO-BYN-4a: olay-kanca eşlemesinin Markdown metni. Salt okur; komut ve dosya yolu yazılmaz."""
+    olaylar: dict[str, dict[str, int]] = {}
+    gorulen: set[Path] = set()
+    for k in kalemler:
+        if k.tur != "kanca" or k.kaynak.resolve() in gorulen:
+            continue
+        gorulen.add(k.kaynak.resolve())
+        try:
+            kayitlar = list(_kanca_kayitlari(json.loads(k.kaynak.read_text(encoding="utf-8"))))
+        except (OSError, ValueError, LookupError, TypeError, AttributeError):
+            continue
+        for olay, eslestirici, komut in kayitlar:
+            ad = arac_envanter.kanca_adi(komut).strip()
+            if sema.kayit_dogrula("mcp", {"ad": ad}):
+                continue
+            satir = f"- {ad} ({k.kapsam})"
+            suzgec = " ".join(str(eslestirici).split())
+            if olay in ARAC_OLAYLARI and suzgec in ("", "*", ".*"):
+                satir += " · eşleştirici yok: her araç çağrısında çalışır"
+            elif suzgec:
+                satir += f" · eşleştirici: `{suzgec}`"
+            sayilar = olaylar.setdefault(olay, {})
+            sayilar[satir] = sayilar.get(satir, 0) + 1
+    satirlar = [
+        "# Olay-kanca eşlemesi",
+        "",
+        "`yolharitasi.eko.yetenek` üretir. Yalnız ayar dosyalarındaki kancalar; eklenti kancaları yok.",
+        "Ayar dosyası değiştirilmez: değişiklik için önce fark gösterilir, onay alınır.",
+    ]
+    if not olaylar:
+        return "\n".join([*satirlar, "", "Kanca yok."]) + "\n"
+    for olay, sayilar in sorted(olaylar.items()):
+        satirlar += ["", f"## {olay}", ""]
+        satirlar += [f"{s} ×{n}" if n > 1 else s for s, n in sorted(sayilar.items())]
+    yinelenenler = [f"- {' + '.join(y.kopyalar)} → {y.oneri}" for y in yinelenen if y.tur == "hook"]
+    satirlar += ["", "## Yinelenen", "", *(yinelenenler or ["Yineleme yok."])]
+    return "\n".join(satirlar) + "\n"
+
+
 def dok(kalemler: Iterable[arac_envanter.Kalem]) -> Dokum:
     """Envanter kalemlerinden şemaya uyan kayıtlar; sıra tür ve ada göre sabittir."""
     kapsamlar: dict[tuple[str, str, str], set[str]] = {}
@@ -361,12 +419,13 @@ def metin(dokum: Dokum) -> str:
 
 
 def kaydet(kok: Path, dizin: Path, ev: Path | None = None) -> Dokum:
-    """`kok` projesinin ve kullanıcının envanterini `dizin` altına yazar: kayıt ve yineleme raporu (LF)."""
+    """`kok` projesinin ve kullanıcının envanterini `dizin` altına yazar: kayıt, yineleme raporu ve olay-kanca eşlemesi (LF)."""
     kalemler = arac_envanter.envanter(kok, ev)
     dokum = replace(dok(kalemler), yinelenen=yineleme(kalemler))
     dizin.mkdir(parents=True, exist_ok=True)
     (dizin / DOSYA).write_bytes(metin(dokum).encode("utf-8"))
     (dizin / RAPOR).write_bytes(rapor(dokum.yinelenen).encode("utf-8"))
+    (dizin / KANCALAR).write_bytes(kanca_raporu(kalemler, dokum.yinelenen).encode("utf-8"))
     return dokum
 
 
@@ -500,9 +559,44 @@ def surum_uyar(surum: str, aralik: str) -> bool:
     return deger[1] or on_surum_istendi
 
 
-def _hazirlar(dizin: Path, desen: str) -> list[dict[str, Any]]:
-    """Yayım klasöründeki geçerli, `hazir` ve adı içeriğiyle tutan kayıtlar."""
-    sonuc: list[dict[str, Any]] = []
+def ajan_sec(dizin: Path, sorgu: str) -> dict[str, Any] | None:
+    """`sorgu` ile en çok ortak kökü olan ajan (eşitlikte dosyadaki ilk); ortak kök yoksa ya da dosya yoksa None."""
+    try:
+        belge = tomllib.loads((dizin / AJANLAR).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    aranan = kokler(sorgu)
+    en: tuple[int, dict[str, Any] | None] = (0, None)
+    kayitlar = belge.get("ajan")
+    for kayit in kayitlar if isinstance(kayitlar, list) else []:
+        if sema.kayit_dogrula("ajan", kayit):
+            continue
+        puan = len(aranan & kokler(" ".join(kayit.get(a, "") for a in ("ad", "rol", "aciklama"))))
+        if puan > en[0]:
+            en = (puan, kayit)
+    return en[1]
+
+
+def ajan_satirlari(kok: Path, dizin: Path, sorgu: str, ev: Path | None = None) -> list[str]:
+    """EKO-BYN-2c: paketin ajan satırı. Eşlemedeki adlardan yalnız bu makinede kurulu skill / MCP olanlar yazılır."""
+    ajan = ajan_sec(dizin, sorgu)
+    if ajan is None:
+        return []
+    kurulu = {(k.tur, k.ad.strip()) for k in arac_envanter.envanter(kok, ev)}
+    adlar = list(dict.fromkeys(ajan.get("skiller", [])))
+    bolumler = [
+        f"{etiket}: {', '.join(var)}"
+        for tur, etiket in (("skill", "beceri"), ("mcp", "mcp"))
+        if (var := [a for a in adlar if (tur, a) in kurulu])
+    ]
+    return [" · ".join([f"ajan: {ajan['ad']}", *bolumler])] if bolumler else []
+
+
+def _hazirlar(dizin: Path, desen: str) -> Iterator[dict[str, Any]]:
+    """Yayımlanmış, geçerli kayıtlar. Aday ve taslak hiç okunmaz.
+
+    Yayım klasörüne elle konan ya da bozulan kayıt (şema, `hazir` durumu, dosya adı tutmuyorsa) dönmez.
+    """
     for yol in (dizin / YAYIN_DIZINI / YAYIMLANAN).glob(desen):
         try:
             kayit = tomllib.loads(yol.read_text(encoding="utf-8"))
@@ -513,49 +607,47 @@ def _hazirlar(dizin: Path, desen: str) -> list[dict[str, Any]]:
             and kayit["durum"] == "hazir"
             and yol.name == f"{kayit['id']}@{kayit['surum']}.toml"
         ):
-            sonuc.append(kayit)
-    return sonuc
-
-
-def _sade(metin: str) -> str:
-    """Büyük / küçük harf ve Türkçe i ayrımı aramayı etkilemez."""
-    return metin.replace("İ", "i").casefold().replace("ı", "i")
-
-
-def ara(dizin: Path, sorgu: str) -> list[dict[str, str]]:
-    """EKO-BYN-5b: sorgunun her sözcüğünü taşıyan hazır yetenekler, kimlik sırasıyla; yalnız `id` ve `ozet`.
-
-    Her kimliğin en yüksek hazır sürümüne bakılır (aralıksız `sec` gibi: ön sürüm sayılmaz).
-    """
-    sozcukler = _sade(sorgu).split()
-    if not sozcukler:
-        raise YhHata("arama metni boş olamaz")
-    son: dict[str, dict[str, Any]] = {}
-    for kayit in sorted(_hazirlar(dizin, "*.toml"), key=lambda k: _sira(k["surum"])):
-        if surum_uyar(kayit["surum"], ""):
-            son[kayit["id"]] = kayit
-    sonuc: list[dict[str, str]] = []
-    for kimlik, kayit in sorted(son.items()):
-        alanlar = [kayit.get(a, "") for a in ("id", "ozet", "proje", "modul", "tur")]
-        alanlar += [*kayit.get("girdi", []), *kayit.get("cikti", [])]
-        yigin = _sade("\n".join(alanlar))
-        if all(s in yigin for s in sozcukler):
-            sonuc.append({"id": kimlik, "ozet": kayit.get("ozet", "")})
-    return sonuc
+            yield kayit
 
 
 def sec(dizin: Path, kimlik: str, aralik: str = "") -> dict[str, Any] | None:
-    """EKO-BYN-6b: `aralik`a uyan en yüksek hazır sürümün kaydı; yoksa None. Aday ve taslak hiç okunmaz.
-
-    Yayım klasörüne elle konan ya da bozulan kayıt (şema, `hazir` durumu, dosya adı tutmuyorsa) seçilmez.
-    """
+    """EKO-BYN-6b: `aralik`a uyan en yüksek hazır sürümün kaydı; yoksa None."""
     if not _KIMLIK.fullmatch(kimlik):
         raise YhHata(f"geçersiz yetenek kimliği: {kimlik}")
     surum_uyar("0.0.0", aralik)  # hiç kayıt olmasa da bozuk aralık söylensin
     uyan = [
-        k for k in _hazirlar(dizin, f"{kimlik}@*.toml") if k["id"] == kimlik and surum_uyar(k["surum"], aralik)
+        k
+        for k in _hazirlar(dizin, f"{kimlik}@*.toml")
+        if k["id"] == kimlik and surum_uyar(k["surum"], aralik)
     ]
     return max(uyan, key=lambda k: _sira(k["surum"]), default=None)
+
+
+def _sade(metin: str) -> str:
+    """Büyük / küçük harf ve Türkçe i ayrımı aramayı etkilemez ("onarımı" = "ONARIMI")."""
+    return metin.replace("İ", "i").casefold().replace("ı", "i")
+
+
+def ara(dizin: Path, aranan: str) -> list[dict[str, str]]:
+    """EKO-BYN-5b: her sözcüğü geçen hazır yetenekler, `{id, ozet}` olarak kimlik sırasıyla.
+
+    Yeteneğin en yüksek kesin sürümüne bakılır (`sec` ile aynı seçim); ön sürüm aranmaz.
+    """
+    sozcukler = _sade(aranan).split()
+    if not sozcukler:
+        raise YhHata('aranan metin boş: yh eko yetenek ara "<metin>"')
+    son: dict[str, dict[str, Any]] = {}
+    for kayit in _hazirlar(dizin, "*@*.toml"):
+        onceki = son.get(kayit["id"])
+        if surum_uyar(kayit["surum"], "") and (onceki is None or _sira(kayit["surum"]) > _sira(onceki["surum"])):
+            son[kayit["id"]] = kayit
+    bulunan: list[dict[str, str]] = []
+    for kimlik, kayit in sorted(son.items()):
+        alanlar = [kayit.get(a, "") for a in ("id", "proje", "modul", "tur", "ozet")]
+        yigin = _sade(" ".join([*alanlar, *kayit.get("girdi", []), *kayit.get("cikti", [])]))
+        if all(s in yigin for s in sozcukler):
+            bulunan.append({"id": kimlik, "ozet": kayit.get("ozet", "")})
+    return bulunan
 
 
 def main(argv: list[str] | None = None) -> int:

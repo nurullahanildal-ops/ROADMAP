@@ -1,0 +1,90 @@
+---
+tur: alan
+kategori: "[[Ekosistem]]"
+kod: EKO-IDX
+kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
+---
+# FAZ 5 Bilgi indeksi ve token (2. parça)
+
+- [x] **4b** İndeks sonu noktalı adı komşu dosyanın içeriğiyle kaydediyor [id:: eko-idx-4b] ^eko-idx-4b
+  - ust:: eko-idx-4
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/eko/indeks.py,tests/test_eko_indeks_buyuk.py
+  - sade:: Sonu noktalı dosya, aynı adlı komşusunun içeriğiyle kaydedilmesin
+  - kuyruk:: sonra
+  - bulundu:: eko-idx-4a
+  - oncelik:: P3
+  - kanit:: test 31/31 tests.test_altsurec_kodlama tests.test_eko_indeks tests.test_eko_indeks_buyuk · ruff/mypy temiz · dosya: motor/yolharitasi/eko/indeks.py, tests/test_eko_indeks_buyuk.py
+- [x] **8** Üç taban görevini indeksle yeni oturumlarda yinele [id:: eko-idx-8] [dependsOn:: eko-idx-9, eko-idx-10] ^eko-idx-8
+  - efor:: sonnet-medium
+  - dosyalar:: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+  - sade:: Okuma azalıyor mu diye aynı üç iş yeni oturumlarda baştan yapılsın
+  - kuyruk:: sonra
+  - bulundu:: eko-idx-5a
+  - karar:: K-0907
+  - oncelik:: P0
+  - sorun:: S-0239
+  - bulunan:: 1/1
+  - sorun:: S-0241
+  - surucu:: eko yinele yol-haritasi/rapor/eko-idx-1b-taban.json yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+  - kanit:: ölçüm: 3 oturum, 35 okuma çağrısı, 104399 bayt (taban 36 çağrı, 109920 bayt; −%5); yöntem taban oturumlarında birebir doğrulandı · dosya: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+- [x] **9** Üç taban görevini eski kopyada yeni oturum olarak başlatan sürücü komutu [id:: eko-idx-9] ^eko-idx-9
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/eko/yineleme.py,tests/test_eko_yineleme.py,motor/yolharitasi/cli.py,yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+  - sade:: Okuma ölçümü için üç eski iş elle uğraşmadan yeni oturumlarda baştan koşulabilsin
+  - kuyruk:: sonra
+  - bulundu:: eko-idx-8
+  - karar:: K-0909
+  - oncelik:: P3
+  - kanit:: test 1546 koşu, tek hata (encoding) düzeltildi; sonra test 6/6 tests.test_eko_yineleme tests.test_altsurec_kodlama · ruff/mypy temiz · --kuru üç görevi doğruladı, gerçek oturum başlatılmadı · dosya: motor/yolharitasi/eko/yineleme.py, tests/test_eko_yineleme.py, motor/yolharitasi/cli.py, yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+- [ ] **11** İndeksi okuma akışına sok ve yeniden ölç [id:: eko-idx-11] [dependsOn:: eko-idx-12] ^eko-idx-11
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/eko/baglam.py, motor/yolharitasi/eko/indeks.py, motor/yolharitasi/kos.py, tests/test_eko_baglam.py
+  - sade:: Ajanlar indeksi bir kez kullanıp bırakıyor; sonuç işe girsin, sonra yeniden ölçülsün
+  - kuyruk:: sonra
+  - bulundu:: eko-idx-5a
+  - karar:: K-0915
+  - bulunan:: 0/1
+  - oncelik:: P3
+- [ ] **12** Yinelenen oturumlara indeks satırlarını ver (yeniden ölçüm için) [id:: eko-idx-12] ^eko-idx-12
+  - kabul:: yineleme istemi indeks satırlarını içerir (test); üç görev yeniden koşulup tabloya yazılır
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/eko/yineleme.py,tests/test_eko_yineleme.py,yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+  - sade:: Yeni ölçüm oturumları da okunacak satır bilgisini baştan alsın
+  - kuyruk:: sonra
+  - bulundu:: eko-idx-11
+  - karar:: K-0917
+  - surucu:: eko yinele yol-haritasi/rapor/eko-idx-1b-taban.json yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+  - sorun:: S-0243
+  - [x] **12a** Hazır indeks satırı kodunu doğrula, commit'e hazırla [id:: eko-idx-12a] ^eko-idx-12a
+    - kabul:: test_eko_yineleme ve test_eko_baglam geçer; ruff ve mypy temiz; çalışma ağacından 'eko yinele --kuru' üç görevi hatasız listeler (EKO-IDX-2a commit 0736ee33, oturum kimliği değil)
+    - boyut:: S
+    - efor:: sonnet-medium
+    - dosyalar:: motor/yolharitasi/eko/yineleme.py,tests/test_eko_yineleme.py
+    - sade:: Yazılmış ama kaydedilmemiş düzeltme sınansın ki sürücü eski hatalı kodu koşmasın
+    - kanit:: test 440/440 tests.test_eko*, test_kos, test_kos_d, test_kos_isabet (yineleme ve baglam dahil) · test 32/32 tests.test_eko_yineleme, test_eko_baglam, test_altsurec_kodlama · ruff/mypy temiz · eko yinele --kuru rc=0: EKO-IDX-2a 0736ee33, EKO-VRZ-1a 4ba66923, EKO-VRZ-3a fc9994d5 · yineleme.py commit'siz baglam.paket_satirlari'na bağlı, birlikte commit'lenmeli · dosya: motor/yolharitasi/eko/yineleme.py, tests/test_eko_yineleme.py, motor/yolharitasi/eko/baglam.py, motor/yolharitasi/eko/indeks.py, motor/yolharitasi/kos.py, tests/test_eko_baglam.py
+  - [x] **12b** Üç taban görevini indeks satırlı istemle yeniden koş [id:: eko-idx-12b] [dependsOn:: eko-idx-12a] ^eko-idx-12b
+    - kabul:: commit'li kodla 'eko yinele' koşulur; _durum/eko/yineleme.jsonl'de üç görev dönüş 0 ve indeks_satiri > 0; ÖLÇÜME SAYILMAZ satırı yok
+    - boyut:: M
+    - efor:: sonnet-medium
+    - dosyalar:: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+    - sade:: Üç eski görev, okunacak satırlar baştan verilerek yeniden çalıştırılsın
+    - karar:: K-0919
+    - sorun:: S-0245
+    - bulunan:: 1/1
+    - surucu:: eko yinele yol-haritasi/rapor/eko-idx-1b-taban.json yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+    - kanit:: ölçüm: 3 oturum yinelendi (kod 1a0f3ae4), üçü dönüş 0, indeks satırı 2/3/3, ÖLÇÜME SAYILMAZ yok; kayıt yol-haritasi/_durum/eko/yineleme.jsonl · dosya: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+  - [ ] **12c** Yeniden ölçüm sonucunu tabloya yaz ve tabanla kıyasla [id:: eko-idx-12c] [dependsOn:: eko-idx-12b] ^eko-idx-12c
+    - kabul:: raporun 'İndeks satırlı yeniden ölçüm' bölümünde üç görevin okuma çağrısı / baytı / token tablosu ve taban ile yüzde fark; 'henüz koşulmadı' notu kalkar
+    - boyut:: S
+    - efor:: sonnet-medium
+    - dosyalar:: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
+    - sade:: Yeni ölçüm sayıları rapora yazılsın, eskisiyle karşılaştırılsın
+    - oncelik:: P3
+- [x] **13** Okuma kancasını kullanıcı kurulumuna da ekle (kur_kullanici) [id:: eko-idx-13] ^eko-idx-13
+  - efor:: sonnet-medium
+  - dosyalar:: kur_kullanici.py,tests/test_eklenti.py
+  - sade:: Okuma ölçümü bu makinede de kendiliğinden çalışsın diye kurulum güncellensin
+  - kuyruk:: sonra
+  - bulundu:: eko-idx-6
+  - kanit:: test 137/137 tests.test_eklenti tests.test_kur tests.test_kur_hesap tests.test_baslatici ve diğer kurulum testleri · ruff/mypy temiz · dosya: kur_kullanici.py, tests/test_eklenti.py · kişi kurulumu: kur_kullanici.py çalıştırılınca eklenir

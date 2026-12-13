@@ -31,7 +31,7 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - oncelik:: P1
     - makine:: ana
     - kanit:: dosya: motor/yolharitasi/eko/kaynak.py, tests/test_eko_kaynak.py · test 6/6 (test_eko_kaynak + test_altsurec_kodlama) · ruff ve mypy temiz · gerçek VAREZ arbiter'ı okundu: ölçüm: vram_free 9135 MB, flux sığmıyor
-- [ ] **3** Model kataloğu [id:: eko-vrz-3] [dependsOn:: eko-vrz-1] ^eko-vrz-3
+- [x] **3** Model kataloğu [id:: eko-vrz-3] [dependsOn:: eko-vrz-1] ^eko-vrz-3
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
   - [x] **3a** Tarayıcı [id:: eko-vrz-3a] ^eko-vrz-3a
@@ -40,10 +40,10 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: dosya: motor/yolharitasi/eko/model.py, tests/test_eko_model.py · test 8/8 (test_eko_model + test_altsurec_kodlama) · ruff ve mypy temiz · gerçek makinede ölçüm: 2 LM Studio modeli, 0 hata; Ollama manifesti yok, ek klasör ayarı henüz boş
-    - bulunan:: 0/1
-  - [?] **3b** Katalog ve yineleme [id:: eko-vrz-3b] [dependsOn:: eko-vrz-3a] ^eko-vrz-3b
+    - bulunan:: 1/1
+  - [x] **3b** Katalog ve yineleme [id:: eko-vrz-3b] [dependsOn:: eko-vrz-3a] ^eko-vrz-3b
     - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
-    - dosyalar:: motor/yolharitasi/eko/model.py, yol-haritasi/eko/modeller.toml, tests/test_eko_model.py
+    - dosyalar:: motor/yolharitasi/eko/model.py, yol-haritasi/eko/modeller.toml, tests/test_eko_model.py, motor/yolharitasi/eko/sema.py
     - efor:: sonnet-medium
     - oncelik:: P1
     - soru:: Bilgisayarlardaki yapay zekâ modellerinin listesini tutacağım. Her modelin parmak izi, boyutu ve hangi bilgisayarda olduğu da yazılacak. Listenin kurallarını tutan ortak dosya bu bilgileri henüz tanımıyor ve o dosya bu işe verilenler arasında değil. Ona da küçük bir ekleme yapayım mı?
@@ -51,59 +51,73 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
     - secenek:: Hayır, bilgileri açıklama yazısının içine sıkıştır
     - oneri:: Evet, ortak kural dosyasına bu bilgileri ekle
     - soru_makine:: ana
-- [ ] **4** Kaynak tabanlı yönlendirme [id:: eko-vrz-4] [dependsOn:: eko-vrz-2, eko-vrz-3] ^eko-vrz-4
+    - karar:: K-0887
+    - kanit:: dosya: motor/yolharitasi/eko/model.py, motor/yolharitasi/eko/sema.py (K-0887 onayı), yol-haritasi/eko/modeller.toml, tests/test_eko_model.py · test 92/92 (test_eko_model, test_altsurec_kodlama, test_eko_sema, test_eko_sema_uyari, test_eko_katalog, test_eko_yetenek, test_eko_motor_kaydi_12b) · ruff ve mypy temiz · ölçüm: gerçek makinede 2 model yazıldı, 0 hata, 0 yineleme
+    - bulunan:: 1/1
+- [x] **4** Kaynak tabanlı yönlendirme [id:: eko-vrz-4] [dependsOn:: eko-vrz-2, eko-vrz-3] ^eko-vrz-4
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **4a** Dağıtım [id:: eko-vrz-4a] [dependsOn:: eko-ckr-3a, eko-vrz-2a] ^eko-vrz-4a
+  - [x] **4a** Dağıtım [id:: eko-vrz-4a] [dependsOn:: eko-ckr-3a, eko-vrz-2a] ^eko-vrz-4a
     - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
-    - dosyalar:: motor/yolharitasi/eko/koordinator.py, tests/test_eko_koord.py
+    - dosyalar:: motor/yolharitasi/eko/koordinator.py, tests/test_eko_koord.py, motor/yolharitasi/ekip_uzak.py
     - efor:: sonnet-medium
     - oncelik:: P1
     - not:: İkinci dağıtıcı yazılmaz: dağıtım kuralı EKO-CKR-3a'da; bu madde yalnız arbiter görüntüsünü (VRAM, commit belleği) nabza ve koordinatör girdisine katar (K-0655)
-- [ ] **5** Jarvis köprüsü [id:: eko-vrz-5] [dependsOn:: eko-vrz-1] ^eko-vrz-5
+    - karar:: K-0893
+    - kanit:: dosya: motor/yolharitasi/eko/koordinator.py, motor/yolharitasi/ekip_uzak.py (K-0893 onayı), tests/test_eko_koord.py · test 138/138 (test_altsurec_kodlama, test_eko_koord, test_ekip_uzak, test_ekip_kos, test_ekip_esit, test_ekip_gorunum, test_ekip_terk, test_operasyon) · ruff ve mypy temiz · sınır: nabızdaki kaynak alanı uçtan uca sınanmadı, nabiz_kaynagi sınandı
+- [x] **5** Jarvis köprüsü [id:: eko-vrz-5] [dependsOn:: eko-vrz-1] ^eko-vrz-5
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **5a** Jarvis → yh [id:: eko-vrz-5a] [dependsOn:: eko-vrz-7a] ^eko-vrz-5a
+  - [x] **5a** Jarvis → yh [id:: eko-vrz-5a] [dependsOn:: eko-vrz-7a] ^eko-vrz-5a
     - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
-    - dosyalar:: motor/yolharitasi/cli.py
+    - dosyalar:: motor/yolharitasi/cli.py,motor/yolharitasi/eko/katalog.py,tests/test_eko_json.py
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **6** Çapraz proje sorun yürütme [id:: eko-vrz-6] [dependsOn:: eko-vrz-4] ^eko-vrz-6
+    - karar:: K-0911
+    - kanit:: dosya: motor/yolharitasi/cli.py · dosya: motor/yolharitasi/eko/katalog.py · test 1539/1539 (etkilenen 144 dosya, 6 atlandı) · ruff ve mypy 190 dosya temiz · ölçüm: gerçek haritada sor projeler --json çalıştı · sınır: VAREZ tarafı bu komutu henüz çağırmıyor (K-0911)
+- [x] **6** Çapraz proje sorun yürütme [id:: eko-vrz-6] [dependsOn:: eko-vrz-4] ^eko-vrz-6
   - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
   - efor:: sonnet-medium
-  - [ ] **6a** Tek sorun, bağlı doğrulama [id:: eko-vrz-6a] ^eko-vrz-6a
+  - [x] **6a** Tek sorun, bağlı doğrulama [id:: eko-vrz-6a] ^eko-vrz-6a
     - kaynak:: [[F-0080 FAZ 8 VAREZ tam entegrasyon kaynak adaptörü]]
     - dosyalar:: motor/yolharitasi/eko/grafik.py, motor/yolharitasi/eko/koordinator.py, tests/test_eko_koord.py
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **7** Orkestrasyon köprüsü [id:: eko-vrz-7] ^eko-vrz-7
+    - kanit:: test 39/39 (test_altsurec_kodlama, test_eko_grafik, test_eko_koord, test_eko_motor_kaydi_12b); ruff temiz; mypy 188 dosya temiz; dosya: motor/yolharitasi/eko/koordinator.py
+    - bulunan:: 1/1
+- [x] **7** Orkestrasyon köprüsü [id:: eko-vrz-7] ^eko-vrz-7
   - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
   - efor:: sonnet-medium
-  - [ ] **7a** Durum ucu JSON [id:: eko-vrz-7a] ^eko-vrz-7a
+  - [x] **7a** Durum ucu JSON [id:: eko-vrz-7a] ^eko-vrz-7a
     - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
     - sade:: durum sorgusu Varez'in okuyacağı sabit biçimde döner
     - dosyalar:: motor/yolharitasi/cli.py, tests/test_eko_json.py
     - efor:: sonnet-medium
     - karar:: K-0663
     - oncelik:: P2
-  - [ ] **7b** Üst iş DAG'ı [id:: eko-vrz-7b] [dependsOn:: eko-vrz-7a, eko-ckr-11a] ^eko-vrz-7b
+    - kanit:: dosya: motor/yolharitasi/cli.py, tests/test_eko_json.py · test 1536/1536 (eko-vrz-7a etkilenen takım, 6 atlandı) · ruff ve mypy temiz · ölçüm: gerçek haritada sor durum --json 1291/1316 madde döndürdü · sınır: Varez tarafından çağrılarak denenmedi (EKO-VRZ-5a)
+  - [x] **7b** Üst iş DAG'ı [id:: eko-vrz-7b] [dependsOn:: eko-vrz-7a, eko-ckr-11a] ^eko-vrz-7b
     - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
     - sade:: şirket üst işi alt işleri proje haritalarında açar, bağımsız dallar paralel
     - dosyalar:: motor/yolharitasi/eko/dag.py, tests/test_eko_dag.py
     - efor:: sonnet-medium
     - oncelik:: P2
-  - [ ] **7c** Proje yönlendirici [id:: eko-vrz-7c] [dependsOn:: eko-vrz-7b, eko-byn-5b] ^eko-vrz-7c
+    - kanit:: dosya: motor/yolharitasi/eko/dag.py · dosya: tests/test_eko_dag.py · test 21/21 (test_eko_dag, test_eko_sirket, test_altsurec_kodlama) · ruff ve mypy 191 dosya temiz · sınır: kitaplık işlevi (dag.ac, dag.ilerlet), CLI komutu yok; kurgu projelerle sınandı, gerçek şirket haritasında koşulmadı; yeni alt iş açılışı ile [!] yazılması arasında kısa aralık var
+  - [x] **7c** Proje yönlendirici [id:: eko-vrz-7c] [dependsOn:: eko-vrz-7b, eko-byn-5b] ^eko-vrz-7c
     - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
     - sade:: cümleden aday proje ve yetenek bulunur, belirsizse tek soru
     - dosyalar:: motor/yolharitasi/eko/yonlendir.py, tests/test_eko_yonlendir.py
     - efor:: sonnet-medium
     - oncelik:: P3
-  - [ ] **7d** Senaryo testleri [id:: eko-vrz-7d] [dependsOn:: eko-vrz-7c] ^eko-vrz-7d
+    - kanit:: dosya: motor/yolharitasi/eko/yonlendir.py · dosya: tests/test_eko_yonlendir.py · test 11/11 (test_eko_yonlendir, test_altsurec_kodlama) ve 64/64 (tarama testleri, test_eko_grafik) · ruff temiz, mypy 192 dosya temiz · sınır: kitaplık işlevi (yonlendir.yonlendir), CLI komutu yok; kurgu veriyle sınandı, gerçek katalogda koşulmadı
+  - [x] **7d** Senaryo testleri [id:: eko-vrz-7d] [dependsOn:: eko-vrz-7c] ^eko-vrz-7d
     - kaynak:: [[F-0090 Varez orkestrasyon köprüsü]]
     - sade:: Arduino ve çok departman senaryosu kurgu veriyle uçtan uca geçer, motor deposu yazılmaz
     - dosyalar:: tests/test_eko_senaryo.py
     - efor:: sonnet-medium
     - oncelik:: P3
+    - kanit:: dosya: tests/test_eko_senaryo.py · test 3/3 (test_eko_senaryo, test_altsurec_kodlama) · ruff ve mypy temiz · sınır: kurgu veri, sahte arbiter; gerçek VAREZ okunmadı; yönlendir/DAG CLI'ye bağlı değil, kitaplık işleviyle sınandı
+    - bulunan:: 1/1
 - [x] **8** VAREZ haritasına Jarvis ve model kataloğu fikirlerini yaz [id:: eko-vrz-8] ^eko-vrz-8
   - kabul:: Kişi onayıyla yh fikir --motor varez iki kez koşar (Jarvis proje listesi; model kataloğu birleşimi); K-0875 vekil cevabıdır, kişi onayı değildir.
   - efor:: sonnet-medium
@@ -115,3 +129,8 @@ Amaç: Arbiter, model kataloğu, kaynak tabanlı yönlendirme, Jarvis köprüsü
   - karar:: K-0877
   - onay:: kişi 2026-12-11 panelden: onay
   - kanit:: dosya: C:/Projeler/Varez Şirket/docs/yol-haritasi/fikirler/F-0002 Jarvis proje listesini yh'den okusun.md; dosya: C:/Projeler/Varez Şirket/docs/yol-haritasi/fikirler/F-0003 Model kataloğu yerel model envanteri ve dosya düzeniyle birleşsin.md; kişi onayı 2026-12-11 panelden; yh fikir --motor varez iki kez koştu
+- [x] **11** Çözüm: Skill önerisi: «eko-vrz» iş türü tekrarlıyor [id:: eko-vrz-11] ^eko-vrz-11
+  - oncelik:: P2
+  - sorun:: S-0231
+  - karar:: K-0891
+  - kanit:: dosya: .claude/skills/eko-vrz/SKILL.md · andığı kod ve test yolları denetlendi (eksik yok), satır sonu LF · test 6/6 (test_eko_kaynak + test_altsurec_kodlama) · skill-creator eval'i koşulmadı

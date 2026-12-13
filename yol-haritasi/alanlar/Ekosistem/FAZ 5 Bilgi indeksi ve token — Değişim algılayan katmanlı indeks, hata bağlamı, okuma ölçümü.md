@@ -18,7 +18,7 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 2648/2648 (15 atlandı; etkilenen liste + test_eko_okuma); test_eko_okuma 6/6; ruff temiz; mypy motor 188 dosya temiz; dosya: motor/yolharitasi/eko/okuma.py, motor/yolharitasi/olcum.py, tests/test_eko_okuma.py; kanca bağlaması EKO-IDX-6
-    - bulunan:: 0/1
+    - bulunan:: 1/1
   - [x] **1b** Taban [id:: eko-idx-1b] [dependsOn:: eko-idx-1a] ^eko-idx-1b
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: yol-haritasi/rapor/
@@ -26,7 +26,7 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
     - oncelik:: P1
     - not:: ilgili: YAY-HER-13 (aynı ölçüm yöntemi; bağımlılık değil)
     - kanit:: test 6/6 (tests.test_eko_okuma); ölçüm: 3 indekssiz oturum, 36 okuma çağrısı, 109920 bayt; dosya: yol-haritasi/rapor/eko-idx-1b-taban.md, yol-haritasi/rapor/eko-idx-1b-taban.json
-- [ ] **2** Metadata / hash indeksi [id:: eko-idx-2] ^eko-idx-2
+- [x] **2** Metadata / hash indeksi [id:: eko-idx-2] ^eko-idx-2
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
   - [x] **2a** İlk indeks [id:: eko-idx-2a] [dependsOn:: eko-dsk-2a] ^eko-idx-2a
@@ -50,50 +50,66 @@ Amaç: Değişim algılayan katmanlı indeks, hata bağlamı, okuma ölçümü �
     - efor:: sonnet-medium
     - oncelik:: P1
     - kanit:: test 18/18 (tests.test_altsurec_kodlama tests.test_eko_indeks); ruff ve mypy temiz (185 dosya); dosya: motor/yolharitasi/eko/indeks.py, tests/test_eko_indeks.py
-  - [ ] **2d** Sembol indeksi [id:: eko-idx-2d] [dependsOn:: eko-idx-2c] ^eko-idx-2d
+  - [x] **2d** Sembol indeksi [id:: eko-idx-2d] [dependsOn:: eko-idx-2c] ^eko-idx-2d
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: motor/yolharitasi/eko/indeks.py, motor/yolharitasi/cli.py, tests/test_eko_indeks.py
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **3** Katmanlı bağlam [id:: eko-idx-3] [dependsOn:: eko-idx-2] ^eko-idx-3
+    - kanit:: test 22/22 tests.test_eko_indeks · paket listesi 1513 test OK (6 atlandı) · ruff/mypy temiz · dosya: motor/yolharitasi/eko/indeks.py, motor/yolharitasi/cli.py, tests/test_eko_indeks.py
+- [x] **3** Katmanlı bağlam [id:: eko-idx-3] [dependsOn:: eko-idx-2] ^eko-idx-3
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
-  - [ ] **3a** 0–4 katman [id:: eko-idx-3a] ^eko-idx-3a
+  - [x] **3a** 0–4 katman [id:: eko-idx-3a] ^eko-idx-3a
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: motor/yolharitasi/eko/baglam.py, motor/yolharitasi/katman.py, tests/test_eko_baglam.py
     - efor:: sonnet-medium
     - oncelik:: P1
-  - [ ] **3b** Hata bağlamı [id:: eko-idx-3b] [dependsOn:: eko-idx-3a] ^eko-idx-3b
+    - kanit:: test 11/11 tests.test_eko_baglam · paket listesi 3303 test OK (13 atlandı) · ruff/mypy temiz · dosya: motor/yolharitasi/eko/baglam.py, tests/test_eko_baglam.py
+  - [x] **3b** Hata bağlamı [id:: eko-idx-3b] [dependsOn:: eko-idx-3a] ^eko-idx-3b
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - dosyalar:: motor/yolharitasi/eko/baglam.py, motor/yolharitasi/cli.py, tests/test_eko_baglam.py
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **4** Büyük ağaç ve uç durum testleri [id:: eko-idx-4] [dependsOn:: eko-idx-2] ^eko-idx-4
+    - kanit:: test 1531/1531 (6 atlandı) bağlı test listesi, tests.test_eko_baglam dahil · ruff/mypy temiz · dosya: motor/yolharitasi/eko/baglam.py, motor/yolharitasi/cli.py, tests/test_eko_baglam.py
+- [x] **4** Büyük ağaç ve uç durum testleri [id:: eko-idx-4] [dependsOn:: eko-idx-2] ^eko-idx-4
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
-  - [ ] **4a** 100k dosya [id:: eko-idx-4a] ^eko-idx-4a
+  - [x] **4a** 100k dosya [id:: eko-idx-4a] ^eko-idx-4a
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - sade:: ilk ve artımlı süre; Windows yol uç durumları
     - dosyalar:: tests/test_eko_indeks_buyuk.py
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **5** Tasarruf karşılaştırması [id:: eko-idx-5] [dependsOn:: eko-idx-1, eko-idx-3] ^eko-idx-5
+    - kanit:: test 7/7 tests.test_eko_indeks_buyuk (YH_BUYUK_DOSYA=100000) · ölçüm: 100001 dosya, ilk 35.0 sn, artımlı değişiklik yok 3.8 sn, 11 değişen 3.7 sn · tests.test_altsurec_kodlama 1/1 · ruff/mypy temiz · dosya: tests/test_eko_indeks_buyuk.py
+    - bulunan:: 1/1
+- [x] **5** Tasarruf karşılaştırması [id:: eko-idx-5] [dependsOn:: eko-idx-1, eko-idx-3] ^eko-idx-5
   - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
   - efor:: sonnet-medium
-  - [ ] **5a** Gerçek karşılaştırma [id:: eko-idx-5a] ^eko-idx-5a
+  - [x] **5a** Gerçek karşılaştırma [id:: eko-idx-5a] [dependsOn:: eko-idx-8] ^eko-idx-5a
     - kaynak:: [[F-0077 FAZ 5 Bilgi indeksi ve token metadata hash indeksi]]
     - sade:: aynı 3 görev indeksle; okunan bayt / token farkı; vektör DB kararı ancak ölçümle
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
-- [ ] **6** Okuma günlüğü kancasını bağla (PostToolUse) [id:: eko-idx-6] ^eko-idx-6
+    - karar:: K-0903
+    - sorun:: S-0239
+    - bulunan:: 1/2
+    - kanit:: ölçüm: 3 görev indeksli 35 okuma çağrısı 104399 bayt, taban 36 çağrı 109920 bayt (−%5); oturum girdisi 1438439 / 1292542 (+%11); yüzdeler yeniden hesaplandı · karar: vektör DB kurulmaz (kazanç ölçülmedi, indeks okuma akışına girmiyor) · dosya: yol-haritasi/rapor/eko-idx-5a-karsilastirma.md
+- [x] **6** Okuma günlüğü kancasını bağla (PostToolUse) [id:: eko-idx-6] ^eko-idx-6
   - efor:: sonnet-medium
-  - dosyalar:: hooks/hooks.json,hooks/yh_kanca.py
+  - dosyalar:: hooks/hooks.json, hooks/yh_kanca.py, tests/test_eko_okuma.py
   - sade:: Okuma ölçümü her araçtan sonra kendiliğinden çalışsın; taban ölçümden önce gerekli
   - kuyruk:: sonra
   - bulundu:: eko-idx-1a
   - oncelik:: P3
-- [ ] **7** Çözüm: Skill önerisi: «eko-idx» iş türü tekrarlıyor [id:: eko-idx-7] ^eko-idx-7
+  - kanit:: test 104/104 tests.test_eko_okuma tests.test_altsurec_kodlama tests.test_baslatici tests.test_eklenti tests.test_kanca_sikistirma tests.test_koruma tests.test_satir_sonu_lf tests.test_altsurec_temp tests.test_acik_stdin tests.test_sure_siniri_onlem · ruff/mypy temiz · dosya: hooks/hooks.json, hooks/yh_kanca.py, tests/test_eko_okuma.py
+  - bulunan:: 1/1
+- [x] **7** Çözüm: Skill önerisi: «eko-idx» iş türü tekrarlıyor [id:: eko-idx-7] ^eko-idx-7
   - oncelik:: P2
   - sorun:: S-0223
   - karar:: K-0883
+  - kanit:: test 28/28 tests.test_skill_sozlesme_eko40 tests.test_skill_tetik_25 tests.test_skill_tur_bag_119 tests.test_skill_saglik_64a tests.test_paket_skill_64c tests.test_skill_madde_155 · skill'de anılan yollar var · dosya: .claude/skills/eko-idx/SKILL.md
+- [x] **10** Çözüm: yh kos teşhis (hata): komut hazır ama koşu sürücüsü onu hiç çağırmıyor, madde yine oturum açamayan işçiye gidiyor; üç ot [id:: eko-idx-10] ^eko-idx-10
+  - oncelik:: P0
+  - sorun:: S-0241
+  - kanit:: test 300/300 (kos.sur ve esdongu kullanan modüller, 2 atlama) ve 10/10 tests.test_eko_yineleme tests.test_altsurec_kodlama · ruff/mypy temiz · --kuru üç görevi doğruladı, gerçek oturum başlatılmadı · dosya: motor/yolharitasi/eko/yineleme.py, motor/yolharitasi/kos.py, tests/test_eko_yineleme.py, yol-haritasi/rapor/eko-idx-5a-hazirlik.md

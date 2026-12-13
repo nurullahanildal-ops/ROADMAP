@@ -276,13 +276,11 @@ Slash komutları (`commands/*.md` ön bilgisinden üretilir; README ile aynı ta
 | Komut | Ne yapar |
 |---|---|
 | `/yh-fikir` | Yeni fikir: soru turu, araştırma, haritaya yerleştirme |
-| `/yh-gece` | Gece koşusu: limitte bekler, sabaha rapor bırakır |
 | `/yh-ikinci` | İkinci ajan: koşu sürerken seçtiğin madde, çakışma denetimiyle |
-| `/yh-kos` | Gündüz koşusu: alt ajan zinciri, sen yazınca durur |
+| `/yh-kos` | Koşu: işler sırayla yürür, sen durdurana kadar sürer (dur, durum) |
 | `/yh-sorgula` | Yanlış kararı ve yanıltıcı belgeyi kod yazılmadan yakala |
 | `/yh-soru` | Ters giden konuyu teşhis et: kanıt, kök neden, soru turu, fikre devir |
-| `/yh-tumyapilanlar` | Başından beri yapılanların tamamı |
-| `/yh-yapilanlar` | Son koşuda yapılanlar, sade dille |
+| `/yh-yapilanlar` | Son koşuda yapılanlar, sade dille (tum = başından beri) |
 | `/yh` | Kaldığın yerden sür (boş = devam) |
 | `/yh <ID>` | O maddeyi başlat |
 | `/yh sorular` | Bekleyen soruları tek turda sor |
@@ -414,7 +412,7 @@ Claude kişiye soru sormadan önce soruyu süzgece verir:
 - **Vekil (F-0084):** kişi ayarı `~/.yolharitasi/kisi.toml` `[vekil] acik = true` (`yh vekil ac`, makine başına; depo tek başına
   açamaz). Yeni kritik olmayan soru süzgeçte, kutuda bekleyen soru sürücünün her madde seçiminde ve limit bekleyişinde önerilen
   seçenekle cevaplanır (`vekil.py`, `yh vekil`; model çağrılmaz, karar `kaynak: vekil`). Kişiye kalır: amaç / kapsam, para /
-  hesap / yayın, gizli bilgi, silme, kişi ve korunan yol kapısı, izin denetiminin durdurduğu iş, "ben yaparım" cevabı, hat
+  hesap / yayın, gizli bilgi, silme, kişi ve korunan yol kapısı, korunan dosyayı anan soru (S-0247), izin denetiminin durdurduğu iş, "ben yaparım" cevabı, hat
   aşaması onayı, vekilin bir kez cevaplayıp yeniden gelen sorusu. Ekip kipinde soruyu soran makine, işaretsizse ana cevaplar.
 - **Soru turu:** bekleyen sorular alana göre gruplanır ve tek seferde sorulur. Oturum başında ya da kişi "benden ne bekliyorsun?"
   deyince gelir.
@@ -1452,7 +1450,7 @@ Kod yazılmadan önce yapılacak her şey sırayla, Claude'un sorularıyla kurul
   (`/yh-kos`, `/yh-kos gece`) ayarı kendisi okur; `yh kos durum` yuva başına satır verir. Ayrıntı `skills/yh/reference/kos.md`.
 - **Deney (MOT-KOS-1a):** Agent `model` alt ajanda uygulanıyor (haiku, sonnet doğrulandı); `effort` içeriden görünmüyor, en iyi
   çaba sayılır; iç içe ajan kanca + auto mod yüzünden güvenilmez: zincir tek düzey. Ayrıntı ve alt ajan sözleşmesi
-  `skills/yh/reference/kos.md`; komut `commands/yh-kos.md` (gündüz sürücü) ve `commands/yh-gece.md` (gece sürücü); ikinci ajan `commands/yh-ikinci.md`. §9'daki "model seçimini otomatikleştirmek" notu bununla karşılanır.
+  `skills/yh/reference/kos.md`; komut `commands/yh-kos.md` (tek sürücü; gündüz / gece ayrımı yok, MOT-KOS-128c); ikinci ajan `commands/yh-ikinci.md`. §9'daki "model seçimini otomatikleştirmek" notu bununla karşılanır.
 - **Ölçüm (MOT-KOS-1h, 2026-11-27):** ana sohbet baytı / madde, elle kart ↔ zincir. Zincir ana sohbeti madde başına ortanca
   ≈ 11,8 kat az bayt alır (toplam); küçük maddede fark kaybolur.
   - Yöntem: Claude Code oturum dökümleri (`~/.claude/projects/<proje>/*.jsonl` + `<oturum>/subagents/agent-*.jsonl`). Sayılan: kullanıcı
@@ -1686,8 +1684,9 @@ Kategori `EKO`, FAZ başına bir fikir, bir alan, bir kilometre taşı.
   - İskelet (EKO-DSK-2a, ana makine): üst klasörler kuruldu, kökte `.git` yok. `00`, `01`, `02`, `04` boştur;
     içerik taşıma dalgalarıyla (EKO-DSK-3) ve indeksle gelir. `ROADMAP\` alt klasörü taşımada oluşur.
 - **Beyin:**
-  - Genel beyin metni `eko/beyin/GENEL.md` (≤150 satır). `C:\VAREZ-SIRKET\CLAUDE.md` onu yalnız `@` ile içe aktarır;
-    üst dizin yükleme ve `@` resmî belgeyle doğrulanır (EKO-BYN-1a).
+  - Genel beyin metni `eko/beyin/GENEL.md` (≤150 satır). `C:\VAREZ-SIRKET\CLAUDE.md` onu gömülü taşır (başlıklar bir
+    düzey aşağı), `@` ile içe aktarmaz: çalışma dizini dışına çıkan `@` onaysız projede ve `claude -p` işçisinde yüklenmez
+    (EKO-BYN-7a ölçümü). Asıl kaynak GENEL.md; gömülü kopya elle güncellenir (korunan yol), ayrışmayı `yh eko beyin denetle` yakalar (EKO-BYN-13).
   - Her projenin kökünde tek kanonik CLAUDE.md (şablon + `yh eko beyin denetle`). `~/.claude/CLAUDE.md` ile tekrar yok.
   - BEYİN yalnız okunur (K-0012).
 - **Kayıtlar:** `yol-haritasi/eko/*.toml`, sürümlü şemayla tutulur (`bicim = 1`): projeler, ajanlar, skills, MCP, hooks,

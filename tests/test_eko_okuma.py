@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import io
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -55,6 +57,34 @@ class OkumaTest(unittest.TestCase):
         self.assertFalse(okuma.yaz(self._girdi()))
         self.assertFalse(self._gunluk().exists())
 
+    def test_oturumdan_tool_result_icerigini_sayar_tooluseresult_degil(self) -> None:
+        def sonuc(kimlik: str, icerik: Any) -> dict[str, Any]:
+            return {
+                "type": "user",
+                "sessionId": "o1",
+                "timestamp": "2026-12-11T06:00:00.000Z",
+                "toolUseResult": {"stdout": "x" * 500},
+                "message": {"content": [{"type": "tool_result", "tool_use_id": kimlik, "content": icerik}]},
+            }
+
+        kullanim = [
+            {"type": "tool_use", "id": kimlik, "name": arac, "input": {"command": kimlik}}
+            for kimlik, arac in (("1", "Bash"), ("2", "Bash"), ("3", "Edit"))
+        ]
+        satirlar = [
+            {"type": "assistant", "message": {"content": kullanim}},
+            sonuc("1", "abcd"),
+            sonuc("2", [{"type": "text", "text": "ab"}, {"type": "image"}, {"type": "text", "text": "ş"}]),
+            sonuc("3", "sayılmaz"),
+            {"type": "assistant", "message": {"content": kullanim}},  # sürdürülen oturum satırı yineler
+            sonuc("1", "abcd"),
+        ]
+        yol = self.kok / "oturum.jsonl"
+        yol.write_text("bozuk\n" + "".join(json.dumps(s) + "\n" for s in satirlar), encoding="utf-8")
+        kayitlar = okuma.oturumdan(yol, self.kok)
+        self.assertEqual([(k["arac"], k["bayt"], k["oturum"]) for k in kayitlar], [("Bash", 4, "o1")] * 2)
+        self.assertFalse(self._gunluk().exists())
+
     def test_tekrar_ayni_oturum_ayni_istek(self) -> None:
         g = self._girdi()
         for girdi in (g, g, {**g, "session_id": "o2"}, {**g, "agent_id": "alt"}):
@@ -70,6 +100,21 @@ class OkumaTest(unittest.TestCase):
         with mock.patch("yolharitasi.saglayici.kanca_girdisi_oku", side_effect=ValueError), redirect_stdout(cikti):
             self.assertEqual(okuma.main([]), 0)
         self.assertEqual(cikti.getvalue(), "")
+
+    def test_kanca_baslaticisi_gunluge_yazar(self) -> None:
+        depo = Path(__file__).resolve().parent.parent
+        kancalar = json.loads((depo / "hooks" / "hooks.json").read_text(encoding="utf-8"))["hooks"]["PostToolUse"]
+        grup = [g for g in kancalar if g["hooks"][0]["command"].endswith(" okuma")]
+        self.assertEqual([g["matcher"] for g in grup], ["|".join(okuma.ARACLAR)])
+        r = subprocess.run(
+            [sys.executable, str(depo / "hooks" / "yh_kanca.py"), "okuma"],
+            input=json.dumps(self._girdi()).encode("utf-8"),
+            capture_output=True,
+            timeout=60,
+            check=False,
+        )
+        self.assertEqual((r.returncode, r.stdout), (0, b""))
+        self.assertEqual(okuma.oku(self._gunluk())[0]["dosya"], "a.py")
 
     def test_gercek_token_tek_aracli_temiz_cagri(self) -> None:
         def cagri(no: str, girdi: int, *araclar: str) -> dict[str, Any]:

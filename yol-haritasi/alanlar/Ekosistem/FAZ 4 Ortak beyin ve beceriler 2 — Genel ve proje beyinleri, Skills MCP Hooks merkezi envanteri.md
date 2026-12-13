@@ -15,3 +15,64 @@ kilometre: "[[FAZ 4 Ortak beyin ve beceriler]]"
   - karar:: K-0871
   - oncelik:: P3
   - kanit:: dosya: motor/yolharitasi/cli.py (yh eko yetenek yayimla); test 30/30 (yetenek_yayin, uzak_gercek_onlem_151, argparse_311, cli_esleme); ruff ve mypy temiz; ölçüm: 140 dosyalık listede 1462 test, 1 gerçek hata (--surum dest çakışması) giderildi, kalan 6 hata test_kur: git 'dubious ownership' ortam engeli
+- [x] **7a** Alt projelerde genel beyin içe aktarma onayı [id:: eko-byn-7a] ^eko-byn-7a
+  - ust:: eko-byn-7
+  - kabul:: 02-PROJELER altındaki bir projede açılan oturum (etkileşimli ve koşu işçisi) GENEL.md'yi yükler; claude -p ile ölçülür
+  - efor:: sonnet-medium
+  - oncelik:: P2
+  - kisi:: onay
+  - sade:: Genel kurallar proje içinden açılan oturumda da yüklensin; şu an yüklenmiyor
+  - kuyruk:: sonra
+  - bulundu:: eko-byn-7
+  - soru:: Genel kurallar proje içinden açılan oturumda yüklenmiyor. Düzeltmek için şirket klasörünün üstündeki ana kural dosyasına genel kuralların metni gömülmeli. O dosya korumalı, koşu ona yazamaz. Hazır fark raporda duruyor. Nasıl ilerleyelim?
+  - sorun:: S-0233
+  - karar:: K-0935
+  - onay:: kişi 2026-12-11: Evet, yap: 02-PROJELER altındaki bir projede açılan oturum (etkileşimli ve koşu… (panelden, 2026-12-11) (K-0921)
+  - sorun:: S-0247
+  - bulunan:: 2/3
+  - secenek:: Farkı ben elle uygularım, sonra koşu ölçsün
+  - secenek:: O dosyaya koşunun yazmasına izin veriyorum
+  - secenek:: Başka yol: her hesabın kendi kural dosyasına ekle
+  - oneri:: Farkı ben elle uygularım, sonra koşu ölçsün
+  - soru_makine:: ana
+  - oturum:: elle
+  - kanit:: commit b3af982f / ölçüm claude -p haiku: varez-atolye ve Varez Robotics GENEL.md Katmanlar ilk maddesini verdi (önce YOK) / kişi: farkı elle uyguladı (K-0935)
+- [x] **9** Proje klasörleri taşınma sonrası yeni yerlerinden bulunsun [id:: eko-byn-9] ^eko-byn-9
+  - efor:: sonnet-medium
+  - dosyalar:: .yolharitasi.toml,motor/yolharitasi/eko/beyin.py,tests/test_eko_beyin.py
+  - sade:: Beyin denetimi öteki projeleri bulamıyor; ayardaki yollar yeni düzene çevrilsin.
+  - kuyruk:: sonra
+  - bulundu:: eko-byn-1c
+  - karar:: K-0897
+  - oncelik:: P3
+  - kanit:: dosya: .yolharitasi.toml, tests/test_eko_beyin.py · test 3301/3301 (13 atlandı) · ruff ve mypy temiz · yh eko beyin denetle: 11 projenin 11'inin klasörü bulundu
+- [x] **11** İstek I-0025: sorun S-0235 için çözüm üret [id:: eko-byn-11] ^eko-byn-11
+  - oncelik:: P0
+  - kaynak:: istek I-0025
+  - sade:: Panelden gelen sorun isteği çözülür.
+  - efor:: sonnet-medium
+  - bulundu:: eko-byn-1c
+  - karar:: K-0933
+  - soru:: EKO-BYN-11 Panelden gelen sorun isteği çözülür: bu iş senin onayını istiyor (VarezEternalcom'a koruma yamasını yazmak senin onayını ister). Koşu bu işi şimdi yapsın mı; onaylıyor musun? (verilirse maddeye `onay:: kisi` yazılır); onaylıyor musun?
+  - soru_makine:: ana
+  - sorun:: S-0249
+  - sorun:: S-0251
+  - secenek:: Evet, yap: Panelden gelen sorun isteği çözülür
+  - secenek:: Bekle: önce VarezEternalcom'a koruma yamasını yazmak senin on… işini ben yapayım
+  - secenek:: Hayır: Panelden gelen sorun isteği çözülür yapılmasın
+  - oneri:: Evet, yap: Panelden gelen sorun isteği çözülür
+  - kanit:: K-0933 kişi onayı (kaynak: kisi) ile yama VarezEternalcom'a uygulandı (git apply, 3 dosya: .claude/settings.json, tools/orchestrator/guard.mjs, orchestrate.mjs; 9+/3-); test 149/149: node tools/orchestrator/orchestrate.mjs selftest PASS (yeni yola Write engeli dahil); settings.json JSON geçerli. VarezEternalcom'da commit edilmedi (alt ajana commit yasak), değişiklik o ağaçta bekliyor; dosya: yol-haritasi/rapor/eko-byn-11-intercom-koruma.patch
+- [x] **12** İstek I-0027: sorun S-0247 için çözüm üret [id:: eko-byn-12] ^eko-byn-12
+  - oncelik:: P0
+  - kaynak:: istek I-0027
+  - sade:: Panelden gelen sorun isteği çözülür.
+  - efor:: sonnet-medium
+  - bulundu:: eko-byn-7a
+  - kanit:: S-0247: korunan dosyayı/yolu anan soruyu vekil artık cevaplamaz, kişiye gider (motor/yolharitasi/suzgec.py _korunan_anar); test 781/781 (suzgec, vekil, korunan anan modüller), ruff ve mypy temiz
+- [x] **13** Gömülü genel beyin kopyasının GENEL.md'den ayrışmasını denetle [id:: eko-byn-13] ^eko-byn-13
+  - efor:: sonnet-medium
+  - dosyalar:: motor/yolharitasi/cli.py
+  - sade:: Asıl genel kurallar değişip kopya eski kalırsa denetim uyarı versin
+  - kuyruk:: sonra
+  - bulundu:: eko-byn-7a
+  - kanit:: commit dc08afbd / test test_eko_beyin 14/14, tam takım OK (skipped=14), ruff + mypy temiz / ölçüm: yh eko beyin denetle → genel beyin kopyası ../../CLAUDE.md · eş

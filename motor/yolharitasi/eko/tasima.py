@@ -41,6 +41,11 @@ BAGLANTI_ETIKETI = 0xA0000003  # Windows junction (IO_REPARSE_TAG_MOUNT_POINT)
 TARANMAYAN = frozenset({".git", "node_modules", "__pycache__", ".venv", "venv"})
 # ayar özetine mutlak yol giren sürüm kapısının izi: yol değişince kayıtlı onay geçersizleşir
 KAPI_IZI = re.compile(r"config_digest|release[ _-]gate", re.IGNORECASE)
+# Yazmayı / komutu engelleyen dosyalar: Claude ayarı ve kancaları, git kancaları, adı `guard` olan betikler.
+KORUMA_DOSYASI = re.compile(
+    r"(?:^|/)(?:\.claude/(?:settings[^/]*\.json|hooks/.+)|(?:\.githooks|\.husky)/.+|[^/]*guard[^/]*\.(?:[cm]?js|ts|py|ps1|sh))$",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -263,6 +268,10 @@ def _desen(kaynak: Path) -> re.Pattern[str]:
     return re.compile(govde + r"(?![\w-]|\.\w)", bayrak)
 
 
+def _koruma_mi(ad: str) -> bool:
+    return KORUMA_DOSYASI.search(ad.replace("\\", "/")) is not None
+
+
 def _satirlar(yol: Path) -> list[str]:
     try:
         with open(_uzun(yol), "rb") as f:
@@ -279,6 +288,7 @@ def referanslar(kaynak: Path, dosyalar: Iterable[Dosya], ek: Iterable[Path] = ()
     desen = _desen(kaynak)
     adaylar = [(d.yol, kaynak / d.yol) for d in dosyalar if not TARANMAYAN & set(d.yol.split("/")[:-1])]
     adaylar += [(str(p), p) for p in ek]
+    adaylar.sort(key=lambda a: not _koruma_mi(a[0]))  # sınır dolsa da koruma dosyası listeden düşmez
     bulunan: list[Referans] = []
     for ad, yol in adaylar:
         for no, satir in enumerate(_satirlar(yol), 1):
@@ -341,6 +351,12 @@ def _riskler(a: Agac, g: GitDurumu, refs: tuple[Referans, ...], kaynak: Path, he
     if refs:
         on = "en az " if len(refs) >= REFERANS_SINIRI else ""
         r.append(f"{on}{len(refs)} mutlak yol referansı: taşıma sonrası düzeltilmeli")
+    korumalar = sorted({x.dosya for x in refs if _koruma_mi(x.dosya)})
+    if korumalar:
+        r.append(
+            f"koruma kuralı eski mutlak yolu tanıyor ({', '.join(korumalar)}): kopyada yeni yolu da ekle (eskiyi tut), "
+            "yeni yola yazmanın engellendiğini sına; eklenmeden karantina yapılmaz"
+        )
     kapi = _surum_kapisi(kaynak, a.dosyalar)
     if kapi:
         r.append(
@@ -582,6 +598,21 @@ def _tasi(eski: Path, yeni: Path, kalan: str = "doğrulanmış kopya hazır, esk
         raise YhHata(f"taşınamadı (karantina aynı diskte olmalı): {eski} → {yeni} ({e})") from None
 
 
+def _eksik_korumalar(m: Manifest, kopya: Path) -> list[str]:
+    """Eski yolu andığı kadar yeni yolu anmayan koruma dosyaları: taşınınca kural boşa düşer."""
+    eski, yeni = _desen(Path(m.kaynak)), _desen(Path(m.hedef))
+    adaylar = {d.yol: kopya / d.yol for d in m.dosyalar if not TARANMAYAN & set(d.yol.split("/")[:-1])}
+    adaylar.update({x.dosya: Path(x.dosya) for x in m.referanslar if os.path.isabs(x.dosya)})
+    eksik = []
+    for ad, yol in adaylar.items():
+        if not _koruma_mi(ad):
+            continue
+        metin = "\n".join(_satirlar(yol))
+        if len(eski.findall(metin)) > len(yeni.findall(metin)):
+            eksik.append(ad)
+    return sorted(eksik)
+
+
 def karantinaya_al(
     m: Manifest,
     hedef_kopya: Path,
@@ -594,6 +625,7 @@ def karantinaya_al(
     Önce hedef kopya manifestle birebir doğrulanır (kopya yoksa ya da bozuksa kaynağa dokunulmaz), kaynak da
     manifestle aynı olmalı. Bağlantı görülürse `BaglantiBulundu`. Karantina kaynağın içinde ya da kaynak
     karantinanın içinde olamaz; varış yeri boş olmalı. Taşıma sonrası karantinadaki ağaç yeniden doğrulanır.
+    Koruma dosyası (`KORUMA_DOSYASI`) eski yolu yeni yoldan çok anıyorsa `YhHata`: önce kural yeni yolu tanımalı.
     `baglanti_onayi` (kişi kararı, `kopyala` ile aynı): manifestteki bağlantılar klasörle birlikte taşınır.
     `hedefte_degisen`: kopyada taşımadan sonra bilerek değiştirilen dosyalar (yol düzeltmesi); yalnız içerik farkı
     serbest, eksik / fazla dosya yine durdurur. Kaynak her durumda manifestle birebir aynı olmalı.
@@ -615,6 +647,9 @@ def karantinaya_al(
         raise YhHata(f"karantina yeri dolu: {yer}")
     _dogrula(m, hedef_kopya, "hedef kopya", izinli, frozenset(hedefte_degisen))
     _dogrula(m, kaynak, "kaynak", izinli)
+    eksik = _eksik_korumalar(m, hedef_kopya)
+    if eksik:
+        raise YhHata(f"koruma kuralında yeni yol yok ({m.hedef}), eskinin yanına ekle: {', '.join(eksik)}")
     _tasi(kaynak, yer)
     _dogrula(m, yer, "karantina", izinli)
     geri = (
