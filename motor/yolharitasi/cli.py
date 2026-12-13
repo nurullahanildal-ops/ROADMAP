@@ -641,7 +641,7 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("eylem_adi", nargs="?", default="listele", choices=("ekle", "listele", "sil", "kos", "gorev"))
     k.add_argument("ad", nargs="?", default="")
     k.add_argument("--zaman", default="", help='"her gun 08:30" · "pazartesi 09:00" · "her 6 saat" · "her 15 dakika"')
-    k.add_argument("--komut", default="", help='yh komutu: "yh ozet sabah"')
+    k.add_argument("--komut", dest="rutin_komutu", default="", help='yh komutu: "yh ozet sabah"')
     k.add_argument("--istem", default="", help="kanala gidecek metin")
     k.add_argument("--kanal", default="yok", choices=("ntfy", "varez", "yok"))
     k.add_argument("--simdi", default="", help="kos: bu anı kullan (ISO, sınama için)")
@@ -1459,7 +1459,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         from . import rutin
 
         if a.eylem_adi == "ekle":
-            yr = rutin.ekle(ayar, a.ad, a.zaman, a.komut, a.istem, a.kanal)
+            yr = rutin.ekle(ayar, a.ad, a.zaman, a.rutin_komutu, a.istem, a.kanal)
             print(f"rutin eklendi: {yr.ad} · {yr.zaman} · {yr.tur}: {yr.is_} · kanal {yr.kanal}")
         elif a.eylem_adi == "sil":
             print(f"rutin silindi: {a.ad}" if rutin.sil(ayar, a.ad) else f"rutin yok: {a.ad}")

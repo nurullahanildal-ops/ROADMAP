@@ -127,6 +127,25 @@ class Rutinler(KasaTesti):
         self.kos(PAZARTESI)
         self.assertEqual((self.kosulan, self.giden), ([], [("hafta", "Haftalık plan zamanı")]))
 
+    def test_komut_satirindan_ekle_listele_kos_sil(self) -> None:
+        """`--komut` üst düzey `komut` alanını ezmemeli (alt komut yanlış dala gidiyordu; P10 tam takımı)."""
+        import contextlib
+        import io
+
+        from yolharitasi import cli
+
+        def yh(*arg: str) -> str:
+            cikti = io.StringIO()
+            with contextlib.redirect_stdout(cikti):
+                self.assertEqual(cli.main(["--kok", str(self.kok), "rutin", *arg]), 0)
+            return cikti.getvalue()
+
+        self.assertIn("rutin eklendi: sabah · her gun 08:30 · komut: yh durum · kanal yok",
+                      yh("ekle", "sabah", "--zaman", "her gun 08:30", "--komut", "yh durum"))
+        self.assertIn("sabah · her gun 08:30 · komut: yh durum", yh("listele"))
+        self.assertIn("vakti gelen yok", yh("kos", "--simdi", "2026-12-13T08:29:00"))
+        self.assertIn("rutin silindi: sabah", yh("sil", "sabah"))
+
     def test_gorev_kurulmaz_yalniz_gosterilir(self) -> None:
         calistir = mock.Mock(return_value=0)
         metin = rutin.gorev_kur(self.ayar, onay=False, calistir=calistir)
