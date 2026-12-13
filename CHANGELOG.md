@@ -20,6 +20,11 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- Onay kuralları (P09): `kurallar/onay.md` hangi eylemin kişiye sorulacağını tablo olarak tutar (insan okur, motor
+  ayrıştırır). `yayin`, `mesaj_gonder`, `para`, `satin_al`, `sil`, `baski_baslat`, `ana_dala_birlestir`,
+  `disari_dosya_paylas` her zaman sorulur ve gevşetilemez; bilinmeyen eylem de sorulur (`onay.gerekli_mi`). Dosya yalnız
+  `yh onay degistir <eylem> <sor|sorma>` ile, gerçek terminalde "evet" yazılarak değişir; işçi oturumu reddedilir,
+  Claude araçlarıyla ya da komutla yazma kancada reddedilir. `yh onay` kuralları listeler.
 - Sürümlü dış sözleşme v1 (P06): `yh sor durum --json`, `yh sor projeler --json`, `yh kutu --json` ve `yh fikir baslat
   --json` (ve `surdur`) her çıktıda `"sozlesme": "v1"` taşır. Alanlar, tipler, örnekler ve hata biçimi
   `docs/sozlesme.v1.md`'de; `tests/test_sozlesme_v1.py` her ucu örnek haritada denetler, alan silinir ya da tipi

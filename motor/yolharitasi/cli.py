@@ -635,6 +635,9 @@ def _ayristirici() -> argparse.ArgumentParser:
         help="bağlamsız gözden geçirme (MOT-SRG-10a): yalnız kart + atıf dosyaları ve rubrikler; sohbet, _durum/ girmez;"
         " `bulgu --taze KART --dosya X`: alt ajan sonucunu _durum/taze/ altına yaz, sorgu kaydına birleştir (MOT-SRG-10b)",
     )
+    k = alt.add_parser("onay", help="onay kuralları (P09): liste · degistir <eylem> <sor|sorma> (terminalde, evet yazarak)")
+    k.add_argument("eylem_adi", nargs="?", default="liste", choices=("liste", "degistir"))
+    k.add_argument("hedef", nargs="*", default=[], help="degistir: <eylem> <sor|sorma>")
     k = alt.add_parser("teshis", help="ters giden konuya olay günlüğünden kanıtlı ölçüm özeti, en çok 4 KB (MOT-SRG-13b)")
     k.add_argument("konu", nargs="*", help="şikâyet sözcükleri (ör. yavaşladı, ret tekrar); ilgili ölçü önde")
     k.add_argument("--gun", type=int, default=7, help="son kaç gün (0: tüm günlük; varsayılan 7)")
@@ -1435,6 +1438,15 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         return _makine_denetle(a, ayar)
     elif a.komut == "uzak":
         return _uzak_kos(a, ayar)
+    elif a.komut == "onay":
+        from . import onay
+
+        if a.eylem_adi == "liste":
+            print(onay.liste_metni(ayar))
+        elif len(a.hedef) != 2:
+            raise YhHata("kullanım: yh onay degistir <eylem> <sor|sorma>")
+        else:
+            print(onay.degistir(ayar, a.hedef[0], a.hedef[1]))
     elif a.komut == "teshis":
         import json
 
