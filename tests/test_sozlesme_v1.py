@@ -56,6 +56,11 @@ SEMALAR: dict[str, dict[str, str]] = {
         "sonraki_komut": "metin", "benzer": "liste",
         **_alt("benzer[]", {"fikir": "metin", "durum": "metin", "benzerlik": "sayı"}), "adimlar": "liste",
     },
+    "yh ozet sabah --json": {  # P11
+        "sozlesme": "metin", "uretildi": "metin", "bekleyen_sayi": "tamsayı", "ilk_satir": "metin", "maddeler": "liste",
+        **_alt("maddeler[]", {"sira": "tamsayı", "proje": "metin", "kod": "metin", "tur": "metin", "metin": "metin"}),
+        "son_24_saat": "metin", "metin": "metin", "kelime": "tamsayı",
+    },
     "yh gorevler --json": {  # P08
         "sozlesme": "metin", "uretildi": "metin", "projeler": "liste", "hatalar": "liste",
         **{k: v for g in ("calisiyor", "seni_bekliyor", "durdu", "bitti_son_24s") for k, v in {
@@ -173,6 +178,7 @@ class Sozlesme(KasaTesti):
         self.assertTrue(self.uc("yh sor projeler --json")["projeler"])
         self.assertTrue(self.uc("yh kutu --json")["sorular"])
         self.assertTrue(self.uc("yh fikir baslat --json")["benzer"])
+        self.assertTrue(self.uc("yh ozet sabah --json")["maddeler"])
         gorev = self.uc("yh gorevler --json")
         for g in ("calisiyor", "seni_bekliyor", "durdu"):
             self.assertTrue(gorev[g], g)
