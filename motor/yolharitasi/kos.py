@@ -2114,12 +2114,16 @@ def sonraki(
     maddeler `[?]`'ye alınıp atlanır, zincir başka hazır maddeyle sürer; DUR yalnız hazır madde kalmayınca.
     `grupla` > 1: aynı alan + aynı kademe + küçük (boyut S / boş) + ayrık dosyalı hazır maddeler tek pakette (en çok
     GRUP_SINIRI); uygun eş yoksa çıktı tek paketle aynıdır."""
+    from .eko import koordinator
+
+    # P22: yeni iş başlatılırken puanı en yüksek düğüme bırakılır (başka çevrim içi düğüm yoksa bağlam kapalı)
     if _surucu_mu(ayar):  # MOT-HRT-48b: seçim sürerken panel "sıradaki seçiliyor" görür
         from . import yuva
 
-        with yuva.asama(ayar, "secim", saat):
+        with yuva.asama(ayar, "secim", saat), koordinator.yerlestirme(ayar, baslat and not zorla):
             return _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla)
-    p = _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla)
+    with koordinator.yerlestirme(ayar, baslat and not zorla):
+        p = _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla)
     # MOT-KOS-116: sohbet koşusu `DUR` ile biter; başka zincirin yürüyen notuna dokunulmaz
     if baslat and p.startswith("DUR") and (zorla or not baska_zincir(ayar, saat)):
         _surucusuz_not_kapat(ayar, p, saat)
@@ -2204,11 +2208,22 @@ def _sonraki(
         return _dur(f"sorgu: {kritik}")
     from . import ekip_kos, sahiplik
 
+    if baslat and not zorla:  # P22: makine yuvası doluysa yeni iş başlamaz (bu oturumun süren işi sürer)
+        from . import yuva
+
+        if dolu_y := yuva.yuva_dolu(ayar, h):
+            return _dur(dolu_y)
     uzak_s, ekip_rol = None, ekip_kos.rol(ayar.kok) if baslat else ""
     if ekip_rol:  # MOT-EKP-3a: fetch, kapanmışların sahipliği kalkar, seçim başka makinelerin sahipliğini sayar
         uzak_s, neden_e = ekip_kos.hazirla(ayar)
         if neden_e:
             return _dur(neden_e)
+        if uzak_s:  # P22: nabzı kesik düğümün işi için devral önerisi (ya da `[ekip] hizli_devral`)
+            from .eko import koordinator
+
+            with contextlib.suppress(Exception):
+                if koordinator.devral_onerisi(ayar, h, uzak_s):
+                    uzak_s, _ = ekip_kos.hazirla(ayar)
     m, oturum_engeli = sahiplik.sec(ayar, h, otomatik=True, devral=zorla, uzak=uzak_s)  # EKL-KUR-3d
     if oturum_engeli and not zorla and sahiplik.kilitli_birak(ayar, h, saat=saat):  # koşu durmaz, kilitli iş soruya gider
         h = Harita.yukle(ayar)

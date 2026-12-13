@@ -20,6 +20,11 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- Cihaz başına yuva (P22): `[kos.makine.<ad>] yuva = N` o makinede aynı anda en çok N iş açar (sürücü yuva sayısı da
+  N ile sınırlanır); ayar yoksa davranış aynı. Başka çevrim içi düğüm varken yeni iş puanı en yüksek düğüme bırakılır,
+  her düğüm yalnız kendine düşeni alır (sahiplik ve force-with-lease değişmedi). Nabzı 10 dakikadır gelmeyen düğümün işi
+  için kutuya "devral" önerisi düşer; `[ekip] hizli_devral = "acik"` ise devralınır. `yh is ac <kimlik>` işin iş
+  ağacını bulur ve `code "<yol>"` komutunu yazar (çalıştırmaz).
 - Düğüm nabzı ve yerleştirme puanı (P21): `nabiz.py` makinenin CPU yüzdesini, boş RAM'ini, GPU boş belleğini (`nvidia-smi`
   yoksa boş), yürüyen işlerini ve kullanıcının başında olup olmadığını (Windows'ta son 2 dk giriş) `dugumler/<makine>.json`'a
   atomik yazar; ekip nabzı aynı ölçümü taşır, eşler tabloya yansır. `yh dugum nabiz [--surekli --aralik 30]`, `yh dugum

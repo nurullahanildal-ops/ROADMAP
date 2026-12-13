@@ -25,11 +25,14 @@ test + commit kanıtı varsa bu projedeki sorun kaydını kapatır, biri eksikse
 
 from __future__ import annotations
 
+import contextlib
 import dataclasses
 import os
 import re
+import time
 import tomllib
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
+from contextvars import ContextVar
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -477,3 +480,118 @@ def en_uygun(
         return None
     p, ad = min(puanlar, key=lambda x: (-x[0], x[1]))
     return ad, p
+
+
+# --- P22: koşu seçiminde yerleştirme ve kesik düğüm -------------------------------------------------------------------------
+# `yerlestirme(ayar)` bağlamı açıkken `sahiplik.engel` yeni işi (`[ ]`) yalnız puanı en yüksek düğüm bu makineyse verir;
+# öbür düğüme düşen iş atlanır (o düğüm kendi seçiminde alır). Sahiplik ve force-with-lease akışı değişmez. Bu makine
+# dışında çevrim içi düğüm yoksa bağlam kapalıdır: bugünkü davranış.
+
+KESIK_SN = 600  # nabzı bundan uzun gelmeyen düğümün işi için devral önerisi
+TAZE_SN = 60  # bu makinenin nabzı bundan eskiyse seçimden önce yeniden ölçülür
+DEVRAL, BEKLE = "Devral", "Bekle"
+_YERLESTIRME: ContextVar[dict[str, Any] | None] = ContextVar("yh_yerlestirme", default=None)
+
+
+def dugum_tablosu(ayar: Ayar, simdi: float | None = None) -> dict[str, Any] | None:
+    """Çevrim içi düğümler ve bu makinenin adı; bu makine dışında çevrim içi düğüm yoksa None."""
+    from .. import nabiz
+
+    t = time.time() if simdi is None else simdi
+    dugumler = {ad: n for ad, n in nabiz.oku(ayar).items() if nabiz.cevrimici(n, t)}
+    biz = ekip.makine_adi(ayar.kok)
+    if not any(ad != biz for ad in dugumler):
+        return None
+    if biz not in dugumler or (nabiz.yas(dugumler[biz], t) or 0) > TAZE_SN:
+        with contextlib.suppress(Exception):  # ölçülemezse bu makine puanlanmaz; öbür düğümler işi alır
+            dugumler[biz] = nabiz.yaz(ayar)
+    return {"biz": biz, "dugumler": dugumler, "simdi": t}
+
+
+@contextlib.contextmanager
+def yerlestirme(ayar: Ayar, etkin: bool = True, simdi: float | None = None) -> Iterator[None]:
+    tablo = dugum_tablosu(ayar, simdi) if etkin else None
+    jeton = _YERLESTIRME.set(tablo)
+    try:
+        yield
+    finally:
+        _YERLESTIRME.reset(jeton)
+
+
+def yerlestirme_engeli(ayar: Ayar, m: Madde) -> str | None:
+    """Bağlam açıkken `m` başka düğüme daha uygunsa neden metni; hiçbir düğüm uygun değilse karar öbür kurallara kalır."""
+    tablo = _YERLESTIRME.get()
+    if not tablo:
+        return None
+    gerek = madde_gerek(ayar, m)
+    en = en_uygun(gerek, tablo["dugumler"], tablo["simdi"])
+    if en is None or en[0] == tablo["biz"]:
+        return None
+    biz = tablo["dugumler"].get(tablo["biz"])
+    bizim = puan(gerek, biz, tablo["simdi"]) if biz else None
+    return (f"{m.kod} {en[0]} düğümüne önerildi (puan {en[1]}; bu makine "
+            f"{'uygun değil' if bizim is None else bizim}), o düğüm alır")
+
+
+def kesik_dugumler(
+    ayar: Ayar, sahiplikler: Iterable[ekip.Sahiplik], simdi: float | None = None
+) -> list[tuple[ekip.Sahiplik, float | None]]:
+    """Sahibi olan düğümün nabzı `KESIK_SN`'den eski ya da okunamıyor. Nabız dosyası hiç olmayan düğüm (eski motor)
+    sayılmaz: kesildiği bilinmiyor."""
+    from .. import nabiz
+
+    t = time.time() if simdi is None else simdi
+    dugumler = nabiz.oku(ayar)
+    biz = ekip.makine_adi(ayar.kok)
+    sonuc = []
+    for s in sahiplikler:
+        n = dugumler.get(s.makine)
+        if s.makine == biz or n is None:
+            continue
+        yas = nabiz.yas(n, t)
+        if yas is None or yas > KESIK_SN:
+            sonuc.append((s, yas))
+    return sonuc
+
+
+def _hizli_devral(ayar: Ayar) -> bool:
+    v = ayar.ham.get("ekip", {}).get("hizli_devral") if isinstance(ayar.ham.get("ekip"), dict) else None
+    return v is True or str(v).strip().lower() in ("acik", "açık", "true", "evet")
+
+
+def devral_sorusu(makine_adi_: str, kod: str, yas: float | None) -> str:
+    sure = "hiç okunamadı" if yas is None else f"{int(yas // 60)} dakikadır gelmiyor"
+    return f"{makine_adi_} düğümünün nabzı {sure}; {kod} işini bu makine devralsın mı?"
+
+
+def devral_onerisi(
+    ayar: Ayar, h: Harita, sahiplikler: Iterable[ekip.Sahiplik], simdi: float | None = None
+) -> list[str]:
+    """Kesik düğümün bitmemiş işi: `[ekip] hizli_devral = acik` ise devralır (`ekip.devral`, force-with-lease), değilse
+    kutuya "devral" önerisi düşer (aynı soru bekliyorsa yenisi açılmaz). Kişi önceden "Devral" dediyse devralınır.
+    Döner: yapılanların satırları."""
+    from .. import kutu
+    from ..bicim import BITMIS
+
+    hizli = _hizli_devral(ayar)
+    cevaplar = {k.get("soru"): k for k in kutu.oku() if k.get("durum") == kutu.DURUM_KAPANDI and k.get("cevap") == DEVRAL}
+    satirlar: list[str] = []
+    for s, yas in kesik_dugumler(ayar, sahiplikler, simdi):
+        m = h.maddeler.get(s.id.lower())
+        if m is None or h.etkin(m) in BITMIS:
+            continue
+        soru = devral_sorusu(s.makine, str(m.kod), yas)
+        onceki = next((k for q, k in cevaplar.items() if q and str(q).startswith(f"{s.makine} düğümünün nabzı")
+                       and str(q).endswith(f"; {m.kod} işini bu makine devralsın mı?")), None)
+        if hizli or onceki is not None:
+            try:
+                ekip.devral(ayar.kok, s.id, zorla=True)
+            except YhHata as e:
+                satirlar.append(f"{m.kod} devralınamadı: {e}"[:200])
+                continue
+            olay.yaz(ayar.durum_dizini, "kesik_devral", id=m.id, makine=s.makine, neden="hizli_devral" if hizli else "kisi")
+            satirlar.append(f"{m.kod} devralındı ({s.makine} düğümünün nabzı kesik)")
+            continue
+        k = kutu.ekle(ayar.ad, ayar.kok, soru, [DEVRAL, BEKLE], DEVRAL, ajan="yh kos", serbest=False)
+        satirlar.append(f"{m.kod}: devral önerisi kutuda ({k['kimlik']})")
+    return satirlar
