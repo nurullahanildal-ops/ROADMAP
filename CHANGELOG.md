@@ -20,6 +20,14 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- `yh eval` model değerlendirme (P32). Görev seti deponun `degerlendirme/` klasöründe: depo geçmişinden 10 küçük ve 5
+  orta kod görevi, 10 araç çağrısı görevi; her görevde `istem.md`, başlangıç dosyaları, kabul testi ve başvuru çözümü.
+  Her görev geçici çalışma ağacında koşar, kabul testi işçi bitince taze kopyalanır. Zaman aşımı görevi `kaldı` yapar,
+  koşu durmaz; araç görevinde düz metin araç çağrısı, boş çıktı ya da hiç araç kullanmamak `kaldı`. Sonuç
+  (geçti / kaldı, süre, token) `<önbellek>/eval/<tarih>-<motor>.json` (önbellek varsayılan `.yolharitasi/onbellek`).
+  `yh eval [--motor claude|opencode] [--model X] [--gorev AD] [--sure SN] [--json]`;
+  `yh eval yeterlilik --model X [--sonuc DOSYA]`: araç ≥ 9/10 ve kod ≥ %70 ise model `eval/yeterli.json`'a yazılır,
+  düşerse çıkarılır; `yh eval karsilastir A B`.
 - `yh motor durum [--json]` (P05): işçi motorlarının hazırlığı, salt okur. OmniRoute `[kos] omniroute_url` (varsayılan
   `http://localhost:20128/v1`) `GET /models`, 3 sn: ayakta mı, kaç model. Anahtar yalnız `OMNIROUTE_API_KEY` ortam
   değişkeninden istek başlığına gider; çıktıya ve günlüğe yazılmaz. OpenCode PATH'te mi; Claude limiti var olan kayıttan
