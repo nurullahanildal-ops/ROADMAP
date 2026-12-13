@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from yolharitasi import cli, kutu
+from yolharitasi import cli, kutu, sozlesme
 
 
 class KutuListeTest(unittest.TestCase):
@@ -53,7 +53,18 @@ class KutuListeTest(unittest.TestCase):
         kutu.ekle("pa", self.kok / "a", "Soru?", ["X", "Y"], "X")
         kod, cikti = self._cli("--kok", str(self.kok), "kutu", "--json")
         self.assertEqual(kod, 0)
-        self.assertEqual(json.loads(cikti)["sorular"][0]["proje"], "pa")
+        self.assertEqual(sozlesme.kutu_sorulari(json.loads(cikti))[0]["proje"], "pa")
+
+    def test_okuyucu_iki_bicimi_de_alir(self) -> None:
+        """P06: v1 nesnesi ve v1 öncesi düz liste aynı sonucu verir; tanınmayan biçim reddedilir."""
+        kutu.ekle("pa", self.kok / "a", "Soru?", ["X", "Y"], "X")
+        yeni = json.loads(kutu.komut(True))
+        eski = yeni["sorular"]  # v1 öncesi çıktı
+        self.assertEqual(sozlesme.kutu_sorulari(yeni), sozlesme.kutu_sorulari(eski))
+        self.assertEqual(sozlesme.kutu_sorulari({"sorular": []}), [])
+        for bozuk in ({"sozlesme": "v2", "sorular": []}, {"sozlesme": "v1"}, "metin", [1, 2]):
+            with self.assertRaises(ValueError):
+                sozlesme.kutu_sorulari(bozuk)
 
 
 if __name__ == "__main__":

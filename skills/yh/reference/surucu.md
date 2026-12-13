@@ -75,7 +75,7 @@ Duruma göre eklenen:
 
 Madde `durum` değerleri: `bekliyor`, `suruyor`, `soru`, `engel`, `bitti`, `iptal`. Tanımadığın alanı yok say.
 
-`yh kutu --json` çıktısındaki `sorular` listesinin kayıt alanları kanal sözleşmesindekilerle aynıdır ([kanal.md](kanal.md)): `kimlik` (`Q-…`), `proje`, `kok`,
+`yh kutu --json` v1 öncesi düz liste dönüyordu; okurken iki biçimi de kabul et (`docs/sozlesme.v1.md`). `sorular` listesinin kayıt alanları kanal sözleşmesindekilerle aynıdır ([kanal.md](kanal.md)): `kimlik` (`Q-…`), `proje`, `kok`,
 `ajan`, `madde` (sürücü sorusunda `FS-…`), `soru`, `oneri`, `secenekler`, `serbest`, `zaman`, `durum`.
 
 `yh cevap`: `<cevap>` şık numarası (`1`, `2`), şık metni ya da serbest metin.

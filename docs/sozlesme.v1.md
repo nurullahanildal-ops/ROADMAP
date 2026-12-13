@@ -134,6 +134,10 @@ listesi `sorular` alanındadır (önceden çıktının kendisi düz listeydi).
 
 Cevap: `yh cevap <Q-kimlik> "<şık numarası | şık metni | serbest metin>"` (düz metin çıktı).
 
+Okuyan taraf geçiş döneminde iki biçimi de kabul etmeli: v1 nesnesi ve v1 öncesinin düz listesi. Python'da hazır
+okuyucu: `yolharitasi.sozlesme.kutu_sorulari(json.loads(cikti))` (listeyi döner; tanınmayan biçimde ya da başka
+sürümde `ValueError`). Depoda bu çıktıyı okuyan başka kod yoktur (eklenti ve kokpit kutuyu `harita.json`'dan okur).
+
 ## `yh fikir baslat --json`
 
 Girdi: `yh fikir baslat "<not>" --json [--ajan AD] [--soru-turu]`. Not boşsa hata (`yh: fikir notu boş: …`, çıkış 2).

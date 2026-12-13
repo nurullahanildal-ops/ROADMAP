@@ -14,3 +14,18 @@ SURUM = "v1"
 def isaretle(veri: dict[str, Any]) -> dict[str, Any]:
     """`sozlesme` alanı başta olacak biçimde kopya döner."""
     return {"sozlesme": SURUM, **{k: v for k, v in veri.items() if k != "sozlesme"}}
+
+
+def kutu_sorulari(veri: Any) -> list[dict[str, Any]]:
+    """`yh kutu --json` çıktısının soru listesi. v1 biçimi `{"sozlesme": "v1", "sorular": [...]}`; v1 öncesinin düz listesi de
+    kabul edilir (geçiş dönemi okuyucusu). Başka biçim ya da bilinmeyen sürüm `ValueError`."""
+    if isinstance(veri, list):
+        sorular: Any = veri
+    elif isinstance(veri, dict) and veri.get("sozlesme", SURUM) == SURUM:
+        sorular = veri.get("sorular")
+    else:
+        raise ValueError(f"yh kutu --json çıktısı tanınmadı: {type(veri).__name__}"
+                         + (f", sözleşme {veri.get('sozlesme')!r}" if isinstance(veri, dict) else ""))
+    if not isinstance(sorular, list) or not all(isinstance(s, dict) for s in sorular):
+        raise ValueError("yh kutu --json: sorular listesi değil")
+    return sorular
