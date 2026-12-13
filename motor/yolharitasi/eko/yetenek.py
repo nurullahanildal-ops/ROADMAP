@@ -16,6 +16,8 @@ EKO-BYN-6a: aday `<harita>/eko/yayin/<id>.toml` (kaydın kendisi), yayımlanan `
 Komut: `python -m yolharitasi.eko.yetenek yayimla <id> --surum X [--karar K-…]`.
 
 EKO-BYN-6b: çağıracak taraf yeteneği yalnız `sec` ile alır; hazır olmayan ya da sürümü uymayan dönmez.
+
+EKO-BYN-5b: `ara` yayımlanmış katalogda arar, yalnız kimlik + özet döner (`yh eko yetenek ara "<metin>" [--json]`).
 """
 
 from __future__ import annotations
@@ -498,16 +500,10 @@ def surum_uyar(surum: str, aralik: str) -> bool:
     return deger[1] or on_surum_istendi
 
 
-def sec(dizin: Path, kimlik: str, aralik: str = "") -> dict[str, Any] | None:
-    """EKO-BYN-6b: `aralik`a uyan en yüksek hazır sürümün kaydı; yoksa None. Aday ve taslak hiç okunmaz.
-
-    Yayım klasörüne elle konan ya da bozulan kayıt (şema, `hazir` durumu, dosya adı tutmuyorsa) seçilmez.
-    """
-    if not _KIMLIK.fullmatch(kimlik):
-        raise YhHata(f"geçersiz yetenek kimliği: {kimlik}")
-    surum_uyar("0.0.0", aralik)  # hiç kayıt olmasa da bozuk aralık söylensin
-    uyan: list[dict[str, Any]] = []
-    for yol in (dizin / YAYIN_DIZINI / YAYIMLANAN).glob(f"{kimlik}@*.toml"):
+def _hazirlar(dizin: Path, desen: str) -> list[dict[str, Any]]:
+    """Yayım klasöründeki geçerli, `hazir` ve adı içeriğiyle tutan kayıtlar."""
+    sonuc: list[dict[str, Any]] = []
+    for yol in (dizin / YAYIN_DIZINI / YAYIMLANAN).glob(desen):
         try:
             kayit = tomllib.loads(yol.read_text(encoding="utf-8"))
         except (OSError, ValueError):
@@ -516,10 +512,49 @@ def sec(dizin: Path, kimlik: str, aralik: str = "") -> dict[str, Any] | None:
             not yetenek_dogrula(kayit)
             and kayit["durum"] == "hazir"
             and yol.name == f"{kayit['id']}@{kayit['surum']}.toml"
-            and kayit["id"] == kimlik
-            and surum_uyar(kayit["surum"], aralik)
         ):
-            uyan.append(kayit)
+            sonuc.append(kayit)
+    return sonuc
+
+
+def _sade(metin: str) -> str:
+    """Büyük / küçük harf ve Türkçe i ayrımı aramayı etkilemez."""
+    return metin.replace("İ", "i").casefold().replace("ı", "i")
+
+
+def ara(dizin: Path, sorgu: str) -> list[dict[str, str]]:
+    """EKO-BYN-5b: sorgunun her sözcüğünü taşıyan hazır yetenekler, kimlik sırasıyla; yalnız `id` ve `ozet`.
+
+    Her kimliğin en yüksek hazır sürümüne bakılır (aralıksız `sec` gibi: ön sürüm sayılmaz).
+    """
+    sozcukler = _sade(sorgu).split()
+    if not sozcukler:
+        raise YhHata("arama metni boş olamaz")
+    son: dict[str, dict[str, Any]] = {}
+    for kayit in sorted(_hazirlar(dizin, "*.toml"), key=lambda k: _sira(k["surum"])):
+        if surum_uyar(kayit["surum"], ""):
+            son[kayit["id"]] = kayit
+    sonuc: list[dict[str, str]] = []
+    for kimlik, kayit in sorted(son.items()):
+        alanlar = [kayit.get(a, "") for a in ("id", "ozet", "proje", "modul", "tur")]
+        alanlar += [*kayit.get("girdi", []), *kayit.get("cikti", [])]
+        yigin = _sade("\n".join(alanlar))
+        if all(s in yigin for s in sozcukler):
+            sonuc.append({"id": kimlik, "ozet": kayit.get("ozet", "")})
+    return sonuc
+
+
+def sec(dizin: Path, kimlik: str, aralik: str = "") -> dict[str, Any] | None:
+    """EKO-BYN-6b: `aralik`a uyan en yüksek hazır sürümün kaydı; yoksa None. Aday ve taslak hiç okunmaz.
+
+    Yayım klasörüne elle konan ya da bozulan kayıt (şema, `hazir` durumu, dosya adı tutmuyorsa) seçilmez.
+    """
+    if not _KIMLIK.fullmatch(kimlik):
+        raise YhHata(f"geçersiz yetenek kimliği: {kimlik}")
+    surum_uyar("0.0.0", aralik)  # hiç kayıt olmasa da bozuk aralık söylensin
+    uyan = [
+        k for k in _hazirlar(dizin, f"{kimlik}@*.toml") if k["id"] == kimlik and surum_uyar(k["surum"], aralik)
+    ]
     return max(uyan, key=lambda k: _sira(k["surum"]), default=None)
 
 
