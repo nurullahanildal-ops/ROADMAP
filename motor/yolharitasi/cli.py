@@ -199,8 +199,10 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--neden", required=True)
     k = alt.add_parser("kaynak", help="maddeye bağlı plan bölümü (yalnız o bölüm)")
     k.add_argument("id")
-    k = alt.add_parser("maliyet", help="oturum maliyeti (Stop kancası çağırır)")
-    k.add_argument("--bayt", type=int, required=True)
+    k = alt.add_parser("maliyet", help="iş maliyeti: gün ve motor bazında, en pahalı 5 iş · --bayt: oturum kaydı (Stop kancası)")
+    k.add_argument("--gun", type=int, default=7, help="son kaç gün (bugün dahil)")
+    k.add_argument("--json", action="store_true", help="makine okur biçim")
+    k.add_argument("--bayt", type=int, default=None, help="Stop kancası: oturumun konuşma boyutu (verilirse kaydeder)")
     k.add_argument("--oturum", default="")
     k.add_argument("--madde", default="")
 
@@ -2525,7 +2527,11 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
             f" · {s.name} · {t.name} · ders bağı {len(b)}"
         )
     elif a.komut == "maliyet":
-        print(f"bağlam %{katman.maliyet_yaz(ayar, a.bayt, a.oturum, a.madde)}")
+        if a.bayt is not None:  # Stop kancasının eski çağrısı aynen
+            print(f"bağlam %{katman.maliyet_yaz(ayar, a.bayt, a.oturum, a.madde)}")
+        else:
+            rapor = katman.maliyet_raporu(ayar, a.gun)
+            print(json.dumps(rapor, ensure_ascii=False) if a.json else katman.maliyet_metni(rapor))
     elif a.komut == "alan":
         print(islem.alan_ac(ayar, a.kod, a.baslik, a.kategori, a.kilometre, a.efor, a.amac))
     elif a.komut == "kilometre" and a.ad == "dogrula":
