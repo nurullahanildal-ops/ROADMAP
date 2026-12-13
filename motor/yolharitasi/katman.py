@@ -791,6 +791,7 @@ def ders_baglari(ayar: Ayar) -> dict[str, list[str]]:
     `kapsam:` (etiketsiz eski ders `belirsiz`). Bakınız `ders_kapsamlari`.
     """
     from . import kalip
+    from .hafiza import kural_metni
 
     kokler = [(p, beyin) for p, beyin in ((ayar.baglayici("beyin"), True), (ayar.baglayici("hafiza"), False)) if p]
     yol = onbellek_dizini(ayar) / "ders-baglari.json"
@@ -807,10 +808,11 @@ def ders_baglari(ayar: Ayar) -> dict[str, list[str]]:
             if g in eski and eski[g]["karma"] == k and "kapsam" in eski[g]:
                 notlar[g] = eski[g]
                 continue
-            metin = p.read_text(encoding="utf-8", errors="replace")
+            ham = p.read_text(encoding="utf-8", errors="replace")
+            metin = ham if beyin else kural_metni(ham)  # P12: hafızada yalnız [soylendi] satırlar kuraldır
             yollar = sorted({m.replace("\\", "/").lstrip("./") for m in YOL_RE.findall(metin)})
             etiket = sorted(set(re.findall(r"(?<![\w&])#([A-Za-zçğıöşü][\w-]+)", metin)))
-            kapsam = kalip.GENEL if beyin else kalip.kapsam_ust(kalip.ust_bilgi(metin))
+            kapsam = kalip.GENEL if beyin else kalip.kapsam_ust(kalip.ust_bilgi(ham))
             notlar[g] = {"karma": k, "yollar": yollar[:50], "etiketler": etiket[:20], "kapsam": kapsam}
     _yaz_json(yol, {"zaman": olay.simdi(), "notlar": notlar})
     ters: dict[str, list[str]] = {}
