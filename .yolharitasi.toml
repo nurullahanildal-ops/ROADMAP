@@ -133,6 +133,7 @@ saglayici = "gitea"
 
 [eko]
 # İsteğe bağlı ekosistem paketi (K-0403): öntanım yok, bölüm silinirse Gitea sağlık denetimi ve laptop katılımı kapalı.
+# OmniRoute / LM Studio adresi makineye özel: ~/.yolharitasi/kisi.toml [yerel_servis] (ortak ayara yazılmaz).
 gitea_adres = "http://localhost:3000"
 ssh_port = 2222
 katilim_makine = "laptop"

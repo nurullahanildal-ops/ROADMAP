@@ -412,11 +412,12 @@ def _ayristirici() -> argparse.ArgumentParser:
         help="ekosistem: tara [dizin] · saglik git · veri [bölüm] · kapi <makine> · proje [ad] · gec [proje]"
         " · etki <düğüm> · proje sinifla <klasör> · beyin denetle|sablon"
         " · yetenek ara <metin> | yayimla <id> --surum X · ara <sembol> · hata <iz> · yinele <taban.json> <tablo.md> "
-        " · model yenile | sorgu <ad|sha256> · dogrula <sorun> [kapat]",
+        " · model yenile | sorgu <ad|sha256> · omniroute durum|modeller|test|degerlendirme|gorevler"
+        " · ajan-test [--canli --motor M --model ID --rota R --worker-id ID] · dogrula <sorun> [kapat]",
     )
     k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec", "etki", "beyin", "yetenek", "ara", "hata",
                                      "yinele",
-                                     "model", "dogrula"),
+                                     "model", "omniroute", "ajan-test", "dogrula"),
                    nargs="?", default="tara")
     k.add_argument("dizin", nargs="?", default="",
                    help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git) · veri: proje|makine|grafik|dosya|cikti|git"
@@ -428,6 +429,23 @@ def _ayristirici() -> argparse.ArgumentParser:
                    " · model: yenile (kataloğu tarayıp yazar) | sorgu (salt okur)"
                    " · yinele: taban ölçümü JSON'u (hedef: başlangıç commit tablosu)"
                    " · beyin: denetle (proje CLAUDE.md + genel beyin kopyası, yazmaz) | sablon · yetenek: ara | yayimla")
+    k.add_argument("--kategori", choices=("kodlama", "planlama", "arastirma", "turkce", "arac", "json", "gorsel", "diger"),
+                   help="OmniRoute model testi kategori seçimi")
+    k.add_argument("--zaman-asimi", type=int, default=75, help="OmniRoute model test isteği zaman aşımı (1–120 saniye)")
+    k.add_argument("--canli", action="store_true",
+                   help="ajan-test: canlı motor isteğini açıkça talep et (ön kontrol ve güvenlik kapısı çalışır)")
+    k.add_argument("--motor", choices=("claude-code-cli", "opencode", "continue-cli", "yh-direct-api"),
+                   help="ajan-test: yürütme motoru")
+    k.add_argument("--model", default="", help="ajan-test: gerçek model kimliği (canlı test için)")
+    k.add_argument("--rota", default="", help="ajan-test: sağlayıcı rotası (canlı test için)")
+    k.add_argument("--worker-id", default="",
+                   help="ajan-test: WorkerProfili.worker_id (32 hex); yoksa bu makinenin kalıcı opak kimliği")
+    k.add_argument("--makine-etiketi", default="worker", help="ajan-test: opak makine etiketi; hostname kullanmayın")
+    k.add_argument("--gpu", default="unknown", help="ajan-test: biliniyorsa GPU modeli")
+    k.add_argument("--vram-gib", type=float, help="ajan-test: biliniyorsa toplam VRAM GiB")
+    k.add_argument("--vram-bos-gib", type=float, help="ajan-test: biliniyorsa boş VRAM GiB")
+    k.add_argument("--yerel-model-servisi", action="append", default=[], help="ajan-test: yerel servis adı (yinelenebilir)")
+    k.add_argument("--mcp-servisi", action="append", default=[], help="ajan-test: yerel MCP servis etiketi (yinelenebilir)")
     k.add_argument("hedef", nargs="?", default="",
                    help="proje sinifla: sınıflanacak klasör (salt okur, kaydetmez)"
                    " · yetenek ara: aranan metin · yayimla: yetenek kimliği"
@@ -960,8 +978,48 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         yetenek_isi = a.eylem == "yetenek"
         if not yetenek_isi and (a.yayin_surumu or a.karar):
             raise YhHata("--surum ve --karar yalnız: yh eko yetenek yayimla <id> --surum X [--karar K-…]")
-        if not sinifla and (a.cevap or (a.hedef and not yetenek_isi and a.eylem not in ("yinele", "model", "dogrula"))):
+        hedefli = ("yinele", "model", "omniroute", "ajan-test", "dogrula")
+        if not sinifla and (a.cevap or (a.hedef and not yetenek_isi and a.eylem not in hedefli)):
             raise YhHata("klasör yolu ve --cevap yalnız: yh eko proje sinifla <klasör> [--cevap soru=evet|hayir]")
+        if a.eylem == "ajan-test":
+            from .eko import ajan_test as _ajan_test
+            from .eko import yurutme as _yurutme
+
+            if not a.canli:
+                if a.motor or a.model or a.rota or a.worker_id or a.makine_etiketi != "worker":
+                    raise YhHata("motor profili seçenekleri yalnız --canli ile kullanılabilir;"
+                                 " hiçbir canlı test varsayılan olarak başlamaz")
+                kuru = _ajan_test.dry_run(ayar.kok)
+                print(_json.dumps(kuru, ensure_ascii=False) if a.json else
+                      f"harness {'hazır' if kuru['harness_ok'] else 'hatalı'} · ajan senaryoları blocked · motor çağrısı yok")
+                return 0 if kuru["harness_ok"] else 1
+            if not (a.motor and a.model and a.rota):
+                raise YhHata("canli ön kontrolü için --motor --model --rota gerekli; bu komut motoru başlatmaz")
+            protokoller = {
+                "claude-code-cli": "claude-cli-jsonl", "opencode": "opencode-native-tools",
+                "continue-cli": "continue-tools", "yh-direct-api": "openai-chat-completions",
+            }
+            try:
+                profil = _yurutme.YurutmeProfili(
+                    model=a.model, rol="yazilim", motor=a.motor, motor_surumu="not-measured",
+                    saglayici_rotasi=a.rota, arac_protokolu=protokoller[a.motor], adapter_surumu="1",
+                    izin_profili="yh-harness-closed-v1",
+                )
+                worker = _ajan_test.canli_worker_profili(
+                    ayar, worker_id=a.worker_id, makine_etiketi=a.makine_etiketi, gpu=a.gpu,
+                    vram_toplam_b=round(a.vram_gib * 1024**3) if a.vram_gib is not None else None,
+                    vram_kullanilabilir_b=round(a.vram_bos_gib * 1024**3) if a.vram_bos_gib is not None else None,
+                    yerel_model_servisleri=tuple(a.yerel_model_servisi),
+                    mcp_servisleri=tuple(a.mcp_servisi),
+                )
+                _yurutme.kaydet_kayit(ayar, {"kayit_tipi": "worker_profil", "profil": worker.sozluk()})
+                engel = _ajan_test.kaydet_canli_engeli(ayar, profil, worker)
+            except ValueError as e:
+                raise YhHata(f"ajan-test: {e}") from e
+            print(_json.dumps(engel, ensure_ascii=False) if a.json else
+                  f"{engel['durum']} · {engel['neden']} · tahmini {engel['oturum_tahmini']} oturum"
+                  f" / en az {engel['model_cagrisi_alt_sinir']} model turu; çağrı yapılmadı")
+            return 2
         if yetenek_isi:  # EKO-BYN-8: koşullar yayın kapısında (`yetenek.yayimla`)
             from .bilgi import kararlar
             from .eko import kapi as _kapi
@@ -998,6 +1056,51 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 raise YhHata("yh eko yinele <taban.json> <tablo.md> [--gorev X] [--kuru] [--json]")
             yinelenen = _yineleme.yinele(ayar, Path(a.dizin), Path(a.hedef), gorevler=a.gorev, kuru=a.kuru)
             print(_json.dumps(yinelenen, ensure_ascii=False) if a.json else _yineleme.metin(yinelenen))
+            return 0
+        if a.eylem == "omniroute":  # EKO-OMNI-1: canlı model kataloğu ve yerel yük durumunu salt-okunur göster
+            from .eko import omniroute as _omniroute
+
+            if a.dizin == "test":
+                if not a.hedef or not a.kategori:
+                    raise YhHata("yh eko omniroute test <model-id>"
+                                 " --kategori kodlama|planlama|arastirma|turkce|arac|json|gorsel|diger")
+                from .eko import model_degerlendirme as _degerlendirme
+
+                sonuc_d = _degerlendirme.test_et(ayar, a.hedef, a.kategori, zaman_asimi=a.zaman_asimi)
+                print(_json.dumps(sonuc_d, ensure_ascii=False) if a.json else
+                      f"{sonuc_d['model']} · {sonuc_d['kategori']} · {sonuc_d['durum']} · {sonuc_d['sure_ms']} ms"
+                      f" · {sonuc_d.get('not') or sonuc_d.get('hata', '')}")
+                return 0 if sonuc_d["durum"] == "passed" else 1
+            if a.dizin == "degerlendirme":
+                if a.hedef:
+                    raise YhHata("yh eko omniroute degerlendirme [--json]")
+                from .eko import model_degerlendirme as _degerlendirme
+
+                sonuc_d = _degerlendirme.ozet(ayar)
+                print(_json.dumps(sonuc_d, ensure_ascii=False) if a.json else _degerlendirme.metin(sonuc_d))
+                return 0
+            if a.dizin == "gorevler":
+                if a.hedef:
+                    raise YhHata("yh eko omniroute gorevler [--json]")
+                from .eko import model_degerlendirme as _degerlendirme
+
+                gorevler_d = _degerlendirme.gorevler(ayar)
+                satirlar_g = [f"{g['ajan']} · {g['model']} · {g['kategori']} · {g['komut']}" for g in gorevler_d]
+                print(_json.dumps({"ajan_gorevleri": gorevler_d}, ensure_ascii=False) if a.json else
+                      "\n".join(satirlar_g) or "bekleyen model testi yok")
+                return 0
+            if a.dizin not in ("", "durum", "modeller") or a.hedef or a.kategori:
+                raise YhHata("yh eko omniroute [durum|modeller|degerlendirme|gorevler] | test <model-id> --kategori K [--json]")
+            durum_o = _omniroute.model_durumlari(ayar)
+            if a.dizin == "modeller":
+                cikti_o = {"modeller": durum_o["modeller"], "lm_studio": durum_o["lm_studio"]}
+            else:
+                cikti_o = {
+                    "omniroute": durum_o["omniroute"],
+                    "katalog_sayisi": durum_o["katalog_sayisi"],
+                    "yerel_modeller": durum_o["lm_studio"],
+                }
+            print(_json.dumps(cikti_o, ensure_ascii=False) if a.json else _omniroute.metin(durum_o))
             return 0
         if a.eylem == "model":  # EKO-VRZ-10: kataloğu yenile; indirmeden önce sorgula
             from .eko import model as _model
