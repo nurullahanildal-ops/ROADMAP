@@ -4397,6 +4397,7 @@ def bekci(
     azami: int = 100,
     baslat: Callable[[list[str], Path], int] | None = None,
     canli: Callable[[int], bool] = yasiyor,
+    dogum: Callable[[int], float | None] = surec_dogumu,
 ) -> str:
     """MOT-KOS-36f: ölü gece sürücüsünü yeniden başlatır (Windows görevi / cron düzenli çağırır). Başlatmaz: sürücü
     yaşıyorsa, hiç gece koşusu başlamadıysa, kos kipiydi, çıkış kişi kararı istiyorsa (plan bitti, soru, dur isteği, sorun),
@@ -4412,7 +4413,7 @@ def bekci(
         return "BAŞLATMADI: son koşu gece kipi değil"
     if son.get("olay") == "kos_devret":
         pid = int(son.get("pid") or 0)
-        if canli(pid) and not takili(ayar, son):
+        if canli(pid) and not takili(ayar, son, dogum=dogum):
             return f"SÜRÜYOR pid {pid}"
     else:
         neden = str(son.get("neden", ""))
@@ -4423,7 +4424,7 @@ def bekci(
     hazir = sonraki(ayar, baslat=False, gozetimsiz=False, baglam_denetle=False)
     if not (hazir.startswith("PAKET") or hazir.startswith("DUR limit")):
         return f"BAŞLATMADI: hazır iş yok ({hazir[:100]})"
-    sonuc = devret(ayar, azami=azami, baslat=baslat, canli=canli, kip="gece")
+    sonuc = devret(ayar, azami=azami, baslat=baslat, canli=canli, kip="gece", dogum=dogum)
     if sonuc.startswith("ZATEN SÜRÜYOR"):
         return "SÜRÜYOR " + sonuc.removeprefix("ZATEN SÜRÜYOR ")
     olay.yaz(ayar.durum_dizini, "kos_bekci", sonuc=sonuc[:120])

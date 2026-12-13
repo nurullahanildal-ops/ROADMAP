@@ -45,6 +45,8 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Düzeltildi
 
+- Gece bekçisi (`kos.bekci`) sürücünün kimlik denetimini (`dogum`) devrede ve takılma denetiminde aynı işlevle yapar;
+  iki test sahte süreç numarasının kimliğini gerçek sisteme soruyordu, CI'da o numarada başka süreç olunca düşüyordu.
 - `yh guncelle` ekip üyesinin iş dalında (`yh/laptop/...`) durmaz: uzakta izlenen dal yoksa `origin/main` bu dala
   birleştirilir ("git pull --ff-only başarısız: set-upstream-to" diye duruyordu).
 - Eklenti güncellenip pencere yeniden yüklenmeden açılan panelde de Ekosistem Haritası çizilir: çizim kütüphanesi
