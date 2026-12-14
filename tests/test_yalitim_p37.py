@@ -115,10 +115,8 @@ class SureSiniri(Taban):
                 assert isci.surec.stdout is not None
                 torun = int(isci.surec.stdout.readline().strip())
                 self.assertTrue(olay.pid_canli(torun))
-                bas = time.monotonic()
                 isci.sonlandir("zaman aşımı (1 sn)")
-                isci.surec.wait(timeout=20)
-                self.assertLess(time.monotonic() - bas, 20)
+                isci.surec.wait(timeout=20)  # kapanmazsa TimeoutExpired: süre ölçmeye gerek yok
                 self.assertTrue(_bekle_olsun(lambda t=torun: not olay.pid_canli(t)), "torun yaşıyor")
                 self.assertEqual(isci.neden, "zaman aşımı (1 sn)")
 
@@ -210,7 +208,7 @@ class KosBaglantisi(KasaTesti):
         bas = time.monotonic()
         kod, metin = self.calistir("import time; time.sleep(60)")
         self.assertEqual((kod, metin), (124, "zaman aşımı (2 sn)"))
-        self.assertLess(time.monotonic() - bas, 30)
+        self.assertLess(time.monotonic() - bas, 30)  # süre-sınırı: işçi 60 sn uyur; sınır içinde dönmesi kesildiğini gösterir
 
     def test_yalitim_kurulamazsa_isci_baslamaz(self) -> None:
         with mock.patch.object(yalitim, "baslat", side_effect=YhHata("yalıtım: Job Object açılamadı (hata 5)")):

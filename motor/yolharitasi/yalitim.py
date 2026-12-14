@@ -390,6 +390,11 @@ def baslat(
 def main(argv: list[str] | None = None) -> int:
     """Ara süreç: `python -m yolharitasi.yalitim dusuk -- <komut …>`: kendini Düşük'e indirir, komutu girdi / çıktıyı devrederek
     koşar, çıkış kodunu döner. Düşürülemezse komut ÇALIŞMAZ (yalıtımsız işçi başlamasın)."""
+    for akis in (sys.stdout, sys.stderr):  # cp1252 konsolda Türkçe ileti düşmesin (öbür girişlerle aynı)
+        reconfigure = getattr(akis, "reconfigure", None)
+        if reconfigure is not None:
+            with contextlib.suppress(ValueError, OSError):
+                reconfigure(encoding="utf-8")
     arg = list(sys.argv[1:] if argv is None else argv)
     if len(arg) < 3 or arg[0] != "dusuk" or arg[1] != "--":
         print("kullanım: python -m yolharitasi.yalitim dusuk -- <komut …>", file=sys.stderr)
