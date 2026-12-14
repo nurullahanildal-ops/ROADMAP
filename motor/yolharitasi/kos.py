@@ -32,7 +32,7 @@ from .makine import Makine
 from .saglayici import BILESENLER as BILESENLER
 from .saglayici import HAFIF_ARACLAR as HAFIF_ARACLAR
 from .saglayici import LIMIT_ADI as LIMIT_ADI
-from .saglayici import VARSAYILAN_DIZIN, limit_sorgu_komutu, limit_sorgu_ortami, oturum_komutu, oturum_ortami
+from .saglayici import VARSAYILAN_DIZIN, limit_sorgu_komutu, limit_sorgu_ortami, oturum_ortami
 from .saglayici import Limitler as Limitler
 from .saglayici import _bilesenler as _bilesenler
 from .saglayici import _kullanim_topla as _kullanim_topla
@@ -43,6 +43,7 @@ from .saglayici import hesap_etiketi as hesap_etiketi
 from .saglayici import json_satirlari as _json_satirlari
 from .saglayici import kullanim_ayikla as kullanim_ayikla
 from .saglayici import limit_ayikla as limit_ayikla
+from .saglayici import oturum_komutu as oturum_komutu  # ajan_motoru.ClaudeMotoru ve testler `kos.oturum_komutu` kullanır
 
 _etiket = etiket  # haritaveri ve eski çağıranlar `kos._etiket` kullanır
 
@@ -3364,10 +3365,16 @@ def denetim_bulgulari(cikti: str, kok: Path) -> list[dict[str, Any]] | None:
 
 
 def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | None = None) -> tuple[int, str]:
-    """Yeni bir `claude -p` oturumu: istem stdin'den, model ve efor paketten. `[kos] hesaplar` varsa seçili hesabın
-    `CLAUDE_CONFIG_DIR`iyle başlar. `[kos] hafif` (varsayılan true) hafif bayrakları ekler."""
-    kip = str(ayar.ham.get("kos", {}).get("izin_kipi", "auto"))  # kişi yok: izin sorusu takılırsa madde boş geçer
-    komut = oturum_komutu(claude_komutu(ayar), model, efor, kip, bool(ayar.ham.get("kos", {}).get("hafif", True)))
+    """İşçi oturumu. Motor `ajan_motoru.motor_sec` (P03, `[kos] motor`): varsayılan Claude (yeni `claude -p`, istem
+    stdin'den, model ve efor paketten; `[kos] hesaplar` varsa seçili hesabın `CLAUDE_CONFIG_DIR`i; `[kos] hafif`
+    varsayılan true). OpenCode'da istem komut satırında, çıktı Claude stream-json sözleşmesine çevrilerek döner."""
+    from . import ajan_motoru
+
+    try:
+        motor = ajan_motoru.motor_sec(ayar)
+        komut = motor.komut(ayar, istem, model, efor)
+    except YhHata as e:
+        return 2, f"işçi başlatılamadı: {e}"
     sn = int(ayar.ham.get("kos", {}).get("oturum_sn", 3600))
     if yuva is not None:  # MOT-KOS-71b: yuva başına oturum kimliği (sahiplik `yuva-K`)
         from . import yuva as yuva_modeli
@@ -3390,7 +3397,7 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
             env=ortam,
         )
     except OSError as e:
-        return 127, f"claude başlatılamadı: {e}"
+        return 127, f"{motor.ad} başlatılamadı: {e}"
     if yuva is not None:  # MOT-KOS-96: sağlık turu ölü / takılan işçiyi bu pid'le bulur
         with contextlib.suppress(OSError, ValueError):
             yuva_modeli.pid_yaz(ayar, yuva, p.pid)
@@ -3404,7 +3411,8 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
     def girdi() -> None:
         with contextlib.suppress(OSError, ValueError):
             assert p.stdin is not None
-            p.stdin.write(istem)
+            if motor.istem_stdin:
+                p.stdin.write(istem)
             p.stdin.close()
 
     sayac = threading.Timer(sn, kes)
@@ -3439,7 +3447,10 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
     sayac.cancel()
     if asildi.is_set():
         return 124, f"zaman aşımı ({sn} sn)"
-    return rc, "".join(satirlar)
+    ham = "".join(satirlar)
+    if motor.ad == "claude":
+        return rc, ham
+    return rc, ajan_motoru.claude_bicimi(motor.cikti_ayikla(ham), ham)
 
 
 def _satir_araci(satir: str) -> str | None:
