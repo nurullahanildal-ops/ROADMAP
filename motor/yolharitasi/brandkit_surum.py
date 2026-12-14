@@ -124,6 +124,7 @@ def surum_satiri(surum: str, eski: str, acilan: list[str] | None = None) -> str:
 
 def bagla(ayar: Ayar, kimlikler: list[str]) -> str:
     """Maddelere `brandkit:: <sürüm>` yazar (tek değerli: varsa güncellenir). `[tasarim] surum` yoksa hata."""
+    from . import olay
     from .bicim import alan_yaz, not_yaz
     from .harita import Harita
 
@@ -134,10 +135,11 @@ def bagla(ayar: Ayar, kimlikler: list[str]) -> str:
         raise YhHata("[tasarim] surum yok: önce yh hat kararlar brandkit … ya da yh hat kararlar dogrula")
     satirlar: list[str] = []
     for kimlik in kimlikler:
-        m = Harita.yukle(ayar).madde(kimlik)  # her yazımdan sonra yeniden: satır numaraları kayar
-        onceki = m.deger(ALAN)
-        alan_yaz(m.alan.satirlar, m, ALAN, surum)
-        not_yaz(m.alan.yol, m.alan.satirlar)
+        with olay.harita_kilidi(ayar.durum_dizini):  # P02: kilitten sonra okunur
+            m = Harita.yukle(ayar).madde(kimlik)  # her yazımdan sonra yeniden: satır numaraları kayar
+            onceki = m.deger(ALAN)
+            alan_yaz(m.alan.satirlar, m, ALAN, surum)
+            not_yaz(m.alan.yol, m.alan.satirlar)
         durum = "zaten bağlı" if onceki == surum else (f"{onceki} → {surum}" if onceki else "bağlandı")
         satirlar.append(f"  {m.kod} {durum}")
     from . import olay

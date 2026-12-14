@@ -1,0 +1,7 @@
+[sunucu]
+adres = "127.0.0.1"
+port = 8080
+zaman_asimi = 30
+
+[gunluk]
+duzey = "bilgi"

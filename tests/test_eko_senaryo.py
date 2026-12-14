@@ -16,9 +16,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "motor"))
 
+from tests.ornek import elle_yaz
 from yolharitasi import cli, islem, kurulum
 from yolharitasi.ayar import AYAR_ADI, yukle
-from yolharitasi.bicim import not_yaz
 from yolharitasi.eko import dag, koordinator, sirket, yetenek, yonlendir
 from yolharitasi.harita import Harita
 
@@ -36,7 +36,7 @@ PROJELER = {
 
 
 def _alan(kok: Path, kod: str) -> None:
-    not_yaz(yukle(kok).harita / "alanlar" / f"{kod}.md", ["---", "tur: alan", f"kod: {kod}", "---", f"# {kod}", ""])
+    elle_yaz(yukle(kok).harita / "alanlar" / f"{kod}.md", ["---", "tur: alan", f"kod: {kod}", "---", f"# {kod}", ""])
 
 
 def _icerik(kok: Path) -> dict[str, bytes]:

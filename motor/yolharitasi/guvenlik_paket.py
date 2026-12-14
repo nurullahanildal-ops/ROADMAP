@@ -189,7 +189,6 @@ def istem(ayar: Ayar, h: Harita, m: Any, kapsam: str, arac: str, cikti: Path) ->
 def paket(ayar: Ayar, cikti: str = "") -> str:
     """`yh guvenlik paket [--cikti DIZIN]`: kapsamı cevaplanmış denetim maddesi için tek istem (kayıtlı açıklar + kapsam +
     repo dışı çıktı dizini + yalnız kişinin kodu). Dosya `_durum/guvenlik_paket.md`; maddeye `cikti::` yazılır."""
-    from .bicim import alan_yaz, not_yaz
 
     h = Harita.yukle(ayar)
     m = sonmadde.bul(h, sonmadde.DENETIM)
@@ -213,8 +212,9 @@ def paket(ayar: Ayar, cikti: str = "") -> str:
     yol = ayar.durum_dizini / PAKET_DOSYA
     yol.parent.mkdir(parents=True, exist_ok=True)
     yol.write_text(metin, encoding="utf-8", newline="\n")
-    alan_yaz(m.alan.satirlar, m, "cikti", dizin.as_posix())
-    not_yaz(m.alan.yol, m.alan.satirlar)
+    from . import islem
+
+    islem._alan(ayar, m.id, "cikti", dizin.as_posix())  # P02: kilit altında yeniden okuyarak (h başta okundu)
     sayi = sum(len(v) for v in acikler(h).values())
     olay.yaz(ayar.durum_dizini, PAKET_OLAY, dugum=m.id, kapsam=k, acik=sayi, cikti=dizin.as_posix())
     goreli = yol.relative_to(ayar.kok).as_posix()
