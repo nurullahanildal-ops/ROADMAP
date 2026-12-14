@@ -29,6 +29,13 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
   `docs/sozlesme.v1.md`'de; `tests/test_sozlesme_v1.py` her ucu örnek haritada denetler, alan silinir ya da tipi
   değişirse düşer. Uyumu bozan: `yh kutu --json` artık düz liste değil, `{"sozlesme": "v1", "sorular": [...]}`.
   Okuyucular için `sozlesme.kutu_sorulari` iki biçimi de kabul eder; depoda bu çıktıyı okuyan başka kod yoktu.
+- Yedek motor (P04): `[kos] yedek_motor = opencode` iken Claude limiti `[kos] yedek_esigi` (varsayılan %95) ya da
+  üstündeyse seçilen madde `boyut:: S | M` ise yedek motorla (OpenCode) koşar; L / XL ve boyutsuz madde Claude limitinin
+  açılmasını bekler. Yalnız `yh eval yeterlilik` ile `eval/yeterli.json`'a yazılmış model kullanılır; yoksa S/M de bekler
+  ve kişiye soru kutusunda bir kez bilgi gider. Yalıtım (P37) henüz yok: `yalitim_var()` False, yedeğe yalnız
+  `dosyalar::` alanı kod kökü içinde göreli olan, dış eylem ve SSH gerektirmeyen iş gider. Yedekte doğrulaması düşen
+  madde `claude_bekler:: evet` olur, bir daha yedeğe gitmez. Geçişler `motor_gecis` olayına yazılır. Ayar yoksa
+  davranış aynen eskisi. `kos.limit_doldu` isteğe bağlı `esik` alır.
 - `yh eval` model değerlendirme (P32). Görev seti deponun `degerlendirme/` klasöründe: depo geçmişinden 10 küçük ve 5
   orta kod görevi, 10 araç çağrısı görevi; her görevde `istem.md`, başlangıç dosyaları, kabul testi ve başvuru çözümü.
   Her görev geçici çalışma ağacında koşar, kabul testi işçi bitince taze kopyalanır. Zaman aşımı görevi `kaldı` yapar,

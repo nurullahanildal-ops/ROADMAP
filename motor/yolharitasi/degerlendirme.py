@@ -262,9 +262,9 @@ def ozet(gorevler: list[dict[str, Any]]) -> dict[str, Any]:
         alt = [g for g in gorevler if g[alan] == ad]
         gecti = sum(1 for g in alt if g["gecti"])
         o[ad] = {"gecti": gecti, "toplam": len(alt), "oran": _oran(gecti, len(alt))}
-    o["sure"] = round(sum(float(g["sure"]) for g in gorevler), 2)
-    o["token"] = sum(int(g["token"]) for g in gorevler)
-    o["cikti"] = sum(int(g["cikti"]) for g in gorevler)
+    o["sure"] = round(sum(float(g.get("sure") or 0) for g in gorevler), 2)
+    o["token"] = sum(int(g.get("token") or 0) for g in gorevler)
+    o["cikti"] = sum(int(g.get("cikti") or 0) for g in gorevler)
     return o
 
 

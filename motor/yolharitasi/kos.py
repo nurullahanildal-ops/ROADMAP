@@ -188,14 +188,17 @@ def _limit_sorgu(ayar: Ayar, hesap: Path | None) -> str:
     return r.stdout
 
 
-def limit_doldu(ayar: Ayar, simdi: float, etiket: str = "") -> tuple[str, float | None] | None:
+def limit_doldu(
+    ayar: Ayar, simdi: float, etiket: str = "", esik: int | None = None
+) -> tuple[str, float | None] | None:
     """Eşiği (`[kos] limit_esigi`, %99) aşan ve sıfırlanmamış limit: (ad, resetsAt). Yoksa None.
-    `etiket` boşsa şu anki hesap (`CLAUDE_CONFIG_DIR`), doluysa o hesap."""
+    `etiket` boşsa şu anki hesap (`CLAUDE_CONFIG_DIR`), doluysa o hesap. `esik` verilirse o (P04 yedek eşiği)."""
     tum = _limit_dosyasi(ayar).get(etiket, {}) if etiket else _limit_oku(ayar)
+    sinir = limit_esigi(ayar) if esik is None else esik
     for ad in ("five_hour", "seven_day"):
         d = tum.get(ad) or {}
         sifirla, u = d.get("resetsAt"), d.get("utilization")
-        if not isinstance(u, (int, float)) or u < limit_esigi(ayar):
+        if not isinstance(u, (int, float)) or u < sinir:
             continue
         if isinstance(sifirla, (int, float)) and sifirla <= simdi:
             continue  # pencere sıfırlandı
@@ -2176,8 +2179,10 @@ def _sonraki(
 
         if neden_t := on_kosul(ayar):
             return _dur(neden_t)
-    if dolu := limit_doldu(ayar, saat()):
-        return limit_dur_metni(ayar, dolu)
+    from . import yedek_motor
+
+    if (dolu := limit_doldu(ayar, saat())) and not yedek_motor.yedek_motor(ayar):
+        return limit_dur_metni(ayar, dolu)  # P04: yedek motor açıksa karar madde seçildikten sonra
     # sürücü: her madde yeni oturum, ana sohbetin bağlamı ilgisiz. Pencere bilinmiyorsa yüzde None: DEVRET yok (R-05)
     bag, bag_kaynak = baglam_durumu(ayar) if baglam_denetle else (None, "")
     if bag is not None and bag >= esik(ayar):
@@ -2315,6 +2320,8 @@ def _sonraki(
         return _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla, ekip_deneme + 1)
     if neden:
         return _dur(f"{m.kod}: {neden}")
+    if (yk := yedek_motor.karar(ayar, m, saat(), baslat)) is not None and not yk.yedek:
+        return yedek_motor.dur_metni(ayar, m, yk, saat())  # P04: L/XL ya da uygun olmayan iş Claude limitini bekler
     if ekip_rol:  # MOT-EKP-3a: uzak sahiplik; başka makine önce davrandıysa yeniden seç
         from . import ekip
 
@@ -2815,7 +2822,12 @@ def kaydet(
     2,5 M'de uyar, durdurma yok). İlk satır ve `model: … · efor: …` biçimi değişmez: sürücü onu okur."""
     tavan: list[str] = []
     sonuc = _kaydet(ayar, kimlik, ozet, kullanim, tavan, agacta)
-    from . import ekip_kos
+    from . import ekip_kos, yedek_motor
+
+    try:  # P04: yedekte doğrulaması düşen madde claude_bekler olur, bir daha yedeğe gitmez
+        tavan += yedek_motor.sonuc_isle(ayar, kimlik, sonuc)
+    except Exception as e:  # noqa: BLE001  yedek kaydı kaydı bozmaz
+        tavan.append(f"UYARI yedek motor kaydı işlenemedi: {e}"[:200])
 
     if not agacta and ekip_kos.rol(ayar.kok):  # MOT-EKP-3b: commit, dal itilir, PR; dönen madde sahipliği bırakır
         try:
@@ -3368,10 +3380,10 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
     """İşçi oturumu. Motor `ajan_motoru.motor_sec` (P03, `[kos] motor`): varsayılan Claude (yeni `claude -p`, istem
     stdin'den, model ve efor paketten; `[kos] hesaplar` varsa seçili hesabın `CLAUDE_CONFIG_DIR`i; `[kos] hafif`
     varsayılan true). OpenCode'da istem komut satırında, çıktı Claude stream-json sözleşmesine çevrilerek döner."""
-    from . import ajan_motoru
+    from . import ajan_motoru, yedek_motor
 
     try:
-        motor = ajan_motoru.motor_sec(ayar)
+        motor, model = yedek_motor.isci_motoru(ayar, istem, model)  # P04: yedek kaydındaki madde yedek motorla
         komut = motor.komut(ayar, istem, model, efor)
     except YhHata as e:
         return 2, f"işçi başlatılamadı: {e}"
@@ -3976,7 +3988,7 @@ def _sur(
     `dal_ac`: iş gece dalında yürür, her TAMAM madde tek commit (MOT-KOS-13, K-0036); push yok.
     `kip` (MOT-KOS-36a): `gece` = gece dalı, limitte bekler, dur isteğini yok sayar; `kos` = dal yok, limitte durur,
     dur isteğinde eldeki maddeyi bitirip durur; `dur --kisi` gece kipini de madde arasında durdurur. İkisi de rapor yazar."""
-    from . import olay
+    from . import olay, yedek_motor
 
     if kip not in KIPLER:
         raise YhHata(f"kos sur: kip {kip!r} yok ({' | '.join(KIPLER)})")
@@ -4065,7 +4077,7 @@ def _sur(
             bekleyis_bitti(ayar)
         if tazele is not None and p.startswith("PAKET "):
             tazele_cagir(ayar, tazele)  # önceki maddenin commit'i ve ekip çekişi kurulumu eskitmiş olabilir
-        if p.startswith("DUR limit") and bekle and (d := limit_doldu(ayar, saat())) and d[1]:
+        if p.startswith("DUR limit") and bekle and (d := yedek_motor.bekleme_limiti(ayar, saat())) and d[1]:
             _limit_bekle(ayar, d, uyku, saat)  # kayıt yok: madde [/] kalır, sıfırlanınca ilk o sürer
             continue
         if p.startswith("DUR"):

@@ -537,7 +537,9 @@ class Dongu:
                 if son is not None and son.startswith("BEKLE"):
                     continue
                 if son is not None and son.startswith("DUR limit") and self.bekle:
-                    d = kos.limit_doldu(self.ayar, self.saat())
+                    from . import yedek_motor
+
+                    d = yedek_motor.bekleme_limiti(self.ayar, self.saat())
                     if d and d[1]:
                         kos._limit_bekle(self.ayar, d, self.uyku, self.saat)
                         continue
