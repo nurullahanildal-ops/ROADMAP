@@ -309,14 +309,19 @@ def _ders(yol: Path) -> dict[str, Any] | None:
         elif anahtar:
             bolum[anahtar].append(s)
 
-    def al(k: str) -> str:
-        return " ".join(x.strip() for x in bolum.get(k, []) if x.strip())
+    from .hafiza import sade
+
+    turler = {t for x in satirlar if (t := sade(x)[1])}
+
+    def al(k: str) -> str:  # P12: etiket ve kanıt eki gösterilmez; kaynak ayrı alanda
+        return " ".join(sade(x)[0] for x in bolum.get(k, []) if x.strip())
 
     baslik = next((s[2:].strip() for s in satirlar if s.startswith("# ")), yol.stem)
     return {
         "ad": yol.stem,
         "baslik": baslik,
         "tarih": tarih,
+        "kaynak": "tahmin" if "tahmin" in turler else "soylendi" if turler else "eski",
         "belirti": al("belirti"),
         "sebep": al("sebep"),
         "cozum": al("çözüm"),

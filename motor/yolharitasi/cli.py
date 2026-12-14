@@ -670,6 +670,12 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("yalitim", help="işçi yalıtımı (P37): durum [--json] · bu makinede düzenek çalışıyor mu")
     k.add_argument("eylem_adi", nargs="?", default="durum", choices=("durum",))
     k.add_argument("--json", action="store_true", help="makine okur biçim")
+    k = alt.add_parser("hafiza", help="hafıza etiketi (P12): liste · ekle --tahmin --kanit · onayla <satır> · gecis [--geri]")
+    k.add_argument("eylem_adi", nargs="?", default="liste", choices=("liste", "ekle", "onayla", "gecis"))
+    k.add_argument("satir", nargs="?", default="", help="onayla: H-NNNN ya da <not adı>.md:<satır no>")
+    k.add_argument("--tahmin", default="", help="ekle: çıkarım metni")
+    k.add_argument("--kanit", default="", help="ekle: kanıt (zorunlu)")
+    k.add_argument("--geri", action="store_true", help="gecis: geçişi geri al")
     k = alt.add_parser("teshis", help="ters giden konuya olay günlüğünden kanıtlı ölçüm özeti, en çok 4 KB (MOT-SRG-13b)")
     k.add_argument("konu", nargs="*", help="şikâyet sözcükleri (ör. yavaşladı, ret tekrar); ilgili ölçü önde")
     k.add_argument("--gun", type=int, default=7, help="son kaç gün (0: tüm günlük; varsayılan 7)")
@@ -1514,6 +1520,19 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                   f"{'açık' if d['acik'] else 'kapalı ([kos.yalitim] acik = true)'} · düzenek: {d['neden']}")
             print(f"  dosya yazma sınırı: {'var' if d['dosya'] else 'yok'} · süre / bellek / süreç sınırı: "
                   f"{'var' if d['sinir'] else 'yalnız bekçi'} · ağ: {d['ag_neden']}")
+    elif a.komut == "hafiza":
+        from . import hafiza
+
+        if a.eylem_adi == "ekle":
+            print(f"{hafiza.ekle(ayar, a.tahmin, a.kanit)} eklendi ([tahmin], kural sayılmaz)")
+        elif a.eylem_adi == "onayla":
+            if not a.satir:
+                raise YhHata("kullanım: yh hafiza onayla <H-NNNN | not.md:satır>")
+            print(hafiza.onayla(ayar, a.satir))
+        elif a.eylem_adi == "gecis":
+            print(hafiza.geri_al(ayar) if a.geri else hafiza.gecis(ayar))
+        else:
+            print(hafiza.liste_metni(ayar))
     elif a.komut == "teshis":
         import json
 

@@ -3,13 +3,13 @@
 - Tarih: 2026-12-04
 
 ## Belirti
-MOT-KOS-86: işçi yarışı esdongu.py'de düzeltti, madde 'yazma sınırı aşıldı' engeline (S-0056) düştü; kapanış kişi onayına kaldı
+[soylendi] MOT-KOS-86: işçi yarışı esdongu.py'de düzeltti, madde 'yazma sınırı aşıldı' engeline (S-0056) düştü; kapanış kişi onayına kaldı
 
 ## Sebep
-bulunan kararsız-test maddesinde dosyalar:: yalnız test dosyası; yarışın kökü test edilen kaynak koddaydı
+[soylendi] bulunan kararsız-test maddesinde dosyalar:: yalnız test dosyası; yarışın kökü test edilen kaynak koddaydı
 
 ## Çözüm
-kararsız test maddesi açarken dosyalar:: test dosyası yanında test edilen modülü de yaz; sonradan gerekirse kişi onayıyla (K-0253) dosyalar'a ekle, sonra kapat
+[soylendi] kararsız test maddesi açarken dosyalar:: test dosyası yanında test edilen modülü de yaz; sonradan gerekirse kişi onayıyla (K-0253) dosyalar'a ekle, sonra kapat
 
 ## Nasıl yakalanır
-yh ekle ile 'kararsız / tam testte kalıyor / yarış' başlıklı madde: dosyalar:: yalnız tests/ ise uyar
+[soylendi] yh ekle ile 'kararsız / tam testte kalıyor / yarış' başlıklı madde: dosyalar:: yalnız tests/ ise uyar
