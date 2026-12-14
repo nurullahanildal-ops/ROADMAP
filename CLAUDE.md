@@ -43,3 +43,5 @@ Bir iş ancak altısı birden tutunca bitti sayılır; biri eksikse yarım diye 
 Kod içi mimari kararlar (modül yapısı, ad, algoritma, test düzeni) sorulmadan verilir; gerekçe commit mesajına yazılır.
 Kişi onayı gereken dört iş: push, main'e birleştirme (PR dahil), silme (dal, stash, dosya, kayıt) ve dışarı gönderme (ağa
 yükleme, başka depoya ya da hizmete yazma). Bunlar onaysız yapılmaz; onay o iş içindir, sonrakine geçmez.
+
+@docs/ajan-yonlendirme.md
