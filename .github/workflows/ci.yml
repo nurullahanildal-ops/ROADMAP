@@ -1,6 +1,6 @@
 # main'e push'ta, pull request'te ve elle tetiklemede testler, ruff ve mypy Windows'ta çalışır (YAY-HER-1h).
 # Ubuntu matristen çıktı: iki bilgisayar da Windows, Linux kullanılmıyor (kişi kararı 2026-12-07).
-# Yerel komutlarla aynı: py -3.12 -m tests.paralel · uvx ruff check . · uvx --python 3.12 mypy motor
+# Yerel komutlarla aynı: py -3.12 -m tests.paralel · uvx ruff@0.17.7 check . · uvx --python 3.12 mypy@2.4.1 motor
 # (sıralı eşi: py -3.12 -m unittest discover -s tests -t .)
 # Dal push'ları tetiklemez: dal ya PR'la sınanır ya main'e alınınca. Böylece aynı iş iki kez koşmaz.
 name: CI
@@ -47,10 +47,20 @@ jobs:
           git --version
           node --version || echo "node yok: eklenti testleri atlanır"
 
-      # Her test modülü bir işçi süreçte bütün olarak koşar; çıktı ve çıkış kodu unittest ile aynı.
+      # Her test modülü bir işçi süreçte bütün olarak koşar; çıktı ve çıkış kodu unittest ile aynı. Düşen modül sonda tek
+      # başına bir kez daha koşar: geçerse kararsız (uyarı, yeşil), yine düşerse kırmızı. --gh: dosyaya bağlı ::error /
+      # ::warning ve adım özeti tablosu. Özet JSON depo dışına yazılır (çalışma ağacı denetimi temiz kalsın).
       - name: Testler (unittest, paralel)
         shell: bash
-        run: python -m tests.paralel
+        run: python -m tests.paralel --yeniden 1 --gh --ozet "${{ runner.temp }}/test-ozet.json"
+
+      - name: Test özeti
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-ozet-py${{ matrix.python }}
+          path: ${{ runner.temp }}/test-ozet.json
+          if-no-files-found: ignore
 
       # MOT-VRM-1b (K-0181): testler depoya yazmaz; checkout temiz olduğundan her değişen / yeni dosya hatadır.
       - name: Çalışma ağacı değişmedi
@@ -59,9 +69,11 @@ jobs:
           git status --porcelain
           test -z "$(git status --porcelain)"
 
+      # Sürümler sabit: yeni ruff / mypy sürümü kuralsız değişiklikle CI'ı kırmasın. Yükseltme yerelde doğrulanıp burada
+      # ve .gitea/workflows/ci.yml'de birlikte değişir.
       - name: Lint ve tip araçları
         shell: bash
-        run: python -m pip install --disable-pip-version-check ruff mypy
+        run: python -m pip install --disable-pip-version-check ruff==0.17.7 mypy==2.4.1
 
       - name: Lint (ruff)
         shell: bash
