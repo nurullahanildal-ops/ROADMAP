@@ -3726,6 +3726,8 @@ def harita_commit(ayar: Ayar, m: Madde, onek: str = "yh gece") -> str | None:
         )
     from . import olay
 
+    if not koruma.indeksi_esitle(ayar.kok, yollar):
+        olay.yaz(ayar.durum_dizini, "kos_indeks_esitlenemedi", id=m.id, dosya=yollar[:10], depo="harita")
     if rc != 0:
         olay.yaz(ayar.durum_dizini, "kos_commit_hata", id=m.id, hata=f"harita: {hata[:280]}")
         return None
