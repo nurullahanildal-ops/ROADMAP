@@ -1,0 +1,7 @@
+tur = "arac"
+boy = "arac"
+sure = 300
+kaynak = "dosya düzeni: yeniden adlandırma"
+
+[cozum]
+sil = ["eski_ad.md"]

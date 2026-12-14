@@ -49,7 +49,8 @@ SEMALAR: dict[str, dict[str, str]] = {
         "sozlesme": "metin",
         "sorular": "liste", **_alt("sorular[]", {
             "kimlik": "metin", "proje": "metin", "kok": "metin", "ajan": "metin", "madde": "metin", "soru": "metin",
-            "oneri": "metin", "secenekler": "liste", "serbest": "mantıksal", "zaman": "metin", "durum": "metin"}),
+            "oneri": "metin", "secenekler": "liste", "serbest": "mantıksal", "zaman": "metin", "durum": "metin",
+            "tur": "metin"}),
     },
     "yh fikir baslat --json": {
         "sozlesme": "metin", "kimlik": "metin", "adim": "metin", "bekliyor": "metin", "sorular": "liste",

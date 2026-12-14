@@ -25,11 +25,14 @@ test + commit kanıtı varsa bu projedeki sorun kaydını kapatır, biri eksikse
 
 from __future__ import annotations
 
+import contextlib
 import dataclasses
 import os
 import re
+import time
 import tomllib
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
+from contextvars import ContextVar
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -410,3 +413,185 @@ def sorun_kapat(ayar: Ayar, aranan: str) -> dict[str, Any]:
     yol, i, _ = _sorun_kaydi(ayar.harita / "eko", v["sorun"])
     _durum_yaz(yol, i)
     return {**v, "kapali": True}
+
+
+# --- P21: yerleştirme puanı -----------------------------------------------------------------------------------------------
+# Düğüm nabzı (`nabiz.olc`) ile maddenin gereksinimi karşılaştırılır. Puan yüksekse iş o düğüme yakışır; None: o düğüme
+# verilmez (çevrim dışı, gereksinim karşılanmıyor, aynı GPU'da başka ağır iş var).
+
+AGIR_EKSI = 100.0  # kullanıcı başındayken ağır iş
+DEPO_ARTI = 15.0  # depo o makinede
+IS_EKSI = 5.0  # yürüyen her iş için
+_RAM_TAVAN_MB, _GPU_TAVAN_MB = 32 * 1024, 24 * 1024
+
+
+def madde_gerek(ayar: Ayar, m: Madde) -> dict[str, Any]:
+    """Maddenin yerleştirme gereksinimi: `gerek::` yetenekleri, GPU, ağır mı (GPU ya da boyut L / XL), deposu."""
+    from .. import nabiz
+
+    gerek = uzak.gerekler(m.alanlar)
+    return {"yetenek": sorted(gerek), "gpu": "gpu" in gerek, "agir": nabiz.agir_mi(m), "depo": (ayar.ad or "").casefold()}
+
+
+def _sayi(v: Any) -> float | None:
+    return float(v) if isinstance(v, int | float) and not isinstance(v, bool) else None
+
+
+def puan(madde_gerek: dict[str, Any] | None, nabiz: dict[str, Any], simdi: float | None = None) -> float | None:
+    """Düğümün bu işe uygunluğu. None: gereksinim verilmedi, nabız `nabiz.CEVRIMDISI_SN`'den eski, `gerek::` yeteneği ya da
+    GPU belleği yok, iş GPU istiyor ve o GPU'da başka ağır iş yürüyor. Yoksa: boş CPU / RAM (GPU işinde boş GPU) artı,
+    yürüyen iş başına eksi, kullanıcı başındayken ağır işe büyük eksi, depo o makinedeyse artı."""
+    from .. import nabiz as nabiz_mod
+
+    if madde_gerek is None or not nabiz_mod.cevrimici(nabiz, simdi):
+        return None
+    yetenek = nabiz.get("yetenek")
+    istenen = {str(x).lower() for x in madde_gerek.get("yetenek", [])} - {"gpu"}
+    if isinstance(yetenek, list) and not istenen <= {str(x).lower() for x in yetenek}:
+        return None  # yetenek listesi yazılmamış düğümde bilinmiyor sayılır, elenmez (`makine_engeli` ile aynı)
+    gpu_bos = _sayi(nabiz.get("gpu_bos_mb"))
+    if madde_gerek.get("gpu"):
+        if gpu_bos is None or gpu_bos < float(madde_gerek.get("vram_mb") or 0):
+            return None
+        if nabiz.get("gpu_isler"):
+            return None  # aynı GPU'da başka ağır iş
+    p = 0.0
+    if (cpu := _sayi(nabiz.get("cpu_yuzde"))) is not None:
+        p += (100.0 - min(100.0, cpu)) / 10.0
+    if (ram := _sayi(nabiz.get("bos_ram_mb"))) is not None:
+        p += min(ram, _RAM_TAVAN_MB) / _RAM_TAVAN_MB * 10.0
+    if madde_gerek.get("gpu") and gpu_bos is not None:
+        p += min(gpu_bos, _GPU_TAVAN_MB) / _GPU_TAVAN_MB * 10.0
+    p -= IS_EKSI * int(_sayi(nabiz.get("calisan_is")) or 0)
+    if madde_gerek.get("agir") and nabiz.get("kullanici_aktif") is True:
+        p -= AGIR_EKSI
+    depo = str(madde_gerek.get("depo") or "").casefold()
+    if depo and depo in {str(d).casefold() for d in nabiz.get("depolar") or []}:
+        p += DEPO_ARTI
+    return round(p, 2)
+
+
+def en_uygun(
+    madde_gerek: dict[str, Any] | None, dugumler: dict[str, dict[str, Any]], simdi: float | None = None
+) -> tuple[str, float] | None:
+    """En yüksek puanlı düğüm (eşitlikte ada göre ilk); hiçbiri uygun değilse None."""
+    puanlar = [(p, ad) for ad, n in dugumler.items() if (p := puan(madde_gerek, n, simdi)) is not None]
+    if not puanlar:
+        return None
+    p, ad = min(puanlar, key=lambda x: (-x[0], x[1]))
+    return ad, p
+
+
+# --- P22: koşu seçiminde yerleştirme ve kesik düğüm -------------------------------------------------------------------------
+# `yerlestirme(ayar)` bağlamı açıkken `sahiplik.engel` yeni işi (`[ ]`) yalnız puanı en yüksek düğüm bu makineyse verir;
+# öbür düğüme düşen iş atlanır (o düğüm kendi seçiminde alır). Sahiplik ve force-with-lease akışı değişmez. Bu makine
+# dışında çevrim içi düğüm yoksa bağlam kapalıdır: bugünkü davranış.
+
+KESIK_SN = 600  # nabzı bundan uzun gelmeyen düğümün işi için devral önerisi
+TAZE_SN = 60  # bu makinenin nabzı bundan eskiyse seçimden önce yeniden ölçülür
+DEVRAL, BEKLE = "Devral", "Bekle"
+_YERLESTIRME: ContextVar[dict[str, Any] | None] = ContextVar("yh_yerlestirme", default=None)
+
+
+def dugum_tablosu(ayar: Ayar, simdi: float | None = None) -> dict[str, Any] | None:
+    """Çevrim içi düğümler ve bu makinenin adı; bu makine dışında çevrim içi düğüm yoksa None."""
+    from .. import nabiz
+
+    t = time.time() if simdi is None else simdi
+    dugumler = {ad: n for ad, n in nabiz.oku(ayar).items() if nabiz.cevrimici(n, t)}
+    biz = ekip.makine_adi(ayar.kok)
+    if not any(ad != biz for ad in dugumler):
+        return None
+    if biz not in dugumler or (nabiz.yas(dugumler[biz], t) or 0) > TAZE_SN:
+        with contextlib.suppress(Exception):  # ölçülemezse bu makine puanlanmaz; öbür düğümler işi alır
+            dugumler[biz] = nabiz.yaz(ayar)
+    return {"biz": biz, "dugumler": dugumler, "simdi": t}
+
+
+@contextlib.contextmanager
+def yerlestirme(ayar: Ayar, etkin: bool = True, simdi: float | None = None) -> Iterator[None]:
+    tablo = dugum_tablosu(ayar, simdi) if etkin else None
+    jeton = _YERLESTIRME.set(tablo)
+    try:
+        yield
+    finally:
+        _YERLESTIRME.reset(jeton)
+
+
+def yerlestirme_engeli(ayar: Ayar, m: Madde) -> str | None:
+    """Bağlam açıkken `m` başka düğüme daha uygunsa neden metni; hiçbir düğüm uygun değilse karar öbür kurallara kalır."""
+    tablo = _YERLESTIRME.get()
+    if not tablo:
+        return None
+    gerek = madde_gerek(ayar, m)
+    en = en_uygun(gerek, tablo["dugumler"], tablo["simdi"])
+    if en is None or en[0] == tablo["biz"]:
+        return None
+    biz = tablo["dugumler"].get(tablo["biz"])
+    bizim = puan(gerek, biz, tablo["simdi"]) if biz else None
+    return (f"{m.kod} {en[0]} düğümüne önerildi (puan {en[1]}; bu makine "
+            f"{'uygun değil' if bizim is None else bizim}), o düğüm alır")
+
+
+def kesik_dugumler(
+    ayar: Ayar, sahiplikler: Iterable[ekip.Sahiplik], simdi: float | None = None
+) -> list[tuple[ekip.Sahiplik, float | None]]:
+    """Sahibi olan düğümün nabzı `KESIK_SN`'den eski ya da okunamıyor. Nabız dosyası hiç olmayan düğüm (eski motor)
+    sayılmaz: kesildiği bilinmiyor."""
+    from .. import nabiz
+
+    t = time.time() if simdi is None else simdi
+    dugumler = nabiz.oku(ayar)
+    biz = ekip.makine_adi(ayar.kok)
+    sonuc = []
+    for s in sahiplikler:
+        n = dugumler.get(s.makine)
+        if s.makine == biz or n is None:
+            continue
+        yas = nabiz.yas(n, t)
+        if yas is None or yas > KESIK_SN:
+            sonuc.append((s, yas))
+    return sonuc
+
+
+def _hizli_devral(ayar: Ayar) -> bool:
+    v = ayar.ham.get("ekip", {}).get("hizli_devral") if isinstance(ayar.ham.get("ekip"), dict) else None
+    return v is True or str(v).strip().lower() in ("acik", "açık", "true", "evet")
+
+
+def devral_sorusu(makine_adi_: str, kod: str, yas: float | None) -> str:
+    sure = "hiç okunamadı" if yas is None else f"{int(yas // 60)} dakikadır gelmiyor"
+    return f"{makine_adi_} düğümünün nabzı {sure}; {kod} işini bu makine devralsın mı?"
+
+
+def devral_onerisi(
+    ayar: Ayar, h: Harita, sahiplikler: Iterable[ekip.Sahiplik], simdi: float | None = None
+) -> list[str]:
+    """Kesik düğümün bitmemiş işi: `[ekip] hizli_devral = acik` ise devralır (`ekip.devral`, force-with-lease), değilse
+    kutuya "devral" önerisi düşer (aynı soru bekliyorsa yenisi açılmaz). Kişi önceden "Devral" dediyse devralınır.
+    Döner: yapılanların satırları."""
+    from .. import kutu
+    from ..bicim import BITMIS
+
+    hizli = _hizli_devral(ayar)
+    cevaplar = {k.get("soru"): k for k in kutu.oku() if k.get("durum") == kutu.DURUM_KAPANDI and k.get("cevap") == DEVRAL}
+    satirlar: list[str] = []
+    for s, yas in kesik_dugumler(ayar, sahiplikler, simdi):
+        m = h.maddeler.get(s.id.lower())
+        if m is None or h.etkin(m) in BITMIS:
+            continue
+        soru = devral_sorusu(s.makine, str(m.kod), yas)
+        onceki = next((k for q, k in cevaplar.items() if q and str(q).startswith(f"{s.makine} düğümünün nabzı")
+                       and str(q).endswith(f"; {m.kod} işini bu makine devralsın mı?")), None)
+        if hizli or onceki is not None:
+            try:
+                ekip.devral(ayar.kok, s.id, zorla=True)
+            except YhHata as e:
+                satirlar.append(f"{m.kod} devralınamadı: {e}"[:200])
+                continue
+            olay.yaz(ayar.durum_dizini, "kesik_devral", id=m.id, makine=s.makine, neden="hizli_devral" if hizli else "kisi")
+            satirlar.append(f"{m.kod} devralındı ({s.makine} düğümünün nabzı kesik)")
+            continue
+        k = kutu.ekle(ayar.ad, ayar.kok, soru, [DEVRAL, BEKLE], DEVRAL, ajan="yh kos", serbest=False)
+        satirlar.append(f"{m.kod}: devral önerisi kutuda ({k['kimlik']})")
+    return satirlar

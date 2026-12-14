@@ -80,6 +80,19 @@ Madde `durum` değerleri: `bekliyor`, `suruyor`, `soru`, `engel`, `bitti`, `ipta
 
 `yh cevap`: `<cevap>` şık numarası (`1`, `2`), şık metni ya da serbest metin.
 
+## Soru türleri (P23)
+
+Kutu kaydının `tur` alanı sorunun nereye gideceğini söyler; alanı olmayan eski kayıt `bitmis_hal` sayılır.
+
+| `tur` | nereye gider | şart |
+|---|---|---|
+| `bitmis_hal` | kişiye (kutu + kanal) | en az iki seçenek ve bir öneri; yoksa `yh: …` hatası |
+| `ara_adim` | kişiye GİTMEZ: maddenin ara kaydına "makul varsayılanı seç, gerekçeyi karar notuna yaz, geri alınabilir uygula" notu | `--dugum` |
+| `geri_alinamaz` | her zaman kişiye; önceki karar, otonom kapsam ve vekil cevaplamaz | iki seçenek ve öneri |
+
+İşçi ve ajan: `yh sor --kisiye "<soru>" --dugum <ID> --soru-turu ara_adim|bitmis_hal|geri_alinamaz …`. `ARA` cevabı
+gelirse durma: varsayılanı uygula, gerekçeyi karar notuna yaz.
+
 ## Koşu sürerken
 
 Koşu sürücüsü canlıyken `yh fikir surdur <kimlik> --json` yine tek satır JSON döner, ama salt durum verir: adım

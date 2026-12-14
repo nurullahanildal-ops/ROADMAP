@@ -358,7 +358,10 @@ class KosTesti(KosTabani):
         self.assertTrue(s.startswith("DEVREDİLDİ pid 4242"), s)
         self.assertEqual(baslatilan[0][-6:], ["kos", "sur", "--kip", "gece", "--azami", "5"])
         self.assertIn(str(self.ayar.kok), baslatilan[0])
-        self.assertTrue(kos.devret(self.ayar, baslat=baslat, canli=lambda pid: True).startswith("ZATEN SÜRÜYOR"))
+        # sahte pid'in kimliği gerçek sisteme sorulmaz (CI'da 4242 başka bir süreç olabiliyor, P28 CI 3.11)
+        self.assertTrue(
+            kos.devret(self.ayar, baslat=baslat, canli=lambda pid: True, dogum=lambda pid: None).startswith("ZATEN SÜRÜYOR")
+        )
         self.assertEqual(len(baslatilan), 1)
         from yolharitasi import olay
 
