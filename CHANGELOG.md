@@ -54,6 +54,8 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Düzeltildi
 
+- Kilit adaleti (`test_olay_kilit` CI 3.12 düşüşü): bırakan yeniden isterken bekleyene sıra verir (bekleyen yokken
+  gecikme yok); kilit dosyasının bayat okuması seyrekleşti.
 - Windows'ta not yer değiştirirken okuyucu hedefi bir an "yok" görüyordu (CI, Python 3.11): okuyucu, yazıcının
   geçici dosyası duruyorsa yeniden dener; gerçekten olmayan not eskisi gibi hemen hata verir.
 - `yh guncelle` ekip üyesinin iş dalında (`yh/laptop/...`) durmaz: uzakta izlenen dal yoksa `origin/main` bu dala

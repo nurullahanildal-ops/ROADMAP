@@ -12,13 +12,14 @@ import hashlib
 import json
 import os
 import re
+import threading
 import time
 from collections import Counter
 from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
 from types import TracebackType
-from typing import Any, TypeVar
+from typing import Any, ClassVar, TypeVar
 
 from .hata import YhHata
 
@@ -227,9 +228,20 @@ class Kilit:
     Windows (MOT-KOS-83): başkası kilit dosyasını okurken silme WinError 32 verir, silinmeyi bekleyen dosyayı
     yeniden açma da erişim reddi. İkisi de "meşgul" sayılır, yeniden denenir; silme `silme_suresi` içinde hiç
     olmazsa dosya boşaltılıp eskitilir: sahibe bağlı kalmaz, sonraki yazıcı bayat diye alır.
+
+    Adalet: bırakan iş parçacığı hemen yeniden isterse ilk denemeyi beklemeden yapıp hep kazanırdı (bekleyenler
+    `yoklama` aralığıyla yoklar). Bu yüzden süreç içinde aynı kilidi bekleyen varsa yeni gelen (bırakıp yeniden
+    isteyen dahil) ilk denemeden önce kısa bekler, sıra bekleyene geçer; bekleyen yoksa gecikme yoktur. Bırakma
+    bekleyen iş parçacıklarını hemen uyandırır (koşul değişkeni), yoklama süresi dolmasını beklemezler. Adalet ve
+    hız süreç içidir; süreçler arasında yoklama sürer. Bekleyenler kilit dosyasını (`_bayat_mi`) her yoklamada değil
+    en çok `bayat_yoklama` sn'de bir okur: Windows'ta açık okuma sahibin silmesini geciktirir.
     """
 
     silme_suresi = 5.0
+    yoklama = 0.05
+    bayat_yoklama = 0.5
+    _bekleyenler: ClassVar[dict[str, int]] = {}
+    _kosul: ClassVar[threading.Condition] = threading.Condition(threading.Lock())
 
     def __init__(self, durum_dizini: Path, bekle: float = 60.0, bayat: float = 120.0, ad: str = KILIT) -> None:
         self.yol = durum_dizini / ad
@@ -240,31 +252,58 @@ class Kilit:
     def __enter__(self) -> Kilit:
         self.yol.parent.mkdir(parents=True, exist_ok=True)
         son = time.monotonic() + self.bekle
-        while True:
-            try:
-                fd = os.open(self.yol, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-            except FileExistsError:
+        anahtar = str(self.yol)
+        artti = False
+        try:
+            with self._kosul:
+                oncelik_ver = self._bekleyenler.get(anahtar, 0) > 0
+                self._bekleyenler[anahtar] = self._bekleyenler.get(anahtar, 0) + 1
+                artti = True
+            if oncelik_ver:
+                self._uyu(min(2 * self.yoklama, self.bekle))  # zaten bekleyen var: sıra ona geçsin
+            bayat_bak = 0.0
+            while True:
                 try:
-                    if self._bayat_mi():
-                        self.yol.unlink(missing_ok=True)
-                        continue
-                except FileNotFoundError:
-                    continue
-                except OSError:
-                    pass  # Windows: okunuyor / silinmeyi bekliyor; meşgul
-            except PermissionError:
-                pass  # Windows: silinmeyi bekleyen dosya yeniden açılamaz; meşgul
-            else:
-                self._fd = fd
-                try:
-                    os.write(fd, str(os.getpid()).encode())
-                except BaseException:
-                    self.__exit__(None, None, None)
-                    raise
-                return self
-            if time.monotonic() > son:
-                raise YhHata(f"harita kilitli (başka bir yazıcı çalışıyor): {self.yol}") from None
-            time.sleep(0.05)
+                    fd = os.open(self.yol, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                except FileExistsError:
+                    if time.monotonic() >= bayat_bak:
+                        bayat_bak = time.monotonic() + self.bayat_yoklama
+                        try:
+                            if self._bayat_mi():
+                                bayat_bak = 0.0  # bayat: silinene dek her yoklamada dene
+                                self.yol.unlink(missing_ok=True)
+                                continue
+                        except FileNotFoundError:
+                            continue
+                        except OSError:
+                            bayat_bak = time.monotonic() + self.yoklama  # geçici hata: bir sonraki yoklamada yine bak
+                except PermissionError:
+                    pass  # Windows: silinmeyi bekleyen dosya yeniden açılamaz; meşgul
+                else:
+                    self._fd = fd
+                    try:
+                        os.write(fd, str(os.getpid()).encode())
+                    except BaseException:
+                        self.__exit__(None, None, None)
+                        raise
+                    return self
+                if time.monotonic() > son:
+                    raise YhHata(f"harita kilitli (başka bir yazıcı çalışıyor): {self.yol}") from None
+                self._uyu(self.yoklama)
+        finally:
+            if artti:
+                with self._kosul:
+                    kalan = self._bekleyenler[anahtar] - 1
+                    if kalan > 0:
+                        self._bekleyenler[anahtar] = kalan
+                    else:
+                        del self._bekleyenler[anahtar]
+
+    def _uyu(self, sure: float) -> None:
+        """Süreç içi bekleyenler için uyku: bırakma `notify_all` ile erken uyandırır."""
+        if sure > 0:
+            with self._kosul:
+                self._kosul.wait(sure)
 
     def _bayat_mi(self) -> bool:
         try:
@@ -280,20 +319,24 @@ class Kilit:
     def __exit__(self, tur: type[BaseException] | None, deger: BaseException | None, iz: TracebackType | None) -> None:
         if self._fd is None:
             return
-        os.close(self._fd)
-        self._fd = None
-        son = time.monotonic() + self.silme_suresi
-        while True:
-            try:
-                self.yol.unlink(missing_ok=True)
-                return
-            except PermissionError:
-                if time.monotonic() > son:
-                    break
-                time.sleep(0.01)
-        try:  # silinemedi: sahipsiz ve eski yap ki sonraki yazıcı bayat sayıp alsın
-            with open(self.yol, "w", encoding="utf-8"):
+        try:
+            os.close(self._fd)
+            self._fd = None
+            son = time.monotonic() + self.silme_suresi
+            while True:
+                try:
+                    self.yol.unlink(missing_ok=True)
+                    return
+                except PermissionError:
+                    if time.monotonic() > son:
+                        break
+                    time.sleep(0.01)
+            try:  # silinemedi: sahipsiz ve eski yap ki sonraki yazıcı bayat sayıp alsın
+                with open(self.yol, "w", encoding="utf-8"):
+                    pass
+                os.utime(self.yol, (0, 0))
+            except OSError:
                 pass
-            os.utime(self.yol, (0, 0))
-        except OSError:
-            pass
+        finally:
+            with self._kosul:
+                self._kosul.notify_all()

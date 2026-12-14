@@ -5,8 +5,10 @@ from __future__ import annotations
 import contextlib
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from yolharitasi.olay import Kilit
 
@@ -63,6 +65,87 @@ class GercekOkuyucuTest(unittest.TestCase):
             for t in okuyucular:
                 t.join()
             self.assertEqual(hatalar, [])
+
+
+class AdaletTest(unittest.TestCase):
+    def test_bekleyen_birakandan_once_alir(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            sira: list[str] = []
+            basladi = threading.Event()
+
+            def a() -> None:
+                for _ in range(20):
+                    with Kilit(Path(d), bekle=10):
+                        sira.append("A")
+                        basladi.set()
+                        time.sleep(0.02)
+
+            def b() -> None:
+                basladi.wait()
+                with Kilit(Path(d), bekle=10):
+                    sira.append("B")
+
+            ts = [threading.Thread(target=a), threading.Thread(target=b)]
+            for t in ts:
+                t.start()
+            for t in ts:
+                t.join()
+            self.assertLessEqual(sira.index("B"), 3, "".join(sira))
+
+    def test_yavas_birakmada_yazicilar_ac_kalmaz(self) -> None:
+        class YavasKilit(Kilit):
+            def __exit__(self, tur, deger, iz) -> None:  # type: ignore[no-untyped-def]
+                time.sleep(0.25)  # yavaş disk / antivirüs taklidi
+                super().__exit__(tur, deger, iz)
+
+        with tempfile.TemporaryDirectory() as d:
+            hatalar: list[BaseException] = []
+            beklemeler: list[float] = []
+
+            def yaz() -> None:
+                try:
+                    for _ in range(8):
+                        t0 = time.monotonic()
+                        with YavasKilit(Path(d), bekle=10):
+                            beklemeler.append(time.monotonic() - t0)
+                except BaseException as e:  # noqa: BLE001
+                    hatalar.append(e)
+
+            ts = [threading.Thread(target=yaz) for _ in range(3)]
+            for t in ts:
+                t.start()
+            for t in ts:
+                t.join()
+            self.assertEqual(hatalar, [])
+            self.assertLess(max(beklemeler), 3.0)
+
+    def test_bekleyen_yokken_bekleme_eklenmez(self) -> None:
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(Kilit, "_uyu") as uyku:
+            for _ in range(10):
+                with Kilit(Path(d), bekle=10):
+                    pass
+            uyku.assert_not_called()
+        self.assertEqual(Kilit._bekleyenler, {})
+
+    def test_yogun_cekismede_hizli(self) -> None:
+        """Yoklama 5 sn iken bekleyen ancak bırakma bildirimiyle 2 sn içinde alabilir."""
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(Kilit, "yoklama", 5.0):
+            a = Kilit(Path(d), bekle=10)
+            a.__enter__()
+            sonuc: list[float] = []
+
+            def b() -> None:
+                t0 = time.monotonic()
+                with Kilit(Path(d), bekle=10):
+                    sonuc.append(time.monotonic() - t0)
+
+            th = threading.Thread(target=b)
+            th.start()
+            time.sleep(0.3)  # B beklemeye girsin
+            a.__exit__(None, None, None)
+            th.join()
+            self.assertEqual(len(sonuc), 1)
+            self.assertLess(sonuc[0], 2.0)
 
 
 if __name__ == "__main__":
