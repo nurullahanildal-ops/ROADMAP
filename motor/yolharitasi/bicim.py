@@ -5,6 +5,7 @@ Kişinin metnine dokunulmaz: yalnız kutucuk, alan satırları, satır içi alan
 
 from __future__ import annotations
 
+import glob
 import os
 import re
 import threading
@@ -322,15 +323,28 @@ def _madde_kur(g: re.Match[str], satir: int, alan_kod: str, not_: Not) -> Madde:
 YER_DEGISTIRME_DENEME = 50  # Windows: dosya yer değiştirirken açma / os.replace PermissionError verir; yeniden denenir
 
 
+def _yazim_suruyor(yol: Path) -> bool:
+    """`not_yaz`'ın bu nota ait geçici dosyası duruyor mu (yer değiştirme sürüyor)."""
+    try:
+        return any(yol.parent.glob(f".{glob.escape(yol.name)}.*.tmp"))
+    except OSError:
+        return False
+
+
 def _bayt_oku(yol: Path) -> bytes:
-    """Windows'ta `not_yaz` notu yerine koyduğu an açılan dosya PermissionError verir: kısa arayla yeniden denenir."""
+    """Windows'ta `not_yaz` notu yerine koyduğu an açılan dosya PermissionError verir: kısa arayla yeniden denenir.
+    Aynı anda hedef bir an "yok" da görünebilir (FileNotFoundError; CI windows, Python 3.11, 2026-12-13): yalnız yazıcının
+    geçici dosyası duruyorsa yeniden denenir; gerçekten olmayan not eskisi gibi hemen hata verir."""
     for i in range(YER_DEGISTIRME_DENEME):
         try:
             return yol.read_bytes()
         except PermissionError:
             if i == YER_DEGISTIRME_DENEME - 1:
                 raise
-            time.sleep(0.01 if i < 10 else 0.05)
+        except FileNotFoundError:
+            if i == YER_DEGISTIRME_DENEME - 1 or not _yazim_suruyor(yol):
+                raise
+        time.sleep(0.01 if i < 10 else 0.05)
     raise AssertionError("erişilmez")  # pragma: no cover - döngü ya döner ya yükseltir
 
 
