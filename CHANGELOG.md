@@ -46,6 +46,12 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
   `brandkit_surum.bagla`, `hat.maddeler_sor`). Okuma ile yazma arasında öbür yuvanın `yh bitti` yazısı gelirse eski not
   geri yazılıp `[x]` siliniyordu. `olay.harita_kilidi` (aynı iş parçacığında iç içe alınabilir) eklendi; bu yollar notu
   kilit alındıktan sonra okur. Testlerde `YH_KILIT_DENETIMI=1`: kilitsiz alan notu yazısı hemen `YhHata` verir.
+- Paralel koşuda iş birleşimi yükte düşmüyor: sürücü commit'inden sonra sahnede sürüm kalıyor, sonraki her `git merge`
+  "local changes would be overwritten" ile başlamıyordu (test_denetci_93a ara sıra düşüyordu). İki yoldan kalıyordu:
+  `git commit --only` dosyayı iki kez okur, öbür yuva olay günlüğüne o arada yazınca commit'e girmeyen sürüm sahnede kalır;
+  `git add` öbür yazar dosyayı açık tutarken ("Permission denied") yarıda düşer, yarım sahne kalır. Sürücü, harita ve
+  `yh gonder` commit'i, commit başarılı da olsa düşse de yolların sahnesini HEAD'e eşitler; eşitlenemezse
+  `kos_indeks_esitlenemedi` olayı yazılır.
 - `yh guncelle` ekip üyesinin iş dalında (`yh/laptop/...`) durmaz: uzakta izlenen dal yoksa `origin/main` bu dala
   birleştirilir ("git pull --ff-only başarısız: set-upstream-to" diye duruyordu).
 - Eklenti güncellenip pencere yeniden yüklenmeden açılan panelde de Ekosistem Haritası çizilir: çizim kütüphanesi
