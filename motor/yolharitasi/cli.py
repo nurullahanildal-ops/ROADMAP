@@ -692,6 +692,10 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--kanal", default="yok", choices=("ntfy", "varez", "yok"))
     k.add_argument("--simdi", default="", help="kos: bu anı kullan (ISO, sınama için)")
     k.add_argument("--onay", action="store_true", help="gorev: Windows görevini gerçekten kur")
+    k = alt.add_parser("ozet", help="sabah özeti (P11): sabah [--json] · kur [--kanal] (her gün 08:30 rutini)")
+    k.add_argument("eylem_adi", choices=("sabah", "kur"))
+    k.add_argument("--json", action="store_true", help="makine okur biçim (sözleşme v1)")
+    k.add_argument("--kanal", default="ntfy", choices=("ntfy", "varez", "yok"), help="kur: rutinin kanalı")
     k = alt.add_parser("teshis", help="ters giden konuya olay günlüğünden kanıtlı ölçüm özeti, en çok 4 KB (MOT-SRG-13b)")
     k.add_argument("konu", nargs="*", help="şikâyet sözcükleri (ör. yavaşladı, ret tekrar); ilgili ölçü önde")
     k.add_argument("--gun", type=int, default=7, help="son kaç gün (0: tüm günlük; varsayılan 7)")
@@ -1582,6 +1586,16 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             print(rutin.gorev_kur(ayar, a.onay))
         else:
             print(rutin.liste_metni(ayar))
+    elif a.komut == "ozet":
+        import json as _json
+
+        from . import ozet as _ozet
+
+        if a.eylem_adi == "kur":
+            print(_ozet.rutin_kur(ayar, a.kanal))
+        else:
+            veri_o = _ozet.topla(ayar)
+            print(_json.dumps(veri_o, ensure_ascii=False) if a.json else veri_o["metin"])
     elif a.komut == "teshis":
         import json
 

@@ -215,3 +215,35 @@ kayıtları) açık işleri dört grupta. Salt okur. Bir proje okunamazsa `hatal
                 "bekledigi": "Yürüyor; kapanış kanıtı bekleniyor.", "son_degisiklik": "2026-12-13T15:05:00+03:00"}],
  "seni_bekliyor": [], "durdu": [], "bitti_son_24s": []}
 ```
+
+## `yh ozet sabah --json`
+
+Girdi: yok. Kişiye kısa sabah özeti (P11): kaynak `yh gorevler`, son 24 saatin olay günlüğü ve soru kutusu. Salt okur.
+`metin` en çok 80 kelime, `maddeler` en çok 5; en acil önce (sorular en eski önce, sonra onay / el işleri, sonra duran işler).
+
+| alan | tip | anlam |
+|---|---|---|
+| `sozlesme` | metin | `v1` |
+| `uretildi` | metin | ISO 8601 |
+| `bekleyen_sayi` | tamsayı | seni bekleyen şey sayısı (görevler + görevlerde görünmeyen kutu soruları) |
+| `ilk_satir` | metin | "N şey seni bekliyor" ya da "Seni bekleyen bir şey yok" |
+| `maddeler` | liste | en çok 5 madde, en acil önce |
+| `maddeler[].sira` | tamsayı | 1'den başlar |
+| `maddeler[].proje` | metin | proje adı |
+| `maddeler[].kod` | metin | madde kodu ya da kutu kimliği |
+| `maddeler[].tur` | metin | `soru` \| `onay` \| `durdu` |
+| `maddeler[].metin` | metin | kısa açıklama |
+| `son_24_saat` | metin | son 24 saatin tek cümlelik özeti |
+| `metin` | metin | kişiye gidecek düz metin (ilk satır + maddeler + son 24 saat) |
+| `kelime` | tamsayı | `metin`in kelime sayısı (en çok 80) |
+
+Örnek:
+
+```json
+{"sozlesme": "v1", "uretildi": "2026-12-14T08:30:00+03:00", "bekleyen_sayi": 2, "ilk_satir": "2 şey seni bekliyor",
+ "maddeler": [{"sira": 1, "proje": "a", "kod": "BE-KOS-2", "tur": "soru", "metin": "Cevabın bekleniyor: Hangi renk?"},
+              {"sira": 2, "proje": "b", "kod": "BE-KOS-1", "tur": "onay", "metin": "Elle yapman bekleniyor (kisi:: el)."}],
+ "son_24_saat": "Son 24 saatte 3 iş bitti.",
+ "metin": "2 şey seni bekliyor\n1. a BE-KOS-2: Cevabın bekleniyor: Hangi renk?\n2. b BE-KOS-1: Elle yapman bekleniyor (kisi:: el).\nSon 24 saatte 3 iş bitti.",
+ "kelime": 24}
+```

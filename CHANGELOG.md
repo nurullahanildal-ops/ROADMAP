@@ -24,6 +24,9 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
   `--yeniden N` düşen modülü sonda tek başına yeniden koşar, geçerse "Kararsız (yeniden koşunca geçti)" yazar ve yeşil
   kalır; `--gh` düşen modüle `::error`, kararsıza `::warning` ve adım özeti tablosu yazar; `--ozet` JSON özet. GitHub ve
   Gitea CI bunu kullanır; ruff (0.17.7) ve mypy (2.4.1) sürümleri iki iş akışında sabit.
+- Sabah özeti (P11): `yh ozet sabah [--json]` görevlerden, son 24 saatin olay günlüğünden ve soru kutusundan kısa özet
+  verir: ilk satır "N şey seni bekliyor" ya da "Seni bekleyen bir şey yok", sonra en çok 5 madde (en acil önce), en
+  çok 80 kelime. `yh ozet kur [--kanal]` her gün 08:30 rutini ekler (P10). `--json` sözleşme v1'e eklendi.
 - Rutinler (P10): `yh rutin ekle <ad> --zaman "her gun 08:30" --komut "yh …" | --istem "…" [--kanal ntfy|varez]`,
   `listele`, `sil`, `kos`. Zaman: `her gun HH:MM`, `<gün adı> HH:MM`, `her N saat`, `her N dakika`. Kayıtlar
   `yol-haritasi/rutinler.md`'de. `yh rutin kos` dakikada bir vakti geleni koşar (kaçırılan dakikayı 10 dk geriye kadar
