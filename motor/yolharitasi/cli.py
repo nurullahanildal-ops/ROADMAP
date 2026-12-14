@@ -509,13 +509,15 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("motor", help="işçi motorları: durum (OmniRoute, OpenCode, Claude limit; salt okur, P05)")
     k.add_argument("eylem", choices=["durum"])
     k.add_argument("--json", action="store_true", help="durumu JSON olarak yaz")
-    k = alt.add_parser("yerel", help="yerel model yönlendiricisi: calistir | sinav | durum | duzelt | gecmis (P38)")
-    k.add_argument("eylem", choices=["calistir", "sinav", "durum", "duzelt", "gecmis"])
+    k = alt.add_parser("yerel", help="yerel model yönlendiricisi: calistir | sinav | durum | duzelt | gecmis (P38);"
+                                    " yokla | tablo (P39 ölçüm)")
+    k.add_argument("eylem", choices=["calistir", "sinav", "durum", "duzelt", "gecmis", "yokla", "tablo"])
     k.add_argument("argumanlar", nargs="*", default=[],
                    help="calistir SINIF [GİRDİ | -] · sinav [SINIF...] · duzelt NO JSON · gecmis [N]")
     k.add_argument("--model", default="", help="sınıf ayarındaki model yerine bu")
     k.add_argument("--zorla", action="store_true", help="calistir: eşik altı sınıfta da yereli dene")
     k.add_argument("--sinir", type=int, default=None, help="sinav: yalnız ilk N örnek")
+    k.add_argument("--yaz", action="store_true", help="sinav: sonucu sınıfın ayar.md'sine yaz (model, doğruluk, gerekçe)")
     k.add_argument("--dizin", default=None, help="sınıf klasörü; yoksa deponun yerel/siniflar klasörü")
     k.add_argument("--json", action="store_true", help="sonucu JSON olarak yaz")
     k = alt.add_parser("eval", help="model değerlendirme: görev seti, yeterlilik, karşılaştırma (P32)")
@@ -2464,15 +2466,32 @@ def _yerel(a: argparse.Namespace, ayar: Ayar) -> int:
             print(json.dumps(r.cikti, ensure_ascii=False))
         return 3 if r.kaynak == "ust" else 0
     if a.eylem == "sinav":
+        if a.yaz and a.sinir is not None:
+            raise YhHata("yerel sinav: --yaz ile --sinir birlikte olmaz (yarım sınav ayar.md'ye yazılmaz)")
+        if a.yaz and ayar.salt_okuma:
+            raise YhHata("yerel sinav --yaz: salt okuma, ayar.md yazılmaz")
         adlar = arg or [s.ad for s in yerel.siniflar(kok) if s.sinav]
         sonuclar: list[dict[str, Any]] = []
         for ad in adlar:
             sonuclar.append(yerel.sinav(ayar, ad, a.model, a.sinir, kok))
+            if a.yaz and not sonuclar[-1]["sunucu"]:
+                yerel.ayara_yaz(ayar, sonuclar[-1], kok)
             if not a.json:
                 print(yerel.sinav_satiri(sonuclar[-1]), flush=True)
         if a.json:
             print(json.dumps(sonuclar, ensure_ascii=False, indent=1))
         return 1 if any(x["sunucu"] for x in sonuclar) else 0
+    if a.eylem == "yokla":
+        y = yerel.yokla(ayar, a.model)
+        if a.json:
+            print(json.dumps(y, ensure_ascii=False, indent=1))
+        else:
+            for alan, deger in y.items():
+                print(f"{alan}: {deger}")
+        return 1 if y["hata"].startswith("sunucu") else 0
+    if a.eylem == "tablo":
+        print(yerel.tablo(ayar, kok))
+        return 0
     if a.eylem == "durum":
         d = yerel.durum(ayar, kok)
         print(json.dumps(d, ensure_ascii=False, indent=1) if a.json else yerel.durum_metni(d))

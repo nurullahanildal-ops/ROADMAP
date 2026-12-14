@@ -24,6 +24,8 @@ ve kişi adı taşıyan satır alınmaz (`PYTHONPATH=motor py -3.12 yerel/uret.p
 - `yh yerel calistir SINIF GİRDİ` (`-` ise girdi stdin'den; `--zorla` eşik altında da yereli dener; `--json`)
 - `yh yerel sinav [SINIF...] [--model M] [--sinir N]`: yalnız yerelle; şema uyumu, doğruluk, ortalama süre
 - `yh yerel durum [--json]`: sunucu, sınıflar, kaçış oranı
+- `yh yerel yokla [--model M]`: json_schema desteği, düşünme kapalı yanıt, ekran kartı belleği (P39)
+- `yh yerel tablo`: sınıf × model tablosu; `yh yerel sinav --yaz` sonucu sınıfın `ayar.md`'sine yazar (P39)
 - `yh yerel gecmis [N]` ve `yh yerel duzelt NO JSON`: düzeltme sonraki istemlere örnek olarak girer (en çok 5)
 - `yh saglik` (ve P31 gelince `yh doktor`): kaçış (üste giden / betikle çözülemeyen) en az 10 kayıtta %20 ve üstündeyse uyarır
 
@@ -32,5 +34,6 @@ ve kişi adı taşıyan satır alınmaz (`PYTHONPATH=motor py -3.12 yerel/uret.p
 Adres makineye özeldir: `YH_YEREL_ADRES` > `~/.yolharitasi/kisi.toml` `[yerel] adres` > aynı dosyada
 `[yerel_servis] lm_studio_adres` (+ `/v1`) > `http://127.0.0.1:1234/v1`.
 `[yerel]` (kisi.toml, sonra proje ayarı): `kip = "json_schema" | "yalniz_json"` (sunucu şemalı yanıtı desteklemiyorsa
-ikincisi), `model` (sınıfta model yazılı değilse), `dusunme_eki` (ör. `/no_think`; kullanıcı iletisinin sonuna eklenir).
+ikincisi), `model` (sınıfta model yazılı değilse), `dusunme_eki` (ör. `/no_think`; kullanıcı iletisinin sonuna eklenir). `dusunme` (`kapali` varsayılan: istekte
+`reasoning_effort: "none"`; `acik`: gönderilmez).
 Geçmiş, düzeltme ve sınav sonuçları önbellekte: `.yolharitasi/onbellek/yerel/`.

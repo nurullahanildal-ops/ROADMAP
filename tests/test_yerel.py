@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import io
 import json
 import os
@@ -18,7 +19,9 @@ from unittest import mock
 
 from tests.ornek import KasaTesti
 from yolharitasi import cli, katman, saglik, yerel
+from yolharitasi.hata import YhHata
 
+_VRAM_MB = yerel.vram_mb  # YerelTabani setUp yamasından önceki gerçek işlev
 KISISEL = re.compile(r"@|[A-Za-z]:[\\/]Users|/home/|\bUSER\b|nurullah|varez\.3d", re.IGNORECASE)
 
 
@@ -88,9 +91,15 @@ class YerelTabani(KasaTesti):
         yama = mock.patch.dict(os.environ, {yerel.ADRES_ORTAMI: self.sunucu.adres, "YH_EV": str(ev)})
         yama.start()
         self.addCleanup(yama.stop)
+        gpu = mock.patch.object(yerel, "vram_mb", return_value=None)  # testler gerçek nvidia-smi çağırmasın
+        gpu.start()
+        self.addCleanup(gpu.stop)
         self.ev = ev
         self.siniflar = self._gecici / "siniflar"
         shutil.copytree(yerel.SINIF_KOKU, self.siniflar)
+        # Depodaki ölçüm (P39) sınıflara model yazar; testler ölçülmemiş sınıftan başlar, sahte sunucunun modeli seçilir.
+        for ayar_md in self.siniflar.glob("*/ayar.md"):
+            yerel.ayar_yaz(ayar_md, model=yerel.OLCULMEDI, dogruluk=yerel.OLCULMEDI)
         self.a = self.ayar
 
     def olc(self, sinif: str, dogruluk: str = "0.95", model: str = "sahte-model-7b") -> None:
@@ -514,6 +523,140 @@ class CliTesti(YerelTabani):
         kod, out, _ = self.yh("saglik")
         self.assertEqual(kod, 0)
         self.assertIn("yerel kaçış %100", out)
+
+
+class OlcumTesti(YerelTabani):
+    """P39: yetenek yoklaması, ekran kartı belleği, sınıf × model tablosu, ayar.md'ye yazma."""
+
+    def test_yokla_json_schema_var_dusunme_kapali(self) -> None:
+        self.sunucu.yanitlar = [{"sayi": 5}, "mavi"]
+        with mock.patch.object(yerel, "vram_mb", return_value=7300):
+            r = yerel.yokla(self.a)
+        self.assertEqual((r["model"], r["json_schema"], r["dusunme_kapali"], r["vram_mb"]),
+                         ("sahte-model-7b", True, True, 7300))
+        self.assertEqual(self.sunucu.istekler[0]["response_format"]["type"], "json_schema")
+        self.assertNotIn("response_format", self.sunucu.istekler[1])
+        self.assertEqual([g.get("reasoning_effort") for g in self.sunucu.istekler], ["none", "none"])
+
+    def test_dusunme_ayari(self) -> None:
+        self.olc("sinifla")
+        self.sunucu.yanitlar = [{"alan": "Motor"}]
+        self.calistir("sinifla", "sürüm")
+        self.assertEqual(self.sunucu.istekler[-1]["reasoning_effort"], "none", "varsayılan: düşünme kapalı")
+        (self.ev / "kisi.toml").write_text('[yerel]\ndusunme = "acik"\n', encoding="utf-8")
+        self.sunucu.yanitlar = [{"alan": "Motor"}]
+        self.calistir("sinifla", "sürüm")
+        self.assertNotIn("reasoning_effort", self.sunucu.istekler[-1])
+        (self.ev / "kisi.toml").write_text('[yerel]\ndusunme = "belki"\n', encoding="utf-8")
+        with self.assertRaises(yerel.YhHata):
+            yerel.ayarlar(self.a)
+
+    def test_yokla_json_schema_yok(self) -> None:
+        self.sunucu.yanitlar = [(400, {"error": "response_format not supported"}), "<think>uzun</think>mavi"]
+        with mock.patch.object(yerel, "vram_mb", return_value=None):
+            r = yerel.yokla(self.a)
+        self.assertIs(r["json_schema"], False)
+        self.assertIn("HTTP 400", r["json_schema_neden"])
+        self.assertIs(r["dusunme_kapali"], False)
+
+    def test_yokla_semaya_uymayan_yanit(self) -> None:
+        self.sunucu.yanitlar = ["Toplam 5.", "mavi"]
+        with mock.patch.object(yerel, "vram_mb", return_value=None):
+            r = yerel.yokla(self.a)
+        self.assertIs(r["json_schema"], False)
+
+    def test_yokla_sunucu_yok(self) -> None:
+        with mock.patch.dict(os.environ, {yerel.ADRES_ORTAMI: f"http://127.0.0.1:{_bos_port()}/v1"}):
+            r = yerel.yokla(self.a, zaman_asimi=5)
+        self.assertTrue(r["hata"].startswith("sunucu:"))
+        self.assertIsNone(r["json_schema"])
+
+    def test_vram_mb(self) -> None:
+        tamam = mock.Mock(returncode=0, stdout="1862\n512\n")
+        with mock.patch("subprocess.run", return_value=tamam):
+            self.assertEqual(_VRAM_MB(), 2374)
+        with mock.patch("subprocess.run", side_effect=OSError("yok")):
+            self.assertIsNone(_VRAM_MB())
+
+    def test_tablo_olculmedi_ve_olcum(self) -> None:
+        t = yerel.tablo(self.a, self.siniflar)
+        self.assertIn("| sinifla | ölçülmedi | ölçülmedi | ölçülmedi | ölçülmedi | ölçülmedi |", t)
+        self.assertIn("| basit_kod | — | ölçülmedi (iskelet)", t)
+        s = yerel.sinif_yukle("sinifla", self.siniflar)
+        beklenen = {o["girdi"]: o["beklenen"] for o in s.sinav}
+        self.sunucu.yanitlayici = lambda g: beklenen[g]
+        with mock.patch.object(yerel, "vram_mb", return_value=8100):
+            r = yerel.sinav(self.a, "sinifla", sinir=4, kok=self.siniflar)
+        self.assertEqual(r["vram_mb"], 8100)
+        t = yerel.tablo(self.a, self.siniflar)
+        self.assertRegex(t, r"\| sinifla \| sahte-model-7b \| 4/4 \| 4/4 \(100%\) \| [0-9.]+ \| 8100 \|")
+        self.assertIn("| ozetle | ölçülmedi |", t)
+
+    def test_ayara_yaz(self) -> None:
+        r = {"sinif": "sinifla", "model": "m-1", "dogru": 46, "toplam": 50, "sema_uyumu": 50, "dogruluk": 0.92,
+             "ort_sure": 1.4, "kip": "json_schema", "zaman": "2026-12-13T22:00:00+03:00"}
+        yerel.ayara_yaz(self.a, r, self.siniflar)
+        s = yerel.sinif_yukle("sinifla", self.siniflar)
+        self.assertEqual((s.model, s.dogruluk, s.esik_ustu), ("m-1", 0.92, True))
+        self.assertIn("doğru 46/50", s.gerekce)
+        self.assertIn("karar: yerel kullanılır", s.gerekce)
+        yerel.ayara_yaz(self.a, {**r, "dogru": 20, "dogruluk": 0.4}, self.siniflar)
+        s = yerel.sinif_yukle("sinifla", self.siniflar)
+        self.assertFalse(s.esik_ustu)
+        self.assertIn("yerel atlanır", s.gerekce)
+
+    def test_ayara_yaz_yarim_sinav_ve_salt_okuma_yazmaz(self) -> None:
+        r = {"sinif": "sinifla", "model": "m-1", "dogru": 3, "toplam": 3, "sema_uyumu": 3, "dogruluk": 1.0,
+             "ort_sure": 1.4, "kip": "json_schema", "zaman": "2026-12-13T22:00:00+03:00"}
+        once = (self.siniflar / "sinifla" / "ayar.md").read_bytes()
+        with self.assertRaisesRegex(YhHata, "yarım sınav"):
+            yerel.ayara_yaz(self.a, r, self.siniflar)
+        with self.assertRaisesRegex(YhHata, "salt okuma"):
+            yerel.ayara_yaz(dataclasses.replace(self.a, salt_okuma=True), {**r, "toplam": 50}, self.siniflar)
+        self.assertEqual((self.siniflar / "sinifla" / "ayar.md").read_bytes(), once)
+
+
+class OlcumCliTesti(CliTesti):
+    """P39: `yh yerel yokla | tablo` ve `sinav --yaz`."""
+
+    def test_sinav_yaz_ve_tablo(self) -> None:
+        s = yerel.sinif_yukle("sinifla", self.siniflar)
+        beklenen = {o["girdi"]: o["beklenen"] for o in s.sinav}
+        self.sunucu.yanitlayici = lambda g: beklenen[g]
+        with mock.patch.object(yerel, "vram_mb", return_value=7700):
+            kod, out, _ = self.yh("yerel", "sinav", "sinifla", "--yaz", "--dizin", str(self.siniflar))
+        self.assertEqual(kod, 0, out)
+        n = len(s.sinav)
+        s = yerel.sinif_yukle("sinifla", self.siniflar)
+        self.assertEqual((s.model, s.dogruluk), ("sahte-model-7b", 1.0))
+        self.assertIn(f"doğru {n}/{n}", s.gerekce)
+        kod, out, _ = self.yh("yerel", "tablo", "--dizin", str(self.siniflar))
+        self.assertEqual(kod, 0)
+        self.assertRegex(out, rf"\| sinifla \| sahte-model-7b \| {n}/{n} \| {n}/{n} \(100%\) \| [0-9.]+ \| 7700 \|")
+
+    def test_sinav_yaz_sinirla_reddedilir(self) -> None:
+        once = (self.siniflar / "sinifla" / "ayar.md").read_bytes()
+        kod, out, err = self.yh("yerel", "sinav", "sinifla", "--sinir", "3", "--yaz", "--dizin", str(self.siniflar))
+        self.assertNotEqual(kod, 0)
+        self.assertIn("--sinir", out + err)
+        self.assertEqual((self.siniflar / "sinifla" / "ayar.md").read_bytes(), once)
+
+    def test_sinav_yazsiz_ayara_dokunmaz(self) -> None:
+        s = yerel.sinif_yukle("sinifla", self.siniflar)
+        beklenen = {o["girdi"]: o["beklenen"] for o in s.sinav}
+        self.sunucu.yanitlayici = lambda g: beklenen[g]
+        once = (self.siniflar / "sinifla" / "ayar.md").read_bytes()
+        with mock.patch.object(yerel, "vram_mb", return_value=None):
+            self.assertEqual(self.yh("yerel", "sinav", "sinifla", "--sinir", "2", "--dizin", str(self.siniflar))[0], 0)
+        self.assertEqual((self.siniflar / "sinifla" / "ayar.md").read_bytes(), once)
+
+    def test_yokla_json_ve_sunucu_yok(self) -> None:
+        self.sunucu.yanitlar = [{"sayi": 5}, "mavi"]
+        with mock.patch.object(yerel, "vram_mb", return_value=None):
+            kod, out, _ = self.yh("yerel", "yokla", "--json")
+        self.assertEqual((kod, json.loads(out)["json_schema"]), (0, True))
+        with mock.patch.dict(os.environ, {yerel.ADRES_ORTAMI: f"http://127.0.0.1:{_bos_port()}/v1"}):
+            self.assertEqual(self.yh("yerel", "yokla")[0], 1)
 
 
 if __name__ == "__main__":
