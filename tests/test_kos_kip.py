@@ -114,7 +114,8 @@ class KosBekciTesti(KasaTesti):
         olay.yaz(self.ayar.durum_dizini, olay_adi, **v)
 
     def bekci(self, canli: bool = False) -> str:
-        return kos.bekci(self.ayar, baslat=self.baslat, canli=lambda pid: canli)
+        # sahte pid'in kimliği gerçek sisteme sorulmaz: CI'da 4242 numaralı başka bir süreç varsa "başka" sayılıyordu (P28 CI)
+        return kos.bekci(self.ayar, baslat=self.baslat, canli=lambda pid: canli, dogum=lambda pid: None)
 
     def test_hic_kosu_yoksa_baslatmaz(self) -> None:
         self.assertTrue(self.bekci().startswith("BAŞLATMADI"))
@@ -130,6 +131,14 @@ class KosBekciTesti(KasaTesti):
         self.yaz("kos_devret", pid=4242, azami=5, kip="gece")
         self.assertEqual(self.bekci(canli=True), "SÜRÜYOR pid 4242")
         self.assertEqual(self.baslayan, [])
+
+    def test_ayni_pid_baska_surec_ise_yeniden_baslatir(self) -> None:
+        """P28 CI: pid yaşıyor ama doğum zamanı kayıttan çok farklıysa o pid başka bir süreçtir; bekçi kimliği
+        enjekte edilen `dogum` ile denetler (gerçek sisteme sormaz)."""
+        self.yaz("kos_devret", pid=4242, azami=5, kip="gece")
+        s = kos.bekci(self.ayar, baslat=self.baslat, canli=lambda pid: True, dogum=lambda pid: 1.0)
+        self.assertTrue(s.startswith("BAŞLATILDI"), s)
+        self.assertEqual(len(self.baslayan), 1)
 
     def test_limit_ve_azami_turdan_sonra_baslatir(self) -> None:
         for neden in ("DUR azami tur doldu", "DUR limit: hafta limiti ≥ %95"):

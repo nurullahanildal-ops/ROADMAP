@@ -741,6 +741,17 @@ def _komut_calistir(komut: str, dizin: Path) -> tuple[int, str]:
     return r.returncode, r.stdout + r.stderr
 
 
+def _birlestirme_eylemi(ayar: Ayar, dal: str, ana: str) -> None:
+    """P29: birleştirme eylem kaydına tersiz yazılır; `yh geri-al` yalnız `git revert -m 1` önerir, koşmaz."""
+    from . import eylem, olay
+
+    sha = _git(ayar.kok, "rev-parse", "--short", "HEAD", zaman=20)[1].strip()
+    try:
+        eylem.kaydet(ayar, eylem.BIRLESTIRME, {"dal": dal, "ana": ana, "sha": sha, "oneri": f"git revert -m 1 {sha}"})
+    except (YhHata, OSError) as e:
+        olay.yaz(ayar.durum_dizini, "eylem_kayit_hata", neden=str(e)[:200])
+
+
 def birlestir(ayar: Ayar, dal: str) -> str:
     """Kişi onayıyla (komutu kişi verir): ana dalda `merge --no-ff`, üretilen notlar yeniden yazılır ve commit'lenir.
     Push kişiye kalır (`yh push`)."""
@@ -760,6 +771,7 @@ def birlestir(ayar: Ayar, dal: str) -> str:
     if kod != 0:
         _git(ayar.kok, "merge", "--abort", zaman=60)
         raise YhHata(f"ekip al: {dal} birleşmedi, geri alındı: {e[:200]}")
+    _birlestirme_eylemi(ayar, dal, ana)
     gorunum.uret(ayar)
     _git(ayar.kok, "add", "-A", "--", ayar.harita.relative_to(ayar.kok).as_posix(), zaman=60)
     ek = ""

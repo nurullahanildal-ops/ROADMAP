@@ -123,13 +123,14 @@ listesi `sorular` alanındadır (önceden çıktının kendisi düz listeydi).
 | `sorular[].serbest` | mantıksal | serbest metin cevap alır mı |
 | `sorular[].zaman` | metin | ISO 8601 (saniye) |
 | `sorular[].durum` | metin | `bekliyor` |
+| `sorular[].tur` | metin | `bitmis_hal` \| `geri_alinamaz` (P23; eski kayıtta `bitmis_hal`) |
 
 Örnek:
 
 ```json
 {"sozlesme": "v1", "sorular": [{"kimlik": "Q-0001", "proje": "p", "kok": "C:\\Projeler\\p", "ajan": "ajan",
  "madde": "FS-0001", "soru": "Hangisi?", "oneri": "A", "secenekler": ["A", "B"], "serbest": true,
- "zaman": "2026-12-13T14:54:50", "durum": "bekliyor"}]}
+ "zaman": "2026-12-13T14:54:50", "durum": "bekliyor", "tur": "bitmis_hal"}]}
 ```
 
 Cevap: `yh cevap <Q-kimlik> "<şık numarası | şık metni | serbest metin>"` (düz metin çıktı).
