@@ -13,6 +13,14 @@ Kalan iş paketleri burada. Paket kişiye değil boşalan bilgisayara gider. İ�
 
 Durum yalnız şu üç değerden biri olur: bekliyor / alındı / bitti.
 
+## Cihazlar
+
+- masaüstü (DESKTOP-HFSB1E9) = Nurullah'ın ekibi
+- dizüstü (Nurullah) = arkadaşın ekibi
+
+Eşgüdüm yalnız bu dal üzerinden yapılır. Bir ekip öbür ekibin cihazına ssh ile ya da başka bir yoldan komut göndermez, orada
+tarama yapmaz.
+
 ## Paketler
 
 Sıra yukarıdan aşağı. Plan klasörü (varez-plan, paket dosyaları) bu makinede bulunamadı. Paket adları CORE keşif raporundan alındı
@@ -20,8 +28,8 @@ Sıra yukarıdan aşağı. Plan klasörü (varez-plan, paket dosyaları) bu maki
 
 | paket | durum | kim + cihaz | dal | PR | kaldığı yer | tarih |
 |---|---|---|---|---|---|---|
-| P38 Yerel model yönlendiricisi | alındı | arkadaş (cihazı kendisi yazacak) | yh/p38-yerel | #44 (taslak) | CI'da Python 3.12 düşüyor, 3.11 geçiyor. Arkadaş bitirip gönderecek. | 2026-12-14 |
-| P39 Yerel modeli ölç ve seç | alındı | arkadaş (cihazı kendisi yazacak) | yh/p39-yerel-secim | #45 (taslak) | CI'da 3.11 ve 3.12 geçiyor. P38'in üstünde. Arkadaş bitirip gönderecek. | 2026-12-14 |
+| P38 Yerel model yönlendiricisi | alındı | arkadaşın ekibi, dizüstü (Nurullah) | yh/p38-yerel | #44 (taslak) | CI'da Python 3.12 düşüyor, 3.11 geçiyor. Arkadaş bitirip gönderecek. | 2026-12-14 |
+| P39 Yerel modeli ölç ve seç | alındı | arkadaşın ekibi, dizüstü (Nurullah) | yh/p39-yerel-secim | #45 (taslak) | CI'da 3.11 ve 3.12 geçiyor. P38'in üstünde. Arkadaş bitirip gönderecek. | 2026-12-14 |
 | P07 ROADMAP'i çağıran yh istemcisi (CORE) | bekliyor | | | | Kodun bir kısmı masaüstündeki CORE deposunda, `feat/r111-merkez` dalında (2e81570). Bu dal uzağa gönderilmemiş. Önce dalın sahibi ve main'e alınması kişiye sorulacak. | |
 | P30 Sır kasası ve izin katmanı (CORE) | bekliyor | | | | | |
 | P35 VS Code kokpiti | bekliyor | | | | | |
