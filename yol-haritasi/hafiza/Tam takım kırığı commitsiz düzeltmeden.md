@@ -3,13 +3,13 @@
 - Tarih: 2026-12-03
 
 ## Belirti
-Tam takım commit kopyasında test düşürüyor, çalışma ağacında aynı testler geçiyor
+[soylendi] Tam takım commit kopyasında test düşürüyor, çalışma ağacında aynı testler geçiyor
 
 ## Sebep
-Commit testleri aldı, onları geçiren kod değişikliği başka oturumun commitsiz değişikliği olarak ağaçta kaldı
+[soylendi] Commit testleri aldı, onları geçiren kod değişikliği başka oturumun commitsiz değişikliği olarak ağaçta kaldı
 
 ## Çözüm
-Düşen testleri önce çalışma ağacında, sonra git archive HEAD kopyasında koş; ağaçta geçiyorsa kod yazma, eksik dosyaları sürücünün commitine bırak
+[soylendi] Düşen testleri önce çalışma ağacında, sonra git archive HEAD kopyasında koş; ağaçta geçiyorsa kod yazma, eksik dosyaları sürücünün commitine bırak
 
 ## Nasıl yakalanır
-git archive HEAD | tar -x ile ayrı kopyada aynı testler düşüp ağaçta geçiyor
+[soylendi] git archive HEAD | tar -x ile ayrı kopyada aynı testler düşüp ağaçta geçiyor

@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import unittest
 
-from tests.ornek import KasaTesti
-from yolharitasi.bicim import kutu_degistir, not_ayristir, not_yaz, on_bilgi
+from tests.ornek import KasaTesti, elle_yaz
+from yolharitasi.bicim import kutu_degistir, not_ayristir, on_bilgi
 
 
 class BicimTesti(KasaTesti):
@@ -45,7 +45,7 @@ class BicimTesti(KasaTesti):
         n = not_ayristir(yol)
         m = next(x for x in n.maddeler if x.id == "ui-ajn-2b")
         kutu_degistir(n.satirlar, m, "/")
-        not_yaz(yol, n.satirlar)
+        elle_yaz(yol, n.satirlar)
         sonra = yol.read_text(encoding="utf-8").split("\n")
         farkli = [i for i, (a, b) in enumerate(zip(once, sonra, strict=True)) if a != b]
         self.assertEqual(farkli, [m.satir])

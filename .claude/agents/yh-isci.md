@@ -33,6 +33,10 @@ kapanış). Tek iş: o maddeyi yap ve kapat. yh komutu: `py -3.12 yh.py <komut>`
 - Okuma: fikir / alan notu cat edilmez (`yh goster`); önce `grep -n`, sonra en çok 60 satır `sed`; 300 satırdan büyük dosya
   bütün okunmaz; test çıktısı `-q | tail -20`.
 - Python yalnız standart kitaplık; dosyalar LF satır sonu (Write CRLF yazarsa düzelt).
+- Soru türü (P23): ara adımı (yöntem, ad, sıra; geri alınabilir) kişiye götürme: `yh sor --kisiye "<soru>" --dugum <ID>
+  --soru-turu ara_adim --oneri "<varsayılan>"`; `ARA` gelir, makul varsayılanı uygula, gerekçeyi karar notuna yaz, sür.
+  Kişinin vereceği bitmiş karar `--soru-turu bitmis_hal` (iki `--secenek` + `--oneri` şart); geri alınamayan eylem
+  `--soru-turu geri_alinamaz` (hep kişiye gider).
 - Çıkış TEK satır: `durum: bitti | kapanmadı | soru` + gerekiyorsa en çok 100 karakter neden / engel. Kanıt `yh bitti`de,
   dosyalar yazma sınırı denetiminde: çıkışa yazılmaz.
 - Bitince açıklama: `durum: bitti · <ne yapıldı, ne kazandırdı>`; düz Türkçe, kod bilmeyen anlar, en çok 140

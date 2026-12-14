@@ -83,11 +83,26 @@ def gonder(ayar: Ayar, kayit: dict[str, Any]) -> bool:
 
 
 def ekle_ve_gonder(
-    ayar: Ayar, soru: str, secenekler: list[str], oneri: str, madde: str = "", ajan: str = ""
+    ayar: Ayar, soru: str, secenekler: list[str], oneri: str, madde: str = "", ajan: str = "", tur: str = ""
 ) -> dict[str, Any]:
-    """Soruyu kutuya yazar; kayıt YENİYSE kanala yollar (aynı bekleyen soru ikinci kez gönderilmez)."""
+    """Soruyu kutuya yazar; kayıt YENİYSE kanala yollar (aynı bekleyen soru ikinci kez gönderilmez). P23: `ara_adim`
+    kişiye gitmez; işçinin ara kaydına not düşer ve `{"tur": "ara_adim", "yonlendirme": "ara_kayit", ...}` döner."""
+    tur = kutu.tur_coz(tur)
+    if tur == kutu.TUR_ARA:
+        return ara_adim_notu(ayar, soru, madde, oneri or (secenekler[0] if secenekler else ""))
     once = {k.get("kimlik") for k in kutu.oku()}
-    kayit = kutu.ekle(ayar.kok.name, ayar.kok, soru, secenekler, oneri, madde=madde, ajan=ajan)
+    kayit = kutu.ekle(ayar.kok.name, ayar.kok, soru, secenekler, oneri, madde=madde, ajan=ajan, tur=tur)
     if kayit.get("kimlik") not in once:
         gonder(ayar, kayit)
     return kayit
+
+
+def ara_adim_notu(ayar: Ayar, soru: str, madde: str, secim: str = "") -> dict[str, Any]:
+    """P23: ara adım sorusu kişiye gitmez; maddenin ara kaydına (`ara.ekle`) not düşer, olay yazılır."""
+    from . import ara
+
+    metin = f"ara adım: {' '.join(soru.split())} → {kutu.ARA_NOTU}" + (f" (varsayılan: {secim})" if secim else "")
+    kimlik = madde or "proje"
+    ara.ekle(ayar, kimlik.lower(), madde or "-", metin)
+    olay.yaz(ayar.durum_dizini, "soru", id=madde.lower() or None, neden="ara_adim: kişiye gitmedi, ara kayda yazıldı")
+    return {"tur": kutu.TUR_ARA, "yonlendirme": "ara_kayit", "madde": madde, "soru": soru.strip(), "not": metin}

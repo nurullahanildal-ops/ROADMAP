@@ -300,6 +300,23 @@ def bitis(girdi: dict[str, Any]) -> dict[str, Any] | None:
     return {"systemMessage": "yh: " + " · ".join(uyari)}
 
 
+def _onay_dosyasi_mi(girdi: dict[str, Any], kok: Path) -> bool:
+    """P09: araç bu projenin `kurallar/onay.md` dosyasına mı yazıyor (büyük / küçük harf ve bölü farkı sayılmaz)."""
+    from .onay import DOSYA
+
+    ti = girdi.get("tool_input")
+    ham = ti.get("file_path") or ti.get("notebook_path") or ti.get("path") if isinstance(ti, dict) else None
+    if not ham or not isinstance(ham, str):
+        return False
+    try:
+        yol = Path(ham)
+        if not yol.is_absolute():
+            yol = Path(str(girdi.get("cwd") or Path.cwd())) / yol
+        return str(yol.resolve()).casefold() == str((kok / DOSYA).resolve()).casefold()
+    except (OSError, ValueError):
+        return False
+
+
 def _kok_disi(girdi: dict[str, Any], kok: Path) -> bool:
     """MOT-KOS-33: yazılan yol proje kökünün DIŞINDAYSA doğru (geçici klasör, scratchpad). Yol yoksa ya da çözülemezse
     yanlış: eski, sıkı davranış sürer."""
@@ -527,6 +544,8 @@ def git(girdi: dict[str, Any]) -> dict[str, Any] | None:
     if not neden:
         olay_adi, neden = "ayar_red", koruma.ayar_yazma_nedeni(komut)
     if not neden:
+        olay_adi, neden = "onay_red", koruma.onay_yazma_nedeni(komut)  # P09
+    if not neden:
         olay_adi, neden = "dis_eylem_red", _dis_eylem_nedeni(kok, komut)
     if not neden and (yarim := _yarim_nedeni(kok, komut)):  # en sonda: red varken onay sorulmaz
         karar, olay_adi, neden = yarim
@@ -576,6 +595,15 @@ def yazma(girdi: dict[str, Any]) -> dict[str, Any] | None:
     kok = _kok(girdi)
     if kok is None:
         return None
+    if _onay_dosyasi_mi(girdi, kok):  # P09: işçi de sohbet de araçla yazamaz; yalnız `yh onay degistir`
+        return {
+            "hookSpecificOutput": {
+                "hookEventName": "PreToolUse",
+                "permissionDecision": "deny",
+                "permissionDecisionReason": "yh: `kurallar/onay.md` onay kurallarıdır; Claude araçlarıyla yazılmaz. Kişi kendi "
+                "terminalinde `yh onay degistir <eylem> <sor|sorma>` çalıştırır.",
+            }
+        }
     if os.environ.get("YH_KOS_SURUCU"):
         _isci_yazi_kaydet(girdi, kok)
         return None
