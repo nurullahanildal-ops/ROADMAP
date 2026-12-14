@@ -217,8 +217,20 @@ def pid_canli(pid: int) -> bool:
     except ProcessLookupError:
         return False
     except PermissionError:
-        return True
-    return True
+        pass
+    return not _zombi(pid)
+
+
+def _zombi(pid: int) -> bool:
+    """Linux: süreç bitmiş ama ebeveyni toplamamış (zombi) mi? `os.kill(pid, 0)` zombiyi canlı sayar: kilit sahibi ölmüş
+    sürücü bayat kilidi sonsuza dek tutardı. `/proc/<pid>/stat`ta durum harfi son `)`tan sonraki ilk alandır (süreç adı
+    `)` içerebilir). Okunamazsa (Linux dışı, /proc yok) False."""
+    try:
+        stat = Path(f"/proc/{pid}/stat").read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    alanlar = stat[stat.rfind(")") + 1 :].split()
+    return bool(alanlar) and alanlar[0] == "Z"
 
 
 class Kilit:

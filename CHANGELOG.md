@@ -20,6 +20,10 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- Paralel test çalıştırıcı (`python -m tests.paralel`): her test modülü bir işçi süreçte; Windows CI 28-42 dk'dan ~12 dk'ya.
+  `--yeniden N` düşen modülü sonda tek başına yeniden koşar, geçerse "Kararsız (yeniden koşunca geçti)" yazar ve yeşil
+  kalır; `--gh` düşen modüle `::error`, kararsıza `::warning` ve adım özeti tablosu yazar; `--ozet` JSON özet. GitHub ve
+  Gitea CI bunu kullanır; ruff (0.17.7) ve mypy (2.4.1) sürümleri iki iş akışında sabit.
 - Harita paneli sekmelere ayrıldı (MOT-HRT-55): Pano'da canlı koşu, senden beklenen, nerede kaldık, sorunlar, yol haritası
   ve ayrıntı birlikte; Genel bakış, Projeler, İşler ve kararlar, Araçlar ve Komutlar ayrı sekmede, paneller tam boy okunur.
   Sekmeler okla gezilir, son açılan sekme saklanır. Ekosistem Haritası artık çizilir (cytoscape panele yükleniyor), eklenti
@@ -40,6 +44,13 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Düzeltildi
 
+- `test_canli` kasa kopyası yarış testi yavaş CI'da ilk kopyayı yazıcının ilk olayından önce alıp `olaylar.jsonl` bulamıyordu
+  (CI 3.11, #38): test önce ilk olayı bekler; yarış yine kopya ile yazıcı arasında sınanır.
+- Ara kayıt madde kimliğiyle yazılır: eşzamanlı döngünün canlı çakışma / yazma sınırı / denetlenemedi kayıtları, sahte
+  engel teşhisi ve birleşim çakışması kodla (`BE-KOS-1.md`) yazıyordu, paket kimlikle (`be-kos-1.md`) okuyordu. Windows
+  harf ayırmadığından görünmüyordu; Linux'ta işçi "sırada" notunu hiç görmezdi.
+- Linux'ta zombi süreç canlı sayılmaz (`olay.pid_canli`): sahibi ölmüş ama toplanmamış kilit bayat sayılır.
+- Harita notu atomik yazılır (`bicim.not_yaz`): paralel yuvada okuyucu yarım not görüp "madde yok" sanıyordu (CI, PR #30).
 - `yh guncelle` ekip üyesinin iş dalında (`yh/laptop/...`) durmaz: uzakta izlenen dal yoksa `origin/main` bu dala
   birleştirilir ("git pull --ff-only başarısız: set-upstream-to" diye duruyordu).
 - Eklenti güncellenip pencere yeniden yüklenmeden açılan panelde de Ekosistem Haritası çizilir: çizim kütüphanesi
