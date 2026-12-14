@@ -667,6 +667,9 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("doktor", help="genel sağlık: testler, koşu, takılı işler, disk, günlük, araçlar, yedek (P31)")
     k.add_argument("--json", action="store_true", help="makine okur biçim")
     k.add_argument("--bildirimsiz", action="store_true", help="kritik sorunda bile kanala bildirim gönderme")
+    k = alt.add_parser("yalitim", help="işçi yalıtımı (P37): durum [--json] · bu makinede düzenek çalışıyor mu")
+    k.add_argument("eylem_adi", nargs="?", default="durum", choices=("durum",))
+    k.add_argument("--json", action="store_true", help="makine okur biçim")
     k = alt.add_parser("teshis", help="ters giden konuya olay günlüğünden kanıtlı ölçüm özeti, en çok 4 KB (MOT-SRG-13b)")
     k.add_argument("konu", nargs="*", help="şikâyet sözcükleri (ör. yavaşladı, ret tekrar); ilgili ölçü önde")
     k.add_argument("--gun", type=int, default=7, help="son kaç gün (0: tüm günlük; varsayılan 7)")
@@ -1497,6 +1500,20 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         else:
             print(_saglik.doktor_metni(bulgular) + ("\n  (kritik sorun kanala bildirildi)" if bildirildi else ""))
         return 1 if _saglik.genel_durum(bulgular) == _saglik.KRITIK else 0
+    elif a.komut == "yalitim":
+        import json as _json
+
+        from . import yalitim
+
+        d = yalitim.yalitim_durumu(ayar)
+        d["yalitim_var"] = yalitim.yalitim_var(ayar)
+        if a.json:
+            print(_json.dumps(d, ensure_ascii=False))
+        else:
+            print(f"yalıtım: {'kurulu' if d['yalitim_var'] else 'kurulu değil'} · ayar: "
+                  f"{'açık' if d['acik'] else 'kapalı ([kos.yalitim] acik = true)'} · düzenek: {d['neden']}")
+            print(f"  dosya yazma sınırı: {'var' if d['dosya'] else 'yok'} · süre / bellek / süreç sınırı: "
+                  f"{'var' if d['sinir'] else 'yalnız bekçi'} · ağ: {d['ag_neden']}")
     elif a.komut == "teshis":
         import json
 
