@@ -67,50 +67,60 @@ def _olay(ayar: Ayar, ad: str, **veri: Any) -> None:
         kalip.isle(ayar, ad, kayit)  # F-0013: tekrar eden ret/sorun nedeni 3. kez görülünce taslak ders
 
 
+# P02: aşağıdaki oku-değiştir-yaz yardımcıları harita kilidini kendileri alır (tutuluyorsa yeniden almaz) ve notu kilit
+# alındıktan SONRA okur. Çağıranın kilitsiz olması (kos._sonraki geri bırakma, _ssh_elle_isaretle, _sinir_genislet ...)
+# artık öbür yuvanın `yh bitti` yazısını geri silemez.
+
+
 def _kutu(ayar: Ayar, kimlik: str, yeni: str) -> None:
-    h = _yukle(ayar)
-    m = h.madde(kimlik)
-    onceki = m.kutu
-    kutu_degistir(m.alan.satirlar, m, yeni)
-    not_yaz(m.alan.yol, m.alan.satirlar)
-    if onceki in BITMIS and yeni not in BITMIS:
-        _ustleri_ac(ayar, m.id)
+    with olay.harita_kilidi(ayar.durum_dizini):
+        h = _yukle(ayar)
+        m = h.madde(kimlik)
+        onceki = m.kutu
+        kutu_degistir(m.alan.satirlar, m, yeni)
+        not_yaz(m.alan.yol, m.alan.satirlar)
+        if onceki in BITMIS and yeni not in BITMIS:
+            _ustleri_ac(ayar, m.id)
 
 
 def _ustleri_ac(ayar: Ayar, kimlik: str) -> None:
     """Biten madde yeniden açılınca `[x]` üstleri de açılır (`_ustleri_kapat`ın tersi); iptal `[-]` üst kalır."""
     neden = f"alt madde yeniden açıldı: {kimlik}"
-    while True:
-        u = _yukle(ayar).madde(kimlik).ust
-        if u is None:
-            return
-        if u.kutu == "x":
-            kutu_degistir(u.alan.satirlar, u, " ")
-            not_yaz(u.alan.yol, u.alan.satirlar)
-            _olay(ayar, "yeniden_acildi", id=u.id, neden=neden)
-        kimlik = u.id
+    with olay.harita_kilidi(ayar.durum_dizini):
+        while True:
+            u = _yukle(ayar).madde(kimlik).ust
+            if u is None:
+                return
+            if u.kutu == "x":
+                kutu_degistir(u.alan.satirlar, u, " ")
+                not_yaz(u.alan.yol, u.alan.satirlar)
+                _olay(ayar, "yeniden_acildi", id=u.id, neden=neden)
+            kimlik = u.id
 
 
 def _alan(ayar: Ayar, kimlik: str, ad: str, deger: str, coklu: bool = False) -> None:
-    h = _yukle(ayar)
-    m = h.madde(kimlik)
-    alan_yaz(m.alan.satirlar, m, ad, deger, coklu)
-    not_yaz(m.alan.yol, m.alan.satirlar)
+    with olay.harita_kilidi(ayar.durum_dizini):
+        h = _yukle(ayar)
+        m = h.madde(kimlik)
+        alan_yaz(m.alan.satirlar, m, ad, deger, coklu)
+        not_yaz(m.alan.yol, m.alan.satirlar)
 
 
 def _alan_temizle(ayar: Ayar, kimlik: str, *adlar: str) -> None:
     """Yeni soru eski seçenekleri taşımasın (MOT-HRT-28a)."""
-    for ad in adlar:
-        m = _yukle(ayar).madde(kimlik)
-        if alan_sil(m.alan.satirlar, m, ad):
-            not_yaz(m.alan.yol, m.alan.satirlar)
+    with olay.harita_kilidi(ayar.durum_dizini):
+        for ad in adlar:
+            m = _yukle(ayar).madde(kimlik)
+            if alan_sil(m.alan.satirlar, m, ad):
+                not_yaz(m.alan.yol, m.alan.satirlar)
 
 
 def _bagimli(ayar: Ayar, kimlik: str, yeni: str) -> None:
-    h = _yukle(ayar)
-    m = h.madde(kimlik)
-    bagimli_ekle(m.alan.satirlar, m, yeni)
-    not_yaz(m.alan.yol, m.alan.satirlar)
+    with olay.harita_kilidi(ayar.durum_dizini):
+        h = _yukle(ayar)
+        m = h.madde(kimlik)
+        bagimli_ekle(m.alan.satirlar, m, yeni)
+        not_yaz(m.alan.yol, m.alan.satirlar)
 
 
 def _kanit_bekliyor(m: Madde) -> bool:
@@ -122,21 +132,22 @@ def _ustleri_kapat(ayar: Ayar, kimlik: str) -> list[str]:
     """Çocukların hepsi bitince üst madde kendiliğinden biter (kutucuk yazılır).
     Kanıt bekleyen üst `etkin`de açık sayılır (MOT-VRM-26): günlüğe yazılır, `yh bitti` ile kapanır."""
     kapanan: list[str] = []
-    while True:
-        h = _yukle(ayar)
-        m = h.madde(kimlik)
-        u = m.ust
-        if u is None or u.kutu in BITMIS:
-            return kapanan
-        if h.etkin(u) not in BITMIS:
-            if _kanit_bekliyor(u) and all(h.etkin(c) in BITMIS for c in u.cocuklar):
-                _olay(ayar, "kanit_bekliyor", id=u.id)
-            return kapanan
-        kutu_degistir(u.alan.satirlar, u, "x")
-        not_yaz(u.alan.yol, u.alan.satirlar)
-        _olay(ayar, "otomatik_bitti", id=u.id)
-        kapanan.append(u.kod)
-        kimlik = u.id
+    with olay.harita_kilidi(ayar.durum_dizini):
+        while True:
+            h = _yukle(ayar)
+            m = h.madde(kimlik)
+            u = m.ust
+            if u is None or u.kutu in BITMIS:
+                return kapanan
+            if h.etkin(u) not in BITMIS:
+                if _kanit_bekliyor(u) and all(h.etkin(c) in BITMIS for c in u.cocuklar):
+                    _olay(ayar, "kanit_bekliyor", id=u.id)
+                return kapanan
+            kutu_degistir(u.alan.satirlar, u, "x")
+            not_yaz(u.alan.yol, u.alan.satirlar)
+            _olay(ayar, "otomatik_bitti", id=u.id)
+            kapanan.append(u.kod)
+            kimlik = u.id
 
 
 # --- basla / bitti / iptal ---
@@ -246,6 +257,14 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
                 _olay(ayar, "bitti_reddi", id=m.id, neden=f"doğrulama geçmedi: {komut}")
             raise YhHata(f"doğrulama geçmedi, madde kapanmadı: {komut}\n{cikti}")
     _kapanis_denetimi(ayar, m)  # MOT-DVR-19a: büyük iş ikinci gözden geçer (kilit dışında)
+    from . import bitis_kapisi
+
+    try:  # P20: bitmiş iş kapısı (git okur, kilit dışında); sert kipte eksik varsa madde açık kalır
+        eksik = bitis_kapisi.uygula(ayar, m, kanit)
+    except YhHata as e:
+        with olay.Kilit(ayar.durum_dizini):
+            _olay(ayar, "bitti_reddi", id=m.id, neden=str(e).splitlines()[0])
+        raise
     with olay.Kilit(ayar.durum_dizini):
         m2, komutlar2, _t, iz2 = _bitti_kontrol(ayar, kimlik, kanit)
         if iz2 != iz:
@@ -253,7 +272,11 @@ def bitti(ayar: Ayar, kimlik: str, kanit: str) -> dict[str, Any]:
             _olay(ayar, "bitti_reddi", id=m.id, neden=neden)
             raise YhHata(f"{m.kod} kapatılamaz: {neden}")
         m = m2
-        return _bitti_kapat(ayar, m, kanit, turler, komutlar, sonuclar)
+        r = _bitti_kapat(ayar, m, kanit, turler, komutlar, sonuclar)
+        if eksik:  # uyarı kipi: madde kapandı, eksikler kayıtta ve çıktıda
+            _olay(ayar, "bitis_eksik", id=m.id, **bitis_kapisi.olay_verisi(eksik))
+            r["uyari"] = [*r.get("uyari", []), *(f"bitmiş iş kapısı: {e}" for e in eksik)]
+        return r
 
 
 DENETIM_ETIKETI = "kapanis-denetimi"

@@ -654,6 +654,18 @@ def _ice_aktarilan(ayar: Ayar, kaynak: list[str], adaylar: list[str]) -> list[st
     return sorted(bulunan)
 
 
+def indeksi_esitle(kok: Path, yollar: list[str]) -> bool:
+    """`add` + `commit --only` sonrası (başarılı da olsa düşse de) bu yolların indeks girdisini HEAD'e eşitler; çalışma
+    ağacına dokunmaz. Sahnede değişiklik varken `git merge` başlamaz ("local changes would be overwritten") ve sürücünün
+    sonraki her iş birleşimi düşer (test_denetci_93a, yükte). İki yoldan kalır:
+    - `commit --only` yolu diskten iki kez okur (önce gerçek indeks, sonra commit'in geçici indeksi); arada öbür yuva
+      dosyaya eklerse indekste commit'e girmeyen sürüm kalır.
+    - `add` yolların bir kısmını sahneye aldıktan sonra düşer (Windows'ta öbür yazar dosyayı o an açık tutunca
+      "Permission denied"); commit atılmaz, yarım sahne kalır.
+    Başarısızsa False."""
+    return _git(kok, "reset", "-q", "--", *yollar)[0] == 0
+
+
 def oto_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh") -> str | None:
     """Maddenin yolları tek commit (açık dala, K-0140): `git add` + `commit --only`; gizli dosya ayıklanır. Push yok.
     Dönüş kısa sha ya da None (yol yok / hata: olay yazılır)."""
@@ -677,6 +689,8 @@ def oto_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh") -> str
     rc, hata = _git(ayar.kod_kok, "add", "-A", "--", *temiz)
     if rc == 0:
         rc, hata = _git(ayar.kod_kok, "commit", "--no-edit", "--no-verify", "-m", mesaj, "--only", "--", *temiz)
+    if not indeksi_esitle(ayar.kod_kok, temiz):
+        olay.yaz(ayar.durum_dizini, "kos_indeks_esitlenemedi", id=m.id, dosya=temiz[:10])
     if rc != 0:
         olay.yaz(ayar.durum_dizini, "kos_commit_hata", id=m.id, hata=hata[:300])
         return None

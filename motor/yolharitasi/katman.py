@@ -17,6 +17,7 @@ from . import olay
 from .ayar import Ayar
 from .bicim import not_yaz
 from .envanter import _junction_mi
+from .hata import YhHata
 from .metin import kapsama, sade
 
 MANIFESTLER = ("pyproject.toml", "package.json", "requirements.txt", "Cargo.toml", "go.mod", "Makefile", "setup.cfg")
@@ -868,7 +869,8 @@ def maliyet_ozet(ayar: Ayar) -> dict[str, Any]:
     yol = onbellek_dizini(ayar) / "maliyet.jsonl"
     if not yol.is_file():
         return {"oturum": 0}
-    satirlar = [json.loads(s) for s in yol.read_text(encoding="utf-8").splitlines() if s.strip()]
+    # P27: iş satırları (`tur = "is"`) oturum değildir; bozuk satır okumayı düşürmez
+    satirlar = [k for k in maliyet_kayitlari(ayar) if k.get("tur") != IS_TURU and "bayt" in k and "zaman" in k]
     son_oturum: dict[str, dict[str, Any]] = {}
     for s in satirlar:
         son_oturum[s.get("oturum") or s["zaman"]] = s
@@ -902,3 +904,285 @@ def sablon_oner(kok: Path, sinir: int = 20000) -> tuple[str, str]:
     if puan >= 3 and puan >= kod - kitap:
         return "donanim-3b", f"3B / donanım: {uc_b} model dosyası, {kitap}/{kod} kod dosyası 3B kitaplığı kullanıyor"
     return "yazilim", f"yazılım: {kod} kod dosyası, 3B işareti {puan}"
+
+
+# --- iş maliyeti ve bütçe (P27) ---
+# `maliyet.jsonl` iki tür satır taşır: Stop kancasının oturum satırı (`bayt`, `yuzde`; eski biçim) ve koşu denemesinin iş
+# satırı (`tur = "is"`: motor, model, madde, girdi / çıktı token'ı, süre, TL ücret). Okuyan her işlev öbür türü atlar.
+
+MOTORLAR = ("claude", "opencode", "yerel")
+BILINMIYOR = "bilinmiyor"
+IS_TURU = "is"
+BUTCE_SORU = "Bugünkü bütçe doldu; devam mı, yarın mı?"
+BUTCE_DEVAM, BUTCE_YARIN = "Devam", "Yarın"
+BUTCE_SORU_TURU = "bitmis_hal"
+_YEREL_IZ = ("yerel", "local", "lmstudio", "lm-studio", "ollama", "gguf")
+
+
+def motor_bul(model: str, motor: str = "") -> str:
+    """Verilen motor geçerliyse o; yoksa model adından: `opencode/…` → opencode, yerel iz → yerel, öbürü claude."""
+    if motor in MOTORLAR:
+        return motor
+    m = model.lower()
+    if m.startswith("opencode"):
+        return "opencode"
+    if any(iz in m for iz in _YEREL_IZ):
+        return "yerel"
+    return "claude"
+
+
+def _fiyat_cifti(deger: Any) -> tuple[float, float] | None:
+    """`{girdi, cikti}` (TL / 1 milyon token) ya da tek sayı (ikisi aynı). Negatif ya da sayı değilse None."""
+    if isinstance(deger, bool):
+        return None
+    if isinstance(deger, int | float):
+        return (float(deger), float(deger)) if deger >= 0 else None
+    if isinstance(deger, dict):
+        g, c = deger.get("girdi"), deger.get("cikti")
+        if isinstance(g, int | float) and isinstance(c, int | float) and not isinstance(g, bool) and g >= 0 and c >= 0:
+            return float(g), float(c)
+    return None
+
+
+def fiyat_bul(ayar: Ayar, model: str) -> tuple[float, float] | None:
+    """`[butce.fiyat]`: önce modelin tam adı, yoksa adda geçen en uzun anahtar (`opus` → `claude-opus-5-5`)."""
+    tablo = ayar.ham.get("butce", {}).get("fiyat", {})
+    if not isinstance(tablo, dict) or not model:
+        return None
+    if model in tablo:
+        return _fiyat_cifti(tablo[model])
+    m = model.lower()
+    for anahtar in sorted((str(k) for k in tablo), key=len, reverse=True):
+        if anahtar and anahtar.lower() in m:
+            return _fiyat_cifti(tablo[anahtar])
+    return None
+
+
+def ucret_hesapla(ayar: Ayar, motor: str, model: str, girdi: int, cikti: int) -> float | str:
+    """TL ücret: yerel motor 0; fiyatı ayarda olmayan model `bilinmiyor`."""
+    if motor == "yerel":
+        return 0.0
+    fiyat = fiyat_bul(ayar, model)
+    if fiyat is None:
+        return BILINMIYOR
+    return round((girdi * fiyat[0] + cikti * fiyat[1]) / 1_000_000, 4)
+
+
+def maliyet_kayitlari(ayar: Ayar) -> list[dict[str, Any]]:
+    """`maliyet.jsonl`'nin bütün satırları (iki tür); bozuk ya da sözlük olmayan satır atlanır."""
+    yol = onbellek_dizini(ayar) / "maliyet.jsonl"
+    if not yol.is_file():
+        return []
+    sonuc: list[dict[str, Any]] = []
+    for s in yol.read_text(encoding="utf-8", errors="replace").splitlines():
+        try:
+            k = json.loads(s)
+        except ValueError:
+            continue
+        if isinstance(k, dict):
+            sonuc.append(k)
+    return sonuc
+
+
+def is_maliyeti_yaz(
+    ayar: Ayar,
+    model: str,
+    madde: str,
+    girdi: int,
+    cikti: int,
+    sure: float = 0.0,
+    motor: str = "",
+    anahtar: str = "",
+    zaman: str = "",
+) -> dict[str, Any] | None:
+    """Koşu denemesinin iş satırını ekler, kaydı döner. Aynı `anahtar`lı satır varsa (aynı deneme iki kez kaydedildi)
+    yazmaz, None döner: bütçe iki kez sayılmasın."""
+    if anahtar and any(k.get("anahtar") == anahtar for k in maliyet_kayitlari(ayar) if k.get("tur") == IS_TURU):
+        return None
+    motor = motor_bul(model, motor)
+    girdi, cikti = max(0, int(girdi)), max(0, int(cikti))
+    kayit: dict[str, Any] = {
+        "tur": IS_TURU,
+        "zaman": zaman or olay.simdi(),
+        "motor": motor,
+        "model": model or BILINMIYOR,
+        "madde": madde,
+        "girdi": girdi,
+        "cikti": cikti,
+        "sure": round(float(sure), 1),
+        "ucret": ucret_hesapla(ayar, motor, model, girdi, cikti),
+    }
+    if anahtar:
+        kayit["anahtar"] = anahtar
+    onbellek_dizini(ayar).mkdir(parents=True, exist_ok=True)
+    with (onbellek_dizini(ayar) / "maliyet.jsonl").open("a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(kayit, ensure_ascii=False) + "\n")
+    return kayit
+
+
+def _yerel_gun(zaman: Any) -> str:
+    """Kaydın yerel takvim günü (`YYYY-AA-GG`); okunamazsa boş."""
+    try:
+        z = datetime.fromisoformat(str(zaman))
+    except ValueError:
+        return ""
+    return (z.astimezone() if z.tzinfo else z).date().isoformat()
+
+
+def _is_kayitlari(ayar: Ayar) -> list[dict[str, Any]]:
+    return [k for k in maliyet_kayitlari(ayar) if k.get("tur") == IS_TURU and _yerel_gun(k.get("zaman"))]
+
+
+def _tl(k: dict[str, Any]) -> float | None:
+    u = k.get("ucret")
+    return float(u) if isinstance(u, int | float) and not isinstance(u, bool) else None
+
+
+def _topla(kayitlar: list[dict[str, Any]]) -> dict[str, Any]:
+    tl = [_tl(k) for k in kayitlar]
+    girdi = sum(int(k.get("girdi") or 0) for k in kayitlar)
+    cikti = sum(int(k.get("cikti") or 0) for k in kayitlar)
+    return {
+        "is": len(kayitlar),
+        "girdi": girdi,
+        "cikti": cikti,
+        "token": girdi + cikti,
+        "tl": round(sum(t for t in tl if t is not None), 2),
+        "bilinmiyor": sum(1 for t in tl if t is None),
+    }
+
+
+def maliyet_raporu(ayar: Ayar, gun: int = 7, bugun: str = "") -> dict[str, Any]:
+    """Son `gun` günün (bugün dahil) iş satırları: toplam, gün ve motor bazında döküm, en pahalı 5 iş (madde başına
+    denemeler toplanır; sıra TL, eşitlikte token). Eski oturum satırları sayılır ama toplama girmez."""
+    from datetime import date, timedelta
+
+    if gun < 1:
+        raise YhHata("maliyet: --gun en az 1")
+    son = date.fromisoformat(bugun) if bugun else datetime.now().astimezone().date()
+    bas = son - timedelta(days=gun - 1)
+    hepsi = maliyet_kayitlari(ayar)
+    secili = [k for k in _is_kayitlari(ayar) if bas.isoformat() <= _yerel_gun(k.get("zaman")) <= son.isoformat()]
+    gunler = [
+        {"tarih": t, **_topla([k for k in secili if _yerel_gun(k.get("zaman")) == t])}
+        for t in ((bas + timedelta(days=i)).isoformat() for i in range(gun))
+    ]
+    motorlar = [
+        {"motor": mt, **_topla([k for k in secili if k.get("motor") == mt])}
+        for mt in sorted({str(k.get("motor") or "claude") for k in secili})
+    ]
+    isler: dict[str, list[dict[str, Any]]] = {}
+    for k in secili:
+        isler.setdefault(str(k.get("madde") or "-"), []).append(k)
+    pahali = []
+    for madde, ks in isler.items():
+        t = _topla(ks)
+        pahali.append(
+            {
+                "madde": madde,
+                "motor": ", ".join(sorted({str(k.get("motor")) for k in ks})),
+                "model": ", ".join(sorted({str(k.get("model")) for k in ks})),
+                "deneme": t["is"],
+                "token": t["token"],
+                "tl": t["tl"],
+                "bilinmiyor": t["bilinmiyor"],
+            }
+        )
+    pahali.sort(key=lambda p: (-p["tl"], -p["token"], p["madde"]))
+    return {
+        "gun": gun,
+        "bas": bas.isoformat(),
+        "son": son.isoformat(),
+        "toplam": _topla(secili),
+        "gunler": gunler,
+        "motorlar": motorlar,
+        "en_pahali": pahali[:5],
+        "eski_kayit": sum(1 for k in hepsi if k.get("tur") != IS_TURU),
+    }
+
+
+def _tl_metni(t: float) -> str:
+    return f"{t:,.2f}".replace(",", " ").replace(".", ",") + " TL"
+
+
+def _token_metni(n: int) -> str:
+    return f"{n:,}".replace(",", " ")
+
+
+def maliyet_metni(r: dict[str, Any]) -> str:
+    """`yh maliyet` metni: toplam, günler, motorlar, en pahalı işler."""
+    def satir(ad: str, t: dict[str, Any]) -> str:
+        ek = f" (+{t['bilinmiyor']} iş fiyatı bilinmiyor)" if t["bilinmiyor"] else ""
+        return f"{ad}: {t['is']} iş · {_token_metni(t['token'])} token · {_tl_metni(t['tl'])}{ek}"
+
+    st = [f"maliyet {r['bas']} – {r['son']} ({r['gun']} gün)", satir("toplam", r["toplam"])]
+    if not r["toplam"]["is"]:
+        st.append("bu aralıkta iş kaydı yok")
+    else:
+        st.append("günler:")
+        st += [f"  {satir(g['tarih'], g)}" for g in r["gunler"] if g["is"]]
+        st.append("motorlar:")
+        st += [f"  {satir(m['motor'], m)}" for m in r["motorlar"]]
+        st.append("en pahalı işler:")
+        for i, p in enumerate(r["en_pahali"], 1):
+            tl = _tl_metni(p["tl"]) + (" + bilinmeyen" if p["bilinmiyor"] else "")
+            st.append(f"  {i}. {p['madde']} · {p['motor']} · {p['deneme']} deneme · {_token_metni(p['token'])} token · {tl}")
+    if r["eski_kayit"]:
+        st.append(f"eski oturum kaydı: {r['eski_kayit']} (token / ücret taşımaz, toplama girmez)")
+    return "\n".join(st)
+
+
+def gunluk_harcama(ayar: Ayar, gun: str) -> dict[str, Any]:
+    """`gun` (`YYYY-AA-GG`) için iş satırlarının toplamı."""
+    return _topla([k for k in _is_kayitlari(ayar) if _yerel_gun(k.get("zaman")) == gun])
+
+
+def _butce_sinirlari(ayar: Ayar) -> tuple[float | None, int | None]:
+    b = ayar.ham.get("butce", {})
+    if not isinstance(b, dict):
+        return None, None
+    tl, tok = b.get("gunluk_tl"), b.get("gunluk_token")
+    tl_s = float(tl) if isinstance(tl, int | float) and not isinstance(tl, bool) and tl > 0 else None
+    tok_s = int(tok) if isinstance(tok, int) and not isinstance(tok, bool) and tok > 0 else None
+    return tl_s, tok_s
+
+
+def _butce_sorulari(ayar: Ayar) -> list[dict[str, Any]]:
+    from . import kutu
+
+    kok = str(ayar.kok.resolve()).lower()
+    return [k for k in kutu.oku() if k.get("soru") == BUTCE_SORU and str(Path(str(k.get("kok", ""))).resolve()).lower() == kok]
+
+
+def butce_kapisi(ayar: Ayar, bugun: str = "") -> str | None:
+    """Günlük bütçe (`[butce] gunluk_tl` / `gunluk_token`) doldu mu. Ayar yoksa hep None (davranış aynı). Dolduysa ve
+    kişi bugün "Devam" demediyse neden metni döner (koşu yeni iş başlatmaz); kutuya günde en çok bir soru düşer."""
+    from . import kutu
+
+    tl_s, tok_s = _butce_sinirlari(ayar)
+    if tl_s is None and tok_s is None:
+        return None
+    gun = bugun or datetime.now().astimezone().date().isoformat()
+    h = gunluk_harcama(ayar, gun)
+    asim = []
+    if tl_s is not None and h["tl"] >= tl_s:
+        asim.append(f"{_tl_metni(h['tl'])} / {_tl_metni(tl_s)}")
+    if tok_s is not None and h["token"] >= tok_s:
+        asim.append(f"{_token_metni(h['token'])} / {_token_metni(tok_s)} token")
+    if not asim:
+        return None
+    sorular = _butce_sorulari(ayar)
+    if any(
+        k.get("durum") == kutu.DURUM_KAPANDI and k.get("cevap") == BUTCE_DEVAM and _yerel_gun(k.get("zaman")) == gun
+        for k in sorular
+    ):
+        return None  # bugünün sorusuna "Devam" dendi (dünkü soruya bugün verilen cevap yalnız dünü açar)
+    bugunku = [k for k in sorular if _yerel_gun(k.get("zaman")) == gun or k.get("durum") == kutu.DURUM_BEKLIYOR]
+    if bugunku:
+        soru = bugunku[-1]
+    else:
+        soru = kutu.ekle(
+            ayar.ad, ayar.kok, BUTCE_SORU, [BUTCE_DEVAM, BUTCE_YARIN], BUTCE_YARIN, ajan="yh kos", serbest=False,
+            tur=BUTCE_SORU_TURU,
+        )
+    return f"bütçe: bugünkü bütçe doldu ({'; '.join(asim)}); yeni iş başlamaz · kutu {soru['kimlik']}: {BUTCE_SORU}"

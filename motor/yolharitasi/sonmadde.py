@@ -182,7 +182,7 @@ def kurulum_sorusu(t: Tanim) -> tuple[str, list[str], str]:
 def kurulum_sor(ayar: Ayar, m: Any, t: Tanim) -> str:
     """Kapsam denetim istiyor, skill kurulu değil, kurulum cevapsızsa kurulum sorusu her zaman kişiye (madde `[?]`).
     Kapsam kararı önce `kapsam::` alanına taşınır. Döner: sorulan soru ya da boş."""
-    from .bicim import alan_yaz, not_yaz
+    from . import islem
     from .suzgec import suz
 
     if not t.skill or m.kutu == "?" or kapsam(cevabi(ayar, m)) not in ("tam", "kayitli"):
@@ -190,8 +190,7 @@ def kurulum_sor(ayar: Ayar, m: Any, t: Tanim) -> str:
     if kurulum_cevabi(ayar, m) or skill_yeri(ayar, t.skill) is not None:
         return ""
     if not m.deger("kapsam"):
-        alan_yaz(m.alan.satirlar, m, "kapsam", str(m.deger("karar")))
-        not_yaz(m.alan.yol, m.alan.satirlar)
+        islem._alan(ayar, m.id, "kapsam", str(m.deger("karar")))  # P02: kilit altında yeniden okuyarak
     soru, secenek, oneri = kurulum_sorusu(t)
     r = suz(ayar, soru, m.id, secenek, oneri, tur=KURULUM_TURU, geri_donussuz=True)
     return r.metin if r.karar == "SOR" else ""
