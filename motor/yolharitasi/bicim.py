@@ -402,12 +402,30 @@ def not_ayristir(yol: Path) -> Not:
     return not_
 
 
+KILIT_DENETIMI = "YH_KILIT_DENETIMI"  # P02: "1" ise (testler) alan notu harita kilidi tutulmadan yazılamaz
+
+
+def _kilit_denetle(yol: Path) -> None:
+    """Alan notu (`<harita>/alanlar/**.md`) yazılırken bu iş parçacığı `<harita>/_durum` kilidini tutmalı. Kilitsiz
+    oku-değiştir-yaz öbür yuvanın yazısını geri siler (P02: paralel koşuda kaybolan `[x]`)."""
+    from .hata import YhHata
+    from .olay import tutuyor_mu
+
+    for ust in yol.parents:
+        if ust.name == "alanlar":
+            if not tutuyor_mu(ust.parent / "_durum"):
+                raise YhHata(f"kilitsiz harita yazısı: {yol} (olay.harita_kilidi içinde oku, değiştir, yaz)")
+            return
+
+
 def not_yaz(yol: Path, satirlar: list[str]) -> None:
     """Notu LF ile yazar (TASARIM §18).
 
     Atomik: önce aynı dizinde geçici dosyaya yazılır, sonra tek adımda yerine konur. Yerinde yazım (önce boşalt, sonra yaz)
     paralel koşuda öbür yuvanın okuyucusuna boş / yarım not gösteriyordu: sürücü `madde yok` sanıyordu (CI, 2026-12-13).
     Hata olursa eski not olduğu gibi kalır, geçici dosya silinir."""
+    if os.environ.get(KILIT_DENETIMI) == "1":
+        _kilit_denetle(yol)
     yol.parent.mkdir(parents=True, exist_ok=True)
     gecici = yol.with_name(f".{yol.name}.{os.getpid()}.{threading.get_ident()}.tmp")
     try:
