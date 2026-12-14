@@ -201,6 +201,22 @@ def listele(kok: Path) -> list[Path]:
     return sorted(sonuc)
 
 
+def bul(kok: Path, kod: str) -> Path | None:
+    """P22: işin açık iş ağacı (ayarlı klasör, yoksa eski `.yh-is`); yoksa None."""
+    ad = _ad(kod)
+    return next((p for p in (yol(kok, kod), kok / DIZIN / ad) if p.is_dir()), None)
+
+
+def ac_komutu(kok: Path, kod: str) -> str:
+    """`yh is ac`: iş ağacını VS Code'da açan komut (çalıştırılmaz, kişi ya da panel çalıştırır). Ağaç yoksa `YhHata`."""
+    from .hata import YhHata
+
+    wt = bul(kok, kod)
+    if wt is None:
+        raise YhHata(f"{kod}: iş ağacı yok (beklenen yer: {yol(kok, kod)})")
+    return f'code "{wt}"'
+
+
 def bayat_temizle(
     kok: Path, simdi: float | None = None, sure: float = BAYAT_SN, canli: set[str] | None = None
 ) -> list[dict[str, str]]:

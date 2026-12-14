@@ -318,10 +318,11 @@ def eksik_doldur(ayar: Ayar) -> list[str]:
             yaz += [("secenek", x, True) for x in KALIP_SECENEK if x not in sec]
         if not m0.deger("oneri"):
             yaz.append(("oneri", sec[0] if sec else KALIP_SECENEK[0], False))
-        for ad, deger, coklu in yaz:
-            mm = Harita.yukle(ayar).madde(m0.id)
-            alan_yaz(mm.alan.satirlar, mm, ad, deger, coklu)
-            not_yaz(mm.alan.yol, mm.alan.satirlar)
+        with olay.harita_kilidi(ayar.durum_dizini):  # P02: kilitten sonra yeniden okunur
+            for ad, deger, coklu in yaz:
+                mm = Harita.yukle(ayar).madde(m0.id)
+                alan_yaz(mm.alan.satirlar, mm, ad, deger, coklu)
+                not_yaz(mm.alan.yol, mm.alan.satirlar)
         kodlar.append(m0.kod)
     return kodlar
 
@@ -329,18 +330,19 @@ def eksik_doldur(ayar: Ayar) -> list[str]:
 def soru_alanlari_yaz(ayar: Ayar, kimlik: str, soru: str, secenekler: list[str], oneri: str) -> None:
     """Maddeye yeni soru: önce eski `secenek::` / `oneri::` satırları silinir (MOT-HRT-28a). Eskiden ekleniyordu: kapı
     sorusunun kalıp seçenekleri ajanın sonraki sorusunun önünde kalıyor, panelde altı karışık cevap çıkıyordu."""
-    for ad in ("secenek", "oneri"):
-        mm = Harita.yukle(ayar).madde(kimlik)
-        if alan_sil(mm.alan.satirlar, mm, ad):
+    with olay.harita_kilidi(ayar.durum_dizini):  # P02: kilitten sonra yeniden okunur
+        for ad in ("secenek", "oneri"):
+            mm = Harita.yukle(ayar).madde(kimlik)
+            if alan_sil(mm.alan.satirlar, mm, ad):
+                not_yaz(mm.alan.yol, mm.alan.satirlar)
+        for ad, deger, coklu in [
+            *([("soru", soru, False)] if soru else []),
+            *(("secenek", s, True) for s in secenekler),
+            *([("oneri", oneri, False)] if oneri else []),
+        ]:
+            mm = Harita.yukle(ayar).madde(kimlik)
+            alan_yaz(mm.alan.satirlar, mm, ad, deger, coklu)
             not_yaz(mm.alan.yol, mm.alan.satirlar)
-    for ad, deger, coklu in [
-        *([("soru", soru, False)] if soru else []),
-        *(("secenek", s, True) for s in secenekler),
-        *([("oneri", oneri, False)] if oneri else []),
-    ]:
-        mm = Harita.yukle(ayar).madde(kimlik)
-        alan_yaz(mm.alan.satirlar, mm, ad, deger, coklu)
-        not_yaz(mm.alan.yol, mm.alan.satirlar)
     kutuya_yaz(ayar, kimlik, soru, secenekler, oneri)
 
 
