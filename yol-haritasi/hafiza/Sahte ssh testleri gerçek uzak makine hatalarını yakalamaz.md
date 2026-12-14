@@ -3,13 +3,13 @@
 - Tarih: 2026-12-04
 
 ## Belirti
-105a-d testleri yeşildi; gerçek makinede 8 ayrı hata çıktı (ssh, CLIXML, regex, argparse, git adresi, gizli kapı).
+[soylendi] 105a-d testleri yeşildi; gerçek makinede 8 ayrı hata çıktı (ssh, CLIXML, regex, argparse, git adresi, gizli kapı).
 
 ## Sebep
-Sahte çalıştırıcı PowerShell kaçışını, OpenSSH uyarılarını, Windows git yol biçimini ve CLI ayrıştırmayı sınamıyor.
+[soylendi] Sahte çalıştırıcı PowerShell kaçışını, OpenSSH uyarılarını, Windows git yol biçimini ve CLI ayrıştırmayı sınamıyor.
 
 ## Çözüm
-Uzak özelliğin son maddesi gerçek iki makinede uçtan uca denenir; CLI ayrıştırma testi parse_args ile yazılır.
+[soylendi] Uzak özelliğin son maddesi gerçek iki makinede uçtan uca denenir; CLI ayrıştırma testi parse_args ile yazılır.
 
 ## Nasıl yakalanır
-Uzak / ssh özelliği 'bitti' denmeden önce gerçek makinede denetle + uzak + uzak yuva koşusu var mı?
+[soylendi] Uzak / ssh özelliği 'bitti' denmeden önce gerçek makinede denetle + uzak + uzak yuva koşusu var mı?

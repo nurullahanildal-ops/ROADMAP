@@ -3,13 +3,13 @@
 - Tarih: 2026-12-05
 
 ## Belirti
-Sağlık uzak işi düşürdükten sonra koşu 'başka oturumda sürüyor (oturum laptop-y)' ile iki kez çıktı
+[soylendi] Sağlık uzak işi düşürdükten sonra koşu 'başka oturumda sürüyor (oturum laptop-y)' ile iki kez çıktı
 
 ## Sebep
-Kapanmayan [/] maddenin sahibi uzak yuva oturumu; olayları taze olduğu için oturum_sn (1 saat) dolana dek canlı sayılır
+[soylendi] Kapanmayan [/] maddenin sahibi uzak yuva oturumu; olayları taze olduğu için oturum_sn (1 saat) dolana dek canlı sayılır
 
 ## Çözüm
-Düşen iş 0 döner, ana iş parçacığında madde_kapat sahipliği boş oturumlu devral olayıyla bırakır (yuva boşalmadan: öbür yuva erken alamaz)
+[soylendi] Düşen iş 0 döner, ana iş parçacığında madde_kapat sahipliği boş oturumlu devral olayıyla bırakır (yuva boşalmadan: öbür yuva erken alamaz)
 
 ## Nasıl yakalanır
-tests/test_denetci_uzak_erken.py: düşme sonrası sahiplik.engel başka yuva için None
+[soylendi] tests/test_denetci_uzak_erken.py: düşme sonrası sahiplik.engel başka yuva için None
