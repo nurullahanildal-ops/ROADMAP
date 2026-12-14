@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 from unittest import mock
 
-from tests.ornek import KasaTesti
+from tests.ornek import KasaTesti, elle_yaz
 from yolharitasi import bilgi, kanal, olay, suzgec, yeniden
 from yolharitasi.hata import YhHata
 from yolharitasi.sira import kapi
@@ -93,12 +93,12 @@ class SuzgecTesti(KasaTesti):
         # sistemin kendi yazdığı alan (soru) imzayı bozmaz
         m = self.harita().madde("be-ses-2")
         bicim.alan_yaz(m.alan.satirlar, m, "soru", "başka soru")
-        bicim.not_yaz(m.alan.yol, m.alan.satirlar)
+        elle_yaz(m.alan.yol, m.alan.satirlar)
         self.assertEqual(suzgec.suz(self.ayar, "Bambaşka?", "be-ses-2", ["a", "b"], "a").karar, "CEVAP")
         # içerik değişir (yeni alan)
         m = self.harita().madde("be-ses-2")
         bicim.alan_yaz(m.alan.satirlar, m, "kapsam", "genişledi")
-        bicim.not_yaz(m.alan.yol, m.alan.satirlar)
+        elle_yaz(m.alan.yol, m.alan.satirlar)
         self.assertEqual(suzgec.suz(self.ayar, "Bambaşka?", "be-ses-2", ["a", "b"], "a").karar, "SOR", "bayat cevap geçmez")
         self.assertEqual(suzgec.onden_uygula(self.ayar), [], "bayat ön cevap kapıyı açmaz")
 
@@ -196,7 +196,7 @@ class SuzgecTesti(KasaTesti):
         k = bilgi.karar_yaz(self.ayar, soru, "onay", "madde", "be-ses-2")
         m = self.harita().madde("be-ses-2")
         bicim.alan_yaz(m.alan.satirlar, m, "karar", k.id)
-        bicim.not_yaz(m.alan.yol, m.alan.satirlar)
+        elle_yaz(m.alan.yol, m.alan.satirlar)
         self.assertEqual(suzgec.kapi_cevabi_uygula(self.ayar), ["BE-SES-2"])
         self.assertIsNone(kapi(self.harita(), self.harita().madde("be-ses-2"), otomatik=True))
         self.assertEqual(suzgec.kapi_cevabi_uygula(self.ayar), [], "ikinci kez yazmaz")

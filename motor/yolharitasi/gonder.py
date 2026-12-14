@@ -299,6 +299,8 @@ def _commit(ayar: Ayar, yollar: list[str], mesaj: str, eski: dict[str, str]) -> 
     rc, e = _g(ayar, "add", "-A", *on, girdi="\0".join(sorted(set(yollar))) + "\0")
     if rc == 0:
         rc, e = _g(ayar, "commit", "--no-edit", "-q", "-m", mesaj, "--only", *on, girdi="\0".join(tum) + "\0")
+    # yarım `add` ya da `commit --only`'nin ikinci okuması sahnede sürüm bırakmasın (koruma.indeksi_esitle)
+    _g(ayar, "reset", "-q", *on, girdi="\0".join(tum) + "\0")
     if rc != 0:
         return "", e[:300] or "git commit başarısız"
     return _g(ayar, "rev-parse", "--short", "HEAD")[1], ""

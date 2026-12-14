@@ -21,6 +21,7 @@ ref: eski motor bu ref'i okumaz, "dur" isteğini başlatma sanmaz. Nabız `op` b
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import subprocess
@@ -183,7 +184,7 @@ def _nabiz(ayar: Ayar, kosu: bool, kip: str, saat: Callable[[], float]) -> str:
     """Nabzı gerekiyorsa iter: durum (koşu, kip, rol, yürüyen madde) değiştiyse ya da aralık geçtiyse
     (koşu varken `NABIZ_AKTIF_SN`, boşta `NABIZ_SN`).
     Adım sayısı ve ölçüm durum sayılmaz (her turda itilmesin); madde değişince ya da süre dolunca gider."""
-    from . import ekip_kos, haritaveri, operasyon
+    from . import ekip_kos, haritaveri, nabiz, operasyon
     from .eko import koordinator
 
     kok, biz = ayar.kok, ekip.makine_adi(ayar.kok)
@@ -205,8 +206,15 @@ def _nabiz(ayar: Ayar, kosu: bool, kip: str, saat: Callable[[], float]) -> str:
     ref = NABIZ + biz
     veri = {k: v for k, v in durum.items() if k != "op"}
     kaynak = koordinator.nabiz_kaynagi(ayar)  # yalnız itilirken okunur; imzaya girmez
-    sha = _commit(kok, {**veri, "adim": adim, "olcum": haritaveri.olcum_al(), "makine": biz, "zaman": _zaman(),
-                        **({"op": op} if op else {}), **({"kaynak": kaynak} if kaynak else {})})
+    olcum = haritaveri.olcum_al()
+    dugum: dict[str, Any] | None = None
+    try:  # P21: düğüm nabzı aynı ölçümle; eş makineler `yh dugum durum`da bu makineyi görür
+        dugum = nabiz.yaz(ayar, olcum, saat)
+    except Exception:  # noqa: BLE001  düğüm nabzı yazılamasa da ekip nabzı gider
+        dugum = None
+    sha = _commit(kok, {**veri, "adim": adim, "olcum": olcum, "makine": biz, "zaman": _zaman(),
+                        **({"op": op} if op else {}), **({"kaynak": kaynak} if kaynak else {}),
+                        **({"dugum": dugum} if dugum else {})})
     kod, _, e = ekip._git(kok, "push", "--quiet", "--force", ekip.uzak_adi(ayar.kok), f"{sha}:{ref}")  # yalnız kendi nabız ref'i
     if kod != 0:
         return f"nabız itilemedi: {e[:120]}"
@@ -233,10 +241,21 @@ def _esleri_yaz(ayar: Ayar, saat: Callable[[], float]) -> dict[str, dict[str, An
             "op": v["op"] if isinstance(v.get("op"), dict) else None,  # ayrıntı (operasyon.nabiz_ozeti); eski motorda yok
             "acik": yas < CEVRIMICI_SN,
         }
+        _dugum_yansit(ayar, ad, v.get("dugum"))
     yol = ayar.durum_dizini / ESLER
     yol.parent.mkdir(parents=True, exist_ok=True)
     yol.write_text(json.dumps({"saat": saat(), "esler": s}, ensure_ascii=False), encoding="utf-8")
     return s
+
+
+def _dugum_yansit(ayar: Ayar, ad: str, dugum: Any) -> None:
+    """P21: eşin nabzındaki düğüm ölçümü `dugumler/<ad>.json`'a (zamanı eşin ölçüm zamanı; eskiyse çevrim dışı görünür).
+    Eski motorun nabzında yoktur; ad tutmayan ya da bozuk kayıt yazılmaz."""
+    from . import nabiz
+
+    if isinstance(dugum, dict) and dugum.get("makine") == ad:
+        with contextlib.suppress(OSError, ValueError):
+            nabiz.kaydet(ayar, dugum)
 
 
 def esler(kok: Path, harita: Path | None = None, saat: Callable[[], float] = time.time) -> dict[str, dict[str, Any]]:

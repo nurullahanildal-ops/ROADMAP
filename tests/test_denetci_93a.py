@@ -90,13 +90,15 @@ class SurucuCanliTesti(GitKasa):
         kx, ky = self.harita().madde(x).kod, self.harita().madde(y).kod
         self.ek[kx] = self.ek[ky] = "docs/ortak.md"
         self.yavas.add(ky)
-        son = self.calistir()
+        with self.ara_izle() as ekle:
+            son = self.calistir()
         h = self.harita()
         self.assertEqual([h.madde(i).kutu for i in (x, y)], ["x", "x"], son)
         c = self.olaylar("canli_cakisma")
         self.assertEqual([(e["id"], e["kaynak"], e["dosyalar"]) for e in c], [(y, kx, ["docs/ortak.md"])])
         self.assertEqual([e["id"] for e in self.olaylar("canli_cakisma_seri")], [y])
         self.assertEqual(self.kosu, {kx: 1, ky: 2}, "sonraki iş ana kökte tek başına yeniden koştu")
+        self.assertEqual(self.ara_kimlikleri(ekle), [y])
         self.assertEqual((self.a.kok / "docs" / "ortak.md").read_text(encoding="utf-8"), f"{kx}\n{ky}\n")
         self.assertEqual(is_agaci.listele(self.a.kok), [])
         self.assertFalse(g(self.a.kok, "branch", "--list", is_agaci.dal(ky)), "seri kapanınca eski dal silinir")
