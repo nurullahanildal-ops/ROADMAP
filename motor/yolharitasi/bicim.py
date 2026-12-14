@@ -5,6 +5,7 @@ Kişinin metnine dokunulmaz: yalnız kutucuk, alan satırları, satır içi alan
 
 from __future__ import annotations
 
+import glob
 import os
 import re
 import threading
@@ -24,6 +25,7 @@ BITMIS = frozenset("x-")
 BILINEN_ALANLAR = frozenset(
     {
         "kabul",
+        "arastirma",
         "evre",
         "boyut",
         "efor",
@@ -35,6 +37,7 @@ BILINEN_ALANLAR = frozenset(
         "sorun",
         "dogrulama",
         "dosyalar",
+        "claude_bekler",
         "bulundu",
         "ust",
         "onay",
@@ -322,15 +325,28 @@ def _madde_kur(g: re.Match[str], satir: int, alan_kod: str, not_: Not) -> Madde:
 YER_DEGISTIRME_DENEME = 50  # Windows: dosya yer değiştirirken açma / os.replace PermissionError verir; yeniden denenir
 
 
+def _yazim_suruyor(yol: Path) -> bool:
+    """`not_yaz`'ın bu nota ait geçici dosyası duruyor mu (yer değiştirme sürüyor)."""
+    try:
+        return any(yol.parent.glob(f".{glob.escape(yol.name)}.*.tmp"))
+    except OSError:
+        return False
+
+
 def _bayt_oku(yol: Path) -> bytes:
-    """Windows'ta `not_yaz` notu yerine koyduğu an açılan dosya PermissionError verir: kısa arayla yeniden denenir."""
+    """Windows'ta `not_yaz` notu yerine koyduğu an açılan dosya PermissionError verir: kısa arayla yeniden denenir.
+    Aynı anda hedef bir an "yok" da görünebilir (FileNotFoundError; CI windows, Python 3.11, 2026-12-13): yalnız yazıcının
+    geçici dosyası duruyorsa yeniden denenir; gerçekten olmayan not eskisi gibi hemen hata verir."""
     for i in range(YER_DEGISTIRME_DENEME):
         try:
             return yol.read_bytes()
         except PermissionError:
             if i == YER_DEGISTIRME_DENEME - 1:
                 raise
-            time.sleep(0.01 if i < 10 else 0.05)
+        except FileNotFoundError:
+            if i == YER_DEGISTIRME_DENEME - 1 or not _yazim_suruyor(yol):
+                raise
+        time.sleep(0.01 if i < 10 else 0.05)
     raise AssertionError("erişilmez")  # pragma: no cover - döngü ya döner ya yükseltir
 
 
@@ -388,12 +404,30 @@ def not_ayristir(yol: Path) -> Not:
     return not_
 
 
+KILIT_DENETIMI = "YH_KILIT_DENETIMI"  # P02: "1" ise (testler) alan notu harita kilidi tutulmadan yazılamaz
+
+
+def _kilit_denetle(yol: Path) -> None:
+    """Alan notu (`<harita>/alanlar/**.md`) yazılırken bu iş parçacığı `<harita>/_durum` kilidini tutmalı. Kilitsiz
+    oku-değiştir-yaz öbür yuvanın yazısını geri siler (P02: paralel koşuda kaybolan `[x]`)."""
+    from .hata import YhHata
+    from .olay import tutuyor_mu
+
+    for ust in yol.parents:
+        if ust.name == "alanlar":
+            if not tutuyor_mu(ust.parent / "_durum"):
+                raise YhHata(f"kilitsiz harita yazısı: {yol} (olay.harita_kilidi içinde oku, değiştir, yaz)")
+            return
+
+
 def not_yaz(yol: Path, satirlar: list[str]) -> None:
     """Notu LF ile yazar (TASARIM §18).
 
     Atomik: önce aynı dizinde geçici dosyaya yazılır, sonra tek adımda yerine konur. Yerinde yazım (önce boşalt, sonra yaz)
     paralel koşuda öbür yuvanın okuyucusuna boş / yarım not gösteriyordu: sürücü `madde yok` sanıyordu (CI, 2026-12-13).
     Hata olursa eski not olduğu gibi kalır, geçici dosya silinir."""
+    if os.environ.get(KILIT_DENETIMI) == "1":
+        _kilit_denetle(yol)
     yol.parent.mkdir(parents=True, exist_ok=True)
     gecici = yol.with_name(f".{yol.name}.{os.getpid()}.{threading.get_ident()}.tmp")
     try:
