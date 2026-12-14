@@ -67,7 +67,10 @@ def benzerler(ayar: Ayar, metin: str) -> list[dict[str, Any]]:
 
 
 def _cikti(kayit: dict[str, Any], bekliyor: str = "", sorular: list[Any] | None = None) -> dict[str, Any]:
+    from .sozlesme import SURUM
+
     return {
+        "sozlesme": SURUM,  # P06: docs/sozlesme.v1.md
         "kimlik": kayit["kimlik"],
         "adim": kayit["adim"],
         "bekliyor": bekliyor,

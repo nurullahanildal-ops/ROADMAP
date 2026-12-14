@@ -51,6 +51,16 @@ def _komutlar(ayar: Ayar, kod: str) -> list[str]:
     return komutlar
 
 
+def _kimlik(ayar: Ayar, kod: str) -> str:
+    """Ara kayıt madde kimliğiyle adlanır (paket `ara.oku(ayar, m.id)` ile okur). Madde bulunamazsa kod kalır."""
+    from .islem import _yukle
+
+    try:
+        return _yukle(ayar).madde(kod).id
+    except YhHata:
+        return kod
+
+
 def _cakisma(ayar: Ayar, kod: str, dal: str, neden: str) -> dict[str, Any]:
     from . import ara, dosya_tahmin, olay
 
@@ -60,7 +70,7 @@ def _cakisma(ayar: Ayar, kod: str, dal: str, neden: str) -> dict[str, Any]:
     _g(kok, "merge", "--abort")
     kayit = dosya_tahmin.kaydet_gercek(ayar, kod, dosyalar)
     ara.ekle(
-        ayar, kod, kod,
+        ayar, _kimlik(ayar, kod), kod,
         f"birleşim çakıştı ({', '.join(dosyalar[:3]) or neden[:60]}); dal {dal} korundu",
         sirada=f"seri sıra: dal {dal} üstüne ana dalı al, çakışmayı çöz, yeniden birleştir",
     )
