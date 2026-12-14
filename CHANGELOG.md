@@ -53,6 +53,12 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
   `opencode run <istem> --model <sağlayıcı/model> --format json` çalıştırır, NDJSON'dan son metni özet, `step_finish`
   token toplamını kullanım olarak alır; model eşlemesi `[kos] opencode_model_haiku | _sonnet | _opus`. Çıktı Claude
   stream-json sözleşmesine çevrilir: özet, kullanım ve limit ayrıştırması değişmez. Eşleme yoksa işçi başlamaz, neden yazılır.
+- `yh geri-al [--son N] [--kimlik E-NNNN] [--liste]` (P29). Eylem kaydı `motor/yolharitasi/eylem.py`:
+  `kaydet(ayar, tur, ayrinti, ters)` `_durum/eylemler.jsonl`'a yazar; geri alınamayan eylemde `ters` yok. Sürücünün
+  madde commit'leri `git revert --no-edit` tersiyle, `yh ekip al` birleştirmesi tersiz kaydedilir. Seçilen eylemlerden
+  birinin tersi yoksa hiçbir şey değişmez; birleştirmeye yalnız `git revert -m 1 <sha>` önerilir. `ters` yalnız
+  `git revert` ve `yh` komutu olabilir: force push, `--mirror`, uzak dal silme, `reset --hard` ve benzeri ne kaydedilir
+  ne koşulur.
 - Bitmiş iş kapısı (P20, `bitis_kapisi.py`): `yh bitti` maddeyi kapatmadan önce bakar: `motor/` değiştiyse `tests/` de
   değişmiş mi, kanıtta test izi (`tests.paralel` özeti ya da unittest `OK`) var mı, kod değiştiyse `CHANGELOG.md`
   `[Yayımlanmamış]` bölümü değişmiş mi, L / XL işte `arastirma::` alanı ya da hafızada maddeyi anan not var mı. Git

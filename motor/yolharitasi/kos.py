@@ -3785,6 +3785,18 @@ def sinama_kuyruguna_ekle(ayar: Ayar, sha: str | None) -> bool:
         return False
 
 
+def _commit_eylemi(ayar: Ayar, m: Madde, shalar: list[str]) -> None:
+    """P29: madde commit'leri eylem kaydına; ters `git revert --no-edit` (yeniden eskiye). Kayıt hatası koşuyu durdurmaz."""
+    if not shalar:
+        return
+    from . import eylem, olay
+
+    try:
+        eylem.kaydet(ayar, "commit", {"madde": m.kod, "sha": shalar}, [["git", "revert", "--no-edit", s] for s in shalar])
+    except (YhHata, OSError) as e:
+        olay.yaz(ayar.durum_dizini, "eylem_kayit_hata", id=m.id, neden=str(e)[:200])
+
+
 def madde_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh gece") -> str | None:
     """Sürücünün madde commit'i (MOT-KOS-13, MOT-KOS-50e): madde sırasında değişen yollar + harita kasası; gizli dosya
     girmez, push yok. Gündüz koşusunda da çalışır (K-0139), açık dala (K-0140). Dönüş kısa sha ya da None."""
@@ -3792,6 +3804,7 @@ def madde_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh gece")
 
     sha = koruma.oto_commit(ayar, m, yollar, onek)
     harita_sha = harita_commit(ayar, m, onek)
+    _commit_eylemi(ayar, m, [s for s in (harita_sha, sha) if s])  # P29: yh geri-al bu commit'leri revert eder
     sha = sha or harita_sha
     sha_bitir(ayar, m.id, sha)
     sinama_kuyruguna_ekle(ayar, sha)
