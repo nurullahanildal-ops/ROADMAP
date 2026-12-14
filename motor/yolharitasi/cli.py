@@ -654,6 +654,11 @@ def _ayristirici() -> argparse.ArgumentParser:
         help="bağlamsız gözden geçirme (MOT-SRG-10a): yalnız kart + atıf dosyaları ve rubrikler; sohbet, _durum/ girmez;"
         " `bulgu --taze KART --dosya X`: alt ajan sonucunu _durum/taze/ altına yaz, sorgu kaydına birleştir (MOT-SRG-10b)",
     )
+    k = alt.add_parser("dugum", help="düğüm nabzı (P21): nabiz [--surekli --aralik 30] yazar · durum: bütün düğümler")
+    k.add_argument("eylem", choices=("nabiz", "durum"))
+    k.add_argument("--surekli", action="store_true", help="nabiz: aralıkla yazmayı sürdür (Ctrl+C ile durur)")
+    k.add_argument("--aralik", type=float, default=30.0, help="nabiz --surekli: kaç saniyede bir (en az 1)")
+    k.add_argument("--json", action="store_true", help="makine okur biçim")
     k = alt.add_parser("teshis", help="ters giden konuya olay günlüğünden kanıtlı ölçüm özeti, en çok 4 KB (MOT-SRG-13b)")
     k.add_argument("konu", nargs="*", help="şikâyet sözcükleri (ör. yavaşladı, ret tekrar); ilgili ölçü önde")
     k.add_argument("--gun", type=int, default=7, help="son kaç gün (0: tüm günlük; varsayılan 7)")
@@ -1454,6 +1459,20 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         return _makine_denetle(a, ayar)
     elif a.komut == "uzak":
         return _uzak_kos(a, ayar)
+    elif a.komut == "dugum":
+        import json as _json
+
+        from . import nabiz
+
+        if a.eylem == "nabiz":
+            if a.surekli:
+                with contextlib.suppress(KeyboardInterrupt):
+                    nabiz.surekli(ayar, a.aralik)
+                return 0
+            olculen = nabiz.yaz(ayar)
+            print(_json.dumps(olculen, ensure_ascii=False) if a.json else nabiz.satir(olculen))
+        else:
+            print(_json.dumps(nabiz.oku(ayar), ensure_ascii=False) if a.json else nabiz.durum_metni(ayar))
     elif a.komut == "teshis":
         import json
 
