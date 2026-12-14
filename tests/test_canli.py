@@ -32,6 +32,7 @@ class KasaKopyaYarisTesti(unittest.TestCase):
     def test_yazici_ile_yarista_dusmez(self) -> None:
         # Yazıcı kos sürücüsü gibi: kilit al, olay ekle; canlı durumu .tmp + os.replace ile yaz, .tmp'yi sil.
         dur = threading.Event()
+        ilk = threading.Event()  # yazıcı en az bir olay yazdı: kopyada olaylar.jsonl olmalı
         yazici: Counter[str] = Counter()
 
         def calkala() -> None:
@@ -40,6 +41,7 @@ class KasaKopyaYarisTesti(unittest.TestCase):
                     with olay.Kilit(self.durum):
                         olay.yaz(self.durum, "deneme", veri="y" * 300)
                     yazici["olay"] += 1
+                    ilk.set()
                 except OSError as e:
                     yazici[type(e).__name__] += 1
                 g = self.durum / f"kos_canli.json.{os.getpid()}.tmp"
@@ -52,6 +54,9 @@ class KasaKopyaYarisTesti(unittest.TestCase):
         t = threading.Thread(target=calkala)
         t.start()
         try:
+            # Yavaş CI'da yazıcı iplik geç zamanlanırsa ilk kopya olay günlüğünden önce alınıyordu (kopya0'da
+            # olaylar.jsonl yok): yarış kopya ile yazıcı arasında sınansın, iplik başlangıcıyla değil.
+            self.assertTrue(ilk.wait(30), "yazıcı ilk olayı yazamadı")
             for i in range(60):
                 hedef = self.kok / f"kopya{i}"
                 kasa_kopyala(self.kasa, hedef)  # eski copytree + copy2 burada shutil.Error veriyordu

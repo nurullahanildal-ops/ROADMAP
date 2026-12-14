@@ -44,6 +44,8 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Düzeltildi
 
+- `test_canli` kasa kopyası yarış testi yavaş CI'da ilk kopyayı yazıcının ilk olayından önce alıp `olaylar.jsonl` bulamıyordu
+  (CI 3.11, #38): test önce ilk olayı bekler; yarış yine kopya ile yazıcı arasında sınanır.
 - Ara kayıt madde kimliğiyle yazılır: eşzamanlı döngünün canlı çakışma / yazma sınırı / denetlenemedi kayıtları, sahte
   engel teşhisi ve birleşim çakışması kodla (`BE-KOS-1.md`) yazıyordu, paket kimlikle (`be-kos-1.md`) okuyordu. Windows
   harf ayırmadığından görünmüyordu; Linux'ta işçi "sırada" notunu hiç görmezdi.
