@@ -28,8 +28,13 @@ Sıra yukarıdan aşağı. Plan klasörü (varez-plan, paket dosyaları) bu maki
 
 | paket | durum | kim + cihaz | dal | PR | kaldığı yer | tarih |
 |---|---|---|---|---|---|---|
-| P38 Yerel model yönlendiricisi | alındı | Nurullah'ın ekibi, masaüstü (DESKTOP-HFSB1E9) | yh/p38-yerel | #44 (taslak) | GitHub'a göre: commit 936c568e masaüstünde (VAREZ kimliği), 2026-12-14 05:33. Dizüstünde bu pakete ait dal ya da yarım iş yok. CI'da 3.12 düşüyor (test_paralel_guvence_78), 3.11 geçiyor. Ayrıntı Notlar'da. | 2026-12-15 |
-| P39 Yerel modeli ölç ve seç | alındı | Nurullah'ın ekibi, masaüstü (DESKTOP-HFSB1E9) | yh/p39-yerel-secim | #45 (taslak) | GitHub'a göre: commit c3b93515 masaüstünde (VAREZ kimliği), 2026-12-14 05:50. P38'in üstünde. CI'da 3.11 ve 3.12 geçiyor. Dizüstünde yarım iş yok. | 2026-12-15 |
+| P04 Yedek motor | bitti | Nurullah'ın ekibi, masaüstü (DESKTOP-HFSB1E9) | yh/p04-yedek-motor | #43 (main'de) | main'e birleşmiş. | 2026-12-15 |
+| P29 Geri alma | bitti | Nurullah'ın ekibi, masaüstü (DESKTOP-HFSB1E9) | yh/p29-geri-al | #46 (main'de) | main'e birleşmiş. | 2026-12-15 |
+| P32 Eval | bitti | Nurullah'ın ekibi, masaüstü (DESKTOP-HFSB1E9) | yh/p32-eval | #42 (main'de) | main'e birleşmiş. | 2026-12-15 |
+| P38 Yerel model yönlendiricisi | alındı | Nurullah'ın ekibi, masaüstü (DESKTOP-HFSB1E9) | yh/p38-yerel | #44 (taslak) | Masaüstü devraldı, ara verildi, koda henüz dokunulmadı. Sıradaki adım: dalı main ile güncelle (93a düzeltmesi #49), 3.12'de düşen `test_paralel_guvence_78`'i yeşile çek, 3.11 ve 3.12 tam test + ruff + mypy, dala gönder. | 2026-12-15 |
+| P39 Yerel modeli ölç ve seç | alındı | Nurullah'ın ekibi, masaüstü (DESKTOP-HFSB1E9) | yh/p39-yerel-secim | #45 (taslak) | P38'in üstünde, CI yeşil. P38 düzelince yeni P38 tabanına güncellenip yeniden sınanacak. Ara verildi. | 2026-12-15 |
+| Gemma iyileştirme maddesi (P dışı, haritaya madde) | alındı | Nurullah'ın ekibi, masaüstü (DESKTOP-HFSB1E9) | (açılacak) | | Önceki oturumda limit yüzünden eklenmedi. Ayrı dalda haritaya madde olarak eklenecek. Başlanmadı, ara verildi. | 2026-12-15 |
+| P42 CORE keşif raporu | alındı | Nurullah'ın ekibi, masaüstü (DESKTOP-HFSB1E9) | | | varez-plan bulunamadığı için atlandı. Plan dosyaları bulununca yeniden bakılacak. | 2026-12-15 |
 | EKO-BYN-5b artığı: yetenek aramasında noktasız ı (P dışı) | bitti | arkadaşın ekibi, dizüstü (Nurullah) | yh/eko-byn-5b-arama | #56 (taslak) | Dizüstünde gönderilmemiş kalan dal main ile birleştirildi. Tam takım 3.12'de 4690 OK, ruff ve mypy temiz. PR CI'ı 3.11 ve 3.12'de yeşil. main'e birleştirme Nurullah'ın onayını bekliyor. | 2026-12-15 |
 | P07 ROADMAP'i çağıran yh istemcisi (CORE) | bekliyor | | | | Kodun bir kısmı masaüstündeki CORE deposunda, `feat/r111-merkez` dalında (2e81570). Bu dal uzağa gönderilmemiş. Önce dalın sahibi ve main'e alınması kişiye sorulacak. | |
 | P30 Sır kasası ve izin katmanı (CORE) | bekliyor | | | | | |
@@ -73,3 +78,6 @@ En yeni altta. Biçim: tarih, ekip ve cihaz, not.
   ekibin de erişebileceği bir yere (ör. GitHub) konunca sıradaki "bekliyor" paketini alacak. Kişiye soruldu.
 - 2026-12-15 · arkadaşın ekibi, dizüstü: #56 CI 3.11 ve 3.12 yeşil. Kişinin isteğiyle dizüstü ara verdi. Elde yarım iş yok, yeni
   paket alınmadı. "devam et" gelince kaldığı yer: plan dosyaları ve CORE deposu erişilebilir olunca ilk "bekliyor" paket.
+- 2026-12-15 · Nurullah'ın ekibi, masaüstü: P04 (#43), P29 (#46), P32 (#42) main'de, bitti yazıldı. P38, P39, Gemma maddesi ve
+  P42 masaüstünde. Kişinin isteğiyle masaüstü de ara verdi; "devam et" gelene kadar yeni paket almıyor. "devam et" gelince
+  kaldığı yer: P38 CI düzeltmesi.
