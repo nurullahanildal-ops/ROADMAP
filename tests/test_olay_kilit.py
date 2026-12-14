@@ -112,12 +112,16 @@ class AdaletTest(unittest.TestCase):
                     hatalar.append(e)
 
             ts = [threading.Thread(target=yaz) for _ in range(3)]
+            bas = time.monotonic()
             for t in ts:
                 t.start()
             for t in ts:
                 t.join()
+            toplam = time.monotonic() - bas
             self.assertEqual(hatalar, [])
-            self.assertLess(max(beklemeler), 3.0)
+            # Süre değil oran (yük altındaki CI'da da tutarlı): adaletsiz kilitte aç kalan yazıcı öbür ikisinin bütün
+            # işini (24 alışın 16'sı) bekler, oran ~0.67; adil kilitte en uzun bekleme birkaç alış, oran ~0.1.
+            self.assertLess(max(beklemeler) / toplam, 0.4, f"en uzun {max(beklemeler):.2f} sn / toplam {toplam:.2f} sn")
 
     def test_bekleyen_yokken_bekleme_eklenmez(self) -> None:
         with tempfile.TemporaryDirectory() as d, mock.patch.object(Kilit, "_uyu") as uyku:

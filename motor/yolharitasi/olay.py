@@ -230,17 +230,18 @@ class Kilit:
     olmazsa dosya boşaltılıp eskitilir: sahibe bağlı kalmaz, sonraki yazıcı bayat diye alır.
 
     Adalet: bırakan iş parçacığı hemen yeniden isterse ilk denemeyi beklemeden yapıp hep kazanırdı (bekleyenler
-    `yoklama` aralığıyla yoklar). Bu yüzden süreç içinde aynı kilidi bekleyen varsa yeni gelen (bırakıp yeniden
-    isteyen dahil) ilk denemeden önce kısa bekler, sıra bekleyene geçer; bekleyen yoksa gecikme yoktur. Bırakma
-    bekleyen iş parçacıklarını hemen uyandırır (koşul değişkeni), yoklama süresi dolmasını beklemezler. Adalet ve
-    hız süreç içidir; süreçler arasında yoklama sürer. Bekleyenler kilit dosyasını (`_bayat_mi`) her yoklamada değil
-    en çok `bayat_yoklama` sn'de bir okur: Windows'ta açık okuma sahibin silmesini geciktirir.
+    `yoklama` aralığıyla yoklar); bekleyen, öbürlerinin bütün işi bitene dek aç kalırdı. Bu yüzden süreç içinde aynı
+    kilidi isteyenler ilk gelen ilk alır sırasına (FIFO) girer: dosyayı yalnız sıranın başındaki dener, bırakıp
+    yeniden isteyen sona geçer. Süreye bağlı değildir, yük altında da tutar; tek isteyen için gecikme yoktur.
+    Bırakma bekleyenleri hemen uyandırır (koşul değişkeni). Adalet ve hız süreç içidir; süreçler arasında yoklama
+    sürer. Sıranın başı kilit dosyasını (`_bayat_mi`) her yoklamada değil en çok `bayat_yoklama` sn'de bir okur:
+    Windows'ta açık okuma sahibin silmesini geciktirir.
     """
 
     silme_suresi = 5.0
     yoklama = 0.05
     bayat_yoklama = 0.5
-    _bekleyenler: ClassVar[dict[str, int]] = {}
+    _bekleyenler: ClassVar[dict[str, list[object]]] = {}  # kilit yolu -> süreç içi sıra (bilet listesi, FIFO)
     _kosul: ClassVar[threading.Condition] = threading.Condition(threading.Lock())
 
     def __init__(self, durum_dizini: Path, bekle: float = 60.0, bayat: float = 120.0, ad: str = KILIT) -> None:
@@ -253,14 +254,18 @@ class Kilit:
         self.yol.parent.mkdir(parents=True, exist_ok=True)
         son = time.monotonic() + self.bekle
         anahtar = str(self.yol)
-        artti = False
+        bilet = object()
+        sirada = False
         try:
             with self._kosul:
-                oncelik_ver = self._bekleyenler.get(anahtar, 0) > 0
-                self._bekleyenler[anahtar] = self._bekleyenler.get(anahtar, 0) + 1
-                artti = True
-            if oncelik_ver:
-                self._uyu(min(2 * self.yoklama, self.bekle))  # zaten bekleyen var: sıra ona geçsin
+                sira = self._bekleyenler.setdefault(anahtar, [])
+                sira.append(bilet)
+                sirada = True
+                while sira[0] is not bilet:  # önümde süreç içi bekleyen var: sıra bana gelene dek bekle
+                    kalan = son - time.monotonic()
+                    if kalan <= 0:
+                        raise YhHata(f"harita kilitli (başka bir yazıcı çalışıyor): {self.yol}")
+                    self._kosul.wait(kalan)
             bayat_bak = 0.0
             while True:
                 try:
@@ -291,13 +296,13 @@ class Kilit:
                     raise YhHata(f"harita kilitli (başka bir yazıcı çalışıyor): {self.yol}") from None
                 self._uyu(self.yoklama)
         finally:
-            if artti:
+            if sirada:
                 with self._kosul:
-                    kalan = self._bekleyenler[anahtar] - 1
-                    if kalan > 0:
-                        self._bekleyenler[anahtar] = kalan
-                    else:
+                    sira = self._bekleyenler[anahtar]
+                    sira.remove(bilet)
+                    if not sira:
                         del self._bekleyenler[anahtar]
+                    self._kosul.notify_all()  # sıradaki başa geçti: uyansın
 
     def _uyu(self, sure: float) -> None:
         """Süreç içi bekleyenler için uyku: bırakma `notify_all` ile erken uyandırır."""
