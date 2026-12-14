@@ -12,9 +12,9 @@ class GiteaCiTest(unittest.TestCase):
 
     def test_uc_denetim_kosar(self) -> None:
         for komut in (
-            "py -3.12 -m unittest discover -s tests -t .",
-            "uvx ruff check .",
-            "uvx --python 3.12 mypy motor",
+            'py -3.12 -m tests.paralel --yeniden 1 --gh --ozet "${{ runner.temp }}/test-ozet.json"',
+            "uvx ruff@0.17.7 check .",
+            "uvx --python 3.12 mypy@2.4.1 motor",
         ):
             self.assertIn(f"run: {komut}", self.metin)
 
@@ -39,6 +39,13 @@ class GiteaCiTest(unittest.TestCase):
         self.assertNotIn("RunAs", betik)
         self.assertNotIn("Highest", betik)
         self.assertIn("Get-Process -Name act_runner", betik)
+
+    def test_arac_surumleri_github_ile_ayni(self) -> None:
+        # ruff / mypy sabit sürüm: iki iş akışı aynı sürümü kullanır, yükseltme birlikte yapılır
+        github = (AKIS.parents[2] / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        self.assertIn("ruff==0.17.7 mypy==2.4.1", github)
+        self.assertIn("python -m tests.paralel --yeniden 1 --gh --ozet", github)
+        self.assertNotIn("unittest discover", github.split("steps:", 1)[1], "CI seri takımı koşmaz")
 
     def test_checkout_node20(self) -> None:
         # act_runner 0.2.11 node24 eylemini koşamaz: checkout@v5 ilk run'da 13 sn'de düştü (EKO-GIT-10).

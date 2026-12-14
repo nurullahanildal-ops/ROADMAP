@@ -75,6 +75,44 @@ class BirlestirTesti(unittest.TestCase):
         self.assertIn("a.txt", dosya_tahmin.gercek_oku(self.ayar)["T-1"])
         self.assertTrue(any("sırada" in s or "seri" in s for s in ara.oku(self.ayar, "T-1")))
 
+    def test_cakisma_ara_kaydi_kimlikle_adlanir(self) -> None:
+        """Paket ara kaydı `ara.oku(ayar, m.id)` ile okur: çakışma kaydı kodla (T-1) değil kimlikle (t-1) adlanmalı.
+        Windows harf ayırmadığından kodla yazılan kayıt burada da okunur; dosya adı kıyaslanır."""
+        from tests import ornek
+        from yolharitasi import ara, islem
+
+        self._t = tempfile.TemporaryDirectory()
+        self.addCleanup(self._t.cleanup)
+        self.kok = ornek.kur(Path(self._t.name).resolve() / "ana")
+        subprocess.run(["git", "init", "-q", "-b", "main", str(self.kok)], check=True)
+        g(self.kok, "config", "user.email", "t@t")
+        g(self.kok, "config", "user.name", "t")
+        (self.kok / ".gitignore").write_text(".yh-is/\n.yh-yuva\nyol-haritasi/_durum/\n", encoding="utf-8")
+        (self.kok / "a.txt").write_text("bir\n", encoding="utf-8")
+        g(self.kok, "add", ".")
+        g(self.kok, "commit", "-qm", "ilk")
+        self.ayar = yukle(self.kok)
+        m = next(iter(islem._yukle(self.ayar).maddeler.values()))
+        kimlik, kod = m.id, m.kod
+        self.assertNotEqual(kimlik, kod)
+        wt = is_agaci.ac(self.kok, kod)
+        (wt / "a.txt").write_text("iki\n", encoding="utf-8")
+        g(wt, "commit", "-qam", "is")
+        (self.kok / "a.txt").write_text("uc\n", encoding="utf-8")
+        g(self.kok, "commit", "-qam", "ana")
+        self.assertEqual(is_birlestir.birlestir(self.ayar, kod)["durum"], "cakisma")
+        self.assertEqual(sorted(p.name for p in ara.ara_dizini(self.ayar).iterdir()), [ara.ara_yolu(self.ayar, kimlik).name])
+
+    def test_cakisma_madde_yoksa_ara_kaydi_kodla(self) -> None:
+        from yolharitasi import ara
+
+        self.kur()
+        self.is_yap("a.txt", "iki\n")
+        (self.kok / "a.txt").write_text("uc\n", encoding="utf-8")
+        g(self.kok, "commit", "-qam", "ana")
+        self.assertEqual(is_birlestir.birlestir(self.ayar, "T-1")["durum"], "cakisma")
+        self.assertEqual([p.name for p in ara.ara_dizini(self.ayar).iterdir()], ["T-1.md"])
+
     def test_kirilan_dogrulama_geri_alinir(self) -> None:
         self.kur()
         self.is_yap("b.txt", "x\n")
