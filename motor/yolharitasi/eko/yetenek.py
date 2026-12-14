@@ -624,7 +624,8 @@ def sec(dizin: Path, kimlik: str, aralik: str = "") -> dict[str, Any] | None:
 
 
 def _sade(metin: str) -> str:
-    return metin.replace("İ", "i").casefold()
+    """Büyük / küçük harf ve Türkçe i ayrımı aramayı etkilemez ("onarımı" = "ONARIMI")."""
+    return metin.replace("İ", "i").casefold().replace("ı", "i")
 
 
 def ara(dizin: Path, aranan: str) -> list[dict[str, str]]:

@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import tempfile
 import tomllib
 import unittest
 from pathlib import Path
 
+from yolharitasi import cli
 from yolharitasi.eko import sema, yetenek
 
 
@@ -291,6 +294,61 @@ class AjanEslemesi(unittest.TestCase):
             [a["ad"] for a in belge["ajan"]],
             ["Modelleme", "Yazılım", "Altyapı", "Araştırma", "Dosya", "Yönetim"],
         )
+
+
+class YetenekArama(unittest.TestCase):
+    """EKO-BYN-5b: laptop dalındaki arama testleri (2026-12-13 birleştirmede ana dalın koduna uyarlandı)."""
+
+    def setUp(self) -> None:
+        gecici = tempfile.TemporaryDirectory()
+        self.addCleanup(gecici.cleanup)
+        self.kok = Path(gecici.name)
+        _yaz(self.kok / ".yolharitasi.toml", '[proje]\nharita = "harita"\n')
+        self.dizin = self.kok / "harita" / "eko"
+
+    def _yayimlanan(self, kimlik: str, surum: str, ozet: str, durum: str = "hazir") -> None:
+        metin = _KAYIT
+        for eski, yeni in (
+            ('id = "motor.mesh-onar"', f'id = "{kimlik}"'),
+            ('surum = "1.2.0"', f'surum = "{surum}"'),
+            ('durum = "hazir"', f'durum = "{durum}"'),
+        ):
+            self.assertIn(eski, metin)
+            metin = metin.replace(eski, yeni)
+        kayit = tomllib.loads(metin) | {"ozet": ozet}
+        yol = self.dizin / yetenek.YAYIN_DIZINI / yetenek.YAYIMLANAN / f"{kimlik}@{surum}.toml"
+        _yaz(yol, yetenek._toml(kayit))
+
+    def _komut(self, *arg: str) -> tuple[int, str]:
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti), contextlib.redirect_stderr(cikti):
+            kod = cli.main(["--kok", str(self.kok), "eko", "yetenek", *arg])
+        return kod, cikti.getvalue()
+
+    def test_yalniz_kimlik_ve_ozet_en_yuksek_surumden(self) -> None:
+        self._yayimlanan("a.onar", "1.0.0", "eski özet")
+        self._yayimlanan("a.onar", "1.10.0", "İnce duvar ONARIMI")
+        self._yayimlanan("a.onar", "2.0.0-rc.1", "ön sürüm")
+        self._yayimlanan("b.kes", "1.0.0", "dilimleme")
+
+        self.assertEqual(yetenek.ara(self.dizin, "ince onarımı"), [{"id": "a.onar", "ozet": "İnce duvar ONARIMI"}])
+        self.assertEqual(yetenek.ara(self.dizin, "eski"), [])
+        self.assertEqual([y["id"] for y in yetenek.ara(self.dizin, "MOTOR")], ["a.onar", "b.kes"])  # proje alanı
+
+    def test_hazir_olmayan_bulunmaz(self) -> None:
+        self._yayimlanan("a.onar", "1.0.0", "onarım", durum="devre-disi")
+        _yaz(self.dizin / yetenek.YAYIN_DIZINI / "b.kes.toml", _KAYIT)
+
+        self.assertEqual(yetenek.ara(self.dizin, "onar"), [])
+
+    def test_komut_metin_ve_json(self) -> None:
+        self._yayimlanan("a.onar", "1.0.0", "onarım")
+
+        self.assertEqual(self._komut("ara", "onar"), (0, "a.onar · onarım\n"))
+        kod, cikti = self._komut("ara", "onar", "--json")
+        self.assertEqual((kod, json.loads(cikti)), (0, [{"id": "a.onar", "ozet": "onarım"}]))
+        self.assertEqual(self._komut("ara", "yokboyle"), (0, "eşleşen hazır yetenek yok\n"))
+        self.assertNotEqual(self._komut("ara")[0], 0)
 
 
 if __name__ == "__main__":
