@@ -1,0 +1,30 @@
+{
+ "type": "object",
+ "properties": {
+  "kutu": {
+   "type": "string",
+   "maxLength": 1
+  },
+  "no": {
+   "type": "string",
+   "maxLength": 12
+  },
+  "id": {
+   "type": "string",
+   "maxLength": 40
+  },
+  "bagimlilar": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ },
+ "required": [
+  "kutu",
+  "no",
+  "id",
+  "bagimlilar"
+ ],
+ "additionalProperties": false
+}

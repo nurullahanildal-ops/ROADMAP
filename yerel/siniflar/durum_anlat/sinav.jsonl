@@ -1,0 +1,50 @@
+{"girdi": "{\"alan\": \"Ekosistem\", \"bolum\": \"FAZ 6 C diski ve fiziksel düzen\", \"toplam\": 25, \"biten\": 23, \"yarim\": 0, \"soru\": 0, \"acik\": 2}", "beklenen": {"gerekli": ["25", "23"]}}
+{"girdi": "{\"alan\": \"Ekosistem\", \"bolum\": \"FAZ 6 C diski ve fiziksel düzen 3\", \"toplam\": 10, \"biten\": 10, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["10", "10"]}}
+{"girdi": "{\"alan\": \"Ekosistem\", \"bolum\": \"FAZ 7 Profesyonel kokpit\", \"toplam\": 24, \"biten\": 24, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["24", "24"]}}
+{"girdi": "{\"alan\": \"Ekosistem\", \"bolum\": \"FAZ 8 VAREZ tam entegrasyon\", \"toplam\": 20, \"biten\": 20, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["20", "20"]}}
+{"girdi": "{\"alan\": \"Ekosistem\", \"bolum\": \"FAZ 9 Ortak doğrulama ve teslim\", \"toplam\": 16, \"biten\": 3, \"yarim\": 0, \"soru\": 0, \"acik\": 13}", "beklenen": {"gerekli": ["16", "3"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Başlangıç hattı 10\", \"toplam\": 11, \"biten\": 11, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["11", "11"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Başlangıç hattı 12\", \"toplam\": 17, \"biten\": 17, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["17", "17"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Başlangıç hattı 14\", \"toplam\": 13, \"biten\": 13, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["13", "13"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Başlangıç hattı 17\", \"toplam\": 15, \"biten\": 15, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["15", "15"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Başlangıç hattı 19\", \"toplam\": 11, \"biten\": 11, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["11", "11"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Başlangıç hattı 20\", \"toplam\": 9, \"biten\": 9, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["9", "9"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Başlangıç hattı 3\", \"toplam\": 8, \"biten\": 8, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["8", "8"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Başlangıç hattı 6\", \"toplam\": 19, \"biten\": 19, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["19", "19"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Başlangıç hattı 8\", \"toplam\": 19, \"biten\": 19, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["19", "19"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Beyin ve devir\", \"toplam\": 24, \"biten\": 24, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["24", "24"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Beyin ve devir 3\", \"toplam\": 15, \"biten\": 15, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["15", "15"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Bilgi katmanı ve görünüm 2\", \"toplam\": 13, \"biten\": 13, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["13", "13"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Devralma metodolojisi\", \"toplam\": 27, \"biten\": 27, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["27", "27"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Devralma metodolojisi 3\", \"toplam\": 8, \"biten\": 8, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["8", "8"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Düzen 2\", \"toplam\": 6, \"biten\": 6, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["6", "6"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Ekip kipi 3\", \"toplam\": 2, \"biten\": 2, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["2", "2"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Harita 10\", \"toplam\": 13, \"biten\": 13, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["13", "13"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Harita 12\", \"toplam\": 6, \"biten\": 6, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["6", "6"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Harita 2\", \"toplam\": 10, \"biten\": 10, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["10", "10"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Harita 4\", \"toplam\": 5, \"biten\": 5, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["5", "5"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Harita 7\", \"toplam\": 15, \"biten\": 15, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["15", "15"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Harita 9\", \"toplam\": 26, \"biten\": 26, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["26", "26"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Plan yürütücü 10\", \"toplam\": 16, \"biten\": 16, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["16", "16"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Plan yürütücü 12\", \"toplam\": 18, \"biten\": 18, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["18", "18"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Plan yürütücü 15\", \"toplam\": 12, \"biten\": 12, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["12", "12"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Plan yürütücü 17\", \"toplam\": 15, \"biten\": 15, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["15", "15"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Plan yürütücü 19\", \"toplam\": 11, \"biten\": 11, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["11", "11"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Plan yürütücü 20\", \"toplam\": 10, \"biten\": 10, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["10", "10"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Plan yürütücü 23\", \"toplam\": 9, \"biten\": 9, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["9", "9"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Plan yürütücü 25\", \"toplam\": 6, \"biten\": 6, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["6", "6"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Plan yürütücü 27\", \"toplam\": 6, \"biten\": 6, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["6", "6"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Plan yürütücü 29\", \"toplam\": 5, \"biten\": 5, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["5", "5"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Plan yürütücü 4\", \"toplam\": 9, \"biten\": 9, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["9", "9"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Plan yürütücü 7\", \"toplam\": 13, \"biten\": 13, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["13", "13"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Plan yürütücü 9\", \"toplam\": 10, \"biten\": 10, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["10", "10"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Sorgu\", \"toplam\": 15, \"biten\": 15, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["15", "15"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Sorgu 3\", \"toplam\": 11, \"biten\": 11, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["11", "11"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Verim ve güvence\", \"toplam\": 12, \"biten\": 12, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["12", "12"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Verim ve güvence 3\", \"toplam\": 11, \"biten\": 11, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["11", "11"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Verim ve güvence 5\", \"toplam\": 7, \"biten\": 7, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["7", "7"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Verim ve güvence 7\", \"toplam\": 5, \"biten\": 5, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["5", "5"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Çekirdek 3\", \"toplam\": 4, \"biten\": 4, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["4", "4"]}}
+{"girdi": "{\"alan\": \"Motor\", \"bolum\": \"Çok proje 2\", \"toplam\": 7, \"biten\": 7, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["7", "7"]}}
+{"girdi": "{\"alan\": \"Yayın\", \"bolum\": \"Herkese açık sürüm 2\", \"toplam\": 10, \"biten\": 10, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["10", "10"]}}
+{"girdi": "{\"alan\": \"Yayın\", \"bolum\": \"Herkese açık sürüm 4\", \"toplam\": 6, \"biten\": 6, \"yarim\": 0, \"soru\": 0, \"acik\": 0}", "beklenen": {"gerekli": ["6", "6"]}}

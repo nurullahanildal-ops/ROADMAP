@@ -1,0 +1,50 @@
+{"girdi": "GitHub'da gizli depo + uzak: oneri (salt okur) | ac; gh yoksa adımlar (MOT-HRT-33e)", "beklenen": {"komut": "yh depo"}}
+{"girdi": "duraklatılmış maddeyi sürdür: işareti kaldırır (MOT-HRT-37a)", "beklenen": {"komut": "yh devam"}}
+{"girdi": "SONRAKİ ADIM kartı (§9)", "beklenen": {"komut": "yh devir"}}
+{"girdi": "dosya tahmini: açık maddelerin dokunacağı dosyalar; --olc geriye dönük ölçüm", "beklenen": {"komut": "yh dosyalar"}}
+{"girdi": "başlamış maddeyi hemen duraklat: işaret yazar, KOD yoksa canlı madde (MOT-HRT-37a)", "beklenen": {"komut": "yh duraklat"}}
+{"girdi": "ekip kipi (F-0067): kip ana|uye|kapali (bu klonun rolü, MOT-EKP-3) · liste (uzak sahiplikler) · devral ID (uzaktaki sahipliği bu makineye yaz, MOT-EKP-7) · al [sina|birlestir DAL] (ana makine, MOT-EKP-4a) · baslat MAKINE (o makinede koşu başlat, GitHub üstünden; K-0323) · dinle [--kur] (istekleri al, nabız; görev)", "beklenen": {"komut": "yh ekip"}}
+{"girdi": "ekosistem: tara [dizin] · saglik git · veri [bölüm] · kapi <makine> · proje [ad] · gec [proje] · etki <düğüm> · proje sinifla <klasör> · beyin denetle|sablon · yetenek ara <metin> | yayimla <id> --surum X · ara <sembol> · hata <iz> · yinele <taban.json> <tablo.md>  · model yenile | sorgu <ad|sha256> · dogrula <sorun> [kapat]", "beklenen": {"komut": "yh eko"}}
+{"girdi": "model değerlendirme: görev seti, yeterlilik, karşılaştırma (P32)", "beklenen": {"komut": "yh eval"}}
+{"girdi": "fazlı plan promptu: ayir (taslak) | uygula (faz = kilometre taşı, K-0008)", "beklenen": {"komut": "yh faz"}}
+{"girdi": "fikir hattı (§21)", "beklenen": {"komut": "yh fikir"}}
+{"girdi": "biçim göçü: eski biçimli .yolharitasi.toml motorun biçimine (§14)", "beklenen": {"komut": "yh goc"}}
+{"girdi": "madde (≤ 2 KB)", "beklenen": {"komut": "yh goster"}}
+{"girdi": "güvenlik açıkları: liste (açık, düzeldi, doğrulandı; MOT-BAS-37b) · tara (kurulum taraması, 38a) · denetim (son evre, 39a) · paket (denetim istemi, 39c) · al (findings.json eşle, 39d)", "beklenen": {"komut": "yh guvenlik"}}
+{"girdi": "başlangıç hattı: aşamalar + kod kapısı (F-0001)", "beklenen": {"komut": "yh hat"}}
+{"girdi": "içe aktarma: [[ice]] kaynaklarındaki eksik birimleri maddeye çevir", "beklenen": {"komut": "yh ice"}}
+{"girdi": "ayar + harita iskeleti", "beklenen": {"komut": "yh init"}}
+{"girdi": "Claude'a istek: sorun | soru | hata <hedef> · liste · durum <ID> --yeni <durum>", "beklenen": {"komut": "yh iste"}}
+{"girdi": "sorunu kapat, maddeyi geri aç", "beklenen": {"komut": "yh kapat"}}
+{"girdi": "kaynakta olup maddesi olmayan birimler (boş olmalı)", "beklenen": {"komut": "yh kapsam"}}
+{"girdi": "bilgi katmanını yenile: profil, belge dizini, sözlük, tarif, ders bağları", "beklenen": {"komut": "yh katman"}}
+{"girdi": "kilometre taşı notu (faz = kilometre taşı, K-0008) | dogrula <ad>: bitti tanımı kapısı (F-0043)", "beklenen": {"komut": "yh kilometre"}}
+{"girdi": "plan yürütücü: iş paketi / sonuç kaydı (F-0003)", "beklenen": {"komut": "yh kos"}}
+{"girdi": "bekleyen kişi sorularını bütün projelerden listele (ortak soru kutusu)", "beklenen": {"komut": "yh kutu"}}
+{"girdi": "uzak makine: denetle (salt okur) | kur / gorev-kur (kişi onayıyla) (MOT-KOS-102c/d, 119e)", "beklenen": {"komut": "yh makine"}}
+{"girdi": "işçi motorları: durum (OmniRoute, OpenCode, Claude limit; salt okur, P05)", "beklenen": {"komut": "yh motor"}}
+{"girdi": "küçük yeniden planlama: öncelik", "beklenen": {"komut": "yh oncelik"}}
+{"girdi": "maddenin plan notu", "beklenen": {"komut": "yh plan"}}
+{"girdi": "çok proje: liste | coz | tara | ekle <yol> | kaydol <yol> | gec <ad> --kuru", "beklenen": {"komut": "yh proje"}}
+{"girdi": "sade satır (sade::): eksik listesi | yaz <ID> \"metin\"", "beklenen": {"komut": "yh sade"}}
+{"girdi": "/yh girdisini çöz: <ID> | <proje> | <proje>:<ID> | <alan ya da kategori adı>", "beklenen": {"komut": "yh sec"}}
+{"girdi": "şerit simülasyonu, tek komut (MOT-BAS-117): hedef boş = bütün harita, madde kodu = dal, F-xxxx = fikir", "beklenen": {"komut": "yh serit"}}
+{"girdi": "sorgulama beyni: niyet ya da serbest metin (§8) · durum | projeler --json", "beklenen": {"komut": "yh sor"}}
+{"girdi": "yanlış kararı kod yazılmadan yakala (§27)", "beklenen": {"komut": "yh sorgula"}}
+{"girdi": "sorunlar: açık liste ya da --ozet (tür/sınıf, süre, yanlış alarm, dersli kapanış)", "beklenen": {"komut": "yh sorunlar"}}
+{"girdi": "motor, depo, kurulu skill / komut ve VS Code paneli güncel mi (günde bir uzak bakışı)", "beklenen": {"komut": "yh surum"}}
+{"girdi": "madde ya da dalı başka alana yeni kimlikle taşır; kaynakta yönlendirme kalır", "beklenen": {"komut": "yh tasi"}}
+{"girdi": "toplama kalemine kişi kararı: onay | ret KALEM [--soz] (MOT-BAS-35a)", "beklenen": {"komut": "yh toplama"}}
+{"girdi": "toplama araç denetimi: git, uvx, npx var mı; kurmaz (MOT-BAS-30b)", "beklenen": {"komut": "yh toplama-arac"}}
+{"girdi": "git envanteri: dal, stash, worktree, commit'siz iş; salt okuma, toplama.json (MOT-BAS-31a)", "beklenen": {"komut": "yh toplama-envanter"}}
+{"girdi": "toplamayı geri al: dal, uzak, stash, commit'siz işi arşiv etiketinden eski hâline (MOT-BAS-32c)", "beklenen": {"komut": "yh toplama-geri"}}
+{"girdi": "kopya / yedek klasörler: ad deseni + dosya karması, ana kodda yok / farklı dosyalar (MOT-BAS-31b)", "beklenen": {"komut": "yh toplama-kopya"}}
+{"girdi": "kopya kod: jscpd ile kopyala yapıştır kümeleri; araç yoksa kurulum adımı (MOT-BAS-31d)", "beklenen": {"komut": "yh toplama-kopyakod"}}
+{"girdi": "kalem başına öneri; --madde ALAN ölü ve kopya kodu madde açar (MOT-BAS-33a)", "beklenen": {"komut": "yh toplama-oneri"}}
+{"girdi": "görünümleri üret (§11.4)", "beklenen": {"komut": "yh uret"}}
+{"girdi": "CLAUDE.md ↔ skill farkı (§12); --uygula yalnız kişi onayıyla", "beklenen": {"komut": "yh uyarla"}}
+{"girdi": "komutu uzak makinede ayrı çalışma ağacında koş: yh uzak <makine> -- <komut> (MOT-KOS-103a)", "beklenen": {"komut": "yh uzak"}}
+{"girdi": "varsayım: ekle <metin> --test … | sonuc V-NNNN dogrulandi|curudu --kanit … | liste", "beklenen": {"komut": "yh varsayim"}}
+{"girdi": "yapılanların olgu dökümü, amaca göre gruplu (MOT-GOR-4b)", "beklenen": {"komut": "yh yapilanlar"}}
+{"girdi": "yarım proje hattı: agac = var olanı ağaca dök (MOT-BAS-2d) · mimari = amaç ↔ mimari özeti (MOT-BAS-10a) · backend = backend denetimi (MOT-BAS-10b) · yapi = dosya yapısı ↔ çekirdek (MOT-BAS-10c) · bulgular = üç denetim haritaya, büyük değişiklik tek soruda kişiye (MOT-BAS-10d) · amac = amacı geri çıkar + istenen ↔ yapılmış sapma listesi (MOT-BAS-2b) · taban = build + test kişi onayıyla bir kez, kırmızılar ilk sorun kayıtları (MOT-BAS-2c) · bosluk = başlangıç hattı aşamaları ↔ var olan, yalnız eksikleri sor (MOT-BAS-2e) · topla = dağınık işi toplama: dal / stash / commit'siz iş / kopya klasör envanteri, öneri, tek soru (MOT-BAS-36a) · ayikla = yarım işe bitir / dondur / at önerisi tek turda, borç sorun olur (MOT-BAS-2f) · sira = yeni sıra: önce kırık, sonra en çok iş açan yarım, en son yeni dal (MOT-BAS-2g) · tur = ertelenen kişi onaylarının hepsi tek soruda; cevap gelince zincir sürer (MOT-BAS-26c) · bitis = zincir bittiyse tek bitiş kartı: amaç, mimari, kararlar, yeni sıra, araç, harcanan token (MOT-BAS-26f) · --hepsi = bütün adımlar belgedeki sırayla tek komutla; takılınca adımı ve nedeni yazar (MOT-BAS-46)", "beklenen": {"komut": "yh yarim"}}
+{"girdi": "yapısal yeniden planlama önerisi", "beklenen": {"komut": "yh yeniden"}}

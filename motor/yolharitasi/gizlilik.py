@@ -53,6 +53,7 @@ PAKET: tuple[str, ...] = (
     "sablonlar/",
     "skills/",
     "tests/",
+    "yerel/",
     "yh.py",
 )
 

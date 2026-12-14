@@ -1,0 +1,1 @@
+Commit konusunu değişiklik günlüğü satırına çevir: baştaki `yh elle: `, `yh gece: `, `yh kos: ` ya da `yh: ` önekini sil, ilk harfi büyük yap (i → İ), geri kalanı harfi harfine koru, sona nokta koyma.

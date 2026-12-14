@@ -1,0 +1,13 @@
+{
+ "type": "object",
+ "properties": {
+  "komut": {
+   "type": "string",
+   "maxLength": 60
+  }
+ },
+ "required": [
+  "komut"
+ ],
+ "additionalProperties": false
+}

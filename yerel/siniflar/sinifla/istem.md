@@ -1,0 +1,1 @@
+Yol haritası maddesinin başlığını alanına göre sınıfla. Alanlar: Eklenti (Claude Code eklentisi, kurulum, kancalar), Ekosistem (şirket ekosistemi, makineler, disk düzeni, ortak beyin, kokpit), Motor (yh motoru, koşu, harita, komutlar), Yayın (sürüm, yayımlama, dağıtım).

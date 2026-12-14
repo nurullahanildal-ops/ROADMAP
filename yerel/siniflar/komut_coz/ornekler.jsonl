@@ -1,0 +1,10 @@
+{"girdi": "kokpit sayfasını (Harita.html) tarayıcıda aç; `harita` ile aynı (MOT-HRT-23c)", "cikti": {"komut": "yh ac"}}
+{"girdi": "not adı: <eski> <yeni> taşır (git mv + bağlantılar) | --toplu planı gösterir", "cikti": {"komut": "yh adlandir"}}
+{"girdi": "yeni alan notu", "cikti": {"komut": "yh alan"}}
+{"girdi": "ana dallar (işlevsel kategoriler): goster | oner | sor | onayla", "cikti": {"komut": "yh anadal"}}
+{"girdi": "canlı madde ara kaydı: yapılan (+ sıradaki adım); madde bitince silinir (MOT-KOS-52a)", "cikti": {"komut": "yh ara"}}
+{"girdi": "projenin araç denetimi: kapat / koru / ekle önerisi (MOT-BAS-26e)", "cikti": {"komut": "yh arac"}}
+{"girdi": "küçük yeniden planlama: bağımlılık", "cikti": {"komut": "yh bagla"}}
+{"girdi": "maddeyi [/] yap (ID yoksa imleç)", "cikti": {"komut": "yh basla"}}
+{"girdi": "kanıtla kapat; doğrulama komutu çalışır", "cikti": {"komut": "yh bitti"}}
+{"girdi": "commit: oneri (salt okuma, MOT-HRT-33a) | uygula (madde başına commit, MOT-HRT-33b)", "cikti": {"komut": "yh commit"}}

@@ -215,6 +215,9 @@ def saglik(ayar: Ayar, cift: bool = False) -> list[str]:
     if kapat := arac.tara(ayar)["kapat"]:
         st.append(f"araç denetimi: {len(kapat)} kapatma adayı bağlam yiyor (yh arac denetle)")
     st += kurulum_kalintisi(ayar)
+    from . import yerel  # P38: yerel model üste çok kaçıyorsa (%20 ve üstü) hatırlat
+
+    st += yerel.saglik_uyarisi(ayar)
     st += ctx_yamasi()
     st += kurulu_kopya()
     if cift:

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import dataclasses
 import json
 import os
 import sys
@@ -508,6 +509,15 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("motor", help="işçi motorları: durum (OmniRoute, OpenCode, Claude limit; salt okur, P05)")
     k.add_argument("eylem", choices=["durum"])
     k.add_argument("--json", action="store_true", help="durumu JSON olarak yaz")
+    k = alt.add_parser("yerel", help="yerel model yönlendiricisi: calistir | sinav | durum | duzelt | gecmis (P38)")
+    k.add_argument("eylem", choices=["calistir", "sinav", "durum", "duzelt", "gecmis"])
+    k.add_argument("argumanlar", nargs="*", default=[],
+                   help="calistir SINIF [GİRDİ | -] · sinav [SINIF...] · duzelt NO JSON · gecmis [N]")
+    k.add_argument("--model", default="", help="sınıf ayarındaki model yerine bu")
+    k.add_argument("--zorla", action="store_true", help="calistir: eşik altı sınıfta da yereli dene")
+    k.add_argument("--sinir", type=int, default=None, help="sinav: yalnız ilk N örnek")
+    k.add_argument("--dizin", default=None, help="sınıf klasörü; yoksa deponun yerel/siniflar klasörü")
+    k.add_argument("--json", action="store_true", help="sonucu JSON olarak yaz")
     k = alt.add_parser("eval", help="model değerlendirme: görev seti, yeterlilik, karşılaştırma (P32)")
     k.add_argument("eylem", nargs="?", choices=["yeterlilik", "karsilastir"], default=None,
                    help="boş: görevleri koş; yeterlilik: koş (ya da --sonuc) ve yeterli.json'a yaz; karsilastir A B")
@@ -2432,6 +2442,60 @@ def _motor(a: argparse.Namespace, ayar: Ayar) -> int:
     return 0
 
 
+def _yerel(a: argparse.Namespace, ayar: Ayar) -> int:
+    """`yh yerel calistir | sinav | durum | duzelt | gecmis` (P38). calistir: betik ya da yerel çözdüyse 0, üste
+    kaldıysa 3 (çağıran işi kendisi yapar)."""
+    from . import yerel
+
+    kok = Path(a.dizin) if a.dizin else None
+    arg = list(a.argumanlar)
+    if a.eylem == "calistir":
+        if not arg:
+            raise YhHata("yh yerel calistir SINIF [GİRDİ | -]: sınıf gerekir")
+        girdi = sys.stdin.read() if arg[1:] == ["-"] else " ".join(arg[1:])
+        if not girdi.strip():
+            raise YhHata("yh yerel calistir: girdi boş")
+        r = yerel.calistir(ayar, arg[0], girdi, zorla=a.zorla, model=a.model, kok=kok)
+        if a.json:
+            print(json.dumps(dataclasses.asdict(r), ensure_ascii=False, indent=1))
+        elif r.kaynak == "ust":
+            print(f"üst motora: {r.neden} (kayıt {r.no})", file=sys.stderr)
+        else:
+            print(json.dumps(r.cikti, ensure_ascii=False))
+        return 3 if r.kaynak == "ust" else 0
+    if a.eylem == "sinav":
+        adlar = arg or [s.ad for s in yerel.siniflar(kok) if s.sinav]
+        sonuclar: list[dict[str, Any]] = []
+        for ad in adlar:
+            sonuclar.append(yerel.sinav(ayar, ad, a.model, a.sinir, kok))
+            if not a.json:
+                print(yerel.sinav_satiri(sonuclar[-1]), flush=True)
+        if a.json:
+            print(json.dumps(sonuclar, ensure_ascii=False, indent=1))
+        return 1 if any(x["sunucu"] for x in sonuclar) else 0
+    if a.eylem == "durum":
+        d = yerel.durum(ayar, kok)
+        print(json.dumps(d, ensure_ascii=False, indent=1) if a.json else yerel.durum_metni(d))
+        return 0
+    if a.eylem == "duzelt":
+        if len(arg) != 2 or not arg[0].isdigit():
+            raise YhHata("yh yerel duzelt NO JSON: geçmiş numarası ve doğru yanıt (JSON) gerekir")
+        try:
+            dogru = json.loads(arg[1])
+        except ValueError as e:
+            raise YhHata(f"düzeltme JSON değil: {e}") from e
+        k = yerel.duzelt(ayar, int(arg[0]), dogru, kok)
+        print(f"düzeltme yazıldı: {k['sinif']} kayıt {k['no']} (sonraki istemlere örnek olarak girer)")
+        return 0
+    son = int(arg[0]) if arg and arg[0].isdigit() else 20
+    for k in yerel.gecmis(ayar, son):
+        if a.json:
+            print(json.dumps(k, ensure_ascii=False))
+        else:
+            print(f"{k['no']} {k['zaman']} {k['sinif']} {k['kaynak']} {k.get('model') or ''} {k.get('neden') or ''}".rstrip())
+    return 0
+
+
 def _eval(a: argparse.Namespace, ayar: Ayar) -> int:
     """`yh eval [yeterlilik | karsilastir A B]` (P32)."""
     from . import degerlendirme as dg
@@ -2477,6 +2541,8 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         return _motor(a, ayar)
     if a.komut == "eval":
         return _eval(a, ayar)
+    if a.komut == "yerel":
+        return _yerel(a, ayar)
     if a.komut in ("ice", "kapsam", "ayarla"):
         return _ice_kapsam_ayarla(a, ayar)
     if a.komut == "yarim":

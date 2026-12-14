@@ -1,0 +1,17 @@
+{
+ "type": "object",
+ "properties": {
+  "kod": {
+   "type": "string"
+  },
+  "aciklama": {
+   "type": "string",
+   "maxLength": 300
+  }
+ },
+ "required": [
+  "kod",
+  "aciklama"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,1 @@
+Yol haritası madde satırından alanları çıkar: kutu (köşeli parantez içindeki tek karakter; boşsa boşluk), no (** ** arasındaki numara), id (`[id:: ...]` değeri), bagimlilar (`[dependsOn:: ...]` virgülle ayrılmış değerleri, sırası korunur; yoksa boş liste).

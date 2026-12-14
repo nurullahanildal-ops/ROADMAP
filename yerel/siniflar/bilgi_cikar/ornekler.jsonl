@@ -1,0 +1,10 @@
+{"girdi": "- [x] **6e** Bağlantı: yarım zincirde sorgudan sonra, yeni projede skill aşaması araç aşamasına genişler, saglik hatırlatır (test) [id:: ekl-kur-6e] [dependsOn:: mot-bas-46] ^ekl-kur-6e", "cikti": {"kutu": "x", "no": "6e", "id": "ekl-kur-6e", "bagimlilar": ["mot-bas-46"]}}
+{"girdi": "- [x] **5** Kurulum güncel tutar: depoda olmayan komut ve skill kaldırılır, eski sürüm sorularak güncellenir [id:: ekl-kur-5] ^ekl-kur-5", "cikti": {"kutu": "x", "no": "5", "id": "ekl-kur-5", "bagimlilar": []}}
+{"girdi": "- [x] **11b** Kullanıcı skill kopyasını güncelle [id:: eko-git-11b] [dependsOn:: eko-git-11c] ^eko-git-11b", "cikti": {"kutu": "x", "no": "11b", "id": "eko-git-11b", "bagimlilar": ["eko-git-11c"]}}
+{"girdi": "- [x] **18** Önlem: Laptop dalı main ile çakışınca sürücü boş iletiyle durdu, K-0337 iki karara verilmişti [id:: eko-ksf-18] ^eko-ksf-18", "cikti": {"kutu": "x", "no": "18", "id": "eko-ksf-18", "bagimlilar": []}}
+{"girdi": "- [x] **7b** Katılım devir kartı şablonu [id:: eko-git-7b] [dependsOn:: eko-git-7a] ^eko-git-7b", "cikti": {"kutu": "x", "no": "7b", "id": "eko-git-7b", "bagimlilar": ["eko-git-7a"]}}
+{"girdi": "- [x] **60** Önlem: Oturum kaydından okuma baytı: toolUseResult değil tool_result içeriği [id:: eko-ksf-60] ^eko-ksf-60", "cikti": {"kutu": "x", "no": "60", "id": "eko-ksf-60", "bagimlilar": []}}
+{"girdi": "- [x] **10a** Şema bicim 2 [id:: eko-ckr-10a] [dependsOn:: eko-ckr-1b-3] ^eko-ckr-10a", "cikti": {"kutu": "x", "no": "10a", "id": "eko-ckr-10a", "bagimlilar": ["eko-ckr-1b-3"]}}
+{"girdi": "- [x] **5a** Makine uygunluğu [id:: eko-git-5a] ^eko-git-5a", "cikti": {"kutu": "x", "no": "5a", "id": "eko-git-5a", "bagimlilar": []}}
+{"girdi": "- [x] **4c** 12 sekme kabuğu [id:: eko-ckr-4c] [dependsOn:: eko-ckr-4b] ^eko-ckr-4c", "cikti": {"kutu": "x", "no": "4c", "id": "eko-ckr-4c", "bagimlilar": ["eko-ckr-4b"]}}
+{"girdi": "- [x] **5a** Yol testleri [id:: eko-ckr-5a] ^eko-ckr-5a", "cikti": {"kutu": "x", "no": "5a", "id": "eko-ckr-5a", "bagimlilar": []}}

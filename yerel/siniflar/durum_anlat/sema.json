@@ -1,0 +1,13 @@
+{
+ "type": "object",
+ "properties": {
+  "metin": {
+   "type": "string",
+   "maxLength": 400
+  }
+ },
+ "required": [
+  "metin"
+ ],
+ "additionalProperties": false
+}
