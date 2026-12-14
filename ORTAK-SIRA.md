@@ -30,7 +30,7 @@ Sıra yukarıdan aşağı. Plan klasörü (varez-plan, paket dosyaları) bu maki
 |---|---|---|---|---|---|---|
 | P38 Yerel model yönlendiricisi | alındı | Nurullah'ın ekibi, masaüstü (DESKTOP-HFSB1E9) | yh/p38-yerel | #44 (taslak) | GitHub'a göre: commit 936c568e masaüstünde (VAREZ kimliği), 2026-12-14 05:33. Dizüstünde bu pakete ait dal ya da yarım iş yok. CI'da 3.12 düşüyor (test_paralel_guvence_78), 3.11 geçiyor. Ayrıntı Notlar'da. | 2026-12-15 |
 | P39 Yerel modeli ölç ve seç | alındı | Nurullah'ın ekibi, masaüstü (DESKTOP-HFSB1E9) | yh/p39-yerel-secim | #45 (taslak) | GitHub'a göre: commit c3b93515 masaüstünde (VAREZ kimliği), 2026-12-14 05:50. P38'in üstünde. CI'da 3.11 ve 3.12 geçiyor. Dizüstünde yarım iş yok. | 2026-12-15 |
-| EKO-BYN-5b artığı: yetenek aramasında noktasız ı (P dışı) | bitti | arkadaşın ekibi, dizüstü (Nurullah) | yh/eko-byn-5b-arama | #56 (taslak) | Dizüstünde gönderilmemiş kalan dal main ile birleştirildi. Tam takım 3.12'de 4690 OK, ruff ve mypy temiz. 3.11 sonucu CI'da bekleniyor. main'e birleştirme Nurullah'ın onayıyla. | 2026-12-15 |
+| EKO-BYN-5b artığı: yetenek aramasında noktasız ı (P dışı) | bitti | arkadaşın ekibi, dizüstü (Nurullah) | yh/eko-byn-5b-arama | #56 (taslak) | Dizüstünde gönderilmemiş kalan dal main ile birleştirildi. Tam takım 3.12'de 4690 OK, ruff ve mypy temiz. PR CI'ı 3.11 ve 3.12'de yeşil. main'e birleştirme Nurullah'ın onayını bekliyor. | 2026-12-15 |
 | P07 ROADMAP'i çağıran yh istemcisi (CORE) | bekliyor | | | | Kodun bir kısmı masaüstündeki CORE deposunda, `feat/r111-merkez` dalında (2e81570). Bu dal uzağa gönderilmemiş. Önce dalın sahibi ve main'e alınması kişiye sorulacak. | |
 | P30 Sır kasası ve izin katmanı (CORE) | bekliyor | | | | | |
 | P35 VS Code kokpiti | bekliyor | | | | | |
@@ -71,3 +71,5 @@ En yeni altta. Biçim: tarih, ekip ve cihaz, not.
   CORE paketleri (P07, P30, P36, P13, P14, P33, P26, P15, P17, P34, P18, P19) dizüstünden yapılamıyor. P35 ve P16'nın kabul
   maddeleri elde yok. P40, P24, P25 ve P41'in tanımı yok. Dizüstü şimdilik paket almıyor. Plan dosyaları ve CORE deposu iki
   ekibin de erişebileceği bir yere (ör. GitHub) konunca sıradaki "bekliyor" paketini alacak. Kişiye soruldu.
+- 2026-12-15 · arkadaşın ekibi, dizüstü: #56 CI 3.11 ve 3.12 yeşil. Kişinin isteğiyle dizüstü ara verdi. Elde yarım iş yok, yeni
+  paket alınmadı. "devam et" gelince kaldığı yer: plan dosyaları ve CORE deposu erişilebilir olunca ilk "bekliyor" paket.
