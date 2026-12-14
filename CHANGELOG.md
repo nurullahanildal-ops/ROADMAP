@@ -80,6 +80,11 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
   gün ve motor bazında toplar, en pahalı 5 işi gösterir. `[butce] gunluk_tl` / `gunluk_token` dolunca koşu yeni iş
   başlatmaz, kutuya günde tek soru düşer ("Bugünkü bütçe doldu; devam mı, yarın mı?", `tur = bitmis_hal`); ayar yoksa
   davranış aynı.
+- Yedek (P28): `araclar/yedek.py al` yol haritasını (hafıza ve kararlar dahil), ayarları (sır satırları çıkarılarak) ve
+  beceri listesini tarihli zip olarak `[yedek] hedefler`e yazar; içinde her dosyanın sha256'sı, yanında zipin sha256'sı.
+  Erişilemeyen hedef atlanır ve raporlanır; saklama 14 gün / 8 hafta / 12 ay. `dene` son yedeği açar, sha256'ları
+  doğrular, açılan kopyada `yh dogrula` koşar, sonucu `.yolharitasi/onbellek/yedek_deneme.json`'a yazar. Zamanlanmış
+  görev betiği `araclar/yedek-gorev.ps1` hazır, kurulmaz.
 - Harita paneli sekmelere ayrıldı (MOT-HRT-55): Pano'da canlı koşu, senden beklenen, nerede kaldık, sorunlar, yol haritası
   ve ayrıntı birlikte; Genel bakış, Projeler, İşler ve kararlar, Araçlar ve Komutlar ayrı sekmede, paneller tam boy okunur.
   Sekmeler okla gezilir, son açılan sekme saklanır. Ekosistem Haritası artık çizilir (cytoscape panele yükleniyor), eklenti
@@ -121,6 +126,8 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
   `git add` öbür yazar dosyayı açık tutarken ("Permission denied") yarıda düşer, yarım sahne kalır. Sürücü, harita ve
   `yh gonder` commit'i, commit başarılı da olsa düşse de yolların sahnesini HEAD'e eşitler; eşitlenemezse
   `kos_indeks_esitlenemedi` olayı yazılır.
+- Gece bekçisi (`kos.bekci`) sürücünün kimlik denetimini (`dogum`) devrede ve takılma denetiminde aynı işlevle yapar;
+  iki test sahte süreç numarasının kimliğini gerçek sisteme soruyordu, CI'da o numarada başka süreç olunca düşüyordu.
 - `yh guncelle` ekip üyesinin iş dalında (`yh/laptop/...`) durmaz: uzakta izlenen dal yoksa `origin/main` bu dala
   birleştirilir ("git pull --ff-only başarısız: set-upstream-to" diye duruyordu).
 - Eklenti güncellenip pencere yeniden yüklenmeden açılan panelde de Ekosistem Haritası çizilir: çizim kütüphanesi
