@@ -11,7 +11,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from . import __version__, ag, gorunum, islem, kalip, kurulum, olay
+from . import __version__, ag, gorunum, islem, kalip, kurulum, olay, sozlesme
 from .ayar import Ayar, kok_bul, yukle
 from .bicim import Madde
 from .dogrula import dogrula
@@ -2113,6 +2113,7 @@ def _durum_verisi(a: argparse.Namespace) -> dict[str, Any]:
     s = gorunum.sayilar(h)
     sirada = imlec(h)
     return {
+        "sozlesme": sozlesme.SURUM,
         "sema": DURUM_SEMA,
         "var": True,
         "uretildi": olay.simdi(),
@@ -2153,6 +2154,7 @@ def _projeler_verisi(a: argparse.Namespace) -> dict[str, Any]:
     # günlüksüz okuma (EKO-VRZ-5a): `katalog.projeler` varsayılan olarak bozuk kayıtta olay günlüğüne yazar
     kat = katalog.projeler(_ayar(a).harita / "eko", gunluk=False)
     return {
+        "sozlesme": sozlesme.SURUM,
         "sema": PROJELER_SEMA,
         "var": True,
         "uretildi": olay.simdi(),
@@ -2167,7 +2169,8 @@ def _durum_json(a: argparse.Namespace) -> int:
     try:
         veri, kod = (_projeler_verisi if projeler else _durum_verisi)(a), 0
     except (YhHata, OSError, ValueError) as e:
-        veri, kod = {"sema": PROJELER_SEMA if projeler else DURUM_SEMA, "var": False, "neden": str(e)}, 2
+        veri, kod = {"sozlesme": sozlesme.SURUM, "sema": PROJELER_SEMA if projeler else DURUM_SEMA, "var": False,
+                     "neden": str(e)}, 2
     print(json.dumps(veri, ensure_ascii=False))
     return kod
 

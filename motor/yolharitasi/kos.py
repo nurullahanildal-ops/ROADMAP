@@ -2757,7 +2757,7 @@ def _teshis_sonucu(ayar: Ayar, h: Harita, m: Madde, ozet: str, olcum: dict[str, 
         olay.yaz(ayar.durum_dizini, "kos_bayat_dal", id=m.id, dallar=bayat)  # deneme sayacı sıfırlanır
         ad = ", ".join(bayat)
         ara.ekle(
-            ayar, str(m.kod), str(m.kod), f"engel sahte: {ad} bayat, yaması ana dalda eşdeğer (git cherry)",
+            ayar, m.id, str(m.kod), f"engel sahte: {ad} bayat, yaması ana dalda eşdeğer (git cherry)",
             sirada="dalı birleşmemiş sayma, işi ana daldaki kodla sürdür",
         )
         return f"TEŞHİS {m.kod} sahte engel: {ad} yaması ana dalda · sorun açılmadı · zincir sürer"
@@ -3737,6 +3737,8 @@ def harita_commit(ayar: Ayar, m: Madde, onek: str = "yh gece") -> str | None:
         )
     from . import olay
 
+    if not koruma.indeksi_esitle(ayar.kok, yollar):
+        olay.yaz(ayar.durum_dizini, "kos_indeks_esitlenemedi", id=m.id, dosya=yollar[:10], depo="harita")
     if rc != 0:
         olay.yaz(ayar.durum_dizini, "kos_commit_hata", id=m.id, hata=f"harita: {hata[:280]}")
         return None

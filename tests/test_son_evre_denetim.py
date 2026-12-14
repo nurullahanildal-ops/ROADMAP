@@ -5,10 +5,10 @@ from __future__ import annotations
 
 from unittest import mock
 
-from tests.ornek import KasaTesti
+from tests.ornek import KasaTesti, elle_yaz
 from tests.test_son_skill import skill_yaz
 from yolharitasi import guvenlik_paket, hat, islem, olay, sonmadde, suzgec
-from yolharitasi.bicim import alan_yaz, kutu_degistir, not_yaz
+from yolharitasi.bicim import alan_yaz, kutu_degistir
 from yolharitasi.hata import YhHata
 from yolharitasi.sira import bekleme_nedeni, evre_degeri, imlec, son_kapisi
 
@@ -33,12 +33,12 @@ class SonEvreDenetimTesti(KasaTesti):
     def alan(self, ad: str, deger: str) -> None:
         m = self.m()
         alan_yaz(m.alan.satirlar, m, ad, deger)
-        not_yaz(m.alan.yol, m.alan.satirlar)
+        elle_yaz(m.alan.yol, m.alan.satirlar)
 
     def kutu(self, k: str) -> None:
         m = self.m()
         kutu_degistir(m.alan.satirlar, m, k)
-        not_yaz(m.alan.yol, m.alan.satirlar)
+        elle_yaz(m.alan.yol, m.alan.satirlar)
 
     def cevapli(self) -> None:
         """Kişi kapsamı (zorla başlatıp) cevapladı; kapı hâlâ kapalı."""
