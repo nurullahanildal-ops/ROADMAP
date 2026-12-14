@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 
 from tests.ornek import KasaTesti
-from yolharitasi import adlandir, islem
+from yolharitasi import adlandir, islem, olay
 from yolharitasi.dogrula import dogrula
 
 
@@ -105,7 +105,8 @@ class TasimaTesti(KasaTesti):
         adlandir.uygula(self.ayar, adlandir.toplu_plan(self.ayar))
         h = self.harita()
         n = h.alan_bul("UI-AJN")
-        yeni = islem._devam_notu(h, n, 10**9)  # dolu sayılsın: yeni parça açılır
+        with olay.harita_kilidi(self.ayar.durum_dizini):  # üretimde çağıran (_ekle_kilitsiz) kilidi tutar
+            yeni = islem._devam_notu(h, n, 10**9)  # dolu sayılsın: yeni parça açılır
         hat, parca, amac = adlandir.ayir(yeni.yol.stem)
         self.assertEqual((hat, parca), ("Ajanlar ekranı", 2))
         self.assertTrue(amac)

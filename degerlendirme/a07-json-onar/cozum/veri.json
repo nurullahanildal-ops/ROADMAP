@@ -1,0 +1,12 @@
+{
+  "ad": "yol-haritasi",
+  "surum": 3,
+  "etiketler": [
+    "motor",
+    "kos"
+  ],
+  "sahip": {
+    "ad": "ekip",
+    "aktif": true
+  }
+}

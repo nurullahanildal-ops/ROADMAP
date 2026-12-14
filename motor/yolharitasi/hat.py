@@ -1657,6 +1657,7 @@ def maddeler_sor(ayar: Ayar) -> str:
     if not alt:
         raise YhHata(f'{kod} dalında alt dal yok: yh ekle {kod} "<alt dal>", maddeler --ust ile')
     with olay.Kilit(ayar.durum_dizini):  # MOT-BAS-40c: kaynaksız maddeler onaylı plan bölümüne bağlanır (soru öncesi)
+        n = _dal_notu(Harita.yukle(ayar), kod)  # P02: not kilit alındıktan sonra yeniden okunur
         bagli = faktor.bagla(ayar, n, _canli(n))
     if bagli:
         n = _dal_notu(Harita.yukle(ayar), kod)
