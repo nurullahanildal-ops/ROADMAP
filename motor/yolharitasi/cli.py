@@ -676,6 +676,8 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--tahmin", default="", help="ekle: çıkarım metni")
     k.add_argument("--kanit", default="", help="ekle: kanıt (zorunlu)")
     k.add_argument("--geri", action="store_true", help="gecis: geçişi geri al")
+    k = alt.add_parser("gorevler", help="kayıtlı projelerin açık işleri: çalışıyor · seni bekliyor · durdu · son 24 saat (P08)")
+    k.add_argument("--json", action="store_true", help="makine okur biçim (sözleşme v1)")
     k = alt.add_parser("teshis", help="ters giden konuya olay günlüğünden kanıtlı ölçüm özeti, en çok 4 KB (MOT-SRG-13b)")
     k.add_argument("konu", nargs="*", help="şikâyet sözcükleri (ör. yavaşladı, ret tekrar); ilgili ölçü önde")
     k.add_argument("--gun", type=int, default=7, help="son kaç gün (0: tüm günlük; varsayılan 7)")
@@ -1533,6 +1535,13 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             print(hafiza.geri_al(ayar) if a.geri else hafiza.gecis(ayar))
         else:
             print(hafiza.liste_metni(ayar))
+    elif a.komut == "gorevler":
+        import json as _json
+
+        from . import gorevler
+
+        veri = gorevler.topla(ayar)
+        print(_json.dumps(veri, ensure_ascii=False) if a.json else gorevler.metin(veri))
     elif a.komut == "teshis":
         import json
 
