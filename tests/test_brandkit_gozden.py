@@ -5,7 +5,7 @@ from __future__ import annotations
 import shutil
 import tomllib
 
-from tests.ornek import KasaTesti
+from tests.ornek import KasaTesti, elle_yaz
 from yolharitasi import brandkit, brandkit_surum, islem
 
 
@@ -53,9 +53,7 @@ class GozdenTesti(KasaTesti):
         brandkit_surum.bagla(self.ayar, [self.bir])
         m = self.harita().madde(self.iki)
         m.alan.satirlar[m.satir] = m.alan.satirlar[m.satir].replace("- [ ]", "- [-]", 1)
-        from yolharitasi.bicim import not_yaz
-
-        not_yaz(m.alan.yol, m.alan.satirlar)
+        elle_yaz(m.alan.yol, m.alan.satirlar)
         brandkit.uret(self.ayar, "Sakin — yumuşak", {"ana": "#dc2626"}, tarih="2026-12-01")
         ucuncu = self._surum()
         son = [m for m in self._gozdenler() if m.deger(brandkit_surum.GOZDEN) == ucuncu]

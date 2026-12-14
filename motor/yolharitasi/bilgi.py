@@ -194,22 +194,27 @@ def ders_yaz(ayar: Ayar, baslik: str, belirti: str, sebep: str, cozum: str, yaka
     yol = kok / f"{ad}.md"
     if yol.exists():
         raise YhHata(f"ders zaten var: {yol} (üstüne yazılmaz)")
+    from .hafiza import tahmin_satiri
+
+    def tahmin(metin: str) -> list[str]:  # P12: yazılan ders çıkarımdır; kişi `yh hafiza onayla` ile kural yapar
+        return [tahmin_satiri(s, "yh ders ekle") for s in metin.strip().splitlines() if s.strip()]
+
     st = [
         f"# {baslik.strip()}",
         "",
         f"- Tarih: {date.today().isoformat()}",
         "",
         "## Belirti",
-        belirti.strip(),
+        *tahmin(belirti),
         "",
         "## Sebep",
-        sebep.strip(),
+        *tahmin(sebep),
         "",
         "## Çözüm",
-        cozum.strip(),
+        *tahmin(cozum),
     ]
     if yakala.strip():
-        st += ["", "## Nasıl yakalanır", yakala.strip()]
+        st += ["", "## Nasıl yakalanır", *tahmin(yakala)]
     not_yaz(yol, st)
     indeks = kok / "00_INDEX.md"
     satir = f"- [[{ad}]] — {belirti.strip().splitlines()[0][:80]}"

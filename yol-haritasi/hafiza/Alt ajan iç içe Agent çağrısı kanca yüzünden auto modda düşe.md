@@ -3,13 +3,13 @@
 - Tarih: 2026-11-26
 
 ## Belirti
-alt ajanın Agent çağrısı: a hook changed this call's input after auto mode reviewed it
+[soylendi] alt ajanın Agent çağrısı: a hook changed this call's input after auto mode reviewed it
 
 ## Sebep
-context-mode kancası Agent istemine blok ekliyor; sınıflandırıcı değişen girdiyi onaylamıyor
+[soylendi] context-mode kancası Agent istemine blok ekliyor; sınıflandırıcı değişen girdiyi onaylamıyor
 
 ## Çözüm
-zincir tek düzey: yalnız orkestratör alt ajan başlatır; ana sohbette aynı girdiyi bir kez yeniden gönder
+[soylendi] zincir tek düzey: yalnız orkestratör alt ajan başlatır; ana sohbette aynı girdiyi bir kez yeniden gönder
 
 ## Nasıl yakalanır
-reference/kos.md deney tablosu
+[soylendi] reference/kos.md deney tablosu

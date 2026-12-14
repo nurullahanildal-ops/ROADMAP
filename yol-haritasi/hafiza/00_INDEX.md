@@ -2,7 +2,6 @@
 
 Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde).
 
-- [[Tekrar eden sorun dokunulacak dosyada başka oturumun commit']] — 3 kez: dokunulacak dosyada başka oturumun commit'siz değişikliği var (ilk 2026-1
 - [[Durdur basılınca koşu yine sonraki maddeye geçti]] — Kişi Durdur'a bastı, dur isteği yazıldı; madde motor kodunu değiştirince sürücü 
 - [[Önceden var olan test hatasında kanıta eşit olmayan NM yazma]] — yh bitti 'testler geçmemiş: 1670/1671' ile reddediyor, madde kapanmıyor
 - [[Zincir adımı çıktısına değişken blok koyma sonraki adımlar b]] — yh yarim <eylem> çıktısına yeni bilgi (ör. önce / sonra kıyası, zaman) eklenince
@@ -118,4 +117,5 @@ Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde
 - [[Klasör taşınınca mutlak yollu korumalar boşa düşer]] — Depo yeni klasöre taşındı; settings.json deny ve guard.mjs eski mutlak yolu tanı
 - [[Commit'siz kod laptopta sanıldı, masaüstündeki ikinci klonda]] — yh kos teşhisi 'kod laptopta 6 dosya, laptop 13:18'den beri sessiz' dedi; laptop
 - [[Paylasilan not yerinde yazilinca paralel okuyucu yarim dosya]] — CI Windows'ta arada 'madde yok: BE-YUV-2' (test_surucu_ozet_yazar); yerelde tek 
+- [[Paralel koşuda harita notu kilitsiz oku-yaz x siler]] — test_limit_dur_71d ara sıra düşer: iki yuva bitirince bir maddenin [x]'i kaybolu
 - [[commit --only sonrası sahnede sürüm kalınca sonraki git merg]] — Paralel koşuda yükte iş birleşimi 'Your local changes to the following files wou

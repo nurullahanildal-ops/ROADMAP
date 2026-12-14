@@ -7,10 +7,10 @@ kalip: ret|testler geçmemiş: ; hata önceden varsa `yh kos onceki-test` ile do
 # Tekrar eden ret: testler geçmemiş: ; hata önceden varsa `yh kos onc
 
 - Tarih: 2026-12-02
-- Durum: TASLAK (otomatik açıldı; sebep ve çözüm yazılınca `taslak` işareti kalkar)
+- [soylendi] Durum: TASLAK (otomatik açıldı; sebep ve çözüm yazılınca `taslak` işareti kalkar)
 
 ## Belirti
-3 kez: testler geçmemiş: ; hata önceden varsa `yh kos onceki-test` ile doğrula, kanıta yalnız maddenin kend (ilk 2026-12-02, son 2026-12-02). Örnek maddeler: mot-bas-72a, mot-kos-79, mot-kos-75b
+[soylendi] 3 kez: testler geçmemiş: ; hata önceden varsa `yh kos onceki-test` ile doğrula, kanıta yalnız maddenin kend (ilk 2026-12-02, son 2026-12-02). Örnek maddeler: mot-bas-72a, mot-kos-79, mot-kos-75b
 
 ## Sebep
 
