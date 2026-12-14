@@ -43,6 +43,18 @@ class GitKasa(KasaTesti):
     def olaylar(self, ad: str) -> list[dict]:  # type: ignore[type-arg]
         return [x for x in olay.oku(self.a.durum_dizini) if x.get("olay") == ad]
 
+    def ara_izle(self):  # type: ignore[no-untyped-def]
+        """`ara.ekle` çağrılarını izler. Ara kaydı madde KİMLİĞİYLE adlanır (paket `ara.oku(ayar, m.id)` ile okur); kodla
+        yazılırsa Linux'ta okunmaz, Windows harf ayırmadığından görünmez. Kayıt madde kapanınca silinir: çağrı sınanır."""
+        from unittest import mock
+
+        from yolharitasi import ara
+
+        return mock.patch.object(ara, "ekle", wraps=ara.ekle)
+
+    def ara_kimlikleri(self, ekle) -> list[str]:  # type: ignore[no-untyped-def]
+        return [c.args[1] for c in ekle.call_args_list]
+
 
 class HazirlikTesti(GitKasa):
     def wt(self, kod: str = "BE-YUV-1") -> Path:
@@ -194,12 +206,14 @@ class SurucuTesti(GitKasa):
         kx, ky = self.harita().madde(x).kod, self.harita().madde(y).kod
         self.yabanci[kx] = "motor/zz_b.py"
         self.yavas.add(ky)
-        son = self.calistir()
+        with self.ara_izle() as ekle:
+            son = self.calistir()
         h = self.harita()
         self.assertEqual([h.madde(i).kutu for i in (x, y)], ["x", "x"], son)
         c = self.olaylar("yazma_cakisma")
         self.assertEqual([(e["id"], e["sahipler"]) for e in c], [(x, [ky])])
         self.assertEqual(self.kosu[kx], 2, "ihlal eden iş ana kökte yeniden koştu")
+        self.assertEqual(self.ara_kimlikleri(ekle), [x])
         self.assertEqual((self.a.kok / "motor" / "zz_b.py").read_text(encoding="utf-8"), f"{ky}\n", "ihlal birleşmedi")
 
     def test_dal_farki_okunamazsa_birlesmez(self) -> None:
@@ -212,12 +226,13 @@ class SurucuTesti(GitKasa):
         asil = paralel_sinir.dal_farki
         with mock.patch.object(
             paralel_sinir, "dal_farki", side_effect=lambda k, kod: None if kod == kx else asil(k, kod)
-        ):
+        ), self.ara_izle() as ekle:
             son = self.calistir()
         h = self.harita()
         self.assertEqual([h.madde(i).kutu for i in (x, y)], ["x", "x"], son)
         self.assertEqual([e["id"] for e in self.olaylar("yazma_denetlenemedi")], [x])
         self.assertEqual(self.kosu[kx], 2, "denetlenemeyen iş birleşmedi, ana kökte yeniden koştu")
+        self.assertEqual(self.ara_kimlikleri(ekle), [x])
 
     def test_sahipsiz_dosya_genisler_ve_birlesir(self) -> None:
         x, y = self.ekle("motor/zz_a.py"), self.ekle("motor/zz_b.py")

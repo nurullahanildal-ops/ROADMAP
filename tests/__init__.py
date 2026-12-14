@@ -22,6 +22,8 @@ import os  # noqa: E402
 import tempfile  # noqa: E402
 
 os.environ["YH_EV"] = tempfile.mkdtemp(prefix="yh-ev-")
+# P02: testlerde alan notu harita kilidi tutulmadan yazılamaz (bicim.KILIT_DENETIMI); kilitsiz yeni yol hemen düşer.
+os.environ["YH_KILIT_DENETIMI"] = "1"
 import atexit  # noqa: E402
 
 from yolharitasi.dosya import gecici_sil  # noqa: E402

@@ -1,0 +1,7 @@
+{"type":"step_start","timestamp":1765622400000,"sessionID":"ses_ornek","part":{"id":"prt_1","type":"step-start","snapshot":"abc123"}}
+{"type":"tool_use","timestamp":1765622401000,"sessionID":"ses_ornek","part":{"id":"prt_2","type":"tool","tool":"read","callID":"call_1","state":{"status":"completed","input":{"filePath":"motor/a.py"},"output":"..."}}}
+{"type":"step_finish","timestamp":1765622402000,"sessionID":"ses_ornek","part":{"id":"prt_3","type":"step-finish","reason":"tool-calls","snapshot":"abc124","tokens":{"total":1600,"input":1200,"output":40,"reasoning":10,"cache":{"write":50,"read":300}},"cost":0}}
+{"type":"step_start","timestamp":1765622403000,"sessionID":"ses_ornek","part":{"id":"prt_4","type":"step-start","snapshot":"abc124"}}
+{"type":"tool_use","timestamp":1765622404000,"sessionID":"ses_ornek","part":{"id":"prt_5","type":"tool","tool":"bash","callID":"call_2","state":{"status":"completed","input":{"command":"py -3.12 -m unittest"},"output":"OK"}}}
+{"type":"text","timestamp":1765622405000,"sessionID":"ses_ornek","part":{"id":"prt_6","type":"text","text":"İş tamam.\ndurum: bitti\nkanıt: test 3/3"}}
+{"type":"step_finish","timestamp":1765622406000,"sessionID":"ses_ornek","part":{"id":"prt_7","type":"step-finish","reason":"stop","snapshot":"abc125","tokens":{"total":2780,"input":1500,"output":80,"reasoning":0,"cache":{"write":0,"read":1200}},"cost":0}}
