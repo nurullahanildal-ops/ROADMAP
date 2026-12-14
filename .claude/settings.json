@@ -14,5 +14,10 @@
       "Bash(git push --delete*)",
       "Bash(git push * --delete*)"
     ]
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 400000
+    }
   }
 }

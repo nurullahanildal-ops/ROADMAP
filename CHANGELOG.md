@@ -20,6 +20,10 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- Ajan yönlendirme: işin zorluğuna göre model ve efor kademesi. `.claude/agents/` altına `yh-kosucu` (haiku, low),
+  `yh-paketci` (sonnet, medium), `yh-zor` (opus, high), `yh-inceleyici` (opus, high, salt okuma) ve `Explore`
+  (haiku, low); kurallar `docs/ajan-yonlendirme.md`'de (CLAUDE.md'den içe alınır). Opus 5.5 oturumu 400 bin belirteçte
+  özetlenir (`modelSettings`). Ön bilgiyi `tests/test_ajan_yonlendirme.py` denetler.
 - Harita paneli sekmelere ayrıldı (MOT-HRT-55): Pano'da canlı koşu, senden beklenen, nerede kaldık, sorunlar, yol haritası
   ve ayrıntı birlikte; Genel bakış, Projeler, İşler ve kararlar, Araçlar ve Komutlar ayrı sekmede, paneller tam boy okunur.
   Sekmeler okla gezilir, son açılan sekme saklanır. Ekosistem Haritası artık çizilir (cytoscape panele yükleniyor), eklenti

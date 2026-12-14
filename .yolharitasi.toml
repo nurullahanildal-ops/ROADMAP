@@ -58,6 +58,7 @@ her_zaman = [
   "tests/test_acik_stdin.py",
   "tests/test_altsurec_kodlama.py",
   "tests/test_altsurec_temp.py",
+  "tests/test_ajan_yonlendirme.py",
   "tests/test_baslatici_kipi.py",
   "tests/test_bekci.py",
   "tests/test_bekci_listesi_eko42.py",

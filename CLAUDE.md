@@ -20,3 +20,5 @@ Depo açık (GitHub, 2026-12-06, K-0337): öteki proje adı, e-posta, ev yolu de
 - **Kanıt:** test sonucu, commit, ölçüm uydurulmaz. Yarım iş yarım diye yazılır.
 - **İlerleme:** bu depo kendi yöntemiyle ilerler. Sıradaki iş `yol-haritasi/` haritasından gelir. Oturum sonunda `devir` kartı verilir
   (Y2'den önce elle, aynı biçimde: TASARIM §9).
+
+@docs/ajan-yonlendirme.md
