@@ -121,7 +121,9 @@ class AdaletTest(unittest.TestCase):
             self.assertEqual(hatalar, [])
             # Süre değil oran (yük altındaki CI'da da tutarlı): adaletsiz kilitte aç kalan yazıcı öbür ikisinin bütün
             # işini (24 alışın 16'sı) bekler, oran ~0.67; adil kilitte en uzun bekleme birkaç alış, oran ~0.1.
-            self.assertLess(max(beklemeler) / toplam, 0.4, f"en uzun {max(beklemeler):.2f} sn / toplam {toplam:.2f} sn")
+            oran = max(beklemeler) / toplam
+            ileti = f"en uzun {max(beklemeler):.2f} sn / toplam {toplam:.2f} sn"
+            self.assertLess(oran, 0.4, ileti)  # süre-sınırı: bağıl oran (aynı koşunun toplam süresine göre)
 
     def test_bekleyen_yokken_bekleme_eklenmez(self) -> None:
         with tempfile.TemporaryDirectory() as d, mock.patch.object(Kilit, "_uyu") as uyku:
@@ -132,15 +134,15 @@ class AdaletTest(unittest.TestCase):
         self.assertEqual(Kilit._bekleyenler, {})
 
     def test_yogun_cekismede_hizli(self) -> None:
-        """Yoklama 5 sn iken bekleyen ancak bırakma bildirimiyle 2 sn içinde alabilir."""
-        with tempfile.TemporaryDirectory() as d, mock.patch.object(Kilit, "yoklama", 5.0):
-            a = Kilit(Path(d), bekle=10)
+        """Bekleyen bırakma bildirimiyle uyanır: yoklama 30 sn iken yoklamayı beklemeden alır."""
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(Kilit, "yoklama", 30.0):
+            a = Kilit(Path(d), bekle=60)
             a.__enter__()
             sonuc: list[float] = []
 
             def b() -> None:
                 t0 = time.monotonic()
-                with Kilit(Path(d), bekle=10):
+                with Kilit(Path(d), bekle=60):
                     sonuc.append(time.monotonic() - t0)
 
             th = threading.Thread(target=b)
@@ -149,7 +151,7 @@ class AdaletTest(unittest.TestCase):
             a.__exit__(None, None, None)
             th.join()
             self.assertEqual(len(sonuc), 1)
-            self.assertLess(sonuc[0], 2.0)
+            self.assertLess(sonuc[0], Kilit.yoklama)  # süre-sınırı: sınanan davranış (bildirimsiz ilk yoklama 30 sn)
 
 
 if __name__ == "__main__":
