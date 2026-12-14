@@ -26,6 +26,10 @@ kapanış). Tek iş: o maddeyi yap ve kapat. yh komutu: `py -3.12 yh.py <komut>`
   (seçenekler sorunun gerçek cevapları, kalıp "Şimdi yap / Bekle" değil). `OTONOM` / `CEVAP` gelirse durma, o cevapla sür; yalnız
   `SOR` gelirse dur. Tam kural: `skills/yh/reference/beyin.md`.
 - Yeni iş bulunursa `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>"`.
+- Eksik yetenek: madde önce bir araç / betik / skill / motor yeteneği üretmeyi gerektiriyorsa zorlama, dosya yazmadan
+  çık; çıkış satırı tek satırda: `durum: kapanmadı · teşhis: geliştirme · neden: <ne eksik> · plan: <adım> | <adım>`
+  (en çok 5 adım, 100 karakter sınırı bu satıra uygulanmaz); motor geliştirme planını sıranın önüne koyar, plan
+  bitince madde yeniden denenir.
 - Güvenlik açığı (MOT-BAS-37c): yolda görülen açık, maddeyle ilgisiz olsa da, geçilmez, hemen kaydedilir:
   `yh sorun <ID> --tur guvenlik --ciddiyet kritik|yuksek|orta|dusuk --baslik "…" --belirti "<yer: nasıl>"`.
   Gizli değer (anahtar, parola) kayda yazılmaz. Öteki ciddiyetler yalnız kayıt, iş sürer; `kritik` maddeyi

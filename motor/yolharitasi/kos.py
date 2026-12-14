@@ -571,7 +571,16 @@ def bol_paketi(ayar: Ayar, h: Harita, m: Madde, neden: str, oturum: str = "") ->
     return "\n".join(st)
 
 
-TESHIS_SINIFLARI = {"kapi": "kapı", "bagimlilik": "bağımlılık", "buyuk": "büyük", "dis": "dış", "hata": "hata"}
+TESHIS_SINIFLARI = {
+    "kapi": "kapı", "bagimlilik": "bağımlılık", "buyuk": "büyük", "dis": "dış", "hata": "hata", "gelistir": "geliştirme",
+}
+# Kendini geliştirme (2026-12-15, kişi: "önce kendini geliştirsin, sonra baştaki sorunu çözsün"): madde için önce bir
+# araç / betik / skill / motor yeteneği üretilmeli. Motor P0 geliştirme planı açar (üst madde + sıralı adımlar), madde
+# plana bağlanır; plan bitince sorun kapanır, madde taze denemeyle döner. Plan adımı da takılırsa iç içe plan açılabilir;
+# GELISIM_DERINLIK katı aşan zincir döngü sayılır: engel sorunu + DUR.
+GELISIM_DERINLIK = 3
+GELISIM_ADIM = 5
+_GELISIM_ADLARI = ("gelistir", "gelistirme", "gelisim", "kendini gelistir", "yetenek", "eksik yetenek")
 _TR_ASCII = str.maketrans("ıİğĞüÜşŞöÖçÇ", "iigguussoocc")
 _TESHIS_DESENI = re.compile(r"(?:teşhis|teshis|TEŞHİS|TEŞHIS|Teşhis)\s*:\s*(.+)", re.IGNORECASE)
 
@@ -615,8 +624,8 @@ def teshis_durumu(ayar: Ayar, kimlik: str) -> tuple[str, bool]:
 
 
 def teshis_ayikla(metin: str) -> dict[str, str] | None:
-    """İşçinin teşhis satırı: `teşhis: <sınıf> · neden: … [· bagla: <ID>] [· bekle: …] [· soru: … · secenek: A | B ·
-    oneri: A]`. Sınıf tanınmazsa None."""
+    """İşçinin teşhis satırı: `teşhis: <sınıf> · neden: … [· bagla: <ID>] [· bekle: …] [· plan: <adım> | <adım>]
+    [· soru: … · secenek: A | B · oneri: A]`. Sınıf tanınmazsa None."""
     bul = _TESHIS_DESENI.search(metin)
     if not bul:
         return None
@@ -624,17 +633,32 @@ def teshis_ayikla(metin: str) -> dict[str, str] | None:
     if not parca:
         return None
     sinif = parca[0].translate(_TR_ASCII).lower().strip(" .`'\"")
-    sinif = "kapi" if sinif in ("kisi", "kapi") else sinif
+    sinif = "kapi" if sinif in ("kisi", "kapi") else "gelistir" if sinif in _GELISIM_ADLARI else sinif
     if sinif not in TESHIS_SINIFLARI:
         return None
     t = {"sinif": sinif}
     for x in parca[1:]:
         ad, _, deger = x.partition(":")
         ad = ad.strip().translate(_TR_ASCII).lower()
-        if deger.strip() and ad in ("neden", "bagla", "bekle", "soru", "secenek", "oneri"):
+        if deger.strip() and ad in ("neden", "bagla", "bekle", "soru", "secenek", "oneri", "plan"):
             t[ad] = deger.strip().strip("`")
     t.setdefault("neden", "")
     return t
+
+
+def plan_adimlari(deger: str) -> list[str]:
+    """Teşhisin `plan:` değeri: `|` ya da `;` ile ayrılmış sıralı adımlar (boşlar atılır, en çok GELISIM_ADIM)."""
+    adim = [" ".join(x.split()).strip(" .`'\"") for x in re.split(r"\s*[|;]\s*", deger or "")]
+    return [x[:150] for x in adim if x][:GELISIM_ADIM]
+
+
+def gelisim_derinligi(h: Harita, m: Madde) -> int:
+    """Madde kaçıncı kat geliştirme planının içinde (kendisi ya da atası `gelisim:: N` taşır); dışındaysa 0."""
+    d = 0
+    for x in (m, *h.atalar(m)):
+        with contextlib.suppress(TypeError, ValueError):
+            d = max(d, int(str(x.deger("gelisim") or 0)))
+    return d
 
 
 def teshis_paketi(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
@@ -663,9 +687,12 @@ def teshis_paketi(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
         "okuma: yh goster <ID>, maddenin dosyaları (grep -n, sed), test çıktısı (-q | tail -20); yazma yok",
         "sınıflar: kapı = kişinin onayı / kararı / eli gerekir (kişi yalnız bu sınıfta sorulur) · bağımlılık = önce başka"
         " açık madde bitmeli (bagla: <ID>) · büyük = tek oturuma sığmıyor, bölünmeli · dış = dışarıdan bir şey bekleniyor"
-        " (ağ, araç, hesap, başka depo; bekle: <ne>) · hata = kodda / testte hata ya da eksik; ayrı çözüm maddesi gerekir",
-        "kapanış: sözleşmenin `durum:` satırı yerine TEK satır `teşhis: <kapı|bağımlılık|büyük|dış|hata> · neden: <düz cümle>"
-        " [· bagla: <ID>] [· bekle: <ne>] [· soru: <kişiye soru> · secenek: <A> | <B> · oneri: <A>]`; yh bitti / yh kos"
+        " (ağ, araç, hesap, başka depo; bekle: <ne>) · hata = kodda / testte hata ya da eksik; ayrı çözüm maddesi gerekir"
+        " · geliştirme = önce bir araç / betik / skill / motor yeteneği üretilmeli (plan: <adım> | <adım>, en çok"
+        f" {GELISIM_ADIM}; motor planı sıranın önüne koyar, plan bitince madde yeniden denenir; hata da çok adımlıysa plan ver)",
+        "kapanış: sözleşmenin `durum:` satırı yerine TEK satır `teşhis: <kapı|bağımlılık|büyük|dış|hata|geliştirme>"
+        " · neden: <düz cümle> [· bagla: <ID>] [· bekle: <ne>] [· plan: <adım> | <adım>]"
+        " [· soru: <kişiye soru> · secenek: <A> | <B> · oneri: <A>]`; yh bitti / yh kos"
         " kaydet / yh sor / yh ekle YOK: kaydı sürücü ya da yönetici yapar, sınıfın işlemini motor",
     ]
     metin = "\n".join(st)
@@ -2662,6 +2689,21 @@ def _teshis_tabani_al(ayar: Ayar, kimlik: str) -> None:
     _taban_yaz(ayar, v)
 
 
+def _tabandan_degisen(ayar: Ayar, anahtar: str) -> list[str]:
+    """`anahtar` tabanından beri değişen dosyalar (harita, editör / durum dosyaları hariç); taban silinmez. Taban ya da
+    anlık görüntü yoksa boş (bilinmiyor)."""
+    taban = _taban_oku(ayar).get(anahtar)
+    simdi = _anlik(ayar) if taban is not None else None
+    if taban is None or simdi is None:
+        return []
+    harita = _harita_goreli(ayar)
+    return [
+        yol
+        for yol, oz in sorted(simdi.items())
+        if taban.get(yol) != oz and not yol.startswith(harita) and not any(s in f"/{yol}" for s in DENETIM_DISI)
+    ]
+
+
 def _teshis_degisenleri(ayar: Ayar, kimlik: str) -> list[str]:
     """Teşhis tabanından beri değişen dosyalar (harita klasörü ve editör / durum dosyaları hariç); taban silinir."""
     v = _taban_oku(ayar)
@@ -2768,6 +2810,9 @@ def _teshis_sonucu(ayar: Ayar, h: Harita, m: Madde, ozet: str, olcum: dict[str, 
     ad = TESHIS_SINIFLARI[sinif]
     baslik = f"yh kos teşhis ({ad}): {neden}"[:120]
     belirti = f"teşhis: {ad}{not_} · {neden} · denemeler: {gecmis}"[:600]
+    adimlar = plan_adimlari(t.get("plan", ""))
+    if sinif == "gelistir" or (sinif == "hata" and len(adimlar) > 1):
+        return _gelisim_plani(ayar, h, m, sinif, neden, adimlar, baslik, belirti, yaz)
     if sinif == "kapi":
         varsayilan, secenek, oneri = kapi_sorusu(m, f"kapı: kişi ({neden[:60]})")
         soru = t.get("soru") or varsayilan
@@ -2796,6 +2841,52 @@ def _teshis_sonucu(ayar: Ayar, h: Harita, m: Madde, ozet: str, olcum: dict[str, 
     r = islem.sorun(ayar, m.id, baslik, "engel", cozum="yeni", belirti=belirti, sinif="hata")
     yaz("hata", "cozum", sorun=r["sorun"], cozum=r.get("cozum"))
     return f"TEŞHİS {m.kod} hata: çözüm maddesi {r.get('cozum')} (P0, sorun {r['sorun']}){not_} · zincir sürer"
+
+
+def _gelisim_plani(
+    ayar: Ayar, h: Harita, m: Madde, sinif: str, neden: str, adimlar: list[str], baslik: str, belirti: str,
+    yaz: Callable[..., None],
+) -> str:
+    """Ayrı çözüm planı (geliştirme ya da çok adımlı hata): engel sorunu + P0 üst madde `Çözüm: …`, altında sıralı P0
+    adımlar (her adım öncekine bağlı); madde üst maddeye bağlanır. Adımlar bitince üst kendiliğinden biter, sorun
+    kapanır (`islem._bitti_kapat`), madde taze denemeyle sıraya döner. Adım yoksa tek çözüm maddesi (gerekirse BÖL)."""
+    from . import islem, olay
+
+    derin = gelisim_derinligi(h, m) + 1
+    if derin > GELISIM_DERINLIK:
+        if m.kutu != "!":
+            islem.sorun(
+                ayar, m.id, baslik, "engel", sinif=sinif,
+                belirti=f"{belirti} · geliştirme planı {GELISIM_DERINLIK} kat iç içe: döngü sayıldı, yeni plan açılmadı"[:600],
+            )
+        yaz(sinif, "derinlik", derinlik=derin)
+        return _dur(f"{m.kod}: geliştirme planı {GELISIM_DERINLIK} kat iç içe, yeni plan açılmadı; sorun açıldı (yh sorunlar)")
+    r = islem.sorun(ayar, m.id, baslik, "engel", cozum="yeni", belirti=belirti, sinif=sinif)
+    plan_id = Harita.yukle(ayar).sorunlar[r["sorun"]].cozum
+    assert plan_id
+    islem._alan(ayar, plan_id, "gelisim", str(derin))
+    islem._alan(ayar, plan_id, "sade", "Asıl işe dönmeden önce gereken yeteneği üretir")
+    onceki: list[str] = []
+    kodlar: list[str] = []
+    for i, adim in enumerate(adimlar, 1):
+        kimlik = islem.ekle(
+            ayar, None, f"{i}. {adim}", ust=plan_id, bagimli=onceki,
+            bulundu=m.id, alanlar={"oncelik": "P0", "gelisim": str(derin)},
+        )
+        onceki = [kimlik]
+        kodlar.append(str(Harita.yukle(ayar).madde(kimlik).kod))
+    plan_kod = Harita.yukle(ayar).madde(plan_id).kod
+    olay.yaz(
+        ayar.durum_dizini, "kos_gelisim", id=m.id, plan=plan_id, sorun=r["sorun"], adim=len(adimlar), derinlik=derin,
+        neden=neden[:200],
+    )
+    yaz(sinif, "plan", sorun=r["sorun"], cozum=plan_kod, adim=len(adimlar))
+    ad = "geliştirme" if sinif == "gelistir" else "hata"
+    adim_metni = f"{len(kodlar)} adım: {', '.join(kodlar)}" if kodlar else "tek adım"
+    return (
+        f"TEŞHİS {m.kod} {ad}: önce plan {plan_kod} ({adim_metni}; P0, sorun {r['sorun']}, kat {derin}) · plan bitince"
+        f" {m.kod} taze denemeyle döner · zincir sürer"
+    )
 
 
 def toplam_token(olcum: dict[str, Any]) -> int | None:
@@ -2885,7 +2976,8 @@ def _kaydet(
         v = _taban_oku(ayar)  # işçi teşhis yerine kapattı / soru açtı: teşhis tabanı artık gereksiz
         if v.pop(_teshis_anahtari(m.id), None) is not None:
             _taban_yaz(ayar, v)
-    ozet = " ".join(ozet.split())[:OZET_SINIRI]
+    tam_ozet = " ".join(ozet.split())
+    ozet = tam_ozet[:OZET_SINIRI]
     durum = h.etkin(m)
     if durum not in ("x", "-"):
         from . import ara
@@ -2936,6 +3028,11 @@ def _kaydet(
             _taban_yaz(ayar, v)
         olay.yaz(ayar.durum_dizini, "kos_kaydet", id=m.id, sonuc="soru", ozet=ozet or None, **olcum)
         return _dur(f"kişi: {m.kod} soru bekliyor (yh sor bekleyen_sorular)")
+    if (
+        (erken := teshis_ayikla(tam_ozet)) and erken["sinif"] == "gelistir" and not tdurum and m.kutu != "!"
+        and not (yazi_kaydi(ayar, m.id) or []) and not _tabandan_degisen(ayar, m.id)
+    ):  # eksik yetenek ilk denemede görüldü: iki kez boşa denemeden geliştirme planı sıranın önüne girer
+        return _teshis_sonucu(ayar, h, m, tam_ozet, olcum)
     olay.yaz(ayar.durum_dizini, "kos_deneme", id=m.id, sonuc="kapanmadi", ozet=ozet or None, **olcum)
     n = denemeler(ayar, m.id)
     if n < DENEME_SINIRI:
@@ -3139,6 +3236,10 @@ SOZLESME = (
     '`yh ara <KOD> "<yapılan>" --sirada "<sıradaki>"` de (dosya + test sonucu kısaca).\n'
     '- Yeni iş: `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>" --dosyalar "<yol,yol>"` '
     "(dosya listesi ver; vermezsen yalnız tahmin çıkar).\n"
+    "- Eksik yetenek: madde önce bir araç / betik / skill / motor yeteneği üretmeyi gerektiriyorsa zorlama, dosya yazmadan "
+    "çık; çıkış satırı tek satırda: `durum: kapanmadı · teşhis: geliştirme · neden: <ne eksik> · plan: <adım> | <adım>` "
+    "(en çok 5 adım, 100 karakter sınırı bu satıra uygulanmaz); motor geliştirme planını sıranın önüne koyar, plan "
+    "bitince madde yeniden denenir.\n"
     "- Güvenlik açığı (MOT-BAS-37c): yolda görülen açık, maddeyle ilgisiz olsa da, geçilmez, hemen kaydedilir: "
     '`yh sorun <ID> --tur guvenlik --ciddiyet kritik|yuksek|orta|dusuk --baslik "…" --belirti "<yer: nasıl>"`. '
     "Gizli değer (anahtar, parola) kayda yazılmaz. Öteki ciddiyetler yalnız kayıt, iş sürer; `kritik` maddeyi "

@@ -33,6 +33,7 @@ BILINEN_ALANLAR = frozenset(
         "dogrulama",
         "dosyalar",
         "bulundu",
+        "gelisim",
         "ust",
         "onay",
         "kanit",

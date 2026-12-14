@@ -20,6 +20,12 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- Koşuda kendini geliştirme planı: madde önce bir araç / betik / skill / motor yeteneği gerektiriyorsa işçi
+  `teşhis: geliştirme · neden: … · plan: <adım> | <adım>` döner (ilk denemede de olur, iki deneme beklenmez). Motor ayrı
+  bir P0 plan açar (üst madde + sıralı adımlar), asıl madde ona bağlanır ve plan sıranın önüne girer; son adım bitince plan
+  kendiliğinden biter, sorun kapanır, asıl madde taze denemeyle döner. Çok adımlı `hata` teşhisi de aynı planı açar. Plan
+  adımı takılırsa iç içe plan açılabilir; 3. kattan derini döngü sayılır, koşu durur. Çözüm üst maddeyse çocukları bitince
+  onun sorunu da artık kapanır.
 - Harita paneli sekmelere ayrıldı (MOT-HRT-55): Pano'da canlı koşu, senden beklenen, nerede kaldık, sorunlar, yol haritası
   ve ayrıntı birlikte; Genel bakış, Projeler, İşler ve kararlar, Araçlar ve Komutlar ayrı sekmede, paneller tam boy okunur.
   Sekmeler okla gezilir, son açılan sekme saklanır. Ekosistem Haritası artık çizilir (cytoscape panele yükleniyor), eklenti

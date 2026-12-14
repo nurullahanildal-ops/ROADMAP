@@ -138,7 +138,7 @@ turunun ikinci kaydı artık yeniden yazılmaz, deneme sayılmaz). `kaydet`: alt
 İkinci başarısız denemede `kaydet` DUR değil `TEŞHİS <kod>` döner, sorun açmaz. Sonraki `kos sonraki` aynı madde için `görev: TEŞHİS …`
 paketi verir (`kos_teshis_paket` olayı; deneme özetleri, kabul, dosyalar; model / efor TEKRAR kademesi). İşçi maddeyi yapmaz,
 dosya yazmaz, `yh bitti` / `kos kaydet` / `yh sor` / `yh ekle` çağırmaz; tek satır döner:
-`teşhis: <kapı|bağımlılık|büyük|dış|hata> · neden: <düz cümle> [· bagla: <ID>] [· bekle: <ne>] [· soru: … · secenek: A | B · oneri: A]`.
+`teşhis: <kapı|bağımlılık|büyük|dış|hata|geliştirme> · neden: <düz cümle> [· bagla: <ID>] [· bekle: <ne>] [· plan: <adım> | <adım>] [· soru: … · secenek: A | B · oneri: A]`.
 Yönetici bu satırı olduğu gibi `kos kaydet <ID> --ozet`e verir (160 sınırı teşhis satırına uygulanmaz). Motor sınıfı sorun kaydına
 (`sinif:` + olay) yazar ve işlemi kendisi yapar:
 
@@ -148,6 +148,13 @@ Yönetici bu satırı olduğu gibi `kos kaydet <ID> --ozet`e verir (160 sınır�
 - büyük: sorun yazılıp hemen kapanır (deneme sayacı sıfır), sonraki paket `görev: BÖL` (önceki bölme denemesi olsa da).
 - dış: `dis` sorunu, `bekle::` = `bekle:` (yoksa neden).
 - hata: engel sorunu + P0 `Çözüm: …` maddesi, madde ona bağlanır; çözüm bitince sorun kapanır, madde taze denemeyle başlar.
+  `plan:` iki adım ya da fazlaysa geliştirme gibi ayrı plan açılır.
+- geliştirme (kendini geliştirme, 2026-12-15): madde için önce bir araç / betik / skill / motor yeteneği üretilmeli. Ayrı plan:
+  engel sorunu + P0 üst madde `Çözüm: …` (`gelisim:: <kat>`), altında `plan:` adımları (en çok 5, P0, her adım öncekine bağlı);
+  madde üst maddeye bağlanır, plan sıranın önüne girer. Son adım bitince üst kendiliğinden biter, sorun kapanır, madde taze
+  denemeyle döner. Adım takılırsa onun teşhisi iç içe plan açabilir; 3. kattan derini döngü sayılır: engel sorunu + DUR.
+  İşçi eksik yeteneği ilk denemede görürse (dosya yazmadan) aynı satırı `durum:` satırıyla birlikte döner: iki deneme
+  beklenmez, plan hemen açılır (`kos_gelisim` olayı).
 
 Teşhis turunda dosya değiştiyse (tur tabanı `<id>#teshis`) ya da satır tanınmazsa eski yol: engel sorunu + DUR. Aynı turun ikinci
 kaydı `zaten kaydedildi` döner. Teşhis her sorun döngüsünde bir kez verilir; aynı döngüde iki deneme daha kapanmazsa (örn. büyük teşhisinden sonra
@@ -321,6 +328,10 @@ Aynısı `.claude/agents/yh-isci.md` gövdesinde (ikisi birlikte değişir); gec
   dal `yh/is/<KOD>`); yalnız orada yaz, ana köke ve öteki iş ağaçlarına dokunma. Commit sürücünün işidir, sen etme; sürücü
   birleştirir. Harita komutları (`yh bitti`, `yh ara` …) kasaya ana kökten yazar, aynen çalıştır.
 - Yeni iş bulunursa `yh ekle <alan> "başlık" --bulundu <ID> --sade "<düz cümle>"`.
+- Eksik yetenek: madde önce bir araç / betik / skill / motor yeteneği üretmeyi gerektiriyorsa zorlama, dosya yazmadan
+  çık; çıkış satırı tek satırda: `durum: kapanmadı · teşhis: geliştirme · neden: <ne eksik> · plan: <adım> | <adım>`
+  (en çok 5 adım, 100 karakter sınırı bu satıra uygulanmaz); motor geliştirme planını sıranın önüne koyar, plan
+  bitince madde yeniden denenir.
 - Güvenlik açığı (MOT-BAS-37c): yolda görülen açık, maddeyle ilgisiz olsa da, geçilmez, hemen kaydedilir:
   `yh sorun <ID> --tur guvenlik --ciddiyet kritik|yuksek|orta|dusuk --baslik "…" --belirti "<yer: nasıl>"`. Gizli değer
   (anahtar, parola) kayda yazılmaz. Öteki ciddiyetler yalnız kayıt, iş sürer; `kritik` maddeyi durdurur: kapatma,

@@ -395,6 +395,12 @@ def _bitti_kapat(
     )
     kapanan = _ustleri_kapat(ayar, m.id)
     sorun_sonuc = _cozum_bitti(ayar, m.id)
+    if kapanan:  # çözüm üst maddeyse (kos geliştirme planı) son çocuk bitince onun sorunu da kapanır
+        h = _yukle(ayar)
+        for u in h.atalar(h.madde(m.id)):
+            if u.kod in kapanan:
+                for ad, deger in _cozum_bitti(ayar, u.id).items():
+                    sorun_sonuc.setdefault(ad, []).extend(deger)
     from . import istek
 
     cozulen = istek.madde_bitti(ayar, m.id, kanit)  # MOT-KOS-37c: maddeden doğan istek çözüldü olur
