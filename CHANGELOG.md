@@ -20,6 +20,12 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- İşçi yalıtımı (P37): `[kos.yalitim] acik = true` iken işçi (claude / opencode) iş ağacında, Windows'ta Düşük bütünlük
+  düzeyinde ve bir Job Object içinde başlar: yazma yalnız iş ağacına ve geçici klasörüne (depo kökü, ana dal, kullanıcı
+  klasörleri işletim sistemince salt okunur), bellek ve süreç sayısı sınırlı, süre aşımında bütün süreç ağacı kapanır.
+  Yönetici izni, yeni kullanıcı ya da Windows özelliği gerekmez. Kurulamazsa işçi başlamaz; başka sistemde bekçi (süre
+  sınırı + korunan yerde değişiklikte işi durdurma). Ağ sınırı uygulanmıyor (yönetici ister). `yalitim.yalitim_var()`
+  (P04 için) ve `yh yalitim [--json]`. Karar notu: `docs/karar-P37-isci-yalitimi.md`.
 - İşçi ajan motoru seçilebilir (P03): `[kos] motor = claude | opencode` (varsayılan claude, eski davranış aynen).
   `motor/yolharitasi/ajan_motoru.py`: `ClaudeMotoru` bugünkü `claude -p` oturumu; `OpencodeMotoru`
   `opencode run <istem> --model <sağlayıcı/model> --format json` çalıştırır, NDJSON'dan son metni özet, `step_finish`

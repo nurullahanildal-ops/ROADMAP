@@ -3384,18 +3384,20 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
     else:
         ortam = oturum_ortami(hesap_sec(ayar))
     ortam = hedef_ortami(ortam)
+    from . import yalitim
+
+    isci: yalitim.Isci | None = None
+    gecici: Path | None = None
+    akis: dict[str, Any] = {"stdin": subprocess.PIPE, "stdout": subprocess.PIPE, "stderr": subprocess.STDOUT, "text": True,
+                            "encoding": "utf-8", "errors": "replace", "cwd": ayar.kod_kok}
     try:
-        p = subprocess.Popen(  # noqa: S603
-            komut,
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            cwd=ayar.kod_kok,
-            env=ortam,
-        )
+        if yalitim.acik(ayar):  # P37: iş ağacına yazar, süre / bellek / süreç sınırlı; kurulamazsa işçi başlamaz
+            isci, gecici = yalitim.baslat(ayar, komut, sn, ortam, **akis)
+            p = isci.surec
+        else:
+            p = subprocess.Popen(komut, env=ortam, **akis)  # noqa: S603
+    except YhHata as e:
+        return 2, f"{motor.ad} başlatılamadı: {e}"
     except OSError as e:
         return 127, f"{motor.ad} başlatılamadı: {e}"
     if yuva is not None:  # MOT-KOS-96: sağlık turu ölü / takılan işçiyi bu pid'le bulur
@@ -3405,6 +3407,8 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
 
     def kes() -> None:
         asildi.set()
+        if isci is not None:  # P37: bütün süreç ağacı (Job Object / süreç grubu)
+            isci.sonlandir(f"zaman aşımı ({sn} sn)")
         with contextlib.suppress(OSError):
             p.kill()
 
@@ -3445,8 +3449,14 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
     rc = p.wait()
     bitti.set()
     sayac.cancel()
+    if isci is not None:
+        isci.kapat()
+        if gecici is not None:
+            shutil.rmtree(gecici, ignore_errors=True)
     if asildi.is_set():
         return 124, f"zaman aşımı ({sn} sn)"
+    if isci is not None and isci.neden:
+        return yalitim.CIKIS_YALITIM, f"yalıtım işi durdurdu: {isci.neden}"
     ham = "".join(satirlar)
     if motor.ad == "claude":
         return rc, ham
