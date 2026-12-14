@@ -24,6 +24,11 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
   `--yeniden N` düşen modülü sonda tek başına yeniden koşar, geçerse "Kararsız (yeniden koşunca geçti)" yazar ve yeşil
   kalır; `--gh` düşen modüle `::error`, kararsıza `::warning` ve adım özeti tablosu yazar; `--ozet` JSON özet. GitHub ve
   Gitea CI bunu kullanır; ruff (0.17.7) ve mypy (2.4.1) sürümleri iki iş akışında sabit.
+- Rutinler (P10): `yh rutin ekle <ad> --zaman "her gun 08:30" --komut "yh …" | --istem "…" [--kanal ntfy|varez]`,
+  `listele`, `sil`, `kos`. Zaman: `her gun HH:MM`, `<gün adı> HH:MM`, `her N saat`, `her N dakika`. Kayıtlar
+  `yol-haritasi/rutinler.md`'de. `yh rutin kos` dakikada bir vakti geleni koşar (kaçırılan dakikayı 10 dk geriye kadar
+  yakalar), aynı rutin aynı dakikada iki kez koşmaz (kilit + son koşu kaydı), her koşu olay günlüğüne yazılır. Komut
+  yalnız `yh …` olabilir. Windows görevi `yh rutin gorev` ile gösterilir, `--onay` ile kurulur (kendiliğinden kurulmaz).
 - `yh gorevler [--json]` (P08): bütün kayıtlı projelerin (bulunulan proje, şirket deposunda `projeler/` kardeşleri,
   `[[motor]]` kayıtları) açık işleri dört grupta: çalışıyor, seni bekliyor (`[?]`, kutudaki soru, `kisi::`, onay kapısı),
   durdu (`[!]` ya da açık sorun), son 24 saatte biten. Her satırda proje, kod, başlık, neyi beklediği (tek cümle) ve
@@ -146,6 +151,8 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 - Canlı koşu kaydı (`kos_canli.json`) Windows'ta yer değiştirirken okuyucu boş kayıt görüyor, yazıcı tek denemede
   vazgeçiyordu: yuva özeti boş görünüyor, oku-değiştir-yaz çağıranları öteki alanları silebiliyordu. Okuyucu ve
   yazıcı kısa arayla yeniden dener; dosya gerçekten yoksa okuyucu beklemeden boş döner.
+- Kilit adaleti (`test_olay_kilit` CI 3.12 düşüşü): bırakan yeniden isterken bekleyene sıra verir (bekleyen yokken
+  gecikme yok); kilit dosyasının bayat okuması seyrekleşti.
 - Windows'ta not yer değiştirirken okuyucu hedefi bir an "yok" görüyordu (CI, Python 3.11): okuyucu, yazıcının
   geçici dosyası duruyorsa yeniden dener; gerçekten olmayan not eskisi gibi hemen hata verir.
 - Paralel koşuda kaybolan `[x]` (P02, test_limit_dur_71d kararsızlığı): sürücünün bazı yolları harita notunu kilitsiz
