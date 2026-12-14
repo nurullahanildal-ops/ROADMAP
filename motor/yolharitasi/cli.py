@@ -11,7 +11,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from . import __version__, ag, gorunum, islem, kalip, kurulum, olay
+from . import __version__, ag, gorunum, islem, kalip, kurulum, olay, sozlesme
 from .ayar import Ayar, kok_bul, yukle
 from .bicim import Madde
 from .dogrula import dogrula
@@ -505,6 +505,21 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument(
         "--sahipsiz", nargs="*", default=None, metavar="YOL", help="uygula: sahipsizleri de commit'le (YOL: yalnız onlar)"
     )
+    k = alt.add_parser("motor", help="işçi motorları: durum (OmniRoute, OpenCode, Claude limit; salt okur, P05)")
+    k.add_argument("eylem", choices=["durum"])
+    k.add_argument("--json", action="store_true", help="durumu JSON olarak yaz")
+    k = alt.add_parser("eval", help="model değerlendirme: görev seti, yeterlilik, karşılaştırma (P32)")
+    k.add_argument("eylem", nargs="?", choices=["yeterlilik", "karsilastir"], default=None,
+                   help="boş: görevleri koş; yeterlilik: koş (ya da --sonuc) ve yeterli.json'a yaz; karsilastir A B")
+    k.add_argument("dosyalar", nargs="*", default=[], help="karsilastir: iki sonuç (dosya adı ya da başı)")
+    k.add_argument("--motor", choices=["claude", "opencode"], default=None, help="yoksa [kos] motor")
+    k.add_argument("--model", default="", help="model (opencode'da sağlayıcı/model ya da haiku|sonnet|opus)")
+    k.add_argument("--efor", default="medium")
+    k.add_argument("--gorev", action="append", default=None, metavar="AD", help="yalnız bu görev(ler); tekrarlanabilir")
+    k.add_argument("--sure", type=float, default=None, help="görev başına süre sınırı (sn); yoksa gorev.toml")
+    k.add_argument("--dizin", default=None, help="görev klasörü; yoksa deponun degerlendirme/ klasörü")
+    k.add_argument("--sonuc", default=None, help="yeterlilik: yeniden koşmadan bu sonucu kullan")
+    k.add_argument("--json", action="store_true", help="sonucu JSON olarak yaz")
     k = alt.add_parser("geri-al", help="son eylemleri geri al: tersi kayıtlı olanlar (git revert); birleştirmeye öneri (P29)")
     k.add_argument("--son", type=int, default=1, metavar="N", help="son N eylem (varsayılan 1)")
     k.add_argument("--kimlik", default=None, metavar="E-NNNN", help="yalnız bu eylem")
@@ -2102,6 +2117,7 @@ def _durum_verisi(a: argparse.Namespace) -> dict[str, Any]:
     s = gorunum.sayilar(h)
     sirada = imlec(h)
     return {
+        "sozlesme": sozlesme.SURUM,
         "sema": DURUM_SEMA,
         "var": True,
         "uretildi": olay.simdi(),
@@ -2142,6 +2158,7 @@ def _projeler_verisi(a: argparse.Namespace) -> dict[str, Any]:
     # günlüksüz okuma (EKO-VRZ-5a): `katalog.projeler` varsayılan olarak bozuk kayıtta olay günlüğüne yazar
     kat = katalog.projeler(_ayar(a).harita / "eko", gunluk=False)
     return {
+        "sozlesme": sozlesme.SURUM,
         "sema": PROJELER_SEMA,
         "var": True,
         "uretildi": olay.simdi(),
@@ -2156,7 +2173,8 @@ def _durum_json(a: argparse.Namespace) -> int:
     try:
         veri, kod = (_projeler_verisi if projeler else _durum_verisi)(a), 0
     except (YhHata, OSError, ValueError) as e:
-        veri, kod = {"sema": PROJELER_SEMA if projeler else DURUM_SEMA, "var": False, "neden": str(e)}, 2
+        veri, kod = {"sozlesme": sozlesme.SURUM, "sema": PROJELER_SEMA if projeler else DURUM_SEMA, "var": False,
+                     "neden": str(e)}, 2
     print(json.dumps(veri, ensure_ascii=False))
     return kod
 
@@ -2412,6 +2430,51 @@ def _ice_kapsam_ayarla(a: argparse.Namespace, ayar: Ayar) -> int:
     return 0
 
 
+def _motor(a: argparse.Namespace, ayar: Ayar) -> int:
+    """`yh motor durum [--json]` (P05): salt okur; OMNIROUTE_API_KEY çıktıya yazılmaz."""
+    from . import motor_durum
+
+    d = motor_durum.durum(ayar)
+    print(json.dumps(d, ensure_ascii=False, indent=1) if a.json else motor_durum.metin(d))
+    return 0
+
+
+def _eval(a: argparse.Namespace, ayar: Ayar) -> int:
+    """`yh eval [yeterlilik | karsilastir A B]` (P32)."""
+    from . import degerlendirme as dg
+
+    if a.eylem == "karsilastir":
+        if len(a.dosyalar) != 2:
+            raise YhHata("yh eval karsilastir A B: iki sonuç gerekir")
+        print(dg.karsilastir(dg.sonuc_oku(ayar, a.dosyalar[0]), dg.sonuc_oku(ayar, a.dosyalar[1])))
+        return 0
+    if a.dosyalar:
+        raise YhHata(f"yh eval: beklenmeyen argüman {' '.join(a.dosyalar)}")
+    if a.eylem == "yeterlilik" and not a.model:
+        raise YhHata("yh eval yeterlilik --model X: model gerekir")
+    if a.eylem == "yeterlilik" and a.sonuc:
+        sonuc = dg.sonuc_oku(ayar, a.sonuc)
+        if str(sonuc.get("model")) != a.model:
+            raise YhHata(f"sonuç {sonuc.get('model')!r} modelinin, istenen {a.model!r}")
+    else:
+        gorevler = dg.gorevleri_yukle(Path(a.dizin) if a.dizin else None, a.gorev)
+
+        def bildir(g: dict[str, Any]) -> None:
+            if not a.json:
+                print(dg.gorev_satiri(g), flush=True)
+
+        sonuc = dg.degerlendir(ayar, a.motor, a.model, a.efor, gorevler, sure=a.sure, bildir=bildir)
+    if a.json:
+        print(json.dumps(sonuc, ensure_ascii=False, indent=1))
+    else:
+        print(f"{sonuc.get('motor')} · {sonuc.get('model')} · {dg.ozet_satiri(sonuc)}")
+        if sonuc.get("dosya"):
+            print(f"kayıt: eval/{sonuc['dosya']}")
+    if a.eylem == "yeterlilik":
+        ok, gerekce = dg.yeterlilik_yaz(ayar, sonuc)
+        print(f"yeterlilik {a.model}: {'yeterli' if ok else 'yetersiz'} · {gerekce}")
+        return 0 if ok else 1
+    return 0
 def _geri_al(a: argparse.Namespace, ayar: Ayar) -> int:
     """`yh geri-al [--son N] [--kimlik X] [--liste]` (P29). Force push hiçbir yoldan koşmaz (eylem.yasak_nedeni)."""
     from . import eylem
@@ -2427,6 +2490,10 @@ def _geri_al(a: argparse.Namespace, ayar: Ayar) -> int:
 def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
     from . import katman
 
+    if a.komut == "motor":
+        return _motor(a, ayar)
+    if a.komut == "eval":
+        return _eval(a, ayar)
     if a.komut == "geri-al":
         return _geri_al(a, ayar)
     if a.komut in ("ice", "kapsam", "ayarla"):

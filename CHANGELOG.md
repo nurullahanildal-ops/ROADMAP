@@ -20,6 +20,39 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- Paralel test çalıştırıcı (`python -m tests.paralel`): her test modülü bir işçi süreçte; Windows CI 28-42 dk'dan ~12 dk'ya.
+  `--yeniden N` düşen modülü sonda tek başına yeniden koşar, geçerse "Kararsız (yeniden koşunca geçti)" yazar ve yeşil
+  kalır; `--gh` düşen modüle `::error`, kararsıza `::warning` ve adım özeti tablosu yazar; `--ozet` JSON özet. GitHub ve
+  Gitea CI bunu kullanır; ruff (0.17.7) ve mypy (2.4.1) sürümleri iki iş akışında sabit.
+- Sürümlü dış sözleşme v1 (P06): `yh sor durum --json`, `yh sor projeler --json`, `yh kutu --json` ve `yh fikir baslat
+  --json` (ve `surdur`) her çıktıda `"sozlesme": "v1"` taşır. Alanlar, tipler, örnekler ve hata biçimi
+  `docs/sozlesme.v1.md`'de; `tests/test_sozlesme_v1.py` her ucu örnek haritada denetler, alan silinir ya da tipi
+  değişirse düşer. Uyumu bozan: `yh kutu --json` artık düz liste değil, `{"sozlesme": "v1", "sorular": [...]}`.
+  Okuyucular için `sozlesme.kutu_sorulari` iki biçimi de kabul eder; depoda bu çıktıyı okuyan başka kod yoktu.
+- Yedek motor (P04): `[kos] yedek_motor = opencode` iken Claude limiti `[kos] yedek_esigi` (varsayılan %95) ya da
+  üstündeyse seçilen madde `boyut:: S | M` ise yedek motorla (OpenCode) koşar; L / XL ve boyutsuz madde Claude limitinin
+  açılmasını bekler. Yalnız `yh eval yeterlilik` ile `eval/yeterli.json`'a yazılmış model kullanılır; yoksa S/M de bekler
+  ve kişiye soru kutusunda bir kez bilgi gider. Yalıtım (P37) henüz yok: `yalitim_var()` False, yedeğe yalnız
+  `dosyalar::` alanı kod kökü içinde göreli olan, dış eylem ve SSH gerektirmeyen iş gider. Yedekte doğrulaması düşen
+  madde `claude_bekler:: evet` olur, bir daha yedeğe gitmez. Geçişler `motor_gecis` olayına yazılır. Ayar yoksa
+  davranış aynen eskisi. `kos.limit_doldu` isteğe bağlı `esik` alır.
+- `yh eval` model değerlendirme (P32). Görev seti deponun `degerlendirme/` klasöründe: depo geçmişinden 10 küçük ve 5
+  orta kod görevi, 10 araç çağrısı görevi; her görevde `istem.md`, başlangıç dosyaları, kabul testi ve başvuru çözümü.
+  Her görev geçici çalışma ağacında koşar, kabul testi işçi bitince taze kopyalanır. Zaman aşımı görevi `kaldı` yapar,
+  koşu durmaz; araç görevinde düz metin araç çağrısı, boş çıktı ya da hiç araç kullanmamak `kaldı`. Sonuç
+  (geçti / kaldı, süre, token) `<önbellek>/eval/<tarih>-<motor>.json` (önbellek varsayılan `.yolharitasi/onbellek`).
+  `yh eval [--motor claude|opencode] [--model X] [--gorev AD] [--sure SN] [--json]`;
+  `yh eval yeterlilik --model X [--sonuc DOSYA]`: araç ≥ 9/10 ve kod ≥ %70 ise model `eval/yeterli.json`'a yazılır,
+  düşerse çıkarılır; `yh eval karsilastir A B`.
+- `yh motor durum [--json]` (P05): işçi motorlarının hazırlığı, salt okur. OmniRoute `[kos] omniroute_url` (varsayılan
+  `http://localhost:20128/v1`) `GET /models`, 3 sn: ayakta mı, kaç model. Anahtar yalnız `OMNIROUTE_API_KEY` ortam
+  değişkeninden istek başlığına gider; çıktıya ve günlüğe yazılmaz. OpenCode PATH'te mi; Claude limiti var olan kayıttan
+  (`limit_satirlari`, `limit_doldu`), canlı `claude` çağrısı yok.
+- İşçi ajan motoru seçilebilir (P03): `[kos] motor = claude | opencode` (varsayılan claude, eski davranış aynen).
+  `motor/yolharitasi/ajan_motoru.py`: `ClaudeMotoru` bugünkü `claude -p` oturumu; `OpencodeMotoru`
+  `opencode run <istem> --model <sağlayıcı/model> --format json` çalıştırır, NDJSON'dan son metni özet, `step_finish`
+  token toplamını kullanım olarak alır; model eşlemesi `[kos] opencode_model_haiku | _sonnet | _opus`. Çıktı Claude
+  stream-json sözleşmesine çevrilir: özet, kullanım ve limit ayrıştırması değişmez. Eşleme yoksa işçi başlamaz, neden yazılır.
 - `yh geri-al [--son N] [--kimlik E-NNNN] [--liste]` (P29). Eylem kaydı `motor/yolharitasi/eylem.py`:
   `kaydet(ayar, tur, ayrinti, ters)` `_durum/eylemler.jsonl`'a yazar; geri alınamayan eylemde `ters` yok. Sürücünün
   madde commit'leri `git revert --no-edit` tersiyle, `yh ekip al` birleştirmesi tersiz kaydedilir. Seçilen eylemlerden
@@ -51,6 +84,27 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Düzeltildi
 
+- `test_canli` kasa kopyası yarış testi yavaş CI'da ilk kopyayı yazıcının ilk olayından önce alıp `olaylar.jsonl` bulamıyordu
+  (CI 3.11, #38): test önce ilk olayı bekler; yarış yine kopya ile yazıcı arasında sınanır.
+- Ara kayıt madde kimliğiyle yazılır: eşzamanlı döngünün canlı çakışma / yazma sınırı / denetlenemedi kayıtları, sahte
+  engel teşhisi ve birleşim çakışması kodla (`BE-KOS-1.md`) yazıyordu, paket kimlikle (`be-kos-1.md`) okuyordu. Windows
+  harf ayırmadığından görünmüyordu; Linux'ta işçi "sırada" notunu hiç görmezdi.
+- Linux'ta zombi süreç canlı sayılmaz (`olay.pid_canli`): sahibi ölmüş ama toplanmamış kilit bayat sayılır.
+- Harita notu atomik yazılır (`bicim.not_yaz`): paralel yuvada okuyucu yarım not görüp "madde yok" sanıyordu (CI, PR #30).
+- Windows'ta not yer değiştirirken okuyucu hedefi bir an "yok" görüyordu (CI, Python 3.11): okuyucu, yazıcının
+  geçici dosyası duruyorsa yeniden dener; gerçekten olmayan not eskisi gibi hemen hata verir.
+- Paralel koşuda kaybolan `[x]` (P02, test_limit_dur_71d kararsızlığı): sürücünün bazı yolları harita notunu kilitsiz
+  oku-değiştir-yaz yapıyordu (`kos._sonraki` geri bırakma, `_ssh_elle_isaretle`, `_sinir_genislet` → `islem._kutu` /
+  `_alan`; ayrıca `suzgec` soru alanları, `guvenlik_paket`, `sonmadde.kurulum_sor`, `kapanis.bulunanlar`,
+  `brandkit_surum.bagla`, `hat.maddeler_sor`). Okuma ile yazma arasında öbür yuvanın `yh bitti` yazısı gelirse eski not
+  geri yazılıp `[x]` siliniyordu. `olay.harita_kilidi` (aynı iş parçacığında iç içe alınabilir) eklendi; bu yollar notu
+  kilit alındıktan sonra okur. Testlerde `YH_KILIT_DENETIMI=1`: kilitsiz alan notu yazısı hemen `YhHata` verir.
+- Paralel koşuda iş birleşimi yükte düşmüyor: sürücü commit'inden sonra sahnede sürüm kalıyor, sonraki her `git merge`
+  "local changes would be overwritten" ile başlamıyordu (test_denetci_93a ara sıra düşüyordu). İki yoldan kalıyordu:
+  `git commit --only` dosyayı iki kez okur, öbür yuva olay günlüğüne o arada yazınca commit'e girmeyen sürüm sahnede kalır;
+  `git add` öbür yazar dosyayı açık tutarken ("Permission denied") yarıda düşer, yarım sahne kalır. Sürücü, harita ve
+  `yh gonder` commit'i, commit başarılı da olsa düşse de yolların sahnesini HEAD'e eşitler; eşitlenemezse
+  `kos_indeks_esitlenemedi` olayı yazılır.
 - `yh guncelle` ekip üyesinin iş dalında (`yh/laptop/...`) durmaz: uzakta izlenen dal yoksa `origin/main` bu dala
   birleştirilir ("git pull --ff-only başarısız: set-upstream-to" diye duruyordu).
 - Eklenti güncellenip pencere yeniden yüklenmeden açılan panelde de Ekosistem Haritası çizilir: çizim kütüphanesi

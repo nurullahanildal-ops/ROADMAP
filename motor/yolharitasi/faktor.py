@@ -240,6 +240,8 @@ def bagla(ayar: Ayar, n: Any, maddeler: list[Any]) -> list[tuple[str, str]]:
     MOT-BAS-44c: kaynağı UI/UX planı olan (yeni ya da önceden bağlı) maddeye, `[tasarim] surum` varsa ve madde
     `brandkit::` taşımıyorsa sürüm de yazılır (gözden geçir maddesi hariç);
     tasarım dili değişince bu maddeler gözden geçir listesine girer (44b).
+
+    P02: çağıran harita kilidini tutar ve `n`'yi kilit alındıktan sonra okur (yoksa öbür yazıcının yazısı geri silinir).
     """
     from .bicim import alan_yaz, not_yaz
     from .brandkit_surum import ALAN, GOZDEN, ayarli

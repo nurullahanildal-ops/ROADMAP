@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from yolharitasi import bicim, olay
 from yolharitasi.ayar import Ayar, yukle
 from yolharitasi.dosya import gecici_sil
 from yolharitasi.harita import Harita
@@ -160,3 +161,14 @@ class KasaTesti(unittest.TestCase):
 
     def not_yaz(self, goreli: str, metin: str) -> None:
         (self.kok / "yol-haritasi" / goreli).write_text(metin, encoding="utf-8", newline="\n")
+
+
+def elle_yaz(yol: Path, satirlar: list[str]) -> None:
+    """Test kurgusu: notu kişinin elle düzenlemesi gibi yazar. Testlerde kilitsiz alan notu yazısı reddedilir
+    (`bicim.KILIT_DENETIMI`, P02); kurgu yazısı da harita kilidi altında yapılır."""
+    durum = next((u.parent / "_durum" for u in Path(yol).parents if u.name == "alanlar"), None)
+    if durum is None:
+        bicim.not_yaz(yol, satirlar)
+        return
+    with olay.harita_kilidi(durum):
+        bicim.not_yaz(yol, satirlar)

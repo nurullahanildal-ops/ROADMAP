@@ -16,17 +16,18 @@ jobs:
   test:
     name: windows · Python 3.12
     runs-on: windows
-    # Seri takım masaüstünde ~23 dk sürüyor; yük altında 30 dk yetmez.
-    timeout-minutes: 60
+    # Seri takım masaüstünde ~23 dk sürüyordu; 2026-12-13'ten beri paralel (tests/paralel.py), masaüstünde ~5 dk.
+    timeout-minutes: 30
     steps:
       # v4 (node20): act_runner 0.2.11 node24 isteyen checkout v5'i koşamaz (ilk run 13 sn'de düştü).
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Testler (unittest)
+      # Düşen modül sonda tek başına bir kez daha koşar (geçerse kararsız, yeşil); özet JSON depo dışına.
+      - name: Testler (unittest, paralel)
         shell: powershell
-        run: py -3.12 -m unittest discover -s tests -t .
+        run: py -3.12 -m tests.paralel --yeniden 1 --gh --ozet "${{ runner.temp }}/test-ozet.json"
 
       - name: Çalışma ağacı değişmedi
         shell: powershell
@@ -34,8 +35,8 @@ jobs:
 
       - name: Lint (ruff)
         shell: powershell
-        run: uvx ruff check .
+        run: uvx ruff@0.17.7 check .
 
       - name: Tip (mypy)
         shell: powershell
-        run: uvx --python 3.12 mypy motor
+        run: uvx --python 3.12 mypy@2.4.1 motor

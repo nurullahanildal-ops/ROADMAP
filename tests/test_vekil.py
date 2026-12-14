@@ -10,11 +10,11 @@ from pathlib import Path
 from typing import Any
 from unittest import mock
 
-from tests.ornek import KasaTesti
+from tests.ornek import KasaTesti, elle_yaz
 from tests.test_ekip_kos import EkipKurulum, git
 from yolharitasi import bilgi, ekip_kos, ekip_uzak, kos, kutu, olay, suzgec, vekil
 from yolharitasi.ayar import Ayar, yukle
-from yolharitasi.bicim import alan_yaz, kutu_degistir, not_yaz
+from yolharitasi.bicim import alan_yaz, kutu_degistir
 from yolharitasi.harita import Harita
 
 ID = "ui-ajn-2b"
@@ -26,12 +26,12 @@ def soru_koy(
     """Süzgeçten geçmeden `[?]` olmuş soru (vekil açılmadan önce sorulmuş gibi). `oneri=""`: önerisiz soru."""
     m = Harita.yukle(ayar).madde(ID)
     kutu_degistir(m.alan.satirlar, m, "?")
-    not_yaz(m.alan.yol, m.alan.satirlar)
+    elle_yaz(m.alan.yol, m.alan.satirlar)
     suzgec.soru_alanlari_yaz(ayar, ID, soru, list(secenekler), secenekler[0] if oneri is None else oneri)
     for ad, deger in alanlar.items():
         m = Harita.yukle(ayar).madde(ID)
         alan_yaz(m.alan.satirlar, m, ad, deger)
-        not_yaz(m.alan.yol, m.alan.satirlar)
+        elle_yaz(m.alan.yol, m.alan.satirlar)
 
 
 class _Ev:
@@ -72,7 +72,7 @@ class VekilGecisTesti(_Ev, KasaTesti):
         soru_koy(self.ayar, "Liste kaç gün tutulsun?")
         m = Harita.yukle(self.ayar).madde(ID)
         kutu_degistir(m.alan.satirlar, m, "x")
-        not_yaz(m.alan.yol, m.alan.satirlar)
+        elle_yaz(m.alan.yol, m.alan.satirlar)
         kutu.ekle("baska", self.kok.parent, "Öteki proje?", ["a", "b"], "a", madde=ID)
         kutu.ekle(self.kok.name, self.kok, "Fikir sorusu?", ["a", "b"], "a", madde="F-0001")
         self.assertEqual(suzgec.kutu_bayat_kapat(self.ayar), 1)
@@ -353,7 +353,7 @@ class EkipVekilTesti(_Ev, EkipKurulum):
         git(self.laptop, "checkout", "--quiet", "-B", "elle", "origin/main")
         m = Harita.yukle(self.lap).madde(ID)
         kutu_degistir(m.alan.satirlar, m, "x")
-        not_yaz(m.alan.yol, m.alan.satirlar)
+        elle_yaz(m.alan.yol, m.alan.satirlar)
         git(self.laptop, "commit", "--quiet", "-am", "elle kapatma")
         git(self.laptop, "push", "--quiet", "origin", "elle:main")
         self.assertNotEqual(self.harita().madde(ID).kutu, "x", "yerel harita henüz eski")
