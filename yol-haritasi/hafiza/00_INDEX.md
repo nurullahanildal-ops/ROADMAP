@@ -2,7 +2,6 @@
 
 Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde).
 
-- [[Durdur basılınca koşu yine sonraki maddeye geçti]] — Kişi Durdur'a bastı, dur isteği yazıldı; madde motor kodunu değiştirince sürücü 
 - [[Önceden var olan test hatasında kanıta eşit olmayan NM yazma]] — yh bitti 'testler geçmemiş: 1670/1671' ile reddediyor, madde kapanmıyor
 - [[Zincir adımı çıktısına değişken blok koyma sonraki adımlar b]] — yh yarim <eylem> çıktısına yeni bilgi (ör. önce / sonra kıyası, zaman) eklenince
 - [[git-town bu makinede kurulamıyor (winget yok, exe Uygulama D]] — winget install git-town: No package found; GitHub sürümü git-town.exe çalıştırıl
@@ -119,3 +118,4 @@ Eski dersler `arsiv/00_INDEX.md`'de (açılışta okunmaz; notları bu klasörde
 - [[Paylasilan not yerinde yazilinca paralel okuyucu yarim dosya]] — CI Windows'ta arada 'madde yok: BE-YUV-2' (test_surucu_ozet_yazar); yerelde tek 
 - [[Paralel koşuda harita notu kilitsiz oku-yaz x siler]] — test_limit_dur_71d ara sıra düşer: iki yuva bitirince bir maddenin [x]'i kaybolu
 - [[commit --only sonrası sahnede sürüm kalınca sonraki git merg]] — Paralel koşuda yükte iş birleşimi 'Your local changes to the following files wou
+- [[Gerçek cihaz denemesi 2026-12-15 Aşama 1-4]] — Aşama 1-4 gerçek cihazda: çalışan, yarım ve hatalı özellikler; düzeltme dalları
