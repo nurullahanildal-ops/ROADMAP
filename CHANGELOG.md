@@ -85,6 +85,11 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
   Erişilemeyen hedef atlanır ve raporlanır; saklama 14 gün / 8 hafta / 12 ay. `dene` son yedeği açar, sha256'ları
   doğrular, açılan kopyada `yh dogrula` koşar, sonucu `.yolharitasi/onbellek/yedek_deneme.json`'a yazar. Zamanlanmış
   görev betiği `araclar/yedek-gorev.ps1` hazır, kurulmaz.
+- `yh doktor [--json]` (P31): son tam takım, gece koşusu, takılı işler (`BAYAT_SN`), disk, olay günlüğü boyutu,
+  OmniRoute / OpenCode / LM Studio, son yedek ve denemesi tek raporda. Kurulmamış parça "henüz yok" diye yazılır, sorun
+  sayılmaz; her sorunun tek satır Türkçe önerisi var, sorunsuzsa "Her şey yolunda". Kritik sorun `kanal.gonder` ile
+  kişiye gider (aynı gün aynı sorun bir kez; `--bildirimsiz` kapatır). Denetimler `eko/saglik.py` içinde eklenebilir
+  bir listedir (`DENETIMLER`).
 - Harita paneli sekmelere ayrıldı (MOT-HRT-55): Pano'da canlı koşu, senden beklenen, nerede kaldık, sorunlar, yol haritası
   ve ayrıntı birlikte; Genel bakış, Projeler, İşler ve kararlar, Araçlar ve Komutlar ayrı sekmede, paneller tam boy okunur.
   Sekmeler okla gezilir, son açılan sekme saklanır. Ekosistem Haritası artık çizilir (cytoscape panele yükleniyor), eklenti

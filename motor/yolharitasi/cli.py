@@ -664,6 +664,9 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--surekli", action="store_true", help="nabiz: aralıkla yazmayı sürdür (Ctrl+C ile durur)")
     k.add_argument("--aralik", type=float, default=30.0, help="nabiz --surekli: kaç saniyede bir (en az 1)")
     k.add_argument("--json", action="store_true", help="makine okur biçim")
+    k = alt.add_parser("doktor", help="genel sağlık: testler, koşu, takılı işler, disk, günlük, araçlar, yedek (P31)")
+    k.add_argument("--json", action="store_true", help="makine okur biçim")
+    k.add_argument("--bildirimsiz", action="store_true", help="kritik sorunda bile kanala bildirim gönderme")
     k = alt.add_parser("teshis", help="ters giden konuya olay günlüğünden kanıtlı ölçüm özeti, en çok 4 KB (MOT-SRG-13b)")
     k.add_argument("konu", nargs="*", help="şikâyet sözcükleri (ör. yavaşladı, ret tekrar); ilgili ölçü önde")
     k.add_argument("--gun", type=int, default=7, help="son kaç gün (0: tüm günlük; varsayılan 7)")
@@ -1482,6 +1485,18 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             print(_json.dumps(olculen, ensure_ascii=False) if a.json else nabiz.satir(olculen))
         else:
             print(_json.dumps(nabiz.oku(ayar), ensure_ascii=False) if a.json else nabiz.durum_metni(ayar))
+    elif a.komut == "doktor":
+        import json as _json
+
+        from .eko import saglik as _saglik
+
+        bulgular = _saglik.doktor(ayar)
+        bildirildi = False if a.bildirimsiz else _saglik.kritik_bildir(ayar, bulgular)
+        if a.json:
+            print(_json.dumps(_saglik.doktor_json(bulgular, bildirildi), ensure_ascii=False))
+        else:
+            print(_saglik.doktor_metni(bulgular) + ("\n  (kritik sorun kanala bildirildi)" if bildirildi else ""))
+        return 1 if _saglik.genel_durum(bulgular) == _saglik.KRITIK else 0
     elif a.komut == "teshis":
         import json
 
