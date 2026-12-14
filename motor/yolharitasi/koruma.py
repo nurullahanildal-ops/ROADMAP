@@ -307,6 +307,27 @@ def ayar_yazma_nedeni(komut: str) -> str | None:
     )
 
 
+# P09: onay kuralları dosyası yalnız `yh onay degistir` ile değişir; komutla yazma, kopyalama, taşıma, silme reddedilir.
+_ONAY_YOLU = r"""["']?(?:[^\s"'<>|;&]*[\\/])?kurallar[\\/]+onay\.md(?![\w.])"""
+_ONAY_YAZAN = re.compile(
+    rf"""(?:>{{1,2}}|\btee\s+(?:-a\s+)?|\b(?:Set-Content|Add-Content|Out-File|Clear-Content)\s+(?:-(?:Path|FilePath|LiteralPath)\s+)?)\s*{_ONAY_YOLU}"""
+    rf"""|\b(?:mv|rm|del|Move-Item|Remove-Item|Rename-Item|sed\s+-i|truncate)\b[^;&|\n]*{_ONAY_YOLU}"""
+    rf"""|\b(?:cp|copy|Copy-Item)\b[^;&|\n]*\s{_ONAY_YOLU}\s*(?:$|[;&|\n])"""  # kopyada yalnız hedef olarak
+    rf"""|{_ONAY_YOLU}[^;&|\n]*\.write_(?:text|bytes)\(|\bopen\(\s*{_ONAY_YOLU}["']?\s*,\s*["'][wax+]""",
+    re.IGNORECASE,
+)
+
+
+def onay_yazma_nedeni(komut: str) -> str | None:
+    """P09: `kurallar/onay.md` komutla değiştirilemez (yönlendirme, kopyalama, silme, betikle yazma)."""
+    if not _ONAY_YAZAN.search(komut):
+        return None
+    return (
+        "yh koruma: `kurallar/onay.md` onay kurallarıdır; yalnız kişi kendi terminalinde `yh onay degistir <eylem> "
+        "<sor|sorma>` ile değiştirir. Komutla ya da betikle yazılmaz."
+    )
+
+
 def red_nedeni(komut: str) -> str | None:
     ad = yikici_git(komut)
     if ad is None:

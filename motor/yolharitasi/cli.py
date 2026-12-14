@@ -678,6 +678,9 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--geri", action="store_true", help="gecis: geçişi geri al")
     k = alt.add_parser("gorevler", help="kayıtlı projelerin açık işleri: çalışıyor · seni bekliyor · durdu · son 24 saat (P08)")
     k.add_argument("--json", action="store_true", help="makine okur biçim (sözleşme v1)")
+    k = alt.add_parser("onay", help="onay kuralları (P09): liste · degistir <eylem> <sor|sorma> (terminalde, evet yazarak)")
+    k.add_argument("eylem_adi", nargs="?", default="liste", choices=("liste", "degistir"))
+    k.add_argument("hedef", nargs="*", default=[], help="degistir: <eylem> <sor|sorma>")
     k = alt.add_parser("teshis", help="ters giden konuya olay günlüğünden kanıtlı ölçüm özeti, en çok 4 KB (MOT-SRG-13b)")
     k.add_argument("konu", nargs="*", help="şikâyet sözcükleri (ör. yavaşladı, ret tekrar); ilgili ölçü önde")
     k.add_argument("--gun", type=int, default=7, help="son kaç gün (0: tüm günlük; varsayılan 7)")
@@ -1542,6 +1545,15 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
 
         veri = gorevler.topla(ayar)
         print(_json.dumps(veri, ensure_ascii=False) if a.json else gorevler.metin(veri))
+    elif a.komut == "onay":
+        from . import onay
+
+        if a.eylem_adi == "liste":
+            print(onay.liste_metni(ayar))
+        elif len(a.hedef) != 2:
+            raise YhHata("kullanım: yh onay degistir <eylem> <sor|sorma>")
+        else:
+            print(onay.degistir(ayar, a.hedef[0], a.hedef[1]))
     elif a.komut == "teshis":
         import json
 
