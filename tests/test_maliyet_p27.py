@@ -238,5 +238,5 @@ class KutuTuru(MaliyetTaban):
     def test_tur_istege_bagli(self) -> None:
         a = kutu.ekle("p", self.kok, "Soru A?", ["1", "2"], "1")
         b = kutu.ekle("p", self.kok, "Soru B?", ["1", "2"], "1", tur="bitmis_hal")
-        self.assertNotIn("tur", a)
+        self.assertEqual(a["tur"], "bitmis_hal")  # P23 ile: tur her yeni kayıtta yazılır, boşsa bitmis_hal
         self.assertEqual(kutu.bul(b["kimlik"])["tur"], "bitmis_hal")  # type: ignore[index]

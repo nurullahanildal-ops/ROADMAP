@@ -1,7 +1,7 @@
 """Soru kutusu (MOT-KOS-97a): kişiye giden her soru ortak kutuda tek JSON satırı (`~/.yolharitasi/kutu.jsonl`).
 
 Alanlar: kimlik, proje, kok, ajan, madde, soru, oneri, secenekler (tam iki şık), serbest (serbest metin izni), zaman,
-isteğe bağlı tur (ör. `bitmis_hal`),
+tur (P23: `bitmis_hal` | `geri_alinamaz`; her yeni kayıtta yazılır, eski kayıt `bitmis_hal` okunur),
 durum (`bekliyor` | `kapandi`), kapanista cevap + kapanis zamanı. Bütün projeler aynı dosyayı kullanır; yazma kilitli ve
 atomik, bozuk satır okunurken atlanır. Aynı proje + madde + soru bekliyorsa yeni satır açılmaz (mevcut kayıt döner).
 """
@@ -20,6 +20,26 @@ from .olay import Kilit
 
 DURUM_BEKLIYOR = "bekliyor"
 DURUM_KAPANDI = "kapandi"
+# P23: soru kapısının türü. `bitmis_hal`: kişinin vereceği bitmiş karar (iki şık + öneri şart); `ara_adim`: kişiye gitmez,
+# işçinin ara kaydına "makul varsayılanı seç" notu düşer (`suzgec.suz`, `kanal.ekle_ve_gonder`); `geri_alinamaz`: vekil ya
+# da önceki kararla cevaplanmaz, her zaman kişiye gider. Türü olmayan eski kayıt `bitmis_hal` sayılır.
+TUR_BITMIS, TUR_ARA, TUR_GERI = "bitmis_hal", "ara_adim", "geri_alinamaz"
+TURLER = (TUR_BITMIS, TUR_ARA, TUR_GERI)
+ARA_NOTU = "makul varsayılanı seç, gerekçeyi karar notuna yaz, geri alınabilir uygula"
+
+
+def tur_coz(tur: str) -> str:
+    """Verilen tür; boşsa `bitmis_hal`. Bilinmeyen tür `YhHata`."""
+    t = (tur or "").strip() or TUR_BITMIS
+    if t not in TURLER:
+        raise YhHata(f"kutu: soru türü {' | '.join(TURLER)} olmalı: {tur!r}")
+    return t
+
+
+def tur_al(k: dict[str, Any]) -> str:
+    """Kaydın türü; alanı olmayan ya da tanınmayan eski kayıt `bitmis_hal`."""
+    t = k.get("tur")
+    return t if t in TURLER else TUR_BITMIS
 
 
 def dizin() -> Path:
@@ -90,14 +110,17 @@ def ekle(
     serbest: bool = True,
     tur: str = "",
 ) -> dict[str, Any]:
-    """Soruyu kutuya yazar, kaydı döner. Tam iki farklı şık ve şıklardan biri olan öneri şart. `tur` isteğe bağlı
-    sınıftır (ör. `bitmis_hal`: koşunun bütçesi doldu); verilmezse kayıtta alan olmaz (eski biçim)."""
+    """Soruyu kutuya yazar, kaydı döner. Tam iki farklı şık ve şıklardan biri olan öneri şart (bitmiş hâl en az iki seçenek
+    ve bir öneri ister; kutu iki şık taşır). `tur` (P23) boşsa `bitmis_hal`; `ara_adim` kutuya yazılmaz (kişiye gitmez)."""
+    tur = tur_coz(tur)
+    if tur == TUR_ARA:
+        raise YhHata("kutu: ara_adim sorusu kişiye gitmez, kutuya yazılmaz (işçinin ara kaydına not düşer)")
     soru = soru.strip()
     sik = [s.strip() for s in secenekler if s and s.strip()]
     if not soru:
         raise YhHata("kutu: soru boş")
     if len(sik) != 2 or sik[0] == sik[1]:
-        raise YhHata("kutu: tam iki farklı şık gerekir")
+        raise YhHata("kutu: tam iki farklı şık gerekir (bitmiş hâl sorusu seçeneksiz sorulmaz)")
     if oneri.strip() not in sik:
         raise YhHata("kutu: öneri şıklardan biri olmalı")
     anahtar = _anahtar(kok)
@@ -123,9 +146,8 @@ def ekle(
             "serbest": bool(serbest),
             "zaman": datetime.now().isoformat(timespec="seconds"),
             "durum": DURUM_BEKLIYOR,
+            "tur": tur,
         }
-        if tur.strip():
-            kayit["tur"] = tur.strip()
         _yaz([*kayitlar, kayit])
         return kayit
 
@@ -181,6 +203,8 @@ def satir(k: dict[str, Any]) -> str:
     """Tek soru için kısa okunur satır."""
     sik = " | ".join(str(s) for s in k.get("secenekler", []))
     yer = f"{k.get('proje', '')}" + (f" › {k['madde']}" if k.get("madde") else "")
+    if tur_al(k) == TUR_GERI:
+        yer += " · geri alınamaz"
     return f"{k['kimlik']} [{yer}] {k.get('soru', '')} · şıklar: {sik} · öneri: {k.get('oneri', '')}"
 
 
@@ -197,5 +221,5 @@ def komut(json_cikti: bool = False) -> str:
 
     bekleyen = bekleyenler()
     if json_cikti:
-        return json.dumps({"sozlesme": SURUM, "sorular": bekleyen}, ensure_ascii=False)
+        return json.dumps({"sozlesme": SURUM, "sorular": [{**k, "tur": tur_al(k)} for k in bekleyen]}, ensure_ascii=False)
     return metin(bekleyen)

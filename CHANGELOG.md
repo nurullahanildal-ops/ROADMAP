@@ -28,6 +28,11 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
   `[[motor]]` kayıtları) açık işleri dört grupta: çalışıyor, seni bekliyor (`[?]`, kutudaki soru, `kisi::`, onay kapısı),
   durdu (`[!]` ya da açık sorun), son 24 saatte biten. Her satırda proje, kod, başlık, neyi beklediği (tek cümle) ve
   son değişiklik. `--json` sözleşme v1'e eklendi (belge ve sözleşme testi).
+- Soru kapısı türleri (P23): kutu kaydı `tur` taşır: `bitmis_hal` (kişiye; en az iki seçenek ve öneri yoksa hata),
+  `ara_adim` (kişiye gitmez; işçinin ara kaydına "makul varsayılanı seç, gerekçeyi karar notuna yaz, geri alınabilir
+  uygula" notu, `yh sor` `ARA` döner), `geri_alinamaz` (her zaman kişiye; önceki karar, otonom kapsam ve vekil
+  cevaplamaz). Türü olmayan eski kayıt `bitmis_hal` okunur. `yh sor --soru-turu`; `surucu.md` ve işçi istemine kısa
+  bölüm; `yh kutu --json` kayıtları `tur` alanını taşır (sözleşme v1'e eklendi).
 - Onay kuralları (P09): `kurallar/onay.md` hangi eylemin kişiye sorulacağını tablo olarak tutar (insan okur, motor
   ayrıştırır). `yayin`, `mesaj_gonder`, `para`, `satin_al`, `sil`, `baski_baslat`, `ana_dala_birlestir`,
   `disari_dosya_paylas` her zaman sorulur ve gevşetilemez; bilinmeyen eylem de sorulur (`onay.gerekli_mi`). Dosya yalnız
@@ -138,6 +143,9 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
   harf ayırmadığından görünmüyordu; Linux'ta işçi "sırada" notunu hiç görmezdi.
 - Linux'ta zombi süreç canlı sayılmaz (`olay.pid_canli`): sahibi ölmüş ama toplanmamış kilit bayat sayılır.
 - Harita notu atomik yazılır (`bicim.not_yaz`): paralel yuvada okuyucu yarım not görüp "madde yok" sanıyordu (CI, PR #30).
+- Canlı koşu kaydı (`kos_canli.json`) Windows'ta yer değiştirirken okuyucu boş kayıt görüyor, yazıcı tek denemede
+  vazgeçiyordu: yuva özeti boş görünüyor, oku-değiştir-yaz çağıranları öteki alanları silebiliyordu. Okuyucu ve
+  yazıcı kısa arayla yeniden dener; dosya gerçekten yoksa okuyucu beklemeden boş döner.
 - Windows'ta not yer değiştirirken okuyucu hedefi bir an "yok" görüyordu (CI, Python 3.11): okuyucu, yazıcının
   geçici dosyası duruyorsa yeniden dener; gerçekten olmayan not eskisi gibi hemen hata verir.
 - Paralel koşuda kaybolan `[x]` (P02, test_limit_dur_71d kararsızlığı): sürücünün bazı yolları harita notunu kilitsiz

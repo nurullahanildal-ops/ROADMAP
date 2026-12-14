@@ -85,7 +85,7 @@ def _duz_denetle(ayar: Ayar, soru: str, secenekler: list[str], konu: str, m: Any
 
 @dataclass
 class Sonuc:
-    karar: str  # CEVAP | OTONOM | SOR
+    karar: str  # CEVAP | OTONOM | SOR | ARA (P23: ara adım, kişiye gitmedi)
     metin: str
     kaynak: str = ""
     secenekler: list[str] = field(default_factory=list)
@@ -327,7 +327,7 @@ def eksik_doldur(ayar: Ayar) -> list[str]:
     return kodlar
 
 
-def soru_alanlari_yaz(ayar: Ayar, kimlik: str, soru: str, secenekler: list[str], oneri: str) -> None:
+def soru_alanlari_yaz(ayar: Ayar, kimlik: str, soru: str, secenekler: list[str], oneri: str, tur: str = "") -> None:
     """Maddeye yeni soru: önce eski `secenek::` / `oneri::` satırları silinir (MOT-HRT-28a). Eskiden ekleniyordu: kapı
     sorusunun kalıp seçenekleri ajanın sonraki sorusunun önünde kalıyor, panelde altı karışık cevap çıkıyordu."""
     with olay.harita_kilidi(ayar.durum_dizini):  # P02: kilitten sonra yeniden okunur
@@ -343,10 +343,12 @@ def soru_alanlari_yaz(ayar: Ayar, kimlik: str, soru: str, secenekler: list[str],
             mm = Harita.yukle(ayar).madde(kimlik)
             alan_yaz(mm.alan.satirlar, mm, ad, deger, coklu)
             not_yaz(mm.alan.yol, mm.alan.satirlar)
-    kutuya_yaz(ayar, kimlik, soru, secenekler, oneri)
+    kutuya_yaz(ayar, kimlik, soru, secenekler, oneri, tur)
 
 
-def kutuya_yaz(ayar: Ayar, kimlik: str, soru: str, secenekler: list[str], oneri: str) -> dict[str, Any] | None:
+def kutuya_yaz(
+    ayar: Ayar, kimlik: str, soru: str, secenekler: list[str], oneri: str, tur: str = ""
+) -> dict[str, Any] | None:
     """Maddeye yazılan her kişi sorusunu ortak soru kutusuna da yazar (MOT-KOS-97c): süzgeç, kapı ve koşu durma soruları.
     Kutu tam iki şık ister: öneri + sıradaki ilk başka şık. Soru boşsa (kapı / koşu sorusu sorun başlığında) maddeden kurulur.
     Kutu yazılamazsa soru yine maddede durur; hata soruyu düşürmez, olaya yazılır."""
@@ -371,7 +373,7 @@ def kutuya_yaz(ayar: Ayar, kimlik: str, soru: str, secenekler: list[str], oneri:
             metin = duz_metin(metin)
             sade_sik = [duz_metin(x) for x in sik]
             sik = sade_sik if len(set(sade_sik)) == 2 else sik
-        return kutu.ekle(ayar.kok.name, ayar.kok, metin, sik, sik[0], madde=m.kod, ajan="yh")
+        return kutu.ekle(ayar.kok.name, ayar.kok, metin, sik, sik[0], madde=m.kod, ajan="yh", tur=tur)
     except Exception as e:  # noqa: BLE001  kutu soruyu düşürmez
         olay.yaz(ayar.durum_dizini, "kutu_hata", id=kimlik or None, hata=str(e)[:120])
         return None
@@ -418,6 +420,19 @@ def _push_sorusu(ayar: Ayar, soru: str, m: Any) -> tuple[Any, str, list[str], st
     return (m, *onaytur.dis_soru(m, KAPI_SORUSU))
 
 
+def _ara_adim(ayar: Ayar, soru: str, dugum: str, secenekler: list[str], oneri: str) -> Sonuc:
+    """P23: ara adım kişiye gitmez. Madde [?] olmaz; ara kayda not düşer, işçi makul varsayılanla sürer (ARA)."""
+    from . import kanal
+
+    if not dugum:
+        raise YhHata("ara adım sorusu bir maddeye bağlanır: --dugum <ID>")
+    m = Harita.yukle(ayar).madde(dugum)
+    secim = oneri.strip() or (secenekler[0] if secenekler else "")
+    kanal.ara_adim_notu(ayar, soru, m.id, secim)
+    return Sonuc("ARA", secim or "makul varsayılanı seç", kaynak="ara_adim: karar notuna gerekçe yaz",
+                 secenekler=secenekler, oneri=oneri)
+
+
 def suz(
     ayar: Ayar,
     soru: str,
@@ -427,10 +442,25 @@ def suz(
     tur: str = "",
     konu: str = "",
     geri_donussuz: bool = False,
+    soru_turu: str = "",
 ) -> Sonuc:
-    """Claude kişiye sormadan önce çağırır. SOR ise madde [?] olur, iş başka maddeyle sürer."""
+    """Claude kişiye sormadan önce çağırır. SOR ise madde [?] olur, iş başka maddeyle sürer.
+
+    P23 `soru_turu`: `ara_adim` kişiye gitmez (ARA döner, maddenin ara kaydına "makul varsayılanı seç" notu düşer);
+    `geri_alinamaz` her zaman kişiye gider (önceki karar, otonom ve vekil cevaplamaz); `bitmis_hal` açıkça verilirse en az
+    iki seçenek ve bir öneri ister. Boş: eski davranış (kayıt türü `bitmis_hal`, `geri_donussuz` ise `geri_alinamaz`)."""
+    from . import kutu
+
     _komut_denetle(soru)
+    acik_tur = soru_turu.strip()
+    soru_turu = kutu.tur_coz(acik_tur)
     secenekler = [s.strip() for s in (secenekler or []) if s.strip()]
+    if soru_turu == kutu.TUR_ARA:
+        return _ara_adim(ayar, soru, dugum, secenekler, oneri)
+    if acik_tur == kutu.TUR_BITMIS and (len(secenekler) < 2 or not oneri.strip()):
+        raise YhHata("bitmiş hâl sorusu en az iki seçenek ve bir öneri ister (--secenek A --secenek B --oneri A)")
+    if soru_turu == kutu.TUR_GERI:
+        geri_donussuz = True
     if len(secenekler) > 3:
         raise YhHata("en çok 3 seçenek (önerilen önde)")
     if oneri and secenekler and oneri not in secenekler:
@@ -514,7 +544,7 @@ def suz(
         satirlar = m.alan.satirlar
         kutu_degistir(satirlar, m, "?")
         not_yaz(m.alan.yol, satirlar)
-        soru_alanlari_yaz(ayar, m.id, soru.strip(), secenekler, oneri)
+        soru_alanlari_yaz(ayar, m.id, soru.strip(), secenekler, oneri, kutu.TUR_GERI if geri_donussuz else soru_turu)
         # EKP-16: ekip kipinde soruyu soran makineyi işaretle (cevap yalnız bu makinede karara dönüşür)
         from . import ekip as _ekip
         if _ekip.makine_rolu(ayar.kok):
