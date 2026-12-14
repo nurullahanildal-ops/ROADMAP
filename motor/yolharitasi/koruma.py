@@ -307,6 +307,27 @@ def ayar_yazma_nedeni(komut: str) -> str | None:
     )
 
 
+# P09: onay kuralları dosyası yalnız `yh onay degistir` ile değişir; komutla yazma, kopyalama, taşıma, silme reddedilir.
+_ONAY_YOLU = r"""["']?(?:[^\s"'<>|;&]*[\\/])?kurallar[\\/]+onay\.md(?![\w.])"""
+_ONAY_YAZAN = re.compile(
+    rf"""(?:>{{1,2}}|\btee\s+(?:-a\s+)?|\b(?:Set-Content|Add-Content|Out-File|Clear-Content)\s+(?:-(?:Path|FilePath|LiteralPath)\s+)?)\s*{_ONAY_YOLU}"""
+    rf"""|\b(?:mv|rm|del|Move-Item|Remove-Item|Rename-Item|sed\s+-i|truncate)\b[^;&|\n]*{_ONAY_YOLU}"""
+    rf"""|\b(?:cp|copy|Copy-Item)\b[^;&|\n]*\s{_ONAY_YOLU}\s*(?:$|[;&|\n])"""  # kopyada yalnız hedef olarak
+    rf"""|{_ONAY_YOLU}[^;&|\n]*\.write_(?:text|bytes)\(|\bopen\(\s*{_ONAY_YOLU}["']?\s*,\s*["'][wax+]""",
+    re.IGNORECASE,
+)
+
+
+def onay_yazma_nedeni(komut: str) -> str | None:
+    """P09: `kurallar/onay.md` komutla değiştirilemez (yönlendirme, kopyalama, silme, betikle yazma)."""
+    if not _ONAY_YAZAN.search(komut):
+        return None
+    return (
+        "yh koruma: `kurallar/onay.md` onay kurallarıdır; yalnız kişi kendi terminalinde `yh onay degistir <eylem> "
+        "<sor|sorma>` ile değiştirir. Komutla ya da betikle yazılmaz."
+    )
+
+
 def red_nedeni(komut: str) -> str | None:
     ad = yikici_git(komut)
     if ad is None:
@@ -654,6 +675,18 @@ def _ice_aktarilan(ayar: Ayar, kaynak: list[str], adaylar: list[str]) -> list[st
     return sorted(bulunan)
 
 
+def indeksi_esitle(kok: Path, yollar: list[str]) -> bool:
+    """`add` + `commit --only` sonrası (başarılı da olsa düşse de) bu yolların indeks girdisini HEAD'e eşitler; çalışma
+    ağacına dokunmaz. Sahnede değişiklik varken `git merge` başlamaz ("local changes would be overwritten") ve sürücünün
+    sonraki her iş birleşimi düşer (test_denetci_93a, yükte). İki yoldan kalır:
+    - `commit --only` yolu diskten iki kez okur (önce gerçek indeks, sonra commit'in geçici indeksi); arada öbür yuva
+      dosyaya eklerse indekste commit'e girmeyen sürüm kalır.
+    - `add` yolların bir kısmını sahneye aldıktan sonra düşer (Windows'ta öbür yazar dosyayı o an açık tutunca
+      "Permission denied"); commit atılmaz, yarım sahne kalır.
+    Başarısızsa False."""
+    return _git(kok, "reset", "-q", "--", *yollar)[0] == 0
+
+
 def oto_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh") -> str | None:
     """Maddenin yolları tek commit (açık dala, K-0140): `git add` + `commit --only`; gizli dosya ayıklanır. Push yok.
     Dönüş kısa sha ya da None (yol yok / hata: olay yazılır)."""
@@ -677,6 +710,8 @@ def oto_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh") -> str
     rc, hata = _git(ayar.kod_kok, "add", "-A", "--", *temiz)
     if rc == 0:
         rc, hata = _git(ayar.kod_kok, "commit", "--no-edit", "--no-verify", "-m", mesaj, "--only", "--", *temiz)
+    if not indeksi_esitle(ayar.kod_kok, temiz):
+        olay.yaz(ayar.durum_dizini, "kos_indeks_esitlenemedi", id=m.id, dosya=temiz[:10])
     if rc != 0:
         olay.yaz(ayar.durum_dizini, "kos_commit_hata", id=m.id, hata=hata[:300])
         return None

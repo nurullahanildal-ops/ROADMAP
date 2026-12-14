@@ -21,8 +21,9 @@ class Cp1252Giris(unittest.TestCase):
             (("kur_kullanici.py", "--help"), 0),
             (("yh.py", "--help"), 0),
             (("motor/yolharitasi/birlesim_surucu.py",), 2),
+            (("-m", "tests.paralel", "--help"), 0),  # CI test çalıştırıcısı: yardım metni Türkçe ("süreç")
         ):
-            with self.subTest(betik=arg[0]):
+            with self.subTest(betik=" ".join(arg)):
                 r = _kos(*arg)
                 hata = r.stderr.decode("utf-8", errors="replace")
                 self.assertNotIn("UnicodeEncodeError", hata)

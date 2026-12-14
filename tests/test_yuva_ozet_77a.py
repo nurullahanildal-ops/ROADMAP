@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import shutil
 import unittest
+from unittest import mock
 
 from tests import test_esdongu_71c as e71
 from tests.ornek import KasaTesti
@@ -54,6 +55,48 @@ class YuvaOzetTesti(KasaTesti):
         g1 = kos.canli_oku(self.a).get("guncelleme")
         yuva.ozet_yaz(self.a, 2, "x", 1, "", lambda: 200.0)
         self.assertEqual(kos.canli_oku(self.a).get("guncelleme"), g1)
+
+
+class CanliKayitYarisi(KasaTesti):
+    """P23 tam takımı (2026-12-14): Windows'ta canlı kayıt yer değiştirirken okuyucu PermissionError aldı ve boş kayıt
+    döndü (özet boş göründü); yazıcı da tek denemede vazgeçiyordu. İkisi de kısa arayla yeniden dener."""
+
+    def test_okuyucu_gecici_izin_hatasinda_yeniden_dener(self) -> None:
+        ayar = self.ayar
+        yuva.ozet_yaz(ayar, 2, "kişinin seçimi", 2, "", lambda: 100.0)
+        hedef = str(kos.canli_yolu(ayar))
+        sinif = type(kos.canli_yolu(ayar))
+        gercek = sinif.read_text
+        sayac = {"n": 0}
+
+        def bir_kez_kilitli(p, *a, **k):  # type: ignore[no-untyped-def]
+            if sayac["n"] == 0 and os.fspath(p) == hedef:
+                sayac["n"] += 1
+                raise PermissionError(13, "Erişim engellendi")
+            return gercek(p, *a, **k)
+
+        with mock.patch.object(sinif, "read_text", bir_kez_kilitli):
+            self.assertEqual(yuva.ozet(ayar), "2/2 ajan · kişinin seçimi")
+        self.assertEqual(sayac["n"], 1)
+
+    def test_dosya_yoksa_beklemeden_bos(self) -> None:
+        self.assertEqual(kos.canli_oku(self.ayar), {})
+
+    def test_yazici_gecici_izin_hatasinda_yeniden_dener(self) -> None:
+        gercek = os.replace
+        sayac = {"n": 0}
+
+        def bir_kez_kilitli(a, b):  # type: ignore[no-untyped-def]
+            if sayac["n"] == 0:
+                sayac["n"] += 1
+                raise PermissionError(13, "Erişim engellendi")
+            return gercek(a, b)
+
+        with mock.patch.object(kos.os, "replace", bir_kez_kilitli):
+            yuva.ozet_yaz(self.ayar, 3, "oto", 1, "", lambda: 100.0)
+        self.assertEqual(yuva.ozet(self.ayar), "1/3 ajan · oto")
+        artik = [p.name for p in kos.canli_yolu(self.ayar).parent.glob(f"{kos.canli_yolu(self.ayar).name}.*.tmp")]
+        self.assertEqual(artik, [])
 
 
 class SurucuOzetTesti(e71.EsDonguTesti):

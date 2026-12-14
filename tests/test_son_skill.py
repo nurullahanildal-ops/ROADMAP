@@ -7,7 +7,7 @@ import io
 from pathlib import Path
 from unittest import mock
 
-from tests.ornek import KasaTesti
+from tests.ornek import KasaTesti, elle_yaz
 from yolharitasi import cli, hat, islem, olay, sonmadde, suzgec
 from yolharitasi.bilgi import karar_yaz
 from yolharitasi.hata import YhHata
@@ -140,11 +140,11 @@ class SonSkillTesti(KasaTesti):
         self.kapsam_cevapla("yalnız kayıtlılar")
         # madde [ ]: durum başlarken sorulacağını söyler
         self.assertIn("başlarken kurulum onayı", sonmadde.denetim_durumu(self.ayar))
-        from yolharitasi.bicim import kutu_degistir, not_yaz
+        from yolharitasi.bicim import kutu_degistir
 
         m = self.madde()
         kutu_degistir(m.alan.satirlar, m, "/")  # başlamış ama sorulmamış (eski kayıt)
-        not_yaz(m.alan.yol, m.alan.satirlar)
+        elle_yaz(m.alan.yol, m.alan.satirlar)
         self.assertIn("yh guvenlik denetim sor", sonmadde.denetim_durumu(self.ayar))
         cikti = io.StringIO()
         with contextlib.redirect_stdout(cikti):

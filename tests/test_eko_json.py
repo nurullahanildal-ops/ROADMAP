@@ -121,7 +121,7 @@ class TestEkoVeri(KasaTesti):
 class TestDurumJson(KasaTesti):
     """EKO-VRZ-7a: `yh sor durum --json` Varez'in salt okuma aracı."""
 
-    ALANLAR = {"sema", "var", "uretildi", "proje", "yuzde", "sayilar", "yapilan", "siradaki", "sorular", "sorunlar"}
+    ALANLAR = {"sozlesme", "sema", "var", "uretildi", "proje", "yuzde", "sayilar", "yapilan", "siradaki", "sorular", "sorunlar"}
 
     def calistir(self, *argv, kok=None):
         cikti = io.StringIO()
@@ -185,7 +185,7 @@ class TestProjelerJson(KasaTesti):
         kod, metin = self.calistir("projeler", "--json")
         self.assertEqual(kod, 0)
         v = json.loads(metin)
-        self.assertEqual(set(v), {"sema", "var", "uretildi", "projeler", "hatalar"})
+        self.assertEqual(set(v), {"sozlesme", "sema", "var", "uretildi", "projeler", "hatalar"})  # P06: sozlesme v1
         self.assertEqual((v["sema"], v["var"], v["hatalar"]), (cli.PROJELER_SEMA, True, []))
         self.assertEqual([(p["ad"], p["tur"]) for p in v["projeler"]], [("kurgu", "arac")])
 
