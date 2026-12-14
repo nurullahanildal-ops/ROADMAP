@@ -186,8 +186,11 @@ def metin(kayitlar: list[dict[str, Any]]) -> str:
 
 
 def komut(json_cikti: bool = False) -> str:
-    """`yh kutu [--json]`: bütün projelerin bekleyen soruları (ortak kutudan)."""
+    """`yh kutu [--json]`: bütün projelerin bekleyen soruları (ortak kutudan). JSON: `{"sozlesme": "v1", "sorular": [...]}`
+    (P06; önceden düz listeydi)."""
+    from .sozlesme import SURUM
+
     bekleyen = bekleyenler()
     if json_cikti:
-        return json.dumps(bekleyen, ensure_ascii=False)
+        return json.dumps({"sozlesme": SURUM, "sorular": bekleyen}, ensure_ascii=False)
     return metin(bekleyen)

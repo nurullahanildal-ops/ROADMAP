@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 from unittest import mock
 
-from tests.ornek import KasaTesti
+from tests.ornek import KasaTesti, elle_yaz
 from yolharitasi import bilgi, ekip, ekip_cevap, ekip_kos, ekip_uzak, haritaveri, islem, kos, suzgec
 from yolharitasi.ayar import Ayar, yukle
 from yolharitasi.harita import Harita
@@ -533,13 +533,13 @@ class EkipCevapTesti(EkipKurulum):
 
     def test_soru_makine_yoksa_her_makine_cevaplayabilir(self) -> None:
         """Eski maddeler (soru_makine:: olmayan) her makinede cevaplanabilir; geriye dönük uyum."""
-        from yolharitasi.bicim import kutu_degistir, not_yaz
+        from yolharitasi.bicim import kutu_degistir
 
         h = Harita.yukle(self.ayar)
         m = h.madde("ui-ajn-2b")
         satirlar = m.alan.satirlar
         kutu_degistir(satirlar, m, "?")
-        not_yaz(m.alan.yol, satirlar)
+        elle_yaz(m.alan.yol, satirlar)
         self._laptop_a_sync()
         rc = suzgec.cevap(self.lap, "ui-ajn-2b", "evet")
         self.assertIn("karar", rc)

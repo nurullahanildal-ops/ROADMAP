@@ -10,9 +10,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "motor"))
 
+from tests.ornek import elle_yaz
 from yolharitasi import dogrula, kurulum
 from yolharitasi.ayar import yukle
-from yolharitasi.bicim import not_yaz
 from yolharitasi.eko import sirket
 from yolharitasi.harita import Harita
 from yolharitasi.hata import YhHata
@@ -25,7 +25,7 @@ def _alan(kok: Path, kod: str, basliklar: list[str]) -> Path:
     for i, b in enumerate(basliklar, 1):
         k = f"{kod.lower()}-{i}"
         satirlar.append(f"- [ ] **{i}** {b} [id:: {k}] ^{k}")
-    not_yaz(yol, satirlar)
+    elle_yaz(yol, satirlar)
     return yol
 
 

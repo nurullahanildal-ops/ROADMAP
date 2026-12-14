@@ -23,6 +23,10 @@ from yolharitasi import bicim
 class NotYazAtomikTesti(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
+        # Burada yazımın atomikliği sınanır, kilit değil (kilit denetimi: test_kayip_guncelleme)
+        yama = mock.patch.dict(os.environ, {bicim.KILIT_DENETIMI: "0"})
+        yama.start()
+        self.addCleanup(yama.stop)
         self.yol = Path(self._tmp.name) / "alanlar" / "Alan.md"
         self.satirlar = ["# Alan", *[f"- [ ] İş {i} ^id-{i}" for i in range(200)]]
 
@@ -67,6 +71,30 @@ class NotYazAtomikTesti(unittest.TestCase):
         self.assertEqual(hata, [])
         self.assertEqual(bozuk, [], "okuyucu yarım not gördü")
         self.assertEqual(self.artik(), [])
+
+    def test_yer_degistirme_anindaki_yok_hatasi_yeniden_denenir(self) -> None:
+        """CI windows / Python 3.11 (2026-12-13): `os.replace` anında okuyucu hedefi bir an `FileNotFoundError` ile gördü.
+        Yazıcının geçici dosyası duruyorsa okuma yeniden denenir; geçici dosya yoksa (not gerçekten yok) hemen hata."""
+        bicim.not_yaz(self.yol, ["a"])
+        gercek = Path.read_bytes
+        sayac = {"n": 0}
+
+        def bir_kez_yok(p: Path) -> bytes:
+            if p == self.yol and sayac["n"] == 0:
+                sayac["n"] += 1
+                raise FileNotFoundError(2, "No such file or directory")
+            return gercek(p)
+
+        gecici = self.yol.with_name(f".{self.yol.name}.1.2.tmp")
+        gecici.write_text("yazılıyor", encoding="utf-8")
+        with mock.patch.object(Path, "read_bytes", bir_kez_yok):
+            self.assertEqual(bicim.metin_oku(self.yol)[0], ["a"])
+        gecici.unlink()
+        sayac["n"] = 0
+        with mock.patch.object(Path, "read_bytes", bir_kez_yok), self.assertRaises(FileNotFoundError):
+            bicim.metin_oku(self.yol)  # yazım sürmüyor: bekletmeden hata
+        with self.assertRaises(FileNotFoundError):
+            bicim.metin_oku(self.yol.with_name("Yok.md"))
 
     def test_yazim_basarisizsa_eski_not_kalir(self) -> None:
         bicim.not_yaz(self.yol, ["eski"])

@@ -2764,7 +2764,7 @@ def _teshis_sonucu(ayar: Ayar, h: Harita, m: Madde, ozet: str, olcum: dict[str, 
         olay.yaz(ayar.durum_dizini, "kos_bayat_dal", id=m.id, dallar=bayat)  # deneme sayacı sıfırlanır
         ad = ", ".join(bayat)
         ara.ekle(
-            ayar, str(m.kod), str(m.kod), f"engel sahte: {ad} bayat, yaması ana dalda eşdeğer (git cherry)",
+            ayar, m.id, str(m.kod), f"engel sahte: {ad} bayat, yaması ana dalda eşdeğer (git cherry)",
             sirada="dalı birleşmemiş sayma, işi ana daldaki kodla sürdür",
         )
         return f"TEŞHİS {m.kod} sahte engel: {ad} yaması ana dalda · sorun açılmadı · zincir sürer"
