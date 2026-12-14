@@ -5,7 +5,7 @@ from __future__ import annotations
 import shutil
 
 from tests.ornek import KasaTesti
-from yolharitasi import brandkit, brandkit_devir, brandkit_surum, faktor, islem
+from yolharitasi import brandkit, brandkit_devir, brandkit_surum, faktor, islem, olay
 from yolharitasi.hata import YhHata
 
 UIUX_PLAN = """# UI/UX planı
@@ -88,9 +88,10 @@ class UiuxBagTesti(KasaTesti):
         yol.write_text(f"---\ntur: plan\nfaktor: {ad}\nimza: {imza}\n---\n{govde}", encoding="utf-8", newline="\n")
 
     def bagla(self) -> list[tuple[str, str]]:
-        h = self.harita()
-        n = h.madde(self.renk).alan
-        return faktor.bagla(self.ayar, n, [m for m in h.maddeler.values() if m.alan.kod == "BE-UI"])
+        with olay.harita_kilidi(self.ayar.durum_dizini):  # faktor.bagla: çağıran kilidi tutar, notu kilitte okur
+            h = self.harita()
+            n = h.madde(self.renk).alan
+            return faktor.bagla(self.ayar, n, [m for m in h.maddeler.values() if m.alan.kod == "BE-UI"])
 
     def test_uiux_kaynakli_tanir(self) -> None:
         self.assertTrue(faktor.uiux_kaynakli("[[planlar/uiux#Karar]]"))
