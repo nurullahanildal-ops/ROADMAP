@@ -28,8 +28,9 @@ Sıra yukarıdan aşağı. Plan klasörü (varez-plan, paket dosyaları) bu maki
 
 | paket | durum | kim + cihaz | dal | PR | kaldığı yer | tarih |
 |---|---|---|---|---|---|---|
-| P38 Yerel model yönlendiricisi | alındı | arkadaşın ekibi, dizüstü (Nurullah) | yh/p38-yerel | #44 (taslak) | CI'da Python 3.12 düşüyor, 3.11 geçiyor. Arkadaş bitirip gönderecek. | 2026-12-14 |
-| P39 Yerel modeli ölç ve seç | alındı | arkadaşın ekibi, dizüstü (Nurullah) | yh/p39-yerel-secim | #45 (taslak) | CI'da 3.11 ve 3.12 geçiyor. P38'in üstünde. Arkadaş bitirip gönderecek. | 2026-12-14 |
+| P38 Yerel model yönlendiricisi | alındı | Nurullah'ın ekibi, masaüstü (DESKTOP-HFSB1E9) | yh/p38-yerel | #44 (taslak) | GitHub'a göre: commit 936c568e masaüstünde (VAREZ kimliği), 2026-12-14 05:33. Dizüstünde bu pakete ait dal ya da yarım iş yok. CI'da 3.12 düşüyor (test_paralel_guvence_78), 3.11 geçiyor. Ayrıntı Notlar'da. | 2026-12-15 |
+| P39 Yerel modeli ölç ve seç | alındı | Nurullah'ın ekibi, masaüstü (DESKTOP-HFSB1E9) | yh/p39-yerel-secim | #45 (taslak) | GitHub'a göre: commit c3b93515 masaüstünde (VAREZ kimliği), 2026-12-14 05:50. P38'in üstünde. CI'da 3.11 ve 3.12 geçiyor. Dizüstünde yarım iş yok. | 2026-12-15 |
+| EKO-BYN-5b artığı: yetenek aramasında noktasız ı (P dışı) | bitti | arkadaşın ekibi, dizüstü (Nurullah) | yh/eko-byn-5b-arama | #56 (taslak) | Dizüstünde gönderilmemiş kalan dal main ile birleştirildi. Tam takım 3.12'de 4690 OK, ruff ve mypy temiz. 3.11 sonucu CI'da bekleniyor. main'e birleştirme Nurullah'ın onayıyla. | 2026-12-15 |
 | P07 ROADMAP'i çağıran yh istemcisi (CORE) | bekliyor | | | | Kodun bir kısmı masaüstündeki CORE deposunda, `feat/r111-merkez` dalında (2e81570). Bu dal uzağa gönderilmemiş. Önce dalın sahibi ve main'e alınması kişiye sorulacak. | |
 | P30 Sır kasası ve izin katmanı (CORE) | bekliyor | | | | | |
 | P35 VS Code kokpiti | bekliyor | | | | | |
@@ -50,3 +51,23 @@ Sıra yukarıdan aşağı. Plan klasörü (varez-plan, paket dosyaları) bu maki
 | P19 Quest lehim rehberi (CORE) | bekliyor | | | | | |
 
 CORE: `01-VAREZ-MOTORU` deposu. Ötekiler ROADMAP deposunda.
+
+## Notlar
+
+En yeni altta. Biçim: tarih, ekip ve cihaz, not.
+
+- 2026-12-15 · arkadaşın ekibi, dizüstü: P38 ve P39 dizüstünde yapılmadı. İkisinin commit'leri de masaüstünün VAREZ kimliğiyle
+  atılmış. Dizüstünde bu paketlere ait dal, çalışma klasörü ya da yarım iş yok. Bu yüzden koda dokunulmadı, iki satır
+  masaüstüne çevrildi.
+- 2026-12-15 · arkadaşın ekibi, dizüstü: #44 (P38) 3.12'de `test_paralel_guvence_78` ile düşüyor. Sebep, P38'in tabanının
+  #49 ile main'e giren düzeltmeden (sürücü commit'i sahnede sürüm bırakmasın, "93a") eski olması. Aynı düşüş p02, p03, p04 ve
+  p09'da da görülmüştü. `yh/p38-yerel` main ile güncellenirse büyük olasılıkla geçer. Dal masaüstü ekibinin, dizüstü bu dala
+  göndermez.
+- 2026-12-15 · arkadaşın ekibi, dizüstü: dizüstünün daha önce yaptığı paketlerin hepsi main'de: P06 #40, P08 #50, P09 #51,
+  P10 #53 (kilit düzeltmesini masaüstü yaptı), P11 #54, P12 #48, P21 #37, P22 #39, P23 #52, P27 #31, P28 #32, P31 #34,
+  P37 #47, 93a düzeltmesi #49, ajan yönlendirme #55.
+- 2026-12-15 · arkadaşın ekibi, dizüstü: varez-plan klasörü (01-BITMIS-VAREZ.md, 02-EKSIKLER-VE-YOL-HARITASI.md, is-paketleri)
+  dizüstünde yok, hesabın GitHub depolarında da yok. CORE deposu (01-VAREZ-MOTORU) da dizüstünde ve GitHub'da yok. Bu yüzden
+  CORE paketleri (P07, P30, P36, P13, P14, P33, P26, P15, P17, P34, P18, P19) dizüstünden yapılamıyor. P35 ve P16'nın kabul
+  maddeleri elde yok. P40, P24, P25 ve P41'in tanımı yok. Dizüstü şimdilik paket almıyor. Plan dosyaları ve CORE deposu iki
+  ekibin de erişebileceği bir yere (ör. GitHub) konunca sıradaki "bekliyor" paketini alacak. Kişiye soruldu.
