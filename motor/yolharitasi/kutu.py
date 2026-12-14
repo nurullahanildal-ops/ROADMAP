@@ -1,6 +1,7 @@
 """Soru kutusu (MOT-KOS-97a): kişiye giden her soru ortak kutuda tek JSON satırı (`~/.yolharitasi/kutu.jsonl`).
 
 Alanlar: kimlik, proje, kok, ajan, madde, soru, oneri, secenekler (tam iki şık), serbest (serbest metin izni), zaman,
+isteğe bağlı tur (ör. `bitmis_hal`),
 durum (`bekliyor` | `kapandi`), kapanista cevap + kapanis zamanı. Bütün projeler aynı dosyayı kullanır; yazma kilitli ve
 atomik, bozuk satır okunurken atlanır. Aynı proje + madde + soru bekliyorsa yeni satır açılmaz (mevcut kayıt döner).
 """
@@ -87,8 +88,10 @@ def ekle(
     madde: str = "",
     ajan: str = "",
     serbest: bool = True,
+    tur: str = "",
 ) -> dict[str, Any]:
-    """Soruyu kutuya yazar, kaydı döner. Tam iki farklı şık ve şıklardan biri olan öneri şart."""
+    """Soruyu kutuya yazar, kaydı döner. Tam iki farklı şık ve şıklardan biri olan öneri şart. `tur` isteğe bağlı
+    sınıftır (ör. `bitmis_hal`: koşunun bütçesi doldu); verilmezse kayıtta alan olmaz (eski biçim)."""
     soru = soru.strip()
     sik = [s.strip() for s in secenekler if s and s.strip()]
     if not soru:
@@ -121,6 +124,8 @@ def ekle(
             "zaman": datetime.now().isoformat(timespec="seconds"),
             "durum": DURUM_BEKLIYOR,
         }
+        if tur.strip():
+            kayit["tur"] = tur.strip()
         _yaz([*kayitlar, kayit])
         return kayit
 

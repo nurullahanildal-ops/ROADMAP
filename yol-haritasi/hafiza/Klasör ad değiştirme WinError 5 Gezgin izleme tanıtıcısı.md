@@ -3,13 +3,13 @@
 - Tarih: 2026-12-10
 
 ## Belirti
-os.rename klasörde kalıcı WinError 5 (Erişim engellendi); servisler durmuş, Restart Manager hiçbir dosya kilidi bulmuyor
+[soylendi] os.rename klasörde kalıcı WinError 5 (Erişim engellendi); servisler durmuş, Restart Manager hiçbir dosya kilidi bulmuyor
 
 ## Sebep
-explorer.exe alt klasörde (runtime\atolye\inbox) dizin izleme tanıtıcısı tutuyor; Restart Manager yalnız dosya tanıtıcısını görür, klasör tanıtıcısını görmez
+[soylendi] explorer.exe alt klasörde (runtime\atolye\inbox) dizin izleme tanıtıcısı tutuyor; Restart Manager yalnız dosya tanıtıcısını görür, klasör tanıtıcısını görmez
 
 ## Çözüm
-Gezgini yeniden başlatmak izin ister; yer yetiyorsa ad değiştirme yerine tasima.kopyala (yedek + hedef + ağaç özeti) kullan, eski klasör yerinde kalsın
+[soylendi] Gezgini yeniden başlatmak izin ister; yer yetiyorsa ad değiştirme yerine tasima.kopyala (yedek + hedef + ağaç özeti) kullan, eski klasör yerinde kalsın
 
 ## Nasıl yakalanır
-üst klasörleri tek tek geçici adla değiştirip geri al (kilitli dalı bulur); NtQuerySystemInformation(64) + GetFinalPathNameByHandle ile tanıtıcı taraması sahibi süreci verir
+[soylendi] üst klasörleri tek tek geçici adla değiştirip geri al (kilitli dalı bulur); NtQuerySystemInformation(64) + GetFinalPathNameByHandle ile tanıtıcı taraması sahibi süreci verir
