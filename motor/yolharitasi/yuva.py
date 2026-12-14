@@ -173,7 +173,42 @@ def genislik_neden(ayar: Ayar) -> tuple[int, str]:
     return n, f"{neden} · {kota}" if kota else neden
 
 
+def makine_yuvasi(ayar: Ayar) -> int | None:
+    """P22: `[kos.makine.<bu makine>] yuva = N` (en az 1); yazılmamışsa ya da geçersizse None (bugünkü davranış)."""
+    kos_t = ayar.ham.get("kos", {})
+    tablolar = kos_t.get("makine", {}) if isinstance(kos_t, dict) else {}
+    if not isinstance(tablolar, dict) or not tablolar:
+        return None  # tablo yoksa git'e makine adı sorulmaz
+    from . import ekip
+
+    t = tablolar.get(ekip.makine_adi(ayar.kok))
+    v = t.get("yuva") if isinstance(t, dict) else None
+    return v if isinstance(v, int) and not isinstance(v, bool) and v >= 1 else None
+
+
+def yuva_dolu(ayar: Ayar, h: Any, oturum: str | None = None) -> str | None:
+    """P22: makine yuvası doluysa neden metni. Bu oturumun zaten süren işi sayılmaz (onu sürdürmek yeni iş değil);
+    yuva ayarı yoksa hep None."""
+    from . import sahiplik
+
+    n = makine_yuvasi(ayar)
+    if n is None or sahiplik.benim(ayar, h, oturum) is not None:
+        return None
+    suren = sahiplik.yapilanlar(h)
+    if len(suren) < n:
+        return None
+    return f"yuva dolu: bu makinede {len(suren)} iş yürüyor (yuva = {n}): {', '.join(str(m.kod) for m in suren[:5])}"
+
+
 def genislik_taban(ayar: Ayar) -> tuple[int, str]:
+    """(yuva sayısı, neden). Makine yuvası (`[kos.makine.<ad>] yuva`, P22) varsa üst sınırdır."""
+    n, neden = _genislik_ham(ayar)
+    if (sinir := makine_yuvasi(ayar)) is not None and n > sinir:
+        return sinir, f"{neden} · makine yuvası {sinir}"
+    return n, neden
+
+
+def _genislik_ham(ayar: Ayar) -> tuple[int, str]:
     """(yuva sayısı, neden). Açık sayı kişinin seçimidir, sınamasız da geçerli. Oto: sınama geçtiyse tavan (limit
     duyarlı, MOT-KOS-75c), yoksa 1."""
     if not oto_mu(ayar):

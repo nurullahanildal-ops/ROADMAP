@@ -654,6 +654,9 @@ def _ayristirici() -> argparse.ArgumentParser:
         help="bağlamsız gözden geçirme (MOT-SRG-10a): yalnız kart + atıf dosyaları ve rubrikler; sohbet, _durum/ girmez;"
         " `bulgu --taze KART --dosya X`: alt ajan sonucunu _durum/taze/ altına yaz, sorgu kaydına birleştir (MOT-SRG-10b)",
     )
+    k = alt.add_parser("is", help="iş ağacı (P22): ac <kimlik> — iş ağacının yolu ve `code <yol>` komutu (çalıştırmaz)")
+    k.add_argument("eylem", choices=("ac",))
+    k.add_argument("kimlik", help="madde kimliği ya da kodu")
     k = alt.add_parser("dugum", help="düğüm nabzı (P21): nabiz [--surekli --aralik 30] yazar · durum: bütün düğümler")
     k.add_argument("eylem", choices=("nabiz", "durum"))
     k.add_argument("--surekli", action="store_true", help="nabiz: aralıkla yazmayı sürdür (Ctrl+C ile durur)")
@@ -1459,6 +1462,10 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         return _makine_denetle(a, ayar)
     elif a.komut == "uzak":
         return _uzak_kos(a, ayar)
+    elif a.komut == "is":
+        from . import is_agaci
+
+        print(is_agaci.ac_komutu(ayar.kok, Harita.yukle(ayar).madde(a.kimlik).kod))
     elif a.komut == "dugum":
         import json as _json
 

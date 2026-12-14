@@ -247,6 +247,10 @@ def engel(
         sinir = _makine_siniri(m, ayar)
         if sinir and sinir != rol:
             return f"{m.kod} bu makinenin değil: makine:: {sinir} gerekiyor (bu makine {rol})"
+    if m.kutu == " ":  # P22: koşu seçiminde (koordinator.yerlestirme bağlamı) yeni iş en uygun düğüme bırakılır
+        from .eko import koordinator
+
+        return koordinator.yerlestirme_engeli(ayar, m)
     return None
 
 
