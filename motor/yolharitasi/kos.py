@@ -2187,6 +2187,11 @@ def _sonraki(
 
     if (dolu := limit_doldu(ayar, saat())) and not yedek_motor.yedek_motor(ayar):
         return limit_dur_metni(ayar, dolu)  # P04: yedek motor açıksa karar madde seçildikten sonra
+    if baslat:  # P27: günlük bütçe dolduysa yeni iş başlamaz; kişiye günde tek soru (ayar yoksa hiçbir şey yapmaz)
+        from .katman import butce_kapisi
+
+        if butce := butce_kapisi(ayar):
+            return _dur(butce)
     # sürücü: her madde yeni oturum, ana sohbetin bağlamı ilgisiz. Pencere bilinmiyorsa yüzde None: DEVRET yok (R-05)
     bag, bag_kaynak = baglam_durumu(ayar) if baglam_denetle else (None, "")
     if bag is not None and bag >= esik(ayar):
@@ -2830,6 +2835,23 @@ def toplam_token(olcum: dict[str, Any]) -> int | None:
     return t + (c if isinstance(c, int) else 0)
 
 
+def _maliyet_kaydet(ayar: Ayar, kimlik: str, olcum: dict[str, Any], canli: dict[str, Any], bas: object) -> None:
+    """P27: ölçülen denemenin iş satırı (`maliyet.jsonl`). Ölçülemeyen deneme yazılmaz; aynı deneme (madde + başlangıç)
+    ikinci kez kaydedilirse satır eklenmez. Kayıt hatası koşuyu bozmaz."""
+    if not isinstance(olcum.get("token"), int):
+        return
+    from .katman import is_maliyeti_yaz
+
+    model = str(olcum.get("model") or canli.get("model") or "")
+    cikti = olcum.get("cikti")
+    anahtar = f"{kimlik}:{bas}" if isinstance(bas, int | float) else ""
+    with contextlib.suppress(Exception):
+        is_maliyeti_yaz(
+            ayar, model, kimlik, int(olcum["token"]), cikti if isinstance(cikti, int) else 0,
+            float(olcum.get("sure") or 0), motor="claude", anahtar=anahtar,
+        )
+
+
 def kaydet(
     ayar: Ayar, kimlik: str, ozet: str = "", kullanim: dict[str, Any] | None = None, agacta: bool = False
 ) -> str:
@@ -2887,6 +2909,7 @@ def _kaydet(
         olcum["isabet"] = paket_isabeti(ayar, m, [str(x) for x in kullanim["okunan"]], dosya_ogren.ogren(ayar, h, m))
     if isinstance(bas, int | float):
         olcum["sure"] = max(0, round(time.time() - float(bas)))
+    _maliyet_kaydet(ayar, m.id, olcum, canli if isinstance(canli, dict) else {}, bas)
     if (toplam := toplam_token(olcum)) is not None and toplam > TOKEN_TAVANI:
         olcum["tavan"] = TOKEN_TAVANI
         tavan.append(

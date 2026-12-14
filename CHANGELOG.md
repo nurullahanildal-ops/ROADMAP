@@ -74,6 +74,12 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
   atomik yazar; ekip nabzı aynı ölçümü taşır, eşler tabloya yansır. `yh dugum nabiz [--surekli --aralik 30]`, `yh dugum
   durum`. `koordinator.puan` boş kapasiteye artı, yürüyen işe ve kişi başındayken ağır işe eksi, depo o makinedeyse artı
   verir; gereksinimi karşılamayan, 120 sn'den eski nabızlı ya da GPU'su başka ağır işle dolu düğüm seçilmez.
+- İş maliyeti ve günlük bütçe (P27): koşunun her ölçülen denemesi `maliyet.jsonl`'ye motor (claude / opencode / yerel),
+  model, madde, girdi / çıktı token'ı, süre ve TL ücretle yazılır; fiyat `[butce.fiyat]`'tan (TL / 1 milyon token), yerel
+  motor 0, fiyatı olmayan model "bilinmiyor"; eski oturum satırları okunmaya devam eder. `yh maliyet [--gun 7] [--json]`
+  gün ve motor bazında toplar, en pahalı 5 işi gösterir. `[butce] gunluk_tl` / `gunluk_token` dolunca koşu yeni iş
+  başlatmaz, kutuya günde tek soru düşer ("Bugünkü bütçe doldu; devam mı, yarın mı?", `tur = bitmis_hal`); ayar yoksa
+  davranış aynı.
 - Harita paneli sekmelere ayrıldı (MOT-HRT-55): Pano'da canlı koşu, senden beklenen, nerede kaldık, sorunlar, yol haritası
   ve ayrıntı birlikte; Genel bakış, Projeler, İşler ve kararlar, Araçlar ve Komutlar ayrı sekmede, paneller tam boy okunur.
   Sekmeler okla gezilir, son açılan sekme saklanır. Ekosistem Haritası artık çizilir (cytoscape panele yükleniyor), eklenti
