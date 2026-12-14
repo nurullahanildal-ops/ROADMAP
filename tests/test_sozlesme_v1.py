@@ -57,6 +57,12 @@ SEMALAR: dict[str, dict[str, str]] = {
         "sonraki_komut": "metin", "benzer": "liste",
         **_alt("benzer[]", {"fikir": "metin", "durum": "metin", "benzerlik": "sayı"}), "adimlar": "liste",
     },
+    "yh gorevler --json": {  # P08
+        "sozlesme": "metin", "uretildi": "metin", "projeler": "liste", "hatalar": "liste",
+        **{k: v for g in ("calisiyor", "seni_bekliyor", "durdu", "bitti_son_24s") for k, v in {
+            g: "liste", **_alt(f"{g}[]", {a: "metin" for a in ("proje", "kod", "baslik", "durum", "bekledigi",
+                                                                "son_degisiklik")})}.items()},
+    },
 }
 
 
@@ -168,6 +174,9 @@ class Sozlesme(KasaTesti):
         self.assertTrue(self.uc("yh sor projeler --json")["projeler"])
         self.assertTrue(self.uc("yh kutu --json")["sorular"])
         self.assertTrue(self.uc("yh fikir baslat --json")["benzer"])
+        gorev = self.uc("yh gorevler --json")
+        for g in ("calisiyor", "seni_bekliyor", "durdu"):
+            self.assertTrue(gorev[g], g)
 
     def test_alan_silinir_ya_da_tipi_degisirse_duser(self) -> None:
         for ad, sema in SEMALAR.items():

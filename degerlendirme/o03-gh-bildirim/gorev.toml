@@ -1,0 +1,4 @@
+tur = "kod"
+boy = "orta"
+sure = 900
+kaynak = "P01 yh/ci/ek fe8ec0a2: tests.paralel --gh, düşen test için ::error bildirimi (istisna satırı, fark satırı değil)"

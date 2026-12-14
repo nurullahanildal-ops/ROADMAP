@@ -9,9 +9,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "motor"))
 
+from tests.ornek import elle_yaz
 from yolharitasi import dogrula, islem, kurulum, sira
 from yolharitasi.ayar import yukle
-from yolharitasi.bicim import Madde, not_yaz
+from yolharitasi.bicim import Madde
 from yolharitasi.eko import dag, sirket
 from yolharitasi.harita import Harita
 from yolharitasi.hata import YhHata
@@ -22,7 +23,7 @@ def _alan(kok: Path, kod: str, basliklar: list[str]) -> None:
     for i, b in enumerate(basliklar, 1):
         k = f"{kod.lower()}-{i}"
         satirlar.append(f"- [ ] **{i}** {b} [id:: {k}] ^{k}")
-    not_yaz(yukle(kok).harita / "alanlar" / f"{kod}.md", satirlar)
+    elle_yaz(yukle(kok).harita / "alanlar" / f"{kod}.md", satirlar)
 
 
 class UstIsDagi(unittest.TestCase):

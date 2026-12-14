@@ -43,6 +43,7 @@ class SorunPanoTesti(KasaTesti):
             (d["baslik"], d["belirti"], d["sebep"], d["cozum"]),
             ("Kilit takıldı", "komut asılı", "eski kilit", "kilidi sil"),
         )
+        self.assertEqual(d["kaynak"], "tahmin")  # P12: yeni ders kişi onaylayana kadar tahmin
 
     def test_reddedilen_kanit(self) -> None:
         with self.assertRaises(YhHata):

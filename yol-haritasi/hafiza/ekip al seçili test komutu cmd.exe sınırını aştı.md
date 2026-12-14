@@ -3,13 +3,13 @@
 - Tarih: 2026-12-10
 
 ## Belirti
-ekip_oto_al_red: '0 test, 0 başarısız', hata 'The command line is too long.'; laptop dalları alınmadı, sahiplik düşmedi, iki koşu bekledi
+[soylendi] ekip_oto_al_red: '0 test, 0 başarısız', hata 'The command line is too long.'; laptop dalları alınmadı, sahiplik düşmedi, iki koşu bekledi
 
 ## Sebep
-etkilenen kipinde yüzlerce test modülü tek komut satırına yazılıyordu (cmd.exe 8191 sınırı); 0 testlik araç hatası da OTO_AL_DENEME sınırını doldurdu
+[soylendi] etkilenen kipinde yüzlerce test modülü tek komut satırına yazılıyordu (cmd.exe 8191 sınırı); 0 testlik araç hatası da OTO_AL_DENEME sınırını doldurdu
 
 ## Çözüm
-etkilenen_komut KOMUT_SINIRI (7000) aşınca tam takıma düşer; motor değişmeden önceki 0 testlik redler sınıra sayılmaz (4e06e6fd, 290bdfeb)
+[soylendi] etkilenen_komut KOMUT_SINIRI (7000) aşınca tam takıma düşer; motor değişmeden önceki 0 testlik redler sınıra sayılmaz (4e06e6fd, 290bdfeb)
 
 ## Nasıl yakalanır
-ekip_oto_al_red nedeninde ' 0 test, 0 başarısız' ya da ekip_al_kirik günlüğünde tek satır kabuk hatası
+[soylendi] ekip_oto_al_red nedeninde ' 0 test, 0 başarısız' ya da ekip_al_kirik günlüğünde tek satır kabuk hatası

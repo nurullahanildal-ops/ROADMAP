@@ -170,3 +170,23 @@ def bagla(ayar: Ayar, ust: str, baglanti: str) -> bool:
         alan_yaz(m.alan.satirlar, m, ALAN, alt.metin(), coklu=True)
         not_yaz(m.alan.yol, m.alan.satirlar)
     return True
+
+
+def kayitli_projeler(ayar: Ayar) -> list[tuple[str, Path]]:
+    """P08: görünen bütün projeler (ad, kök), tekrarsız: bulunulan proje; şirket deposundaysa `projeler/` altındaki kardeş
+    haritalar (şirket haritası dahil); ayardaki `[[motor]]` kayıtlarından haritası olanlar. Kök sırası bu sıradır."""
+    from ..ayar import motorlar
+
+    sirkette = ayar.kok.parent.name == PROJELER  # şirket deposunda proje adı klasör adıdır (`<proje>:<ID>` bağıyla aynı)
+    adaylar: list[tuple[str, Path]] = [(ayar.kok.name if sirkette else ayar.ad or ayar.kok.name, ayar.kok)]
+    if sirkette:
+        adaylar += [(p.name, p) for p in sorted(ayar.kok.parent.iterdir()) if (p / AYAR_ADI).is_file()]
+    adaylar += [(m.ad, m.kok) for m in motorlar(ayar) if (m.kok / AYAR_ADI).is_file()]
+    sonuc: list[tuple[str, Path]] = []
+    gorulen: set[str] = set()
+    for ad, kok in adaylar:
+        anahtar = str(kok.resolve()).casefold()
+        if anahtar not in gorulen:
+            gorulen.add(anahtar)
+            sonuc.append((ad, kok))
+    return sonuc

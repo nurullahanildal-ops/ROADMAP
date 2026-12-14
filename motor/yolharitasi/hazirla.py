@@ -195,7 +195,9 @@ def dersleri_planla(ayar: Ayar, uygula: bool = True) -> list[Plan]:
         metin_ = yol.read_text(encoding="utf-8")
         if kalip.ust_bilgi(metin_).get("taslak") == "evet":
             continue
-        satir = _yakala_satiri(metin_)
+        from .hafiza import kural_metni
+
+        satir = _yakala_satiri(kural_metni(metin_))  # P12: [tahmin] satırı önlem maddesi açmaz
         if not satir or _karsilik_var(ayar, _jetonlar(satir)):
             continue
         if not uygula:

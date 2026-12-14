@@ -1,6 +1,7 @@
 """Soru kutusu (MOT-KOS-97a): kişiye giden her soru ortak kutuda tek JSON satırı (`~/.yolharitasi/kutu.jsonl`).
 
 Alanlar: kimlik, proje, kok, ajan, madde, soru, oneri, secenekler (tam iki şık), serbest (serbest metin izni), zaman,
+tur (P23: `bitmis_hal` | `geri_alinamaz`; her yeni kayıtta yazılır, eski kayıt `bitmis_hal` okunur),
 durum (`bekliyor` | `kapandi`), kapanista cevap + kapanis zamanı. Bütün projeler aynı dosyayı kullanır; yazma kilitli ve
 atomik, bozuk satır okunurken atlanır. Aynı proje + madde + soru bekliyorsa yeni satır açılmaz (mevcut kayıt döner).
 """

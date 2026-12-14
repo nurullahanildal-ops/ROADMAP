@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest import mock
 
 from tests.kos_taban import KosTabani
-from yolharitasi import islem, kos
+from yolharitasi import ara, islem, kos
 
 
 class KosTestiD(KosTabani):
@@ -270,6 +270,9 @@ class KosTestiD(KosTabani):
         self._teshise_kadar()
         k = kos.kaydet(self.ayar, self.bir, satir)
         self.assertIn("sahte engel: yh/is/XY-KOS-1", k)
+        # ara kaydı madde KİMLİĞİYLE adlanır (paket `ara.oku(ayar, m.id)` ile okur); kodla yazılırsa Linux'ta okunmaz,
+        # Windows harf ayırmadığından görünmez: dizinde kimlik adlı tek dosya olmalı
+        self.assertEqual(sorted(p.name for p in ara.ara_dizini(self.ayar).iterdir()), [ara.ara_yolu(self.ayar, self.bir).name])
         self.assertEqual([s for s in self.harita().sorunlar.values() if s.madde == self.bir], [])
         self.assertEqual(kos.denemeler(self.ayar, self.bir), 0)
         self.assertIn("zaten kaydedildi", kos.kaydet(self.ayar, self.bir, satir), "çift kayıt yeniden işlenmez")
