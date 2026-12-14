@@ -189,12 +189,17 @@ class OpencodeMotoru:
 
 def motor_sec(ayar: Ayar) -> AjanMotoru:
     """`[kos] motor = claude | opencode`; yoksa claude. Bilinmeyen değer YhHata (sessizce Claude'a dönmez)."""
-    ad = str(_kos(ayar).get("motor", VARSAYILAN_MOTOR)).strip().lower() or VARSAYILAN_MOTOR
+    return motor_adla(str(_kos(ayar).get("motor", VARSAYILAN_MOTOR)), "[kos] motor")
+
+
+def motor_adla(ad: str, kaynak: str = "motor") -> AjanMotoru:
+    """Motor adından motor (`yh eval --motor`, P32). Bilinmeyen ad YhHata."""
+    ad = ad.strip().lower() or VARSAYILAN_MOTOR
     if ad == "claude":
         return ClaudeMotoru()
     if ad == "opencode":
         return OpencodeMotoru()
-    raise YhHata(f"[kos] motor = {ad!r} tanınmıyor (claude | opencode)")
+    raise YhHata(f"{kaynak} = {ad!r} tanınmıyor (claude | opencode)")
 
 
 def claude_bicimi(c: AjanCiktisi, ham: str) -> str:
