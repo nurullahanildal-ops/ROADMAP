@@ -32,7 +32,16 @@ atexit.register(gecici_sil, os.environ["YH_EV"])
 # yerelde genel kimliğe dayanan test yeşil, CI'da commit'te kırmızıydı. useConfigOnly git'in adresi tahmin etmesini de
 # kapatır. Commit atan test kimliği kendisi verir (`-c user.name=…` ya da depoda `git config`).
 _git_ayar = Path(os.environ["YH_EV"]) / "gitconfig"
-_git_ayar.write_text("[user]\n\tuseConfigOnly = true\n", encoding="utf-8")
+# Depo kökü güvenli dizin (2026-12-15): ayrık ayar kişinin genel `safe.directory`sini görmez; depo klasörünün sahibi
+# başka kullanıcıysa (Windows'ta "Yöneticiler") depoyu klonlayan test "dubious ownership" ile düşerdi. Yalnız bu depo
+# eklenir ("*" değil); git yolu yazıldığı biçimle karşılaştırdığı için düz ve ters eğik çizgili biçim birlikte.
+_kok = Path(__file__).resolve().parent.parent
+_guvenli = dict.fromkeys(f"{k}{e}" for k in (_kok.as_posix(), str(_kok)) for e in ("", "/.git"))
+_git_ayar.write_text(
+    "[user]\n\tuseConfigOnly = true\n[safe]\n"
+    + "".join(f'\tdirectory = "{d.replace(chr(92), chr(92) * 2)}"\n' for d in _guvenli),
+    encoding="utf-8",
+)
 os.environ["GIT_CONFIG_GLOBAL"] = str(_git_ayar)
 # Sistem ayarı açık kalır: Git for Windows `core.autocrlf` orada (CI'da da); kapatınca satır sonu davranışı değişir.
 for _ad in ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "EMAIL"):
