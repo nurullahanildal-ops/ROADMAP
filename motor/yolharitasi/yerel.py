@@ -46,6 +46,7 @@ SINIF_KOKU = DEPO_KOKU / "yerel" / "siniflar"
 VARSAYILAN_ADRES = "http://127.0.0.1:1234/v1"  # localhost IPv6'ya çözülüp beklemesin
 ADRES_ORTAMI = "YH_YEREL_ADRES"
 KIPLER = ("json_schema", "yalniz_json")
+DUSUNME = ("kapali", "acik")  # P39: kapali iken istekte `reasoning_effort: "none"` (Gemma 4 ölçümü: ~3 sn → 0,6 sn)
 ZAMAN_ASIMI = 120.0  # bir istek; yerel model ilk yüklemede yavaş olabilir
 YOKLAMA_SURESI = 3.0  # `durum`: sunucu ayakta mı
 KACIS_ESIGI = 0.20
@@ -283,7 +284,7 @@ def _kisi_yerel() -> tuple[dict[str, Any], str]:
 
 
 def ayarlar(ayar: Ayar) -> dict[str, Any]:
-    """adres, kip, model (varsayılan), dusunme_eki. Kişi dosyası proje ayarından önce gelir."""
+    """adres, kip, model (varsayılan), dusunme_eki, dusunme. Kişi dosyası proje ayarından önce gelir."""
     kisi, lms = _kisi_yerel()
     proje = ayar.ham.get("yerel", {})
     proje = proje if isinstance(proje, dict) else {}
@@ -294,8 +295,12 @@ def ayarlar(ayar: Ayar) -> dict[str, Any]:
     kip = al("kip", "json_schema")
     if kip not in KIPLER:
         raise YhHata(f"[yerel] kip {kip!r}: {' | '.join(KIPLER)} olmalı")
+    dusunme = al("dusunme", "kapali")
+    if dusunme not in DUSUNME:
+        raise YhHata(f"[yerel] dusunme {dusunme!r}: {' | '.join(DUSUNME)} olmalı")
     adres = os.environ.get(ADRES_ORTAMI, "").strip() or str(kisi.get("adres") or lms or VARSAYILAN_ADRES)
-    return {"adres": adres.rstrip("/"), "kip": kip, "model": al("model", ""), "dusunme_eki": al("dusunme_eki", "")}
+    return {"adres": adres.rstrip("/"), "kip": kip, "model": al("model", ""), "dusunme_eki": al("dusunme_eki", ""),
+            "dusunme": dusunme}
 
 
 def _acici(adres: str) -> urllib.request.OpenerDirector:
@@ -353,8 +358,10 @@ def mesajlar(s: Sinif, girdi: str, duzeltme: list[dict[str, Any]] | None = None,
     return m
 
 
-def govde(s: Sinif, model: str, mesaj: list[dict[str, str]], kip: str) -> dict[str, Any]:
+def govde(s: Sinif, model: str, mesaj: list[dict[str, str]], kip: str, dusunme: str = "kapali") -> dict[str, Any]:
     g: dict[str, Any] = {"model": model, "messages": mesaj, "temperature": 0, "stream": False}
+    if dusunme == "kapali":
+        g["reasoning_effort"] = "none"
     if kip == "json_schema":
         g["response_format"] = {"type": "json_schema", "json_schema": {"name": s.ad, "strict": True, "schema": s.sema}}
     return g
@@ -382,7 +389,8 @@ def yerel_dene(ayar: Ayar, s: Sinif, girdi: str, model: str = "", duzeltme: list
     for deneme in (1, 2):
         mesaj = mesajlar(s, girdi, duzeltme, ek, a["kip"], a["dusunme_eki"])
         try:
-            yanit = istek(a["adres"], "/chat/completions", govde(s, secilen, mesaj, a["kip"]), zaman_asimi)
+            yanit = istek(a["adres"], "/chat/completions", govde(s, secilen, mesaj, a["kip"], a["dusunme"]),
+                          zaman_asimi)
         except YerelHata as e:
             return None, secilen, deneme, f"sunucu: {e}"
         try:
@@ -530,10 +538,12 @@ def sinav(ayar: Ayar, sinif: str, model: str = "", sinir: int | None = None, kok
             hatalar.append({"girdi": str(o["girdi"])[:200], "beklenen": o["beklenen"], "cikti": veri, "neden": neden})
     n = len(ornekler)
     sonuc = {
-        "sinif": s.ad, "model": secilen, "kip": ayarlar(ayar)["kip"], "toplam": n, "sema_uyumu": uyan,
+        "sinif": s.ad, "model": secilen, "kip": ayarlar(ayar)["kip"], "toplam": n,
+        "dusunme": ayarlar(ayar)["dusunme"], "sema_uyumu": uyan,
         "dogru": dogru, "sema_orani": round(uyan / n, 3), "dogruluk": round(dogru / n, 3),
         "ort_sure": round(sum(sureler) / len(sureler), 2) if sureler else None, "hatalar": hatalar,
         "sunucu": sunucu_yok, "zaman": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "vram_mb": None if sunucu_yok else vram_mb(),  # P39: model yüklüyken ekran kartı belleği
     }
     if not ayar.salt_okuma and not sunucu_yok:
         d = dizin(ayar) / "sinav"
@@ -548,6 +558,120 @@ def sinav_satiri(r: dict[str, Any]) -> str:
         return f"{r['sinif']}: ölçülemedi ({r['sunucu']})"
     return (f"{r['sinif']} · {r['model']} · şema {r['sema_uyumu']}/{r['toplam']} · doğru {r['dogru']}/{r['toplam']}"
             f" ({r['dogruluk']:.0%}) · ort {r['ort_sure']} sn · kip {r['kip']}")
+
+
+# --- ölçüm (P39) ----------------------------------------------------------------------------------------------------
+
+YOKLAMA_SEMASI: dict[str, Any] = {
+    "type": "object", "properties": {"sayi": {"type": "integer"}}, "required": ["sayi"], "additionalProperties": False,
+}
+
+
+def vram_mb() -> int | None:
+    """Ekran kartlarında kullanılan bellek (MB, `nvidia-smi`); okunamazsa None."""
+    import subprocess
+
+    try:
+        r = subprocess.run(
+            ["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15, check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    sayilar = [int(s) for s in r.stdout.split() if s.strip().isdigit()]
+    return sum(sayilar) if r.returncode == 0 and sayilar else None
+
+
+def yokla(ayar: Ayar, model: str = "", zaman_asimi: float = ZAMAN_ASIMI) -> dict[str, Any]:
+    """Sunucu ve model yeteneği: json_schema desteği, düşünme kapalı yanıt, ekran kartı belleği. Ölçülemeyen None."""
+    a = ayarlar(ayar)
+    sonuc: dict[str, Any] = {"adres": a["adres"], "modeller": [], "model": model, "json_schema": None,
+                             "json_schema_neden": "", "dusunme": a["dusunme"], "dusunme_kapali": None,
+                             "dusunme_eki": a["dusunme_eki"],
+                             "vram_mb": None, "hata": ""}
+    try:
+        sonuc["modeller"] = modeller(ayar)
+    except YerelHata as e:
+        sonuc["hata"] = f"sunucu: {e}"
+        return sonuc
+    secilen = model or a["model"] or (sonuc["modeller"][0] if sonuc["modeller"] else "")
+    if not secilen:
+        sonuc["hata"] = "sunucuda model yok"
+        return sonuc
+    sonuc["model"] = secilen
+    soru = [{"role": "user", "content": "2 ile 3'ün toplamı kaç? Yanıtı sayi alanına yaz."}]
+    kapali: dict[str, Any] = {"reasoning_effort": "none"} if a["dusunme"] == "kapali" else {}
+    g = {"model": secilen, "messages": soru, "temperature": 0, "stream": False, **kapali,
+         "response_format": {"type": "json_schema",
+                             "json_schema": {"name": "yokla", "strict": True, "schema": YOKLAMA_SEMASI}}}
+    try:
+        y = istek(a["adres"], "/chat/completions", g, zaman_asimi)
+        icerik = str(y["choices"][0]["message"].get("content") or "")
+        try:
+            veri = json.loads(DUSUNCE.sub("", icerik).strip())
+            hata = sema_hatasi(veri, YOKLAMA_SEMASI)
+        except ValueError:
+            hata = "yanıt düz JSON değil"
+        sonuc["json_schema"] = hata is None
+        sonuc["json_schema_neden"] = hata or ""
+    except YerelHata as e:
+        sonuc["json_schema"] = False if "HTTP 4" in str(e) else None
+        sonuc["json_schema_neden"] = str(e)[:200]
+    except (KeyError, IndexError, TypeError):
+        sonuc["json_schema_neden"] = "yanıtta choices[0].message yok"
+    ek = a["dusunme_eki"]
+    soru2 = [{"role": "user", "content": "Tek kelimeyle yanıtla: gökyüzü ne renk?" + (f" {ek}" if ek else "")}]
+    try:
+        y = istek(a["adres"], "/chat/completions",
+                  {"model": secilen, "messages": soru2, "temperature": 0, "stream": False, **kapali}, zaman_asimi)
+        mesaj = y["choices"][0]["message"]
+        ayrinti = (y.get("usage") or {}).get("completion_tokens_details") or {}
+        sonuc["dusunme_kapali"] = ("<think>" not in str(mesaj.get("content") or "")
+                                   and not mesaj.get("reasoning_content") and not ayrinti.get("reasoning_tokens"))
+    except (YerelHata, KeyError, IndexError, TypeError) as e:
+        sonuc["hata"] = f"düşünme yoklaması: {e}"[:200]
+    sonuc["vram_mb"] = vram_mb()
+    return sonuc
+
+
+def sinav_sonuclari(ayar: Ayar) -> list[dict[str, Any]]:
+    d = dizin(ayar) / "sinav"
+    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(d.glob("*.json"))] if d.is_dir() else []
+
+
+def tablo(ayar: Ayar, kok: Path | None = None) -> str:
+    """Sınıf × model tablosu (markdown): şema uyumu, doğruluk, süre, ekran kartı belleği; ölçülmeyen 'ölçülmedi'."""
+    sonuclar = sinav_sonuclari(ayar)
+    satir = ["| Sınıf | Model | Şema uyumu | Doğruluk | Ort. süre (sn) | Ekran kartı belleği (MB) |",
+             "| --- | --- | --- | --- | --- | --- |"]
+    for s in siniflar(kok):
+        if not s.sinav:
+            satir.append(f"| {s.ad} | — | ölçülmedi (iskelet) | ölçülmedi | ölçülmedi | ölçülmedi |")
+            continue
+        olcum = [r for r in sonuclar if r.get("sinif") == s.ad and not r.get("sunucu")]
+        if not olcum:
+            satir.append(f"| {s.ad} | ölçülmedi | ölçülmedi | ölçülmedi | ölçülmedi | ölçülmedi |")
+        for r in olcum:
+            vram = r.get("vram_mb")
+            satir.append(
+                f"| {s.ad} | {r['model']} | {r['sema_uyumu']}/{r['toplam']} | {r['dogru']}/{r['toplam']}"
+                f" ({r['dogruluk']:.0%}) | {r['ort_sure']} | {vram if vram is not None else OLCULMEDI} |"
+            )
+    return "\n".join(satir)
+
+
+def ayara_yaz(ayar: Ayar, r: dict[str, Any], kok: Path | None = None) -> None:
+    """Sınav sonucunu sınıfın `ayar.md`'sine yazar: model, doğruluk, gerekçe. Yalnız tam sınav yazılır."""
+    if ayar.salt_okuma:
+        raise YhHata("salt okuma: ayar.md yazılmadı")
+    s = sinif_yukle(str(r["sinif"]), kok)
+    if int(r["toplam"]) < len(s.sinav):
+        raise YhHata(f"{s.ad}: yarım sınav ({r['toplam']}/{len(s.sinav)}) ayar.md'ye yazılmaz (--sinir olmadan koş)")
+    karar = ("yerel kullanılır" if float(r["dogruluk"]) >= s.esik
+             else f"eşik {s.esik:.2f} altı, yerel atlanır (betik, sonra üst motor)")
+    gerekce = (f"{r['zaman'][:10]} sınavı: doğru {r['dogru']}/{r['toplam']}, şema {r['sema_uyumu']}/{r['toplam']},"
+               f" ort {r['ort_sure']} sn, kip {r['kip']}, düşünme {r.get('dusunme', 'acik')}; karar: {karar}")
+    ayar_yaz(s.dizin / "ayar.md", model=str(r["model"]), dogruluk=f"{r['dogruluk']:.2f}", gerekce=gerekce)
 
 
 # --- durum ve kaçış -------------------------------------------------------------------------------------------------

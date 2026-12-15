@@ -20,6 +20,12 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- Yerel model ölçümü (P39): `yh yerel yokla` (json_schema desteği, düşünme kapalı yanıt, ekran kartı belleği),
+  `yh yerel tablo` (sınıf × model: şema uyumu, doğruluk, süre, bellek; ölçülmeyen hücre "ölçülmedi"),
+  `yh yerel sinav --yaz` (sonucu sınıfın `ayar.md`'sine model, doğruluk ve kararlı gerekçe olarak yazar; yalnız tam sınav, `--sinir` ve salt okumada yazmaz). İstekler
+  varsayılan düşünme kapalı gider (`[yerel] dusunme = "kapali"`: `reasoning_effort: "none"`; Gemma 4'te çağrı
+  ~3 sn'den ~0,6 sn'ye). Ölçüm gemma-4-12b-it-qat: ozetle, bilgi_cikar, durum_anlat, metin_donustur 50/50, yerel
+  kullanılır; komut_coz 25/50, sinifla 22/50, eşik altı, yerel atlanır. Karar notu `yol-haritasi/hafiza/`.
 - Yerel model yönlendiricisi (P38): `yh yerel calistir | sinav | durum | duzelt | gecmis`. Küçük işler sırayla
   betikle, yerel modelle (LM Studio, OpenAI uyumlu adres, `temperature: 0`, `json_schema`), şema denetimiyle (uymazsa
   bir kez yeniden) ve en son üst motorla çözülür. Sınıflar deponun `yerel/siniflar/` klasöründe: `komut_coz`,
