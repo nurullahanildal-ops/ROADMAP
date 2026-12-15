@@ -1,0 +1,10 @@
+{"girdi": "Kurulum güncel tutar: depoda olmayan komut ve skill kaldırılır, eski sürüm sorularak güncellenir", "cikti": {"alan": "Eklenti"}}
+{"girdi": "ikinci projeyi repodan tamamen çıkar; yh kendi başına Claude skill'i (F-0004)", "cikti": {"alan": "Yayın"}}
+{"girdi": "Skill dosyasını doğrula", "cikti": {"alan": "Ekosistem"}}
+{"girdi": "Yeni projede hat kur alanı kendisi bulsun ya da açsın", "cikti": {"alan": "Motor"}}
+{"girdi": "Uygunluk: amaç kararı ve proje yapısıyla eşleştirme; kullanılmayan ve uzak = kapat adayı, belirsiz = koru (test)", "cikti": {"alan": "Eklenti"}}
+{"girdi": "pilot dalı dalı haritadan çıkar: PIL kategorisi ve PIL-VZ alanı silinir; ikinci projenin kendi haritasında yoksa maddeler oraya taşınır; pil-vz bağımlılıkları temizlenir", "cikti": {"alan": "Yayın"}}
+{"girdi": "Önlem: Dış sorun düzeltmesi bir makinede kalınca kanıt CI koşusu hiç gelmez", "cikti": {"alan": "Ekosistem"}}
+{"girdi": "Önlem: Windows'ta git stdin'e metin kipiyle yol verilince git yolu yok sayar", "cikti": {"alan": "Motor"}}
+{"girdi": "Uçtan uca: örnek kasada sahte kayıtlarla ölçüm, öneri, yazım ve geri alma (test)", "cikti": {"alan": "Eklenti"}}
+{"girdi": "Bekçi testi: depoda ikinci projenin adı 0 (test); YAY-HER-1c bitince açılır", "cikti": {"alan": "Yayın"}}

@@ -1,0 +1,50 @@
+{"girdi": "yh gece: EKO-CKR-3b Proje geçiş kartı", "beklenen": {"metin": "EKO-CKR-3b Proje geçiş kartı"}}
+{"girdi": "yh gece: EKO-DSK-26 Masaüstü kısayolları eski proje yollarını gösteriyor (Atölye, Voice Control)", "beklenen": {"metin": "EKO-DSK-26 Masaüstü kısayolları eski proje yollarını gösteriyor (Atölye, Voice Control)"}}
+{"girdi": "yh gece: EKO-GIT-25 Kurulu günlük Gitea yedeğini güncelle ve bir kez dene (yönetici: dump.ps1 -Kur)", "beklenen": {"metin": "EKO-GIT-25 Kurulu günlük Gitea yedeğini güncelle ve bir kez dene (yönetici: dump.ps1 -Kur)"}}
+{"girdi": "yh gece: EKO-IDX-2c Modül ve import haritası", "beklenen": {"metin": "EKO-IDX-2c Modül ve import haritası"}}
+{"girdi": "yh gece: EKO-KPT-2b Göç testi", "beklenen": {"metin": "EKO-KPT-2b Göç testi"}}
+{"girdi": "yh gece: EKO-KSF-23 Önlem: Dış sorun düzeltmesi bir makinede kalınca kanıt CI koşusu hiç gelmez", "beklenen": {"metin": "EKO-KSF-23 Önlem: Dış sorun düzeltmesi bir makinede kalınca kanıt CI koşusu hiç gelmez"}}
+{"girdi": "yh gece: EKO-KSF-42 Önlem: Etkilenen test seçimi depo çapı bekçi testlerini atlar", "beklenen": {"metin": "EKO-KSF-42 Önlem: Etkilenen test seçimi depo çapı bekçi testlerini atlar"}}
+{"girdi": "yh gece: EKO-KSF-62 Önlem: Commit'siz kod laptopta sanıldı, masaüstündeki ikinci klondaydı", "beklenen": {"metin": "EKO-KSF-62 Önlem: Commit'siz kod laptopta sanıldı, masaüstündeki ikinci klondaydı"}}
+{"girdi": "yh gece: EKO-VRZ-6a Tek sorun, bağlı doğrulama", "beklenen": {"metin": "EKO-VRZ-6a Tek sorun, bağlı doğrulama"}}
+{"girdi": "yh gece: MOT-BAS-158 Önlem: Koşu durunca CANLI.md eski kalıyor", "beklenen": {"metin": "MOT-BAS-158 Önlem: Koşu durunca CANLI.md eski kalıyor"}}
+{"girdi": "yh gece: MOT-BEY-12a Kişi düzeyi vekil ayarı", "beklenen": {"metin": "MOT-BEY-12a Kişi düzeyi vekil ayarı"}}
+{"girdi": "yh gece: MOT-CEK-10 olay.yaz Windows'ta PermissionError: başka süreç olaylar.jsonl'ı shutil.copy2 ile kopyalarken ekleme", "beklenen": {"metin": "MOT-CEK-10 olay.yaz Windows'ta PermissionError: başka süreç olaylar.jsonl'ı shutil.copy2 ile kopyalarken ekleme"}}
+{"girdi": "yh gece: MOT-DVR-1a Skill metni", "beklenen": {"metin": "MOT-DVR-1a Skill metni"}}
+{"girdi": "yh gece: MOT-DVR-7c Veritabanı", "beklenen": {"metin": "MOT-DVR-7c Veritabanı"}}
+{"girdi": "yh gece: MOT-EKP-14 Koşu belgesi ve eski ders skill dosyası için hâlâ kopyalama komutu anlatıyor", "beklenen": {"metin": "MOT-EKP-14 Koşu belgesi ve eski ders skill dosyası için hâlâ kopyalama komutu anlatıyor"}}
+{"girdi": "yh gece: MOT-GOR-5f Görsel deneme: bu depoda iki harita üretilir, kişiye gösterilir; kişi nerede olduğumuzu ve ne kadar", "beklenen": {"metin": "MOT-GOR-5f Görsel deneme: bu depoda iki harita üretilir, kişiye gösterilir; kişi nerede olduğumuzu ve ne kadar"}}
+{"girdi": "yh gece: MOT-HRT-4b VS Code Başlarken adımları: kur, projeni anlat, haritayı aç, /yh ile sür (test: bildirim dosyası)", "beklenen": {"metin": "MOT-HRT-4b VS Code Başlarken adımları: kur, projeni anlat, haritayı aç, /yh ile sür (test: bildirim dosyası)"}}
+{"girdi": "yh gece: MOT-KOS-116 Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz", "beklenen": {"metin": "MOT-KOS-116 Koşu bitince CANLI.md kapanır, 'Şimdi yürüyen' yazısı kalmaz"}}
+{"girdi": "yh gece: MOT-KOS-21a Canlı durum dosyası _durum/kos_canli.json: kos sonraki yazar (madde, model, yürütme yeri, başlangıç", "beklenen": {"metin": "MOT-KOS-21a Canlı durum dosyası _durum/kos_canli.json: kos sonraki yazar (madde, model, yürütme yeri, başlangıç"}}
+{"girdi": "yh gece: MOT-KOS-33 Yazma kancası proje dışına yazmayı da reddediyor (geçici klasör)", "beklenen": {"metin": "MOT-KOS-33 Yazma kancası proje dışına yazmayı da reddediyor (geçici klasör)"}}
+{"girdi": "yh gece: MOT-KOS-37e Panel düğmeleri: sorunlar, sorular, yolda çıkan hatalar satırında; eklenti yh iste çağırır; istek d", "beklenen": {"metin": "MOT-KOS-37e Panel düğmeleri: sorunlar, sorular, yolda çıkan hatalar satırında; eklenti yh iste çağırır; istek d"}}
+{"girdi": "yh gece: MOT-SRG-27 Boşluklu not yolunda 'düzeltme: yol:satır' kanıtı tanınmıyor", "beklenen": {"metin": "MOT-SRG-27 Boşluklu not yolunda 'düzeltme: yol:satır' kanıtı tanınmıyor"}}
+{"girdi": "yh kos: EKL-KUR-6b Uygunluk: amaç kararı ve proje yapısıyla eşleştirme; kullanılmayan ve uzak = kapat adayı, belirsiz =", "beklenen": {"metin": "EKL-KUR-6b Uygunluk: amaç kararı ve proje yapısıyla eşleştirme; kullanılmayan ve uzak = kapat adayı, belirsiz ="}}
+{"girdi": "yh kos: MOT-BAS-106 Önlem: Şablon TOML: dosya sonuna eklenen düz anahtar son tabloya düşer", "beklenen": {"metin": "MOT-BAS-106 Önlem: Şablon TOML: dosya sonuna eklenen düz anahtar son tabloya düşer"}}
+{"girdi": "yh kos: MOT-BAS-122 Önlem: Tam takım kırığı commitsiz düzeltmeden", "beklenen": {"metin": "MOT-BAS-122 Önlem: Tam takım kırığı commitsiz düzeltmeden"}}
+{"girdi": "yh kos: MOT-BAS-35b Tasarım belgesine Toplama bölümü ve başvuru notu", "beklenen": {"metin": "MOT-BAS-35b Tasarım belgesine Toplama bölümü ve başvuru notu"}}
+{"girdi": "yh kos: MOT-BAS-42a Testler ve TASARIM bölümü", "beklenen": {"metin": "MOT-BAS-42a Testler ve TASARIM bölümü"}}
+{"girdi": "yh kos: MOT-BAS-69 Onay turu: durma satırı 13 konu, soru 12 konu diyor", "beklenen": {"metin": "MOT-BAS-69 Onay turu: durma satırı 13 konu, soru 12 konu diyor"}}
+{"girdi": "yh kos: MOT-BAS-81 Önlem: git-town bu makinede kurulamıyor (winget yok, exe Uygulama Denetimi'ne takılıyor)", "beklenen": {"metin": "MOT-BAS-81 Önlem: git-town bu makinede kurulamıyor (winget yok, exe Uygulama Denetimi'ne takılıyor)"}}
+{"girdi": "yh kos: MOT-BEY-8b Liste kaynaklı aday da `yh fikir dogrula` ile GitHub'dan doğrulanır (test)", "beklenen": {"metin": "MOT-BEY-8b Liste kaynaklı aday da `yh fikir dogrula` ile GitHub'dan doğrulanır (test)"}}
+{"girdi": "yh kos: MOT-HRT-33c Birleştir: çakışmayı dokunmadan sına, arşiv etiketi, ana dala birleştir; çakışmada geri al ve anlat", "beklenen": {"metin": "MOT-HRT-33c Birleştir: çakışmayı dokunmadan sına, arşiv etiketi, ana dala birleştir; çakışmada geri al ve anlat"}}
+{"girdi": "yh kos: MOT-KOS-41e Metro haritada seçili madde için Ajan başlat düğmesi: denetim, red / uyarı panelde, terminale claude", "beklenen": {"metin": "MOT-KOS-41e Metro haritada seçili madde için Ajan başlat düğmesi: denetim, red / uyarı panelde, terminale claude"}}
+{"girdi": "yh kos: MOT-KOS-62b Dış sorun: tek satır hatırlatma, madde bekler, yeni teşhis ya da sorun açılmaz, test", "beklenen": {"metin": "MOT-KOS-62b Dış sorun: tek satır hatırlatma, madde bekler, yeni teşhis ya da sorun açılmaz, test"}}
+{"girdi": "yh kos: MOT-KOS-71d Limit, dur ve istek kancası çok yuvayla", "beklenen": {"metin": "MOT-KOS-71d Limit, dur ve istek kancası çok yuvayla"}}
+{"girdi": "yh kos: MOT-KOS-91b İşçi belgesine 'ilk yazma sınırı ihlali bir kez otomatik genişletilir' kuralını ekle", "beklenen": {"metin": "MOT-KOS-91b İşçi belgesine 'ilk yazma sınırı ihlali bir kez otomatik genişletilir' kuralını ekle"}}
+{"girdi": "yh kos: MOT-SRG-11b Sorgula bağlantısı: mercek bulgusu kayda, çürüyen varsayım kararı sorgular, test", "beklenen": {"metin": "MOT-SRG-11b Sorgula bağlantısı: mercek bulgusu kayda, çürüyen varsayım kararı sorgular, test"}}
+{"girdi": "yh kos: MOT-VRM-15 İstek I-0010: sorun S-0045 için çözüm üret", "beklenen": {"metin": "MOT-VRM-15 İstek I-0010: sorun S-0045 için çözüm üret"}}
+{"girdi": "yh kos: MOT-VRM-7b Proje veri klasörü kimliği çakışmasın; eski veri erişilebilir kalsın (R-20)", "beklenen": {"metin": "MOT-VRM-7b Proje veri klasörü kimliği çakışmasın; eski veri erişilebilir kalsın (R-20)"}}
+{"girdi": "yh: EKO-DSK-3d klon_klasoru geri alındı (laptop klonunun yolu)", "beklenen": {"metin": "EKO-DSK-3d klon_klasoru geri alındı (laptop klonunun yolu)"}}
+{"girdi": "yh: K-0322 commit ve push otomatik (iki makine), force push yasak", "beklenen": {"metin": "K-0322 commit ve push otomatik (iki makine), force push yasak"}}
+{"girdi": "yh: MOT-BAS-136b Dış ajan sözleşmesi: komutlar, JSON alanları, hata kodları; README iki dil", "beklenen": {"metin": "MOT-BAS-136b Dış ajan sözleşmesi: komutlar, JSON alanları, hata kodları; README iki dil"}}
+{"girdi": "yh: MOT-BAS-37c Kos işçi paketi ve skill kuralı: yolda görülen açık kaydedilir", "beklenen": {"metin": "MOT-BAS-37c Kos işçi paketi ve skill kuralı: yolda görülen açık kaydedilir"}}
+{"girdi": "yh: MOT-HRT-15a Her kişi sorusu soru cümlesi + en az 2 örnek cevap + öneri taşır; kapı soruları kalıp seçenek alır; eski", "beklenen": {"metin": "MOT-HRT-15a Her kişi sorusu soru cümlesi + en az 2 örnek cevap + öneri taşır; kapı soruları kalıp seçenek alır; eski"}}
+{"girdi": "yh: MOT-KOS-102d `yh makine kur <ad>`: kişiye sorulur; uzakta proje kopyası (`receive.denyCurrentBranch updateInstead`)", "beklenen": {"metin": "MOT-KOS-102d `yh makine kur <ad>`: kişiye sorulur; uzakta proje kopyası (`receive.denyCurrentBranch updateInstead`)"}}
+{"girdi": "yh: MOT-KOS-119d uzak tam takım zamanlanmış görevle; 119c ona bağlandı", "beklenen": {"metin": "MOT-KOS-119d uzak tam takım zamanlanmış görevle; 119c ona bağlandı"}}
+{"girdi": "yh: MOT-KOS-93a Canlı dosya çakışması: her yuva commit'inde dal farkı öteki yuvaların dosyalarıyla kıyaslanır; kesişirse", "beklenen": {"metin": "MOT-KOS-93a Canlı dosya çakışması: her yuva commit'inde dal farkı öteki yuvaların dosyalarıyla kıyaslanır; kesişirse"}}
+{"girdi": "yh: MOT-VRM-2a Madde ölçümü ayrışsın: input, cache okuma, cache yazma, çıktı, model, efor, deneme, süre, sonuç (R-01)", "beklenen": {"metin": "MOT-VRM-2a Madde ölçümü ayrışsın: input, cache okuma, cache yazma, çıktı, model, efor, deneme, süre, sonuç (R-01)"}}
+{"girdi": "yh: ders (ekip panelleri ayrışması)", "beklenen": {"metin": "Ders (ekip panelleri ayrışması)"}}
+{"girdi": "yh: harita notları (EKO-KTL-3c kapandı)", "beklenen": {"metin": "Harita notları (EKO-KTL-3c kapandı)"}}
+{"girdi": "yh: ikinci projeyi repodan ayır (F-0004), bağlayıcı klasörü (YAY-HER-4), bekçi ve kasa testleri", "beklenen": {"metin": "İkinci projeyi repodan ayır (F-0004), bağlayıcı klasörü (YAY-HER-4), bekçi ve kasa testleri"}}

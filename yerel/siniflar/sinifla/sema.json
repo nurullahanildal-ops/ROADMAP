@@ -1,0 +1,18 @@
+{
+ "type": "object",
+ "properties": {
+  "alan": {
+   "type": "string",
+   "enum": [
+    "Eklenti",
+    "Ekosistem",
+    "Motor",
+    "Yayın"
+   ]
+  }
+ },
+ "required": [
+  "alan"
+ ],
+ "additionalProperties": false
+}

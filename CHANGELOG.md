@@ -20,6 +20,16 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- Yerel model yönlendiricisi (P38): `yh yerel calistir | sinav | durum | duzelt | gecmis`. Küçük işler sırayla
+  betikle, yerel modelle (LM Studio, OpenAI uyumlu adres, `temperature: 0`, `json_schema`), şema denetimiyle (uymazsa
+  bir kez yeniden) ve en son üst motorla çözülür. Sınıflar deponun `yerel/siniflar/` klasöründe: `komut_coz`,
+  `ozetle`, `sinifla`, `bilgi_cikar`, `durum_anlat`, `metin_donustur` (her biri 10 örnek + 50 sınav, deponun gerçek
+  metninden, kişisel veri yok) ve iskelet `basit_kod`. Doğruluğu ölçülmemiş ya da eşik altındaki sınıfta yerel
+  atlanır; sunucu kapalıysa çökmeden üste geçer. Geçmiş ve düzeltmeler `.yolharitasi/onbellek/yerel/` altında;
+  düzeltme sonraki istemlere örnek olarak girer. Adres `YH_YEREL_ADRES` > `kisi.toml` `[yerel] adres` >
+  `[yerel_servis] lm_studio_adres` > `127.0.0.1:1234`; sunucu şemalı yanıtı desteklemiyorsa `[yerel] kip =
+  "yalniz_json"`. `yh saglik` kaçış %20 ve üstündeyse uyarır (`yh doktor` P31'in
+  komutudur; çakışmasın diye burada takma ad yok, P31 aynı `yerel.saglik_uyarisi` işlevini çağırır).
 - Paralel test çalıştırıcı (`python -m tests.paralel`): her test modülü bir işçi süreçte; Windows CI 28-42 dk'dan ~12 dk'ya.
   `--yeniden N` düşen modülü sonda tek başına yeniden koşar, geçerse "Kararsız (yeniden koşunca geçti)" yazar ve yeşil
   kalır; `--gh` düşen modüle `::error`, kararsıza `::warning` ve adım özeti tablosu yazar; `--ozet` JSON özet. GitHub ve

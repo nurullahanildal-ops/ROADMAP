@@ -1,0 +1,50 @@
+{"girdi": "Önlem: Son evre maddesi [/] kalınca iki makinenin koşusu kilitlenir", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Ticaret şablonu: pazar araştırması, ürün seçimi, tedarik, fiyat, içerik, mağaza / platform, satış sonrası, hesap; ilan / fiyat / para dış eylem, test", "beklenen": {"alan": "Motor"}}
+{"girdi": "yh sor: çok satırlı kopyalama komutu soru alanından taşıyor, panelde görünmüyor", "beklenen": {"alan": "Eklenti"}}
+{"girdi": "Kasada kalan proje adı geçişleri (46: madde başlıkları, kanıtlar, Roadmap, _durum) genel ada; bekçi testi kasayı da kapsar (K-0020)", "beklenen": {"alan": "Yayın"}}
+{"girdi": "Önlem: Koşu hazır iş varken boşta: sessiz koruma ve makineler arası alan kilidi", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Backend denetimi: katmanlar, veri, API, hata ve test, gizli bilgi; her bulgu sorun ya da madde (bulundu::)", "beklenen": {"alan": "Motor"}}
+{"girdi": "Kancalar: SessionStart 3 satır imleç; Stop kapatılmamış iş + bağlam tahmini", "beklenen": {"alan": "Eklenti"}}
+{"girdi": "Repo açılınca plugin.json repository / homepage / author, marketplace owner ve README <repo-url> doldurulur; görünen ad için gizlilik istisnası", "beklenen": {"alan": "Yayın"}}
+{"girdi": "Proje planları karşılaştırması", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Yarım proje zincirine tarama adımı", "beklenen": {"alan": "Motor"}}
+{"girdi": ".claude-plugin/plugin.json + kişinin kurulumu (`/plugin marketplace add`, `/plugin install`)", "beklenen": {"alan": "Eklenti"}}
+{"girdi": "İstek I-0002: soru YAY-HER-1m için öneri seçeneklerini zenginleştir (cevabı kişi verir)", "beklenen": {"alan": "Yayın"}}
+{"girdi": "kur.ps1 app.ini: SSH kullanıcısı git, adres LAN IP", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Sonradan gelen ana dal: kod başladıktan sonra yeni dal eklenirse o dal için kısa hat (dal planı bitmeden o dalda kod yok)", "beklenen": {"alan": "Motor"}}
+{"girdi": "Çok proje / çok oturum: hangi kaldığımız yer (yer imi, seçim kuralı, ipucu, oturum başına [/], tam komut)", "beklenen": {"alan": "Eklenti"}}
+{"girdi": "Deneme kaydı: sorulan soru sayısı, takılan adımlar, bulunan hatalar madde olarak bağlanır", "beklenen": {"alan": "Yayın"}}
+{"girdi": "Gitea'da LFS sunucusunu aç, FiveM-Dev LFS nesnelerini it", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Çözüm: Skill önerisi: «mot-bey» iş türü tekrarlıyor", "beklenen": {"alan": "Motor"}}
+{"girdi": "Oturum başına tek [/]: [/] maddeye oturum kimliği; farklı alanda paralel, aynı alan / dosyada çakışma reddi; yalnız sahibi kapanmış iş devralınır", "beklenen": {"alan": "Eklenti"}}
+{"girdi": "yh skill'lerini gerçek Claude ile sına", "beklenen": {"alan": "Yayın"}}
+{"girdi": "Çözüm: Skill önerisi: «eko-git» iş türü tekrarlıyor", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Talimat enjeksiyonu taraması", "beklenen": {"alan": "Motor"}}
+{"girdi": "Sorgu düzeltmesi: Paketteki tek YÜKSEK motor bulgusu yanlış alarm. K-0409 ile K-0411 birbiriyle çe", "beklenen": {"alan": "Yayın"}}
+{"girdi": "Paralel başlangıç", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Çözüm: Skill önerisi: «mot-ekp» iş türü tekrarlıyor", "beklenen": {"alan": "Motor"}}
+{"girdi": "Yayın paketi ayrı repo: yalnız otomasyonlar (motor, skills, commands, hooks, sablonlar, tests, README); yol-haritasi/ kasası, pilot dalı ve ikinci projeye ait her şey dışarıda", "beklenen": {"alan": "Yayın"}}
+{"girdi": "Sınıflama ölçütü", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Pano verisi: haritaveri altı kartın, şeritlerin ve durum çubuğunun alanlarını agac.json'a tek yerden yazar", "beklenen": {"alan": "Motor"}}
+{"girdi": "Lisans: LICENSE dosyası + plugin.json license (öneri MIT)", "beklenen": {"alan": "Yayın"}}
+{"girdi": "Katalog çekirdeği", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Metro ağacı ve sürüklenir paneller: kişinin 2026-11-28 isteği", "beklenen": {"alan": "Motor"}}
+{"girdi": "Dil: İngilizce motor çıktısı v1'de var mı yoksa kapsam dışı mı", "beklenen": {"alan": "Yayın"}}
+{"girdi": "Yayımla komutunu yh eko altına bağla", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Son güvenlik denetimi maddesi aynı kurala girer; TASARIM §5 ve kos.md güncel, test", "beklenen": {"alan": "Motor"}}
+{"girdi": "Çözüm: Skill önerisi: «eko-byn» iş türü tekrarlıyor", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Paralel sınaması: iki iş ağacında hazırlık ve test aynı anda; sonuç kaydı, oto kip geçmeyen projede tek ajan", "beklenen": {"alan": "Motor"}}
+{"girdi": "Tasarruf karşılaştırması", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Sınır ve kota: oturum süresi ve paralel tavanı ortak; ayrı hesapta limit o hesaptan; tavan nedeni ve şerit kota notunu yazar, test", "beklenen": {"alan": "Motor"}}
+{"girdi": "Karantina 7 gün sonra kişi onayıyla silinir (2026-12-17)", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Her seçimden sonra eski yh kurulumu (kur_kullanici --guncelle) iki hesapta kendiliğinden tazelenir; iki makinede de", "beklenen": {"alan": "Motor"}}
+{"girdi": "Kapı düzeltmesi: FAZ 6 sırası 7 olsun, kapanış denetimi temizlik listesini beklemesin", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Hafif claude -p oturumu: claude_calistir --strict-mcp-config --disable-slash-commands --tools Read,Edit,Write,Bash,Grep,Glob ile başlatır ([kos] hafif = true varsayılan); --bare kullanılmaz (yalnız ANTHROPIC_API_KEY, abonelik girişi çalışmaz)", "beklenen": {"alan": "Motor"}}
+{"girdi": "Proje sınıflaması", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Metro haritada seçili madde için Ajan başlat düğmesi: denetim, red / uyarı panelde, terminale claude \"/yh-ikinci KOD\" (kokpit testi)", "beklenen": {"alan": "Motor"}}
+{"girdi": "Gizli değer maskesi ve ajan özetinde son N satır (motor)", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Sorgu düzeltmesi: TASARIM kos'taki sorgu durmasını (MOT-SRG-1f) 'henüz yok' gösteriyor; kos.py uyg", "beklenen": {"alan": "Motor"}}
+{"girdi": "Kişi işlem kartı", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Model ve efor kademeleri ayardan okunsun; varsayılan aynı (K-0175)", "beklenen": {"alan": "Motor"}}
+{"girdi": "Tek sorun, bağlı doğrulama", "beklenen": {"alan": "Ekosistem"}}
+{"girdi": "Aşama 2 — gereksiz başlangıç bağlamını azaltma (R-03, R-04)", "beklenen": {"alan": "Motor"}}

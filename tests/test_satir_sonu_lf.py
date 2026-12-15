@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
-KLASORLER = ("motor", "tests", "skills", "docs", "commands", "hooks", "sablonlar", "eklenti")
+KLASORLER = ("motor", "tests", "skills", "docs", "commands", "hooks", "sablonlar", "eklenti", "yerel")
 UZANTILAR = {".py", ".md", ".toml", ".json", ".jsonl", ".html", ".txt", ".yml", ".yaml"}
 
 

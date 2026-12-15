@@ -1,0 +1,13 @@
+{
+ "type": "object",
+ "properties": {
+  "ozet": {
+   "type": "string",
+   "maxLength": 300
+  }
+ },
+ "required": [
+  "ozet"
+ ],
+ "additionalProperties": false
+}
