@@ -214,12 +214,16 @@ class GercekOlaylarTesti(unittest.TestCase):
             # Canlı kasa: koşu sırasında başka yh süreci yazabilir (MOT-CEK-7); kopya yarışa dayanıklı.
             kasa_kopyala(KOK / "yol-haritasi", d / "yol-haritasi")
             kayitlar = gunluk_birlestir(d / "yol-haritasi" / "_durum", atla="devir")
+            bitenler = [x for x in kayitlar if x["olay"] == "bitti"]
+            if not bitenler:
+                # Taze iş ağacında günlüğü yalnız başka komutlar (ör. `yh hafiza gecis`) açmış olabilir: denenecek kart yok.
+                self.skipTest("kendi haritasında 'bitti' kaydı yok")
             k = devir.kart(yukle(d), baglam=30, model="opus", yaz=False)
-            son = [x for x in kayitlar if x["olay"] == "bitti"][-1]["id"]
+            son = bitenler[-1]["id"]
             self.assertIn(son, satir(k, "Biten").lower(), (son, satir(k, "Biten")))
             # Kanıt içeriği gerçek haritaya bağlı (test|commit|ölçüm|kişi|motor/… olabilir): sınıf değil, kart
             # kanıtı son 'bitti' kaydının kanıtının ilk 60 karakteri olmalı.
-            kanit = str([x for x in kayitlar if x["olay"] == "bitti"][-1].get("kanit", ""))[:60]
+            kanit = str(bitenler[-1].get("kanit", ""))[:60]
             self.assertTrue(f"· kanıt {kanit}" in satir(k, "Biten"), (kanit, satir(k, "Biten")))
         finally:
             gecici_sil(d)

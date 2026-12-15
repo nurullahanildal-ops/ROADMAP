@@ -5,7 +5,7 @@ import io
 import unittest
 from pathlib import Path
 
-from tests.ornek import KasaTesti
+from tests.ornek import KasaTesti, elle_yaz
 from yolharitasi import hat, islem, kanit, yeniden
 from yolharitasi.cli import calistir
 from yolharitasi.hata import YhHata
@@ -531,11 +531,11 @@ class KilometreTesti(KasaTesti):
         self.assertIn("Açık tema renkleri: dosya listesi yok, tahmin", hata, "yaprak ve tahmin")
         self.assertNotIn("Renk paleti:", hata, "alt maddesi olan üst yaprak sayılmaz")
         self.assertNotEqual(self.harita().madde(ui.id).kutu, "?", "soru açılmadı")
-        from yolharitasi.bicim import alan_yaz, not_yaz
+        from yolharitasi.bicim import alan_yaz
 
         m = self.harita().madde(acik)
         alan_yaz(m.alan.satirlar, m, "dosyalar", "tema.py")
-        not_yaz(m.alan.yol, m.alan.satirlar)
+        elle_yaz(m.alan.yol, m.alan.satirlar)
         cikti = hat.maddeler_sor(self.ayar)
         self.assertNotIn("uyarı:", cikti, "tek yaprakta sıra uyarısı yok")
         self.assertIn("dal genişliği: tavan", cikti, "MOT-BAS-112a: onayda ajan sayısı")
