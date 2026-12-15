@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from tests.ornek import KasaTesti
+from tests.ornek import KasaTesti, elle_yaz
 from tests.test_fikir import IKI_DEPO, kart_doldur, sahte_github
 from yolharitasi import fikir, islem, sadesatir
 from yolharitasi.dogrula import dogrula
@@ -56,10 +56,10 @@ class SadeSatirTesti(KasaTesti):
         kimlik = self.ilk()
         m = self.harita().madde(kimlik)
         satirlar = m.alan.satirlar
-        from yolharitasi.bicim import alan_yaz, not_yaz
+        from yolharitasi.bicim import alan_yaz
 
         alan_yaz(satirlar, m, "sade", "x" * 100)
-        not_yaz(m.alan.yol, satirlar)
+        elle_yaz(m.alan.yol, satirlar)
         b = [x for x in dogrula(self.ayar) if "sade:: kurala" in x.mesaj]
         self.assertEqual([x.seviye for x in b], ["uyari"])
 

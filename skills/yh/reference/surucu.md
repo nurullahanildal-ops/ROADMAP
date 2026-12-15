@@ -9,11 +9,12 @@ Soruların kişinin telefonuna gidişi ayrı sayfada: [kanal.md](kanal.md).
 |---|---|
 | `yh fikir baslat "<not>" --json [--ajan AD] [--soru-turu]` | sürücü kaydı açar, `benzer` adımını koşar |
 | `yh fikir surdur <kimlik> --json` | kaldığı adımdan sürer; çağrı başına en çok bir adım |
-| `yh kutu --json` | bütün projelerin bekleyen soruları (liste) |
+| `yh kutu --json` | bütün projelerin bekleyen soruları: `{"sozlesme": "v1", "sorular": [...]}` |
 | `yh cevap <Q-kimlik> "<cevap>" [--kanal AD]` | kutu sorusunu kapatır; çıktı düz metin |
 | `yh kos durum` | yürüyen koşunun durumu; çıktı düz metin |
 
 Proje klasörü dışından: `yh --kok <proje kökü> …`. Çıktı UTF-8. `--json` komutları stdout'a tek satır JSON yazar.
+Her JSON çıktı `"sozlesme": "v1"` taşır; uçların tam alan listesi ve kuralları: `docs/sozlesme.v1.md`.
 
 ## Döngü
 
@@ -74,10 +75,23 @@ Duruma göre eklenen:
 
 Madde `durum` değerleri: `bekliyor`, `suruyor`, `soru`, `engel`, `bitti`, `iptal`. Tanımadığın alanı yok say.
 
-`yh kutu --json` kayıt alanları kanal sözleşmesindekilerle aynıdır ([kanal.md](kanal.md)): `kimlik` (`Q-…`), `proje`, `kok`,
+`yh kutu --json` v1 öncesi düz liste dönüyordu; okurken iki biçimi de kabul et (`docs/sozlesme.v1.md`). `sorular` listesinin kayıt alanları kanal sözleşmesindekilerle aynıdır ([kanal.md](kanal.md)): `kimlik` (`Q-…`), `proje`, `kok`,
 `ajan`, `madde` (sürücü sorusunda `FS-…`), `soru`, `oneri`, `secenekler`, `serbest`, `zaman`, `durum`.
 
 `yh cevap`: `<cevap>` şık numarası (`1`, `2`), şık metni ya da serbest metin.
+
+## Soru türleri (P23)
+
+Kutu kaydının `tur` alanı sorunun nereye gideceğini söyler; alanı olmayan eski kayıt `bitmis_hal` sayılır.
+
+| `tur` | nereye gider | şart |
+|---|---|---|
+| `bitmis_hal` | kişiye (kutu + kanal) | en az iki seçenek ve bir öneri; yoksa `yh: …` hatası |
+| `ara_adim` | kişiye GİTMEZ: maddenin ara kaydına "makul varsayılanı seç, gerekçeyi karar notuna yaz, geri alınabilir uygula" notu | `--dugum` |
+| `geri_alinamaz` | her zaman kişiye; önceki karar, otonom kapsam ve vekil cevaplamaz | iki seçenek ve öneri |
+
+İşçi ve ajan: `yh sor --kisiye "<soru>" --dugum <ID> --soru-turu ara_adim|bitmis_hal|geri_alinamaz …`. `ARA` cevabı
+gelirse durma: varsayılanı uygula, gerekçeyi karar notuna yaz.
 
 ## Koşu sürerken
 

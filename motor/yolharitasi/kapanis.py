@@ -107,6 +107,13 @@ def kararlar(ayar: Ayar, h: Harita) -> int:
 
 
 def bulunanlar(ayar: Ayar, h: Harita) -> int:
+    from . import olay
+
+    with olay.harita_kilidi(ayar.durum_dizini):  # P02: verilen harita kilitten önce okundu; kilit altında yeniden
+        return _bulunanlar(ayar, Harita.yukle(ayar))
+
+
+def _bulunanlar(ayar: Ayar, h: Harita) -> int:
     kaynaklar: dict[str, list[str]] = {}
     for m in h.maddeler.values():
         v = m.deger("bulundu")

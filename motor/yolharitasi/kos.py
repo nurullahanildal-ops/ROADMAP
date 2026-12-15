@@ -7,6 +7,7 @@ Motor yalnız ne yapılacağını söyler ve sonucu kanıttan doğrular; işi or
 from __future__ import annotations
 
 import contextlib
+import glob
 import json
 import os
 import re
@@ -1628,21 +1629,45 @@ def canli_yolu(ayar: Ayar) -> Path:
 
 
 def canli_oku(ayar: Ayar) -> dict[str, object]:
-    """Canlı durum: `{madde: {...} | yok, surucu: {...} | yok, guncelleme: zaman}`. Dosya yok / bozuksa boş."""
-    try:
-        v = json.loads(canli_yolu(ayar).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-    return v if isinstance(v, dict) else {}
+    """Canlı durum: `{madde: {...} | yok, surucu: {...} | yok, guncelleme: zaman}`. Dosya yok / bozuksa boş.
+
+    Windows'ta `_canli_kaydet` dosyayı yerine koyduğu an okuyucu PermissionError, hedef bir an yoksa FileNotFoundError alır:
+    kısa arayla yeniden denenir (yazıcının geçici dosyası duruyorsa). Eskiden boş döndü: yuva özeti boş göründü, oku-değiştir-
+    yaz çağıranları öteki alanları silebiliyordu (P23 tam takımı, test_yuva_ozet_77a, 2026-12-14)."""
+    from .bicim import YER_DEGISTIRME_DENEME
+
+    yol = canli_yolu(ayar)
+    for i in range(YER_DEGISTIRME_DENEME):
+        try:
+            v = json.loads(yol.read_text(encoding="utf-8"))
+            return v if isinstance(v, dict) else {}
+        except PermissionError:
+            pass
+        except FileNotFoundError:
+            if not any(yol.parent.glob(f"{glob.escape(yol.name)}.*.tmp")):
+                return {}
+        except (OSError, ValueError):
+            return {}
+        time.sleep(0.01 if i < 10 else 0.05)
+    return {}
 
 
 def _canli_kaydet(ayar: Ayar, v: dict[str, object], simdi: float) -> None:
     v["guncelleme"] = simdi
     yol = canli_yolu(ayar)
-    gecici = yol.with_name(yol.name + f".{os.getpid()}.tmp")
+    gecici = yol.with_name(yol.name + f".{os.getpid()}.{threading.get_ident()}.tmp")
+    from .bicim import YER_DEGISTIRME_DENEME
+
     with contextlib.suppress(OSError):  # gösterge: yazılamasa da koşu aksamaz
         gecici.write_text(json.dumps(v, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-        os.replace(gecici, yol)
+        for i in range(YER_DEGISTIRME_DENEME):  # Windows: okuyucu dosyayı açıkken os.replace PermissionError verir
+            try:
+                os.replace(gecici, yol)
+                break
+            except PermissionError:
+                if i == YER_DEGISTIRME_DENEME - 1:
+                    raise
+                time.sleep(0.01 if i < 10 else 0.05)
     with contextlib.suppress(OSError):
         gecici.unlink()
 
@@ -2118,12 +2143,16 @@ def sonraki(
     maddeler `[?]`'ye alınıp atlanır, zincir başka hazır maddeyle sürer; DUR yalnız hazır madde kalmayınca.
     `grupla` > 1: aynı alan + aynı kademe + küçük (boyut S / boş) + ayrık dosyalı hazır maddeler tek pakette (en çok
     GRUP_SINIRI); uygun eş yoksa çıktı tek paketle aynıdır."""
+    from .eko import koordinator
+
+    # P22: yeni iş başlatılırken puanı en yüksek düğüme bırakılır (başka çevrim içi düğüm yoksa bağlam kapalı)
     if _surucu_mu(ayar):  # MOT-HRT-48b: seçim sürerken panel "sıradaki seçiliyor" görür
         from . import yuva
 
-        with yuva.asama(ayar, "secim", saat):
+        with yuva.asama(ayar, "secim", saat), koordinator.yerlestirme(ayar, baslat and not zorla):
             return _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla)
-    p = _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla)
+    with koordinator.yerlestirme(ayar, baslat and not zorla):
+        p = _sonraki(ayar, baslat, gozetimsiz, saat, baglam_denetle, oturum, grupla, zorla)
     # MOT-KOS-116: sohbet koşusu `DUR` ile biter; başka zincirin yürüyen notuna dokunulmaz
     if baslat and p.startswith("DUR") and (zorla or not baska_zincir(ayar, saat)):
         _surucusuz_not_kapat(ayar, p, saat)
@@ -2183,6 +2212,11 @@ def _sonraki(
 
     if (dolu := limit_doldu(ayar, saat())) and not yedek_motor.yedek_motor(ayar):
         return limit_dur_metni(ayar, dolu)  # P04: yedek motor açıksa karar madde seçildikten sonra
+    if baslat:  # P27: günlük bütçe dolduysa yeni iş başlamaz; kişiye günde tek soru (ayar yoksa hiçbir şey yapmaz)
+        from .katman import butce_kapisi
+
+        if butce := butce_kapisi(ayar):
+            return _dur(butce)
     # sürücü: her madde yeni oturum, ana sohbetin bağlamı ilgisiz. Pencere bilinmiyorsa yüzde None: DEVRET yok (R-05)
     bag, bag_kaynak = baglam_durumu(ayar) if baglam_denetle else (None, "")
     if bag is not None and bag >= esik(ayar):
@@ -2210,11 +2244,22 @@ def _sonraki(
         return _dur(f"sorgu: {kritik}")
     from . import ekip_kos, sahiplik
 
+    if baslat and not zorla:  # P22: makine yuvası doluysa yeni iş başlamaz (bu oturumun süren işi sürer)
+        from . import yuva
+
+        if dolu_y := yuva.yuva_dolu(ayar, h):
+            return _dur(dolu_y)
     uzak_s, ekip_rol = None, ekip_kos.rol(ayar.kok) if baslat else ""
     if ekip_rol:  # MOT-EKP-3a: fetch, kapanmışların sahipliği kalkar, seçim başka makinelerin sahipliğini sayar
         uzak_s, neden_e = ekip_kos.hazirla(ayar)
         if neden_e:
             return _dur(neden_e)
+        if uzak_s:  # P22: nabzı kesik düğümün işi için devral önerisi (ya da `[ekip] hizli_devral`)
+            from .eko import koordinator
+
+            with contextlib.suppress(Exception):
+                if koordinator.devral_onerisi(ayar, h, uzak_s):
+                    uzak_s, _ = ekip_kos.hazirla(ayar)
     m, oturum_engeli = sahiplik.sec(ayar, h, otomatik=True, devral=zorla, uzak=uzak_s)  # EKL-KUR-3d
     if oturum_engeli and not zorla and sahiplik.kilitli_birak(ayar, h, saat=saat):  # koşu durmaz, kilitli iş soruya gider
         h = Harita.yukle(ayar)
@@ -2764,7 +2809,7 @@ def _teshis_sonucu(ayar: Ayar, h: Harita, m: Madde, ozet: str, olcum: dict[str, 
         olay.yaz(ayar.durum_dizini, "kos_bayat_dal", id=m.id, dallar=bayat)  # deneme sayacı sıfırlanır
         ad = ", ".join(bayat)
         ara.ekle(
-            ayar, str(m.kod), str(m.kod), f"engel sahte: {ad} bayat, yaması ana dalda eşdeğer (git cherry)",
+            ayar, m.id, str(m.kod), f"engel sahte: {ad} bayat, yaması ana dalda eşdeğer (git cherry)",
             sirada="dalı birleşmemiş sayma, işi ana daldaki kodla sürdür",
         )
         return f"TEŞHİS {m.kod} sahte engel: {ad} yaması ana dalda · sorun açılmadı · zincir sürer"
@@ -2813,6 +2858,23 @@ def toplam_token(olcum: dict[str, Any]) -> int | None:
         return None
     c = olcum.get("cikti")
     return t + (c if isinstance(c, int) else 0)
+
+
+def _maliyet_kaydet(ayar: Ayar, kimlik: str, olcum: dict[str, Any], canli: dict[str, Any], bas: object) -> None:
+    """P27: ölçülen denemenin iş satırı (`maliyet.jsonl`). Ölçülemeyen deneme yazılmaz; aynı deneme (madde + başlangıç)
+    ikinci kez kaydedilirse satır eklenmez. Kayıt hatası koşuyu bozmaz."""
+    if not isinstance(olcum.get("token"), int):
+        return
+    from .katman import is_maliyeti_yaz
+
+    model = str(olcum.get("model") or canli.get("model") or "")
+    cikti = olcum.get("cikti")
+    anahtar = f"{kimlik}:{bas}" if isinstance(bas, int | float) else ""
+    with contextlib.suppress(Exception):
+        is_maliyeti_yaz(
+            ayar, model, kimlik, int(olcum["token"]), cikti if isinstance(cikti, int) else 0,
+            float(olcum.get("sure") or 0), motor="claude", anahtar=anahtar,
+        )
 
 
 def kaydet(
@@ -2872,6 +2934,7 @@ def _kaydet(
         olcum["isabet"] = paket_isabeti(ayar, m, [str(x) for x in kullanim["okunan"]], dosya_ogren.ogren(ayar, h, m))
     if isinstance(bas, int | float):
         olcum["sure"] = max(0, round(time.time() - float(bas)))
+    _maliyet_kaydet(ayar, m.id, olcum, canli if isinstance(canli, dict) else {}, bas)
     if (toplam := toplam_token(olcum)) is not None and toplam > TOKEN_TAVANI:
         olcum["tavan"] = TOKEN_TAVANI
         tavan.append(
@@ -3396,18 +3459,20 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
     else:
         ortam = oturum_ortami(hesap_sec(ayar))
     ortam = hedef_ortami(ortam)
+    from . import yalitim
+
+    isci: yalitim.Isci | None = None
+    gecici: Path | None = None
+    akis: dict[str, Any] = {"stdin": subprocess.PIPE, "stdout": subprocess.PIPE, "stderr": subprocess.STDOUT, "text": True,
+                            "encoding": "utf-8", "errors": "replace", "cwd": ayar.kod_kok}
     try:
-        p = subprocess.Popen(  # noqa: S603
-            komut,
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            cwd=ayar.kod_kok,
-            env=ortam,
-        )
+        if yalitim.acik(ayar):  # P37: iş ağacına yazar, süre / bellek / süreç sınırlı; kurulamazsa işçi başlamaz
+            isci, gecici = yalitim.baslat(ayar, komut, sn, ortam, **akis)
+            p = isci.surec
+        else:
+            p = subprocess.Popen(komut, env=ortam, **akis)  # noqa: S603
+    except YhHata as e:
+        return 2, f"{motor.ad} başlatılamadı: {e}"
     except OSError as e:
         return 127, f"{motor.ad} başlatılamadı: {e}"
     if yuva is not None:  # MOT-KOS-96: sağlık turu ölü / takılan işçiyi bu pid'le bulur
@@ -3417,6 +3482,8 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
 
     def kes() -> None:
         asildi.set()
+        if isci is not None:  # P37: bütün süreç ağacı (Job Object / süreç grubu)
+            isci.sonlandir(f"zaman aşımı ({sn} sn)")
         with contextlib.suppress(OSError):
             p.kill()
 
@@ -3457,8 +3524,14 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
     rc = p.wait()
     bitti.set()
     sayac.cancel()
+    if isci is not None:
+        isci.kapat()
+        if gecici is not None:
+            shutil.rmtree(gecici, ignore_errors=True)
     if asildi.is_set():
         return 124, f"zaman aşımı ({sn} sn)"
+    if isci is not None and isci.neden:
+        return yalitim.CIKIS_YALITIM, f"yalıtım işi durdurdu: {isci.neden}"
     ham = "".join(satirlar)
     if motor.ad == "claude":
         return rc, ham
@@ -3749,6 +3822,8 @@ def harita_commit(ayar: Ayar, m: Madde, onek: str = "yh gece") -> str | None:
         )
     from . import olay
 
+    if not koruma.indeksi_esitle(ayar.kok, yollar):
+        olay.yaz(ayar.durum_dizini, "kos_indeks_esitlenemedi", id=m.id, dosya=yollar[:10], depo="harita")
     if rc != 0:
         olay.yaz(ayar.durum_dizini, "kos_commit_hata", id=m.id, hata=f"harita: {hata[:280]}")
         return None
@@ -3783,6 +3858,18 @@ def sinama_kuyruguna_ekle(ayar: Ayar, sha: str | None) -> bool:
         return False
 
 
+def _commit_eylemi(ayar: Ayar, m: Madde, shalar: list[str]) -> None:
+    """P29: madde commit'leri eylem kaydına; ters `git revert --no-edit` (yeniden eskiye). Kayıt hatası koşuyu durdurmaz."""
+    if not shalar:
+        return
+    from . import eylem, olay
+
+    try:
+        eylem.kaydet(ayar, "commit", {"madde": m.kod, "sha": shalar}, [["git", "revert", "--no-edit", s] for s in shalar])
+    except (YhHata, OSError) as e:
+        olay.yaz(ayar.durum_dizini, "eylem_kayit_hata", id=m.id, neden=str(e)[:200])
+
+
 def madde_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh gece") -> str | None:
     """Sürücünün madde commit'i (MOT-KOS-13, MOT-KOS-50e): madde sırasında değişen yollar + harita kasası; gizli dosya
     girmez, push yok. Gündüz koşusunda da çalışır (K-0139), açık dala (K-0140). Dönüş kısa sha ya da None."""
@@ -3790,6 +3877,7 @@ def madde_commit(ayar: Ayar, m: Madde, yollar: list[str], onek: str = "yh gece")
 
     sha = koruma.oto_commit(ayar, m, yollar, onek)
     harita_sha = harita_commit(ayar, m, onek)
+    _commit_eylemi(ayar, m, [s for s in (harita_sha, sha) if s])  # P29: yh geri-al bu commit'leri revert eder
     sha = sha or harita_sha
     sha_bitir(ayar, m.id, sha)
     sinama_kuyruguna_ekle(ayar, sha)
@@ -4420,6 +4508,7 @@ def bekci(
     azami: int = 100,
     baslat: Callable[[list[str], Path], int] | None = None,
     canli: Callable[[int], bool] = yasiyor,
+    dogum: Callable[[int], float | None] = surec_dogumu,
 ) -> str:
     """MOT-KOS-36f: ölü gece sürücüsünü yeniden başlatır (Windows görevi / cron düzenli çağırır). Başlatmaz: sürücü
     yaşıyorsa, hiç gece koşusu başlamadıysa, kos kipiydi, çıkış kişi kararı istiyorsa (plan bitti, soru, dur isteği, sorun),
@@ -4435,7 +4524,7 @@ def bekci(
         return "BAŞLATMADI: son koşu gece kipi değil"
     if son.get("olay") == "kos_devret":
         pid = int(son.get("pid") or 0)
-        if canli(pid) and not takili(ayar, son):
+        if canli(pid) and not takili(ayar, son, dogum=dogum):
             return f"SÜRÜYOR pid {pid}"
     else:
         neden = str(son.get("neden", ""))
@@ -4446,7 +4535,7 @@ def bekci(
     hazir = sonraki(ayar, baslat=False, gozetimsiz=False, baglam_denetle=False)
     if not (hazir.startswith("PAKET") or hazir.startswith("DUR limit")):
         return f"BAŞLATMADI: hazır iş yok ({hazir[:100]})"
-    sonuc = devret(ayar, azami=azami, baslat=baslat, canli=canli, kip="gece")
+    sonuc = devret(ayar, azami=azami, baslat=baslat, canli=canli, kip="gece", dogum=dogum)
     if sonuc.startswith("ZATEN SÜRÜYOR"):
         return "SÜRÜYOR " + sonuc.removeprefix("ZATEN SÜRÜYOR ")
     olay.yaz(ayar.durum_dizini, "kos_bekci", sonuc=sonuc[:120])

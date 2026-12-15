@@ -12,7 +12,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from . import __version__, ag, gorunum, islem, kalip, kurulum, olay
+from . import __version__, ag, gorunum, islem, kalip, kurulum, olay, sozlesme
 from .ayar import Ayar, kok_bul, yukle
 from .bicim import Madde
 from .dogrula import dogrula
@@ -200,8 +200,10 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--neden", required=True)
     k = alt.add_parser("kaynak", help="maddeye bağlı plan bölümü (yalnız o bölüm)")
     k.add_argument("id")
-    k = alt.add_parser("maliyet", help="oturum maliyeti (Stop kancası çağırır)")
-    k.add_argument("--bayt", type=int, required=True)
+    k = alt.add_parser("maliyet", help="iş maliyeti: gün ve motor bazında, en pahalı 5 iş · --bayt: oturum kaydı (Stop kancası)")
+    k.add_argument("--gun", type=int, default=7, help="son kaç gün (bugün dahil)")
+    k.add_argument("--json", action="store_true", help="makine okur biçim")
+    k.add_argument("--bayt", type=int, default=None, help="Stop kancası: oturumun konuşma boyutu (verilirse kaydeder)")
     k.add_argument("--oturum", default="")
     k.add_argument("--madde", default="")
 
@@ -323,6 +325,8 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--tur", default="", help="karar türü (otonom_kapsam / her_zaman_sor ile eşlenir)")
     k.add_argument("--konu", default="")
     k.add_argument("--geri-donussuz", action="store_true")
+    k.add_argument("--soru-turu", default="", choices=("", "bitmis_hal", "ara_adim", "geri_alinamaz"),
+                   help="P23: bitmis_hal (iki şık + öneri) · ara_adim (kişiye gitmez) · geri_alinamaz (hep kişiye)")
     k.add_argument("--dogrula", action="store_true", help="kaldigimiz_yer: doğrulama komutunu yeniden çalıştır")
     k.add_argument("--json", action="store_true", help="yalnız `sor durum` / `sor projeler`: makine okur (salt okur)")
 
@@ -530,6 +534,10 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--dizin", default=None, help="görev klasörü; yoksa deponun degerlendirme/ klasörü")
     k.add_argument("--sonuc", default=None, help="yeterlilik: yeniden koşmadan bu sonucu kullan")
     k.add_argument("--json", action="store_true", help="sonucu JSON olarak yaz")
+    k = alt.add_parser("geri-al", help="son eylemleri geri al: tersi kayıtlı olanlar (git revert); birleştirmeye öneri (P29)")
+    k.add_argument("--son", type=int, default=1, metavar="N", help="son N eylem (varsayılan 1)")
+    k.add_argument("--kimlik", default=None, metavar="E-NNNN", help="yalnız bu eylem")
+    k.add_argument("--liste", action="store_true", help="son eylemleri göster, bir şey değiştirme")
     k = alt.add_parser("duraklat", help="başlamış maddeyi hemen duraklat: işaret yazar, KOD yoksa canlı madde (MOT-HRT-37a)")
     k.add_argument("id", nargs="?", default="")
     k = alt.add_parser("toplama", help="toplama kalemine kişi kararı: onay | ret KALEM [--soz] (MOT-BAS-35a)")
@@ -660,6 +668,44 @@ def _ayristirici() -> argparse.ArgumentParser:
         help="bağlamsız gözden geçirme (MOT-SRG-10a): yalnız kart + atıf dosyaları ve rubrikler; sohbet, _durum/ girmez;"
         " `bulgu --taze KART --dosya X`: alt ajan sonucunu _durum/taze/ altına yaz, sorgu kaydına birleştir (MOT-SRG-10b)",
     )
+    k = alt.add_parser("is", help="iş ağacı (P22): ac <kimlik> — iş ağacının yolu ve `code <yol>` komutu (çalıştırmaz)")
+    k.add_argument("eylem", choices=("ac",))
+    k.add_argument("kimlik", help="madde kimliği ya da kodu")
+    k = alt.add_parser("dugum", help="düğüm nabzı (P21): nabiz [--surekli --aralik 30] yazar · durum: bütün düğümler")
+    k.add_argument("eylem", choices=("nabiz", "durum"))
+    k.add_argument("--surekli", action="store_true", help="nabiz: aralıkla yazmayı sürdür (Ctrl+C ile durur)")
+    k.add_argument("--aralik", type=float, default=30.0, help="nabiz --surekli: kaç saniyede bir (en az 1)")
+    k.add_argument("--json", action="store_true", help="makine okur biçim")
+    k = alt.add_parser("doktor", help="genel sağlık: testler, koşu, takılı işler, disk, günlük, araçlar, yedek (P31)")
+    k.add_argument("--json", action="store_true", help="makine okur biçim")
+    k.add_argument("--bildirimsiz", action="store_true", help="kritik sorunda bile kanala bildirim gönderme")
+    k = alt.add_parser("yalitim", help="işçi yalıtımı (P37): durum [--json] · bu makinede düzenek çalışıyor mu")
+    k.add_argument("eylem_adi", nargs="?", default="durum", choices=("durum",))
+    k.add_argument("--json", action="store_true", help="makine okur biçim")
+    k = alt.add_parser("hafiza", help="hafıza etiketi (P12): liste · ekle --tahmin --kanit · onayla <satır> · gecis [--geri]")
+    k.add_argument("eylem_adi", nargs="?", default="liste", choices=("liste", "ekle", "onayla", "gecis"))
+    k.add_argument("satir", nargs="?", default="", help="onayla: H-NNNN ya da <not adı>.md:<satır no>")
+    k.add_argument("--tahmin", default="", help="ekle: çıkarım metni")
+    k.add_argument("--kanit", default="", help="ekle: kanıt (zorunlu)")
+    k.add_argument("--geri", action="store_true", help="gecis: geçişi geri al")
+    k = alt.add_parser("gorevler", help="kayıtlı projelerin açık işleri: çalışıyor · seni bekliyor · durdu · son 24 saat (P08)")
+    k.add_argument("--json", action="store_true", help="makine okur biçim (sözleşme v1)")
+    k = alt.add_parser("onay", help="onay kuralları (P09): liste · degistir <eylem> <sor|sorma> (terminalde, evet yazarak)")
+    k.add_argument("eylem_adi", nargs="?", default="liste", choices=("liste", "degistir"))
+    k.add_argument("hedef", nargs="*", default=[], help="degistir: <eylem> <sor|sorma>")
+    k = alt.add_parser("rutin", help="rutinler (P10): ekle <ad> --zaman --komut|--istem · listele · sil <ad> · kos · gorev")
+    k.add_argument("eylem_adi", nargs="?", default="listele", choices=("ekle", "listele", "sil", "kos", "gorev"))
+    k.add_argument("ad", nargs="?", default="")
+    k.add_argument("--zaman", default="", help='"her gun 08:30" · "pazartesi 09:00" · "her 6 saat" · "her 15 dakika"')
+    k.add_argument("--komut", dest="rutin_komutu", default="", help='yh komutu: "yh ozet sabah"')
+    k.add_argument("--istem", default="", help="kanala gidecek metin")
+    k.add_argument("--kanal", default="yok", choices=("ntfy", "varez", "yok"))
+    k.add_argument("--simdi", default="", help="kos: bu anı kullan (ISO, sınama için)")
+    k.add_argument("--onay", action="store_true", help="gorev: Windows görevini gerçekten kur")
+    k = alt.add_parser("ozet", help="sabah özeti (P11): sabah [--json] · kur [--kanal] (her gün 08:30 rutini)")
+    k.add_argument("eylem_adi", choices=("sabah", "kur"))
+    k.add_argument("--json", action="store_true", help="makine okur biçim (sözleşme v1)")
+    k.add_argument("--kanal", default="ntfy", choices=("ntfy", "varez", "yok"), help="kur: rutinin kanalı")
     k = alt.add_parser("teshis", help="ters giden konuya olay günlüğünden kanıtlı ölçüm özeti, en çok 4 KB (MOT-SRG-13b)")
     k.add_argument("konu", nargs="*", help="şikâyet sözcükleri (ör. yavaşladı, ret tekrar); ilgili ölçü önde")
     k.add_argument("--gun", type=int, default=7, help="son kaç gün (0: tüm günlük; varsayılan 7)")
@@ -810,7 +856,7 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         ayar = _kod_ayari(ayar)  # EKO-CKR-18: envanter ve güvence kod deposunda
     if a.komut == "sor":
         if a.kisiye:
-            r = suzgec.suz(ayar, a.kisiye, a.dugum, a.secenek, a.oneri, a.tur, a.konu, a.geri_donussuz)
+            r = suzgec.suz(ayar, a.kisiye, a.dugum, a.secenek, a.oneri, a.tur, a.konu, a.geri_donussuz, a.soru_turu)
             ek = f" · kaynak {r.kaynak}" if r.kaynak else ""
             ek += f" · seçenek: {' | '.join(r.secenekler)}" if r.secenekler else ""
             print(f"{r.karar}: {r.metin}{ek}")
@@ -1460,6 +1506,106 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
         return _makine_denetle(a, ayar)
     elif a.komut == "uzak":
         return _uzak_kos(a, ayar)
+    elif a.komut == "is":
+        from . import is_agaci
+
+        print(is_agaci.ac_komutu(ayar.kok, Harita.yukle(ayar).madde(a.kimlik).kod))
+    elif a.komut == "dugum":
+        import json as _json
+
+        from . import nabiz
+
+        if a.eylem == "nabiz":
+            if a.surekli:
+                with contextlib.suppress(KeyboardInterrupt):
+                    nabiz.surekli(ayar, a.aralik)
+                return 0
+            olculen = nabiz.yaz(ayar)
+            print(_json.dumps(olculen, ensure_ascii=False) if a.json else nabiz.satir(olculen))
+        else:
+            print(_json.dumps(nabiz.oku(ayar), ensure_ascii=False) if a.json else nabiz.durum_metni(ayar))
+    elif a.komut == "doktor":
+        import json as _json
+
+        from .eko import saglik as _saglik
+
+        bulgular = _saglik.doktor(ayar)
+        bildirildi = False if a.bildirimsiz else _saglik.kritik_bildir(ayar, bulgular)
+        if a.json:
+            print(_json.dumps(_saglik.doktor_json(bulgular, bildirildi), ensure_ascii=False))
+        else:
+            print(_saglik.doktor_metni(bulgular) + ("\n  (kritik sorun kanala bildirildi)" if bildirildi else ""))
+        return 1 if _saglik.genel_durum(bulgular) == _saglik.KRITIK else 0
+    elif a.komut == "yalitim":
+        import json as _json
+
+        from . import yalitim
+
+        d = yalitim.yalitim_durumu(ayar)
+        d["yalitim_var"] = yalitim.yalitim_var(ayar)
+        if a.json:
+            print(_json.dumps(d, ensure_ascii=False))
+        else:
+            print(f"yalıtım: {'kurulu' if d['yalitim_var'] else 'kurulu değil'} · ayar: "
+                  f"{'açık' if d['acik'] else 'kapalı ([kos.yalitim] acik = true)'} · düzenek: {d['neden']}")
+            print(f"  dosya yazma sınırı: {'var' if d['dosya'] else 'yok'} · süre / bellek / süreç sınırı: "
+                  f"{'var' if d['sinir'] else 'yalnız bekçi'} · ağ: {d['ag_neden']}")
+    elif a.komut == "hafiza":
+        from . import hafiza
+
+        if a.eylem_adi == "ekle":
+            print(f"{hafiza.ekle(ayar, a.tahmin, a.kanit)} eklendi ([tahmin], kural sayılmaz)")
+        elif a.eylem_adi == "onayla":
+            if not a.satir:
+                raise YhHata("kullanım: yh hafiza onayla <H-NNNN | not.md:satır>")
+            print(hafiza.onayla(ayar, a.satir))
+        elif a.eylem_adi == "gecis":
+            print(hafiza.geri_al(ayar) if a.geri else hafiza.gecis(ayar))
+        else:
+            print(hafiza.liste_metni(ayar))
+    elif a.komut == "gorevler":
+        import json as _json
+
+        from . import gorevler
+
+        veri = gorevler.topla(ayar)
+        print(_json.dumps(veri, ensure_ascii=False) if a.json else gorevler.metin(veri))
+    elif a.komut == "onay":
+        from . import onay
+
+        if a.eylem_adi == "liste":
+            print(onay.liste_metni(ayar))
+        elif len(a.hedef) != 2:
+            raise YhHata("kullanım: yh onay degistir <eylem> <sor|sorma>")
+        else:
+            print(onay.degistir(ayar, a.hedef[0], a.hedef[1]))
+    elif a.komut == "rutin":
+        from datetime import datetime as _dt
+
+        from . import rutin
+
+        if a.eylem_adi == "ekle":
+            yr = rutin.ekle(ayar, a.ad, a.zaman, a.rutin_komutu, a.istem, a.kanal)
+            print(f"rutin eklendi: {yr.ad} · {yr.zaman} · {yr.tur}: {yr.is_} · kanal {yr.kanal}")
+        elif a.eylem_adi == "sil":
+            print(f"rutin silindi: {a.ad}" if rutin.sil(ayar, a.ad) else f"rutin yok: {a.ad}")
+        elif a.eylem_adi == "kos":
+            satirlar = rutin.kos(ayar, _dt.fromisoformat(a.simdi) if a.simdi else None)
+            print("\n".join(satirlar) if satirlar else "rutin: vakti gelen yok")
+        elif a.eylem_adi == "gorev":
+            print(rutin.gorev_kur(ayar, a.onay))
+        else:
+            print(rutin.liste_metni(ayar))
+    elif a.komut == "ozet":
+        import json as _json
+
+        from . import ozet as _ozet
+
+        if a.eylem_adi == "kur":
+            print(_ozet.rutin_kur(ayar, a.kanal))
+        else:
+            veri_o = _ozet.topla(ayar)
+            print(_json.dumps(veri_o, ensure_ascii=False) if a.json else veri_o["metin"])
     elif a.komut == "teshis":
         import json
 
@@ -2123,6 +2269,7 @@ def _durum_verisi(a: argparse.Namespace) -> dict[str, Any]:
     s = gorunum.sayilar(h)
     sirada = imlec(h)
     return {
+        "sozlesme": sozlesme.SURUM,
         "sema": DURUM_SEMA,
         "var": True,
         "uretildi": olay.simdi(),
@@ -2163,6 +2310,7 @@ def _projeler_verisi(a: argparse.Namespace) -> dict[str, Any]:
     # günlüksüz okuma (EKO-VRZ-5a): `katalog.projeler` varsayılan olarak bozuk kayıtta olay günlüğüne yazar
     kat = katalog.projeler(_ayar(a).harita / "eko", gunluk=False)
     return {
+        "sozlesme": sozlesme.SURUM,
         "sema": PROJELER_SEMA,
         "var": True,
         "uretildi": olay.simdi(),
@@ -2177,7 +2325,8 @@ def _durum_json(a: argparse.Namespace) -> int:
     try:
         veri, kod = (_projeler_verisi if projeler else _durum_verisi)(a), 0
     except (YhHata, OSError, ValueError) as e:
-        veri, kod = {"sema": PROJELER_SEMA if projeler else DURUM_SEMA, "var": False, "neden": str(e)}, 2
+        veri, kod = {"sozlesme": sozlesme.SURUM, "sema": PROJELER_SEMA if projeler else DURUM_SEMA, "var": False,
+                     "neden": str(e)}, 2
     print(json.dumps(veri, ensure_ascii=False))
     return kod
 
@@ -2532,6 +2681,16 @@ def _eval(a: argparse.Namespace, ayar: Ayar) -> int:
         print(f"yeterlilik {a.model}: {'yeterli' if ok else 'yetersiz'} · {gerekce}")
         return 0 if ok else 1
     return 0
+def _geri_al(a: argparse.Namespace, ayar: Ayar) -> int:
+    """`yh geri-al [--son N] [--kimlik X] [--liste]` (P29). Force push hiçbir yoldan koşmaz (eylem.yasak_nedeni)."""
+    from . import eylem
+
+    if a.liste:
+        print(eylem.liste(ayar))
+        return 0
+    kod, metin = eylem.geri_al(ayar, a.son, a.kimlik)
+    print(metin)
+    return kod
 
 
 def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
@@ -2543,6 +2702,8 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
         return _eval(a, ayar)
     if a.komut == "yerel":
         return _yerel(a, ayar)
+    if a.komut == "geri-al":
+        return _geri_al(a, ayar)
     if a.komut in ("ice", "kapsam", "ayarla"):
         return _ice_kapsam_ayarla(a, ayar)
     if a.komut == "yarim":
@@ -2657,7 +2818,11 @@ def _calistir(a: argparse.Namespace, ayar: Ayar) -> int:
             f" · {s.name} · {t.name} · ders bağı {len(b)}"
         )
     elif a.komut == "maliyet":
-        print(f"bağlam %{katman.maliyet_yaz(ayar, a.bayt, a.oturum, a.madde)}")
+        if a.bayt is not None:  # Stop kancasının eski çağrısı aynen
+            print(f"bağlam %{katman.maliyet_yaz(ayar, a.bayt, a.oturum, a.madde)}")
+        else:
+            rapor = katman.maliyet_raporu(ayar, a.gun)
+            print(json.dumps(rapor, ensure_ascii=False) if a.json else katman.maliyet_metni(rapor))
     elif a.komut == "alan":
         print(islem.alan_ac(ayar, a.kod, a.baslik, a.kategori, a.kilometre, a.efor, a.amac))
     elif a.komut == "kilometre" and a.ad == "dogrula":
