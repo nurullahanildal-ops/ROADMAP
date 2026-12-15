@@ -44,9 +44,11 @@ kod: MOT-KOS
   - kuyruk:: sonra
   - bulundu:: eko-dsk-3d
   - kanit:: test 3240/3240 (13 atlandı) bağlı liste + tests/test_cevap_engel_145.py · son satır kırımından sonra test 72/72 · ruff/mypy temiz · dosya: motor/yolharitasi/suzgec.py
-- [ ] **146** Koşuda kendini geliştirme planı: eksik yetenekte P0 plan önce, sonra asıl maddeye dönüş [id:: mot-kos-146] ^mot-kos-146
+- [x] **146** Koşuda kendini geliştirme planı: eksik yetenekte P0 plan önce, sonra asıl maddeye dönüş [id:: mot-kos-146] ^mot-kos-146
   - kabul:: teşhis geliştirme sınıfı plan açar; plan bitince sorun kapanır, madde taze denemeyle döner; ilk denemede erken sinyal; iç içe 3 kat sınırı
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/kos.py,motor/yolharitasi/islem.py,motor/yolharitasi/bicim.py,tests/test_kos_gelisim.py,skills/yh/reference/kos.md,.claude/agents/yh-isci.md,CHANGELOG.md
   - sade:: Koşu takılınca önce eksik aracını üretir, sonra asıl işe döner
   - karar:: K-0940
+  - onay:: kişi 2026-12-15: onay veriyorum, kapat
+  - kanit:: test 7/7 tests/test_kos_gelisim.py; tam takım OK (skipped=18); ruff temiz; mypy temiz; commit f5480851; dosya: motor/yolharitasi/kos.py

@@ -1,9 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %99 (1318 / 1331 yaprak) · güncellendi 2026-12-13T07:23:27+03:00
+yol-haritasi · %98 (1318 / 1332 yaprak) · güncellendi 2026-12-15T03:38:11+03:00
 
-▶ Sırada hazır madde yok.
+▶ **[[Plan yürütücü 29 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-146|MOT-KOS-146]]** Koşuda kendini geliştirme planı: eksik yetenekte P0 plan önce, sonra asıl maddeye dönüş · sırada
+  Motor › Plan yürütücü (29. parça) › 146
+
+## Sırada
+
+1. [[Plan yürütücü 29 — Planı alt ajan zinciriyle baştan sona yürüt; kişi gerekene kadar durma#^mot-kos-146|MOT-KOS-146]] Koşuda kendini geliştirme planı: eksik yetenekte P0 plan önce, sonra asıl maddeye dönüş
 
 ## Kişi onayı bekliyor (kapı)
 
