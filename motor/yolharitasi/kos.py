@@ -4117,7 +4117,12 @@ def _sur(
 
             ozgun = calistir is claude_calistir
             istem = yineleme.surucu_eki(a, istem)  # EKO-IDX-10: `surucu::` komutu işçiden önce koşar
-            sonuc = claude_calistir(a, istem, mdl, efr, k) if ozgun else calistir(a, istem, mdl, efr)
+            if ozgun:
+                from .eko.yurutme import claude_adapter
+
+                sonuc = claude_adapter(claude_calistir, a, istem, mdl, efr, k)
+            else:
+                sonuc = calistir(a, istem, mdl, efr)
             # MOT-HRT-48b: işçi döndü, sıra sürücüde; iş ağacındaki iş birleştirilir. Yuva kapanınca aşama gider.
             yuva.asama_yaz(ayar, "birlestirme" if a.kod_kok != ayar.kod_kok else "kayit", saat, k=k)
             return sonuc
@@ -4191,7 +4196,12 @@ def _sur(
             from .eko import yineleme
 
             istek = yineleme.surucu_eki(ayar, p)  # EKO-IDX-10: `surucu::` komutu işçiden önce koşar
-            rc, cikti = calistir(ayar, f"[ctx:atla]\n{istek}\n\n{SOZLESME}", model, efor)
+            if calistir is claude_calistir:
+                from .eko.yurutme import claude_adapter
+
+                rc, cikti = claude_adapter(calistir, ayar, f"[ctx:atla]\n{istek}\n\n{SOZLESME}", model, efor)
+            else:
+                rc, cikti = calistir(ayar, f"[ctx:atla]\n{istek}\n\n{SOZLESME}", model, efor)
         from . import yuva
 
         yuva.asama_yaz(ayar, "kayit", saat)  # MOT-HRT-48b: işçi döndü; denetim, kayıt, commit sürücüde

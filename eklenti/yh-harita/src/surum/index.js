@@ -22,13 +22,15 @@ function surumOzet(ham) {
   const o = /önde (\d+)/.exec(String((d.katmanlar.depo && d.katmanlar.depo.ayrinti) || ""));
   return { eski: !!d.eski, katmanlar: l, onde: o ? Number(o[1]) : null };
 }
-// Otomatik güncelleme kararı: yh eski, bütün commit'ler push edilmiş (önde 0) ve depo çekimi koşuyu bölmeyecekse
-// `yh guncelle` kişi düğmeye basmadan çalışır. Yerel kod değişikliğini `yh guncelle` kendisi reddeder.
+// Otomatik güncelleme kararı: yh eski, depo çekimi gerekiyorsa push edilmemiş commit olmamalı ve koşu sürmemeli.
+// Yalnız yerel katmanlar (skill/komut veya VS Code paneli) eskiyse commit/koşu beklemeden otomatik eşitlenir.
 function otoGuncelleKarar(s, kosuyor) {
   if (!s || !s.eski) return { yap: false, neden: "" };
+  const depoEski = Array.isArray(s.katmanlar) && s.katmanlar.some((k) => k.anahtar === "depo");
+  if (!depoEski) return { yap: true, neden: "" };
   if (s.onde == null) return { yap: false, neden: "push durumu okunamadı" };
   if (s.onde > 0) return { yap: false, neden: "push edilmemiş " + s.onde + " commit var; push edilince kendisi güncellenir" };
-  if (kosuyor && s.katmanlar.some((k) => k.anahtar === "depo")) return { yap: false, neden: "koşu sürüyor; depo çekimi koşu bitince yapılır" };
+  if (kosuyor) return { yap: false, neden: "koşu sürüyor; depo çekimi koşu bitince yapılır" };
   return { yap: true, neden: "" };
 }
 function surumMetni(s) {

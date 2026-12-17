@@ -9,7 +9,7 @@ Komut: `python3 <bu skill'in iki üst klasörü>/yh.py <komut>` (Windows: `py -3
 
 ## Kurallar
 
-1. Oturum açılışında `yh sor kaldigimiz_yer` (≤ 1 KB). İlk cevabında kaldığımız yeri tek satırla söyle.
+1. Oturum açılışında önce `yh kur --tespit --json` ile harita/plan/amaç durumunu kontrol et; eksikse proje türüne (yeni/yarım) göre amaç sorularını sorup `yh kur --otomatik --amac "…" --onay` ile amaca göre kur. Hazırsa `yh sor kaldigimiz_yer` (≤ 1 KB) ile kaldığımız yeri tek satırla söyle.
 2. Yarım iş varsa onu sürdür; yoksa `yh basla` (imleç). Oturum başına tek `[/]`; başka oturumun işi ya da onunla aynı alan / dosya
    reddedilir, sahibi kapanınca devralınır (`--devral`: kişi söylerse).
 3. Model (K-0024): `yh kos yurut <ID> --oturum <bu sohbetin modeli>`. `bu sohbet` → burada yap; `alt ajan` → o model +
@@ -45,6 +45,6 @@ CLAUDE.md'deki kurallar (§8 onay, push, gizli dosya, korunan yollar) geçerlidi
 
 `simdi` · `sira` · `goster <ID>` · `basla [ID]` · `bitti <ID> --kanit` · `iptal <ID> --neden` · `ekle` · `sorun` · `kapat <S-ID>` ·
 `cevap` · `bagla` · `oncelik` · `yeniden` / `uygula` · `hat kur|durum|bolum|skill|benzer|indirme` (başlangıç hattı, kod kapısı) · `kos sonraki|kaydet|durum|sur|devret|yurut|olcum` (plan yürütücü, `/yh-kos`, `reference/kos.md`) · `kilometre` · `faz ayir|uygula` (fazlı prompt, `reference/hat.md`) · `devir` · `yer <katman> <ID>` · `yayinla` · `plan` · `karar` · `rapor` ·
-`anlik` · `fikir …` · `proje liste|coz|tara|ekle` (çok proje, kural 11) · `uret` · `ac` (harita paneli) · `katman` · `saglik [--cift]` · `dogrula`
+`anlik` · `fikir …` · `proje liste|coz|tara|ekle` (kural 11) · `kur --tespit|--otomatik|--kesif` · `uret` · `ac` · `katman` · `saglik [--cift]` · `dogrula`
 
-Ayrıntı yalnız gerekince: `reference/bicim.md` (madde biçimi), `siralama.md`, `beyin.md`, `devir.md`, `dosya.md`, `fikir.md`, `hat.md` (bütünü değil: `hat bolum [aşama]` yalnız o aşamayı verir, ≤ 4 KB), `kos.md`, `sorgula.md`, `topla.md` (dağınık dal / stash / yedek klasör toplama).
+Ayrıntı yalnız gerekince: `reference/bicim.md`, `siralama.md`, `beyin.md`, `devir.md`, `dosya.md`, `fikir.md`, `hat.md` (`hat bolum [aşama]`, ≤ 4 KB), `kos.md`, `saglayicilar.md`, `sorgula.md`, `topla.md`.

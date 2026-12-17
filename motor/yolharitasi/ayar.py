@@ -300,6 +300,46 @@ class EkoAyar:
     gitea_servis: str | None = None
 
 
+_YEREL_ADRES = re.compile(r"(http://(127\.0\.0\.1|localhost|\[::1\])|https://[A-Za-z0-9][A-Za-z0-9.-]*)(:\d{1,5})?/?")
+_MODEL_KIMLIGI = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:/@+-]{0,199}")
+
+
+@dataclass(frozen=True)
+class YerelServisAyar:
+    """Makineye özel servisler: kişi düzeyi `~/.yolharitasi/kisi.toml` `[yerel_servis]` (ortak projeye girmez).
+
+    Masaüstü ve laptop kendi localhost adreslerini ayrı tutar; gizli değer yazılmaz (anahtar Windows kasasında).
+    """
+
+    omniroute_adres: str | None = None  # model geçidi (OmniRoute); http yalnız bu makineye (anahtar düz gitmesin)
+    lm_studio_adres: str | None = None  # bu makinedeki LM Studio REST API'si (`/api/v0/models`)
+    degerlendirme_modelleri: tuple[str, ...] = ()  # `yh eko omniroute gorevler` aday modelleri
+
+
+def yerel_servis_oku() -> YerelServisAyar:
+    """`kisi.toml` `[yerel_servis]`; dosya ya da bölüm yoksa boş. `YH_EV` (testler) kullanıcı dizininin yerine geçer."""
+    ev = os.environ.get("YH_EV")
+    yol = (Path(ev) if ev else Path.home() / ".yolharitasi") / KISI_AYAR_ADI
+    try:
+        ham = tomllib.loads(yol.read_text(encoding="utf-8-sig")).get("yerel_servis", {})
+    except FileNotFoundError:
+        return YerelServisAyar()
+    except (OSError, ValueError) as e:
+        raise YhHata(f"{yol} okunamadı: {e}") from e
+    if not isinstance(ham, dict):
+        raise YhHata(f"{yol}: [yerel_servis] tablo olmalı")
+    adresler: dict[str, str | None] = {}
+    for ad in ("omniroute_adres", "lm_studio_adres"):
+        deger = ham.get(ad)
+        if deger is not None and (not isinstance(deger, str) or not _YEREL_ADRES.fullmatch(deger)):
+            raise YhHata(f"{yol}: [yerel_servis] {ad} http://127.0.0.1[:port] ya da https://ad[:port] olmalı")
+        adresler[ad] = None if deger is None else deger.rstrip("/")
+    modeller = ham.get("degerlendirme_modelleri", [])
+    if not isinstance(modeller, list) or any(not isinstance(m, str) or not _MODEL_KIMLIGI.fullmatch(m) for m in modeller):
+        raise YhHata(f"{yol}: [yerel_servis] degerlendirme_modelleri model kimliği listesi olmalı")
+    return YerelServisAyar(adresler["omniroute_adres"], adresler["lm_studio_adres"], tuple(modeller))
+
+
 def eko_oku(kok: Path) -> EkoAyar:
     """`kok` içindeki `[eko]`; dosya ya da bölüm yoksa boş. Değerler ssh / http çağrısına gittiği için denetlenir."""
     try:
@@ -319,6 +359,8 @@ def eko_oku(kok: Path) -> EkoAyar:
     servis = ham.get("gitea_servis")
     if servis is not None and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", str(servis)):
         raise YhHata("[eko] gitea_servis yalnız harf, rakam, - ve _ içerebilir")
+    if "omniroute_adres" in ham:  # makineye özel: laptop masaüstünün localhost'unu kullanmasın
+        raise YhHata("[eko] omniroute_adres ortak ayarda olamaz; ~/.yolharitasi/kisi.toml [yerel_servis] omniroute_adres'e taşı")
     return EkoAyar(
         None if adres is None else str(adres).rstrip("/"),
         port,

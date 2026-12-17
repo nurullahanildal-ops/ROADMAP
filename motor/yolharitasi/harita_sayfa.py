@@ -48,13 +48,18 @@ def motorlar_html(ozet: object) -> str:
     return f'<div class="kutu"><h3>Motorlar</h3><ul>{"".join(satirlar)}</ul></div>'
 
 
-def html(veri: dict[str, Any], kaynak: Path = KAYNAK) -> str:
-    """Sayfaya betik ve veriyi gömer. `</` kaçırılır: veri içindeki metin script'i kapatamaz."""
+def html(veri: dict[str, Any], kaynak: Path = KAYNAK, mod: str = "") -> str:
+    """Sayfaya betik ve veriyi gömer. `</` kaçırılır: veri içindeki metin script'i kapatamaz.
+    `mod`: '' (varsayılan tam pano) | 'hud' (Varez HUD) | 'xr' (Varez HUD + Meta Quest 3 ölçeği)."""
     sayfa = (kaynak / "harita.html").read_text(encoding="utf-8")
     betik = (kaynak / "kokpit.js").read_text(encoding="utf-8").replace("</script", r"<\/script")
     js = json.dumps(veri, ensure_ascii=False).replace("</", r"<\/").replace("\u2028", r"\u2028").replace("\u2029", r"\u2029")
     if _BETIK not in sayfa:
         raise ValueError("harita.html'de kokpit.js satırı yok")
+    if mod == "xr":
+        sayfa = sayfa.replace("<body>", '<body data-varsayilan-mod="hud" data-yuzey="xr">', 1)
+    elif mod == "hud":
+        sayfa = sayfa.replace("<body>", '<body data-varsayilan-mod="hud">', 1)
     if bolum := motorlar_html(veri.get("motorlar")):
         sayfa = sayfa.replace(_CEKMECE, f'<div id="motorlar">{bolum}</div>{_CEKMECE}', 1)
     gomulu = f'<script id="veri" type="application/json">{js}</script>\n<script>\n{betik}\n</script>'

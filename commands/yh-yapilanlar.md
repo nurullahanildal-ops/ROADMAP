@@ -21,5 +21,5 @@ büyük notu `grep -n` ve en çok 60 satırlık parçalarla oku, büyük amaçla
    - Fonksiyon / komut adı yok (`topla()`, `yh bitti` gibi).
    - Terim `Sözlük.md`'deki tanımla kullanılır; sözlükte olmayan teknik terim yerine düz söz yazılır.
    - Kısa cümle; "bu sayede" ile sonucu söyle.
-5. Yazdıktan sonra denetle: `python3 yh.py yapilanlar --denetle`. İhlal satırlarını düzeltip yeniden çalıştır; temiz çıkana kadar.
+5. Yazdıktan sonra denetle: `yh yapilanlar --denetle`. İhlal satırlarını düzeltip yeniden çalıştır; temiz çıkana kadar.
 6. Kişiye en çok 5 satır özet ver ve notun yolunu söyle.

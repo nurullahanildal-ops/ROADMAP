@@ -194,6 +194,28 @@ def paket_satirlari(ayar_kok: Path, kok: Path, dosyalar: list[str], soru: str) -
     return satirlar
 
 
+def bagli_satirlari(kok: Path, dosyalar: list[str], *, sinir: int = 6) -> list[str]:
+    """Verilen dosyaların bağlı olduğu ve onları kullanan komşu modül/dosya özeti (kod grafiği kısa bağlamı)."""
+    try:
+        from . import kod_grafik
+
+        satirlar: list[str] = []
+        for d in dosyalar[:4]:
+            et = kod_grafik.kod_etkisi(kok, d, derinlik=2)
+            etk = [x["dosya"] for x in et["etkilenen_dosyalar"][:sinir]]
+            testler = et["ilgili_testler"][:sinir]
+            parcalar = []
+            if etk:
+                parcalar.append("etkilenen: " + ", ".join(etk))
+            if testler:
+                parcalar.append("test: " + ", ".join(testler))
+            if parcalar:
+                satirlar.append(f"bagli: {d} · " + " · ".join(parcalar))
+        return satirlar
+    except Exception:  # noqa: BLE001 — ek bağlam hiçbir zaman akışı durdurmaz
+        return []
+
+
 class HataBaglami(NamedTuple):
     satirlar: tuple[str, ...]
     dosyalar: tuple[str, ...] = ()  # izdeki proje dosyaları, hataya en yakın önde

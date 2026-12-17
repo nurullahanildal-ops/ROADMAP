@@ -34,7 +34,7 @@ from ..ayar import AYAR_ADI
 from ..hata import YhHata
 
 ONTANIM_KOK = r"C:\VAREZ-SIRKET\04-INDEKS"
-SEMA_SURUMU = 4
+SEMA_SURUMU = 5
 
 _JS = (".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx")
 _VERI = (".toml", ".json")
@@ -44,6 +44,11 @@ _SINIR = 1 << 20  # bundan büyük dosya (paket kilidi, küçültülmüş demet)
 _JS_YORUM = re.compile(r"""("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|//[^\n]*|/\*.*?\*/""", re.S)
 _JS_IMPORT = re.compile(r"""(?:\bfrom|\bimport|\brequire\s*\(|\bimport\s*\()\s*(["'])(\.{1,2}(?:/[^"'\n]*)?)\1""")
 _JS_SEMBOL = re.compile(r"(?<![.\w$])(function|class)(?:\s*\*\s*|\s+)(?!extends\b)([^\W\d][\w$]*|\$[\w$]*)")
+_JS_CAGRI = re.compile(r"(?<![.\w$])([^\W\d][\w$]*|\$[\w$]*)\s*\(")
+_JS_ANAHTAR = frozenset({
+    "if", "for", "while", "switch", "catch", "return", "function", "typeof", "new", "await",
+    "import", "require", "super", "constructor", "class", "else", "try", "finally", "throw", "delete", "void",
+})
 
 # Üretilen ya da dışarıdan gelen ağaçlar: indekslemek yalnız gürültü ekler.
 _ATLANAN = frozenset(
@@ -216,6 +221,76 @@ def _semboller(goreli: str, icerik: bytes) -> list[tuple[str, str, int, int]]:
     return [(m[2], m[1], metin.count("\n", 0, m.start()) + 1, 0) for m in _JS_SEMBOL.finditer(metin)]
 
 
+def _py_cagri_hedef(func: ast.AST) -> str:
+    """`foo()` -> 'foo', `self.bar()` / `mod.bar()` -> 'bar' (nitelikli çağrıda son ad)."""
+    if isinstance(func, ast.Name):
+        return func.id
+    if isinstance(func, ast.Attribute):
+        return func.attr
+    return ""
+
+
+def _py_cagrilar(dugum: ast.AST, kapsam: str = "<modul>") -> Iterator[tuple[str, str, int]]:
+    """Python AST içindeki çağrı kenarları: (çağıran_sembol, çağrılan_ad, satır)."""
+    for d in ast.iter_child_nodes(dugum):
+        if isinstance(d, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            alt = d.name if kapsam == "<modul>" else f"{kapsam}.{d.name}"
+            for dec in d.decorator_list:
+                if isinstance(dec, ast.Call):
+                    hedef = _py_cagri_hedef(dec.func)
+                    if hedef:
+                        yield kapsam, hedef, getattr(dec, "lineno", d.lineno)
+            yield from _py_cagrilar(d, alt)
+        else:
+            if isinstance(d, ast.Call):
+                hedef = _py_cagri_hedef(d.func)
+                if hedef:
+                    yield kapsam, hedef, getattr(d, "lineno", 0)
+            yield from _py_cagrilar(d, kapsam)
+
+
+def _cagrilar(goreli: str, icerik: bytes) -> list[tuple[str, str, int]]:
+    """Dosyadaki çağrı kenarları: (çağıran, çağrılan, satır). Ayrıştırılamayan dosya boş döner."""
+    uzanti = posixpath.splitext(goreli)[1].lower()
+    try:
+        if uzanti == ".py":
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                gorulen: set[tuple[str, str, int]] = set()
+                sonuc: list[tuple[str, str, int]] = []
+                for c in _py_cagrilar(ast.parse(icerik)):
+                    if c not in gorulen:
+                        gorulen.add(c)
+                        sonuc.append(c)
+                return sonuc
+    except (SyntaxError, ValueError, RecursionError):
+        return []
+    if uzanti not in _JS:
+        return []
+    metin = _JS_YORUM.sub(lambda m: " " + "\n" * m[0].count("\n"), icerik.decode("utf-8", "replace"))
+    tanimlar = [(metin.count("\n", 0, m.start()) + 1, m[2]) for m in _JS_SEMBOL.finditer(metin)]
+    sonuc_js: list[tuple[str, str, int]] = []
+    gorulen_js: set[tuple[str, str, int]] = set()
+    for m in _JS_CAGRI.finditer(metin):
+        ad = m[1]
+        if ad in _JS_ANAHTAR:
+            continue
+        satir = metin.count("\n", 0, m.start()) + 1
+        cagiran = "<modul>"
+        for s_satir, s_ad in tanimlar:
+            if s_satir <= satir:
+                cagiran = s_ad
+            else:
+                break
+        if ad == cagiran and any(s_satir == satir and s_ad == ad for s_satir, s_ad in tanimlar):
+            continue
+        kayit = (cagiran, ad, satir)
+        if kayit not in gorulen_js:
+            gorulen_js.add(kayit)
+            sonuc_js.append(kayit)
+    return sonuc_js
+
+
 def _py_coz(goreli: str, ad: str, dosyalar: set[str], moduller: dict[str, list[str]]) -> str | None:
     modul, _, isim = ad.partition(":")
     duzey = len(modul) - len(modul.lstrip("."))
@@ -310,16 +385,17 @@ def _git_degisen(kok: Path) -> set[str]:
 
 
 _Semboller = dict[str, list[tuple[str, str, int, int]]]
+_Cagrilar = dict[str, list[tuple[str, str, int]]]
 
 
-def _eski(db: Path) -> tuple[dict[str, tuple[int, int, str]], dict[str, list[str]], _Semboller]:
+def _eski(db: Path) -> tuple[dict[str, tuple[int, int, str]], dict[str, list[str]], _Semboller, _Cagrilar]:
     """Önceki taramanın kayıtları; indeks yoksa, bozuksa ya da şeması farklıysa boş (tam tarama)."""
     if not db.is_file():
-        return {}, {}, {}
+        return {}, {}, {}, {}
     try:
         with closing(sqlite3.connect(db)) as bag:
             if bag.execute("PRAGMA user_version").fetchone()[0] != SEMA_SURUMU:
-                return {}, {}, {}
+                return {}, {}, {}, {}
             kayitlar = {s[0]: (s[1], s[2], s[3]) for s in bag.execute("SELECT yol, boyut, mtime_ns, sha256 FROM dosya")}
             anilan: dict[str, list[str]] = {}
             for yol, ad in bag.execute("SELECT yol, ad FROM anma"):
@@ -327,9 +403,12 @@ def _eski(db: Path) -> tuple[dict[str, tuple[int, int, str]], dict[str, list[str
             semboller: _Semboller = {}
             for yol, ad, tur, satir, bitis in bag.execute("SELECT yol, ad, tur, satir, bitis FROM sembol"):
                 semboller.setdefault(yol, []).append((ad, tur, satir, bitis))
-            return kayitlar, anilan, semboller
+            cagrilar: _Cagrilar = {}
+            for yol, cagiran, cagrilan, satir in bag.execute("SELECT yol, cagiran, cagrilan, satir FROM cagri"):
+                cagrilar.setdefault(yol, []).append((cagiran, cagrilan, satir))
+            return kayitlar, anilan, semboller, cagrilar
     except sqlite3.Error:
-        return {}, {}, {}
+        return {}, {}, {}, {}
 
 
 def indeksle(kok: Path) -> Sonuc:
@@ -340,9 +419,10 @@ def indeksle(kok: Path) -> Sonuc:
     db = db_yolu(kok)
     atlanan: list[str] = []
     satirlar: list[tuple[str, int, int, str]] = []
-    eski, eski_anilan, eski_sembol = _eski(db)
+    eski, eski_anilan, eski_sembol, eski_cagri = _eski(db)
     anilan: dict[str, list[str]] = {}
     semboller: _Semboller = {}
+    cagrilar: _Cagrilar = {}
     degisen = _git_degisen(kok) if eski else set()
     okunan = 0
     for yol in _gez(kok, db.parent.resolve(), atlanan):
@@ -362,13 +442,17 @@ def indeksle(kok: Path) -> Sonuc:
                 okunan += 1
                 adlar = [] if icerik is None else _anilanlar(goreli, icerik)
                 tanimlar = [] if icerik is None else _semboller(goreli, icerik)
+                cagri_listesi = [] if icerik is None else _cagrilar(goreli, icerik)
             else:
                 adlar = eski_anilan.get(goreli, [])
                 tanimlar = eski_sembol.get(goreli, [])
+                cagri_listesi = eski_cagri.get(goreli, [])
             if adlar:
                 anilan[goreli] = adlar
             if tanimlar:
                 semboller[goreli] = tanimlar
+            if cagri_listesi:
+                cagrilar[goreli] = cagri_listesi
             satirlar.append((goreli, *kayit))
         except (OSError, UnicodeEncodeError):
             atlanan.append(goreli)
@@ -392,6 +476,14 @@ def indeksle(kok: Path) -> Sonuc:
                 " satir INTEGER NOT NULL, bitis INTEGER NOT NULL)"
             )
             bag.executemany("INSERT INTO sembol VALUES (?, ?, ?, ?, ?)", [(y, *t) for y, ts in semboller.items() for t in ts])
+            bag.execute("DROP TABLE IF EXISTS cagri")
+            bag.execute(
+                "CREATE TABLE cagri (yol TEXT NOT NULL, cagiran TEXT NOT NULL,"
+                " cagrilan TEXT NOT NULL, satir INTEGER NOT NULL)"
+            )
+            bag.executemany("INSERT INTO cagri VALUES (?, ?, ?, ?)", [(y, *c) for y, cs in cagrilar.items() for c in cs])
+            bag.execute("CREATE INDEX idx_cagri_cagrilan ON cagri(cagrilan)")
+            bag.execute("CREATE INDEX idx_cagri_yol ON cagri(yol)")
             bag.execute("DROP TABLE IF EXISTS kenar")
             bag.execute(
                 "CREATE TABLE kenar (kaynak TEXT NOT NULL, tur TEXT NOT NULL, hedef TEXT NOT NULL,"
