@@ -227,11 +227,45 @@ def _arkada_yenile(depo: Path) -> None:
         )
 
 
+def _kurulu_hesaplar(cl: Path | None = None) -> list[Path]:
+    """Kurulu yh kopyası bulunan tüm Claude hesap dizinleri (`~/.claude*` + verilen/etkin hesap)."""
+    adaylar: list[Path] = []
+    if cl is not None:
+        adaylar.append(cl)
+    else:
+        etkin = _hesap_dizini()
+        adaylar.append(etkin)
+        with contextlib.suppress(OSError):
+            for p in sorted(Path.home().glob(".claude*")):
+                if p.is_dir() and p not in adaylar and _kullanici_kurulu(p):
+                    adaylar.append(p)
+    return [p for p in adaylar if _kullanici_kurulu(p)]
+
+
+def yerel_senkronla(depo: Path = DEPO, cl: Path | None = None) -> list[dict[str, str]]:
+    """Kurulu tüm hesapların skill / komut kopyalarını yerel depodan sessizce eşitler (git/ağ yok)."""
+    kk = _kur_kullanici(depo)
+    if kk is None:
+        return []
+    sonuclar: list[dict[str, str]] = []
+    for hesap in _kurulu_hesaplar(cl):
+        try:
+            eksik, eski, fazla = kk.durum(depo, hesap)
+        except (OSError, ValueError):
+            continue
+        if not (eksik or eski or fazla):
+            continue
+        sonuclar.append(_kullanici_adimi(depo, hesap))
+    return sonuclar
+
+
 def uyari(depo: Path = DEPO, cl: Path | None = None, ev: Path | None = None) -> str:
     """Oturum başı satırı (EKL-KUR-9a): bir katman eskiyse tek satır, yoksa "". Ağ beklemez: önbellekten okur,
-    önbellek bayatsa arka planda yeniler."""
+    önbellek bayatsa arka planda yeniler. Yerel skill/komut eskiyse oturum açılışında kendiliğinden eşitlenir."""
     if _uzak_var(depo) and not _onbellek(depo, ev, time.time())[4]:
         _arkada_yenile(depo)
+    with contextlib.suppress(Exception):
+        yerel_senkronla(depo, cl)
     d = denetle(depo, cl, ev, ag=False)
     if not d["eski"]:
         return ""
@@ -371,10 +405,17 @@ def guncelle(
     calis: Callable[[list[str]], int] | None = None,
     code: str = "",
 ) -> list[dict[str, str]]:
-    """`yh guncelle` (EKL-KUR-8a): commit → depo → push → skill / komutlar → VS Code paneli. Bir adım durursa gerisi
-    yapılmaz. Güncelle demek "yerel değişikliklerle birlikte son hâle getir" demektir: yh projesi olan depoda
-    commit'lenmemiş kod `yh commit uygula --sahipsiz` ile madde başına commit'lenir (gizli dosya girmez)."""
+    """`yh guncelle` (EKL-KUR-8a): depo eskiyse commit → depo → push, ardından tüm kurulu hesapların skill/komutları →
+    VS Code paneli. Depo zaten güncelse yerel katmanlar (skill/komut ve panel) git durumuna takılmadan yenilenir."""
     adimlar: list[dict[str, str]] = []
+    depo_durumu = depo_katmani(depo, ev, ag=False)["durum"]
+    if depo_durumu == "guncel":
+        adimlar.append(_adim("depo", "tamam", "zaten güncel"))
+        hesaplar = _kurulu_hesaplar(cl) or [cl or _hesap_dizini()]
+        for hesap in hesaplar:
+            adimlar.append(_kullanici_adimi(depo, hesap))
+        adimlar.append(_vsix_adimi(depo, ev, calis, code))
+        return adimlar
     c = _commit_adimi(depo)
     if c is not None:
         adimlar.append(c)
@@ -384,7 +425,9 @@ def guncelle(
     if adimlar[-1]["durum"] == "tamam":
         if c is not None:
             adimlar.append(_push_adimi(depo))
-        adimlar.append(_kullanici_adimi(depo, cl or _hesap_dizini()))
+        hesaplar = _kurulu_hesaplar(cl) or [cl or _hesap_dizini()]
+        for hesap in hesaplar:
+            adimlar.append(_kullanici_adimi(depo, hesap))
         adimlar.append(_vsix_adimi(depo, ev, calis, code))
     return adimlar
 

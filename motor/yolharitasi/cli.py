@@ -113,13 +113,19 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("uyarla", help="CLAUDE.md ↔ skill farkı (§12); --uygula yalnız kişi onayıyla")
     k.add_argument("--uygula", action="store_true")
     k.add_argument("--claude-md", default="")
-    k = alt.add_parser("kur", help="başka projeye kurulum: --kesif salt okuma (§22)")
+    k = alt.add_parser("kur", help="başka projeye kurulum: --kesif / --tespit salt okuma, --otomatik amaca göre akış (§22)")
     k.add_argument("yol", nargs="?", default=".")
     k.add_argument("--kesif", action="store_true", help="salt okuma keşif")
+    k.add_argument("--tespit", action="store_true", help="salt okuma harita/plan/amaç ve proje türü tespiti")
+    k.add_argument("--otomatik", action="store_true", help="tespit ve amaca göre yh-kur akışını planla (--onay ile uygula)")
+    k.add_argument("--amac", default="", help="--otomatik: projenin tek cümlelik asıl amacı")
+    k.add_argument("--ad", default="", help="--otomatik: proje adı (boşsa klasör adı)")
+    k.add_argument("--sablon", default="", help="--otomatik: şablon (boşsa otomatik öneri)")
+    k.add_argument("--json", action="store_true", help="--tespit / --otomatik: makine okur JSON çıktı")
     k.add_argument("--yarim", action="store_true", help="--kesif: yarım iş + anlık görüntü (MOT-BAS-2a, önce bak dokunma)")
     k.add_argument("--vsix", action="store_true", help="yh-harita .vsix üret, kurulumu kişiye sor (MOT-HRT-3d)")
     k.add_argument("--vsix-kaldir", action="store_true", help="VS Code eklentisi yh-harita kaldırılır (kişi onayıyla)")
-    k.add_argument("--onay", action="store_true", help="--vsix: kişi onayı; yoksa yalnız ne yazılacağı gösterilir")
+    k.add_argument("--onay", action="store_true", help="--vsix / --otomatik: kişi onayı; yoksa yalnız ne yapılacağı gösterilir")
     k = alt.add_parser("taban", help="testlerin kurulumdaki hâli (kişi onayıyla, bir kez)")
     k.add_argument("--onay", action="store_true")
     k.add_argument("--yeniden", action="store_true", help="taban varken yeniden al (kişi isteyince / kilometre taşında)")
@@ -413,11 +419,12 @@ def _ayristirici() -> argparse.ArgumentParser:
         " · etki <düğüm> · proje sinifla <klasör> · beyin denetle|sablon"
         " · yetenek ara <metin> | yayimla <id> --surum X · ara <sembol> · hata <iz> · yinele <taban.json> <tablo.md> "
         " · model yenile | sorgu <ad|sha256> · omniroute durum|modeller|test|degerlendirme|gorevler"
-        " · ajan-test [--canli --motor M --model ID --rota R --worker-id ID] · dogrula <sorun> [kapat]",
+        " · ajan-test [--canli --motor M --model ID --rota R --worker-id ID] · dogrula <sorun> [kapat]"
+        " · iz <sembol|dosya> · mimari · kod-etki <sembol|dosya>",
     )
     k.add_argument("eylem", choices=("tara", "saglik", "veri", "kapi", "proje", "gec", "etki", "beyin", "yetenek", "ara", "hata",
                                      "yinele",
-                                     "model", "omniroute", "ajan-test", "dogrula"),
+                                     "model", "omniroute", "ajan-test", "dogrula", "iz", "mimari", "kod-etki"),
                    nargs="?", default="tara")
     k.add_argument("dizin", nargs="?", default="",
                    help="tara: kök dizin (yoksa C:\\) · saglik: hedef (git) · veri: proje|makine|grafik|dosya|cikti|git"
@@ -460,6 +467,8 @@ def _ayristirici() -> argparse.ArgumentParser:
                    help="proje sinifla: klasörden anlaşılamayan soruyu cevapla (harita, git, bagimsiz, test, sahiplik)")
     k.add_argument("--aciklama", default="", help="proje: kaydın açıklaması")
     k.add_argument("--tur", default="", help="proje: kaydın türü")
+    k.add_argument("--yon", choices=("ileri", "geri", "iki"), default="iki", help="iz: çağrı yönü (ileri | geri | iki)")
+    k.add_argument("--derinlik", type=int, default=3, help="iz / kod-etki: en çok kaç adım (1–6)")
     k.add_argument("--json", action="store_true", help="makine okur biçim")
     k.add_argument("--ozet", action="store_true", help="yalnız özet istatistik (toplam, işaretçi dağılımı, atlanan)")
     k = alt.add_parser("ders", help="projenin hafızasına ders yaz (BEYİN'e yazılmaz, K-0012)")
@@ -1041,6 +1050,28 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 ayar.harita / "eko", a.hedef, a.yayin_surumu, _kapi.yerel_git(ayar.kok), kararlar(ayar), a.karar
             )
             print(f"yayımlandı: {a.hedef} {a.yayin_surumu} · {a.hedef}@{a.yayin_surumu}.toml")
+            return 0
+        if a.eylem == "iz":  # codebase-memory-mcp uyarlaması: sembol/dosya ileri-geri çağrı izi
+            from .eko import kod_grafik as _kod_grafik
+
+            if not a.dizin:
+                raise YhHata("yh eko iz <sembol|dosya> [--yon ileri|geri|iki] [--derinlik N] [--json]")
+            veri_iz = _kod_grafik.cagri_izi(ayar.kok, a.dizin, yon=a.yon, derinlik=a.derinlik)
+            print(_json.dumps(veri_iz, ensure_ascii=False) if a.json else _kod_grafik.iz_metni(veri_iz))
+            return 0
+        if a.eylem == "mimari":  # codebase-memory-mcp uyarlaması: proje mimari haritası ve modül kümeleri
+            from .eko import kod_grafik as _kod_grafik
+
+            veri_m = _kod_grafik.mimari_harita(ayar.kok)
+            print(_json.dumps(veri_m, ensure_ascii=False) if a.json else _kod_grafik.mimari_metni(veri_m))
+            return 0
+        if a.eylem == "kod-etki":  # codebase-memory-mcp uyarlaması: değişim etkisi ve ilgili test seçimi
+            from .eko import kod_grafik as _kod_grafik
+
+            if not a.dizin:
+                raise YhHata("yh eko kod-etki <sembol|dosya> [--derinlik N] [--json]")
+            veri_ke = _kod_grafik.kod_etkisi(ayar.kok, a.dizin, derinlik=a.derinlik)
+            print(_json.dumps(veri_ke, ensure_ascii=False) if a.json else _kod_grafik.kod_etki_metni(veri_ke))
             return 0
         if a.eylem == "hata":  # EKO-IDX-3b: hata izinden gereken dosyalar
             from .eko import baglam as _baglam
@@ -2054,8 +2085,24 @@ def _kur_vsix(a: argparse.Namespace) -> int:
 def _kur(a: argparse.Namespace) -> int:
     if a.vsix or a.vsix_kaldir:
         return _kur_vsix(a)
+    if a.tespit:
+        import json as _json
+
+        from . import oto_kur
+
+        sonuc = oto_kur.tespit(Path(a.yol))
+        print(_json.dumps(sonuc, ensure_ascii=False) if a.json else oto_kur.tespit_metni(sonuc))
+        return 0
+    if a.otomatik:
+        import json as _json
+
+        from . import oto_kur
+
+        sonuc = oto_kur.otomatik_kur(Path(a.yol), amac=a.amac, ad=a.ad, sablon=a.sablon, onay=a.onay)
+        print(_json.dumps(sonuc, ensure_ascii=False) if a.json else oto_kur.otomatik_kur_metni(sonuc))
+        return 0
     if not a.kesif:
-        raise YhHata("yh kur: --kesif ver")
+        raise YhHata("yh kur: --kesif, --tespit veya --otomatik ver")
     if a.yarim:
         from . import bak
 

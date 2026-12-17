@@ -1148,7 +1148,7 @@ function ustSerit(v, z) {
     sec("f-dal", "Dal", "Tüm dallar", f.dal || "", dallar) +
     '<span class="renkler" aria-label="Renk anahtarı">' + renk + '</span><button type="button" class="tema" title="Açık / koyu tema">Tema</button>' + panelMenuHtml() + kodsec + (BEYIN_VAR ? '<button type="button" class="beyin" title="BEYİN: 00_INDEX.md (salt okuma)">BEYİN</button>' : "") + hap +
     (c.metin ? '<span class="sade">' + esc(c.metin) + "</span>" : "") +
-    '<span class="ust-sag"><span class="guncel sade" title="Harita en son ne zaman yenilendi"></span>' +
+    '<span class="ust-sag"><button type="button" class="hud-mod-gec" data-hedef-mod="hud" title="Varez HUD görünümüne geç">HUD</button><span class="guncel sade" title="Harita en son ne zaman yenilendi"></span>' +
     '<button type="button" class="yenile ust-yenile" title="Haritayı yeniden üretir ve son hâli gösterir (değişiklikte kendisi de yenilenir)">↻ Yenile</button></span></header>';
 }
 
@@ -2244,10 +2244,250 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { islerPanel: islerPanel, depolarPanel: depolarPanel, bilgiPanel: bilgiPanel, araclarPanel: araclarPanel, modellerPanel: modellerPanel, ayarlarPanel: ayarlarPanel, grafikPanel: grafikPanel, grafikOgeler: grafikOgeler, grafikBaglar: grafikBaglar, grafikSec: grafikSec, grafikAg: grafikAg, grafikUygula: grafikUygula, grafKutuphaneYukle: grafKutuphaneYukle, genelPanel: genelPanel, projelerPanel: projelerPanel, projeSecYap: projeSecYap, vsBag: vsBag, makinelerPanel: makinelerPanel, uzakDugme: uzakDugme, gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, SEKMELER: SEKMELER, panelSekme: panelSekme, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelKayit: panelKayit, panelBul: panelBul, ekoSemaUyari: ekoSemaUyari, EKO_SEMA_BEKLENEN: EKO_SEMA_BEKLENEN, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, operasyonHtml: operasyonHtml, opModelYap: opModelYap, opFiltreYap: opFiltreYap, opMakine: opMakine, opAjan: opAjan, opTest: opTest, opGunluk: opGunluk, opKuyruk: opKuyruk, opMakineDugmeleri: opMakineDugmeleri, opGenelDugmeleri: opGenelDugmeleri, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc, dosyaBagla: dosyaBagla, dosyaAc: dosyaAc, kosuSonu: kosuSonu, maddeHtml: maddeHtml, hatAdi: hatAdi };
+// --- VAREZ HUD + Quest 3 (3B Jarvis UI) kokpit katmanı ---------------------------------------------
+// Tek kaynak: hem tam harita.json hem de doğrudan `yh sor durum --json` çıktısı aynı HUD'u besler.
+// Tüm ikonlar satır içi 1.5–2px SVG'dir (Brandkit §9: üretim UI'ında emoji yok).
+var HUD_SVG = {
+  pulse: '<circle cx="8" cy="8" r="3"/><path d="M1.5 8h2.2l1.6-4.2 2.4 8.4 1.6-4.2h5.2"/>',
+  check: '<circle cx="8" cy="8" r="6.5"/><path d="M5 8.2l2 2 4-4.4"/>',
+  clock: '<circle cx="8" cy="8" r="6.5"/><path d="M8 4.2v4l2.6 1.5"/>',
+  hand: '<path d="M8 2.2v6M5.8 3.6v4.6M10.2 3.6v4.8M12.2 6v3.3a4.2 4.2 0 0 1-8.4 0V7.2"/>',
+  alert: '<path d="M8 2L1.8 13h12.4z"/><path d="M8 6.2v3.2M8 11.4v.1"/>',
+  layers: '<path d="M8 2.2L2 5.4 8 8.6 14 5.4zM2 8.4l6 3.2 6-3.2M2 11.2l6 3.2 6-3.2"/>',
+  play: '<path d="M5 3.2l8 4.8-8 4.8z"/>',
+  pause: '<path d="M5.5 3.5v9M10.5 3.5v9"/>',
+  refresh: '<path d="M13 8a5 5 0 1 1-1.3-3.4M13 2.8v2.6h-2.6"/>',
+  panel: '<rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M6.2 2.5v11"/>',
+  xr: '<rect x="1.8" y="4.5" width="12.4" height="7" rx="2.5"/><path d="M6.5 11.5l1.5-2 1.5 2"/>',
+  node: '<circle cx="4" cy="8" r="2"/><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="11.5" r="2"/><path d="M6 7.2l4-2M6 8.8l4 2"/>',
+};
+
+function hudSvg(ad) {
+  var p = HUD_SVG[ad] || "";
+  return p ? '<svg class="hud-ic hud-ic-' + ad + '" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">' + p + "</svg>" : "";
+}
+
+/**
+ * `harita.json` ya da doğrudan `yh sor durum --json` (sema: 1) çıktısını aynı kokpit biçimine uyarlar.
+ * @param {Veri} veri
+ * @returns {Veri}
+ */
+function durumVerisiUyarla(veri) {
+  var v = veri || {};
+  if (v.pano || (Array.isArray(v.yol) && v.yol.length)) return v;
+  if (!v.sayilar && !v.yapilan && !v.siradaki && !v.sorular) return v;
+  var say = v.sayilar || {};
+  var yap = Array.isArray(v.yapilan) ? v.yapilan : [];
+  var sir = v.siradaki && typeof v.siradaki === "object" ? v.siradaki : null;
+  var sor = Array.isArray(v.sorular) ? v.sorular : [];
+  var srn = Array.isArray(v.sorunlar) ? v.sorunlar : [];
+  var ilk = yap[0] ? Object.assign({ yapiliyor: true }, yap[0]) : sir;
+  var yol = [];
+  var gor = {};
+  function ekle(m, durum) {
+    if (!m || !m.kod || gor[m.kod]) return;
+    gor[m.kod] = true;
+    var parca = String(m.yol || "").split(/\s*›\s*/).filter(Boolean);
+    yol.push({
+      kod: m.kod,
+      baslik: m.baslik || m.kod,
+      sade: m.sade || "",
+      ana: parca[0] || v.proje || "Genel",
+      alan: parca[1] || parca[0] || "Genel",
+      durum: durum,
+      ust: "",
+    });
+  }
+  yap.forEach(function (m) { ekle(m, "/"); });
+  if (sir) ekle(sir, " ");
+  sor.forEach(function (m) { ekle(m, "?"); });
+  return {
+    proje: v.proje || "Proje",
+    uretildi: v.uretildi || "",
+    serit: { dal: v.dal || (v.serit && v.serit.dal) || "", surucu: { canli: yap.length > 0, madde: ilk ? ilk.kod : "" } },
+    pano: {
+      simdi: ilk || null,
+      siradaki: sir ? [sir] : [],
+      kisiden: { sayi: Number(say.soru != null ? say.soru : sor.length) || 0, kapilar: [], sorular: sor },
+      bitis: {
+        yuzde: Number(v.yuzde) || 0,
+        biten: Number(say.biten) || 0,
+        toplam: Number(say.toplam) || 0,
+        engelli: Number(say.engelli) || 0,
+        kilometreler: Array.isArray(v.kilometreler) ? v.kilometreler : [],
+      },
+    },
+    sorunlar: { acik: srn, engellenen: [], reddedilen: [], dersler: [] },
+    yol: yol,
+    ayrinti: v.ayrinti || {},
+    alt_serit: v.alt_serit || {},
+    durum_cubugu: { metin: "%" + (Number(v.yuzde) || 0) },
+  };
+}
+
+function hudAktifAjan(canliD) {
+  if (!canliD || !canliD.canli) return null;
+  var l = Array.isArray(canliD.ajanlar) ? canliD.ajanlar : [];
+  return l[0] || canliD;
+}
+
+function hudDisUzmanMi(model) {
+  return /claude|opus|sonnet|haiku|codex|gpt|gemini|openai|anthropic|omniroute/i.test(String(model || ""));
+}
+
+/**
+ * Fütüristik, az yazılı, Varez marka token'lı ve Quest 3 uyumlu HUD yerleşimi.
+ * Detaylı notlar, onay formları, loglar ve sorunlar tıklanınca açılan kayar drawer'da (#cekmece) gösterilir.
+ * @param {Veri} veri
+ * @param {any} [suz]
+ * @param {any} [canliD]
+ * @returns {string}
+ */
+function hudYerlesimHtml(veri, suz, canliD) {
+  var v = durumVerisiUyarla(veri), p = v.pano || {}, s = v.serit || {}, b = p.bitis || {};
+  var su = s.surucu || {}, canli = !!(canliD ? canliD.canli : su.canli);
+  var durak = !!((canliD && canliD.duraklatilan) || []).length;
+  var y = Math.max(0, Math.min(100, Math.round(Number(b.yuzde) || 0)));
+  var biten = Number(b.biten) || 0, toplam = Number(b.toplam) || 0;
+  var kis = p.kisiden || {}, onaySayi = Number(kis.sayi != null ? kis.sayi : ((kis.sorular || []).length + (kis.kapilar || []).length)) || 0;
+  var acikSorun = ((v.sorunlar || {}).acik || []).length;
+  var engelli = Number(b.engelli) || 0;
+  var R = 42, C = 2 * Math.PI * R, dolu = (C * y / 100).toFixed(1);
+
+  // 1. Üst HUD telemetri şeridi
+  var canliTon = durak ? "uyar" : canli ? "aktif" : "durgun";
+  var canliEtiket = durak ? "Duraklatıldı" : canli ? "Canlı Koşu" : "Hazır";
+  var ust = '<header class="hud-ust" aria-label="Varez Yol Haritası HUD">' +
+    '<div class="hud-kimlik"><span class="hud-marka" aria-hidden="true">' + hudSvg("layers") + "</span>" +
+    '<div class="hud-baslik-grup"><span class="hud-proje">' + esc(v.proje || "YOL HARİTASI") + "</span>" +
+    (s.dal ? '<span class="hud-dal" title="Git dalı">' + esc(s.dal) + "</span>" : "") + "</div></div>" +
+    '<div class="hud-rozetler">' +
+    '<button type="button" class="hud-rozet hud-canli-rozet ton-' + canliTon + '" data-hud-cekmece="canli" title="Canlı akış ve ajan adımlarını aç">' +
+    hudSvg(durak ? "pause" : canli ? "pulse" : "clock") + "<span>" + esc(canliEtiket) + "</span></button>" +
+    '<button type="button" class="hud-rozet hud-onay-rozet' + (onaySayi ? " ton-onay" : " ton-durgun") + '" data-hud-cekmece="onay" title="Bekleyen onay ve soruları aç">' +
+    hudSvg("hand") + "<span>Onay <b>" + onaySayi + "</b></span></button>" +
+    (acikSorun || engelli ? '<button type="button" class="hud-rozet hud-engel-rozet ton-tehlike" data-hud-cekmece="sorun" title="Engel ve sorunları aç">' +
+    hudSvg("alert") + "<span>Engel <b>" + (engelli || acikSorun) + "</b></span></button>" : "") +
+    "</div>" +
+    '<div class="hud-eylemler">' +
+    '<button type="button" class="hud-ikon-btn yenile" title="Veriyi yenile" aria-label="Yenile">' + hudSvg("refresh") + "</button>" +
+    '<button type="button" class="hud-ikon-btn hud-xr-gec" title="Quest 3 / XR dokunmatik ölçeği aç/kapat" aria-label="Quest 3 XR modu">' + hudSvg("xr") + "<span>XR</span></button>" +
+    '<button type="button" class="hud-ikon-btn hud-mod-gec" data-hedef-mod="tam" title="Klasik 6 sekmeli tam panoya geç">' + hudSvg("panel") + "<span>Tam Pano</span></button>" +
+    "</div></header>";
+
+  // 2. Genel ilerleme halkası + aktif kilometre taşları
+  var km = (b.kilometreler || []).slice(0, 4);
+  var kmHtml = km.length ? '<ul class="hud-km-liste">' + km.map(function (x) {
+    var kt = Number(x.toplam) || 0, kb = Number(x.biten) || 0, ky = kt ? Math.min(100, Math.round(100 * kb / kt)) : 0;
+    var tam = kt > 0 && kb >= kt;
+    return '<li class="hud-km' + (tam ? " tam" : kb > 0 ? " yolda" : "") + '"><div class="hud-km-ust"><span class="hud-km-ad">' +
+      esc(x.ad) + '</span><span class="hud-km-say">' + kb + "/" + kt + '</span></div><span class="hud-km-iz"><i style="width:' + ky + '%"></i></span></li>';
+  }).join("") + "</ul>" : '<p class="hud-bos-not">Aktif kilometre taşı tanımlı değil.</p>';
+
+  var ilerlemeKart = '<section class="kutu panel hud-kart hud-ilerleme-kart" data-panel="ilerleme">' +
+    '<div class="hud-kart-ust"><span class="hud-etiket">' + hudSvg("check") + "GENEL İLERLEME</span>" +
+    '<span class="hud-meta">' + biten + " / " + toplam + "</span></div>" +
+    '<div class="hud-ilerleme-govde"><svg class="hud-halka" viewBox="0 0 100 100" role="progressbar" aria-label="Genel ilerleme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + y + '">' +
+    '<defs><linearGradient id="vzProg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--vz-cyan-500,#16C8FF)"/><stop offset="100%" stop-color="var(--vz-blue-500,#247BFF)"/></linearGradient></defs>' +
+    '<circle class="hud-halka-iz" cx="50" cy="50" r="' + R + '"/>' +
+    '<circle class="hud-halka-dolu" cx="50" cy="50" r="' + R + '" stroke="url(#vzProg)" stroke-dasharray="' + dolu + " " + C.toFixed(1) + '" transform="rotate(-90 50 50)"/>' +
+    '<text x="50" y="55" text-anchor="middle" class="hud-halka-yazi">%' + y + "</text></svg>" +
+    '<div class="hud-km-kutu">' + kmHtml + "</div></div></section>";
+
+  // 3. Şu anki iş (Odak kartı)
+  var bk = buradaKod(v, canliD);
+  var simdiMadde = (p.simdi && (!bk || p.simdi.kod === bk) ? p.simdi : null) || (v.yol || []).filter(function (m) { return m.kod === bk; })[0] || p.simdi || (p.siradaki || [])[0] || null;
+  var ajan = hudAktifAjan(canliD);
+  var ajanModel = ajan && ajan.model ? String(ajan.model) : "";
+  var odakAd = simdiMadde ? etiket(simdiMadde).ad : "Şu an aktif görev yok";
+  var odakAlt = ajan && ajan.arac ? ("Son araç: " + ajan.arac + (ajan.adim ? " · " + ajan.adim + " adım" : "")) :
+    (simdiMadde && simdiMadde.alan ? hatAdi(simdiMadde.alan) : (b.tahmin && b.tahmin.metin ? "Tahmin: " + b.tahmin.metin : "Sıradaki iş hazır"));
+  var odakAksiyon = durak ? '<button type="button" class="hud-btn hud-btn-birincil devam" data-kod="' + esc((canliD.duraklatilan[0] || {}).kod || bk || "") + '">' + hudSvg("play") + "<span>Devam Et</span></button>"
+    : canli && bk ? '<button type="button" class="hud-btn hud-btn-ikincil duraklat" data-kod="' + esc(bk) + '">' + hudSvg("pause") + "<span>Duraklat</span></button>"
+    : '<button type="button" class="hud-btn hud-btn-birincil kosbaslat">' + hudSvg("play") + "<span>Koşuyu Başlat</span></button>";
+
+  var odakKart = '<section class="kutu panel hud-kart hud-odak' + (canli ? " aktif" : "") + '" data-panel="durum">' +
+    '<div class="hud-kart-ust"><span class="hud-etiket">' + hudSvg("pulse") + "ŞU ANKİ İŞ</span>" +
+    (ajanModel ? '<span class="hud-model' + (hudDisUzmanMi(ajanModel) ? " uzman" : "") + '">' + esc(ajanModel) + "</span>" :
+      (bk ? '<span class="hud-kod-cip">' + esc(bk) + "</span>" : "")) + "</div>" +
+    '<div class="hud-odak-ad" title="' + esc(simdiMadde ? simdiMadde.baslik || odakAd : "") + '">' + esc(odakAd) + "</div>" +
+    '<div class="hud-odak-alt">' + esc(odakAlt) + "</div>" +
+    '<div class="hud-odak-eylem">' +
+    (simdiMadde && simdiMadde.kod ? '<button type="button" class="hud-btn hud-btn-ikincil hud-madde-ac" data-kod="' + esc(simdiMadde.kod) + '">' + hudSvg("node") + "<span>Detay</span></button>" : "") +
+    odakAksiyon + "</div></section>";
+
+  // 4. Bekleyen onay / soru kartı (tıklanınca drawer açılır)
+  var ilkSoru = (kis.sorular || [])[0] || (kis.kapilar || [])[0] || null;
+  var soruOniz = ilkSoru ? soruTemiz(ilkSoru) : "Bekleyen karar veya onay yok.";
+  var onayKart = '<section class="kutu panel hud-kart hud-onay-kart' + (onaySayi ? " dikkat" : "") + '" data-panel="beklenen">' +
+    '<div class="hud-kart-ust"><span class="hud-etiket">' + hudSvg("hand") + "BEKLEYEN ONAY</span>" +
+    '<span class="hud-sayac' + (onaySayi ? " ton-onay" : "") + '">' + onaySayi + "</span></div>" +
+    '<div class="hud-onizleme">' + esc(soruOniz) + "</div>" +
+    '<div class="hud-kart-alt"><button type="button" class="hud-btn' + (onaySayi ? " hud-btn-onay" : " hud-btn-ikincil") + '" data-hud-cekmece="onay">' +
+    hudSvg("hand") + "<span>" + (onaySayi ? "Onayları Aç (" + onaySayi + ")" : "Geçmişi Gör") + "</span></button></div></section>";
+
+  // 5. Engeller & sağlık kartı (tıklanınca drawer açılır)
+  var ilkSorun = ((v.sorunlar || {}).acik || [])[0] || null;
+  var sorunOniz = ilkSorun ? sorunBaslik(ilkSorun.baslik) : "Açık engel veya kritik sorun yok.";
+  var sorunKart = '<section class="kutu panel hud-kart hud-sorun-kart' + (acikSorun || engelli ? " tehlike" : " saglikli") + '" data-panel="sorunlar">' +
+    '<div class="hud-kart-ust"><span class="hud-etiket">' + hudSvg(acikSorun || engelli ? "alert" : "check") + "SAĞLIK VE ENGEL</span>" +
+    '<span class="hud-sayac' + (acikSorun || engelli ? " ton-tehlike" : " ton-ok") + '">' + (acikSorun || engelli ? acikSorun + " açık" : "Temiz") + "</span></div>" +
+    '<div class="hud-onizleme">' + esc(sorunOniz) + "</div>" +
+    '<div class="hud-kart-alt"><button type="button" class="hud-btn hud-btn-ikincil" data-hud-cekmece="sorun">' +
+    hudSvg(acikSorun || engelli ? "alert" : "layers") + "<span>" + (acikSorun ? "Engelleri İncele" : "Dersler ve Kayıt") + "</span></button></div></section>";
+
+  // 6. Görsel düğüm / soy ağacı + alt sırada çipleri
+  var siradaki = (p.siradaki || []).filter(function (m) { return m && m.kod && m.kod !== bk; }).slice(0, 2);
+  var siraCip = siradaki.length ? '<div class="hud-sira-serit"><span class="hud-etiket-sm">SIRADA</span>' + siradaki.map(function (m) {
+    return '<button type="button" class="hud-sira-cip hud-madde-ac" data-kod="' + esc(m.kod) + '">' + esc(etiket(m).ad) + "</button>";
+  }).join("") + "</div>" : "";
+
+  var agacKart = '<section class="kutu panel hud-agac" data-panel="yol">' +
+    '<div class="hud-kart-ust"><span class="hud-etiket">' + hudSvg("node") + "GÖRSEL DÜĞÜM VE SOY AĞACI</span>" +
+    '<span class="hud-meta">Detay için düğüme tıkla</span></div>' +
+    '<div class="kgovde metro-kolon hud-yol" id="yol"></div>' + siraCip + "</section>";
+
+  return ust + '<div class="pano hud-pano" id="pano">' + ilerlemeKart + odakKart + onayKart + sorunKart + agacKart + "</div>";
+}
+
+/**
+ * HUD kayar pencere (drawer) içeriği: onaylar, canlı akış / loglar, sorunlar ve dersler.
+ * @param {Veri} veri
+ * @param {string} tur "onay" | "canli" | "sorun" | "madde"
+ * @param {any} [canliD]
+ * @param {string} [kod]
+ * @returns {string}
+ */
+function hudDrawerHtml(veri, tur, canliD, kod) {
+  var v = durumVerisiUyarla(veri), p = v.pano || {}, baslik = "", ic = "";
+  if (tur === "onay") {
+    baslik = "Bekleyen Onay ve Sorular";
+    ic = beklenen(p, v);
+  } else if (tur === "canli") {
+    baslik = "Canlı Akış ve Operasyon";
+    ic = '<div id="canlibant">' + operasyonHtml(OP_MODEL, canliD, Date.now() / 1000, v, OP_HATA) + "</div>" +
+      ((v.serit || {}).ekip ? makinelerPanel(v, canliD) : "");
+  } else if (tur === "sorun") {
+    baslik = "Engeller, Hatalar ve Dersler";
+    ic = sorunPanel(v);
+  } else if (tur === "madde" && kod) {
+    baslik = "Görev Ayrıntısı";
+    ic = maddeAciklamaHtml(v, kod) || cekmeceHtml(v, kod);
+  } else {
+    return "";
+  }
+  return '<aside class="cekmece hud-cekmece" role="dialog" aria-label="' + esc(baslik) + '">' +
+    '<header class="hud-cekmece-ust"><h3>' + esc(baslik) + '</h3><button type="button" class="kapat hud-kapat" title="Kapat (Esc)" aria-label="Kapat">×</button></header>' +
+    '<div class="hud-cekmece-govde">' + ic + "</div></aside>";
+}
+
+if (typeof module !== "undefined") module.exports = { durumVerisiUyarla: durumVerisiUyarla, hudSvg: hudSvg, hudYerlesimHtml: hudYerlesimHtml, hudDrawerHtml: hudDrawerHtml, islerPanel: islerPanel, depolarPanel: depolarPanel, bilgiPanel: bilgiPanel, araclarPanel: araclarPanel, modellerPanel: modellerPanel, ayarlarPanel: ayarlarPanel, grafikPanel: grafikPanel, grafikOgeler: grafikOgeler, grafikBaglar: grafikBaglar, grafikSec: grafikSec, grafikAg: grafikAg, grafikUygula: grafikUygula, grafKutuphaneYukle: grafKutuphaneYukle, genelPanel: genelPanel, projelerPanel: projelerPanel, projeSecYap: projeSecYap, vsBag: vsBag, makinelerPanel: makinelerPanel, uzakDugme: uzakDugme, gezintiYeni: gezintiYeni, gezintiBagla: gezintiBagla, gezintiGeri: gezintiGeri, gezintiIleri: gezintiIleri, gezintiSonuc: gezintiSonuc, komutlarHtml: komutlarHtml, sekmeYap: sekmeYap, SEKMELER: SEKMELER, panelSekme: panelSekme, yerlesimHtml: yerlesimHtml, buradaKod: buradaKod, PANELLER: PANELLER, panelKayit: panelKayit, panelBul: panelBul, ekoSemaUyari: ekoSemaUyari, EKO_SEMA_BEKLENEN: EKO_SEMA_BEKLENEN, panelGenislik: panelGenislik, metroAgacHtml: metroAgacHtml, maddeAciklamaHtml: maddeAciklamaHtml, canliBantHtml: canliBantHtml, operasyonHtml: operasyonHtml, opModelYap: opModelYap, opFiltreYap: opFiltreYap, opMakine: opMakine, opAjan: opAjan, opTest: opTest, opGunluk: opGunluk, opKuyruk: opKuyruk, opMakineDugmeleri: opMakineDugmeleri, opGenelDugmeleri: opGenelDugmeleri, beklemeHtml: beklemeHtml, sorunBaslik: sorunBaslik, soruTemiz: soruTemiz, cevaplananHtml: cevaplananHtml, beyinVarYap: beyinVarYap, ustSerit: ustSerit, mdCiz: mdCiz, bagSlug: bagSlug, bolumeKay: bolumeKay, araSonucHtml: araSonucHtml, okuyucuHtml: okuyucuHtml, geriHtml: geriHtml, sonBakisHtml: sonBakisHtml, suzgecHtml: suzgecHtml, kokpitHtml: kokpitHtml, yolHtml: yolHtml, metroHtml: metroHtml, metroHatHtml: metroHatHtml, hatCekmeceHtml: hatCekmeceHtml, metroCekmeceHtml: metroCekmeceHtml, cekmeceHtml: cekmeceHtml, toplamaPanel: toplamaPanel, esc: esc, dosyaBagla: dosyaBagla, dosyaAc: dosyaAc, kosuSonu: kosuSonu, maddeHtml: maddeHtml, hatAdi: hatAdi };
 if (typeof window !== "undefined") {
   // Sayfa betikleri bu adları window üzerinden çağırır; w: tipli olmayan window (yeni genel ad açılmaz).
   (function (w) {
+    w.durumVerisiUyarla = durumVerisiUyarla;
+    w.hudYerlesimHtml = hudYerlesimHtml;
+    w.hudDrawerHtml = hudDrawerHtml;
     w.araSonucHtml = araSonucHtml;
     w.canliBantHtml = canliBantHtml;
     w.operasyonHtml = operasyonHtml;

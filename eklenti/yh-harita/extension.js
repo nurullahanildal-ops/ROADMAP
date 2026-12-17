@@ -798,8 +798,26 @@ function kenarBeklenen(kisiden) {
     kacis(m.metin) + "</a></li>").join("") + "</ul>" + (kalan > 0 ? '<div class="sade">+' + kalan + " tane daha (haritada)</div>" : "");
 }
 
+function kenarPlanDurumu(veri, planVar) {
+  if (planVar === false) {
+    return '<div class="uyari">Bu projede henüz yol haritası yok</div>' +
+      '<div class="sade">Proje türü ve amacına göre tek tıkla yol haritası ve plan kurabilirsiniz.</div>' +
+      '<div class="pdug"><button class="pr" data-komut="planKur">Planı Otomatik Kur</button></div>';
+  }
+  const p = (veri && veri.pano) || {};
+  if (planVar === "harita_eksik") {
+    return '<div class="uyari">Harita dosyası henüz üretilmemiş</div>' +
+      '<div class="pdug"><button class="pr" data-komut="planKur">Harita ve Planı Tamamla</button></div>';
+  }
+  if (p.bitis && Number(p.bitis.toplam || 0) === 0) {
+    return '<div class="sade">Plan henüz boş — amaca göre otomatik plan başlatabilirsiniz.</div>' +
+      '<div class="pdug"><button class="pr" data-komut="planKur">Planı Otomatik Kur</button></div>';
+  }
+  return "";
+}
+
 // Kenar gövdesi: ilk açılışta sayfayla, sonra {govde} iletisiyle gider (sayfa yeniden yüklenmez: tık kaybolmaz, kaydırma kalır).
-function kenarGovde(veri, canli, projeler, surum) {
+function kenarGovde(veri, canli, projeler, surum, planVar) {
   const p = (veri && veri.pano) || {};
   const y = Number(p.bitis && p.bitis.yuzde != null ? p.bitis.yuzde : 0) || 0;
   const simdi = p.simdi || {};
@@ -808,14 +826,14 @@ function kenarGovde(veri, canli, projeler, surum) {
   // Tık: harita açılır, o işin tanımı Ayrıntı panelinde gösterilir
   const bag = (kod, ic) => '<a href="#" class="git" data-kod="' + kacis(kod) + '" title="Haritada aç: ' + kacis(kod) + '">' + ic + "</a>";
   const li = sira.map((m) => "<li>" + bag(m.kod, "<b>" + kacis(m.kod) + "</b> " + kacis(m.sade || m.baslik)) + "</li>").join("") || "<li>Sırada iş yok</li>";
-  return kenarSurum(surum) + "<div><b>%" + y + '</b> tamam</div><div class="iz"><div class="cubuk" style="width:' + y + '%"></div></div>' +
+  return kenarSurum(surum) + kenarPlanDurumu(veri, planVar) + "<div><b>%" + y + '</b> tamam</div><div class="iz"><div class="cubuk" style="width:' + y + '%"></div></div>' +
     "<h4>Çalışan ajan</h4>" + kenarCanli(canli, p.surucu, Date.now() / 1000) +
     "<h4>Şu anki iş</h4><div>" + (sade ? bag("burada", kacis(sade)) : "Şu an iş yok") + "</div>" +
     "<h4>Senden beklenen</h4>" + kenarBeklenen(p.kisiden) +
     "<h4>Sıradaki 3 iş</h4><ul>" + li + "</ul>" + kenarProjeler(projeler);
 }
 
-function kenarSayfa(veri, ayar, canli, projeler, surum) {
+function kenarSayfa(veri, ayar, canli, projeler, surum, planVar) {
   const nonce = (ayar && ayar.nonce) || "";
   const n = nonce ? ' nonce="' + nonce + '"' : "";
   const kuralCsp = nonce ? '<meta http-equiv="Content-Security-Policy" content="' + csp(nonce, ayar.cspSource) + '">' : "";
@@ -833,7 +851,7 @@ function kenarSayfa(veri, ayar, canli, projeler, surum) {
     "ul.projeler{list-style:none;padding-left:0}li.proje{margin:4px 0 6px}li.proje .iz,li.proje .cubuk{height:4px}.pdug{display:flex;gap:6px;margin-top:4px}button.pr{padding:2px 8px;font-size:.92em}" +
     ".nabiz{width:8px;height:8px;border-radius:50%;background:var(--vscode-testing-iconPassed,#2bd576);display:inline-block;animation:n 1.4s infinite}@keyframes n{50%{opacity:.25}}" +
     "</style></head><body>" +
-    '<div id="govde">' + kenarGovde(veri, canli, projeler, surum) + "</div>" +
+    '<div id="govde">' + kenarGovde(veri, canli, projeler, surum, planVar) + "</div>" +
     '<div class="dugmeler"><button id="ac">Haritayı aç</button><button id="yenile" class="ikincil" title="Haritayı yeniden üretir (not değişince kendisi de yenilenir)">↻ Yenile</button></div>' +
     "<script" + n + ">const v=acquireVsCodeApi(),y=document.getElementById('yenile');document.getElementById('ac').addEventListener('click',()=>v.postMessage({komut:'ac'}));" +
     "document.addEventListener('click',(e)=>{const b=e.target.closest&&e.target.closest('button.pr');if(b){v.postMessage({komut:b.getAttribute('data-komut'),ad:b.getAttribute('data-ad')});return;}const a=e.target.closest&&e.target.closest('a.git');if(!a)return;e.preventDefault();v.postMessage({komut:'goster',kod:a.getAttribute('data-kod')});});" +
@@ -1382,11 +1400,14 @@ function activate(context, vscode, calistir) {
       kenarZ = null;
       if (!gorunum) return;
       const k = kok();
+      const tomlVar = !!(k && fs.existsSync(path.join(k, ".yolharitasi.toml")));
+      const haritaVar = !!(k && fs.existsSync(path.join(k, ...DURUM, "harita.json")));
+      const planVar = !tomlVar ? false : (haritaVar ? true : "harita_eksik");
       const veri = jsonOku(path.join(k, ...DURUM, "harita.json")) || {}, cd = canliDurum(k, Date.now() / 1000);
       if (tam || !kenarYuklu || !gorunum.webview.postMessage) {
         kenarYuklu = true;
-        gorunum.webview.html = kenarSayfa(veri, { nonce: nonceUret(), cspSource: gorunum.webview.cspSource || "" }, cd, projeler, surum);
-      } else gorunum.webview.postMessage({ govde: kenarGovde(veri, cd, projeler, surum) });
+        gorunum.webview.html = kenarSayfa(veri, { nonce: nonceUret(), cspSource: gorunum.webview.cspSource || "" }, cd, projeler, surum, planVar);
+      } else gorunum.webview.postMessage({ govde: kenarGovde(veri, cd, projeler, surum, planVar) });
     };
     const kenarYaz = () => { if (gorunum && !kenarZ) kenarZ = setTimeout(() => kenarCiz(false), 150); };
     const kenarBitti = () => { kenarCiz(false); if (gorunum && kenarYuklu && gorunum.webview.postMessage) gorunum.webview.postMessage({ yenilendi: true }); };
@@ -1430,6 +1451,18 @@ function activate(context, vscode, calistir) {
           if (m && m.komut === "yenile") elleUret(); // bitince kenarYeniden düğmeyi geri getirir (hata olsa da)
           if (m && m.komut === "goster") gosterGonder(m.kod); // kenardaki iş tıkı: harita açılır, işin tanımı gösterilir
           if (m && m.komut === "guncelle") eklentiGuncelle();
+          if (m && m.komut === "planKur") {
+            const k = kok();
+            if (k) calistir(k, ["-3.12", "-m", "yolharitasi", "kur", k, "--otomatik", "--onay"], (err, out, errout) => {
+              if (err) vscode.window.showWarningMessage("yh: plan kurulamadı: " + komutHatasi(err, out, errout).slice(0, 200));
+              else {
+                if (vscode.window.showInformationMessage) vscode.window.showInformationMessage("yh: amaca göre yol haritası ve plan kuruldu, harita açılıyor.");
+                elleUret();
+                vscode.commands.executeCommand("yh.haritayiAc");
+              }
+              kenarCiz(true);
+            }, undefined, { sure: UZUN_SURE });
+          }
           if (m && m.komut === "denetle") { // takılma uyarısının Kontrol et düğmesi: `yh operasyon kontrol denetle --kapsam bu`
             const k = kok(), a = k && opKontrolKomutu(k, { eylem: "denetle", kapsam: "bu" });
             if (a) calistir(k, a, (err, out, errout) => {

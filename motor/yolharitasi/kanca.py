@@ -74,20 +74,34 @@ def _bir_kez(anahtar: str) -> bool:
 
 
 def _karsilama_yeni(girdi: dict[str, Any]) -> dict[str, Any] | None:
-    """MOT-HRT-4a: yh kurulu olmayan projede bir kez `/yh-kur` önerisi."""
+    """MOT-HRT-4a: yh kurulu olmayan projede otomatik harita/plan tespiti ve amaca göre `/yh-kur` akışı."""
     if os.environ.get("YH_KOS_SURUCU") or girdi.get("source", "startup") != "startup":
         return None
-    bas = str(Path(str(girdi.get("cwd") or Path.cwd())).resolve()).lower()
+    hedef = Path(str(girdi.get("cwd") or Path.cwd())).resolve()
+    bas = str(hedef).lower()
     if bas == str(Path(tempfile.gettempdir()).resolve()).lower():  # geçici klasörün kökü proje değil
         return None
-    if not _bir_kez("kur:" + bas):
+    from . import oto_kur
+
+    t = oto_kur.tespit(hedef)
+    # Boş / kodsuz rastgele klasörde yalnızca bir kez öner; gerçek (kod/git içeren) projede yh kurulana kadar tespit sürer.
+    if t["proje_turu"] == "yeni" and not _bir_kez("kur:" + bas):
         return None
+    eksik = ", ".join(t["eksik_dosyalar"]) or "—"
+    tur_etiket = "yarım/mevcut proje" if t["proje_turu"] == "yarim" else "yeni proje"
+    git_durum = "var" if t["git_var"] else "yok"
     metin = (
-        "yh bu projede kurulu değil. yh: yeni ya da yarım projede yol gösteren plan ve harita aracı.\n"
-        "Başlamak için tek adım: `/yh-kur` yaz; kurulum yapılır, harita açılır."
+        f"yh bu projede kurulu değil ({tur_etiket} · kod={t['kod_sayisi']} · git={git_durum} · eksik: {eksik}).\n"
+        "Başlamak için tek adım: `/yh-kur` yaz; kurulum yapılır, harita açılır.\n"
+        f"[yh otomatik eylem — {t['durum']}]: {t['oto_eylem']}"
     )
-    return {"systemMessage": "yh: bu projede kurulu değil · /yh-kur", "hookSpecificOutput": {
-        "hookEventName": "SessionStart", "additionalContext": f"[yh karşılama]\n{metin}"}}
+    return {
+        "systemMessage": f"yh: bu projede kurulu değil ({tur_etiket}) · /yh-kur",
+        "hookSpecificOutput": {
+            "hookEventName": "SessionStart",
+            "additionalContext": f"[yh karşılama]\n{metin}",
+        },
+    }
 
 
 def _karsilama(ayar: Any, h: Any, s: dict[str, int], girdi: dict[str, Any], acici: Any = None) -> list[str]:
@@ -210,10 +224,17 @@ def _baslangic(girdi: dict[str, Any]) -> dict[str, Any] | None:
         tanitim = [*(tanitim or [f"yh: {metin.splitlines()[0][:200]}"]), f"yh: {hatir}"]
     if eski:  # eski kopya uyarısı kişiye de görünür
         tanitim = [eski, *(tanitim or [])]
-    # tanıtım kişiye görünen systemMessage'a gider; bağlam (additionalContext) 3 satırlık imleç olarak kalır
+    # tanıtım kişiye görünen systemMessage'a gider; bağlam (additionalContext) 3 satırlık imleç + otomatik eylem yönergesi taşır
+    from . import oto_kur
+
+    t = oto_kur.tespit(kok, ayar=ayar, sayim=s)
+    oto = t["oto_eylem"]
     return {
         "systemMessage": "\n".join(tanitim) if tanitim else f"yh: {metin.splitlines()[0][:200]}",
-        "hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": f"[yh kaldığımız yer]\n{metin}"},
+        "hookSpecificOutput": {
+            "hookEventName": "SessionStart",
+            "additionalContext": f"[yh kaldığımız yer]\n{metin}\n[yh otomatik eylem — {t['durum']}]: {oto}",
+        },
     }
 
 
