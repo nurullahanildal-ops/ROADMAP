@@ -293,7 +293,7 @@ class YetenekDefteri:
         hedef = 1.0 if basarili else 0.0
         with self._kilit:
             veri = self._oku()
-            for m_key in (model, ""):  # hem model bazlı hem motor geneli
+            for m_key in dict.fromkeys((model.strip(), "")):  # hem model bazlı hem motor geneli (boşsa tek kayıt)
                 k = self._anahtar(motor, m_key, is_turu)
                 eski = veri["kayitlar"].get(k)
                 if not isinstance(eski, dict):
