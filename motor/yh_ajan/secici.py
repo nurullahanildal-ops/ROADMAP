@@ -408,6 +408,7 @@ def canli_yerel_uc_bul(politika: YonlendirmePolitikasi, *, zaman_asimi: float = 
     aday_adresler: list[str] = []
     for adr in (
         politika.yerel_http_adres,
+        politika.strata_adres,
         "http://127.0.0.1:10100/inference/v1",
         "http://127.0.0.1:8091/v1",
         politika.lm_studio_adres,

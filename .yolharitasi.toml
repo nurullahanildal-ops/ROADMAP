@@ -90,6 +90,10 @@ oto_esitle = true
 motor = "oto"
 motor_sirasi = ["claude", "gemini", "codex", "opencode"]
 yedek_motor = "oto"
+# İsteğe bağlı Codex kademe eşlemesi (boşsa Codex CLI kendi aktif varsayılan modelini kullanır):
+# codex_model_haiku = "gpt-5.4-mini"
+# codex_model_sonnet = "gpt-5.4"
+# codex_model_opus = "gpt-5.4"
 limit_basta = true  # yeni sohbette her hesabın limiti bir kez okunur
 makineler = ["laptop"]  # kişi kararı 2026-12-04: uzak yuva açık (K-0274 "sonra açılır")
 # Kişi isteği 2026-12-05: kendi tablosu olmayan makine yalnız Ekosistem (FAZ 0–9) maddelerini alır. Aşağıdaki

@@ -362,10 +362,13 @@ class CodexAdaptoru:
         if istek.oturum_kimligi:
             argv += ["resume", istek.oturum_kimligi]
         argv += ["--json", "--skip-git-repo-check", "--color", "never"]
-        sandbox = "read-only" if (istek.salt_okuma or not istek.arac_gerekli) else "workspace-write"
-        argv += ["--sandbox", sandbox]
-        if not istek.salt_okuma and istek.arac_gerekli and istek.izin_kipi in ("auto", "acceptEdits"):
+        if istek.salt_okuma or not istek.arac_gerekli:
+            argv += ["--sandbox", "read-only"]
+        elif istek.izin_kipi in ("auto", "acceptEdits"):
+            # Codex CLI: --approve-for-me kendi workspace-write sandbox'ini acar ve --sandbox ile cakismaz
             argv.append("--approve-for-me")
+        else:
+            argv += ["--sandbox", "workspace-write"]
         if istek.kademe in ("T3_derin", "T4_inceleme"):
             argv.append("--subagents")
         if model:
@@ -393,6 +396,15 @@ class CodexAdaptoru:
             return []
         if not isinstance(o, dict):
             return []
+        for aday_mdl in (
+            o.get("model"),
+            o.get("config", {}).get("model") if isinstance(o.get("config"), dict) else None,
+            o.get("session", {}).get("model") if isinstance(o.get("session"), dict) else None,
+            o.get("item", {}).get("model") if isinstance(o.get("item"), dict) else None,
+        ):
+            if isinstance(aday_mdl, str) and aday_mdl.strip():
+                durum["model"] = aday_mdl.strip()
+                break
         simdi = time.time()
         olaylar: list[AjanOlay] = []
         tur = str(o.get("type") or "")

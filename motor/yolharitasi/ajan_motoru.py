@@ -198,7 +198,9 @@ def codex_modeli(ayar: Ayar, model: str) -> str:
         return m
     sinif = model_sinifi(m) or "sonnet"
     ozel = str(_kos(ayar).get(f"codex_model_{sinif}", "")).strip() or str(_kos(ayar).get("codex_model", "")).strip()
-    return ozel
+    if ozel:
+        return ozel
+    return _politika(ayar).model_esleme.get("codex", {}).get(sinif, "")
 
 
 class OpencodeMotoru:
@@ -325,8 +327,32 @@ def motor_sec(ayar: Ayar, istem: str = "") -> AjanMotoru:
     return motor_adla(ad, "[kos] motor")
 
 
-def oto_motor_sec(ayar: Ayar, *, dislanan: tuple[str, ...] = (), istem: str = "") -> AjanMotoru:
-    """Ortak `yh_ajan` 3 katmanlı hibrit seçicisi + kota defterine göre en uygun motoru seçer."""
+def _kisa_secim_nedeni(neden: str) -> str:
+    """RotaKarari.neden metninden panel / durum satırına uygun kısa seçim gerekçesi çıkarır."""
+    s = (neden or "").strip()
+    if not s:
+        return ""
+    m = re.search(r"\[([^\]]+)\]", s)
+    if m:
+        return m.group(1).strip()[:80]
+    return s.split(" (atlanan:", 1)[0].strip()[:80]
+
+
+def motor_sec_ayrinti(ayar: Ayar, istem: str = "") -> tuple[AjanMotoru, str, str]:
+    """`(motor, secili_model, secim_neden)` döner. Sabit motorda `secili_model` ve `secim_neden` boştur."""
+    ad = str(_kos(ayar).get("motor", VARSAYILAN_MOTOR)).strip().lower() or VARSAYILAN_MOTOR
+    if ad == "oto":
+        return oto_motor_sec_karar(ayar, istem=istem)
+    return motor_adla(ad, "[kos] motor"), "", ""
+
+
+def oto_motor_sec_karar(
+    ayar: Ayar,
+    *,
+    dislanan: tuple[str, ...] = (),
+    istem: str = "",
+) -> tuple[AjanMotoru, str, str]:
+    """Ortak `yh_ajan` 3 katmanlı hibrit seçicisi + kota defterine göre `(motor, model, kisa_neden)` döner."""
     import time
 
     from yh_ajan import KotaDefteri, rotala
@@ -355,13 +381,23 @@ def oto_motor_sec(ayar: Ayar, *, dislanan: tuple[str, ...] = (), istem: str = ""
         arac_dogrulayici=lambda m, mdl: m == "opencode" and mdl in yeterli_oc,
     )
     if karar.secilen is not None and karar.secilen.motor in ("claude", "gemini", "codex", "opencode"):
-        return motor_adla(karar.secilen.motor, "[kos] motor")
+        return (
+            motor_adla(karar.secilen.motor, "[kos] motor"),
+            karar.secilen.model,
+            _kisa_secim_nedeni(karar.neden),
+        )
     # Claude explicitly dışlandıysa (ör. haftalık kota %100) yedekler de
     # kullanılamaz durumda olabilir. Sessizce Claude'a dönmek kota kararını
     # geçersiz kılar ve çağrıyı tekrar aynı limite gönderir.
     if "claude" in haric:
         raise YhHata(f"uygun yedek motor yok; Claude dışlandı: {karar.neden}")
-    return ClaudeMotoru()
+    return ClaudeMotoru(), "", ""
+
+
+def oto_motor_sec(ayar: Ayar, *, dislanan: tuple[str, ...] = (), istem: str = "") -> AjanMotoru:
+    """Ortak `yh_ajan` 3 katmanlı hibrit seçicisi + kota defterine göre en uygun motoru seçer."""
+    motor, _, _ = oto_motor_sec_karar(ayar, dislanan=dislanan, istem=istem)
+    return motor
 
 
 def motor_adla(ad: str, kaynak: str = "motor") -> AjanMotoru:

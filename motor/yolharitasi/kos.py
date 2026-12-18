@@ -16,7 +16,7 @@ import subprocess
 import sys
 import threading
 import time
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Mapping
 from datetime import datetime
 from pathlib import Path
 from typing import Any, cast
@@ -2921,6 +2921,50 @@ def kaydet(
     return sonuc + "".join(f"\n{u}" for u in tavan)
 
 
+def _yetenek_kaydet(
+    ayar: Ayar,
+    m: Madde,
+    canli: object,
+    olcum: Mapping[str, Any],
+    *,
+    basarili: bool,
+) -> None:
+    """`yh kos` bitiş sonucunu ortak `yh_ajan.YetenekDefteri`'ne (EMA başarı defteri) kaydeder."""
+    with contextlib.suppress(Exception):
+        from yh_ajan import AjanIstegi, YetenekDefteri, YonlendirmePolitikasi, gorev_profili_cikar
+
+        from . import yedek_motor
+
+        canli_d = canli if isinstance(canli, dict) and canli.get("id") == m.id else {}
+        yedek_k = yedek_motor._oku(ayar).get("maddeler", {}).get(m.id)
+        yedek_d = yedek_k if isinstance(yedek_k, dict) else {}
+        motor_ad = str(canli_d.get("motor") or yedek_d.get("motor") or "").strip().lower()
+        if not motor_ad:
+            return
+        model_ad = str(
+            canli_d.get("model")
+            or yedek_d.get("model")
+            or olcum.get("model")
+            or ""
+        ).strip()
+        profil = gorev_profili_cikar(
+            AjanIstegi(
+                istem=f"görev: {m.baslik}\nkod: {m.kod}",
+                calisma_dizini=ayar.kod_kok,
+                boyut=str(m.deger("boyut") or "M"),
+                yerel_siniflandirici=False,
+            ),
+            YonlendirmePolitikasi(yerel_siniflandirici=False),
+        )
+        YetenekDefteri().sonuc_kaydet(
+            motor_ad,
+            model_ad,
+            profil.is_turu,
+            basarili=basarili,
+            sure_sn=float(olcum.get("sure") or 0.0),
+        )
+
+
 def _kaydet(
     ayar: Ayar, kimlik: str, ozet: str, kullanim: dict[str, Any] | None, tavan: list[str], agacta: bool = False
 ) -> str:
@@ -2997,6 +3041,7 @@ def _kaydet(
         dis = ", ".join(ihlal[:8]) + (f" (+{len(ihlal) - 8})" if len(ihlal) > 8 else "")
         ozet = f"yazma sınırı aşıldı, maddenin dosyaları dışında: {dis}. {ozet}".strip()[:OZET_SINIRI * 2]
         olay.yaz(ayar.durum_dizini, "kos_deneme", id=m.id, sonuc="yazma_siniri", ozet=ozet, **olcum)
+        _yetenek_kaydet(ayar, m, canli, olcum, basarili=False)
         n = denemeler(ayar, m.id)
         if n < DENEME_SINIRI:
             model, efor, devam = _tekrar_kademe(ayar, h, m)
@@ -3010,6 +3055,7 @@ def _kaydet(
         ara.sil(ayar, m.id)  # MOT-KOS-52a: TAMAM kayıtta ara kayıt silinir (döndü / duraklat tutar)
     if durum == "x":
         olay.yaz(ayar.durum_dizini, "kos_kaydet", id=m.id, sonuc="tamam", ozet=ozet or None, **olcum)
+        _yetenek_kaydet(ayar, m, canli, olcum, basarili=True)
         ek = ""
         if bayrak:  # MOT-AG-2c: bulgu bayrağı sınanmış kilometreyi bütünsel yeniden sınamaya alır
             from .kmkapi import bayrak_sinamasi
@@ -3027,6 +3073,7 @@ def _kaydet(
         olay.yaz(ayar.durum_dizini, "kos_kaydet", id=m.id, sonuc="soru", ozet=ozet or None, **olcum)
         return _dur(f"kişi: {m.kod} soru bekliyor (yh sor bekleyen_sorular)")
     olay.yaz(ayar.durum_dizini, "kos_deneme", id=m.id, sonuc="kapanmadi", ozet=ozet or None, **olcum)
+    _yetenek_kaydet(ayar, m, canli, olcum, basarili=False)
     n = denemeler(ayar, m.id)
     if n < DENEME_SINIRI:
         model, efor, devam = _tekrar_kademe(ayar, h, m)
@@ -3081,7 +3128,9 @@ def canli_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
     except (TypeError, ValueError):
         sure = "?"
     odunc = f" · ödünç iş: {m.get('kod') or m.get('id')}" if m.get("odunc") else ""  # MOT-KOS-132
-    return f"{durum} · madde {m.get('kod') or m.get('id')} · {sure}{odunc}{asamalar}"
+    motor_ek = f" · motor {m.get('motor')}" if m.get("motor") else ""
+    neden_ek = f" ({m.get('secim_neden')})" if m.get("secim_neden") else ""
+    return f"{durum} · madde {m.get('kod') or m.get('id')} · {sure}{motor_ek}{neden_ek}{odunc}{asamalar}"
 
 
 ACIKLAMA_BASI = re.compile(r"^\s*durum:\s*bitti\s*[·:;,—–-]*\s*", re.I)
@@ -3601,17 +3650,19 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
     ) == "oto"
     yedek_oto = yedek_motor.yedek_motor(ayar) == "oto"
     try:
-        motor, secili_model = yedek_motor.isci_motoru(ayar, istem, model)
+        motor, secili_model, secim_neden = yedek_motor.isci_motoru_ayrinti(ayar, istem, model)
     except YhHata as e:
         return 2, f"işçi başlatılamadı: {e}"
 
-    def _canli_motor_guncelle(m_ad: str, m_model: str) -> None:
+    def _canli_motor_guncelle(m_ad: str, m_model: str, m_neden: str = "") -> None:
         if yuva is not None:
             return
         with contextlib.suppress(Exception):
             v = canli_oku(ayar)
             if isinstance(v.get("madde"), dict):
                 v["madde"]["motor"] = m_ad
+                if m_neden:
+                    v["madde"]["secim_neden"] = m_neden[:120]
                 if m_ad != "claude":
                     v["madde"]["hesap"] = m_ad
                     if m_model:
@@ -3619,7 +3670,7 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
                 _canli_kaydet(ayar, v, time.time())
 
     if not (oto_kip or yedek_oto):
-        _canli_motor_guncelle(motor.ad, secili_model)
+        _canli_motor_guncelle(motor.ad, secili_model, secim_neden)
         rc, cikti, _ = _tek_motor_calistir(ayar, motor, istem, secili_model, efor, yuva)
         return rc, cikti
 
@@ -3628,14 +3679,16 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
         denenen.append("claude")
     son_rc, son_cikti = 2, "uygun motor bulunamadı"
     for _ in range(4):
-        _canli_motor_guncelle(motor.ad, secili_model)
+        _canli_motor_guncelle(motor.ad, secili_model, secim_neden)
         rc, cikti, sinif = _tek_motor_calistir(ayar, motor, istem, secili_model, efor, yuva)
         son_rc, son_cikti = rc, cikti
         if rc == 0 or sinif not in ("limit", "erisim", "ayar"):
             return rc, cikti
         denenen.append(motor.ad)
         try:
-            siradaki = ajan_motoru.oto_motor_sec(ayar, dislanan=tuple(denenen), istem=istem)
+            siradaki, sira_model, sira_neden = ajan_motoru.oto_motor_sec_karar(
+                ayar, dislanan=tuple(denenen), istem=istem
+            )
         except YhHata as e:
             return 2, str(e)
         if siradaki.ad in denenen:
@@ -3643,7 +3696,8 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
         with contextlib.suppress(Exception):
             olay.yaz(ayar.durum_dizini, "motor_gecis", motor=siradaki.ad, onceki=motor.ad, neden=f"{motor.ad} {sinif}")
         motor = siradaki
-        secili_model = model
+        secili_model = model or sira_model
+        secim_neden = sira_neden or f"{denenen[-1]} {sinif} → {siradaki.ad}"
     return son_rc, son_cikti
 
 
@@ -4119,19 +4173,30 @@ def _ortam_gecici(ad: str, deger: str) -> Iterator[None]:
 
 def kod_izi(dizin: Path | None = None) -> str:
     """Motor kodunun izi: sürücü başlarken ve her tur sonunda karşılaştırır (MOT-KOS-20b). Git deposunda HEAD'deki
-    motor ağacı: commit'lenmemiş yarım iş sürücüyü yeniden başlatmaz (I-0021). Depo değilse dosya adı, boyut, zaman."""
+    motor ağacı (`yolharitasi` + varsa kardeş `yh_ajan`): commit'lenmemiş yarım iş sürücüyü yeniden başlatmaz (I-0021).
+    Depo değilse dosya adı, boyut, zaman."""
     import hashlib
 
     from .ekip_kos import _git as git_kok
 
     dizin = dizin or Path(__file__).resolve().parent
-    kod, agac, _ = git_kok(dizin, "rev-parse", "HEAD:./", zaman=20)
-    if kod == 0:
-        return agac
+    kardes = dizin.parent / "yh_ajan"
+    dizinler = [dizin, kardes] if kardes.is_dir() and kardes != dizin else [dizin]
+    agaclar: list[str] = []
+    for d in dizinler:
+        kod, agac, _ = git_kok(d, "rev-parse", "HEAD:./", zaman=20)
+        if kod == 0:
+            agaclar.append(agac)
+        elif d == dizin:
+            agaclar.clear()
+            break
+    if agaclar:
+        return ":".join(agaclar)
     h = hashlib.sha1()  # noqa: S324
-    for f in sorted(dizin.glob("*.py")):
-        st = f.stat()
-        h.update(f"{f.name}:{st.st_size}:{st.st_mtime_ns}\n".encode())
+    for d in dizinler:
+        for f in sorted(d.glob("*.py")):
+            st = f.stat()
+            h.update(f"{d.name}/{f.name}:{st.st_size}:{st.st_mtime_ns}\n".encode())
     return h.hexdigest()
 
 
@@ -4335,8 +4400,11 @@ def _sur(
         _motor_ayari = str(ayar.ham.get("kos", {}).get("motor", "oto")).strip().lower() or "oto"
         _claude_calisti = (not yedek_motor.yedekte_mi(ayar, m.id)) and _motor_ayari == "claude"
         _limit_hatasi = bool(LIMIT_DESENI.search(cikti))
-        _yedek_acik = bool(yedek_motor.karar(ayar, m, saat(), baslat=False) and yedek_motor.karar(ayar, m, saat(), baslat=False).yedek)  # type: ignore[union-attr]
-        if rc != 0 and ((_claude_calisti and (dolu or _limit_hatasi)) or ((not _claude_calisti) and _limit_hatasi and not _yedek_acik)):
+        _yk = yedek_motor.karar(ayar, m, saat(), baslat=False)
+        _yedek_acik = bool(_yk and _yk.yedek)
+        _claude_limit = _claude_calisti and (dolu or _limit_hatasi)
+        _diger_limit = (not _claude_calisti) and _limit_hatasi and not _yedek_acik
+        if rc != 0 and (_claude_limit or _diger_limit):
             olay.yaz(
                 ayar.durum_dizini,
                 "kos_limit",

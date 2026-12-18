@@ -197,6 +197,7 @@ def karar(ayar: Ayar, m: Madde, simdi: float, baslat: bool = True) -> Karar | No
             veri = _oku(ayar)
             veri.setdefault("maddeler", {})[m.id] = {
                 "kod": m.kod, "motor": aday, "model": model,
+                "neden": ajan_motoru._kisa_secim_nedeni(rk.neden),
                 "zaman": datetime.now().isoformat(timespec="seconds"),
             }
             _yaz(ayar, veri)
@@ -245,6 +246,7 @@ def karar(ayar: Ayar, m: Madde, simdi: float, baslat: bool = True) -> Karar | No
             veri = _oku(ayar)
             veri.setdefault("maddeler", {})[m.id] = {
                 "kod": m.kod, "motor": aday, "model": model,
+                "neden": f"Claude limiti ≥ %{esik(ayar)}",
                 "zaman": datetime.now().isoformat(timespec="seconds"),
             }
             _yaz(ayar, veri)
@@ -288,16 +290,27 @@ def _istem_kodu(istem: str) -> str | None:
     return m.group(1) if m else None
 
 
-def isci_motoru(ayar: Ayar, istem: str, model: str) -> tuple[AjanMotoru, str]:
-    """İşçinin motoru ve modeli: istemdeki madde yedek kaydındaysa yedek motor + yeterli model, değilse `motor_sec`."""
+def isci_motoru_ayrinti(ayar: Ayar, istem: str, model: str) -> tuple[AjanMotoru, str, str]:
+    """`(motor, model, secim_neden)`: yedek kaydı varsa onu, yoksa `motor_sec_ayrinti` sonucunu döner."""
     from . import ajan_motoru
 
     kod = _istem_kodu(istem)
     if kod:
         for kayit in _oku(ayar).get("maddeler", {}).values():
             if isinstance(kayit, dict) and kayit.get("kod") == kod:
-                return ajan_motoru.motor_adla(str(kayit["motor"]), "[kos] yedek_motor"), str(kayit["model"])
-    return ajan_motoru.motor_sec(ayar, istem), model
+                return (
+                    ajan_motoru.motor_adla(str(kayit["motor"]), "[kos] yedek_motor"),
+                    str(kayit["model"]),
+                    str(kayit.get("neden") or ""),
+                )
+    motor, oto_model, neden = ajan_motoru.motor_sec_ayrinti(ayar, istem)
+    return motor, (model or oto_model), neden
+
+
+def isci_motoru(ayar: Ayar, istem: str, model: str) -> tuple[AjanMotoru, str]:
+    """İşçinin motoru ve modeli: istemdeki madde yedek kaydındaysa yedek motor + yeterli model, değilse `motor_sec`."""
+    motor, secili_model, _ = isci_motoru_ayrinti(ayar, istem, model)
+    return motor, secili_model
 
 
 def yedekte_mi(ayar: Ayar, kimlik: str) -> bool:

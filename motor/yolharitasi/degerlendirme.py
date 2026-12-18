@@ -256,6 +256,8 @@ def gorev_kos(ayar: Ayar, motor: ajan_motoru.AjanMotoru, g: Gorev, model: str, e
         c = motor.cikti_ayikla(ham)
         k = c.kullanim or {}
         s.update(token=int(k.get("token", 0)), girdi=int(k.get("girdi", 0)), cikti=int(k.get("cikti", 0)))
+        if c.model:
+            s["gercek_model"] = c.model
         metin, sayi = tara(ham)
         s["arac"] = max(sayi, len(c.araclar), int(k.get("arac", 0)))
         if rc is None:
@@ -337,9 +339,28 @@ def degerlendir(ayar: Ayar, motor_ad: str | None = None, model: str = "", efor: 
             bildir(s)
     sonuc: dict[str, Any] = {"surum": SURUM, "tarih": an.isoformat(timespec="seconds"), "motor": motor.ad,
                              "model": model, "efor": efor, "gorevler": sonuclar, "ozet": ozet(sonuclar)}
+    gercek = next((str(g["gercek_model"]) for g in sonuclar if g.get("gercek_model")), "")
+    if gercek:
+        sonuc["gercek_model"] = gercek
     if yaz:
         sonuc["dosya"] = kaydet(ayar, sonuc, an).name
     return sonuc
+
+
+def kalibre_yaz(sonuc: dict[str, Any]) -> str:
+    """`yh eval --kalibre` ile ölçülen kod/araç oranlarını ortak `yh_ajan.YetenekDefteri`'ne yazar."""
+    from yh_ajan import YetenekDefteri
+
+    o = sonuc.get("ozet") or ozet(list(sonuc.get("gorevler", [])))
+    motor_ad = str(sonuc.get("motor") or "").strip().lower()
+    model_ad = str(sonuc.get("gercek_model") or sonuc.get("model") or "").strip()
+    if motor_ad == "codex" and model_ad in ("haiku", "sonnet", "opus"):
+        model_ad = ""
+    kod_oran = float(o["kod"]["oran"]) if o["kod"]["toplam"] > 0 else 0.75
+    arac_oran = float(o["arac"]["oran"]) if o["arac"]["toplam"] > 0 else kod_oran
+    YetenekDefteri().eval_aktar(motor_ad, model_ad, kod_orani=kod_oran, arac_orani=arac_oran)
+    etiket = f"{motor_ad}/{model_ad}" if model_ad else motor_ad
+    return f"kalibrasyon kaydedildi: {etiket} · araç %{round(arac_oran * 100)} · kod %{round(kod_oran * 100)}"
 
 
 def yeterli_mi(sonuc: dict[str, Any]) -> tuple[bool, str]:

@@ -387,7 +387,7 @@ function ajanHtml(a, simdi, genel) {
   var ilkOncesi = !a.adim && !a.arac && !(a.adimlar || []).length;
   var asama = a.asama || null;
   var bilgi = [a.model ? "ajan " + esc(a.model) + (a.efor ? " · " + esc(a.efor) : "") : "",
-    a.hesap ? "hesap " + esc(a.hesap) : "", a.makine ? "💻 " + esc(a.makine) : "",
+    a.hesap ? "hesap " + esc(a.hesap) : "", a.secimNeden ? "seçim: " + esc(a.secimNeden) : "", a.makine ? "💻 " + esc(a.makine) : "",
     a.baslangic ? "başladı " + saatYaz(new Date(a.baslangic * 1000).toISOString()) + (simdi ? " · süre: " + sureCip(a.baslangic, simdi) : "") : "",
     ilkOncesi ? "" : (a.adim || 0) + " adım"].filter(Boolean).join(" · ");
   var son = a.arac ? '<div class="cb-son">son: <b>' + esc(a.arac) + "</b>" + (a.aracAyrinti ? " " + esc(a.aracAyrinti) : "") +
@@ -423,6 +423,7 @@ function canliBantHtml(c, su, simdi, v) {
   if (dk && dk.kod) return duraklatBantHtml(dk.kod, kip, v, c);
   if (c.canli) {
     var bilgi = [c.model ? "ajan " + esc(c.model) + (c.efor ? " · " + esc(c.efor) : "") : "",
+      c.secimNeden ? "seçim: " + esc(c.secimNeden) : "",
       c.baslangic && simdi ? 'süre: <span class="bsure" data-bas="' + Number(c.baslangic) + '">' + sure(simdi - c.baslangic) + "</span>" : "",
       (c.adim || 0) + " adım", c.son ? "son: " + esc(c.son) : ""].filter(Boolean).join(" · ");
     var dur = !c.surucu ? "" : c.durIstegi ? '<span class="durduruluyor cip" title="Eldeki iş bitince koşu duracak">Durduruluyor…</span> ' + opDugme("denetle", "bu", "", OP_DENETLE[0], OP_DENETLE[1])

@@ -78,6 +78,7 @@ class YonlendirmePolitikasi:
     # Loopback HTTP servis adresleri
     yerel_http_adres: str = "http://127.0.0.1:8091/v1"
     yerel_http_model: str = "Qwen4-35B-A3B-Q4_K_M"
+    strata_adres: str = "http://127.0.0.1:8080/v1"
     lm_studio_adres: str = "http://127.0.0.1:1234/v1"
     omniroute_adres: str = "http://127.0.0.1:20128/v1"
     omniroute_modeller: tuple[str, ...] = (
@@ -123,6 +124,9 @@ class YonlendirmePolitikasi:
             or yon.get("opencode_yerel_model")
             or "Qwen4-35B-A3B-Q4_K_M"
         ).strip()
+        strata_adres = str(ys.get("strata_adres") or yon.get("strata_uc") or "http://127.0.0.1:8080").rstrip("/")
+        if strata_adres and not strata_adres.endswith("/v1"):
+            strata_adres += "/v1"
         lm_adres = str(ys.get("lm_studio_adres") or "http://127.0.0.1:1234").rstrip("/")
         if not lm_adres.endswith("/v1"):
             lm_adres += "/v1"
@@ -165,9 +169,15 @@ class YonlendirmePolitikasi:
                 "opus": katman_esleme["k2_neon"][1],
             },
             "codex": {
-                "haiku": str(kos.get("codex_model_haiku") or katman_esleme["k3b_codex"][1]).strip(),
-                "sonnet": str(kos.get("codex_model_sonnet") or katman_esleme["k3b_codex"][1]).strip(),
-                "opus": str(kos.get("codex_model_opus") or katman_esleme["k3b_codex"][1]).strip(),
+                "haiku": str(
+                    kos.get("codex_model_haiku") or mrk.get("codex_model_haiku") or katman_esleme["k3b_codex"][1]
+                ).strip(),
+                "sonnet": str(
+                    kos.get("codex_model_sonnet") or mrk.get("codex_model_sonnet") or katman_esleme["k3b_codex"][1]
+                ).strip(),
+                "opus": str(
+                    kos.get("codex_model_opus") or mrk.get("codex_model_opus") or katman_esleme["k3b_codex"][1]
+                ).strip(),
             },
             "claude": {"haiku": "haiku", "sonnet": "sonnet", "opus": "opus"},
         }
@@ -209,6 +219,7 @@ class YonlendirmePolitikasi:
             ozel_komutlar=ozel_komutlar,
             yerel_http_adres=yerel_adres,
             yerel_http_model=yerel_model,
+            strata_adres=strata_adres,
             lm_studio_adres=lm_adres,
             omniroute_adres=omni_adres,
             omniroute_modeller=omni_modeller,
@@ -254,6 +265,7 @@ def yokla_hepsi(politika: YonlendirmePolitikasi | None = None) -> dict[str, Sagl
     for ad in CLI_MOTORLAR:
         sonuc[ad] = adaptor_al(ad).yokla(pol.ozel_komutlar.get(ad, ""))
     sonuc["yerel_qwen"] = DirectHTTPAdaptoru(pol.yerel_http_adres).yokla()
+    sonuc["yerel_strata"] = DirectHTTPAdaptoru(pol.strata_adres).yokla()
     sonuc["yerel_lmstudio"] = DirectHTTPAdaptoru(pol.lm_studio_adres).yokla()
     omni_key = kasa_anahtar_oku("omniroute")
     sonuc["omniroute"] = DirectHTTPAdaptoru(pol.omniroute_adres, api_key=omni_key).yokla()

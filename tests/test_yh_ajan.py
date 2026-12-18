@@ -489,5 +489,163 @@ class YonlendiriciVeKotaTesti(unittest.TestCase):
             self.assertTrue(any("[SAGLAYICI DEVRI: önceki motor=claude (limit)]" in s for s in giden_stdin))
 
 
+class AltiIyilestirmeVeStrataTesti(unittest.TestCase):
+    def test_codex_jsonl_model_ayiklama_ve_kademe_esleme(self) -> None:
+        ad = CodexAdaptoru()
+        durum: dict[str, object] = {}
+        ad.satir_coz(json.dumps({"type": "session.configured", "model": "gpt-5.4-codex"}), durum)
+        ad.satir_coz(json.dumps({"type": "item.completed", "item": {"type": "agent_message", "text": "bitti"}}), durum)
+        sonuc = ad.sonuc_topla("", durum, 0)
+        self.assertEqual(sonuc.model, "gpt-5.4-codex")
+
+        pol = YonlendirmePolitikasi.ayardan(
+            {"kos": {"codex_model_haiku": "gpt-5.4-mini", "codex_model_opus": "gpt-5.4-pro"}},
+            kisi_toml={},
+        )
+        self.assertEqual(pol.model_esleme["codex"]["haiku"], "gpt-5.4-mini")
+        self.assertEqual(pol.model_esleme["codex"]["opus"], "gpt-5.4-pro")
+
+        # Regresyon: --approve-for-me ile --sandbox birlikte gonderilmemeli (Codex CLI exit 2)
+        cmd_yaz = ad.komut_kur(AjanIstegi(istem="duzelt", calisma_dizini=Path("."), izin_kipi="auto"), "", ozel_komut="codex")
+        self.assertIn("--approve-for-me", cmd_yaz)
+        self.assertNotIn("--sandbox", cmd_yaz)
+        cmd_oku = ad.komut_kur(AjanIstegi(istem="oku", calisma_dizini=Path("."), salt_okuma=True), "", ozel_komut="codex")
+        self.assertIn("--sandbox", cmd_oku)
+        self.assertNotIn("--approve-for-me", cmd_oku)
+
+    def test_strata_adres_politikasi_ve_canli_uc_kesfi(self) -> None:
+        from yh_ajan.secici import canli_yerel_uc_bul
+
+        pol = YonlendirmePolitikasi.ayardan(
+            {},
+            kisi_toml={"yerel_servis": {"strata_adres": "http://127.0.0.1:8080"}},
+        )
+        self.assertEqual(pol.strata_adres, "http://127.0.0.1:8080/v1")
+
+        istenen_url: list[str] = []
+
+        class _SahteYanit:
+            def __init__(self, veri: dict[str, object]) -> None:
+                self._b = json.dumps(veri).encode("utf-8")
+
+            def read(self) -> bytes:
+                return self._b
+
+            def __enter__(self) -> _SahteYanit:
+                return self
+
+            def __exit__(self, *_a: object) -> None:
+                return None
+
+        def sahte_urlopen(req: object, timeout: float = 0.4) -> _SahteYanit:
+            url = getattr(req, "full_url", str(req))
+            istenen_url.append(url)
+            if ":8080/" in url:
+                return _SahteYanit({"data": [{"id": "qwen4-35b-a3b-compact"}]})
+            raise OSError("kapali")
+
+        with mock.patch("urllib.request.urlopen", side_effect=sahte_urlopen):
+            bulunan = canli_yerel_uc_bul(pol)
+        self.assertEqual(bulunan, ("http://127.0.0.1:8080/v1", "qwen4-35b-a3b-compact"))
+        self.assertTrue(any(":8080/v1/models" in u for u in istenen_url))
+
+    def test_kod_izi_kardes_yh_ajan_degisikligini_yakalar(self) -> None:
+        import subprocess
+
+        from yolharitasi import kos
+
+        with tempfile.TemporaryDirectory() as t:
+            kok = Path(t)
+            subprocess.run(["git", "init", "-q"], cwd=kok, check=True)
+            subprocess.run(["git", "config", "user.email", "t@t.local"], cwd=kok, check=True)
+            subprocess.run(["git", "config", "user.name", "Test"], cwd=kok, check=True)
+            yh_d = kok / "motor" / "yolharitasi"
+            aj_d = kok / "motor" / "yh_ajan"
+            yh_d.mkdir(parents=True)
+            aj_d.mkdir(parents=True)
+            (yh_d / "a.py").write_text("x = 1\n", encoding="utf-8")
+            (aj_d / "s.py").write_text("y = 1\n", encoding="utf-8")
+            subprocess.run(["git", "add", "."], cwd=kok, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "ilk"], cwd=kok, check=True)
+
+            iz1 = kos.kod_izi(yh_d)
+            # Commit'siz değişiklik izi değiştirmez
+            (aj_d / "s.py").write_text("y = 2\n", encoding="utf-8")
+            self.assertEqual(kos.kod_izi(yh_d), iz1)
+            # yh_ajan commit'lenince iz değişir (sürücü kendini yeniler)
+            subprocess.run(["git", "add", "."], cwd=kok, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "yh_ajan guncelle"], cwd=kok, check=True)
+            iz2 = kos.kod_izi(yh_d)
+            self.assertNotEqual(iz2, iz1)
+            self.assertIn(":", iz2)
+
+    def test_eval_cli_coklu_motor_ve_kalibre_yaz(self) -> None:
+        from yolharitasi import cli, degerlendirme
+
+        p = cli._ayristirici()
+        a = p.parse_args(["eval", "--motor", "codex", "--gorev", "a01", "--kalibre"])
+        self.assertEqual(a.motor, "codex")
+        self.assertTrue(a.kalibre)
+        b = p.parse_args(["eval", "--motor", "gemini", "--model", "gemini-4-hydrogen"])
+        self.assertEqual(b.motor, "gemini")
+
+        from yh_ajan import YetenekDefteri
+
+        with tempfile.TemporaryDirectory() as t, mock.patch.dict(os.environ, {"YH_EV": t}):
+            sonuc = {
+                "motor": "codex",
+                "model": "sonnet",
+                "gercek_model": "gpt-5.4-codex",
+                "ozet": {
+                    "arac": {"gecti": 1, "toplam": 1, "oran": 1.0},
+                    "kod": {"gecti": 1, "toplam": 1, "oran": 1.0},
+                },
+            }
+            mesaj = degerlendirme.kalibre_yaz(sonuc)
+            self.assertIn("codex/gpt-5.4-codex", mesaj)
+            veri = YetenekDefteri().durum_oku()
+            self.assertIn("codex|gpt-5.4-codex", veri["eval"])
+
+    def test_canli_metni_ve_yetenek_kaydi(self) -> None:
+        from types import SimpleNamespace
+
+        from yh_ajan import YetenekDefteri
+        from yolharitasi import kos
+
+        with tempfile.TemporaryDirectory() as t, mock.patch.dict(os.environ, {"YH_EV": t}):
+            kok = Path(t)
+            dur = kok / "_durum"
+            dur.mkdir(parents=True)
+            ayar = SimpleNamespace(
+                kok=kok,
+                kod_kok=kok,
+                harita_dizini=kok,
+                durum_dizini=dur,
+                ham={"proje": {"ad": "t", "kod": "T"}, "kos": {"motor": "oto"}},
+            )
+            canli_madde = {
+                "id": "m1",
+                "kod": "T-1",
+                "baslangic": 40.0,
+                "motor": "codex",
+                "model": "gpt-5.4-codex",
+                "secim_neden": "hata_ayiklama, skor=0.89",
+            }
+            (dur / "kos_canli.json").write_text(
+                json.dumps({"guncelleme": 100.0, "madde": canli_madde}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            metin = kos.canli_metni(ayar, saat=lambda: 100.0)  # type: ignore[arg-type]
+            self.assertIn("motor codex", metin)
+            self.assertIn("hata_ayiklama, skor=0.89", metin)
+
+            sahte_madde = SimpleNamespace(id="m1", kod="T-1", baslik="Traceback hatasını düzelt", deger=lambda k: "M")
+            kos._yetenek_kaydet(ayar, sahte_madde, canli_madde, {"sure": 42}, basarili=True)  # type: ignore[arg-type]
+            yd = YetenekDefteri()
+            veri = yd.durum_oku()
+            self.assertIn("codex|gpt-5.4-codex|hata_ayiklama", veri["kayitlar"])
+            self.assertEqual(veri["kayitlar"]["codex|gpt-5.4-codex|hata_ayiklama"]["sayi"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

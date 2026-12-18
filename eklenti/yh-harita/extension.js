@@ -302,6 +302,8 @@ function ajanOzet(y, simdi, yasiyor) {
     kod: String(y.kod || y.id || ""),
     baslik: String(y.baslik || ""),
     model: String(y.model || ""),
+    motor: String(y.motor || ""),
+    secimNeden: String(y.secim_neden || ""),
     efor: String(y.efor || ""),
     hesap: String(y.hesap || ""),
     makine: String(y.makine || ""),
@@ -397,6 +399,8 @@ function canliDurum(kok, simdi, yasiyor) {
     kapandi: !!(m && m.kapandi),
     baslik: bas ? (sat[2] || "").trim() : "",
     model: (m && m.model) || "",
+    motor: (m && m.motor) || "",
+    secimNeden: (m && m.secim_neden) || "",
     efor: (m && m.efor) || "",
     yer: (m && m.yer) || "",
     baslangic: (m && Number(m.baslangic)) || 0,
@@ -426,7 +430,7 @@ function canliDurum(kok, simdi, yasiyor) {
     const ilk = ajanlar[0];
     const son = ajanlar.reduce((a, b) => (b.aracZaman > a.aracZaman ? b : a));
     Object.assign(sonuc, {
-      kod: ilk.kod, kapandi: false, baslik: ilk.baslik, model: ilk.model, efor: ilk.efor, yer: ilk.yer, baslangic: ilk.baslangic,
+      kod: ilk.kod, kapandi: false, baslik: ilk.baslik, model: ilk.model, motor: ilk.motor, secimNeden: ilk.secimNeden, efor: ilk.efor, yer: ilk.yer, baslangic: ilk.baslangic,
       adim: ajanlar.reduce((n, a) => n + a.adim, 0),
       son: son.arac ? son.arac + (son.aracAyrinti ? " · " + son.aracAyrinti : "") : "",
       arac: son.arac, aracAyrinti: son.aracAyrinti, aracZaman: son.aracZaman, aracBitti: son.aracBitti,
@@ -863,7 +867,8 @@ function kenarAdimlar(adimlar) {
 function kenarAjan(a, simdi, genel) {
   const ilkOncesi = !a.adim && !a.arac && !(a.adimlar || []).length;
   const asama = a.asama || null;
-  const bilgi = [a.model ? "ajan " + a.model + (a.efor ? " · " + a.efor : "") : "", a.hesap ? "hesap " + a.hesap : "", a.makine || "",
+  const bilgi = [a.model ? "ajan " + a.model + (a.efor ? " · " + a.efor : "") : "", a.hesap ? "hesap " + a.hesap : "",
+    a.secimNeden ? "seçim: " + a.secimNeden : "", a.makine || "",
     a.baslangic ? "başladı " + saatMetni(a.baslangic).slice(0, 5) + " (" + sureMetni(simdi - a.baslangic) + ")" : "",
     ilkOncesi ? "" : (a.adim || 0) + " adım"].filter(Boolean).join(" · ");
   const son = a.arac ? "<div>son: <b>" + kacis(a.arac) + "</b>" + (a.aracAyrinti ? " " + kacis(a.aracAyrinti) : "") +
@@ -886,7 +891,7 @@ function kenarCanli(c, su, simdi) {
   }
   if (c && c.canli) {
     const bit = c.kosu && Array.isArray(c.kosu.biten) ? c.kosu.biten.length : 0;
-    const bilgi = [c.model ? "ajan " + c.model : "", c.baslangic ? sureMetni(simdi - c.baslangic) : "", (c.adim || 0) + " adım", bit ? "bu koşuda " + bit + " iş bitti" : ""].filter(Boolean).join(" · ");
+    const bilgi = [c.model ? "ajan " + c.model : "", c.secimNeden ? "seçim: " + c.secimNeden : "", c.baslangic ? sureMetni(simdi - c.baslangic) : "", (c.adim || 0) + " adım", bit ? "bu koşuda " + bit + " iş bitti" : ""].filter(Boolean).join(" · ");
     return '<div class="canli"><span class="nabiz"></span><b>' + kacis(c.kod) + "</b> " + kacis(c.baslik || "") + '</div><div class="sade">' + kacis(bilgi) + "</div>" +
       (kenarAdimlar(c.adimlar) || (c.kapandi ? '<div class="sade">İş kapandı, ajan son denetimi yapıyor.</div>' : '<div class="sade">Adım bekleniyor…</div>'));
   }

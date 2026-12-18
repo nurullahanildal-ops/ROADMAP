@@ -561,13 +561,14 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("eylem", nargs="?", choices=["yeterlilik", "karsilastir"], default=None,
                    help="boş: görevleri koş; yeterlilik: koş (ya da --sonuc) ve yeterli.json'a yaz; karsilastir A B")
     k.add_argument("dosyalar", nargs="*", default=[], help="karsilastir: iki sonuç (dosya adı ya da başı)")
-    k.add_argument("--motor", choices=["claude", "opencode"], default=None, help="yoksa [kos] motor")
+    k.add_argument("--motor", choices=["claude", "gemini", "codex", "opencode"], default=None, help="yoksa [kos] motor")
     k.add_argument("--model", default="", help="model (opencode'da sağlayıcı/model ya da haiku|sonnet|opus)")
     k.add_argument("--efor", default="medium")
     k.add_argument("--gorev", action="append", default=None, metavar="AD", help="yalnız bu görev(ler); tekrarlanabilir")
     k.add_argument("--sure", type=float, default=None, help="görev başına süre sınırı (sn); yoksa gorev.toml")
     k.add_argument("--dizin", default=None, help="görev klasörü; yoksa deponun degerlendirme/ klasörü")
     k.add_argument("--sonuc", default=None, help="yeterlilik: yeniden koşmadan bu sonucu kullan")
+    k.add_argument("--kalibre", action="store_true", help="ölçülen kod/araç oranlarını ortak YetenekDefteri'ne aktar")
     k.add_argument("--json", action="store_true", help="sonucu JSON olarak yaz")
     k = alt.add_parser("geri-al", help="son eylemleri geri al: tersi kayıtlı olanlar (git revert); birleştirmeye öneri (P29)")
     k.add_argument("--son", type=int, default=1, metavar="N", help="son N eylem (varsayılan 1)")
@@ -2918,6 +2919,10 @@ def _eval(a: argparse.Namespace, ayar: Ayar) -> int:
         ok, gerekce = dg.yeterlilik_yaz(ayar, sonuc)
         print(f"yeterlilik {a.model}: {'yeterli' if ok else 'yetersiz'} · {gerekce}")
         return 0 if ok else 1
+    if getattr(a, "kalibre", False):
+        metin_k = dg.kalibre_yaz(sonuc)
+        if not a.json:
+            print(metin_k)
     return 0
 def _geri_al(a: argparse.Namespace, ayar: Ayar) -> int:
     """`yh geri-al [--son N] [--kimlik X] [--liste]` (P29). Force push hiçbir yoldan koşmaz (eylem.yasak_nedeni)."""
