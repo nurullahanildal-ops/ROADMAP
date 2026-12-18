@@ -120,6 +120,12 @@ SQL_BIRLESTIR = (
     ),
     re.compile(r"`[^`]*" + SQL + r"[^`]*\$\{"),  # JS şablon dizesi
 )
+# MOT-BAS-167: `# noqa: S608` satırı ve tüm değerleri `?` ile bağlanan sabit kolonlu SQL yanlış alarm sayılmaz.
+SQL_NOQA = re.compile(r"(?i)#\s*noqa\s*:\s*[^#\n]*\bS608\b")
+SQL_DEGER_EK = re.compile(
+    r"""(?i)(?:[=<>!]+|\bLIKE\b)\s*(?:['"][^'"\n]*)?(?:\{|\$\{|%\(?[\w]*\)?[sd]|["']\s*\+)"""
+    r"""|\bVALUES\s*\([^)\n]*(?:['"]\s*(?:\{|\$\{|%[sd])|\{[^}\n?]*\})"""
+)
 
 GIZLI_KALIP = (
     ("AWS erişim anahtarı", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
@@ -131,8 +137,9 @@ GIZLI_KALIP = (
     ("API anahtarı (sk-)", re.compile(r"\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{24,}")),
 )
 GIZLI_ATAMA = re.compile(
-    r"""(?i)\b\w*(?:password|passwd|secret|api_?key|access_?token|auth_?token)\w*["']?\s*[:=]\s*["']([^"'\s]{8,})["']"""
+    r"""(?i)\b(\w*(?:password|passwd|secret|api_?key|access_?token|auth_?token)\w*)["']?\s*[:=]\s*["']([^"'\s]{8,})["']"""
 )
+GIZLI_AD_DISLA = re.compile(r"(?i)_(?:env|sha256)$")  # MOT-BAS-167: ortam değişkeni adı ve özet alanı gizli değer değil
 YER_TUTUCU = re.compile(r"(?i)(x{3,}|your|example|change.?me|dummy|placeholder|test|fake|\*{3,}|<|\$\{|\{\{)")
 CONFIG_UZANTI = (".json", ".yaml", ".yml", ".toml", ".ini", ".cfg", ".conf", ".properties")
 TEST_YOL = re.compile(r"(^|/)(tests?|__tests__|spec)/|(^|/)test_[^/]+\.py$|_test\.py$|\.(test|spec)\.[jt]sx?$")
@@ -285,6 +292,28 @@ def _jeton_dosyasi(ayar: Ayar, g: str, ad: str) -> bool:
     return not TOKEN_ICERIK.search(metin) and not any(k.search(metin) for _, k in GIZLI_KALIP)
 
 
+def _sql_guvenli(parca: str) -> bool:
+    """`# noqa: S608` satırı ya da değerleri `?` parametresiyle bağlanan sabit kolonlu SQL (MOT-BAS-167)."""
+    if SQL_NOQA.search(parca):
+        return True
+    return "?" in parca and not SQL_DEGER_EK.search(parca)
+
+
+def _sql_birlestir_satirlar(metin: str) -> list[int]:
+    """SQL dize birleştirme bulgusu veren satır numaraları (`# noqa: S608` ve sabit kolonlu `?` sorgular dışlanır)."""
+    satirlar = metin.splitlines()
+    bulunan: list[int] = []
+    for kalip in SQL_BIRLESTIR:
+        for x in kalip.finditer(metin):
+            n = _satir(metin, x.start())
+            son = _satir(metin, x.end())
+            parca = "\n".join(satirlar[n - 1 : son])
+            if parca and _sql_guvenli(parca):
+                continue
+            bulunan.append(n)
+    return bulunan
+
+
 def _gizli_kod(g: str, metin: str, test: bool) -> list[tuple[str, int]]:
     """(tür, satır). Değer döndürülmez."""
     sonuc: list[tuple[str, int]] = []
@@ -295,8 +324,8 @@ def _gizli_kod(g: str, metin: str, test: bool) -> list[tuple[str, int]]:
         if test:
             continue
         for m in GIZLI_ATAMA.finditer(s):
-            deger = m.group(1)
-            if YER_TUTUCU.search(deger) or len(set(deger)) < 4:
+            ad, deger = m.group(1), m.group(2)
+            if GIZLI_AD_DISLA.search(ad) or YER_TUTUCU.search(deger) or len(set(deger)) < 4:
                 continue
             sonuc.append(("parola / anahtar ataması", i))
     return sonuc
@@ -390,8 +419,7 @@ def denetle(ayar: Ayar) -> Denetim:
     giris_sql: list[str] = []
     for g in asil:
         m = metinler[g]
-        for kalip in SQL_BIRLESTIR:
-            birlestir += [_yer(g, _satir(m, x.start())) for x in kalip.finditer(m)]
+        birlestir += [_yer(g, n) for n in _sql_birlestir_satirlar(m)]
         if katman_of(g) == "giris" and SQL_DIZE.search(m):
             giris_sql.append(_yer(g, _satir(m, SQL_DIZE.search(m).start())))  # type: ignore[union-attr]
     if birlestir:

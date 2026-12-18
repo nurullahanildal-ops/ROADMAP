@@ -158,6 +158,58 @@ class GuvenlikTaraTesti(KasaTesti):
         a = next(x for x in bosluk.analiz(self.ayar).asamalar if x.kod == "guvenlik")
         self.assertEqual(a.durum, "kısmen")
 
+    def test_env_ve_sha256_atamalari_dislanir_gercek_gizli_kalir(self) -> None:
+        # MOT-BAS-167: *_env (ortam adı) ve *_sha256 (özet) atamaları yanlış alarm sayılmaz
+        self.hat_kur()
+        self.yaz(
+            "app/ayar.py",
+            'api_key_env = "OPENAI_API_KEY"\n'
+            'SECRET_ENV = "VAREZ_APP_SECRET"\n'
+            'password_sha256 = "e3b0c44298fc1c149afbf4c8996fb924"\n'
+            'CFG = {"auth_token_sha256": "9f86d081884c7d659a2feaa0c55ad015", "api_key_env": "ANTHROPIC_API_KEY"}\n',
+        )
+        guvenlik.tara(self.ayar)
+        self.assertEqual(self.harita().sorunlar, {}, "env adı ve sha256 özeti gizli değer değil")
+        # Gerçek parola ataması ve biçimli anahtar hâlâ yakalanır
+        self.yaz("app/gercek.py", f'DB_PASSWORD = "{PAROLA}"\napi_key_env = "{AWS}"\n')
+        guvenlik.tara(self.ayar)
+        ciddiyet = {s.baslik: s.ciddiyet for s in self.harita().sorunlar.values() if s.tur == "guvenlik"}
+        self.assertEqual(ciddiyet["Kodda gizli bilgi: parola / anahtar ataması (1 yer)"], "yuksek")
+        self.assertEqual(ciddiyet["Kodda gizli bilgi: AWS erişim anahtarı (1 yer)"], "kritik")
+
+    def test_noqa_s608_ve_sabit_kolonlu_soru_isaretli_sql_dislanir(self) -> None:
+        # MOT-BAS-167: # noqa: S608 ve değerleri ? ile bağlanan sabit kolonlu SQL yanlış alarm sayılmaz
+        self.hat_kur()
+        self.yaz(
+            "app/depo.py",
+            "COLS = 'id, ad'\n"
+            "def guvenli(db, col, cols, set_sql, ids, uid, where_sql):\n"
+            '    db.execute(f"SELECT {COLS} FROM users WHERE id = ?", (uid,))\n'
+            '    db.execute(f"SELECT * FROM users WHERE {col} = ?", (uid,))\n'
+            '    db.execute(f"UPDATE users SET {set_sql} WHERE id = ?", (uid,))\n'
+            "    db.execute(f\"UPDATE users SET {', '.join(f'{c} = ?' for c in cols)} WHERE id = ?\", (uid,))\n"
+            "    db.execute(f\"SELECT * FROM users WHERE id IN ({','.join('?' for _ in ids)})\", ids)\n"
+            "    db.execute(f\"INSERT INTO users ({COLS}) VALUES ({','.join('?' for _ in ids)})\", ids)\n"
+            '    db.execute(f"SELECT * FROM users WHERE {where_sql}")  # noqa: S608\n'
+            '    db.execute(f"DELETE FROM users WHERE {where_sql}")  # noqa: E501, s608\n',
+        )
+        guvenlik.tara(self.ayar)
+        self.assertEqual(self.harita().sorunlar, {}, "noqa: S608 ve sabit kolonlu ? sorguları temiz")
+        # Değer ekleyen güvensiz sorgular (? içerse bile) hâlâ yakalanır
+        self.yaz(
+            "app/acik.py",
+            "def acik(db, uid, ad, q):\n"
+            '    db.execute(f"SELECT * FROM users WHERE id = {uid} AND active = ?", (1,))\n'
+            '    db.execute(f"SELECT * FROM users WHERE name = \'{ad}\' AND active = ?", (1,))\n'
+            '    db.execute(f"SELECT * FROM users WHERE name LIKE \'%{q}%\' AND active = ?", (1,))\n'
+            '    db.execute(f"INSERT INTO users (a, b) VALUES ({ad}, ?)", (1,))\n',
+        )
+        guvenlik.tara(self.ayar)
+        sql = [s for s in self.harita().sorunlar.values() if "SQL sorgusu" in s.baslik]
+        self.assertEqual(len(sql), 1)
+        self.assertIn("(4 yer)", sql[0].baslik)
+        self.assertEqual(sql[0].ciddiyet, "yuksek")
+
 
 if __name__ == "__main__":
     import unittest
