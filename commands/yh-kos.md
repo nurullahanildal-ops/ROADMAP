@@ -13,7 +13,7 @@ dalında ve yalnız ilgili bölümü okunur (MOT-VRM-3a).
   hazır iş yokken kapanmaz, 5 dk'da bir yeniden bakar (`kos durum`: "bekliyor (…)"). Yalnız `dur` ve sert hata (git ihlali,
   duraklatma, bulunamayan madde) durdurur. Her seçimden sonra eski yh kurulumu (`kur_kullanici --guncelle`) bu makinenin
   hesaplarında kendiliğinden tazelenir; ekip kipinde öbür makinenin sürücüsü de aynısını yapar. Ekip projesinde iş ana dalda
-  yürür; ekip dışında `yh/gece-TARİH` dalında. Sürücü ayrı süreçtedir; her madde yeni `claude -p` oturumu, bu sohbet kapansa da sürer.
+  yürür; ekip dışında `yh/gece-TARİH` dalında. Sürücü ayrı süreçtedir; her madde ortak `yh_ajan` motoruyla (`[kos] motor = oto | claude | gemini | codex | opencode`, varsayılan sıra `claude → gemini → codex → opencode`, kota/erişim hatasında otomatik geçiş, `yh ajan yokla|durum`) yürütülür, bu sohbet kapansa da sürer.
 - `dur` ise yalnız `yh kos dur --kisi` çalıştır, çıktısını tek satır ver, dur: eldeki madde biter, yenisi başlamaz.
 - `durum` ise yalnız `yh kos durum` çalıştır, çıktısını ver, dur. `biten KOD: …` satırları son koşuda biten her maddenin
   kısa açıklamasıdır; olduğu gibi madde madde ver.

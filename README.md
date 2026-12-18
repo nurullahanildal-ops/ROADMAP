@@ -70,6 +70,10 @@ Kullanıcı düzeyi kurulum (VS Code eklentisi dahil; tek komut, proje bağıms�
     # Windows (PowerShell)
     git clone https://github.com/nurullahanildal-ops/ROADMAP "$HOME/.yol-haritasi"; py -3 "$HOME/.yol-haritasi/kur.py"
 
+Codex, Gemini (Antigravity + Gemini CLI) ve OpenCode için aynı komutlar:
+
+    py -3 "$HOME/.yol-haritasi/kur_kullanici.py" --saglayici hepsi   # ya da codex | gemini | opencode
+
 Güncelleme: aynı `kur.py` komutuna `--guncelle` ekle. Kurulum var olan dosyanın üstüne sormadan yazmaz.
 Biçim yükseldiyse kurulum söyler: her projede `yh goc` (bakar), sonra `yh goc --uygula`.
 

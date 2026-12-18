@@ -25,3 +25,11 @@ efor: opus-high
   - oneri:: Kapı düzelsin: 'bulgu yanlıştı, düzeltme başka dosyada ve testli' durumu kapanabilsin
   - karar:: K-0425
   - kanit:: bulgu yanlış; paket bayat bulguyu artık almıyor, kapı K-0425'e göre düzeldi. dosya: motor/yolharitasi/sorgu_paket.py, dosya: motor/yolharitasi/sorgu_uygula.py, dosya: tests/test_sorgu_paket_bayat_165.py, test 157/157
+- [ ] **167** Güvenlik taraması *_env, *_sha256 ve sabit kolonlu/noqa SQL satırlarını dışlasın [id:: mot-bas-167] ^mot-bas-167
+  - kabul:: backend.py güvenlik tarayıcısı *_env ve *_sha256 atamalarını, # noqa: S608 satırlarını ve sabit kolonlu ? SQL sorgularını yanlış alarm olarak raporlamaz; test
+  - boyut:: S
+  - efor:: opus-high
+  - oncelik:: P2
+  - dosyalar:: motor/yolharitasi/backend.py,motor/yolharitasi/guvenlik.py,tests/test_guvenlik_tara.py
+  - kaynak:: 01-VAREZ-MOTORU:UI-SRC-6c
+  - sade:: Güvenlik taraması ortam adı, özet ve güvenli sorguları yanlış alarm saymasın.

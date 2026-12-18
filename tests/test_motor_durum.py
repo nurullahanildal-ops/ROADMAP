@@ -115,7 +115,7 @@ class MotorDurumTesti(KasaTesti):
         kod, cikti = self.cli("--json")
         self.assertEqual(kod, 0)
         veri = json.loads(cikti)
-        self.assertEqual(veri["motor"], "claude")
+        self.assertEqual(veri["motor"], "oto")
         self.assertEqual((veri["omniroute"]["ayakta"], veri["omniroute"]["model_sayisi"]), (True, 3))
         self.assertTrue(veri["opencode"]["pathte"])
         self.assertNotIn(ANAHTAR, cikti)

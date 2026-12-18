@@ -3,18 +3,19 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%99 bitti** (1318 / 1331) · FAZ %96 · bitiş ~1 gün
+**%98 bitti** (1318 / 1332) · FAZ %96 · bitiş ~1 gün
 
 **Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~ · FAZ 4 Ortak beyin ve beceriler %96 · ~~FAZ 7 Profesyonel kokpit~~ · FAZ 5 Bilgi indeksi ve token %91 · FAZ 6 C diski ve fiziksel düzen %95 · FAZ 6-C Eski kaynak temizliği %50 · ~~FAZ 8 VAREZ tam entegrasyon~~ · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %30 · ~~v1.0 Açık sürüm~~
 
+▶ **Şimdi:** [[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-167|MOT-BAS-167 Güvenlik taraması *_env, *_sha256 ve sabit kolonlu/noqa SQL satırlarını dışlasın]] · Motor › Başlangıç hattı (21. parça) › 167
 **Açık sorunlar (2):** [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor|S-0203]] · [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202|S-0211]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (767 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (402 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
   P["yol-haritasi"]
   P --> K0["Ekosistem %95"]
-  P --> K1["Motor %100"]
+  P --> K1["Motor %99"]
   P --> K2["Eklenti %100"]
   P --> K3["Yayın · son evre %100"]
   M0(["FAZ 0 Keşif ve ana plan ✓"])
@@ -87,11 +88,11 @@ flowchart TD
 - -- **[[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı|FAZ 5 Bilgi indeksi ve token (2. parça)]]**
   - ~~[[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-8|8 Üç taban görevini indeksle yeni oturumlarda yinele]]~~
   - ~~[[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-9|9 Üç taban görevini eski kopyada yeni oturum olarak başlatan sürücü komutu]]~~
-  - ★ [[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-11|11 İndeksi okuma akışına sok ve yeniden ölç]] · sıra —
+  - [[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-11|11 İndeksi okuma akışına sok ve yeniden ölç]] · sıra —
   - -- [[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-12|12 Yinelenen oturumlara indeks satırlarını ver (yeniden ölçüm için)]] · sıra —
     - ~~[[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-12a|12a Hazır indeks satırı kodunu doğrula, commit'e hazırla]]~~
     - ~~[[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-12b|12b Üç taban görevini indeks satırlı istemle yeniden koş]]~~
-    - ★ [[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-12c|12c Yeniden ölçüm sonucunu tabloya yaz ve tabanla kıyasla]] · sıra —
+    - [[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-12c|12c Yeniden ölçüm sonucunu tabloya yaz ve tabanla kıyasla]] · sıra —
   - ~~[[FAZ 5 Bilgi indeksi ve token 2 — Değişim algılayan katmanlı indeks, hata bağlamı#^eko-idx-13|13 Okuma kancasını kullanıcı kurulumuna da ekle (kur_kullanici)]]~~
 - ~~[[FAZ 5 Bilgi indeksi ve token 3 — Değişim algılayan katmanlı indeks, hata bağlamı|FAZ 5 Bilgi indeksi ve token (3. parça)]]~~
 - -- **[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir|FAZ 6 C diski ve fiziksel düzen]]**
@@ -158,7 +159,7 @@ flowchart TD
   - ~~[[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-8|8 Genel kullanıcı yolu denemesi: eko kapalıyken temiz kurulum]]~~
   - ~~[[FAZ 9 Ortak doğrulama ve teslim — Bütün kabul koşulları gerçek iki makinede kanıtlanır#^eko-dog-9|9 Sorgu düzeltmesi maddesinin başlığı alıntı ya da parantez ortasında kesilmesin]]~~
 
-### ~~Motor~~
+### Motor
 
 - ~~[[Başlangıç hattı — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (1. parça)]]~~
 - ~~[[Başlangıç hattı 2 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (2. parça)]]~~
@@ -180,7 +181,10 @@ flowchart TD
 - ~~[[Başlangıç hattı 18 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (18. parça)]]~~
 - ~~[[Başlangıç hattı 19 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (19. parça)]]~~
 - ~~[[Başlangıç hattı 20 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (20. parça)]]~~
-- ~~[[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (21. parça)]]~~
+- -- **[[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak|Başlangıç hattı (21. parça)]]**
+  - ~~[[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-164|164 Önlem: uvx mypy Uygulama Denetimine takılırsa modül olarak çalıştır]]~~
+  - ~~[[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-165|165 Sorgu düzeltmesi: Motor bulgusu 'yarım proje koşusunu tek komutla başlatan akış yok' yanlış: `yh y]]~~
+  - ▶ **[[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-167|167 Güvenlik taraması *_env, *_sha256 ve sabit kolonlu/noqa SQL satırlarını dışlasın]]** · sıra 1
 - ~~[[Beyin ve devir — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir]]~~
 - ~~[[Beyin ve devir 2 — Sorgulama beyni, devir kartı ve dosya yeri düzeni|Beyin ve devir (2. parça)]]~~
 - ~~[[Beyin ve devir 3 — sorgulama beyni, devir kartı, dosya yeri ve fikir hattı|Beyin ve devir (3. parça)]]~~
@@ -295,8 +299,8 @@ flowchart TD
 
 Salt okunur; maddeler her motorun kendi haritasında. Değiştirmek için: `yh --kok <motor> …`.
 
-- **Doublepc** · %44 (52 / 116) · yarım yok · sıradaki ALT-ENGEL-1b Katalog + çağırıcı + ilk eylemler (ses köprüsü kuralı K-0061 · 0 soru · [harita](<file:///C:/Projeler/yol-haritasi/projeler/Doublepc/yol-haritasi/Roadmap.md>)
-- **VAREZ** · %47 (214 / 447) · yarım UI-SRC-2 · sıradaki UI-SRC-2 Açık git dalı: atolye/kayit-2026-11 (3 commit önde) · 14 soru · [harita](<file:///C:/VAREZ-SIRKET/01-VAREZ-MOTORU/docs/yol-haritasi/Roadmap.md>)
+- **Doublepc** · %44 (52 / 116) · yarım yok · sıradaki ALT-ENGEL-1b Katalog + çağırıcı + ilk eylemler (ses köprüsü kuralı K-0061 · 0 soru · [harita](<file:///C:/VAREZ-SIRKET/00-YOL-HARITASI/ROADMAP/projeler/Doublepc/yol-haritasi/Roadmap.md>)
+- **VAREZ** · %64 (318 / 496) · yarım UI-R102-32v · sıradaki UI-R102-32v Boşluk: hesap (hesap) · 7 soru · [harita](<file:///C:/VAREZ-SIRKET/01-VAREZ-MOTORU/docs/yol-haritasi/Roadmap.md>)
 - **XR çalışma alanı** · yh kurulu değil (/yh-kur)
 - **GTA 5 FİVEM CLOTHİNG** · yh kurulu değil (/yh-kur)
 <!-- /yh:motorlar -->

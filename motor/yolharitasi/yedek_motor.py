@@ -33,6 +33,7 @@ VARSAYILAN_ESIK = 95
 UYGUN_BOYUTLAR = ("S", "M")
 KAYIT = "yedek_motor.json"
 CLAUDE_BEKLER = "claude_bekler"
+DENENEN_MOTORLAR = "denenen_motorlar"
 KUTU_SORUSU = (
     "Claude limiti dolmak üzere; yedek motor (OpenCode) için yeterliliği ölçülmüş model yok, S/M işler de bekliyor. "
     "Bir modeli ölçmek için: yh eval yeterlilik --motor opencode --model <sağlayıcı/model>"
@@ -51,7 +52,7 @@ def _kos(ayar: Ayar) -> dict[str, Any]:
 
 
 def yedek_motor(ayar: Ayar) -> str | None:
-    """`[kos] yedek_motor` (yalnız `opencode`); yoksa None."""
+    """`[kos] yedek_motor` (`gemini` | `codex` | `opencode` | `oto`); yoksa None."""
     ad = str(_kos(ayar).get("yedek_motor", "")).strip().lower()
     return ad or None
 
@@ -137,9 +138,23 @@ def _uygunluk(ayar: Ayar, m: Madde) -> str:
     return ""
 
 
+def _denenen_motorlar(m: Madde) -> tuple[str, ...]:
+    ham = str(m.deger(DENENEN_MOTORLAR) or "").strip()
+    if not ham:
+        return ()
+    return tuple(dict.fromkeys(x.strip().lower() for x in re.split(r"[,;\s]+", ham) if x.strip()))
+
+
 def karar(ayar: Ayar, m: Madde, simdi: float, baslat: bool = True) -> Karar | None:
-    """None: yedek kapalı ya da Claude limiti eşiğin altında (eski davranış). Değilse yedek mi bekle mi."""
-    from . import degerlendirme, kos, olay
+    """None: yedek kapalı ya da Claude limiti eşiğin altında (eski davranış). Değilse yedek mi bekle mi.
+
+    `oto` kipinde sabit Gemini sırası kullanılmaz: ortak `yh_ajan` yönlendiricisi maddenin görev türü, boyutu,
+    daha önce başarısız olan motorları (`denenen_motorlar`) ve kota/yeterlilik durumuna göre en uygun sağlayıcıyı seçer.
+    Tek motor açıkça verilmişse (`opencode`, `codex`, `gemini`) o motorun kuralları uygulanır.
+    """
+    from yh_ajan import GUVENILIR_CLI_MOTORLAR, AjanIstegi, KotaDefteri, rotala
+
+    from . import ajan_motoru, degerlendirme, kos, olay
 
     ad = yedek_motor(ayar)
     if not ad:
@@ -147,22 +162,98 @@ def karar(ayar: Ayar, m: Madde, simdi: float, baslat: bool = True) -> Karar | No
     dolu = kos.limit_doldu(ayar, simdi, esik=esik(ayar))
     if dolu is None:
         return None
-    if neden := _uygunluk(ayar, m):
-        return Karar(False, neden)
-    modeller = degerlendirme.yeterli_modeller(ayar, ad)
-    if not modeller:
+    if str(m.deger(CLAUDE_BEKLER) or "").strip().lower() in ("evet", "true", "1"):
+        return Karar(False, "yedekte doğrulama düştü, Claude bekleniyor")
+
+    kd = KotaDefteri()
+    if ad == "oto":
+        denenen = _denenen_motorlar(m)
+        pol = ajan_motoru._politika(ayar)
+        istem_metni = f"görev: {m.baslik}\nkod: {m.kod}\nboyut: {_boyut(m) or 'M'}"
+        tur = ajan_motoru._gorev_turu(istem_metni)
+        # Yeterlilik kapısı: opencode/yerel yalnız yh eval + ağaç içi uygunluk geçerse araçlı işe girer
+        agac_ok = yalitim_var() or agac_ici_mi(ayar, m)[0]
+        boyut_sm = _boyut(m) in UYGUN_BOYUTLAR
+        yeterli_oc = set(degerlendirme.yeterli_modeller(ayar, "opencode")) if (agac_ok and boyut_sm) else set()
+
+        def _arac_ok(motor_ad: str, model_ad: str) -> bool:
+            return motor_ad == "opencode" and model_ad in yeterli_oc
+
+        istek = AjanIstegi(
+            istem=istem_metni,
+            calisma_dizini=ayar.kod_kok,
+            motor="oto",
+            boyut=_boyut(m) or "M",
+            gorev_turu=tur,
+            arac_gerekli=True,
+            dislanacak_motorlar=tuple(dict.fromkeys(("claude", *denenen))),
+        )
+        rk = rotala(istek, pol, kd, arac_dogrulayici=_arac_ok, simdi=simdi)
+        if rk.secilen is None:
+            return Karar(False, rk.neden or "uygun yedek motor yok")
+        aday = rk.secilen.motor
+        model = rk.secilen.model
         if baslat:
-            _bilgi_ver(ayar, dolu)
-        return Karar(False, f"{ad} için yeterli model yok (yh eval yeterlilik)")
-    model = modeller[0]
-    if baslat:
-        veri = _oku(ayar)
-        veri.setdefault("maddeler", {})[m.id] = {"kod": m.kod, "motor": ad, "model": model,
-                                                 "zaman": datetime.now().isoformat(timespec="seconds")}
-        _yaz(ayar, veri)
-        olay.yaz(ayar.durum_dizini, "motor_gecis", id=m.id, kod=m.kod, motor=ad, model=model,
-                 neden=f"Claude {kos.LIMIT_ADI[dolu[0]]} limiti ≥ %{esik(ayar)}")
-    return Karar(True, "", model)
+            veri = _oku(ayar)
+            veri.setdefault("maddeler", {})[m.id] = {
+                "kod": m.kod, "motor": aday, "model": model,
+                "zaman": datetime.now().isoformat(timespec="seconds"),
+            }
+            _yaz(ayar, veri)
+            olay.yaz(
+                ayar.durum_dizini, "motor_gecis", id=m.id, kod=m.kod, motor=aday, model=model,
+                neden=f"Claude {kos.LIMIT_ADI[dolu[0]]} limiti ≥ %{esik(ayar)} ({rk.neden})",
+            )
+        return Karar(True, "", model)
+
+    adaylar = (ad,)
+    son_neden = ""
+    for aday in adaylar:
+        if aday in GUVENILIR_CLI_MOTORLAR:
+            ok_k, kota_neden = kd.uygun_mu(aday, simdi=simdi)
+            if not ok_k:
+                son_neden = kota_neden
+                continue
+            if aday == "gemini":
+                model = ajan_motoru.gemini_modeli(ayar, "opus" if _boyut(m) == "L" else "sonnet")
+            else:
+                model = ajan_motoru.codex_modeli(ayar, "sonnet")
+            if baslat:
+                veri = _oku(ayar)
+                veri.setdefault("maddeler", {})[m.id] = {
+                    "kod": m.kod, "motor": aday, "model": model,
+                    "zaman": datetime.now().isoformat(timespec="seconds"),
+                }
+                _yaz(ayar, veri)
+                olay.yaz(
+                    ayar.durum_dizini, "motor_gecis", id=m.id, kod=m.kod, motor=aday, model=model,
+                    neden=f"Claude {kos.LIMIT_ADI[dolu[0]]} limiti ≥ %{esik(ayar)}",
+                )
+            return Karar(True, "", model)
+
+        if neden := _uygunluk(ayar, m):
+            son_neden = neden
+            continue
+        modeller = degerlendirme.yeterli_modeller(ayar, aday)
+        if not modeller:
+            if baslat:
+                _bilgi_ver(ayar, dolu)
+            son_neden = f"{aday} için yeterli model yok (yh eval yeterlilik)"
+            continue
+        model = modeller[0]
+        if baslat:
+            veri = _oku(ayar)
+            veri.setdefault("maddeler", {})[m.id] = {
+                "kod": m.kod, "motor": aday, "model": model,
+                "zaman": datetime.now().isoformat(timespec="seconds"),
+            }
+            _yaz(ayar, veri)
+            olay.yaz(
+                ayar.durum_dizini, "motor_gecis", id=m.id, kod=m.kod, motor=aday, model=model,
+                neden=f"Claude {kos.LIMIT_ADI[dolu[0]]} limiti ≥ %{esik(ayar)}",
+            )
+        return Karar(True, "", model)
+    return Karar(False, son_neden or f"{ad} kullanılamıyor")
 
 
 def dur_metni(ayar: Ayar, m: Madde, k: Karar, simdi: float) -> str:
@@ -206,7 +297,7 @@ def isci_motoru(ayar: Ayar, istem: str, model: str) -> tuple[AjanMotoru, str]:
         for kayit in _oku(ayar).get("maddeler", {}).values():
             if isinstance(kayit, dict) and kayit.get("kod") == kod:
                 return ajan_motoru.motor_adla(str(kayit["motor"]), "[kos] yedek_motor"), str(kayit["model"])
-    return ajan_motoru.motor_sec(ayar), model
+    return ajan_motoru.motor_sec(ayar, istem), model
 
 
 def yedekte_mi(ayar: Ayar, kimlik: str) -> bool:
@@ -214,17 +305,38 @@ def yedekte_mi(ayar: Ayar, kimlik: str) -> bool:
 
 
 def sonuc_isle(ayar: Ayar, kimlik: str, sonuc: str) -> list[str]:
-    """`kos.kaydet` sonrası: yedekte koşan madde TAMAM değilse `claude_bekler:: evet`. Kayıt silinir."""
+    """`kos.kaydet` sonrası: yedekte koşan madde TAMAM değilse `oto` kipte öteki sağlayıcıya yükseltilir (`denenen_motorlar`),
+    tekil yedekte (ör. `opencode`) ya da başka uygun yedek kalmadıysa `claude_bekler:: evet`. Kayıt silinir."""
     from . import islem, olay
+    from .harita import Harita
 
     veri = _oku(ayar)
     kayit = veri.get("maddeler", {}).pop(kimlik, None)
     if not isinstance(kayit, dict):
         return []
     _yaz(ayar, veri)
+    motor_ad = str(kayit.get("motor") or "")
     if sonuc.startswith("TAMAM"):
-        olay.yaz(ayar.durum_dizini, "yedek_tamam", id=kimlik, kod=kayit.get("kod"), model=kayit.get("model"))
+        olay.yaz(ayar.durum_dizini, "yedek_tamam", id=kimlik, kod=kayit.get("kod"), motor=motor_ad, model=kayit.get("model"))
         return []
+    if yedek_motor(ayar) == "oto" and motor_ad:
+        m = Harita.yukle(ayar).madde(kimlik)
+        denenen = list(_denenen_motorlar(m))
+        if motor_ad not in denenen:
+            denenen.append(motor_ad)
+        islem._alan(ayar, kimlik, DENENEN_MOTORLAR, ", ".join(denenen))
+        # Başka güvenilir yedek kaldıysa Claude'a kilitleme; sıradaki sağlayıcı denensin
+        kalan = [x for x in ("codex", "gemini") if x not in denenen]
+        if kalan:
+            olay.yaz(
+                ayar.durum_dizini, "motor_gecis", id=kimlik, kod=kayit.get("kod"), motor=kalan[0],
+                onceki=motor_ad, model=kayit.get("model"),
+                neden=f"{motor_ad} doğrulamadan düştü: sıradaki uygun sağlayıcıya yükseltiliyor",
+            )
+            return [
+                f"UYARI {kayit.get('kod')}: {motor_ad} ({kayit.get('model') or '-'}) doğrulamadan düştü; "
+                f"sıradaki sağlayıcı denenecek ({', '.join(kalan)})"
+            ]
     islem._alan(ayar, kimlik, CLAUDE_BEKLER, "evet")
     olay.yaz(ayar.durum_dizini, "motor_gecis", id=kimlik, kod=kayit.get("kod"), motor="claude",
              model=kayit.get("model"), neden="yedekte doğrulama düştü: madde Claude'u bekler")

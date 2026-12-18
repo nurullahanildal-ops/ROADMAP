@@ -152,6 +152,19 @@ def limit_yaz(ayar: Ayar, yeni: Limitler, simdi: float, etiket: str = "") -> Non
     hesaplar[et]["okundu"] = simdi
     veri = {"okundu": simdi, "hesaplar": hesaplar}
     yol.write_text(json.dumps(veri, indent=1) + "\n", encoding="utf-8", newline="\n")
+    with contextlib.suppress(Exception):
+        from yh_ajan import KotaDefteri
+
+        if tum and all(
+            any(
+                isinstance(d, dict) and float(d.get("utilization") or 0) >= 95.0
+                and (d.get("resetsAt") is None or float(d["resetsAt"]) > simdi)
+                for w in LIMIT_ADI
+                if (d := tum[k].get(w)) is not None
+            )
+            for k in tum
+        ):
+            KotaDefteri().limit_kaydet("claude", yeni, simdi=simdi)
 
 
 def limit_tazele(ayar: Ayar, simdi: float, calistir: Callable[[Path | None], str] | None = None) -> dict[str, Limitler]:
@@ -2210,8 +2223,9 @@ def _sonraki(
             return _dur(neden_t)
     from . import yedek_motor
 
-    if (dolu := limit_doldu(ayar, saat())) and not yedek_motor.yedek_motor(ayar):
-        return limit_dur_metni(ayar, dolu)  # P04: yedek motor açıksa karar madde seçildikten sonra
+    _motor_ad = str(ayar.ham.get("kos", {}).get("motor", "oto")).strip().lower() or "oto"
+    if _motor_ad == "claude" and (dolu := limit_doldu(ayar, saat())) and not yedek_motor.yedek_motor(ayar):
+        return limit_dur_metni(ayar, dolu)  # P04: yedek motor veya çoklu motor açıksa Claude limiti durdurmaz
     if baslat:  # P27: günlük bütçe dolduysa yeni iş başlamaz; kişiye günde tek soru (ayar yoksa hiçbir şey yapmaz)
         from .katman import butce_kapisi
 
@@ -3439,17 +3453,21 @@ def denetim_bulgulari(cikti: str, kok: Path) -> list[dict[str, Any]] | None:
     return [b for b in liste if str(b.get("ozet", "")).strip() and guvenli_mi(b) and kanitli(b)]
 
 
-def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | None = None) -> tuple[int, str]:
-    """İşçi oturumu. Motor `ajan_motoru.motor_sec` (P03, `[kos] motor`): varsayılan Claude (yeni `claude -p`, istem
-    stdin'den, model ve efor paketten; `[kos] hesaplar` varsa seçili hesabın `CLAUDE_CONFIG_DIR`i; `[kos] hafif`
-    varsayılan true). OpenCode'da istem komut satırında, çıktı Claude stream-json sözleşmesine çevrilerek döner."""
-    from . import ajan_motoru, yedek_motor
+def _tek_motor_calistir(
+    ayar: Ayar,
+    motor: Any,
+    istem: str,
+    model: str,
+    efor: str,
+    yuva: int | None = None,
+) -> tuple[int, str, str]:
+    """Tek bir motorla işçi oturumu yürütür. Dönüş: `(rc, cikti, hata_sinifi)`."""
+    from . import ajan_motoru
 
     try:
-        motor, model = yedek_motor.isci_motoru(ayar, istem, model)  # P04: yedek kaydındaki madde yedek motorla
         komut = motor.komut(ayar, istem, model, efor)
     except YhHata as e:
-        return 2, f"işçi başlatılamadı: {e}"
+        return 2, f"işçi başlatılamadı: {e}", "ayar"
     sn = int(ayar.ham.get("kos", {}).get("oturum_sn", 3600))
     if yuva is not None:  # MOT-KOS-71b: yuva başına oturum kimliği (sahiplik `yuva-K`)
         from . import yuva as yuva_modeli
@@ -3472,9 +3490,9 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
         else:
             p = subprocess.Popen(komut, env=ortam, **akis)  # noqa: S603
     except YhHata as e:
-        return 2, f"{motor.ad} başlatılamadı: {e}"
+        return 2, f"{motor.ad} başlatılamadı: {e}", "erisim"
     except OSError as e:
-        return 127, f"{motor.ad} başlatılamadı: {e}"
+        return 127, f"{motor.ad} başlatılamadı: {e}", "erisim"
     if yuva is not None:  # MOT-KOS-96: sağlık turu ölü / takılan işçiyi bu pid'le bulur
         with contextlib.suppress(OSError, ValueError):
             yuva_modeli.pid_yaz(ayar, yuva, p.pid)
@@ -3502,24 +3520,42 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
     threading.Thread(target=isci_nabzi, args=(ayar, p.pid, bitti, yuva), daemon=True).start()  # panel sessiz kalmasın
     satirlar: list[str] = []
     terminal: set[str] = set()  # EKO-KPT-21: sonucu beklenen terminal çağrıları
+    olay_durum: dict[str, Any] = {}
     assert p.stdout is not None
-    for satir in p.stdout:  # canlı: her araç çağrısı kos_canli.json'a
+    for satir in p.stdout:  # canlı: tüm motorların araç çağrıları kos_canli.json'a akar
         satirlar.append(satir)
-        for arac, ayrinti in _satir_adimlari(satir):
-            if yuva is None:
-                canli_arac(ayar, arac, ayrinti=ayrinti)
-            else:
-                from . import yuva as yuva_modeli
+        if motor.ad == "claude":
+            for arac, ayrinti in _satir_adimlari(satir):
+                if yuva is None:
+                    canli_arac(ayar, arac, ayrinti=ayrinti)
+                else:
+                    from . import yuva as yuva_modeli
 
-                yuva_modeli.arac(ayar, yuva, arac, ayrinti)
-        cikti = _satir_ciktisi(satir, terminal)
-        if _satir_sonuc_mu(satir):
-            if yuva is None:
-                canli_arac_bitti(ayar, cikti=cikti)
-            else:
-                from . import yuva as yuva_modeli
+                    yuva_modeli.arac(ayar, yuva, arac, ayrinti)
+            cikti = _satir_ciktisi(satir, terminal)
+            if _satir_sonuc_mu(satir):
+                if yuva is None:
+                    canli_arac_bitti(ayar, cikti=cikti)
+                else:
+                    from . import yuva as yuva_modeli
 
-                yuva_modeli.arac_bitti(ayar, yuva, cikti=cikti)
+                    yuva_modeli.arac_bitti(ayar, yuva, cikti=cikti)
+        else:
+            for ev in motor.satir_olaylari(satir, olay_durum):
+                if ev.tur == "tool_start" and ev.arac:
+                    if yuva is None:
+                        canli_arac(ayar, ev.arac, ayrinti=ev.ayrinti)
+                    else:
+                        from . import yuva as yuva_modeli
+
+                        yuva_modeli.arac(ayar, yuva, ev.arac, ev.ayrinti)
+                elif ev.tur == "tool_end":
+                    if yuva is None:
+                        canli_arac_bitti(ayar, cikti=list(ev.cikti))
+                    else:
+                        from . import yuva as yuva_modeli
+
+                        yuva_modeli.arac_bitti(ayar, yuva, cikti=list(ev.cikti))
     p.stdout.close()
     rc = p.wait()
     bitti.set()
@@ -3529,13 +3565,86 @@ def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | N
         if gecici is not None:
             shutil.rmtree(gecici, ignore_errors=True)
     if asildi.is_set():
-        return 124, f"zaman aşımı ({sn} sn)"
+        return 124, f"zaman aşımı ({sn} sn)", "zaman_asimi"
     if isci is not None and isci.neden:
-        return yalitim.CIKIS_YALITIM, f"yalıtım işi durdurdu: {isci.neden}"
+        return yalitim.CIKIS_YALITIM, f"yalıtım işi durdurdu: {isci.neden}", "yalitim"
     ham = "".join(satirlar)
+    sinif = ""
+    # Ortak kota defterini (Varez + YH) güncelle
+    with contextlib.suppress(Exception):
+        from yh_ajan import KotaDefteri
+        from yh_ajan.adaptorler import hata_sinifla
+
+        kd = KotaDefteri()
+        if rc == 0:
+            kd.basari_kaydet(motor.ad)
+        else:
+            sinif = hata_sinifla(rc, ham[-500:])
+            if sinif in ("limit", "erisim"):
+                kd.hata_kaydet(motor.ad, sinif, ham[-240:])
     if motor.ad == "claude":
-        return rc, ham
-    return rc, ajan_motoru.claude_bicimi(motor.cikti_ayikla(ham), ham)
+        return rc, ham, sinif
+    return rc, ajan_motoru.claude_bicimi(motor.cikti_ayikla(ham), ham), sinif
+
+
+def claude_calistir(ayar: Ayar, istem: str, model: str, efor: str, yuva: int | None = None) -> tuple[int, str]:
+    """İşçi oturumu. Motor `ajan_motoru.motor_sec` (`[kos] motor = claude | gemini | codex | opencode | oto`).
+
+    `oto` kipinde kota/erişim hatasında `motor_sirasi` içindeki sıradaki uygun sağlayıcıya otomatik geçer.
+    Tüm motorların canlı araç adımları `kos_canli.json`'a akar; çıktı Claude stream-json sözleşmesine döner.
+    """
+    from . import ajan_motoru, olay, yedek_motor
+
+    oto_kip = (
+        str(ayar.ham.get("kos", {}).get("motor", ajan_motoru.VARSAYILAN_MOTOR)).strip().lower()
+        or ajan_motoru.VARSAYILAN_MOTOR
+    ) == "oto"
+    yedek_oto = yedek_motor.yedek_motor(ayar) == "oto"
+    try:
+        motor, secili_model = yedek_motor.isci_motoru(ayar, istem, model)
+    except YhHata as e:
+        return 2, f"işçi başlatılamadı: {e}"
+
+    def _canli_motor_guncelle(m_ad: str, m_model: str) -> None:
+        if yuva is not None:
+            return
+        with contextlib.suppress(Exception):
+            v = canli_oku(ayar)
+            if isinstance(v.get("madde"), dict):
+                v["madde"]["motor"] = m_ad
+                if m_ad != "claude":
+                    v["madde"]["hesap"] = m_ad
+                    if m_model:
+                        v["madde"]["model"] = m_model
+                _canli_kaydet(ayar, v, time.time())
+
+    if not (oto_kip or yedek_oto):
+        _canli_motor_guncelle(motor.ad, secili_model)
+        rc, cikti, _ = _tek_motor_calistir(ayar, motor, istem, secili_model, efor, yuva)
+        return rc, cikti
+
+    denenen: list[str] = []
+    if motor.ad != "claude" and limit_doldu(ayar, time.time(), esik=yedek_motor.esik(ayar)):
+        denenen.append("claude")
+    son_rc, son_cikti = 2, "uygun motor bulunamadı"
+    for _ in range(4):
+        _canli_motor_guncelle(motor.ad, secili_model)
+        rc, cikti, sinif = _tek_motor_calistir(ayar, motor, istem, secili_model, efor, yuva)
+        son_rc, son_cikti = rc, cikti
+        if rc == 0 or sinif not in ("limit", "erisim", "ayar"):
+            return rc, cikti
+        denenen.append(motor.ad)
+        try:
+            siradaki = ajan_motoru.oto_motor_sec(ayar, dislanan=tuple(denenen), istem=istem)
+        except YhHata as e:
+            return 2, str(e)
+        if siradaki.ad in denenen:
+            return rc, cikti
+        with contextlib.suppress(Exception):
+            olay.yaz(ayar.durum_dizini, "motor_gecis", motor=siradaki.ad, onceki=motor.ad, neden=f"{motor.ad} {sinif}")
+        motor = siradaki
+        secili_model = model
+    return son_rc, son_cikti
 
 
 def _satir_araci(satir: str) -> str | None:
@@ -4223,7 +4332,11 @@ def _sur(
             break
         limit_yaz(ayar, limit_ayikla(cikti), saat())
         dolu = limit_doldu(ayar, saat())
-        if rc != 0 and (dolu or LIMIT_DESENI.search(cikti)):
+        _motor_ayari = str(ayar.ham.get("kos", {}).get("motor", "oto")).strip().lower() or "oto"
+        _claude_calisti = (not yedek_motor.yedekte_mi(ayar, m.id)) and _motor_ayari == "claude"
+        _limit_hatasi = bool(LIMIT_DESENI.search(cikti))
+        _yedek_acik = bool(yedek_motor.karar(ayar, m, saat(), baslat=False) and yedek_motor.karar(ayar, m, saat(), baslat=False).yedek)  # type: ignore[union-attr]
+        if rc != 0 and ((_claude_calisti and (dolu or _limit_hatasi)) or ((not _claude_calisti) and _limit_hatasi and not _yedek_acik)):
             olay.yaz(
                 ayar.durum_dizini,
                 "kos_limit",
@@ -4232,6 +4345,7 @@ def _sur(
                 sifirlanma=dolu[1] if dolu else None,
                 ozet=_ozet(cikti)[:300] or None,
             )
+            _sahiplik_birak(ayar, m.id)
             if dolu and dolu[1] and bekle:
                 _limit_bekle(ayar, dolu, uyku, saat)
                 continue
@@ -4873,16 +4987,33 @@ def tazele_cagir(ayar: Ayar, tazele: Callable[[Ayar], object]) -> None:
             olay.yaz(ayar.durum_dizini, "kurulum_tazele_hata", hata=f"{type(e).__name__}: {e}"[:300])
 
 
+def _sahiplik_birak(ayar: Ayar, id_: str) -> None:
+    """Ekip kipinde artık yürütülmeyen (limitte bekleyen / durdurulan) maddenin sahipliğini bırakır."""
+    from . import ekip, ekip_kos
+
+    if ekip_kos.rol(ayar.kok):
+        with contextlib.suppress(YhHata):
+            ekip.birak(ayar.kok, id_)
+
+
 def _limit_uyku(ayar: Ayar, sn: float, uyku: Callable[[float], None], saat: Callable[[], float]) -> bool:
-    """Limit bekleyişi. Ekip kipinde parça parça: arada öbür makinenin dalları alınır, bekleyen sorular modelsiz
-    cevaplanır, kişinin Durdur'u görülür (2026-12-08: masaüstü limitte saatlerce sağır kaldı). Ekip yoksa tek uyku.
+    """Limit bekleyişi. Kişinin Durdur'u (ekip kipinde de, tek makinede de) beklenmeden görülür.
+    Ekip kipinde arada öbür makinenin dalları alınır, bekleyen sorular modelsiz cevaplanır.
     Döner: süre doldu mu (False = kişi durdurdu)."""
     from . import ekip_kos, olay, vekil
 
-    if not ekip_kos.rol(ayar.kok):
-        uyku(sn)
-        return True
-    bitis, isaret = saat() + sn, dur_isareti(ayar)
+    ekip_acik = bool(ekip_kos.rol(ayar.kok))
+    isaret = dur_isareti(ayar)
+    if not ekip_acik:
+        if isaret.exists() and _kisi_isareti(isaret):
+            return False
+        if uyku is time.sleep:
+            uyanik_uyku(ayar, uyku)(sn)
+        else:
+            uyku(sn)
+        return not (isaret.exists() and _kisi_isareti(isaret))
+    adim_uyku = uyanik_uyku(ayar, uyku) if uyku is time.sleep else uyku
+    bitis = saat() + sn
     while sn > 0 and saat() < bitis:
         if isaret.exists() and _kisi_isareti(isaret):
             return False
@@ -4893,9 +5024,9 @@ def _limit_uyku(ayar: Ayar, sn: float, uyku: Callable[[float], None], saat: Call
             alinan = [f"ekip oto al hatası: {type(e).__name__}: {e}"[:200]]
         if alinan:
             olay.yaz(ayar.durum_dizini, "kos_ekip_oto_al", satirlar=alinan[:10])
-        uyku(min(sn, EKIP_BEKLE_SN))
+        adim_uyku(min(sn, EKIP_BEKLE_SN))
         sn -= EKIP_BEKLE_SN
-    return True
+    return not (isaret.exists() and _kisi_isareti(isaret))
 
 
 def _limit_bekle(ayar: Ayar, dolu: tuple[str, float | None], uyku: Callable[[float], None], saat: Callable[[], float]) -> None:

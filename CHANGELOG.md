@@ -20,6 +20,23 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- Ortak AI ajan yürütme çekirdeği (`motor/yh_ajan/`): Varez (`01-VAREZ-MOTORU`) ve `yh-kos` (`00-YOL-HARITASI`) tek
+  stdlib çekirdek üzerinde birleşti. `claude`, `gemini` (`agy` / `gemini` CLI), `codex` (`codex exec --json`), `opencode`
+  (OmniRoute + yerel Qwen4 / LM Studio) ve `direct_http` adaptörleri; canlı `AjanOlay` akışı (`kos_canli.json`),
+  ortak 6 katmanlı yönlendirici (`k0a_yerel..k3b_codex`, `LOCAL_ONLY` kilidi, $18/$20 bütçe freni), ortak kota defteri
+  (`~/.yolharitasi/kota_durumu.json`), `[kos] motor = "oto"` otomatik failover ve `yh ajan yokla|durum|rota` komutları.
+- Sarıcı ve alt klasör proje tespiti: `extension.js` (`projeKoku`), `ayar.kok_bul` ve `oto_kur.tespit` artık tek
+  projeyi saran klasörlerde (ör. `00-YOL-HARITASI` → `ROADMAP`) ve alt klasörlerde mevcut yol haritası kurulumunu bulur;
+  sandbox içi `kisi.toml` izin hatalarında çökmez.
+
+- Codex, Gemini ve OpenCode için `/yh*` komutları: `kur_kullanici.py --saglayici codex|gemini|opencode|hepsi`
+  sekiz akışı (`yh`, `yh-kos`, `yh-kur`, `yh-fikir`, `yh-soru`, `yh-sorgula`, `yh-yapilanlar`, `yh-ikinci`) kanonik
+  `commands/` + `skills/` metninden üretip kurar. Codex: `~/.codex/skills/<akış>/SKILL.md` + `~/.codex/prompts/<akış>.md`;
+  Gemini: `~/.gemini/commands/<akış>.toml` (Gemini CLI, `{{args}}`) + `~/.gemini/skills` + `~/.gemini/config/skills`
+  (Antigravity); OpenCode: `~/.config/opencode/commands/<akış>.md` + `skills/`. Claude'a özel araç adları sağlayıcı
+  karşılığına çevrilir. Kayıt her sağlayıcının kökünde `yh-kurulum.json`; `--kaldir` yalnız yh dosyalarını siler,
+  `--guncelle` (bayraksız) kurulu sağlayıcıları da yeniler. Test: `tests/test_kur_saglayicilar.py`.
+
 - Yerel model ölçümü (P39): `yh yerel yokla` (json_schema desteği, düşünme kapalı yanıt, ekran kartı belleği),
   `yh yerel tablo` (sınıf × model: şema uyumu, doğruluk, süre, bellek; ölçülmeyen hücre "ölçülmedi"),
   `yh yerel sinav --yaz` (sonucu sınıfın `ayar.md`'sine model, doğruluk ve kararlı gerekçe olarak yazar; yalnız tam sınav, `--sinir` ve salt okumada yazmaz). İstekler

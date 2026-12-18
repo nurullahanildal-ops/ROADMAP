@@ -18,11 +18,12 @@ import contextlib
 import json
 import os
 import re
+import tomllib
 from pathlib import Path
 from typing import Any
 
 from . import gorunum, hat, kesif, kurulum
-from .ayar import AYAR_ADI, Ayar, yukle
+from .ayar import AYAR_ADI, Ayar, kimlik_coz, tek_cocuk_ayar_koku, yukle
 from .bicim import not_yaz
 from .harita import Harita
 from .katman import ATLA, sablon_oner
@@ -53,11 +54,11 @@ YARIM_PROJE_SORULARI = (
 
 
 def _ayar_koku_bul(bas: Path) -> Path | None:
-    """`bas` veya üst klasörlerinde `.yolharitasi.toml` arar."""
+    """`bas`, üst klasörleri veya tek çocuk sarıcı projede `.yolharitasi.toml` arar."""
     for aday in (bas, *bas.parents):
         if (aday / AYAR_ADI).is_file():
             return aday
-    return None
+    return tek_cocuk_ayar_koku(bas)
 
 
 def _kod_ve_manifest_tara(kok: Path) -> tuple[int, list[str]]:
@@ -213,12 +214,13 @@ def tespit(
     kok = kok.resolve()
     ayar_kok = ayar.kok if ayar is not None else _ayar_koku_bul(kok)
     yh_kurulu = ayar_kok is not None
-    git_var = (kok / ".git").exists()
-    kod_sayisi, manifestler = _kod_ve_manifest_tara(kok)
+    incele_kok = ayar_kok if (ayar_kok is not None and ayar_kok.is_relative_to(kok)) else kok
+    git_var = (incele_kok / ".git").exists()
+    kod_sayisi, manifestler = _kod_ve_manifest_tara(incele_kok)
     yarim_mi = bool(kod_sayisi > 0 or git_var or manifestler)
-    sablon_oneri, sablon_neden = sablon_oner(kok)
-    eksik_dosyalar = [ad for ad in STANDART_DOSYALAR if not (kok / ad).is_file()]
-    amac_aday = _readme_amac_adayi(kok)
+    sablon_oneri, sablon_neden = sablon_oner(incele_kok)
+    eksik_dosyalar = [ad for ad in STANDART_DOSYALAR if not (incele_kok / ad).is_file()]
+    amac_aday = _readme_amac_adayi(incele_kok)
 
     amac = ""
     harita_var = False
@@ -239,8 +241,17 @@ def tespit(
                     m.deger("hat") in ("baslangic", "dal") and m.kutu not in ("x", "-")
                     for m in h.maddeler.values()
                 )
-        except Exception:  # noqa: BLE001 — bozuk ayar tespiti çökertmez
-            harita_var = False
+        except Exception:  # noqa: BLE001 — bozuk ayar tespiti çökertmez; düz TOML yedek okuma
+            try:
+                hedef_kok = kimlik_coz(ayar_kok)  # type: ignore[arg-type]
+                with (hedef_kok / AYAR_ADI).open("rb") as f:
+                    ham_proje = tomllib.load(f).get("proje", {})
+                amac = str(ham_proje.get("amac", "")).strip()
+                dur_dizin = hedef_kok / str(ham_proje.get("harita", "yol-haritasi")) / "_durum"
+                harita_var = (dur_dizin / "harita.json").is_file()
+                yarim_hat_acik = (dur_dizin / "yarim.json").is_file()
+            except Exception:  # noqa: BLE001
+                harita_var = False
 
     amac_var = bool(amac)
     plan_var = int(s.get("toplam", 0)) > 0

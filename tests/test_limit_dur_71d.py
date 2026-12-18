@@ -84,6 +84,9 @@ class LimitDurTesti(_Taban):
             )
 
     def test_limitte_yeni_is_acilmaz_eldekiler_biter_hepsi_birlikte_bekler(self) -> None:
+        t = self.a.kok / ".yolharitasi.toml"
+        t.write_text(t.read_text(encoding="utf-8") + '\nmotor = "claude"\n', encoding="utf-8", newline="\n")
+        self.a.ham.setdefault("kos", {})["motor"] = "claude"
         x = self.ekle("motor/zz_a.py")
         y = self.ekle("motor/zz_b.py")
         z = self.ekle("motor/zz_c.py")
@@ -100,6 +103,9 @@ class LimitDurTesti(_Taban):
         self.assertGreaterEqual(self.uykular[0], 1000)  # sıfırlanmaya kadar bekledi (sahte saat)
 
     def test_limitte_beklemeyen_kip_durur_eldekiler_biter(self) -> None:
+        t = self.a.kok / ".yolharitasi.toml"
+        t.write_text(t.read_text(encoding="utf-8") + '\nmotor = "claude"\n', encoding="utf-8", newline="\n")
+        self.a.ham.setdefault("kos", {})["motor"] = "claude"
         x = self.ekle("motor/zz_a.py")
         y = self.ekle("motor/zz_b.py")
         z = self.ekle("motor/zz_c.py")

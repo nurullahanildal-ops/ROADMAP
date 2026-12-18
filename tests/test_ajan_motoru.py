@@ -1,5 +1,5 @@
-"""P03: işçi ajan motoru (`[kos] motor = claude | opencode`). Gerçek opencode çağrılmaz: komut biçimi, model eşlemesi,
-örnek NDJSON (tests/veri/opencode_run.ndjson) ayrıştırması ve sahte opencode betiğiyle `kos.claude_calistir` uçtan uca.
+"""P03: işçi ajan motoru (`[kos] motor = claude | opencode | codex | gemini | oto`).
+Gerçek opencode çağrılmaz: komut biçimi, model eşlemesi, örnek NDJSON ayrıştırması ve `kos.claude_calistir` uçtan uca.
 
 Örnek NDJSON'daki parça yapısı (step-finish `tokens{input, output, reasoning, cache{read, write}}`, text `text`) yerel
 OpenCode 2.0.21 veritabanındaki gerçek parçaların alan adlarından alındı; olay sarmalayıcısı (`type`, `part`)
@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 from pathlib import Path
 from unittest import mock
 
@@ -23,16 +24,50 @@ GIRDI, CIKTI, CACHE_OKUMA, CACHE_YAZMA = 1200 + 1500, 40 + 10 + 80, 300 + 1200, 
 
 
 class MotorSecimiTesti(KasaTesti):
-    def test_ayar_yokken_claude(self) -> None:
+    def test_ayar_yokken_oto(self) -> None:
         a = self.ayar
         a.ham.setdefault("kos", {}).pop("motor", None)
-        self.assertIsInstance(ajan_motoru.motor_sec(a), ajan_motoru.ClaudeMotoru)
+        with mock.patch.object(ajan_motoru, "oto_motor_sec", return_value=ajan_motoru.GeminiMotoru()) as oto:
+            secilen = ajan_motoru.motor_sec(a)
+        oto.assert_called_once_with(a, istem="")
+        self.assertIsInstance(secilen, ajan_motoru.GeminiMotoru)
+
+    def test_limitli_claude_yedek_yoksa_claudea_geri_dusmez(self) -> None:
+        from types import SimpleNamespace
+
+        with (
+            mock.patch.object(kos, "limit_doldu", return_value=("seven_day", 2000.0)),
+            mock.patch("yh_ajan.rotala", return_value=SimpleNamespace(secilen=None, neden="uygun motor yok")) as rota,
+            self.assertRaisesRegex(YhHata, "uygun yedek motor yok"),
+        ):
+            ajan_motoru.oto_motor_sec(self.ayar)
+        self.assertIn("claude", rota.call_args.args[0].dislanacak_motorlar)
+
+    def test_haftalik_yuzde_yuzde_gorev_turune_gore_secer(self) -> None:
+        from yh_ajan import KotaDefteri
+
+        simdi = time.time()
+        kota = KotaDefteri(self._gecici / "kota.json")
+        with mock.patch("yh_ajan.KotaDefteri", return_value=kota):
+            kos.limit_yaz(self.ayar, {"seven_day": {"utilization": 100.0, "resetsAt": simdi + 3600}}, simdi, ".claude")
+            self.assertEqual(kos.limit_doldu(self.ayar, simdi, esik=95), ("seven_day", simdi + 3600))
+            self.assertEqual(ajan_motoru.motor_sec(self.ayar, "PAKET SO-1\ngörev: Python kodunu ve testini yaz").ad, "codex")
+            self.assertEqual(
+                ajan_motoru.motor_sec(self.ayar, "PAKET SO-2\ngörev: kaynakları araştır ve karşılaştır").ad,
+                "gemini",
+            )
 
     def test_opencode_secilir_bilinmeyen_reddedilir(self) -> None:
         a = self.ayar
         a.ham.setdefault("kos", {})["motor"] = "OpenCode"
         self.assertIsInstance(ajan_motoru.motor_sec(a), ajan_motoru.OpencodeMotoru)
         a.ham["kos"]["motor"] = "codex"
+        self.assertIsInstance(ajan_motoru.motor_sec(a), ajan_motoru.CodexMotoru)
+        a.ham["kos"]["motor"] = "gemini"
+        self.assertIsInstance(ajan_motoru.motor_sec(a), ajan_motoru.GeminiMotoru)
+        a.ham["kos"]["motor"] = "oto"
+        self.assertIn(ajan_motoru.motor_sec(a).ad, ("claude", "gemini", "codex", "opencode"))
+        a.ham["kos"]["motor"] = "bilinmeyen-motor"
         with self.assertRaisesRegex(YhHata, "tanınmıyor"):
             ajan_motoru.motor_sec(a)
 

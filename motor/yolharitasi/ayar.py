@@ -177,11 +177,68 @@ class Ayar:
         return len(self.kategoriler)
 
 
+_KOK_ATLA = frozenset({
+    ".git", "node_modules", ".venv", "venv", "arsiv", "backups", "_RECOVERY",
+    "90-YEDEKLER", "vendor", "vendor-src", "projeler", "dist", "build", "__pycache__",
+})
+
+
+def tek_cocuk_ayar_koku(bas: Path) -> Path | None:
+    """`bas` tek bir yh projesini saran klasörse (ör. `00-YOL-HARITASI` -> `ROADMAP/`) o çocuk kökü döner.
+
+    Çok projeli üst klasörlerde (`C:\\VAREZ-SIRKET`, `02-PROJELER`) yanlış eşleşmemek için 1. ve 2. seviyede
+    yalnız tek `.yolharitasi.toml` bulunması (ve 1. seviyede birden çok `.git` deposu olmaması) şart koşulur.
+    """
+    if not bas.is_dir():
+        return None
+    try:
+        girdiler = sorted(bas.iterdir(), key=lambda x: x.name.casefold())
+    except OSError:
+        return None
+    bulunan: list[tuple[Path, int]] = []
+    git_sayisi = 0
+    for cocuk in girdiler:
+        if cocuk.name.startswith(".") or cocuk.name in _KOK_ATLA:
+            continue
+        try:
+            if not cocuk.is_dir():
+                continue
+        except OSError:
+            continue
+        if (cocuk / ".git").exists():
+            git_sayisi += 1
+        if (cocuk / AYAR_ADI).is_file():
+            bulunan.append((cocuk, 1))
+            if len(bulunan) > 1:
+                return None
+            continue
+        try:
+            altlar = sorted(cocuk.iterdir(), key=lambda x: x.name.casefold())
+        except OSError:
+            continue
+        for torun in altlar:
+            if torun.name.startswith(".") or torun.name in _KOK_ATLA:
+                continue
+            try:
+                if torun.is_dir() and (torun / AYAR_ADI).is_file():
+                    bulunan.append((torun, 2))
+                    if len(bulunan) > 1:
+                        return None
+            except OSError:
+                continue
+    if len(bulunan) == 1 and bulunan[0][1] == 1 and git_sayisi <= 1:
+        return bulunan[0][0]
+    return None
+
+
 def kok_bul(baslangic: Path) -> Path:
     yol = baslangic.resolve()
     for aday in (yol, *yol.parents):
         if (aday / AYAR_ADI).is_file():
             return aday
+    tek = tek_cocuk_ayar_koku(yol)
+    if tek is not None:
+        return tek
     # Kayıtsız projede `yh init` projeye eski düzen harita açar (F-0082); doğru yol kayıt: /yh-kur
     raise YhHata(
         f"{AYAR_ADI} bulunamadı ({baslangic} ve üstleri). Bu proje yh'ye kayıtlı değil: "
@@ -322,7 +379,7 @@ def yerel_servis_oku() -> YerelServisAyar:
     yol = (Path(ev) if ev else Path.home() / ".yolharitasi") / KISI_AYAR_ADI
     try:
         ham = tomllib.loads(yol.read_text(encoding="utf-8-sig")).get("yerel_servis", {})
-    except FileNotFoundError:
+    except (FileNotFoundError, PermissionError):
         return YerelServisAyar()
     except (OSError, ValueError) as e:
         raise YhHata(f"{yol} okunamadı: {e}") from e
@@ -386,7 +443,7 @@ def kisi_vekil() -> bool:
     yol = (Path(ev) if ev else Path.home() / ".yolharitasi") / KISI_AYAR_ADI
     try:
         ham = tomllib.loads(yol.read_text(encoding="utf-8-sig"))  # utf-8-sig: Not Defteri BOM yazabilir
-    except FileNotFoundError:
+    except (FileNotFoundError, PermissionError):
         return False
     except (OSError, ValueError) as e:
         raise YhHata(f"{yol} okunamadı: {e}") from e

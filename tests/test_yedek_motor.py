@@ -178,9 +178,31 @@ class SonuctaTesti(YedekTabani):
         self.assertEqual(yedek_motor.sonuc_isle(self.a, self.bir, "DUR x"), [])
         self.assertIsNone(self.madde(self.bir).deger(yedek_motor.CLAUDE_BEKLER))
 
+    def test_oto_yedek_kod_isinde_codex_secer_ve_dusunce_digerine_yukseltir(self) -> None:
+        self.ayar_ham = {"yedek_motor": "oto", "motor": "oto"}
+        self.limit(99.0)
+        islem._alan(self.ayar, self.bir, "boyut", "L")
+        k1 = yedek_motor.karar(self.a, self.madde(self.bir), SIMDI)
+        assert k1 is not None
+        self.assertTrue(k1.yedek)
+        kayit1 = json.loads((self.ayar.durum_dizini / yedek_motor.KAYIT).read_text(encoding="utf-8"))
+        ilk_motor = kayit1["maddeler"][self.bir]["motor"]
+        self.assertEqual(ilk_motor, "codex")
+        # Codex doğrulamadan düşerse claude_bekler yerine denenen_motorlar yazılır ve Gemini'ye geçilir
+        uyari = yedek_motor.sonuc_isle(self.a, self.bir, "DENEME 1: test düştü")
+        self.assertIn("sıradaki sağlayıcı", uyari[0])
+        self.assertIsNone(self.madde(self.bir).deger(yedek_motor.CLAUDE_BEKLER))
+        self.assertIn("codex", str(self.madde(self.bir).deger(yedek_motor.DENENEN_MOTORLAR)))
+        k2 = yedek_motor.karar(self.a, self.madde(self.bir), SIMDI)
+        assert k2 is not None
+        self.assertTrue(k2.yedek)
+        kayit2 = json.loads((self.ayar.durum_dizini / yedek_motor.KAYIT).read_text(encoding="utf-8"))
+        self.assertEqual(kayit2["maddeler"][self.bir]["motor"], "gemini")
+
 
 class SonrakiTesti(YedekTabani):
     def test_ayarsiz_eski_davranis(self) -> None:
+        self.ayar_ham = {"motor": "claude"}
         self.limit(97)
         self.assertTrue(kos.sonraki(self.a, baslat=False, saat=lambda: SIMDI).startswith("PAKET"))
         self.limit(99.5)

@@ -22,6 +22,14 @@ DEPO = Path(__file__).resolve().parent
 KAYIT = "yh-kurulum.json"
 KANCA = "/hooks/yh_kanca.py"
 YAZMA_ESLESME = "Edit|Write|NotebookEdit"
+SAGLAYICILAR = ("codex", "gemini", "opencode")
+
+_SAGLAYICI_ADAPTOR = {"codex": "codex", "gemini": "antigravity", "opencode": "opencode"}
+_SAGLAYICI_SORU = {
+    "codex": "yapılandırılmış soru turu",
+    "gemini": "ask_question",
+    "opencode": "numaralı soru listesi",
+}
 
 
 def yazma_kancasi_var(ayar: dict[str, Any]) -> bool:
@@ -432,6 +440,332 @@ def kaldir(depo: Path = DEPO, cl: Path | None = None) -> list[Path]:
     return silinen
 
 
+def _adaptor_modulu(depo: Path = DEPO) -> Any:
+    """Depodaki `motor/yolharitasi/adaptor.py` modülünü tek kaynak olarak yükler."""
+    motor_kok = str(depo / "motor")
+    if motor_kok not in sys.path:
+        sys.path.insert(0, motor_kok)
+    from yolharitasi import adaptor
+
+    return adaptor
+
+
+def _govde_ayir(metin: str) -> tuple[dict[str, str], str]:
+    """Ön YAML bloğunu (`--- ... ---`) ve gövdeyi ayırır."""
+    satirlar = metin.splitlines()
+    if not satirlar or satirlar[0].strip() != "---":
+        return {}, metin.strip()
+    meta: dict[str, str] = {}
+    son = 0
+    for i in range(1, len(satirlar)):
+        if satirlar[i].strip() == "---":
+            son = i
+            break
+        if ":" in satirlar[i]:
+            k, v = satirlar[i].split(":", 1)
+            meta[k.strip()] = v.strip().strip('"').strip("'")
+    if son == 0:
+        return {}, metin.strip()
+    return meta, "\n".join(satirlar[son + 1 :]).strip()
+
+
+def _yaml_metin(deger: str) -> str:
+    return json.dumps(deger, ensure_ascii=False)
+
+
+def _toml_coklu(deger: str) -> str:
+    kacis = deger.replace("\\", "\\\\").replace('"""', '""\\"')
+    return f'"""\n{kacis}\n"""'
+
+
+def _claude_temizle(metin: str, saglayici: str, yh: str) -> str:
+    """Kanonik komut / skill metninden Claude-özel primitifleri sağlayıcı eşdeğerine çevirir."""
+    soru = _SAGLAYICI_SORU[saglayici]
+    metin = uyarla(metin, yh)
+    metin = metin.replace("`yh` skill'ini izle", f"`yh` skill'ini izle (komut: `{yh}`)")
+    for eski, yeni in (
+        ("`EnterPlanMode`", "salt-okuma plan incelemesi"),
+        ("`ExitPlanMode`", "açık kullanıcı onayı"),
+        ("EnterPlanMode", "salt-okuma plan incelemesi"),
+        ("ExitPlanMode", "açık kullanıcı onayı"),
+        ("AskUserQuestion", soru),
+    ):
+        metin = metin.replace(eski, yeni)
+    return metin
+
+
+def _saglayici_baslik(saglayici: str, akis: str, depo: Path, yh: str) -> tuple[str, str]:
+    """(aciklama, saglayici_adaptor_blogu) üretir."""
+    adaptor = _adaptor_modulu(depo)
+    profil_adi = _SAGLAYICI_ADAPTOR[saglayici]
+    p = adaptor.SAGLAYICILAR[profil_adi]
+    bul = next(x for x in adaptor.AKISLAR if x[0] == akis)
+    ad, ozet, kaynak, cli_uc = bul
+    yedek_py = f"python {depo.as_posix()}/yh.py"
+    blok = "\n".join(
+        [
+            f"# /{ad} — {p.ad}",
+            "",
+            f"- **CLI komutu:** `{yh}` (Windows sandbox içinde `py -3` çalışmazsa `{yedek_py}` kullan).",
+            f"- **Öncelikli uçlar:** `{cli_uc}`.",
+            f"- **Tek kaynak:** `{(depo / kaynak).as_posix()}` + `{(depo / 'skills/yh/SKILL.md').as_posix()}`.",
+            f"- **Plan ve onay:** {p.plan_araci}",
+            f"- **Soru turu:** {p.soru_araci}",
+            f"- **Alt ajan:** {p.alt_ajan}",
+            f"- **Yönlendirme:** {p.katman_notu} Yıkıcı git/silme/push işlemleri onaysız çalışmaz.",
+        ]
+    )
+    return f"/{ad} — {ozet}", blok
+
+
+def saglayici_hedef(saglayici: str, ev: Path | None = None) -> Path:
+    """Sağlayıcının kullanıcı düzeyindeki kök dizini."""
+    if saglayici not in SAGLAYICILAR:
+        raise ValueError(f"bilinmeyen sağlayıcı: {saglayici}")
+    ev = ev or Path.home()
+    if saglayici == "codex":
+        return ev / ".codex"
+    if saglayici == "gemini":
+        return ev / ".gemini"
+    return ev / ".config" / "opencode"
+
+
+def _skill_dosyalari(
+    saglayici: str, depo: Path, yh: str, kok_onek: str
+) -> dict[str, str]:
+    """8 `/yh*` akışı için `<kok_onek>/<akis>/SKILL.md` ve `yh/reference/**/*.md` haritası."""
+    adaptor = _adaptor_modulu(depo)
+    sonuc: dict[str, str] = {}
+    # yh referans belgeleri (tüm akışların başvuru kaynağı)
+    ref_kok = depo / "skills" / "yh" / "reference"
+    if ref_kok.is_dir():
+        for p in sorted(ref_kok.rglob("*.md")):
+            rel = p.relative_to(depo / "skills" / "yh").as_posix()
+            sonuc[f"{kok_onek}/yh/{rel}"] = _claude_temizle(p.read_text(encoding="utf-8"), saglayici, yh)
+
+    yh_skill_govde = _claude_temizle(
+        _govde_ayir((depo / "skills" / "yh" / "SKILL.md").read_text(encoding="utf-8"))[1],
+        saglayici,
+        yh,
+    )
+    for akis, _, kaynak, _ in adaptor.AKISLAR:
+        aciklama, blok = _saglayici_baslik(saglayici, akis, depo, yh)
+        ham = (depo / kaynak).read_text(encoding="utf-8")
+        _, govde = _govde_ayir(ham)
+        govde = _claude_temizle(govde, saglayici, yh).replace("$ARGUMENTS", "<kullanıcı girdisi>")
+        parcalar = [
+            "---",
+            f"name: {akis}",
+            f"description: {_yaml_metin(aciklama)}",
+            "---",
+            "",
+            blok,
+            "",
+            govde,
+        ]
+        if akis == "yh":
+            parcalar += ["", "---", "", yh_skill_govde]
+        sonuc[f"{kok_onek}/{akis}/SKILL.md"] = "\n".join(parcalar).rstrip() + "\n"
+    return sonuc
+
+
+def _md_komut_dosyalari(
+    saglayici: str, depo: Path, yh: str, kok_onek: str
+) -> dict[str, str]:
+    """8 `/yh*` akışı için Markdown slash komutları (`$ARGUMENTS` korur; Codex prompts + OpenCode commands)."""
+    adaptor = _adaptor_modulu(depo)
+    sonuc: dict[str, str] = {}
+    for akis, _, kaynak, _ in adaptor.AKISLAR:
+        aciklama, blok = _saglayici_baslik(saglayici, akis, depo, yh)
+        meta, govde = _govde_ayir((depo / kaynak).read_text(encoding="utf-8"))
+        govde = _claude_temizle(govde, saglayici, yh)
+        if "$ARGUMENTS" not in govde:
+            govde = "Girdi: `$ARGUMENTS`\n\n" + govde
+        on = ["---", f"description: {_yaml_metin(aciklama)}"]
+        if hint := meta.get("argument-hint"):
+            on.append(f"argument-hint: {_yaml_metin(hint)}")
+        on.append("---")
+        sonuc[f"{kok_onek}/{akis}.md"] = "\n".join([*on, "", blok, "", govde]).rstrip() + "\n"
+    return sonuc
+
+
+def _gemini_toml_komut_dosyalari(depo: Path, yh: str) -> dict[str, str]:
+    """8 `/yh*` akışı için Gemini CLI `.toml` slash komutları (`{{args}}` yer tutuculu)."""
+    adaptor = _adaptor_modulu(depo)
+    sonuc: dict[str, str] = {}
+    for akis, _, kaynak, _ in adaptor.AKISLAR:
+        aciklama, blok = _saglayici_baslik("gemini", akis, depo, yh)
+        _, govde = _govde_ayir((depo / kaynak).read_text(encoding="utf-8"))
+        govde = _claude_temizle(govde, "gemini", yh).replace("$ARGUMENTS", "{{args}}")
+        if "{{args}}" not in govde:
+            govde = "Girdi: {{args}}\n\n" + govde
+        istem = "\n".join([blok, "", govde]).rstrip()
+        sonuc[f"commands/{akis}.toml"] = (
+            f"description = {_yaml_metin(aciklama)}\n"
+            f"prompt = {_toml_coklu(istem)}\n"
+        )
+    return sonuc
+
+
+def _ajan_dosyalari(saglayici: str, depo: Path, yh: str) -> dict[str, str]:
+    """Claude dışındaki sağlayıcılar için sağlayıcıdan bağımsız denetçi ve kademe ajan kartları."""
+    sonuc: dict[str, str] = {}
+    denetci = depo / ".claude" / "agents" / "yh-denetci.md"
+    if denetci.is_file():
+        metin = _claude_temizle(denetci.read_text(encoding="utf-8"), saglayici, yh)
+        sonuc["agents/yh-denetci.md"] = metin.rstrip() + "\n"
+    sonuc["agents/yh-kademeler.md"] = (
+        f"# YH Ortak Ajan Kademeleri ve Koruma Kuralları ({saglayici})\n\n"
+        f"- **Tek kaynak CLI:** `{yh}`\n"
+        "- **Soyut Kademeler:** `T0_arama` (salt okuma arama) · `T1_hizli` (test/lint/özet) · "
+        "`T2_standart` (S/M kod) · `T3_derin` (L/mimari/kök neden) · `T4_inceleme` (salt okuma diff inceleme).\n"
+        "- **Korunan yollar:** `.claude/`, `CLAUDE.md`, `CORE_PATHS`, gizli anahtar dosyaları onaysız değiştirilmez.\n"
+        "- **Kanca eşitliği:** Yazma öncesi `yh` sözleşmesine uy; yıkıcı git/push/silme işlemlerinde dur ve onay iste.\n"
+    )
+    return sonuc
+
+
+def saglayici_beklenen(saglayici: str, depo: Path = DEPO, py: str | None = None) -> dict[str, str]:
+    """Seçilen sağlayıcı (`codex`, `gemini`, `opencode`) için kurulu olması gereken dosyalar."""
+    if saglayici not in SAGLAYICILAR:
+        raise ValueError(f"bilinmeyen sağlayıcı: {saglayici}")
+    yh = yh_komutu(depo, py)
+    sonuc: dict[str, str] = {}
+    if saglayici == "codex":
+        sonuc.update(_skill_dosyalari("codex", depo, yh, "skills"))
+        sonuc.update(_md_komut_dosyalari("codex", depo, yh, "prompts"))
+        sonuc.update(_ajan_dosyalari("codex", depo, yh))
+    elif saglayici == "gemini":
+        sonuc.update(_gemini_toml_komut_dosyalari(depo, yh))
+        sonuc.update(_skill_dosyalari("gemini", depo, yh, "skills"))
+        sonuc.update(_skill_dosyalari("gemini", depo, yh, "config/skills"))
+        sonuc.update(_ajan_dosyalari("gemini", depo, yh))
+    elif saglayici == "opencode":
+        sonuc.update(_md_komut_dosyalari("opencode", depo, yh, "commands"))
+        sonuc.update(_skill_dosyalari("opencode", depo, yh, "skills"))
+        sonuc.update(_ajan_dosyalari("opencode", depo, yh))
+    return sonuc
+
+
+def saglayici_durum(
+    saglayici: str, depo: Path = DEPO, kok: Path | None = None, py: str | None = None
+) -> tuple[list[Path], list[Path], list[Path]]:
+    """Sağlayıcı kurulumunu depoyla karşılaştırır: (eksik, eski, fazla). Hiçbir şey yazmaz."""
+    kok = kok or saglayici_hedef(saglayici)
+    bek = saglayici_beklenen(saglayici, depo, py)
+    eksik: list[Path] = []
+    eski: list[Path] = []
+    for rel, metin in bek.items():
+        hedef = kok / rel
+        if not hedef.is_file():
+            eksik.append(hedef)
+        elif hedef.read_text(encoding="utf-8").splitlines() != metin.splitlines():
+            eski.append(hedef)
+    fazla: list[Path] = []
+    kayit = kayit_oku(kok)
+    if kayit and kayit.get("saglayici") == saglayici:
+        for rel in kayit.get("dosyalar", []):
+            h = kok / rel
+            if rel not in bek and h.is_file():
+                fazla.append(h)
+    return eksik, eski, fazla
+
+
+def kurulu_saglayicilar(ev: Path | None = None) -> list[str]:
+    """Makinede `yh-kurulum.json` kaydı bulunan sağlayıcılar."""
+    bulunan: list[str] = []
+    for ad in SAGLAYICILAR:
+        kayit = kayit_oku(saglayici_hedef(ad, ev))
+        if kayit and kayit.get("saglayici") == ad:
+            bulunan.append(ad)
+    return bulunan
+
+
+def saglayici_kur(
+    saglayici: str,
+    depo: Path = DEPO,
+    kok: Path | None = None,
+    sor: Callable[[str], bool] | None = None,
+    py: str | None = None,
+) -> list[Path]:
+    """`codex`, `gemini` veya `opencode` için yh komut ve skill sistemini kurar / günceller."""
+    kok = kok or saglayici_hedef(saglayici)
+    py = py or baslatici()
+    bek = saglayici_beklenen(saglayici, depo, py)
+    surum, bicim = surum_bicim(depo)
+    kayit = kayit_oku(kok)
+    if kayit is None or kayit.get("saglayici") != saglayici:
+        kayit = {"saglayici": saglayici, "dosyalar": [], "dizinler": []}
+    dosyalar: set[str] = set(kayit.get("dosyalar", []))
+    dizinler: list[str] = list(kayit.get("dizinler", []))
+    for rel in bek:
+        for ust in reversed((kok / rel).parents):
+            if (ust == kok or kok in ust.parents) and not ust.exists():
+                r = "." if ust == kok else ust.relative_to(kok).as_posix()
+                if r not in dizinler:
+                    dizinler.append(r)
+    yazilan: list[Path] = []
+    for rel, metin in bek.items():
+        if yaz(kok / rel, metin):
+            yazilan.append(kok / rel)
+            dosyalar.add(rel)
+    _, eski, fazla = saglayici_durum(saglayici, depo, kok, py)
+    if eski:
+        print(f"ESKİ ({saglayici}):")
+        for h in eski:
+            print("  -", h)
+            if sor is not None and sor(f"Eski: {h} depodakiyle güncellensin mi?"):
+                rel = h.relative_to(kok).as_posix()
+                h.write_text(bek[rel], encoding="utf-8", newline="\n")
+                dosyalar.add(rel)
+                print("güncellendi:", h)
+                yazilan.append(h)
+        if sor is None:
+            print(f"(üstüne yazılmadı; güncellemek için kur_kullanici.py --saglayici {saglayici} --guncelle)")
+    if fazla:
+        print(f"FAZLA ({saglayici}, depoda yok):")
+        for h in fazla:
+            print("  -", h)
+            if sor is not None and sor(f"Depoda yok: {h} kaldırılsın mı?"):
+                h.unlink()
+                dosyalar.discard(h.relative_to(kok).as_posix())
+                print("kaldırıldı:", h)
+    kayit.update(
+        saglayici=saglayici,
+        surum=surum,
+        bicim=bicim,
+        depo=depo.as_posix(),
+        dosyalar=sorted(dosyalar),
+        dizinler=dizinler,
+    )
+    kok.mkdir(parents=True, exist_ok=True)
+    (kok / KAYIT).write_text(json.dumps(kayit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return yazilan
+
+
+def saglayici_kaldir(
+    saglayici: str, depo: Path = DEPO, kok: Path | None = None
+) -> list[Path]:
+    """Seçilen sağlayıcıdan yalnız yh'nin kurduğu dosyaları kaldırır; diğer kullanıcı dosyalarına dokunmaz."""
+    kok = kok or saglayici_hedef(saglayici)
+    kayit = kayit_oku(kok)
+    if kayit is None or kayit.get("saglayici") != saglayici:
+        return []
+    silinen: list[Path] = []
+    for rel in sorted(set(kayit.get("dosyalar", []))):
+        h = kok / rel
+        if h.is_file():
+            h.unlink()
+            silinen.append(h)
+            print("silindi:", h)
+    (kok / KAYIT).unlink(missing_ok=True)
+    budanacak = [kok / r for r in kayit.get("dizinler", [])]
+    for dz in sorted(set(budanacak), key=lambda p: len(p.parts), reverse=True):
+        if dz.is_dir() and not any(dz.iterdir()):
+            dz.rmdir()
+    return silinen
+
+
 def _sor(soru: str) -> bool:
     try:
         return input(f"{soru} [e/H] ").strip().lower() in ("e", "evet", "y", "yes")
@@ -545,6 +879,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument(
         "--hesap", action="append", default=[], metavar="DIZIN", help="bu Claude hesap dizinine kur (birden çok verilebilir)"
     )
+    p.add_argument(
+        "--saglayici",
+        action="append",
+        default=[],
+        choices=[*SAGLAYICILAR, "hepsi"],
+        help="Codex, Gemini (Antigravity + Gemini CLI) veya OpenCode için kur/güncelle/kaldır",
+    )
     p.add_argument("--evet", action="store_true", help="--kaldir için onay sorma")
     p.add_argument("--ortam", action="store_true", help="yalnız makine denetimi: git, Python, uv, gh, Claude Code, eklenti")
     p.add_argument("--eksikleri-kur", action="store_true", help="ortam eksiklerini tek tek sorarak kur (MOT-EKP-8)")
@@ -557,6 +898,19 @@ def main(argv: list[str] | None = None) -> int:
         for hd in hesaplar:
             ortam_denetle(hd, kur=a.eksikleri_kur)
         katilim_denetle(kur=a.eksikleri_kur, istendi=a.katilim)
+        return 0
+    if a.saglayici:
+        secilen = list(SAGLAYICILAR) if "hepsi" in a.saglayici else list(dict.fromkeys(a.saglayici))
+        if a.kaldir:
+            if not (a.evet or _sor(f"yh sağlayıcılardan ({', '.join(secilen)}) kaldırılsın mı?")):
+                print("kaldırılmadı")
+                return 1
+            toplam = sum(len(saglayici_kaldir(s)) for s in secilen)
+            print(f"kaldırıldı: {toplam} dosya")
+            return 0
+        for s in secilen:
+            print(f"sağlayıcı: {s} ({saglayici_hedef(s)})")
+            saglayici_kur(s, sor=_guncelle_sor if a.guncelle else _sor)
         return 0
     if a.kaldir:
         if not (a.evet or _sor("yh kullanıcı düzeyinden (~/.claude) kaldırılsın mı?")):
@@ -574,6 +928,9 @@ def main(argv: list[str] | None = None) -> int:
     kur(sor=_guncelle_sor if a.guncelle else _sor)
     ortam_denetle(Path.home() / ".claude", kur=False)
     if a.guncelle:
+        for s in kurulu_saglayicilar():
+            print(f"sağlayıcı güncelleniyor: {s} ({saglayici_hedef(s)})")
+            saglayici_kur(s, sor=_guncelle_sor)
         try:
             ileti = vsix_yenile(sor=_sor)
         except Exception as e:  # vsix yenilemesi kurulumu bozmasın

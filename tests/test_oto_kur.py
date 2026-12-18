@@ -102,6 +102,32 @@ class OtoKurTespitTesti(unittest.TestCase):
             self.assertIn("kurulu_degil_yarim", ctx)
             self.assertIn("yh kur --kesif --yarim", ctx)
 
+    def test_sarici_klasor_ve_coklu_proje_tespiti(self) -> None:
+        from yolharitasi.ayar import kok_bul
+
+        with tempfile.TemporaryDirectory() as t:
+            kok = Path(t)
+            sarici = kok / "00-YOL-HARITASI"
+            repo = sarici / "ROADMAP"
+            repo.mkdir(parents=True)
+            (sarici / "devam-notlari").mkdir()
+            oto_kur.otomatik_kur(repo, amac="Ana yol haritası motoru", onay=True)
+
+            self.assertEqual(kok_bul(sarici), repo.resolve())
+            d = oto_kur.tespit(sarici)
+            self.assertTrue(d["yh_kurulu"])
+            self.assertTrue(d["harita_var"])
+            self.assertTrue(d["amac_var"])
+            self.assertEqual(Path(d["ayar_kok"]).resolve(), repo.resolve())
+
+            # Çok projeli üst klasör yanlışlıkla tek bir çocuğa bağlanmamalı
+            sirket = kok / "VAREZ-SIRKET"
+            for ad in ("proje-a", "proje-b"):
+                (sirket / ad).mkdir(parents=True)
+                (sirket / ad / ".yolharitasi.toml").write_text(f'bicim = 1\n[proje]\nad = "{ad}"\n', encoding="utf-8")
+            d2 = oto_kur.tespit(sirket)
+            self.assertFalse(d2["yh_kurulu"])
+
 
 if __name__ == "__main__":
     unittest.main()

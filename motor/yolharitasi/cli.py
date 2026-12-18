@@ -540,6 +540,12 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("motor", help="işçi motorları: durum (OmniRoute, OpenCode, Claude limit; salt okur, P05)")
     k.add_argument("eylem", choices=["durum"])
     k.add_argument("--json", action="store_true", help="durumu JSON olarak yaz")
+    k = alt.add_parser("ajan", help="ortak AI ajan yöneticisi (Varez + YH): yokla | durum | rota")
+    k.add_argument("eylem", choices=["yokla", "durum", "rota"])
+    k.add_argument("--motor", default="oto", help="rota: oto | claude | gemini | codex | opencode")
+    k.add_argument("--boyut", default="M", choices=["S", "M", "L"], help="rota: iş boyutu")
+    k.add_argument("--gizlilik", default="SAFE_TO_SHARE", choices=["SAFE_TO_SHARE", "LOCAL_ONLY"], help="rota: gizlilik sınıfı")
+    k.add_argument("--json", action="store_true", help="makine okur JSON çıktı")
     k = alt.add_parser("yerel", help="yerel model yönlendiricisi: calistir | sinav | durum | duzelt | gecmis (P38);"
                                     " yokla | tablo (P39 ölçüm)")
     k.add_argument("eylem", choices=["calistir", "sinav", "durum", "duzelt", "gecmis", "yokla", "tablo"])
@@ -2383,6 +2389,67 @@ def _yarim_hepsi_kurulmamis(kok: Path) -> int:
     return 1
 
 
+def _ajan(a: argparse.Namespace) -> int:
+    """`yh ajan yokla|durum|rota [--json]`: Varez + YH ortak AI ajan çekirdeği (`yh_ajan`)."""
+    from dataclasses import asdict
+
+    from yh_ajan import AjanIstegi, KotaDefteri, YonlendirmePolitikasi, rotala, yokla_hepsi
+
+    ham: dict[str, Any] = {}
+    try:
+        ham = _ayar(a).ham
+    except YhHata:
+        ham = {}
+    pol = YonlendirmePolitikasi.ayardan(ham)
+    kd = KotaDefteri()
+
+    if a.eylem == "yokla":
+        y = yokla_hepsi(pol)
+        if a.json:
+            print(json.dumps({k: asdict(v) for k, v in y.items()}, ensure_ascii=False, indent=2))
+            return 0
+        for ad, d in y.items():
+            dur = "HAZIR" if d.hazir else ("KURULU (kapalı/erişilemiyor)" if d.kurulu else "YOK")
+            ek = f" · {d.surum}" if d.surum else (f" · {d.neden}" if d.neden else "")
+            print(f"{ad:15} {dur}{ek} · {d.yol}")
+        return 0
+
+    if a.eylem == "durum":
+        veri = {
+            "motor": pol.motor,
+            "motor_sirasi": list(pol.motor_sirasi),
+            "butce": kd.butce_durumu(aylik_tavan_usd=pol.butce_aylik_usd, fren_usd=pol.butce_fren_usd),
+            "kota": kd.durum_oku(),
+        }
+        if a.json:
+            print(json.dumps(veri, ensure_ascii=False, indent=2))
+            return 0
+        b = veri["butce"]
+        print(f"motor: {pol.motor} · sıra: {' → '.join(pol.motor_sirasi)}")
+        print(f"bütçe ({b['ay']}): ${b['harcanan_usd']:.2f} / ${b['tavan_usd']:.2f} (fren: ${b['fren_usd']:.2f})")
+        return 0
+
+    istek = AjanIstegi(
+        istem="",
+        calisma_dizini=Path.cwd(),
+        motor=a.motor,
+        boyut=a.boyut,
+        gizlilik=a.gizlilik,
+    )
+    karar = rotala(istek, pol, kd)
+    veri = {
+        "secilen": asdict(karar.secilen) if karar.secilen else None,
+        "yedekler": [asdict(x) for x in karar.yedekler],
+        "neden": karar.neden,
+        "red_kodu": karar.red_kodu,
+    }
+    if a.json:
+        print(json.dumps(veri, ensure_ascii=False, indent=2))
+        return 0
+    print(karar.neden)
+    return 0
+
+
 def _surum(a: argparse.Namespace) -> int:
     """`yh surum [--json]`: sürüm katmanları, proje gerekmez (EKL-KUR-7a / 7b)."""
     from . import surum
@@ -2491,6 +2558,8 @@ def calistir(argv: list[str]) -> int:
         return ayarsiz(a)
     if a.komut == "surum":
         return _surum(a)
+    if a.komut == "ajan":
+        return _ajan(a)
     if a.komut == "guncelle":
         return _guncelle(a)
     if a.komut == "yarim" and a.hepsi and (kurulmamis := _kurulmamis_kok(a)) is not None:

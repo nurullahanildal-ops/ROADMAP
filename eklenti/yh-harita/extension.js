@@ -11,8 +11,6 @@ const { SURUM_ILK, SURUM_ARALIK, SURUM_ADI, surumKomutu, guncelleKomutu, surumOz
 const { projeKomutu, motorVar, projeOzet, projeIslemi, projeDugmeleri, kenarProjeler, motorBolumu, MOTOR_DINLE } = require("./src/proje");
 const { operasyonKomutu, opKontrolKomutu, opOnay, sonJson, opYenileyici } = require("./src/operasyon");
 
-const DURUM = ["yol-haritasi", "_durum"];
-
 /**
  * JSON dosyası okunur; yoksa ya da bozuksa null.
  * @param {string} yol
@@ -32,6 +30,120 @@ const DEPO = path.join(__dirname, "..", "..");
 const BILGI = jsonOku(path.join(__dirname, "kaynak.json")) || {};
 const KAYNAK = ilkVar([path.join(__dirname, "harita"), path.join(DEPO, "harita")]);
 const MOTOR = ilkVar([path.join(DEPO, "motor"), BILGI.motor, path.join(require("os").homedir(), ".yol-haritasi", "motor")]);
+
+// .yolharitasi.toml içinden belirli [bölüm] altındaki düz metin anahtarını okur (bağımlılıksız, yorum ve BOM güvenli).
+function tomlDeger(yol, hedefBolum, anahtar) {
+  let metin = "";
+  try { metin = fs.readFileSync(yol, "utf8"); } catch (e) { return ""; }
+  let bolum = "";
+  const re = new RegExp("^" + anahtar + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)')\\s*(?:#.*)?$");
+  for (const s of metin.replace(/^\uFEFF/, "").split(/\r?\n/)) {
+    const t = s.trim();
+    if (!t || t.startsWith("#")) continue;
+    const b = /^\[+\s*([^\[\]]+?)\s*\]+\s*(?:#.*)?$/.exec(t);
+    if (b) { bolum = t.startsWith("[[") ? "[[" + b[1].trim() + "]]" : b[1].trim(); continue; }
+    if (bolum === hedefBolum) {
+      const m = re.exec(t);
+      if (m) return (m[1] != null ? m[1] : m[2] || "").trim();
+    }
+  }
+  return "";
+}
+
+// Projenin gerçek harita klasörü (ayar.py ile uyumlu): [baglanti] harita (hafif kimlik) → [proje] harita → "yol-haritasi".
+const KOK_ATLA = new Set([
+  ".git", "node_modules", ".venv", "venv", "arsiv", "backups", "_RECOVERY",
+  "90-YEDEKLER", "vendor", "vendor-src", "projeler", "dist", "build", "__pycache__",
+]);
+
+function tekCocukAyarKoku(bas) {
+  if (!bas) return "";
+  let girdiler;
+  try { girdiler = fs.readdirSync(bas, { withFileTypes: true }); } catch (e) { return ""; }
+  const bulunan = [];
+  let gitSayisi = 0;
+  for (const d of girdiler) {
+    if (!d.isDirectory() || d.name.startsWith(".") || KOK_ATLA.has(d.name)) continue;
+    const cocuk = path.join(bas, d.name);
+    if (fs.existsSync(path.join(cocuk, ".git"))) gitSayisi++;
+    if (fs.existsSync(path.join(cocuk, ".yolharitasi.toml"))) {
+      bulunan.push({ yol: cocuk, derinlik: 1 });
+      if (bulunan.length > 1) return "";
+      continue;
+    }
+    let altlar = [];
+    try { altlar = fs.readdirSync(cocuk, { withFileTypes: true }); } catch (e) { continue; }
+    for (const a of altlar) {
+      if (!a.isDirectory() || a.name.startsWith(".") || KOK_ATLA.has(a.name)) continue;
+      const torun = path.join(cocuk, a.name);
+      if (fs.existsSync(path.join(torun, ".yolharitasi.toml"))) {
+        bulunan.push({ yol: torun, derinlik: 2 });
+        if (bulunan.length > 1) return "";
+      }
+    }
+  }
+  if (bulunan.length === 1 && bulunan[0].derinlik === 1 && gitSayisi <= 1) return bulunan[0].yol;
+  return "";
+}
+
+// Çalışma alanından gerçek yh proje kökünü çözer:
+// 1) Klasörün kendisinde .yolharitasi.toml, 2) Üst klasörlerde .yolharitasi.toml (ayar.kok_bul ile uyumlu),
+// 3) Tek sarıcı klasörse (ör. 00-YOL-HARITASI -> ROADMAP) tek çocuk .yolharitasi.toml, 4) Yoksa ilk klasör.
+function projeKoku(folders) {
+  const yollar = (folders || [])
+    .map((x) => (typeof x === "string" ? x : x && x.uri && x.uri.fsPath ? x.uri.fsPath : ""))
+    .filter(Boolean);
+  if (!yollar.length) return "";
+  for (const y of yollar) {
+    if (fs.existsSync(path.join(y, ".yolharitasi.toml"))) return y;
+  }
+  const mevcutMutlak = yollar.filter((y) => path.isAbsolute(y) && fs.existsSync(y));
+  for (const y of mevcutMutlak) {
+    let cur = path.dirname(path.resolve(y));
+    while (cur) {
+      if (fs.existsSync(path.join(cur, ".yolharitasi.toml"))) return cur;
+      const ust = path.dirname(cur);
+      if (ust === cur) break;
+      cur = ust;
+    }
+  }
+  for (const y of mevcutMutlak) {
+    const tek = tekCocukAyarKoku(y);
+    if (tek) return tek;
+  }
+  return yollar[0];
+}
+
+function haritaDizini(kok) {
+  if (!kok) return path.join("", "yol-haritasi");
+  let hedefKok = kok;
+  const toml = path.join(kok, ".yolharitasi.toml");
+  const bag = tomlDeger(toml, "baglanti", "harita");
+  if (bag) {
+    const depo = path.resolve(BILGI.depo || DEPO);
+    const aday = path.resolve(depo, bag);
+    const rel = path.relative(depo, aday);
+    const adayToml = path.join(aday, ".yolharitasi.toml");
+    if (rel && !rel.startsWith("..") && !path.isAbsolute(rel) && fs.existsSync(adayToml) && !tomlDeger(adayToml, "baglanti", "harita")) {
+      hedefKok = aday;
+    }
+  }
+  const ham = tomlDeger(path.join(hedefKok, ".yolharitasi.toml"), "proje", "harita") || "yol-haritasi";
+  return path.resolve(hedefKok, ham);
+}
+
+function durumDizini(kok) {
+  return path.join(haritaDizini(kok), "_durum");
+}
+
+function izleKalibi(vscode, kok, dizin, desen) {
+  const rel = kok ? path.relative(kok, dizin).replace(/\\/g, "/") : "";
+  if (rel && !rel.startsWith("..") && !path.isAbsolute(rel)) {
+    return new vscode.RelativePattern(kok, rel + "/" + desen);
+  }
+  const taban = vscode.Uri && vscode.Uri.file ? vscode.Uri.file(dizin) : dizin;
+  return new vscode.RelativePattern(taban, desen);
+}
 
 // MOT-HRT-18: kurulu eklenti depodaki panel dosyalarından eskiyse söyler. Özet vsix.py'deki ozet() ile aynı:
 // "e/" eklenti + "h/" harita dosyaları, yola göre sıralı, sha256(yol \0 bayt \0).
@@ -65,7 +177,7 @@ function yenileKomutu(depo) {
 
 function canliKod(kok, simdi) { // simdi: saniye (epoch); 10 dk güncellenmeyen kayıt bayat
 
-  const c = jsonOku(path.join(kok, ...DURUM, "kos_canli.json"));
+  const c = jsonOku(path.join(durumDizini(kok), "kos_canli.json"));
   if (!c || !c.madde) return "";
   const t = Number(c.guncelleme);
   if (t && simdi - t > 600) return "";
@@ -81,10 +193,11 @@ function pidYasiyor(pid) {
 const ADIM_RE = /^- (\d\d:\d\d:\d\d) \*\*([^*]+)\*\*(?: · (.*))?$/;
 function duraklatilanlar(kok) {
   let l = [];
-  try { l = fs.readdirSync(path.join(kok, ...DURUM, "duraklat")).filter((f) => f.endsWith(".json")).sort(); } catch (e) { return []; }
+  const d = path.join(durumDizini(kok), "duraklat");
+  try { l = fs.readdirSync(d).filter((f) => f.endsWith(".json")).sort(); } catch (e) { return []; }
   const sonuc = [];
   l.forEach((f) => {
-    const v = jsonOku(path.join(kok, ...DURUM, "duraklat", f));
+    const v = jsonOku(path.join(d, f));
     if (v && v.kod) sonuc.push({ id: String(v.id || ""), kod: String(v.kod) });
   });
   return sonuc;
@@ -125,7 +238,7 @@ function cizelge(l) {
 // koşu bittiyse bitiş zamanı ve nedeni. Dosyanın yalnız son 2 MB'ı okunur; değişmediyse (boy + zaman) önbellekten döner.
 let KOS_OZET = { anahtar: "", deger: null };
 function kosOzeti(kok) {
-  const y = path.join(kok, ...DURUM, "olaylar.jsonl");
+  const y = path.join(durumDizini(kok), "olaylar.jsonl");
   let st;
   try { st = fs.statSync(y); } catch (e) { return null; }
   const an = y + "|" + st.mtimeMs + "|" + st.size;
@@ -218,7 +331,7 @@ function baslatMetni(kok, out) {
   if (!z) return /^DEVREDİLDİ/.test(s) ? "Koşu başladı" : s.slice(0, 200) || "Koşu başladı";
   if (/takılmış/.test(s)) return "Koşu takılmış, kapatılamadı; bilgisayarı yeniden başlatıp yine dene";
   dogrulananPid = Number(z[1]);
-  const c = jsonOku(path.join(kok, ...DURUM, "kos_canli.json")) || {};
+  const c = jsonOku(path.join(durumDizini(kok), "kos_canli.json")) || {};
   const soru = /(\d+) soru bekliyor/.exec(String(c.bekliyor || ""));
   if (soru) return "Koşu zaten açık; " + soru[1] + " soruya cevap bekliyor";
   return "Koşu zaten açık" + (c.asama && c.asama.ad === "bosta" ? "; hazır iş yok, yeni iş gelince kendisi alır" : "");
@@ -226,7 +339,8 @@ function baslatMetni(kok, out) {
 
 function canliDurum(kok, simdi, yasiyor) {
   yasiyor = yasiyor || pidYasiyor;
-  const c = jsonOku(path.join(kok, ...DURUM, "kos_canli.json")) || {};
+  const dur = durumDizini(kok);
+  const c = jsonOku(path.join(dur, "kos_canli.json")) || {};
   const s = c.surucu && typeof c.surucu === "object" ? c.surucu : null;
   const m = c.madde && typeof c.madde === "object" ? c.madde : null;
   const t = Number(c.guncelleme) || 0;
@@ -240,7 +354,7 @@ function canliDurum(kok, simdi, yasiyor) {
   // "çalışmıyor" yazıp kişiye koşu durdu sandırıyordu.
   const canli = !!((m && !m.kapandi && taze && (s ? surucu : true)) || (surucu && taze));
   let md = "";
-  try { md = fs.readFileSync(path.join(kok, ...DURUM, "CANLI.md"), "utf8"); } catch (e) { md = ""; }
+  try { md = fs.readFileSync(path.join(dur, "CANLI.md"), "utf8"); } catch (e) { md = ""; }
   const sat = md.split(/\r?\n/);
   // MOT-BAS-158: kapanan koşunun notu "Son yürüyen"; canlı değilken "Şimdi yürüyen" kalmışsa da son yürüyen gösterilir
   const bas = /^# (?:Şimdi|Son) yürüyen: (\S+)/.exec(sat[0] || "");
@@ -295,7 +409,7 @@ function canliDurum(kok, simdi, yasiyor) {
     aracBitti: (s && Number(s.arac_bitti)) || 0,
     adimlar: adimlar.slice(-8),
     guncelleme: t,
-    durIstegi: fs.existsSync(path.join(kok, ...DURUM, "kos_dur_istegi")), // Durdur basıldı, madde bitince durur (MOT-HRT-31b)
+    durIstegi: fs.existsSync(path.join(dur, "kos_dur_istegi")), // Durdur basıldı, madde bitince durur (MOT-HRT-31b)
     duraklatilan: duraklatilanlar(kok), // Duraklat basıldı: _durum/duraklat/<id>.json (MOT-HRT-37d)
     vekil: kisiVekil(), // bu makinede kişi vekili: kapalıysa bantta "Vekili aç"
     kosu: kosOzeti(kok), // bu koşunun (ya da son koşunun) sayaçları
@@ -338,7 +452,7 @@ function mdler(dir, cikti) {
 function notYolu(kok, istek, ekKasalar) {
   const r = String(istek || "");
   if (!r || r.indexOf("\0") >= 0 || !/\.md$/i.test(r)) return null;
-  const kokler = [path.join(kok, "yol-haritasi")].concat((ekKasalar || []).map(String).filter(Boolean));
+  const kokler = [haritaDizini(kok)].concat((ekKasalar || []).map(String).filter(Boolean));
   const gercek = (x) => { try { return fs.realpathSync(x); } catch (e) { return null; } };
   // Göreli yol sırayla her kökte denenir (BEYİN notundaki [[bağ]] ek kasada çözülsün).
   let hedef = null;
@@ -366,7 +480,7 @@ function bagCoz(kok, bag, ekKasalar) {
   const ad = h.trim().replace(/\.md$/i, "");
   const sonuc = { ad: ad, bolum: bolum, takma: takma, yol: null, cozuldu: false };
   if (!ad) return sonuc;
-  const kokler = [path.join(kok, "yol-haritasi")].concat((ekKasalar || []).map(String).filter(Boolean));
+  const kokler = [haritaDizini(kok)].concat((ekKasalar || []).map(String).filter(Boolean));
   const norm = (x) => x.replace(/\\/g, "/").toLowerCase();
   const hedef = norm(ad);
   let en = null;
@@ -466,7 +580,7 @@ function geriBaglar(kok, hedefYol, ekKasalar, onbellek) {
   const hedef = notYolu(kok, hedefYol, ekKasalar);
   if (!hedef) return [];
   const tam = hedef.replace(/\\/g, "/").replace(/\.md$/i, "").toLowerCase();
-  const kokler = [path.join(kok, "yol-haritasi")].concat((ekKasalar || []).map(String).filter(Boolean));
+  const kokler = [haritaDizini(kok)].concat((ekKasalar || []).map(String).filter(Boolean));
   const gorulen = new Set(), cikti = [];
   for (const k of kokler) {
     for (const f of mdler(k, [])) {
@@ -505,7 +619,7 @@ const ARA_SINIR = 50;
 function notAra(kok, q, ekKasalar) {
   const a = String(q || "").trim().toLowerCase();
   if (a.length < 2) return { q: a, sonuc: [], kesildi: false };
-  const kokler = [path.join(kok, "yol-haritasi")].concat((ekKasalar || []).map(String).filter(Boolean));
+  const kokler = [haritaDizini(kok)].concat((ekKasalar || []).map(String).filter(Boolean));
   const adli = [], govdeli = [];
   const gorulen = new Set();
   for (const k of kokler) {
@@ -544,7 +658,7 @@ function okuyucuYolu(kok, istek, ekKasalar) {
 
 // Not yolu ve satır (0 tabanlı): madde ^kod çapasında, sorun / karar K-/S- ile başlayan dosyada, ders başlığı dosya adında.
 function bul(kok, tur, ref) {
-  const R = path.join(kok, "yol-haritasi");
+  const R = haritaDizini(kok);
   const r = String(ref || "");
   if (!r) return null;
   const tum = mdler(R, []);
@@ -874,15 +988,13 @@ function activate(context, vscode, calistir) {
   let panel = null;
   let sonbak = null;
   const durum = context.workspaceState || null;
-  const kok = () => {
-    const f = vscode.workspace.workspaceFolders;
-    return f && f.length ? f[0].uri.fsPath : "";
-  };
+  const kok = () => projeKoku(vscode.workspace.workspaceFolders);
   const canliGonder = () => { // CANLI.md son adımlar (MOT-HRT-21a): çekmece okur, dosya değişince yenilenir
     if (!panel) return;
     const k = kok();
+    const canliYol = path.join(durumDizini(k), "CANLI.md");
     let sonuc;
-    try { sonuc = { ok: true, ad: "Son adımlar (CANLI.md)", yol: path.join(DURUM.join("/"), "CANLI.md"), md: fs.readFileSync(path.join(k, ...DURUM, "CANLI.md"), "utf8") }; }
+    try { sonuc = { ok: true, ad: "Son adımlar (CANLI.md)", yol: canliYol, md: fs.readFileSync(canliYol, "utf8") }; }
     catch (e) { sonuc = { ok: false, hata: "CANLI.md yok (koşu çalışmıyor)" }; }
     const durum = canliDurum(k, Date.now() / 1000);
     if (sonuc.ok && !durum.canli) sonuc.md = sonuc.md.replace(/^# Şimdi yürüyen:/, "# Son yürüyen:");
@@ -910,11 +1022,11 @@ function activate(context, vscode, calistir) {
   const bayatsa = () => {
     if (!otoAcik() || sira.mesgul() || !kok()) return;
     let t = 0;
-    try { t = fs.statSync(path.join(kok(), ...DURUM, "harita.json")).mtimeMs; } catch (e) { return; }
+    try { t = fs.statSync(path.join(durumDizini(kok()), "harita.json")).mtimeMs; } catch (e) { return; }
     if (Date.now() - Math.max(t, sira.sonBitis()) > 30000) elleUret();
   };
   if (kok() && vscode.workspace.createFileSystemWatcher && vscode.RelativePattern) {
-    const w = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(kok(), "yol-haritasi/**/*.md"));
+    const w = vscode.workspace.createFileSystemWatcher(izleKalibi(vscode, kok(), haritaDizini(kok()), "**/*.md"));
     const f = (u) => { if (otoAcik() && !sira.mesgul()) otoTetik(u && u.fsPath); };
     w.onDidChange(f); w.onDidCreate(f); w.onDidDelete(f);
     context.subscriptions.push(w);
@@ -1008,7 +1120,7 @@ function activate(context, vscode, calistir) {
   const gonder = () => {
     if (!panel) return;
     const k = kok();
-    const veri = jsonOku(path.join(k, ...DURUM, "harita.json")) || {};
+    const veri = jsonOku(path.join(durumDizini(k), "harita.json")) || {};
     panel.webview.postMessage({
       veri,
       motorbolum: motorBolumu(veri.motorlar),
@@ -1041,7 +1153,7 @@ function activate(context, vscode, calistir) {
       const k = kok();
       const eski = !!(surum && surum.eski);
       if (!k && !eski && !eklentiEski) { sb.hide(); return; }
-      const veri = jsonOku(path.join(k, ...DURUM, "harita.json"));
+      const veri = jsonOku(path.join(durumDizini(k), "harita.json"));
       const canli = canliKod(k, Date.now() / 1000);
       sb.text = durumMetni(veri, canli) + (eski ? " · ⚠ yh eski" : eklentiEski ? " · ⚠ eklenti eski" : "");
       sb.command = eski || eklentiEski ? "yh.eklentiyiGuncelle" : "yh.haritayiAc";
@@ -1059,7 +1171,7 @@ function activate(context, vscode, calistir) {
     ["harita.json", "kos_canli.json"].forEach((ad) => {
       const k = kok();
       if (!k) return;
-      const w = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(k, DURUM.join("/") + "/" + ad));
+      const w = vscode.workspace.createFileSystemWatcher(izleKalibi(vscode, k, durumDizini(k), ad));
       w.onDidChange(yenile); w.onDidCreate(yenile); w.onDidDelete(yenile);
       context.subscriptions.push(w);
     });
@@ -1085,7 +1197,7 @@ function activate(context, vscode, calistir) {
     const secenek = { enableScripts: true, retainContextWhenHidden: true };
     if (vscode.Uri && vscode.Uri.file) secenek.localResourceRoots = [KAYNAK, path.join(__dirname, "media"), path.join(__dirname, "src")].map((d) => vscode.Uri.file(d));
     panel = vscode.window.createWebviewPanel("yhHarita", "yh Harita", vscode.ViewColumn.Beside, secenek);
-    const simdiki = jsonOku(path.join(k, ...DURUM, "harita.json")) || {};
+    const simdiki = jsonOku(path.join(durumDizini(k), "harita.json")) || {};
     sonbak = sonBakisFark(simdiki, durum ? durum.get("yh.sonBakis") : null);
     if (durum) durum.update("yh.sonBakis", anlik(simdiki, new Date().toISOString().slice(0, 16).replace("T", " ")));
     const wv = panel.webview;
@@ -1105,7 +1217,7 @@ function activate(context, vscode, calistir) {
       ayar.dockPanelUri = uri(__dirname, "src", "panel", "dock.js");
       ayar.grafUri = uri(__dirname, "media", "vendor", "cytoscape.min.js");
     }
-    wv.html = sayfa(jsonOku(path.join(k, ...DURUM, "harita.json")) || {}, ayar);
+    wv.html = sayfa(jsonOku(path.join(durumDizini(k), "harita.json")) || {}, ayar);
     };
     htmlKur();
     const buPanel = panel;
@@ -1379,7 +1491,7 @@ function activate(context, vscode, calistir) {
     // kos_canli.json her adımda değişir: canlı bant hemen, operasyon modeli en çok 4 sn'de bir (opYenileyici sınırlar)
     const canliVeOp = () => { canliHafif(); opYen.tetikle(); };
     const izleyiciler = ["harita.json", "kos_canli.json", "CANLI.md", "ekip_esler.json", "kos_dur_istegi", "duraklat/*.json"].map((ad) => {
-      const w = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(k, DURUM.join("/") + "/" + ad));
+      const w = vscode.workspace.createFileSystemWatcher(izleKalibi(vscode, k, durumDizini(k), ad));
       const f = ad === "CANLI.md" ? canliGonder : ad === "kos_canli.json" ? canliVeOp : ad === "harita.json" ? gonder : () => opYen.tetikle();
       w.onDidChange(f); w.onDidCreate(f); w.onDidDelete(f);
       return w;
@@ -1401,9 +1513,10 @@ function activate(context, vscode, calistir) {
       if (!gorunum) return;
       const k = kok();
       const tomlVar = !!(k && fs.existsSync(path.join(k, ".yolharitasi.toml")));
-      const haritaVar = !!(k && fs.existsSync(path.join(k, ...DURUM, "harita.json")));
+      const haritaYol = k ? path.join(durumDizini(k), "harita.json") : "";
+      const haritaVar = !!(haritaYol && fs.existsSync(haritaYol));
       const planVar = !tomlVar ? false : (haritaVar ? true : "harita_eksik");
-      const veri = jsonOku(path.join(k, ...DURUM, "harita.json")) || {}, cd = canliDurum(k, Date.now() / 1000);
+      const veri = (haritaYol && jsonOku(haritaYol)) || {}, cd = canliDurum(k, Date.now() / 1000);
       if (tam || !kenarYuklu || !gorunum.webview.postMessage) {
         kenarYuklu = true;
         gorunum.webview.html = kenarSayfa(veri, { nonce: nonceUret(), cspSource: gorunum.webview.cspSource || "" }, cd, projeler, surum, planVar);
@@ -1484,7 +1597,7 @@ function activate(context, vscode, calistir) {
     const k0 = kok();
     if (k0 && vscode.workspace.createFileSystemWatcher) {
       ["harita.json", "kos_canli.json", "CANLI.md"].forEach((ad) => { // MOT-HRT-28e: ajan adımında kenar kokpit de yenilenir
-        const w = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(k0, DURUM.join("/") + "/" + ad));
+        const w = vscode.workspace.createFileSystemWatcher(izleKalibi(vscode, k0, durumDizini(k0), ad));
         w.onDidChange(kenarYaz); w.onDidCreate(kenarYaz); w.onDidDelete(kenarYaz);
         context.subscriptions.push(w);
       });
@@ -1517,4 +1630,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { baslatMetni, kenarBeklenen, motorBolumu, projeIslemi, uzakKomutu, kosOzeti, projeKomutu, motorVar, projeOzet, kenarProjeler, dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciKomutu, ikinciKarar, planKomutu, planYolu, kosBaslatKomutu, kenarGovde, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu, surumKomutu, guncelleKomutu, surumOzet, kenarSurum, otoGuncelleKarar, komutHatasi, vekilKomutu, kisiVekil };
+module.exports = { projeKoku, haritaDizini, durumDizini, baslatMetni, kenarBeklenen, motorBolumu, projeIslemi, uzakKomutu, kosOzeti, projeKomutu, motorVar, projeOzet, kenarProjeler, dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciKomutu, ikinciKarar, planKomutu, planYolu, kosBaslatKomutu, kenarGovde, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu, surumKomutu, guncelleKomutu, surumOzet, kenarSurum, otoGuncelleKarar, komutHatasi, vekilKomutu, kisiVekil };

@@ -58,6 +58,8 @@ class KosDurGeceUctanUcaTesti(KasaTesti):
 
     def test_gece_bekler_dur_yok_sayilir_bekci_baslatir_kos_durur_kisi_doner(self) -> None:
         # 1) gece kipi: ilk çağrı limite takılır, bekler, sonra sürer; çağrı 2'de gelen dur isteği yok sayılır
+        t = self.kok / ".yolharitasi.toml"
+        t.write_text(t.read_text(encoding="utf-8") + '\n[kos]\nmotor = "claude"\n', encoding="utf-8", newline="\n")
         simdi = [1000.0]
         uykular: list[float] = []
 

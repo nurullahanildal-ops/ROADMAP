@@ -1,35 +1,45 @@
-"""P03: işçi ajan motoru. `yh kos` işçisini hangi ajan CLI'sinin yürüteceği burada seçilir.
+"""P03 + Ortak AI Ajan Çekirdeği (`yh_ajan`): `yh kos` işçi ajan motorları.
 
-Taslak dal `yh/yerel/omniroute-isci-taslak` (eko/yurutme.py) motorları `claude-code-cli` ve `opencode` diye tanıdı;
-`claude_adapter` bugünkü `claude_calistir` sözleşmesini aynen çağıran ince katmandı. Burada aynı ayrım koşuya bağlanır:
+Tek ortak AI çalıştırma katmanı (`motor/yh_ajan/`) üzerinden tüm sağlayıcıları destekler:
+- `claude`   — Claude Code CLI (`claude -p --output-format stream-json ...`)
+- `gemini`   — Antigravity Gemini 4 CLI (`agy -p`) veya resmi `gemini` CLI
+- `codex`    — OpenAI Codex CLI (`codex exec --json -`)
+- `opencode` — OpenCode CLI (`opencode run --format json`, OmniRoute + yerel Qwen4/LM Studio)
+- `oto`      — Ortak 6 katmanlı yönlendirici (`["claude", "gemini", "codex", "opencode"]` + kota/bütçe failover)
 
-- `ClaudeMotoru`: bugünkü davranış. `claude -p --output-format stream-json ...` (`saglayici.oturum_komutu`), istem stdin.
-- `OpencodeMotoru`: `opencode run <istem> --model <sağlayıcı/model> --format json`. Çıktı NDJSON olay akışı; son `text`
-  parçası özet, `step_finish` parçalarının `tokens` toplamı kullanım. Model eşlemesi `[kos] opencode_model_haiku |
-  _sonnet | _opus` (kos'un model adı bu üç sınıftan birine düşer; `sağlayıcı/model` biçimi olduğu gibi geçer).
-- `motor_sec(ayar)`: `[kos] motor = claude | opencode`; ayar yoksa `claude` (eski davranış aynen).
-
-OpenCode'un çıktısı koşunun geri kalanı (özet, kullanım, limit) değişmesin diye `claude_bicimi` ile Claude stream-json
-sözleşmesine çevrilir. Anahtar ve gizli değer motor komutuna yazılmaz: OpenCode anahtarını kendi ayarından ve ortamdan
-(`OMNIROUTE_API_KEY`) okur.
+Tüm motorlar canlı akışta ortak `yh_ajan.AjanOlay` üretir (VS Code kokpit + `kos_canli.json` canlı güncellenir)
+ve bitişte `claude_bicimi` ile mevcut `yh kos` ölçüm/kayıt sözleşmesine bağlanır.
 """
 
 from __future__ import annotations
 
-import json
 import os
+import re
 import shlex
 import shutil
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import TYPE_CHECKING, Any, Protocol
+
+from yh_ajan import (
+    AjanIstegi,
+    AjanOlay,
+    ClaudeAdaptoru,
+    CodexAdaptoru,
+    GeminiAdaptoru,
+    OpenCodeAdaptoru,
+    YonlendirmePolitikasi,
+    arac_yolu_bul,
+)
+from yh_ajan.adaptorler import claude_stream_json_cevir
 
 from .hata import YhHata
 
 if TYPE_CHECKING:
     from .ayar import Ayar
 
-MOTORLAR = ("claude", "opencode")
-VARSAYILAN_MOTOR = "claude"
+MOTORLAR = ("claude", "gemini", "codex", "opencode", "oto")
+VARSAYILAN_MOTOR = "oto"
 MODEL_SINIFLARI = ("haiku", "sonnet", "opus")
 ISTEM_SINIRI = 30000  # Windows komut satırı 32767 karakter; OpenCode istemi argümandan alır
 
@@ -52,6 +62,8 @@ class AjanMotoru(Protocol):
 
     def komut(self, ayar: Ayar, istem: str, model: str, efor: str) -> list[str]: ...
 
+    def satir_olaylari(self, satir: str, durum: dict[str, Any]) -> list[AjanOlay]: ...
+
     def cikti_ayikla(self, cikti: str) -> AjanCiktisi: ...
 
 
@@ -60,11 +72,45 @@ def _kos(ayar: Ayar) -> dict[str, Any]:
     return k if isinstance(k, dict) else {}
 
 
+def _politika(ayar: Ayar) -> YonlendirmePolitikasi:
+    return YonlendirmePolitikasi.ayardan(ayar.ham)
+
+
+def _gorev_turu(istem: str) -> str:
+    """Paket isteminden yönlendiricinin tanıdığı görev türünü çıkar; belirsizde kod varsay."""
+    satir = next((s.split(":", 1)[1].strip() for s in istem.splitlines()
+                  if re.match(r"\s*görev\s*:", s, re.IGNORECASE)), istem)
+    metin = satir.casefold()
+    for tur, ipuclari in (
+        ("gorsel", ("görsel", "gorsel", "resim", "tasarım görseli", "image")),
+        ("mimari", ("mimari", "architecture", "tasarım kararı", "sistem tasarımı")),
+        ("arastirma", ("araştır", "research", "inceleme", "karşılaştır", "benchmark")),
+        ("sohbet", ("sohbet", "soru cevap", "açıkla")),
+    ):
+        if any(ipucu in metin for ipucu in ipuclari):
+            return tur
+    return "kod"
+
+
+def _komut_bul(ayar: Ayar, ad: str, ortam_adi: str) -> list[str]:
+    metin = os.environ.get(ortam_adi) or str(_kos(ayar).get(ad, "")) or ""
+    if metin.strip():
+        parca = [p.strip('"') for p in shlex.split(metin, posix=os.name != "nt")]
+        if len(parca) == 1 and (bulunan := shutil.which(parca[0])):
+            parca[0] = bulunan
+        return parca
+    parca, _ = arac_yolu_bul(ad)
+    return parca or [ad]
+
+
 class ClaudeMotoru:
-    """Bugünkü işçi: yeni `claude -p` oturumu (MOT-VRM-6b-4)."""
+    """Claude Code CLI işçisi (`claude -p`, MOT-VRM-6b-4)."""
 
     ad = "claude"
     istem_stdin = True
+
+    def __init__(self) -> None:
+        self._adaptor = ClaudeAdaptoru()
 
     def komut(self, ayar: Ayar, istem: str, model: str, efor: str) -> list[str]:
         from . import kos  # kos.oturum_komutu / kos.claude_komutu: testler kos üzerinden yamar
@@ -72,6 +118,9 @@ class ClaudeMotoru:
         k = _kos(ayar)
         kip = str(k.get("izin_kipi", "auto"))  # kişi yok: izin sorusu takılırsa madde boş geçer
         return kos.oturum_komutu(kos.claude_komutu(ayar), model, efor, kip, bool(k.get("hafif", True)))
+
+    def satir_olaylari(self, satir: str, durum: dict[str, Any]) -> list[AjanOlay]:
+        return self._adaptor.satir_coz(satir, durum)
 
     def cikti_ayikla(self, cikti: str) -> AjanCiktisi:
         from . import kos
@@ -87,12 +136,25 @@ class ClaudeMotoru:
 
 
 def opencode_komutu(ayar: Ayar) -> list[str]:
-    """`YH_OPENCODE` ortam değişkeni > `[kos] opencode` ayarı > `opencode` (PATH'te aranır)."""
-    metin = os.environ.get("YH_OPENCODE") or str(_kos(ayar).get("opencode", "")) or "opencode"
-    parca = [p.strip('"') for p in shlex.split(metin, posix=os.name != "nt")]
-    if len(parca) == 1 and (bulunan := shutil.which(parca[0])):
-        parca[0] = bulunan
-    return parca
+    """`YH_OPENCODE` ortam değişkeni > `[kos] opencode` ayarı > kurulu `opencode` ikilisi."""
+    metin = os.environ.get("YH_OPENCODE") or str(_kos(ayar).get("opencode", "")) or ""
+    if metin.strip():
+        parca = [p.strip('"') for p in shlex.split(metin, posix=os.name != "nt")]
+        if len(parca) == 1 and (bulunan := shutil.which(parca[0])):
+            parca[0] = bulunan
+        return parca
+    parca, _ = arac_yolu_bul("opencode")
+    return parca or ["opencode"]
+
+
+def codex_komutu(ayar: Ayar) -> list[str]:
+    """`YH_CODEX` > `[kos] codex` > PATH / VS Code Codex eklentisi `codex.exe`."""
+    return _komut_bul(ayar, "codex", "YH_CODEX")
+
+
+def gemini_komutu(ayar: Ayar) -> list[str]:
+    """`YH_GEMINI` > `[kos] gemini` > `agy.exe` (`~/.gemini/bin`) > `gemini` CLI."""
+    return _komut_bul(ayar, "gemini", "YH_GEMINI")
 
 
 def model_sinifi(model: str) -> str | None:
@@ -116,115 +178,219 @@ def opencode_modeli(ayar: Ayar, model: str) -> str:
     return deger
 
 
-def _olay_parcasi(o: dict[str, Any]) -> dict[str, Any]:
-    p = o.get("part")
-    return p if isinstance(p, dict) else o
+def gemini_modeli(ayar: Ayar, model: str) -> str:
+    """kos model adı > Gemini 4 modeli (`gemini-4-hydrogen` | `gemini-4-neon` veya açık model adı)."""
+    m = model.strip()
+    if m and any(k in m.lower() for k in ("gemini", "hydrogen", "neon")):
+        return m
+    pol = _politika(ayar)
+    sinif = model_sinifi(m) or "sonnet"
+    ozel = str(_kos(ayar).get(f"gemini_model_{sinif}", "")).strip()
+    if ozel:
+        return ozel
+    return pol.model_esleme.get("gemini", {}).get(sinif, "gemini-4-neon" if sinif == "opus" else "gemini-4-hydrogen")
 
 
-def _olay_turu(o: dict[str, Any]) -> str:
-    """`step_finish` / `step-finish` ve üst düzey ya da `part` içindeki tür aynı sayılır."""
-    tur = str(o.get("type") or "")
-    if tur in ("", "part", "message.part.updated"):
-        tur = str(_olay_parcasi(o).get("type") or "")
-    return tur.replace("-", "_")
+def codex_modeli(ayar: Ayar, model: str) -> str:
+    """kos model adı > Codex modeli (boşsa Codex kendi varsayılanını kullanır)."""
+    m = model.strip()
+    if m and any(k in m.lower() for k in ("gpt", "codex", "o3", "o4")):
+        return m
+    sinif = model_sinifi(m) or "sonnet"
+    ozel = str(_kos(ayar).get(f"codex_model_{sinif}", "")).strip() or str(_kos(ayar).get("codex_model", "")).strip()
+    return ozel
 
 
 class OpencodeMotoru:
-    """`opencode run --format json` işçisi. Efor OpenCode'da bayrak değildir; yok sayılır."""
+    """`opencode run --format json` işçisi (OmniRoute + yerel Qwen4/LM Studio). Ortak `yh_ajan.OpenCodeAdaptoru` kullanır."""
 
     ad = "opencode"
     istem_stdin = False
 
+    def __init__(self) -> None:
+        self._adaptor = OpenCodeAdaptoru()
+
     def komut(self, ayar: Ayar, istem: str, model: str, efor: str) -> list[str]:
         if len(istem) > ISTEM_SINIRI:
             raise YhHata(f"opencode motoru: istem {len(istem)} karakter, komut satırı sınırı {ISTEM_SINIRI}")
-        return [*opencode_komutu(ayar), "run", istem, "--model", opencode_modeli(ayar, model), "--format", "json"]
+        argv = [*opencode_komutu(ayar), "run", istem, "--model", opencode_modeli(ayar, model), "--format", "json"]
+        if bool(_kos(ayar).get("opencode_oto", False)):
+            argv.append("--auto")
+        return argv
+
+    def satir_olaylari(self, satir: str, durum: dict[str, Any]) -> list[AjanOlay]:
+        return self._adaptor.satir_coz(satir, durum)
 
     def cikti_ayikla(self, cikti: str) -> AjanCiktisi:
-        """NDJSON: `text` parçalarının sonuncusu özet; `step_finish` parçalarının `tokens` toplamı kullanım; `tool_use`
-        olayları araç sayısı; `error` olayı hata. JSON olmayan satır yok sayılır."""
-        metin = ""
-        araclar: list[str] = []
-        top = {"girdi": 0, "cikti": 0, "cache_okuma": 0, "cache_yazma": 0}
-        adim = 0
-        model = ""
-        hata = ""
-        for satir in cikti.splitlines():
-            t = satir.strip()
-            if not t.startswith("{"):
-                continue
-            try:
-                o = json.loads(t)
-            except ValueError:
-                continue
-            if not isinstance(o, dict):
-                continue
-            tur, p = _olay_turu(o), _olay_parcasi(o)
-            if tur == "text" and isinstance(p.get("text"), str) and p["text"].strip():
-                metin = p["text"]
-            elif tur == "tool_use" or (tur == "tool" and isinstance(p.get("state"), dict)):
-                araclar.append(str(p.get("tool") or p.get("name") or "arac"))
-            elif tur == "step_finish" and isinstance(p.get("tokens"), dict):
-                tk = p["tokens"]
-                cache = tk.get("cache") if isinstance(tk.get("cache"), dict) else {}
-                top["girdi"] += int(tk.get("input") or 0)
-                top["cikti"] += int(tk.get("output") or 0) + int(tk.get("reasoning") or 0)
-                top["cache_okuma"] += int(cache.get("read") or 0)
-                top["cache_yazma"] += int(cache.get("write") or 0)
-                adim += 1
-                model = str(p.get("modelID") or o.get("modelID") or model)
-            elif tur == "error":
-                ham_e = o.get("error")
-                e: dict[str, Any] = ham_e if isinstance(ham_e, dict) else p
-                ham_v = e.get("data")
-                veri: dict[str, Any] = ham_v if isinstance(ham_v, dict) else {}
-                hata = str(veri.get("message") or e.get("message") or e.get("name") or "opencode hatası")
-        satirlar = [s.strip() for s in metin.splitlines() if s.strip()]
-        kullanim = None
-        if adim:
-            kullanim = {**top, "arac": len(araclar), "token": top["girdi"] + top["cache_okuma"] + top["cache_yazma"]}
-        return AjanCiktisi(ozet=satirlar[-1] if satirlar else hata, kullanim=kullanim, araclar=araclar, model=model,
-                           hata=hata)
+        durum: dict[str, Any] = {}
+        for s in cikti.splitlines():
+            self._adaptor.satir_coz(s, durum)
+        sonuc = self._adaptor.sonuc_topla(cikti, durum, 0)
+        return AjanCiktisi(
+            ozet=sonuc.ozet,
+            kullanim=sonuc.kullanim,
+            araclar=list(sonuc.araclar),
+            model=sonuc.model,
+            hata=sonuc.hata,
+        )
 
 
-def motor_sec(ayar: Ayar) -> AjanMotoru:
-    """`[kos] motor = claude | opencode`; yoksa claude. Bilinmeyen değer YhHata (sessizce Claude'a dönmez)."""
-    return motor_adla(str(_kos(ayar).get("motor", VARSAYILAN_MOTOR)), "[kos] motor")
+class CodexMotoru:
+    """OpenAI Codex CLI işçisi (`codex exec --json -`). Ortak `yh_ajan.CodexAdaptoru` kullanır."""
+
+    ad = "codex"
+    istem_stdin = True
+
+    def __init__(self) -> None:
+        self._adaptor = CodexAdaptoru()
+
+    def komut(self, ayar: Ayar, istem: str, model: str, efor: str) -> list[str]:
+        parca = codex_komutu(ayar)
+        if not parca:
+            raise YhHata("codex motoru: codex komutu bulunamadı")
+        istek = AjanIstegi(
+            istem=istem,
+            calisma_dizini=Path(ayar.kod_kok),
+            motor="codex",
+            model=codex_modeli(ayar, model),
+            efor=efor,
+            izin_kipi=str(_kos(ayar).get("izin_kipi", "auto")),
+        )
+        ozel = " ".join(f'"{p}"' if " " in p else p for p in parca)
+        return self._adaptor.komut_kur(istek, istek.model, ozel_komut=ozel)
+
+    def satir_olaylari(self, satir: str, durum: dict[str, Any]) -> list[AjanOlay]:
+        return self._adaptor.satir_coz(satir, durum)
+
+    def cikti_ayikla(self, cikti: str) -> AjanCiktisi:
+        durum: dict[str, Any] = {}
+        for s in cikti.splitlines():
+            self._adaptor.satir_coz(s, durum)
+        sonuc = self._adaptor.sonuc_topla(cikti, durum, 0)
+        return AjanCiktisi(
+            ozet=sonuc.ozet,
+            kullanim=sonuc.kullanim,
+            araclar=list(sonuc.araclar),
+            model=sonuc.model,
+            hata=sonuc.hata,
+        )
+
+
+class GeminiMotoru:
+    """Antigravity (`agy -p`) / resmi Gemini CLI işçisi. Ortak `yh_ajan.GeminiAdaptoru` kullanır."""
+
+    ad = "gemini"
+    istem_stdin = False
+
+    def __init__(self) -> None:
+        self._adaptor = GeminiAdaptoru()
+
+    def komut(self, ayar: Ayar, istem: str, model: str, efor: str) -> list[str]:
+        parca = gemini_komutu(ayar)
+        if not parca:
+            raise YhHata("gemini motoru: agy / gemini CLI bulunamadı")
+        istek = AjanIstegi(
+            istem=istem,
+            calisma_dizini=Path(ayar.kod_kok),
+            motor="gemini",
+            model=gemini_modeli(ayar, model),
+            efor=efor,
+            izin_kipi=str(_kos(ayar).get("izin_kipi", "auto")),
+        )
+        ozel = " ".join(f'"{p}"' if " " in p else p for p in parca)
+        return self._adaptor.komut_kur(istek, istek.model, ozel_komut=ozel)
+
+    def satir_olaylari(self, satir: str, durum: dict[str, Any]) -> list[AjanOlay]:
+        return self._adaptor.satir_coz(satir, durum)
+
+    def cikti_ayikla(self, cikti: str) -> AjanCiktisi:
+        durum: dict[str, Any] = {}
+        for s in cikti.splitlines():
+            self._adaptor.satir_coz(s, durum)
+        sonuc = self._adaptor.sonuc_topla(cikti, durum, 0)
+        return AjanCiktisi(
+            ozet=sonuc.ozet,
+            kullanim=sonuc.kullanim,
+            araclar=list(sonuc.araclar),
+            model=sonuc.model,
+            hata=sonuc.hata,
+        )
+
+
+def motor_sec(ayar: Ayar, istem: str = "") -> AjanMotoru:
+    """`[kos] motor = claude | gemini | codex | opencode | oto`; yoksa oto. Bilinmeyen değer YhHata."""
+    ad = str(_kos(ayar).get("motor", VARSAYILAN_MOTOR)).strip().lower() or VARSAYILAN_MOTOR
+    if ad == "oto":
+        return oto_motor_sec(ayar, istem=istem)
+    return motor_adla(ad, "[kos] motor")
+
+
+def oto_motor_sec(ayar: Ayar, *, dislanan: tuple[str, ...] = (), istem: str = "") -> AjanMotoru:
+    """Ortak `yh_ajan` 3 katmanlı hibrit seçicisi + kota defterine göre en uygun motoru seçer."""
+    import time
+
+    from yh_ajan import KotaDefteri, rotala
+
+    from . import degerlendirme, kos, yedek_motor
+
+    haric = list(dislanan)
+    if "claude" not in haric and kos.limit_doldu(ayar, time.time(), esik=yedek_motor.esik(ayar)):
+        haric.append("claude")
+
+    pol = _politika(ayar)
+    tur = _gorev_turu(istem)
+    yeterli_oc = set(degerlendirme.yeterli_modeller(ayar, "opencode"))
+    istek = AjanIstegi(
+        istem=istem,
+        calisma_dizini=Path(ayar.kod_kok),
+        motor="oto",
+        gorev_turu=tur,
+        arac_gerekli=True,
+        dislanacak_motorlar=tuple(haric),
+    )
+    karar = rotala(
+        istek,
+        pol,
+        KotaDefteri(),
+        arac_dogrulayici=lambda m, mdl: m == "opencode" and mdl in yeterli_oc,
+    )
+    if karar.secilen is not None and karar.secilen.motor in ("claude", "gemini", "codex", "opencode"):
+        return motor_adla(karar.secilen.motor, "[kos] motor")
+    # Claude explicitly dışlandıysa (ör. haftalık kota %100) yedekler de
+    # kullanılamaz durumda olabilir. Sessizce Claude'a dönmek kota kararını
+    # geçersiz kılar ve çağrıyı tekrar aynı limite gönderir.
+    if "claude" in haric:
+        raise YhHata(f"uygun yedek motor yok; Claude dışlandı: {karar.neden}")
+    return ClaudeMotoru()
 
 
 def motor_adla(ad: str, kaynak: str = "motor") -> AjanMotoru:
-    """Motor adından motor (`yh eval --motor`, P32). Bilinmeyen ad YhHata."""
-    ad = ad.strip().lower() or VARSAYILAN_MOTOR
+    """Motor adından motor (`yh eval --motor`, `yh kos`). Bilinmeyen ad YhHata."""
+    ad = ad.strip().lower() or "claude"
     if ad == "claude":
         return ClaudeMotoru()
+    if ad == "gemini":
+        return GeminiMotoru()
+    if ad == "codex":
+        return CodexMotoru()
     if ad == "opencode":
         return OpencodeMotoru()
-    raise YhHata(f"{kaynak} = {ad!r} tanınmıyor (claude | opencode)")
+    raise YhHata(f"{kaynak} = {ad!r} tanınmıyor (claude | gemini | codex | opencode | oto)")
 
 
 def claude_bicimi(c: AjanCiktisi, ham: str) -> str:
-    """Claude dışı motorun çıktısı koşunun geri kalanı için Claude stream-json sözleşmesine çevrilir: her araç bir
-    `tool_use`, kullanım bir asistan iletisinde ve `result` olayında. Ham metin JSON olmayan satır olarak eklenmez
-    (özet `result`tan okunur)."""
-    satirlar = []
-    for i, ad in enumerate(c.araclar):
-        icerik = [{"type": "tool_use", "id": f"oc-{i}", "name": ad, "input": {}}]
-        satirlar.append({"type": "assistant", "message": {"id": f"oc-a{i}", "content": icerik}})
-    usage = None
-    if c.kullanim is not None:
-        usage = {
-            "input_tokens": c.kullanim["girdi"], "output_tokens": c.kullanim["cikti"],
-            "cache_read_input_tokens": c.kullanim["cache_okuma"],
-            "cache_creation_input_tokens": c.kullanim["cache_yazma"],
-        }
-        ileti: dict[str, Any] = {"id": "oc-son", "content": [], "usage": usage}
-        if c.model:
-            ileti["model"] = c.model
-        satirlar.append({"type": "assistant", "message": ileti})
-    sonuc: dict[str, Any] = {"type": "result", "result": c.ozet, "is_error": bool(c.hata) and not c.ozet}
-    if usage is not None:
-        sonuc["usage"] = usage
-    satirlar.append(sonuc)
-    if not c.araclar and c.kullanim is None and not c.ozet and ham.strip():
-        return ham  # tanınmayan çıktı: olduğu gibi (hata iletisi görünür kalsın)
-    return "\n".join(json.dumps(s, ensure_ascii=False) for s in satirlar) + "\n"
+    """Claude dışı motorun çıktısı koşunun geri kalanı için Claude stream-json sözleşmesine çevrilir."""
+    from yh_ajan import AjanSonucu
+
+    sonuc = AjanSonucu(
+        ok=not c.hata,
+        cikis_kodu=1 if c.hata and not c.ozet else 0,
+        motor="harici",
+        model=c.model,
+        ozet=c.ozet,
+        ham_cikti=ham,
+        kullanim=c.kullanim,
+        araclar=tuple(c.araclar),
+        hata=c.hata,
+    )
+    return claude_stream_json_cevir(sonuc)

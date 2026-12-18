@@ -103,6 +103,87 @@ class Kenar(unittest.TestCase):
         self.assertLess(canli.index("Bash"), canli.index("Read"), "en yeni adım üstte")
         self.assertIn("Son çıkış 17:08: plan bitti", durdu)
 
+    @unittest.skipUnless(NODE, "node yok")
+    def test_ozel_harita_dizini_toml_okunur(self):
+        """[proje] harita = 'docs/yol-haritasi' ayarlı projede kenar, panel, not ve izleyici gerçek yolu okur."""
+        with tempfile.TemporaryDirectory() as t:
+            kok = Path(t)
+            (kok / ".yolharitasi.toml").write_text(
+                'bicim = 1\n\n[proje]\nad = "VAREZ"\nharita = "docs/yol-haritasi"\n',
+                encoding="utf-8",
+            )
+            dur = kok / "docs" / "yol-haritasi" / "_durum"
+            dur.mkdir(parents=True)
+            (dur / "harita.json").write_text(json.dumps(VERI), encoding="utf-8")
+            (kok / "docs" / "yol-haritasi" / "alanlar").mkdir(parents=True)
+            (kok / "docs" / "yol-haritasi" / "alanlar" / "is.md").write_text("- [ ] **1** iş ^x-1\n", encoding="utf-8")
+            js = kok / "k.js"
+            js.write_text(BETIK, encoding="utf-8")
+            r = subprocess.run([NODE, str(js), str(EKL / "extension.js"), str(kok)], capture_output=True, text=True, encoding="utf-8", timeout=60)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            o = json.loads(r.stdout)
+            h = o["html"]
+            self.assertNotIn("Harita dosyası henüz üretilmemiş", h)
+            self.assertIn("%42", h)
+            self.assertIn("3 iş seni bekliyor", h)
+            self.assertIn("S-0", h)
+
+            kontrol = (
+                "const e=require(process.argv[1]);const k=process.argv[2];"
+                "console.log(JSON.stringify({"
+                "harita:e.haritaDizini(k),durum:e.durumDizini(k),"
+                "bul:!!e.bul(k,'madde','X-1'),not:e.notYolu(k,'alanlar/is.md')!==null}));"
+            )
+            r2 = subprocess.run([NODE, "-e", kontrol, str(EKL / "extension.js"), str(kok)], capture_output=True, text=True, encoding="utf-8", timeout=60)
+            self.assertEqual(r2.returncode, 0, r2.stderr)
+            c = json.loads(r2.stdout)
+            self.assertTrue(c["harita"].replace("\\", "/").endswith("/docs/yol-haritasi"))
+            self.assertTrue(c["durum"].replace("\\", "/").endswith("/docs/yol-haritasi/_durum"))
+            self.assertTrue(c["bul"])
+            self.assertTrue(c["not"])
+
+    @unittest.skipUnless(NODE, "node yok")
+    def test_proje_koku_sarici_ve_alt_klasor(self):
+        """Tek sarıcı klasör (00-YOL-HARITASI -> ROADMAP) ve alt klasörde mevcut kurulum görünür; çok projeli kökte seçilmez."""
+        with tempfile.TemporaryDirectory() as t:
+            kok = Path(t)
+            sarici = kok / "sarici"
+            repo = sarici / "ROADMAP"
+            alt = repo / "motor" / "ic"
+            alt.mkdir(parents=True)
+            (repo / ".yolharitasi.toml").write_text('bicim = 1\n[proje]\nad = "YH"\nharita = "yol-haritasi"\n', encoding="utf-8")
+            dur = repo / "yol-haritasi" / "_durum"
+            dur.mkdir(parents=True)
+            (dur / "harita.json").write_text(json.dumps(VERI), encoding="utf-8")
+
+            coklu = kok / "sirket"
+            for ad in ("p1", "p2"):
+                (coklu / ad).mkdir(parents=True)
+                (coklu / ad / ".yolharitasi.toml").write_text(f'bicim = 1\n[proje]\nad = "{ad}"\n', encoding="utf-8")
+
+            kod = (
+                "const e=require(process.argv[1]);const a=JSON.parse(process.argv[2]);"
+                "console.log(JSON.stringify({sarici:e.projeKoku([a.sarici]),alt:e.projeKoku([a.alt]),"
+                "coklu:e.projeKoku([a.coklu])}));"
+            )
+            r = subprocess.run(
+                [NODE, "-e", kod, str(EKL / "extension.js"), json.dumps({"sarici": str(sarici), "alt": str(alt), "coklu": str(coklu)})],
+                capture_output=True, text=True, encoding="utf-8", timeout=60,
+            )
+            self.assertEqual(r.returncode, 0, r.stderr)
+            o = json.loads(r.stdout)
+            self.assertEqual(Path(o["sarici"]).resolve(), repo.resolve())
+            self.assertEqual(Path(o["alt"]).resolve(), repo.resolve())
+            self.assertEqual(Path(o["coklu"]).resolve(), coklu.resolve())
+
+            js = kok / "k.js"
+            js.write_text(BETIK, encoding="utf-8")
+            r2 = subprocess.run([NODE, str(js), str(EKL / "extension.js"), str(sarici)], capture_output=True, text=True, encoding="utf-8", timeout=60)
+            self.assertEqual(r2.returncode, 0, r2.stderr)
+            h = json.loads(r2.stdout)["html"]
+            self.assertNotIn("henüz yol haritası yok", h)
+            self.assertIn("%42", h)
+
 
 if __name__ == "__main__":
     unittest.main()

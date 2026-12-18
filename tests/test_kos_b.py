@@ -168,6 +168,8 @@ class KosTestiB(KosTabani):
         self.assertEqual(kos._sonuc_metni(cikti), "{bozuk\ndurum: bitti")
 
     def test_sonraki_limit_esiginde_durur(self) -> None:
+        t = self.kok / ".yolharitasi.toml"
+        t.write_text(t.read_text(encoding="utf-8") + '\n[kos]\nmotor = "claude"\n', encoding="utf-8", newline="\n")
         kos.limit_yaz(self.ayar, {"seven_day": {"utilization": 99.0, "resetsAt": 5000.0}}, 1.0)
         self.assertTrue((self.ayar.durum_dizini / "limit.json").exists())
         son = kos.sonraki(self.ayar, saat=lambda: 1000.0)
@@ -316,6 +318,8 @@ class KosTestiB(KosTabani):
             islem.bitti(ayar, kimlik, "test 1/1")
             return 0, "durum: bitti"
 
+        t = self.kok / ".yolharitasi.toml"
+        t.write_text(t.read_text(encoding="utf-8") + '\n[kos]\nmotor = "claude"\n', encoding="utf-8", newline="\n")
         son = kos.sur(self.ayar, calistir=sahte, uyku=uyu, saat=lambda: simdi[0])
         self.assertEqual(len(uykular), 1)
         self.assertGreaterEqual(uykular[0], 3000)
@@ -332,6 +336,7 @@ class KosTestiB(KosTabani):
             d.mkdir()
             (d / ".credentials.json").write_text("{}", encoding="utf-8")
         ayar.ham.setdefault("kos", {})["hesaplar"] = [str(a), str(b)]
+        ayar.ham["kos"]["motor"] = "claude"
         return a, b
 
     def _gecis_kos(self, ayar: Ayar, b: Path, simdi: list[float], uykular: list[float], b_dolu: float | None) -> list[str]:
@@ -388,6 +393,8 @@ class KosTestiB(KosTabani):
         self.assertEqual(self.harita().madde(self.bir).kutu, "x")
 
     def test_sur_limit_bekleme_kapali_durur(self) -> None:
+        t = self.kok / ".yolharitasi.toml"
+        t.write_text(t.read_text(encoding="utf-8") + '\n[kos]\nmotor = "claude"\n', encoding="utf-8", newline="\n")
         sahte = lambda *a: (1, self.olay_satiri("seven_day", 100.0, 4000))  # noqa: E731
         son = kos.sur(self.ayar, calistir=sahte, saat=lambda: 1000.0, bekle=False)
         self.assertIn("DUR limit: hafta limiti", son)

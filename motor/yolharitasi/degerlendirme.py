@@ -152,7 +152,7 @@ def surec(komut: list[str], cwd: Path, girdi: str | None, sure: float) -> tuple[
 
 
 def tara(ham: str) -> tuple[str, int]:
-    """İşçi çıktısındaki model metni ve araç çağrısı sayısı. Claude stream-json, OpenCode NDJSON ve düz metin tanınır."""
+    """İşçi çıktısındaki model metni ve araç çağrısı sayısı. Claude, Codex, Gemini/agy, OpenCode ve düz metin tanınır."""
     metin: list[str] = []
     arac = 0
     for satir in ham.splitlines():
@@ -176,7 +176,37 @@ def tara(ham: str) -> tuple[str, int]:
             continue
         if o.get("type") == "result":
             continue  # son metnin tekrarı
-        tur, p = ajan_motoru._olay_turu(o), ajan_motoru._olay_parcasi(o)
+        # Codex JSONL (`item.started` / `item.completed`)
+        tur_ham = str(o.get("type") or "")
+        item = o.get("item") if isinstance(o.get("item"), dict) else {}
+        itur = str(item.get("type") or "")
+        if tur_ham in ("item.started", "item.updated") and itur in ("command_execution", "file_change", "mcp_tool_call"):
+            arac += 1
+            continue
+        if tur_ham == "item.completed" and itur == "agent_message" and isinstance(item.get("text"), str):
+            metin.append(item["text"])
+            continue
+        # Antigravity `agy` native event şeması
+        ev_ad = str(o.get("event") or "")
+        if ev_ad == "step_update" and isinstance(o.get("step_update"), dict):
+            su = o["step_update"]
+            if su.get("step_type") == "tool" and str(su.get("state") or "").upper() == "ACTIVE":
+                arac += 1
+            elif su.get("step_type") == "agent_response" and isinstance(su.get("text_delta"), str):
+                metin.append(su["text_delta"])
+            continue
+        if ev_ad in ("init", "result"):
+            continue
+        # Resmi gemini-cli
+        if tur_ham == "message" and o.get("role") == "assistant" and isinstance(o.get("content"), str):
+            metin.append(o["content"])
+            continue
+        # OpenCode NDJSON (`type`, `part`)
+        p = o.get("part") if isinstance(o.get("part"), dict) else o
+        tur = tur_ham
+        if tur in ("", "part", "message.part.updated"):
+            tur = str(p.get("type") or "")
+        tur = tur.replace("-", "_")
         if tur == "text" and isinstance(p.get("text"), str):
             metin.append(p["text"])
         elif tur == "tool_use" or (tur == "tool" and isinstance(p.get("state"), dict)):
@@ -341,12 +371,21 @@ def yeterli_modeller(ayar: Ayar, motor: str | None = None) -> list[str]:
 
 
 def yeterlilik_yaz(ayar: Ayar, sonuc: dict[str, Any]) -> tuple[bool, str]:
-    """Son ölçüm geçerli: yeterliyse modeli yazar ya da günceller, değilse (varsa) çıkarır."""
+    """Son ölçüm geçerli: yeterliyse modeli yazar ya da günceller, değilse (varsa) çıkarır; ortak YetenekDefteri'ni de besler."""
     ok, gerekce = yeterli_mi(sonuc)
+    o = sonuc.get("ozet") or ozet(list(sonuc["gorevler"]))
+    with contextlib.suppress(Exception):
+        from yh_ajan import YetenekDefteri
+
+        YetenekDefteri().eval_aktar(
+            str(sonuc.get("motor") or ""),
+            str(sonuc.get("model") or ""),
+            kod_orani=float(o["kod"]["oran"]),
+            arac_orani=float(o["arac"]["oran"]),
+        )
     modeller = yeterli_oku(ayar)
     model = str(sonuc["model"])
     if ok:
-        o = sonuc.get("ozet") or ozet(list(sonuc["gorevler"]))
         modeller[model] = {"motor": sonuc["motor"], "tarih": sonuc["tarih"],
                            "arac": f"{o['arac']['gecti']}/{o['arac']['toplam']}", "kod": o["kod"]["oran"],
                            "dosya": sonuc.get("dosya", "")}

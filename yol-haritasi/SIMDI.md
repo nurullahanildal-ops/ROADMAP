@@ -1,9 +1,14 @@
 <!-- yh:uretildi bicim=1 · elle düzenleme: `yh uret` üstüne yazar -->
 # Şimdi
 
-yol-haritasi · %99 (1318 / 1331 yaprak) · güncellendi 2026-12-11T23:04:52+03:00
+yol-haritasi · %98 (1318 / 1332 yaprak) · güncellendi 2026-12-18T06:16:47+03:00
 
-▶ Sırada hazır madde yok.
+▶ **[[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-167|MOT-BAS-167]]** Güvenlik taraması *_env, *_sha256 ve sabit kolonlu/noqa SQL satırlarını dışlasın · sırada
+  Motor › Başlangıç hattı (21. parça) › 167
+
+## Sırada
+
+1. [[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-167|MOT-BAS-167]] Güvenlik taraması *_env, *_sha256 ve sabit kolonlu/noqa SQL satırlarını dışlasın
 
 ## Kişi onayı bekliyor (kapı)
 

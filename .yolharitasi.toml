@@ -87,6 +87,9 @@ her_zaman = [
 oto_esitle = true
 
 [kos]
+motor = "oto"
+motor_sirasi = ["claude", "gemini", "codex", "opencode"]
+yedek_motor = "oto"
 limit_basta = true  # yeni sohbette her hesabın limiti bir kez okunur
 makineler = ["laptop"]  # kişi kararı 2026-12-04: uzak yuva açık (K-0274 "sonra açılır")
 # Kişi isteği 2026-12-05: kendi tablosu olmayan makine yalnız Ekosistem (FAZ 0–9) maddelerini alır. Aşağıdaki

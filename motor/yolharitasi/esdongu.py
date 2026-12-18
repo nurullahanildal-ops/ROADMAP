@@ -283,14 +283,22 @@ class Dongu:
         is_ = self.calisan.pop(f)
         ayar, m = self.ayar, is_.madde
         rc, cikti = f.result()
+        from . import yedek_motor
+
         kos.limit_yaz(ayar, kos.limit_ayikla(cikti), self.saat(), is_.hesap)
         dolu = kos.limit_doldu(ayar, self.saat(), is_.hesap)
-        if rc != 0 and (dolu or kos.LIMIT_DESENI.search(cikti)):
+        _motor_ayari = str(ayar.ham.get("kos", {}).get("motor", "oto")).strip().lower() or "oto"
+        _claude_calisti = (not yedek_motor.yedekte_mi(ayar, m.id)) and _motor_ayari == "claude"
+        _limit_hatasi = bool(kos.LIMIT_DESENI.search(cikti))
+        _yk = yedek_motor.karar(ayar, m, self.saat(), baslat=False)
+        _yedek_acik = bool(_yk and _yk.yedek)
+        if rc != 0 and ((_claude_calisti and (dolu or _limit_hatasi)) or ((not _claude_calisti) and _limit_hatasi and not _yedek_acik)):
             olay.yaz(
                 ayar.durum_dizini, "kos_limit", id=m.id, limit=dolu[0] if dolu else None,
                 sifirlanma=dolu[1] if dolu else None, ozet=kos._ozet(cikti)[:300] or None,
             )
             yuva.kapat(ayar, is_.yuva, self.saat)  # madde `[/]`, iş ağacı yerinde kalır
+            kos._sahiplik_birak(ayar, m.id)
             kime = yuva.baska_hesap_var(ayar, is_.hesap, self.saat()) if dolu and is_.hesap else None
             if kime:  # MOT-KOS-72c: öbür hesap boşta: bekleme yok, madde `[/]` kalır, yuva yeniden dolarken o hesaba geçer
                 olay.yaz(ayar.durum_dizini, "kos_hesap_gecis", kimden=is_.hesap, kime=kime, limit=dolu[0] if dolu else None,
@@ -502,7 +510,7 @@ class Dongu:
             while True:
                 son: str | None = None
                 self._saglik_turu()  # MOT-KOS-96: başta ve her birkaç dakikada (yuvalar dolmadan önce)
-                if self.durdur is None and self.limit is None and self.dur_var():
+                if self.durdur is None and self.dur_var():
                     self.durdur = kos._dur("dur isteği (kişi döndü)")
                 # MOT-KOS-75c: oto kipte tavan limite duyarlı; değişince olay (sıfırlanınca geri gelir)
                 yeni_n, neden = yuva.genislik_neden(self.ayar)
@@ -526,12 +534,12 @@ class Dongu:
                         self._bitir(f)
                     continue
                 # yürüyen yok
+                if self.durdur:
+                    return self.durdur
                 if self.limit is not None:
                     kos._limit_bekle(self.ayar, self.limit, self.uyku, self.saat)
                     self.limit = None
                     continue
-                if self.durdur:
-                    return self.durdur
                 if self.tur >= self.azami:
                     return sonuc
                 if son is not None and son.startswith("BEKLE"):
@@ -543,6 +551,14 @@ class Dongu:
                     if d and d[1]:
                         kos._limit_bekle(self.ayar, d, self.uyku, self.saat)
                         continue
+                def _bekle_dur() -> bool:
+                    return self._motor_degisti() or self.dur_var()
+
+                bekle_uyku = (
+                    kos.uyanik_uyku(self.ayar, self.uyku, dur=_bekle_dur)
+                    if self.uyku is time.sleep
+                    else self.uyku
+                )
                 # öbür makine zinciri tutuyorsa gece koşusu çıkmaz, bekleyip yeniden seçer (en çok 12 saat)
                 if (
                     son is not None
@@ -551,7 +567,7 @@ class Dongu:
                     and self.ekip_beklenen < kos.EKIP_BEKLE_AZAMI_SN
                     and kos.ekip_bekler_mi(self.ayar, son)
                 ):
-                    kos.ekip_bekle(self.ayar, son, self.uyku, dur=self._motor_degisti)
+                    kos.ekip_bekle(self.ayar, son, bekle_uyku, dur=_bekle_dur)
                     self.ekip_beklenen += kos.EKIP_BEKLE_SN
                     if self._motor_degisti():
                         return MOTOR_DEGISTI
@@ -559,7 +575,7 @@ class Dongu:
                 # MOT-KOS-128a: gece kipi kişi durdurana kadar sürer; soru / sorgu / hazır iş yokken bekleyip yeniden seçer
                 if son is not None and self.bekle and self.surekli and kos.bosta_bekler_mi(son):
                     self.bosta_neden = kos.bosta_bekle(
-                        self.ayar, son, self.uyku, self.bosta_neden, dur=self._motor_degisti
+                        self.ayar, son, bekle_uyku, self.bosta_neden, dur=_bekle_dur
                     )
                     if self._motor_degisti():
                         return MOTOR_DEGISTI
