@@ -334,7 +334,7 @@ def _katman_adaylari(
         elif m == "gemini":
             katman = "k2_neon" if derin_gemini else "k1_hydrogen"
             vars_m = politika.katman_esleme.get(katman, ("gemini", "gemini-4-neon"))[1]
-            model = _model_coz("gemini", istek, politika, vars_m)
+            model = _model_coz("gemini", istek, politika, vars_m) if istek.model else vars_m
             adaylar.append(RotaAdayi("gemini", model, katman, True, True))
         elif m == "codex":
             vars_m = politika.katman_esleme.get("k3b_codex", ("codex", ""))[1]
