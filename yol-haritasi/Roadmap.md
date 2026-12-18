@@ -9,7 +9,7 @@ Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 ▶ **Şimdi:** [[Başlangıç hattı 21 — Fikirden soy ağacına kod yazılmadan önceki her adım sırayla sorularak#^mot-bas-167|MOT-BAS-167 Güvenlik taraması *_env, *_sha256 ve sabit kolonlu/noqa SQL satırlarını dışlasın]] · Motor › Başlangıç hattı (21. parça) › 167
 **Açık sorunlar (2):** [[S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor|S-0203]] · [[S-0211 yh kos teşhis (dış) tarih kapısı kapalı; bugün 202|S-0211]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (402 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (382 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -300,7 +300,7 @@ flowchart TD
 Salt okunur; maddeler her motorun kendi haritasında. Değiştirmek için: `yh --kok <motor> …`.
 
 - **Doublepc** · %44 (52 / 116) · yarım yok · sıradaki ALT-ENGEL-1b Katalog + çağırıcı + ilk eylemler (ses köprüsü kuralı K-0061 · 0 soru · [harita](<file:///C:/VAREZ-SIRKET/00-YOL-HARITASI/ROADMAP/projeler/Doublepc/yol-haritasi/Roadmap.md>)
-- **VAREZ** · %64 (318 / 496) · yarım UI-R102-32v · sıradaki UI-R102-32v Boşluk: hesap (hesap) · 7 soru · [harita](<file:///C:/VAREZ-SIRKET/01-VAREZ-MOTORU/docs/yol-haritasi/Roadmap.md>)
+- **VAREZ** · %61 (330 / 540) · yarım UI-HUD-2 · sıradaki UI-HUD-2 Commit'lenmemiş iş: 1 dosya [varez/hud] · 0 soru · [harita](<file:///C:/VAREZ-SIRKET/01-VAREZ-MOTORU/docs/yol-haritasi/Roadmap.md>)
 - **XR çalışma alanı** · yh kurulu değil (/yh-kur)
 - **GTA 5 FİVEM CLOTHİNG** · yh kurulu değil (/yh-kur)
 <!-- /yh:motorlar -->
