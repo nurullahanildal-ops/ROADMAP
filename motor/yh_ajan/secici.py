@@ -650,6 +650,19 @@ def adaylari_puanla(
             elif aday.katman == "k0a_yerel":
                 baglam_bonus = -0.15
 
+        # VAREZ yerel-önce profili: S/M işlerde (sohbet, dosya, ekran, basit/orta kod) yerel direct_http 1. sıradadır;
+        # karmaşık L veya tüm-repo/mimari işlerde bulut (Claude/Codex/Gemini) önde kalır.
+        yerel_oncelik = 0.0
+        etkin_profil = (istek.profil or getattr(politika, "profil", "yh_kalite") or "yh_kalite").strip().lower()
+        if (
+            etkin_profil == "varez_yerel"
+            and aday.katman == "k0a_yerel"
+            and aday.motor == "direct_http"
+            and profil.karmasiklik != "L"
+            and profil.is_turu not in ("mimari_planlama", "uzun_baglam_analiz")
+        ):
+            yerel_oncelik = 0.34
+
         toplam = (
             0.42 * uzman
             + 0.23 * basari
@@ -659,6 +672,7 @@ def adaylari_puanla(
             + sira_bonus
             + farklilik
             + baglam_bonus
+            + yerel_oncelik
         )
         neden = (
             f"{profil.is_turu}: uzman={uzman:.2f}, basari={basari:.2f}, "

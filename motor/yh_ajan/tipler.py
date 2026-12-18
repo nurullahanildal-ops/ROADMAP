@@ -82,6 +82,7 @@ class AjanIstegi:
     onceki_motor: str = ""  # ikinci görüş / yükseltmede farklı sağlayıcı seçimi için
     devir_ozeti: str = ""  # sağlayıcılar arası oturum devrinde taşınan kısa bağlam özeti
     yerel_siniflandirici: bool = True  # sıcak yerel LLM açıksa belirsiz işte anlamsal sınıflandırma
+    profil: str = ""  # "" (politika varsayılanı) | "yh_kalite" | "varez_yerel" (yerel-önce, OpenCode'suz)
 
 
 @dataclass(frozen=True)

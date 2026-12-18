@@ -646,6 +646,88 @@ class AltiIyilestirmeVeStrataTesti(unittest.TestCase):
             self.assertIn("codex|gpt-5.4-codex|hata_ayiklama", veri["kayitlar"])
             self.assertEqual(veri["kayitlar"]["codex|gpt-5.4-codex|hata_ayiklama"]["sayi"], 1)
 
+    def test_varez_yerel_profil_ve_direct_tool_loop(self) -> None:
+        from yh_ajan import DirectToolLoop
+
+        pol = YonlendirmePolitikasi(
+            motor="oto",
+            motor_sirasi=("claude", "gemini", "codex", "opencode"),
+            yerel_http_adres="http://127.0.0.1:8091/v1",
+            yerel_http_model="Qwen4-35B-A3B-UD-IQ2_XS",
+            profil="varez_yerel",
+        )
+        with tempfile.TemporaryDirectory() as t:
+            kok = Path(t)
+            kd = KotaDefteri(kok / "kota.json")
+            # S/M basit kodlama işinde VAREZ yerel-önce profili OpenCode'suz direct_http seçer
+            k_sm = rotala(
+                AjanIstegi(istem="hesap.py hatasını düzelt", calisma_dizini=kok, boyut="S", gorev_turu="hata_ayiklama"),
+                pol,
+                kd,
+            )
+            self.assertIsNotNone(k_sm.secilen)
+            assert k_sm.secilen is not None
+            self.assertEqual(k_sm.secilen.motor, "direct_http")
+            self.assertEqual(k_sm.secilen.katman, "k0a_yerel")
+            self.assertTrue(k_sm.secilen.araclar_izinli)
+
+            # L mimari işinde bulut (Claude) önde kalır
+            k_l = rotala(
+                AjanIstegi(istem="Tüm mimariyi tasarla", calisma_dizini=kok, boyut="L", gorev_turu="mimari"),
+                pol,
+                kd,
+            )
+            self.assertIsNotNone(k_l.secilen)
+            assert k_l.secilen is not None
+            self.assertEqual(k_l.secilen.motor, "claude")
+
+            # DirectToolLoop: dosya_oku -> dosya_duzenle -> final yanıt (sahte HTTP ile)
+            (kok / "a.py").write_text("x = 1\n", encoding="utf-8")
+            yanitlar = iter([
+                {
+                    "model": "Qwen4-35B-A3B-UD-IQ2_XS",
+                    "usage": {"prompt_tokens": 50, "completion_tokens": 20},
+                    "choices": [{
+                        "message": {
+                            "content": "",
+                            "reasoning_content": "Once dosyayi okuyayim.",
+                            "tool_calls": [{
+                                "id": "c1",
+                                "type": "function",
+                                "function": {
+                                    "name": "dosya_duzenle",
+                                    "arguments": json.dumps({"yol": "a.py", "eski": "x = 1", "yeni": "x = 2"}),
+                                },
+                            }],
+                        }
+                    }],
+                },
+                {
+                    "model": "Qwen4-35B-A3B-UD-IQ2_XS",
+                    "usage": {"prompt_tokens": 80, "completion_tokens": 15},
+                    "choices": [{"message": {"content": "a.py güncellendi."}}],
+                },
+            ])
+            giden_govdeler: list[dict[str, object]] = []
+
+            def sahte_istek(govde: dict[str, object], _z: float) -> dict[str, object]:
+                giden_govdeler.append(govde)
+                return next(yanitlar)
+
+            loop = DirectToolLoop("http://127.0.0.1:8091/v1")
+            with mock.patch.object(loop, "_istek_at", side_effect=sahte_istek):
+                sonuc = loop.calistir(
+                    AjanIstegi(istem="a.py'yi 2 yap", calisma_dizini=kok, gorev_turu="kod", efor="medium"),
+                    "Qwen4-35B-A3B-UD-IQ2_XS",
+                )
+            self.assertTrue(sonuc.ok)
+            self.assertEqual((kok / "a.py").read_text(encoding="utf-8").strip(), "x = 2")
+            self.assertEqual(sonuc.araclar, ("dosya_duzenle",))
+            # 2. turda reasoning_content geçmişte korunmalı
+            ikinci_mesajlar = giden_govdeler[1]["messages"]
+            assert isinstance(ikinci_mesajlar, list)
+            self.assertTrue(any(m.get("reasoning_content") == "Once dosyayi okuyayim." for m in ikinci_mesajlar))
+
 
 if __name__ == "__main__":
     unittest.main()

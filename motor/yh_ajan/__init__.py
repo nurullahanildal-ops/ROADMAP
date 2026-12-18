@@ -50,6 +50,7 @@ from .tipler import (
     SaglayiciAdaptoru,
     SaglayiciDurumu,
 )
+from .yerel_dongu import DirectToolLoop
 from .yonlendirici import YonlendirmePolitikasi, calistir, devir_paketi_hazirla, rotala, yokla_hepsi
 
 __all__ = [
@@ -71,6 +72,7 @@ __all__ = [
     "ClaudeAdaptoru",
     "CodexAdaptoru",
     "DirectHTTPAdaptoru",
+    "DirectToolLoop",
     "GeminiAdaptoru",
     "GorevProfili",
     "KotaDefteri",

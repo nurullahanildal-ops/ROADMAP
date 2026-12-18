@@ -88,6 +88,7 @@ class YonlendirmePolitikasi:
     arac_guvenilir: tuple[str, ...] = ()
     uzmanlik_matrisi: Mapping[str, Mapping[str, float]] = field(default_factory=dict)
     yerel_siniflandirici: bool = True
+    profil: str = "yh_kalite"  # "yh_kalite" | "varez_yerel" (VAREZ yerel-önce, OpenCode'suz en düşük ms)
 
     @classmethod
     def ayardan(
@@ -226,6 +227,7 @@ class YonlendirmePolitikasi:
             arac_guvenilir=guvenilir,
             uzmanlik_matrisi=uzmanlik,
             yerel_siniflandirici=bool(yon.get("yerel_siniflandirici", True)),
+            profil=str(mrk.get("profil") or yon.get("profil") or kos.get("profil") or "yh_kalite").strip().lower(),
         )
 
 
@@ -277,10 +279,18 @@ def _arac_izinli_mi(
     model: str,
     politika: YonlendirmePolitikasi,
     arac_dogrulayici: AracDogrulayici | None,
+    *,
+    etkin_profil: str = "",
 ) -> bool:
     if motor in GUVENILIR_CLI_MOTORLAR:
         return True
     if motor == "direct_http":
+        if (etkin_profil or politika.profil) == "varez_yerel":
+            return True
+        if model in politika.arac_guvenilir:
+            return True
+        if arac_dogrulayici is not None:
+            return bool(arac_dogrulayici(motor, model))
         return False
     if model in politika.arac_guvenilir:
         return True
@@ -298,16 +308,23 @@ def _katman_adaylari(
     profil: GorevProfili | None = None,
 ) -> list[RotaAdayi]:
     """İsteğin gizlilik, iş profili, boyut ve motor sırasına göre aday havuzu."""
+    etkin_profil = (istek.profil or politika.profil or "yh_kalite").strip().lower()
     # 1) LOCAL_ONLY sert kilidi: yalnız k0a_yerel (bulut ve OmniRoute KESİN YASAK)
     if istek.gizlilik.upper() == "LOCAL_ONLY":
         oc_motor, oc_model = politika.katman_esleme.get("k0a_yerel", ("opencode", f"qwen/{politika.yerel_http_model}"))
         adaylar: list[RotaAdayi] = []
+        if etkin_profil == "varez_yerel":
+            arac_dh = _arac_izinli_mi(
+                "direct_http", politika.yerel_http_model, politika, arac_dogrulayici, etkin_profil=etkin_profil
+            )
+            adaylar.append(RotaAdayi("direct_http", politika.yerel_http_model, "k0a_yerel", False, arac_dh))
+            return adaylar
         if istek.arac_gerekli and not istek.salt_okuma:
-            arac_ok = _arac_izinli_mi(oc_motor, oc_model, politika, arac_dogrulayici)
+            arac_ok = _arac_izinli_mi(oc_motor, oc_model, politika, arac_dogrulayici, etkin_profil=etkin_profil)
             adaylar.append(RotaAdayi(oc_motor, oc_model, "k0a_yerel", False, arac_ok))
         else:
             adaylar.append(RotaAdayi("direct_http", politika.yerel_http_model, "k0a_yerel", False, False))
-            arac_ok_oc = _arac_izinli_mi(oc_motor, oc_model, politika, arac_dogrulayici)
+            arac_ok_oc = _arac_izinli_mi(oc_motor, oc_model, politika, arac_dogrulayici, etkin_profil=etkin_profil)
             adaylar.append(RotaAdayi(oc_motor, oc_model, "k0a_yerel", False, arac_ok_oc))
         return adaylar
 
@@ -316,6 +333,8 @@ def _katman_adaylari(
     sira_motorlar: list[str] = []
     if hedef_motor != "oto":
         sira_motorlar.append(hedef_motor)
+    if etkin_profil == "varez_yerel" and hedef_motor == "oto" and "direct_http" not in sira_motorlar:
+        sira_motorlar.append("direct_http")
     if istek.gecis_izinli or hedef_motor == "oto":
         for m in politika.motor_sirasi:
             if m not in sira_motorlar:
@@ -363,7 +382,9 @@ def _katman_adaylari(
                 arac_yerel = _arac_izinli_mi("opencode", yerel_m, politika, arac_dogrulayici)
                 adaylar.append(RotaAdayi("opencode", yerel_m, "k0a_yerel", False, arac_yerel))
         elif m == "direct_http":
-            adaylar.append(RotaAdayi("direct_http", istek.model or politika.yerel_http_model, "k0a_yerel", False, False))
+            mdl_dh = istek.model or politika.yerel_http_model
+            arac_dh = _arac_izinli_mi("direct_http", mdl_dh, politika, arac_dogrulayici, etkin_profil=etkin_profil)
+            adaylar.append(RotaAdayi("direct_http", mdl_dh, "k0a_yerel", False, arac_dh))
 
     return adaylar
 
@@ -389,7 +410,10 @@ def rotala(
     ucretli_yasak = bool(butce["fren_asildi"] or butce["tavan_asildi"])
 
     # Katman 2: İş profili çıkarımı (0-token kurallar + opsiyonel sıcak yerel LLM)
-    etkin_istek = replace(istek, yerel_siniflandirici=bool(istek.yerel_siniflandirici and pol.yerel_siniflandirici))
+    etkin_profil = (istek.profil or pol.profil or "yh_kalite").strip().lower()
+    # VAREZ yerel-önce profilinde sesli/canlı gecikme yaratmamak için ekstra sınıflandırıcı LLM çağrısı yapılmaz
+    sinif_acik = bool(istek.yerel_siniflandirici and pol.yerel_siniflandirici and etkin_profil != "varez_yerel")
+    etkin_istek = replace(istek, yerel_siniflandirici=sinif_acik, profil=etkin_profil)
     profil = gorev_profili_cikar(
         etkin_istek,
         pol,
@@ -587,7 +611,14 @@ def calistir(
         if aday.motor == "direct_http":
             adres = pol.omniroute_adres if aday.katman == "k0b_omniroute" else pol.yerel_http_adres
             anahtar = kasa_anahtar_oku("omniroute") if aday.katman == "k0b_omniroute" else ""
-            sonuc = DirectHTTPAdaptoru(adres, api_key=anahtar).calistir(aday_istek, aday.model)
+            if aday_istek.arac_gerekli and aday.katman == "k0a_yerel":
+                from .yerel_dongu import DirectToolLoop
+
+                sonuc = DirectToolLoop(adres, api_key=anahtar).calistir(
+                    aday_istek, aday.model, olay_cb=olay_cb, iptal_olayi=iptal_olayi
+                )
+            else:
+                sonuc = DirectHTTPAdaptoru(adres, api_key=anahtar).calistir(aday_istek, aday.model)
             sonuc = replace(sonuc, katman=aday.katman)
         else:
             adaptor = adaptor_al(aday.motor)
@@ -701,8 +732,13 @@ def calistir(
         son_sonuc = replace(sonuc, denemeler=tuple(denemeler))
         if sonuc.ok:
             return son_sonuc
-        # Yalnız kota / erişim hatalarında bağlam devriyle sıradaki sağlayıcıya otomatik geç
-        if sonuc.hata_sinifi not in ("limit", "erisim"):
+        # Kota / erişim hatasında veya varez_yerel modunda yerel direct_http başarısızlığında sıradaki sağlayıcıya devret
+        yerel_yukselt = (
+            aday.motor == "direct_http"
+            and (istek.profil or pol.profil) == "varez_yerel"
+            and sonuc.hata_sinifi in ("calisma", "zaman_asimi")
+        )
+        if sonuc.hata_sinifi not in ("limit", "erisim") and not yerel_yukselt:
             return son_sonuc
         devir_notu = devir_paketi_hazirla(aday.motor, sonuc, aday_istek.calisma_dizini)
 
