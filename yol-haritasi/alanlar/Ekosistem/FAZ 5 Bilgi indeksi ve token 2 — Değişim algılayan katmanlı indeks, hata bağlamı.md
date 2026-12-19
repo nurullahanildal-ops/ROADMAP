@@ -46,7 +46,7 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
   - karar:: K-0915
   - bulunan:: 0/1
   - oncelik:: P3
-- [ ] **12** Yinelenen oturumlara indeks satırlarını ver (yeniden ölçüm için) [id:: eko-idx-12] ^eko-idx-12
+- [x] **12** Yinelenen oturumlara indeks satırlarını ver (yeniden ölçüm için) [id:: eko-idx-12] ^eko-idx-12
   - kabul:: yineleme istemi indeks satırlarını içerir (test); üç görev yeniden koşulup tabloya yazılır
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/eko/yineleme.py,tests/test_eko_yineleme.py,yol-haritasi/rapor/eko-idx-5a-hazirlik.md
@@ -56,6 +56,7 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
   - karar:: K-0917
   - surucu:: eko yinele yol-haritasi/rapor/eko-idx-1b-taban.json yol-haritasi/rapor/eko-idx-5a-hazirlik.md
   - sorun:: S-0243
+  - kanit:: commit 3c125731; ölçüm 36→36 çağrı, 109920→101159 bayt (-%8,0), 1292542→1517410 girdi (+%17,4); dosya: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
   - [x] **12a** Hazır indeks satırı kodunu doğrula, commit'e hazırla [id:: eko-idx-12a] ^eko-idx-12a
     - kabul:: test_eko_yineleme ve test_eko_baglam geçer; ruff ve mypy temiz; çalışma ağacından 'eko yinele --kuru' üç görevi hatasız listeler (EKO-IDX-2a commit 0736ee33, oturum kimliği değil)
     - boyut:: S
