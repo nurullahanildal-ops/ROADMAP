@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-11
 dugum: eko-idx-11
+uygulandi: 2026-12-19
 ---
 # K-0915 EKO-IDX-11: indeks sonucunu işe sokmak paket üreten kos.py'ye bağlamayı gerektiriyor, maddenin dosya listesinde yok. Listeye eklensin mi?
 

@@ -109,7 +109,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - onay:: kişi 2026-12-10: 'Evet, yeniden kur' (junction) + 'Şimdi devam et' (AskUserQuestion)
   - kanit:: commit 45da35b4 16cb5164 34fccd8c / test 36/36 tests.test_eko_tasima, ruff/mypy temiz / ölçüm: 10 depo kopyalandı, ağaç sha256 eşit, git log --all eşit (1 depoda core.longpaths ile), 29 junction yeniden kuruldu, 12 eski yer karantinada; kişi: 2026-12-10 onay; dosya: yol-haritasi/rapor/c-diski-duzen-plani.md
   - bulunan:: 3/3
-- [ ] **18** Karantina 7 gün sonra kişi onayıyla silinir (2026-12-17) [id:: eko-dsk-18] ^eko-dsk-18
+- [x] **18** Karantina 7 gün sonra kişi onayıyla silinir (2026-12-17) [id:: eko-dsk-18] ^eko-dsk-18
   - efor:: sonnet-low
   - oncelik:: P2
   - kisi:: onay
@@ -121,6 +121,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - onay:: kişi 2026-12-10 panelden: onay
   - sorun:: S-0203
   - bekle:: 2026-12-17 sonrası: kaydı klasörlerle karşılaştır, kişiden silme onayı al; sonra yh kapat
+  - kanit:: kişi: 2026-12-19 seçenek 3 onayı; karantina-kaydi.json içindeki 12 klasör ve json kalıcı silindi; kalan: yalnız ETERNALCOM-20261210233926 (+ .json)
 - [x] **19** VAREZ günlük yedeğine döndürme kuralı ve yedek yeri [id:: eko-dsk-19] ^eko-dsk-19
   - efor:: sonnet-medium
   - oncelik:: P0
