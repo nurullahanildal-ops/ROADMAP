@@ -392,8 +392,8 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--yeni", default="", help="durum: kuyrukta | yapılıyor | çözüldü")
     k.add_argument("--kanit", default="")
     k.add_argument("--madde", default="")
-    k = alt.add_parser("proje", help="çok proje: liste | coz | tara | ekle <yol> | kaydol <yol> | gec <ad> --kuru")
-    k.add_argument("eylem", choices=("liste", "coz", "tara", "ekle", "kaydol", "gec"), nargs="?", default="liste")
+    k = alt.add_parser("proje", help="çok proje: liste | coz | tara | ekle <yol> | kaydol <yol> | gec <ad> --kuru | izin-esitle")
+    k.add_argument("eylem", choices=("liste", "coz", "tara", "ekle", "kaydol", "gec", "izin-esitle"), nargs="?", default="liste")
     k.add_argument(
         "metin", nargs="*", default=[],
         help="coz: hedef motoru bulunacak metin (MOT-PRJ-2d) · tara: klasör (yoksa sürücünün üstü) · ekle: yol · gec: ad",
@@ -401,10 +401,21 @@ def _ayristirici() -> argparse.ArgumentParser:
     k.add_argument("--json", action="store_true", help="makine okur biçim")
     k.add_argument("--ad", default="", help="ekle: motor adı (yoksa klasör adı)")
     k.add_argument("--takma", action="append", default=[], help="ekle: takma ad (birden çok kez verilebilir)")
+    k.add_argument("--grup", default="", help="ekle: kokpit grubu (merkez | motorlar | projeler | servisler | alanlar)")
+    k.add_argument("--dosya", default="", help="izin-esitle: hedef Claude settings JSON yolu")
     k.add_argument("--tur", default="", help="kaydol: proje türü")
     k.add_argument("--aciklama", default="", help="kaydol: kısa açıklama")
     k.add_argument("--kuru", action="store_true", help="gec: geçiş planını bas, hiçbir şey yazma")
-    k.add_argument("--uygula", action="store_true", help="gec: kişi onaylı gerçek geçiş (eski harita yerinde kalır)")
+    k.add_argument("--uygula", action="store_true", help="gec / izin-esitle: kişi onaylı uygula")
+    k = alt.add_parser("sohbet", help="proje içi oturum devamlı (--resume) sohbet: oku | gonder <metin> | okundu")
+    k.add_argument("eylem", choices=("oku", "gonder", "okundu"), nargs="?", default="oku")
+    k.add_argument("metin", nargs="*", default=[], help="gonder: ajana iletilecek mesaj")
+    k.add_argument("--motor", default="oto", help="gonder: oto | claude | gemini | codex | opencode")
+    k.add_argument("--madde", default="", help="gonder: ilgili madde kodu")
+    k.add_argument("--yeni", action="store_true", help="gonder: eski oturumu devam ettirme, yeni oturum aç")
+    k.add_argument("--json", action="store_true", help="makine okur biçim")
+    k = alt.add_parser("bildirim", help="çok projeli bildirim gelen kutusu (yanıt, soru, onay, hata)")
+    k.add_argument("--json", action="store_true", help="makine okur biçim")
     k = alt.add_parser("varsayim", help="varsayım: ekle <metin> --test … | sonuc V-NNNN dogrulandi|curudu --kanit … | liste")
     k.add_argument("eylem", choices=("ekle", "sonuc", "liste"))
     k.add_argument("arg", nargs="*", default=[], help="ekle: metin · sonuc: V-NNNN dogrulandi|curudu")
@@ -527,6 +538,14 @@ def _ayristirici() -> argparse.ArgumentParser:
     k = alt.add_parser("birlestir", help="gece dalını ana dala birleştir: oneri (dokunmadan sınar) | uygula (MOT-HRT-33c)")
     k.add_argument("eylem", nargs="?", choices=["oneri", "uygula"], default="oneri")
     k.add_argument("--dal", default="", help="birleştirilecek dal (yoksa gece dalı)")
+    k = alt.add_parser("dal-bekci", help="dal/worktree bekçisi: tara | cakisma | tasi | temizle-agac")
+    k.add_argument("eylem", nargs="?", choices=["tara", "cakisma", "tasi", "temizle-agac"], default="tara")
+    k.add_argument("dosyalar", nargs="*", help="cakisma: denetlenecek dosya yolları")
+    k.add_argument("--dal", default="", help="tasi: tek dal adı")
+    k.add_argument("--hepsi", action="store_true", help="tasi: çakışmasız tüm birleşmemiş dallar")
+    k.add_argument("--test-komut", default="", help="tasi: geçici iş ağacında koşulacak doğrulama komutu")
+    k.add_argument("--uygula", action="store_true", help="tasi / temizle-agac: salt okuma yerine gerçekten uygula")
+    k.add_argument("--json", action="store_true", help="JSON çıktı")
     k = alt.add_parser("push", help="ana dalı uzak depoya gönder: oneri (salt okur) | uygula; force yok (MOT-HRT-33d)")
     k.add_argument("eylem", nargs="?", choices=["oneri", "uygula"], default="oneri")
     k = alt.add_parser("depo", help="GitHub'da gizli depo + uzak: oneri (salt okur) | ac; gh yoksa adımlar (MOT-HRT-33e)")
@@ -1031,9 +1050,16 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             return 0
         if a.eylem == "ekle":  # MOT-PRJ-1b: yalnız sürücü ayarına [[motor]]; motorun klasörüne dokunmaz
             if len(a.metin) != 1:
-                raise YhHata("yh proje ekle <yol> [--ad …] [--takma …]")
-            d = proje.ekle(ayar, Path(a.metin[0]), a.ad, a.takma)
+                raise YhHata("yh proje ekle <yol> [--ad …] [--takma …] [--grup …]")
+            d = proje.ekle(ayar, Path(a.metin[0]), a.ad, a.takma, grup=a.grup)
             print(proje.ekle_satir(d))
+            return 0
+        if a.eylem == "izin-esitle":  # additionalDirectories sıfır-token/sıfır-engel erişim eşitlemesi
+            import json as _json
+
+            hedef = Path(a.dosya) if a.dosya else None
+            r = proje.izin_esitle(ayar, hedef, uygula=a.uygula)
+            print(_json.dumps(r, ensure_ascii=False, indent=2) if a.json else proje.izin_esitle_metni(r))
             return 0
         if a.eylem == "kaydol":  # EKO-CKR-7a: yalnız bu haritanın eko/projeler.toml dosyasına; projeye yazılmaz
             if len(a.metin) != 1:
@@ -1044,6 +1070,28 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             print(proje.json_metin(ayar))
         else:
             print(proje.metin(ayar))
+    elif a.komut == "sohbet":
+        import json as _json
+
+        from . import proje_sohbet
+
+        if a.eylem == "gonder":
+            mesaj = " ".join(a.metin).strip()
+            r = proje_sohbet.sohbet_gonder(ayar, mesaj, motor=a.motor, madde=a.madde, yeni_oturum=a.yeni)
+        elif a.eylem == "okundu":
+            r = proje_sohbet.sohbet_okundu(ayar)
+        else:
+            r = proje_sohbet.sohbet_durum(ayar)
+        print(_json.dumps(r, ensure_ascii=False, indent=2) if a.json else proje_sohbet.sohbet_metni(r))
+        return 1 if r.get("durum") == "hata" and a.eylem == "gonder" else 0
+    elif a.komut == "bildirim":
+        import json as _json
+
+        from . import proje_sohbet
+
+        r = proje_sohbet.bildirim_kutusu(ayar)
+        print(_json.dumps(r, ensure_ascii=False, indent=2) if a.json else proje_sohbet.bildirim_metni(r))
+        return 0
     elif a.komut == "ikinci":
         import json as _json
 
@@ -1619,6 +1667,29 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
                 _istek_panel_yenile(ayar, a)
         else:
             print(birlestir.metin(birlestir.sina(ayar, a.dal)))
+    elif a.komut == "dal-bekci":
+        import json as _json
+
+        from . import dal_bekci
+
+        if a.eylem == "tara":
+            rapor = dal_bekci.tara(ayar)
+            print(_json.dumps(rapor, ensure_ascii=False, indent=2) if a.json else dal_bekci.metin_tara(rapor))
+        elif a.eylem == "cakisma":
+            uy = dal_bekci.cakisma_denetle(ayar, a.dosyalar)
+            if a.json:
+                print(_json.dumps(uy, ensure_ascii=False, indent=2))
+            elif not uy:
+                print("Çakışma yok: bu dosyalar birleşmemiş başka yerel dallarda değişmemiş.")
+            else:
+                for u in uy:
+                    print(f"UYARI: {u['dal']} (+{u['onde']} commit) şu dosyaları değiştirmiş: {', '.join(u['dosyalar'])}")
+        elif a.eylem == "tasi":
+            sonuc = dal_bekci.tasi(ayar, a.dal, hepsi=bool(a.hepsi), test_komut=a.test_komut, uygula=bool(a.uygula))
+            print(_json.dumps(sonuc, ensure_ascii=False, indent=2))
+        else:
+            sonuc = dal_bekci.temizle_agac(ayar, uygula=bool(a.uygula))
+            print(_json.dumps(sonuc, ensure_ascii=False, indent=2))
     elif a.komut in ("duraklat", "devam"):
         from . import duraklat
 

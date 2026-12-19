@@ -551,10 +551,11 @@ class Motor:
     ad: str
     kok: Path
     takma: tuple[str, ...] = ()
+    grup: str = ""
 
 
 def motorlar(ayar: Ayar) -> list[Motor]:
-    """`[[motor]] ad = "…" kok = "…" takma = ["…"]`: kök göreli ise sürücü köküne göre çözülür. Biçim bozuksa YhHata."""
+    """`[[motor]] ad = "…" kok = "…" takma = ["…"] grup = "…"`: kök göreli ise sürücü köküne göre çözülür."""
     ham = ayar.ham.get("motor", [])
     if not isinstance(ham, list):
         raise YhHata('ayar [[motor]] tablo listesi olmalı: [[motor]] ad = "…" kok = "…"')
@@ -572,11 +573,19 @@ def motorlar(ayar: Ayar) -> list[Motor]:
             takma = [takma]
         if not isinstance(takma, list):
             raise YhHata(f"ayar [[motor]] {ad}: takma yazı listesi olmalı")
+        grup = str(d.get("grup", "")).strip().lower()
         if ad.casefold() in adlar:
             raise YhHata(f"ayar [[motor]] {ad}: aynı ad iki kez")
         adlar.add(ad.casefold())
         p = Path(kok_ham).expanduser()
-        sonuc.append(Motor(ad, p if p.is_absolute() else ayar.kok / p, tuple(str(t).strip() for t in takma if str(t).strip())))
+        sonuc.append(
+            Motor(
+                ad,
+                p if p.is_absolute() else ayar.kok / p,
+                tuple(str(t).strip() for t in takma if str(t).strip()),
+                grup=grup,
+            )
+        )
     return sonuc
 
 

@@ -23,6 +23,7 @@ from typing import Any
 DIZIN = ".yh-is"
 ISARET = ".yh-yuva"
 DAL_ONEK = "yh/is/"
+ALT_DAL_ONEK = "yh/dal/"
 BAYAT_SN = 6 * 3600
 
 
@@ -74,6 +75,43 @@ def yol(kok: Path, kod: str) -> Path:
 
 def dal(kod: str) -> str:
     return DAL_ONEK + kod.strip().upper()
+
+
+def alt_dal_adi(kod: str) -> str:
+    """Alt dal (atomik teslimat paketi) için tek sıcak git dalı adı: `yh/dal/<ALT-DAL>`."""
+    return ALT_DAL_ONEK + _ad(kod).upper()
+
+
+def alt_dal_ac(kok: Path, kod: str, simdi: float | None = None) -> Path:
+    """Alt dal için tek sıcak iş ağacı ve `yh/dal/<ALT-DAL>` dalı açar (varsa mevcut olanı döner)."""
+    ad = _ad(kod)
+    wt = dizin(kok) / f"dal-{ad}"
+    d_adi = alt_dal_adi(kod)
+    if wt.exists():
+        isaretle_yol = wt / ISARET
+        if not isaretle_yol.exists():
+            _isaret_yaz(wt, f"DAL-{ad}", time.time() if simdi is None else simdi)
+        return wt
+    ust = is_klasoru(kok)
+    if ust is not None and not ust.is_dir():
+        raise IsAgaciHata(f"is_klasoru yok ya da erişilemiyor: {ust}")
+    if _g(kok, "rev-parse", "-q", "--verify", f"refs/heads/{d_adi}")[0] == 0:
+        rc, cikti = _g(kok, "worktree", "add", "-q", str(wt), d_adi)
+    else:
+        rc, cikti = _g(kok, "worktree", "add", "-q", "-b", d_adi, str(wt), "HEAD")
+    if rc != 0:
+        raise IsAgaciHata(f"alt dal iş ağacı açılamadı: {cikti[:200]}")
+    _isaret_yaz(wt, f"DAL-{ad}", time.time() if simdi is None else simdi)
+    return wt
+
+
+def alt_dal_kapat(kok: Path, kod: str, dal_koru: bool = True) -> dict[str, str]:
+    """Alt dal iş ağacını güvenli kapatır; kirliyse dokunmaz, ileri commit varsa dalı korur."""
+    ad = _ad(kod)
+    for wt in (dizin(kok) / f"dal-{ad}", kok / DIZIN / f"dal-{ad}"):
+        if wt.exists():
+            return _kaldir(kok, f"dal-{ad}", _taban(kok), dal_koru=dal_koru, wt=wt)
+    return {"kod": kod.upper(), "durum": "yok", "neden": "alt dal iş ağacı yok"}
 
 
 def _isaret_yaz(wt: Path, kod: str, simdi: float) -> None:

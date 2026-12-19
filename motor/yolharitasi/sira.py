@@ -574,16 +574,128 @@ def one_alinanlar(h: Harita) -> dict[str, int]:
     return sonuc
 
 
+def yurutme_kipi(h: Harita) -> str:
+    """`[kos] yurutme_kipi`: `madde` (varsayılan, geriye uyumlu) veya `alt_dal` (alt dal bitmeden zıplamaz)."""
+    ham = str(h.ayar.ham.get("kos", {}).get("yurutme_kipi") or "madde").strip().lower()
+    return "alt_dal" if ham == "alt_dal" else "madde"
+
+
+def alt_dal_anahtari(m: Madde) -> str:
+    """Maddenin bağlı olduğu atomik teslimat birimi (alt dal: üst madde ID'si, yoksa alan notu yolu)."""
+    return m.ust.id if m.ust is not None else str(m.alan.yol)
+
+
+def _p0_bloker_mi(h: Harita, m: Madde, aktif_anahtar: str) -> bool:
+    """Aktif alt dalı doğrudan kıran veya engelleyen P0 madde araya girebilir."""
+    if m.deger("oncelik") != "P0":
+        return False
+    if alt_dal_anahtari(m) == aktif_anahtar:
+        return True
+    for s in h.sorunlar.values():
+        if s.durum != "acik" or s.tur != "engel":
+            continue
+        if s.cozum == m.id or m.baslik.lower().startswith(f"çözüm: {s.baslik.lower()[:24]}"):
+            hedef = h.maddeler.get(s.madde)
+            if hedef is not None and alt_dal_anahtari(hedef) == aktif_anahtar:
+                return True
+    return False
+
+
+def aktif_alt_dal(h: Harita, hazir: list[Madde] | None = None) -> str | None:
+    """Kilitlenilecek aktif alt dal anahtarını bulur: önce `[/]` içeren, sonra kısmen bitmiş açık hazır alt dal."""
+    for m in h.maddeler.values():
+        if m.kutu == "/" and m.yaprak and not (son_evre_sonda(h, m) and son_kapisi(h, m)):
+            return alt_dal_anahtari(m)
+
+    aday_listesi = hazir if hazir is not None else [m for m in h.maddeler.values() if bekleme_nedeni(h, m) is None]
+    aday_anahtarlar = {alt_dal_anahtari(m) for m in aday_listesi if not son_evre_sonda(h, m)}
+    if not aday_anahtarlar:
+        return None
+
+    kismi: set[str] = set()
+    for m in h.maddeler.values():
+        if not m.yaprak or m.kutu == "-":
+            continue
+        k = alt_dal_anahtari(m)
+        if k in aday_anahtarlar and h.etkin(m) in BITMIS:
+            kismi.add(k)
+    if not kismi:
+        return None
+
+    # En son olay gören kısmi alt dalı seç; yoksa not sırasına göre belirlenimci seçim
+    son_zaman: dict[str, int] = {}
+    for idx, kayit in enumerate(olay.oku(h.ayar.durum_dizini)):
+        kim = kayit.get("id")
+        if isinstance(kim, str) and kim in h.maddeler:
+            k = alt_dal_anahtari(h.maddeler[kim])
+            if k in kismi:
+                son_zaman[k] = idx
+    not_sirasi = {id(n): i for i, n in enumerate(h.notlar)}
+
+    def _sira_anahtar(k: str) -> tuple[int, int, str]:
+        ilk_m = next((m for m in aday_listesi if alt_dal_anahtari(m) == k), None)
+        ns = not_sirasi.get(id(ilk_m.alan), 9999) if ilk_m is not None else 9999
+        return (-son_zaman.get(k, -1), ns, k)
+
+    return min(kismi, key=_sira_anahtar)
+
+
+def alt_dal_ozet(h: Harita) -> list[dict[str, Any]]:
+    """Tüm alt dalların ilerleme, kilit durumu ve `teslimat_kapisi` özetini döner."""
+    gruplar: dict[str, dict[str, Any]] = {}
+    aktif = aktif_alt_dal(h)
+    for m in h.maddeler.values():
+        if not m.yaprak or m.kutu == "-" or havuzda(h, m):
+            continue
+        k = alt_dal_anahtari(m)
+        if k not in gruplar:
+            ust = m.ust
+            baslik = ust.baslik if ust is not None else m.alan.yol.stem
+            kapi_komut = (ust.deger("teslimat_kapisi") if ust is not None else "") or m.alan.on_str("teslimat_kapisi")
+            gruplar[k] = {
+                "anahtar": k,
+                "kod": ust.kod if ust is not None else m.alan.kod,
+                "baslik": baslik,
+                "alan": m.alan.kod,
+                "bitti": 0,
+                "toplam": 0,
+                "aktif": k == aktif,
+                "teslimat_kapisi": kapi_komut,
+            }
+        gruplar[k]["toplam"] += 1
+        if h.etkin(m) in BITMIS:
+            gruplar[k]["bitti"] += 1
+    return list(gruplar.values())
+
+
 def sirala(h: Harita, otomatik: bool = False) -> list[Madde]:
     hazir = [m for m in h.maddeler.values() if bekleme_nedeni(h, m, otomatik) is None]
     ters = h.ters_bagimli()
     alan = son_alan(h)
     not_sirasi = {id(n): i for i, n in enumerate(h.notlar)}
     once = one_alinanlar(h)
+    kip = yurutme_kipi(h)
+    aktif = aktif_alt_dal(h, hazir) if kip == "alt_dal" else None
 
     def anahtar(m: Madde) -> tuple[int, ...]:
         p = m.deger("oncelik")
         ust = 0 if p == "P0" else 1 if p == "P1" else 2
+        if aktif is not None:
+            kilit = 0 if alt_dal_anahtari(m) == aktif else 1
+            bloker = 0 if _p0_bloker_mi(h, m, aktif) else 1
+            return (
+                son_evre_sonda(h, m),
+                bloker,
+                kilit,
+                once.get(m.id, 2),
+                ust,
+                evre_sirasi(h, m),
+                -acar(h, m, ters),
+                ONCELIK_ELLE.get(p, 1),
+                0 if alan is not None and str(m.alan.yol) == alan else 1,
+                not_sirasi.get(id(m.alan), 0),
+                m.satir,
+            )
         return (
             son_evre_sonda(h, m),
             once.get(m.id, 2),

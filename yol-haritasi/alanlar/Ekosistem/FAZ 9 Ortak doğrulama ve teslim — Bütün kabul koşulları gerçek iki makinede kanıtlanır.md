@@ -12,7 +12,7 @@ Amaç: Bütün kabul koşulları gerçek iki makinede kanıtlanır; teslim ve ek
   - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
   - efor:: sonnet-medium
   - makine:: ana
-  - [ ] **1a** Gerçek iki makine [id:: eko-dog-1a] [dependsOn:: mot-kos-137b] ^eko-dog-1a
+  - [/] **1a** Gerçek iki makine [id:: eko-dog-1a] [dependsOn:: mot-kos-137b] ^eko-dog-1a
     - kaynak:: [[F-0081 FAZ 9 Ortak doğrulama ve teslim iki makinede kabul kanıtları]]
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium

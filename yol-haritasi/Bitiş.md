@@ -1,7 +1,7 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~1 gün (en iyi ~1 gün, kötü ~1 gün).
-Güven: orta (343 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (306 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - ~~FAZ 0 Keşif ve ana plan~~: 48 / 48 madde · bitti (sıra 1, sıralı)
@@ -12,7 +12,7 @@ Güven: orta (343 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4
 - ~~FAZ 7 Profesyonel kokpit~~: 27 / 27 madde · bitti (sıra 5)
 - ~~FAZ 5 Bilgi indeksi ve token~~: 23 / 23 madde · bitti (sıra 6, sıralı)
 - ~~FAZ 6 C diski ve fiziksel düzen~~: 49 / 49 madde · bitti (sıra 7, sıralı)
-- FAZ 6-C Eski kaynak temizliği: 1 / 2 madde · kalan ~1 gün (sıra 7, sıralı)
+- ~~FAZ 6-C Eski kaynak temizliği~~: 2 / 2 madde · bitti (sıra 7, sıralı)
 - ~~FAZ 8 VAREZ tam entegrasyon~~: 17 / 17 madde · bitti (sıra 7, sıralı)
 - ~~v0.1 Özel yetenek reposu~~: 34 / 34 madde · bitti (sıra 7)
 - FAZ 9 Ortak doğrulama ve teslim: 3 / 10 madde · kalan ~1 gün (sıra 8, sıralı)
@@ -23,8 +23,6 @@ gantt
   title Bitiş tahmini
   dateFormat YYYY-MM-DD
   axisFormat %d.%m
-  section FAZ 6-C Eski kaynak temizliği
-  FAZ 6 C diski ve fiziksel düzen :a0, 2026-12-19, 1d
   section FAZ 9 Ortak doğrulama ve teslim
-  FAZ 9 Ortak doğrulama ve teslim :a1, after a0, 1d
+  FAZ 9 Ortak doğrulama ve teslim :a0, 2026-12-19, 1d
 ```

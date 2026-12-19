@@ -108,6 +108,8 @@ kalmaz (her oturum taze). `TEKRAR`da model / efor `kaydet` çıktısındaki değ
   `yh ara KOD "yapılan" --sirada "…"` der. Yeni oturum ya da hesap kayıttan, sohbeti okumadan sürer.
 - Önceki iz (MOT-KOS-50d): paket, motorun bulduğu izi taşır (eski `bitti` olayı, commit mesajında kod, kasa dışı kodda kod
   adı); iz varsa işçi önce doğrular, yapılmış işi yeniden yazmaz.
+- Alt-dal kilit modu (`[kos] yurutme_kipi = "alt_dal"`): başlanmış aktif alt dal (3–6 iç adım, `teslimat_kapisi::`, tek sıcak dal `yh/dal/<ALT-DAL>`) bitmeden araya giren yeni fikirler/cevaplar/P1 sırayı bölmez; yalnız aktif alt dalı kıran P0 bloker araya girebilir.
+- Dal bekçisi (`yh dal-bekci`): paket hazırlanırken hedef dosyalarda birleşmemiş başka dalda değişiklik varsa uyarı satırı (`dal uyarısı:`) eklenir. `yh dal-bekci tasi --hepsi --uygula` çakışmasız ve testi geçen yan dalları `yh/arsiv/` etiketiyle yerel ana dala taşır (push yok, `-D` yok); `yh dal-bekci temizle-agac` yalnız ölü/temiz-birleşmiş iş ağaçlarını kaldırır.
 - Telefon bildirimi (MOT-KOS-20e): `[kos] ntfy_konu = "…"` yazılırsa `kos sur` durunca ve soru açılınca konuya kısa ileti gider
   (`ntfy_sunucu` varsayılan https://ntfy.sh). Konu yoksa sessiz; ağ hatası sürücüyü bozmaz. Konuyu yazmak ağ onayıdır. Test: `bildir=` sahte gönderici.
 - Sınır: `kos sur` gerçek claude çağırır (ağ + maliyet); kişi başlatır.

@@ -188,7 +188,7 @@ class YonlendiriciVeKotaTesti(unittest.TestCase):
     def test_local_only_buluta_ve_omniroute_cikmaz(self) -> None:
         with tempfile.TemporaryDirectory() as t:
             kd = KotaDefteri(Path(t) / "kota.json")
-            pol = YonlendirmePolitikasi.ayardan({"merkez": {"arac_guvenilir": ["Qwen4-35B-A3B-Q4_K_M"]}}, {})
+            pol = YonlendirmePolitikasi.ayardan({"merkez": {"arac_guvenilir": ["Qwen4-35B-A3B-UD-IQ2_XS"]}}, {})
             istek = AjanIstegi(istem="gizli not", calisma_dizini=Path(t), gizlilik="LOCAL_ONLY", arac_gerekli=True)
             karar = rotala(istek, pol, kd)
             self.assertIsNotNone(karar.secilen)
@@ -727,6 +727,78 @@ class AltiIyilestirmeVeStrataTesti(unittest.TestCase):
             ikinci_mesajlar = giden_govdeler[1]["messages"]
             assert isinstance(ikinci_mesajlar, list)
             self.assertTrue(any(m.get("reasoning_content") == "Once dosyayi okuyayim." for m in ikinci_mesajlar))
+
+    def test_direct_http_motoru_sse_akis_ve_ses_onceligi(self) -> None:
+        import time
+        from types import SimpleNamespace
+
+        from yh_ajan import DirectToolLoop
+        from yh_ajan.yerel_dongu import _arac_uygula, _ses_aktif_mi
+        from yolharitasi.ajan_motoru import DirectHttpMotoru, motor_adla
+
+        # 1) yh kos DirectHttpMotoru tanınır ve doğru komut üretir
+        m = motor_adla("direct_http")
+        self.assertIsInstance(m, DirectHttpMotoru)
+        with tempfile.TemporaryDirectory() as t:
+            kok = Path(t)
+            (kok / "ornek_modul.py").write_text("def merhaba(): pass\n", encoding="utf-8")
+            ayar = SimpleNamespace(
+                kod_kok=kok,
+                ham={"kos": {"motor": "direct_http"}, "merkez": {"yerel_model": "Qwen4-35B-A3B-UD-IQ2_XS"}},
+            )
+            cmd = m.komut(ayar, "görev: test yaz", "haiku", "low")  # type: ignore[arg-type]
+            self.assertIn("yh_ajan.yerel_dongu", cmd)
+            self.assertIn("Qwen4-35B-A3B-UD-IQ2_XS", cmd)
+
+            # 2) kod_haritasi_ara yedek dosya taraması çalışır
+            bul = _arac_uygula("kod_haritasi_ara", {"sorgu": "ornek_modul"}, kok, salt_okuma=True, yasak_yollar=())
+            self.assertIn("ornek_modul.py", bul)
+
+            # 3) Canlı ses önceliği (live.json preemption)
+            live_dir = kok / "res"
+            live_dir.mkdir()
+            (live_dir / "live.json").write_text(json.dumps({"beat": time.time()}), encoding="utf-8")
+            with mock.patch.dict(os.environ, {"VAREZ_RESOURCES": str(live_dir)}):
+                self.assertTrue(_ses_aktif_mi(esik_sn=5.0))
+            (live_dir / "live.json").write_text(json.dumps({"beat": time.time() - 30.0}), encoding="utf-8")
+            with mock.patch.dict(os.environ, {"VAREZ_RESOURCES": str(live_dir)}):
+                self.assertFalse(_ses_aktif_mi(esik_sn=3.0))
+
+            # 4) Mod A SSE kelime kelime akış olayı üretir
+            sse_satirlar = [
+                b'data: {"model":"Qwen4-35B-A3B-UD-IQ2_XS","choices":[{"delta":{"content":"Merhaba "}}]}\n',
+                b'data: {"model":"Qwen4-35B-A3B-UD-IQ2_XS","choices":[{"delta":{"content":"efendim."}}]}\n',
+                b'data: {"usage":{"prompt_tokens":12,"completion_tokens":3},"choices":[]}\n',
+                b"data: [DONE]\n",
+            ]
+
+            class _SahteSSE:
+                def __iter__(self) -> object:
+                    return iter(sse_satirlar)
+
+                def __enter__(self) -> _SahteSSE:
+                    return self
+
+                def __exit__(self, *_a: object) -> None:
+                    return None
+
+            olaylar: list[AjanOlay] = []
+            loop = DirectToolLoop("http://127.0.0.1:8091/v1")
+            with mock.patch("urllib.request.urlopen", return_value=_SahteSSE()):
+                sonuc = loop.calistir(
+                    AjanIstegi(
+                        istem="Selam",
+                        calisma_dizini=kok,
+                        gorev_turu="hizli_sohbet",
+                        arac_gerekli=False,
+                    ),
+                    "Qwen4-35B-A3B-UD-IQ2_XS",
+                    olay_cb=olaylar.append,
+                )
+            self.assertTrue(sonuc.ok)
+            self.assertEqual(sonuc.ozet, "Merhaba efendim.")
+            metin_olaylari = [e.metin for e in olaylar if e.tur == "text"]
+            self.assertEqual(metin_olaylari, ["Merhaba ", "efendim."])
 
 
 if __name__ == "__main__":

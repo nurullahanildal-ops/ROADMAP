@@ -44,6 +44,18 @@ projeye yalnız hafif `.yolharitasi.toml` (kimlik + bağlantı) ve Varez motor/p
 Projede zaten `yol-haritasi/` klasörü ve tam ayar varsa (eski düzen) olduğu gibi çalışır: üstüne yazma, taşıma, yeniden
 kaydetme; geçiş ayrı iştir, kişiye söyle. Eksik standart dosyalar (`.yolharitasi.toml`, `MOTOR.md`, `CLAUDE.md` uyarlama, `README.md`, `<H>/hafiza/`) keşifte listelenir ve kişi onayıyla tamamlanır.
 
+### Çok Projeli Kokpit Grupları ve `★ Varez-Merkez` Ağı
+
+VS Code her zaman sade `VAREZ-MERKEZ.code-workspace` ile tek pencerede açılır; `yh-harita` kokpitindeki 2 kademeli `Grup → Proje` seçici yeni pencere açmadan hem `yh-kokpit` hem `yh.dosyalar` panelini seçili projeye geçirir:
+
+| `grup` değeri | Kokpit etiketi | Ne girer |
+|---|---|---|
+| `merkez` | `★ Varez-Merkez (Çoklu Ağ)` | Çekirdek bileşenler (`01-VAREZ-MOTORU`, `00-YOL-HARITASI/ROADMAP`, `01-VAREZ-BEYIN`, `varez-spatial-interface`) |
+| `motorlar` | `Varez-Motorlar` | Ana ve çekirdek motor depoları |
+| `projeler` | `Varez-Projeler` | Bağımsız ürün/müşteri projeleri (`02-PROJELER/*`) |
+| `servisler` | `Varez-Servisler` | Ses / arka plan servisleri |
+| `alanlar` | `Çalışma Alanları` | Deney/alan klasörleri (`06-CALISMA-ALANLARI/*`) |
+
 ## Adımlar
 
 1. **Otomatik Tespit ve Keşif (salt okuma):** Her proje açılışında önce `yh kur --tespit <proje yolu> --json` çalıştırılır (yeni vs yarım proje, harita/plan/amaç ve eksik standart dosya tespiti; salt okuma). Ardından `yh kur --kesif <proje yolu>` (yarım projede `--yarim`). Projeye hiçbir dosya yazılmaz, proje kodu / testleri çalışmaz, ağ yok;
@@ -59,11 +71,11 @@ kaydetme; geçiş ayrı iştir, kişiye söyle. Eksik standart dosyalar (`.yolha
       (c) *Asıl hedefe ulaşmak için hangi mimari/kapsam değişiklikleri yapılmalı?*
       (d) *Sapmış parçalar önce `arsiv/` altına alınıp nihai yapı onaylandıktan sonra mı silinmek üzere sorulsun?*);
    2. kasa yeri, şablon (`yazilim | donanim-3b`; keşifteki **Şablon önerisi** satırı: 3B dosya + bpy / trimesh / cadquery
-      kullanan kod çoğunluktaysa `donanim-3b`), kategori, kilometre taşı ve **eksik standart dosya listesi**
+      kullanan kod çoğunluktaysa `donanim-3b`), **kokpit grubu (`--grup merkez | motorlar | projeler | servisler | alanlar`)**, kategori, kilometre taşı ve **eksik standart dosya listesi**
       (`.yolharitasi.toml`, `MOTOR.md`, `CLAUDE.md`, `README.md`);
    3. kaynak tablosu: kaynak → bağdaştırıcı → tahmini madde sayısı (biten iş alan başına tek satır);
    4. var olan takipçiyle ilişki (yerine geçmez; içe aktarılır ya da yan yana);
-   5. harita kökündeki `.yolharitasi.toml` taslağı ve projeye yazılacak hafif kimlik, korunan yollar, bitti tanımı (bulunan test / lint komutları), `[arastirma] ag`;
+   5. harita kökündeki `.yolharitasi.toml` taslağı, projeye yazılacak hafif kimlik, korunan yollar, bitti tanımı (bulunan test / lint komutları), `[arastirma] ag` ve **sıfır-token erişim eşitlemesi** (`permissions.additionalDirectories` kuru koşu özeti);
    6. CLAUDE.md farkı (`yh uyarla`) ve çift kural taraması (`yh saglik --cift`);
    7. adımlar: her biri geri alınabilir, ayrı onaylı, geri alma yolu yazılı;
    8. en çok 5 soru, seçenekli ve önerili. Keşfin **Git** satırı (dal, kaydedilmemiş iş, stash, uzak depo, önde / geride) ve
@@ -74,7 +86,7 @@ kaydetme; geçiş ayrı iştir, kişiye söyle. Eksik standart dosyalar (`.yolha
       `<H>` boş olduğu için klasörden seçilemez.
    2. Kod kökü: `<H>/.yolharitasi.toml` içinde `[proje]` altına `kod_dizini = "<H'den projeye göreli yol>"` ekle. Git,
       test ve yazma sınırı bu klasörde işler; harita commit'i bu depoya, kod commit'i projenin deposuna gider.
-   3. Motor kaydı: `yh --kok <depo> proje ekle <H> --ad <ad>` (`[[motor]]`: `/yh <ad>` projeyi bulur).
+   3. Motor kaydı: `yh --kok <sürücü> proje ekle <H> --ad <ad> --grup <merkez|motorlar|projeler|servisler|alanlar>` (`[[motor]]`: `/yh <ad>` ve `yh-kokpit` 2 kademeli seçici projeyi bulur; `H` harita kökü veya proje yoludur).
    4. Ekosistem kaydı: `yh --kok <depo> proje kaydol <proje yolu> --ad <ad> --tur <tür> --aciklama "<tek cümle>"`
       (`eko/projeler.toml`; kayıtta yol yok, yalnız ad).
    5. Hafif kimlik (başka depoya yazım: ayrı kişi onayı): `<proje>/.yolharitasi.toml`, yalnız şu satırlar. Makine yolu,
@@ -93,6 +105,10 @@ kaydetme; geçiş ayrı iştir, kişiye söyle. Eksik standart dosyalar (`.yolha
       Motor bu bağlantıyı kendisi izler: proje klasöründen bayraksız verilen `yh …` komutu bağlı haritayı (`<H>`) bulur.
       `harita` yolu çalışan motorun deposuna göre çözülür, yani komut bu deponun `yh.py` dosyasıyla verilir; başka
       klasörden `yh --kok <H> …` kullan.
+   6. Sıfır-token erişim izni (`additionalDirectories`): önce kuru koşu `yh --kok <sürücü> proje izin-esitle`, kullanıcı
+      onayıyla `yh --kok <sürücü> proje izin-esitle --uygula` (varsayılan proje-içi `.claude/settings.local.json`; `.bak`
+      yedeği alır, global ayarlara dokunmaz). Böylece yeni proje tek pencerede dosya engeline takılmadan, ama sorulmadan
+      taranmadan erişilebilir olur.
    Sonra: içe aktarma → `yh --kok <H> kapsam` boş → `yh --kok <H> anlik kurulum` → `yh --kok <H> uret` →
    `yh --kok <H> devir`. `yh init` `<harita>/hafiza/` (ders klasörü, `00_INDEX.md`) açar ve ayara `[baglayicilar] hafiza`
    yazar; var olan klasöre dokunmaz, var olan ayara yalnız eksik satırı ekler (planın 7. maddesinde bu adım ayrıca yazılır).
@@ -125,7 +141,7 @@ kaydetme; geçiş ayrı iştir, kişiye söyle. Eksik standart dosyalar (`.yolha
       Kişi yön değişikliği isterse: (1) güncellenen asıl amaç `<H>/.yolharitasi.toml` ve `<proje>/MOTOR.md`'ye işlenir, (2) hedeften sapmış kod/dosyalar silinmeden `arsiv/`'e önerilir (nihai yapı onayından sonra silme sorulur), (3) asıl hedef için gereken dönüşüm maddeleri haritaya P0/P1 olarak eklenir ve sapmış eski maddeler iptal edilir.
       Ağaçtan önce düğüm yoktur: `--dugum` verilmez, soru düğümsüz ertelenir, ağaç adımı kurulum maddesine bağlar
       (K-0154, K-0166). `--dugum` yalnız kurulum maddesi zaten varsa verilir (yeniden koşu).
-   3. **Ağaç** `yh yarim agac --uygula`: koddan alan ve madde (MOT-BAS-2d).
+   3. **Ağaç** `yh yarim agac --uygula`: koddan alan ve madde (MOT-BAS-2d). Alt-dal kilit modu için `[kos] yurutme_kipi = "alt_dal"` ve alt dal başına 3–6 iç adım + `teslimat_kapisi::` kuralı önerilir.
    4. **Taban** `yh yarim taban --tur --uygula --dugum <ID>`: ağaçtan sonra, çünkü alan düğümü ister; build + test + lint +
       tip kişi onayından (onay turu) sonra bir kez çalışır, kırmızılar ilk sorun kayıtları olur; yeniden: `--yeniden` (MOT-BAS-2c).
    5. **Mimari** `yh yarim mimari`: amaç ↔ mimari, `--fikir` kart (MOT-BAS-10a).

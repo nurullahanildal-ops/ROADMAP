@@ -10,7 +10,7 @@ Sınıflar deponun `yerel/siniflar/<ad>/` klasöründe: `ayar.md` (durum, model,
 `sema.json`, `ornekler.jsonl` (10), `sinav.jsonl` (50). `basit_kod` iskelet: yerel çağrılmaz.
 
 Adres makineye özeldir: `YH_YEREL_ADRES` > `~/.yolharitasi/kisi.toml` `[yerel] adres` > aynı dosyada
-`[yerel_servis] lm_studio_adres` (+ `/v1`) > `http://127.0.0.1:1234/v1`.
+`[yerel_servis] yerel_qwen_adres` > `lm_studio_adres` (+ `/v1`) > `http://127.0.0.1:8091/v1`.
 Kip: `[yerel] kip` (kisi.toml, sonra proje ayarı) `json_schema` (varsayılan) ya da `yalniz_json` (sunucu şemalı yanıtı
 desteklemiyorsa: istemde şema, yanıt JSON olarak ayıklanır, şema yine denetlenir).
 
@@ -43,7 +43,7 @@ from .hata import YhHata
 SINIFLAR = ("komut_coz", "ozetle", "sinifla", "bilgi_cikar", "durum_anlat", "metin_donustur")
 ISKELET = ("basit_kod",)
 SINIF_KOKU = DEPO_KOKU / "yerel" / "siniflar"
-VARSAYILAN_ADRES = "http://127.0.0.1:1234/v1"  # localhost IPv6'ya çözülüp beklemesin
+VARSAYILAN_ADRES = "http://127.0.0.1:8091/v1"  # yerel Qwen4-35B-A3B (localhost IPv6'ya çözülüp beklemesin)
 ADRES_ORTAMI = "YH_YEREL_ADRES"
 KIPLER = ("json_schema", "yalniz_json")
 DUSUNME = ("kapali", "acik")  # P39: kapali iken istekte `reasoning_effort: "none"` (Gemma 4 ölçümü: ~3 sn → 0,6 sn)
@@ -266,7 +266,7 @@ def betik(sinif: str, girdi: str) -> dict[str, Any] | None:
 
 
 def _kisi_yerel() -> tuple[dict[str, Any], str]:
-    """(`[yerel]` bölümü, `[yerel_servis] lm_studio_adres`)."""
+    """(`[yerel]` bölümü, `[yerel_servis]` adresi: önce yerel Qwen4, sonra LM Studio)."""
     ev = os.environ.get("YH_EV")
     yol = (Path(ev) if ev else Path.home() / ".yolharitasi") / KISI_AYAR_ADI
     try:
@@ -277,10 +277,14 @@ def _kisi_yerel() -> tuple[dict[str, Any], str]:
         raise YhHata(f"{yol} okunamadı: {e}") from e
     b = ham.get("yerel", {})
     servis = ham.get("yerel_servis", {})
-    lms = str(servis.get("lm_studio_adres", "") if isinstance(servis, dict) else "").strip().rstrip("/")
-    if lms and not lms.endswith("/v1"):  # REST kökü yazılmış: OpenAI uyumlu uç /v1 altında
-        lms += "/v1"
-    return (b if isinstance(b, dict) else {}), lms
+    if isinstance(servis, dict):
+        ham = servis.get("yerel_qwen_adres") or servis.get("qwen_adres") or servis.get("lm_studio_adres")
+        adr = str(ham or "").strip().rstrip("/")
+    else:
+        adr = ""
+    if adr and not adr.endswith("/v1"):  # REST kökü yazılmış: OpenAI uyumlu uç /v1 altında
+        adr += "/v1"
+    return (b if isinstance(b, dict) else {}), adr
 
 
 def ayarlar(ayar: Ayar) -> dict[str, Any]:

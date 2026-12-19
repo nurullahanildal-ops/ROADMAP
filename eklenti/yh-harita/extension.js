@@ -8,7 +8,8 @@ const path = require("path");
 const { kacis } = require("./src/ortak/kacis");
 const { cevapKomutu, durKomutu, yenileUretKomutu, otoYenileci, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, vekilKomutu, kisiVekil, isteKomutu, IKINCI_KOD, ikinciKomutu, ikinciKarar, planKomutu, planYolu, uzakKomutu, kosBaslatKomutu, eylemKomutu, hesapEtiketi, hesapListe, hesapKomutu, bugunTarih } = require("./src/komut");
 const { SURUM_ILK, SURUM_ARALIK, SURUM_ADI, surumKomutu, guncelleKomutu, surumOzet, otoGuncelleKarar, surumMetni, kenarSurum } = require("./src/surum");
-const { projeKomutu, motorVar, projeOzet, projeIslemi, projeDugmeleri, kenarProjeler, motorBolumu, MOTOR_DINLE } = require("./src/proje");
+const { MERKEZ_AD, gruplari, kenarSecici, merkezAgGovde, projeKomutu, motorVar, projeOzet, projeIslemi, projeDugmeleri, kenarProjeler, motorBolumu, MOTOR_DINLE } = require("./src/proje");
+const BL = require("./src/bildirim");
 const { operasyonKomutu, opKontrolKomutu, opOnay, sonJson, opYenileyici } = require("./src/operasyon");
 
 /**
@@ -936,7 +937,16 @@ function kenarPlanDurumu(veri, planVar) {
 }
 
 // Kenar gövdesi: ilk açılışta sayfayla, sonra {govde} iletisiyle gider (sayfa yeniden yüklenmez: tık kaybolmaz, kaydırma kalır).
-function kenarGovde(veri, canli, projeler, surum, planVar) {
+function kenarGovde(veri, canli, projeler, surum, planVar, secim, ekstra) {
+  // ekstra (isteğe bağlı): {bildirim, sohbet, projeAd, gonderiliyor}; yoksa gövde eskisiyle aynıdır
+  const kutu = ekstra ? BL.gelenKutusuHtml(ekstra.bildirim) : "";
+  const soh = ekstra && ekstra.projeAd ? BL.sohbetBolumuHtml(ekstra.sohbet, ekstra.projeAd, ekstra.gonderiliyor) : "";
+  const secici = secim && Array.isArray(projeler) && projeler.length ? kenarSecici(projeler, secim, secim.surucu) : "";
+  if (secim && secim.merkez && Array.isArray(projeler) && projeler.length) {
+    return kenarSurum(surum) + secici + kutu +
+      merkezAgGovde(veri, secim.surucu ? secim.surucu.ad : "Merkez", projeler) +
+      kenarProjeler(projeler) + soh;
+  }
   const p = (veri && veri.pano) || {};
   const y = Number(p.bitis && p.bitis.yuzde != null ? p.bitis.yuzde : 0) || 0;
   const simdi = p.simdi || {};
@@ -945,14 +955,14 @@ function kenarGovde(veri, canli, projeler, surum, planVar) {
   // Tık: harita açılır, o işin tanımı Ayrıntı panelinde gösterilir
   const bag = (kod, ic) => '<a href="#" class="git" data-kod="' + kacis(kod) + '" title="Haritada aç: ' + kacis(kod) + '">' + ic + "</a>";
   const li = sira.map((m) => "<li>" + bag(m.kod, "<b>" + kacis(m.kod) + "</b> " + kacis(m.sade || m.baslik)) + "</li>").join("") || "<li>Sırada iş yok</li>";
-  return kenarSurum(surum) + kenarPlanDurumu(veri, planVar) + "<div><b>%" + y + '</b> tamam</div><div class="iz"><div class="cubuk" style="width:' + y + '%"></div></div>' +
+  return kenarSurum(surum) + secici + kutu + kenarPlanDurumu(veri, planVar) + "<div><b>%" + y + '</b> tamam</div><div class="iz"><div class="cubuk" style="width:' + y + '%"></div></div>' +
     "<h4>Çalışan ajan</h4>" + kenarCanli(canli, p.surucu, Date.now() / 1000) +
     "<h4>Şu anki iş</h4><div>" + (sade ? bag("burada", kacis(sade)) : "Şu an iş yok") + "</div>" +
     "<h4>Senden beklenen</h4>" + kenarBeklenen(p.kisiden) +
-    "<h4>Sıradaki 3 iş</h4><ul>" + li + "</ul>" + kenarProjeler(projeler);
+    "<h4>Sıradaki 3 iş</h4><ul>" + li + "</ul>" + kenarProjeler(projeler) + soh;
 }
 
-function kenarSayfa(veri, ayar, canli, projeler, surum, planVar) {
+function kenarSayfa(veri, ayar, canli, projeler, surum, planVar, secim, ekstra) {
   const nonce = (ayar && ayar.nonce) || "";
   const n = nonce ? ' nonce="' + nonce + '"' : "";
   const kuralCsp = nonce ? '<meta http-equiv="Content-Security-Policy" content="' + csp(nonce, ayar.cspSource) + '">' : "";
@@ -967,15 +977,28 @@ function kenarSayfa(veri, ayar, canli, projeler, surum, planVar) {
     "a.git{color:inherit;text-decoration:none;cursor:pointer}a.git:hover{text-decoration:underline;color:var(--vscode-textLink-foreground)}" +
     ".sade{opacity:.75;font-size:.92em}.canli{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.adim{padding-left:18px;margin:4px 0 0;font-size:.92em}" +
     ".ajan{margin-top:8px}.uyari{color:var(--vscode-editorWarning-foreground,#d7a000);font-weight:600}" +
-    "ul.projeler{list-style:none;padding-left:0}li.proje{margin:4px 0 6px}li.proje .iz,li.proje .cubuk{height:4px}.pdug{display:flex;gap:6px;margin-top:4px}button.pr{padding:2px 8px;font-size:.92em}" +
+    "ul.projeler{list-style:none;padding-left:0}li.proje{margin:4px 0 6px}li.proje .iz,li.proje .cubuk{height:4px}.pdug{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}button.pr{padding:2px 8px;font-size:.92em}" +
+    ".psec{display:flex;flex-direction:column;gap:4px;margin:0 0 10px;padding:6px;border-radius:4px;background:var(--vscode-input-background)}" +
+    ".psel{width:100%;padding:3px 6px;border:1px solid var(--vscode-dropdown-border,transparent);border-radius:3px;color:var(--vscode-dropdown-foreground,var(--vscode-foreground));background:var(--vscode-dropdown-background,var(--vscode-input-background))}" +
+    ".paktif{margin-top:2px}.merkez-kart{margin:8px 0;padding:6px;border-radius:4px;background:var(--vscode-input-background)}.merkez-kart .iz,.merkez-kart .cubuk{height:4px}" +
+    ".gkutu{margin:0 0 10px}button.bkart{display:block;width:100%;text-align:left;margin-top:4px;color:var(--vscode-foreground);background:var(--vscode-input-background)}button.bkart:hover{background:var(--vscode-list-hoverBackground)}" +
+    ".ssohbet{margin-top:12px}.sliste{max-height:220px;overflow:auto;margin:4px 0}.smesaj{margin:4px 0;padding:4px 6px;border-radius:4px;background:var(--vscode-input-background);white-space:pre-wrap;overflow-wrap:anywhere}" +
+    ".sgirdi{width:100%;box-sizing:border-box;margin-top:4px;color:var(--vscode-input-foreground);background:var(--vscode-input-background);border:1px solid var(--vscode-input-border,transparent)}.sbar{display:flex;gap:4px;margin-top:4px}.sbar select{flex:1}" +
     ".nabiz{width:8px;height:8px;border-radius:50%;background:var(--vscode-testing-iconPassed,#2bd576);display:inline-block;animation:n 1.4s infinite}@keyframes n{50%{opacity:.25}}" +
     "</style></head><body>" +
-    '<div id="govde">' + kenarGovde(veri, canli, projeler, surum, planVar) + "</div>" +
+    '<div id="govde">' + kenarGovde(veri, canli, projeler, surum, planVar, secim, ekstra) + "</div>" +
     '<div class="dugmeler"><button id="ac">Haritayı aç</button><button id="yenile" class="ikincil" title="Haritayı yeniden üretir (not değişince kendisi de yenilenir)">↻ Yenile</button></div>' +
     "<script" + n + ">const v=acquireVsCodeApi(),y=document.getElementById('yenile');document.getElementById('ac').addEventListener('click',()=>v.postMessage({komut:'ac'}));" +
-    "document.addEventListener('click',(e)=>{const b=e.target.closest&&e.target.closest('button.pr');if(b){v.postMessage({komut:b.getAttribute('data-komut'),ad:b.getAttribute('data-ad')});return;}const a=e.target.closest&&e.target.closest('a.git');if(!a)return;e.preventDefault();v.postMessage({komut:'goster',kod:a.getAttribute('data-kod')});});" +
+    "document.addEventListener('click',(e)=>{const s=e.target.closest&&e.target.closest('button[data-sohbet]');if(s){yolla(s.getAttribute('data-sohbet')==='yeni');return;}const b=e.target.closest&&e.target.closest('button.pr');if(b){const k=b.getAttribute('data-komut'),o={komut:k,ad:b.getAttribute('data-ad')};if(k==='bildirimeGit'){o.kod=b.getAttribute('data-kod');o.tur=b.getAttribute('data-tur');}v.postMessage(o);return;}const a=e.target.closest&&e.target.closest('a.git');if(!a)return;e.preventDefault();v.postMessage({komut:'goster',kod:a.getAttribute('data-kod')});});" +
+    "document.addEventListener('change',(e)=>{const t=e.target,s=t&&t.getAttribute&&t.getAttribute('data-sec');if(s==='grup')v.postMessage({komut:'grupsec',grup:t.value});else if(s==='proje')v.postMessage({komut:'projesec',ad:t.value});});" +
+    // Sohbet taslağı proje başına saklanır: gövde yenilenince silinmez, başka projeye taşınmaz
+    "const T=Object.assign({},(v.getState&&v.getState()||{}).taslak),el=(i)=>document.getElementById(i),sakla=()=>v.setState&&v.setState({taslak:T});" +
+    "const geri=()=>{const g=el('yh-sohbet-girdi');if(g&&g.getAttribute)g.value=T[g.getAttribute('data-proje')]||'';};geri();" +
+    "const yolla=(yeni)=>{const g=el('yh-sohbet-girdi'),d=document.querySelector('[data-sohbet=gonder]'),m=el('yh-sohbet-motor');if(!g||!g.value.trim()||!d||d.disabled)return;v.postMessage({komut:'sohbetGonder',proje:g.getAttribute('data-proje'),metin:g.value,motor:m&&m.value,yeni});delete T[g.getAttribute('data-proje')];g.value='';sakla();};" +
+    "document.addEventListener('input',(e)=>{const g=e.target;if(g&&g.id==='yh-sohbet-girdi'){T[g.getAttribute('data-proje')]=g.value;sakla();}});" +
+    "document.addEventListener('keydown',(e)=>{if(e.ctrlKey&&e.key==='Enter'&&e.target&&e.target.id==='yh-sohbet-girdi'){e.preventDefault();yolla(false);}});" +
     "y.addEventListener('click',()=>{y.disabled=true;y.textContent='Yenileniyor…';v.postMessage({komut:'yenile'});});" +
-    "let son='';window.addEventListener('message',(e)=>{const d=e.data||{};if(typeof d.govde==='string'&&d.govde!==son){son=d.govde;document.getElementById('govde').innerHTML=son;}" +
+    "let son='';window.addEventListener('message',(e)=>{const d=e.data||{};if(typeof d.govde==='string'&&d.govde!==son){son=d.govde;const a=document.activeElement,odak=a&&a.id==='yh-sohbet-girdi';document.getElementById('govde').innerHTML=son;geri();if(odak){const g=el('yh-sohbet-girdi');if(g)g.focus();}}" +
     "if(d.yenilendi){y.disabled=false;y.textContent='↻ Yenile';}});</script>" +
     "</body></html>";
 }
@@ -993,7 +1016,18 @@ function activate(context, vscode, calistir) {
   let panel = null;
   let sonbak = null;
   const durum = context.workspaceState || null;
-  const kok = () => projeKoku(vscode.workspace.workspaceFolders);
+  const anaKok = () => projeKoku(vscode.workspace.workspaceFolders);
+  let aktifKok = (durum && durum.get && durum.get("yh.aktifKok")) || "";
+  if (aktifKok && !fs.existsSync(aktifKok)) aktifKok = "";
+  let aktifGrup = (durum && durum.get && durum.get("yh.aktifGrup")) || "";
+  let aktifAd = (durum && durum.get && durum.get("yh.aktifAd")) || "";
+  let merkezModu = !!(durum && durum.get && durum.get("yh.merkezModu"));
+  let dosyaKontrol = null;
+  const kok = () => (aktifKok && fs.existsSync(aktifKok) ? aktifKok : anaKok());
+  const surucuBilgi = () => {
+    const ak = anaKok();
+    return ak ? { ad: tomlDeger(path.join(ak, ".yolharitasi.toml"), "proje", "ad") || path.basename(ak), kok: ak } : null;
+  };
   const canliGonder = () => { // CANLI.md son adımlar (MOT-HRT-21a): çekmece okur, dosya değişince yenilenir
     if (!panel) return;
     const k = kok();
@@ -1233,6 +1267,7 @@ function activate(context, vscode, calistir) {
     // Çekim hatasında panel son başarılı veriyi "eski" diye gösterir, sahte durum çizmez.
     let opSonBasarili = 0;
     const opYen = opYenileyici((bitti) => {
+      const k = kok();
       calistir(k, operasyonKomutu(k), (err, out, errout) => {
         const model = err ? null : sonJson(out);
         if (model && model.genel) opSonBasarili = Date.now();
@@ -1243,6 +1278,7 @@ function activate(context, vscode, calistir) {
     let opKontrolSuruyor = false; // aynı anda tek kontrol: çift tık / ikinci düğme yeni komut açmaz
     const opSonuc = (ok, metin, ek) => { if (panel) panel.webview.postMessage({ opsonuc: Object.assign({ ok: !!ok, metin: String(metin || "") }, ek || {}) }); };
     if (panel.webview.onDidReceiveMessage) panel.webview.onDidReceiveMessage((m) => {
+      const k = kok();
       if (m && m.opyenile) { opYen.tetikle(true); return; } // Canlı operasyon: Yenile / ilk açılış
       if (m && m.opkontrol) { // Canlı operasyon kontrolü: doğrula, gerekiyorsa onay al, `yh operasyon kontrol`
         const c = m.opkontrol;
@@ -1492,7 +1528,7 @@ function activate(context, vscode, calistir) {
         vscode.window.showTextDocument(doc, { selection: new vscode.Range(b.satir, 0, b.satir, 0) }));
     });
     // kos_canli.json her ajan adımında değişir: tüm veri değil yalnız canlı bant gider (yazılan cevap silinmesin)
-    const canliHafif = () => { if (panel) panel.webview.postMessage({ canli: canliKod(k, Date.now() / 1000), canlidurum: canliDurum(k, Date.now() / 1000) }); };
+    const canliHafif = () => { const k = kok(); if (panel) panel.webview.postMessage({ canli: canliKod(k, Date.now() / 1000), canlidurum: canliDurum(k, Date.now() / 1000) }); };
     // kos_canli.json her adımda değişir: canlı bant hemen, operasyon modeli en çok 4 sn'de bir (opYenileyici sınırlar)
     const canliVeOp = () => { canliHafif(); opYen.tetikle(); };
     const izleyiciler = ["harita.json", "kos_canli.json", "CANLI.md", "ekip_esler.json", "kos_dur_istegi", "duraklat/*.json"].map((ad) => {
@@ -1513,24 +1549,133 @@ function activate(context, vscode, calistir) {
     // İlk çizim (ve görünüm yeniden açılınca) tam sayfa; sonrası yalnız gövde iletisi: sayfa yeniden yüklenmez,
     // ajan adımlarında tık kaybolmaz. Art arda gelen dosya olayları 150 ms'de tek çizimde birleşir.
     let kenarYuklu = false, kenarZ = null;
+    // Gelen kutusu (bütün projeler) ve açık projenin sohbeti
+    let bildirimVeri = null, sohbetVeri = null, sohbetKok = "", bildirimSuruyor = false, bildirimIlk = true, zil = null;
+    const gorulen = new Set(), gonderilen = new Set();
+    const yhVar = (k) => !!(k && fs.existsSync(path.join(k, ".yolharitasi.toml")));
+    const ekstraVeri = () => {
+      const ak = anaKok();
+      if (!ak || !motorVar(ak)) return undefined; // [[motor]] yoksa kokpit eskisi gibi
+      const k = kok(), sb = surucuBilgi();
+      return { bildirim: bildirimVeri, sohbet: sohbetKok === k ? sohbetVeri : null,
+        projeAd: yhVar(k) ? ((!merkezModu && aktifAd) || (sb ? sb.ad : "")) : "", gonderiliyor: gonderilen.has(k) };
+    };
+    const sohbetTazele = () => {
+      const ak = anaKok(), k = kok();
+      if (!gorunum || !ak || !motorVar(ak) || !yhVar(k)) return;
+      calistir(k, BL.sohbetOkuKomutu(k), (err, out) => {
+        const s = err ? null : BL.sohbetOzet(out);
+        if (!s || k !== kok()) return; // cevap gelmeden proje değiştiyse atılır
+        sohbetKok = k; sohbetVeri = s;
+        if (s.okunmamis && gorunum.visible !== false && !gonderilen.has(k)) calistir(k, BL.sohbetOkunduKomutu(k), () => {});
+        kenarCiz(false);
+      });
+    };
+    const zilYaz = () => {
+      const n = bildirimVeri ? bildirimVeri.bildirimler.length : 0;
+      if (!zil && n && vscode.window.createStatusBarItem) {
+        zil = vscode.window.createStatusBarItem(vscode.StatusBarAlignment ? vscode.StatusBarAlignment.Left : 1, 0);
+        zil.command = "yh.kenar.focus"; zil.tooltip = "yh: gelen kutusu";
+        context.subscriptions.push(zil);
+      }
+      if (!zil) return;
+      if (n) { zil.text = "🔔 " + n; zil.show(); } else zil.hide();
+    };
+    const bildirimeGit = (ad, kod, tur) => { // hedef kök her zaman kendi listemizden, iletiden değil
+      const b = bildirimVeri && bildirimVeri.bildirimler.find((x) => x.proje === ad && String(x.kod || "") === String(kod || "") && x.tur === tur);
+      if (!b || !b.kok || !fs.existsSync(b.kok)) return;
+      projeDegistir({ ad: b.proje, kok: b.kok, grup: b.grup });
+      if (vscode.commands.executeCommand) vscode.commands.executeCommand("yh.kenar.focus");
+      if (b.tur === "soru" || b.tur === "onay") gosterGonder(b.kod || "burada");
+    };
+    const bildirimTazele = () => {
+      const k = anaKok();
+      if (bildirimSuruyor || !yhVar(k) || !motorVar(k)) return;
+      bildirimSuruyor = true;
+      calistir(k, BL.bildirimKomutu(k), (err, out) => {
+        bildirimSuruyor = false;
+        const l = err ? null : BL.bildirimOzet(out);
+        if (!l) return;
+        bildirimVeri = l;
+        BL.yeniBildirimler(gorulen, l.bildirimler, bildirimIlk).slice(0, 3).forEach((b) => {
+          if (!vscode.window.showInformationMessage) return;
+          const dugme = "Projeye Geç & Yanıtla";
+          Promise.resolve(vscode.window.showInformationMessage("yh: [" + b.proje + "] " + b.baslik + ": " + b.ozet, dugme))
+            .then((s) => { if (s === dugme) bildirimeGit(b.proje, b.kod, b.tur); });
+        });
+        bildirimIlk = false;
+        zilYaz();
+        kenarCiz(false);
+        const kk = kok(), ad = (!merkezModu && aktifAd) || "";
+        if (l.calisanlar.includes(ad) || l.bildirimler.some((b) => b.kok === kk && (b.tur === "sohbet" || b.tur === "hata")) || (sohbetVeri && sohbetVeri.durum === "calisiyor")) sohbetTazele();
+      });
+    };
+    const sohbetGonder = (m) => {
+      const k = kok(), e = ekstraVeri();
+      if (!e || m.proje !== e.projeAd || gonderilen.has(k)) return; // taslağın yazıldığı proje hâlâ açık olmalı
+      const args = BL.sohbetGonderKomutu(k, m.metin, { motor: m.motor, yeni: !!m.yeni });
+      if (!args) return;
+      gonderilen.add(k); kenarCiz(false);
+      calistir(k, args, (err, out, errout) => {
+        gonderilen.delete(k);
+        if (err) vscode.window.showWarningMessage("yh: sohbet gönderilemedi: " + komutHatasi(err, out, errout).slice(0, 200));
+        sohbetTazele(); bildirimTazele(); kenarCiz(false);
+      }, undefined, { sure: UZUN_SURE });
+      setTimeout(sohbetTazele, 1500); // kişinin mesajı yanıt beklenirken de görünür
+    };
+    const secimDurum = () => {
+      const sb = surucuBilgi();
+      return {
+        grup: aktifGrup || "merkez",
+        ad: merkezModu ? MERKEZ_AD : (aktifAd || (sb ? sb.ad : "")),
+        merkez: merkezModu,
+        surucu: sb,
+      };
+    };
     const kenarCiz = (tam) => {
       kenarZ = null;
       if (!gorunum) return;
-      const k = kok();
+      const k = merkezModu ? anaKok() : kok();
       const tomlVar = !!(k && fs.existsSync(path.join(k, ".yolharitasi.toml")));
       const haritaYol = k ? path.join(durumDizini(k), "harita.json") : "";
       const haritaVar = !!(haritaYol && fs.existsSync(haritaYol));
       const planVar = !tomlVar ? false : (haritaVar ? true : "harita_eksik");
       const veri = (haritaYol && jsonOku(haritaYol)) || {}, cd = canliDurum(k, Date.now() / 1000);
+      const secim = secimDurum();
       if (tam || !kenarYuklu || !gorunum.webview.postMessage) {
         kenarYuklu = true;
-        gorunum.webview.html = kenarSayfa(veri, { nonce: nonceUret(), cspSource: gorunum.webview.cspSource || "" }, cd, projeler, surum, planVar);
-      } else gorunum.webview.postMessage({ govde: kenarGovde(veri, cd, projeler, surum, planVar) });
+        gorunum.webview.html = kenarSayfa(veri, { nonce: nonceUret(), cspSource: gorunum.webview.cspSource || "" }, cd, projeler, surum, planVar, secim, ekstraVeri());
+      } else gorunum.webview.postMessage({ govde: kenarGovde(veri, cd, projeler, surum, planVar, secim, ekstraVeri()) });
     };
     const kenarYaz = () => { if (gorunum && !kenarZ) kenarZ = setTimeout(() => kenarCiz(false), 150); };
     const kenarBitti = () => { kenarCiz(false); if (gorunum && kenarYuklu && gorunum.webview.postMessage) gorunum.webview.postMessage({ yenilendi: true }); };
+    const projeDegistir = (hedef) => {
+      if (!hedef) return;
+      const ak = anaKok();
+      const sb = surucuBilgi();
+      merkezModu = !!hedef.merkez;
+      aktifKok = hedef.merkez ? ak : (hedef.kok || ak);
+      aktifAd = hedef.merkez ? MERKEZ_AD : String(hedef.ad || (sb ? sb.ad : ""));
+      if (hedef.grup) aktifGrup = String(hedef.grup);
+      if (durum && durum.update) {
+        durum.update("yh.aktifKok", aktifKok);
+        durum.update("yh.aktifAd", aktifAd);
+        durum.update("yh.aktifGrup", aktifGrup);
+        durum.update("yh.merkezModu", merkezModu);
+      }
+      if (dosyaKontrol && typeof dosyaKontrol.projeSec === "function") {
+        dosyaKontrol.projeSec({ ad: hedef.merkez ? (sb ? sb.ad : path.basename(aktifKok)) : hedef.ad, kok: aktifKok });
+      }
+      if (panel) {
+        panel.title = hedef.merkez ? "yh Harita · ★ Varez-Merkez" : ("yh Harita · " + (hedef.ad || path.basename(aktifKok)));
+        gonder();
+      }
+      durumYenile();
+      kenarCiz(false);
+      sohbetTazele();
+    };
     const projeTazele = () => {
-      const k = kok();
+      const k = anaKok();
       if (!gorunum || projeSuruyor || !k || !motorVar(k)) return;
       projeSuruyor = true;
       calistir(k, projeKomutu(k), (err, out) => {
@@ -1590,13 +1735,46 @@ function activate(context, vscode, calistir) {
               kenarYaz();
             }, undefined, { sure: UZUN_SURE });
           }
-          const pi = projeIslemi(m, projeler);
-          if (pi) projeYap(pi);
+          if (m && m.komut === "sohbetGonder") sohbetGonder(m);
+          if (m && m.komut === "bildirimeGit") bildirimeGit(m.ad, m.kod, m.tur);
+          const pi = projeIslemi(m, projeler, surucuBilgi());
+          if (pi) {
+            if (pi.is === "grupsec") {
+              const gs = gruplari(projeler, surucuBilgi());
+              const g = gs.find((x) => x.anahtar === pi.grup) || gs[0];
+              if (g && g.ogeler.length) {
+                const ilk = g.ogeler[0];
+                projeDegistir({
+                  ad: ilk.ad,
+                  kok: ilk.kok || anaKok(),
+                  grup: g.anahtar,
+                  merkez: !!ilk.merkez,
+                });
+              } else {
+                aktifGrup = pi.grup;
+                if (durum && durum.update) durum.update("yh.aktifGrup", aktifGrup);
+                kenarCiz(false);
+              }
+            } else if (pi.is === "sec") {
+              projeDegistir({ ad: pi.ad, kok: pi.kok, merkez: !!pi.merkez });
+            } else if (pi.is === "dosya") {
+              if (dosyaKontrol && typeof dosyaKontrol.projeSec === "function") {
+                dosyaKontrol.projeSec({ ad: pi.ad, kok: pi.kok });
+              }
+              if (vscode.commands && vscode.commands.executeCommand) {
+                vscode.commands.executeCommand("yh.dosyalar.focus");
+              }
+            } else {
+              projeYap(pi);
+            }
+          }
         });
         if (g.onDidChangeVisibility) g.onDidChangeVisibility(() => { if (g.visible) kenarCiz(true); }); // gizliyken kaçan iletiler: tam çizim
         if (g.onDidDispose) g.onDidDispose(() => { gorunum = null; kenarYuklu = false; });
         kenarCiz(true);
         projeTazele();
+        bildirimTazele();
+        sohbetTazele();
       },
     }, { webviewOptions: { retainContextWhenHidden: true } }));
     const k0 = kok();
@@ -1611,10 +1789,13 @@ function activate(context, vscode, calistir) {
     const nabiz = setInterval(() => { if (gorunum && kok() && canliDurum(kok(), Date.now() / 1000).canli) kenarYaz(); }, 30000);
     if (nabiz.unref) nabiz.unref();
     context.subscriptions.push({ dispose: () => clearInterval(nabiz) });
+    const bIlk = setTimeout(bildirimTazele, 3000), bNabiz = setInterval(bildirimTazele, 15000);
+    [bIlk, bNabiz].forEach((z) => { if (z.unref) z.unref(); });
+    context.subscriptions.push({ dispose: () => { clearTimeout(bIlk); clearInterval(bNabiz); } });
   }
   if (vscode.window.createTreeView && vscode.EventEmitter) { // Dosya Merkezi (EKO-KPT-5a): açık proje + bağlı projeler
-    require("./src/dosya").kaydet(context, vscode, () => new Promise((coz) => {
-      const k = kok(), acik = k ? [{ ad: path.basename(k), kok: k }] : [];
+    dosyaKontrol = require("./src/dosya").kaydet(context, vscode, () => new Promise((coz) => {
+      const k = anaKok(), acik = k ? [{ ad: path.basename(k), kok: k }] : [];
       if (!k || !motorVar(k)) { coz(acik); return; }
       calistir(k, projeKomutu(k), (err, out) => coz(acik.concat((err ? null : projeOzet(out)) || [])));
     }));
@@ -1635,4 +1816,4 @@ function activate(context, vscode, calistir) {
 
 function deactivate() {}
 
-module.exports = { projeKoku, haritaDizini, durumDizini, baslatMetni, kenarBeklenen, motorBolumu, projeIslemi, uzakKomutu, kosOzeti, projeKomutu, motorVar, projeOzet, kenarProjeler, dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciKomutu, ikinciKarar, planKomutu, planYolu, kosBaslatKomutu, kenarGovde, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu, surumKomutu, guncelleKomutu, surumOzet, kenarSurum, otoGuncelleKarar, komutHatasi, vekilKomutu, kisiVekil };
+module.exports = { MERKEZ_AD, gruplari, kenarSecici, merkezAgGovde, projeKoku, haritaDizini, durumDizini, baslatMetni, kenarBeklenen, motorBolumu, projeIslemi, uzakKomutu, kosOzeti, projeKomutu, motorVar, projeOzet, kenarProjeler, dosyaYolu, uretSirasi, UZUN_SURE, otoYenileci,geriBaglar, geriOnbellekYeni, bagAdlari, bagCoz, kenarCanli, canliDurum, pidYasiyor, beyinIndeks, notAra, okuyucuYolu, notYolu, notSadelestir, notOku, KAYNAK, MOTOR, ozet, eskiMi, yenileKomutu, kenarSayfa, kacis, anlik, sonBakisFark, bildirimMetni, activate, deactivate, sayfa, csp, nonceUret, canliKod, bul, durumMetni, cevapKomutu, durKomutu, yenileUretKomutu, KOS_ISLEM, kosIslemKomutu, kosIslemOnay, duraklatKomutu, duraklatilanlar, isteKomutu, eylemKomutu, ikinciKomutu, ikinciKarar, planKomutu, planYolu, kosBaslatKomutu, kenarGovde, bugunTarih, pyBaslat, hesapEtiketi, hesapListe, hesapKomutu, surumKomutu, guncelleKomutu, surumOzet, kenarSurum, otoGuncelleKarar, komutHatasi, vekilKomutu, kisiVekil };

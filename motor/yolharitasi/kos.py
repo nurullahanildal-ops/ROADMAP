@@ -735,6 +735,15 @@ def paket(ayar: Ayar, h: Harita, m: Madde, oturum: str = "") -> str:
             " (onay turu kişideyse çıkış: durum: soru)"
         )
     st += [x[:200] for x in koruma.onceki_iz(ayar, m)]
+    if m_dosyalar := dosyalar(m):
+        from . import dal_bekci
+
+        with contextlib.suppress(Exception):
+            for _u in dal_bekci.cakisma_denetle(ayar, m_dosyalar)[:3]:
+                st.append(
+                    f"dal uyarısı: {', '.join(_u['dosyalar'][:3])} zaten {_u['dal']} (+{_u['onde']}) dalında değişmiş; "
+                    "önce `yh dal-bekci tasi` ile kontrol et"
+                )
     from . import ara as _ara
 
     st += [f"ara kayıt: {x[:200]}" for x in _ara.oku(ayar, m.id)[-12:]]  # MOT-KOS-52c: yeni oturum kaldığı yerden sürer

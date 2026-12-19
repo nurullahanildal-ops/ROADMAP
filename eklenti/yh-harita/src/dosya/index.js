@@ -124,6 +124,14 @@ function kaydet(context, vscode, projeler) {
     "yh.dosya.yenile": () => ciz(),
   };
 
+  const projeSec = (hedef) => {
+    const gec = agac.kokler([hedef])[0];
+    if (!gec) return false;
+    durum.proje = gec; durum.ara = ""; durum.tur = ""; secili = "";
+    ciz();
+    return true;
+  };
+
   gorunum = vscode.window.createTreeView(GORUNUM, { treeDataProvider: saglayici, showCollapseAll: true });
   gorunum.onDidChangeSelection((e) => {
     const d = e.selection && e.selection[0];
@@ -131,7 +139,7 @@ function kaydet(context, vscode, projeler) {
   });
   context.subscriptions.push(gorunum, degisti,
     ...Object.keys(komutlar).map((k) => vscode.commands.registerCommand(k, komutlar[k])));
-  return { saglayici, durum, komutlar: Object.keys(komutlar) };
+  return { saglayici, durum, komutlar: Object.keys(komutlar), projeSec };
 }
 
 module.exports = { kaydet, GORUNUM };

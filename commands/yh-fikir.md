@@ -38,7 +38,7 @@ Plan mode'da (salt okuma):
    - CEVAP / OTONOM: sorma, o cevabı kullan.
    - SOR gelenleri tek turda AskUserQuestion ile sor. Cevaplar plana yazılır; `yh karar` henüz çalışmaz.
 6. Planı `ExitPlanMode` ile sun: başlık, amaç, kabul, boyut, alan, durulan basamak, öneri listesi ve seçilen öneriler, yapı taslağı
-   (dallar ve maddeler; yalnız seçilen önerilerden), soru cevapları. Onay yoksa hiçbir şey yazılmaz.
+   (alt dallar 3–6 iç adım + zorunlu `teslimat_kapisi::`; >6 adımsa 2 sıralı alt dala bölünür; yalnız seçilen önerilerden), soru cevapları. Onay yoksa hiçbir şey yazılmaz.
 
 Onaydan sonra (yazım):
 7. Her cevap: `yh karar "<soru>" --cevap "<cevap>" --konu fikir`.

@@ -38,7 +38,7 @@ from .hata import YhHata
 if TYPE_CHECKING:
     from .ayar import Ayar
 
-MOTORLAR = ("claude", "gemini", "codex", "opencode", "oto")
+MOTORLAR = ("claude", "gemini", "codex", "opencode", "direct_http", "oto")
 VARSAYILAN_MOTOR = "oto"
 MODEL_SINIFLARI = ("haiku", "sonnet", "opus")
 ISTEM_SINIRI = 30000  # Windows komut satırı 32767 karakter; OpenCode istemi argümandan alır
@@ -338,6 +338,43 @@ def _kisa_secim_nedeni(neden: str) -> str:
     return s.split(" (atlanan:", 1)[0].strip()[:80]
 
 
+class DirectHttpMotoru:
+    """OpenCode'suz doğrudan loopback HTTP yerel işçi (`127.0.0.1:8091` Qwen4 + `DirectToolLoop`)."""
+
+    ad = "direct_http"
+    istem_stdin = True
+
+    def __init__(self) -> None:
+        self._adaptor = ClaudeAdaptoru()
+
+    def komut(self, ayar: Ayar, istem: str, model: str, efor: str) -> list[str]:
+        import sys
+
+        pol = _politika(ayar)
+        hedef_model = model if (model and model not in MODEL_SINIFLARI) else pol.yerel_http_model
+        return [
+            sys.executable,
+            "-m",
+            "yh_ajan.yerel_dongu",
+            "--adres",
+            pol.yerel_http_adres,
+            "--model",
+            hedef_model,
+            "--kok",
+            str(Path(ayar.kod_kok).resolve()),
+            "--efor",
+            efor or "medium",
+            "--tur",
+            _gorev_turu(istem),
+        ]
+
+    def satir_olaylari(self, satir: str, durum: dict[str, Any]) -> list[AjanOlay]:
+        return self._adaptor.satir_coz(satir, durum)
+
+    def cikti_ayikla(self, cikti: str) -> AjanCiktisi:
+        return ClaudeMotoru().cikti_ayikla(cikti)
+
+
 def motor_sec_ayrinti(ayar: Ayar, istem: str = "") -> tuple[AjanMotoru, str, str]:
     """`(motor, secili_model, secim_neden)` döner. Sabit motorda `secili_model` ve `secim_neden` boştur."""
     ad = str(_kos(ayar).get("motor", VARSAYILAN_MOTOR)).strip().lower() or VARSAYILAN_MOTOR
@@ -378,9 +415,9 @@ def oto_motor_sec_karar(
         istek,
         pol,
         KotaDefteri(),
-        arac_dogrulayici=lambda m, mdl: m == "opencode" and mdl in yeterli_oc,
+        arac_dogrulayici=lambda m, mdl: (m == "opencode" and mdl in yeterli_oc) or (m == "direct_http" and bool(mdl)),
     )
-    if karar.secilen is not None and karar.secilen.motor in ("claude", "gemini", "codex", "opencode"):
+    if karar.secilen is not None and karar.secilen.motor in ("claude", "gemini", "codex", "opencode", "direct_http"):
         return (
             motor_adla(karar.secilen.motor, "[kos] motor"),
             karar.secilen.model,
@@ -411,7 +448,9 @@ def motor_adla(ad: str, kaynak: str = "motor") -> AjanMotoru:
         return CodexMotoru()
     if ad == "opencode":
         return OpencodeMotoru()
-    raise YhHata(f"{kaynak} = {ad!r} tanınmıyor (claude | gemini | codex | opencode | oto)")
+    if ad == "direct_http":
+        return DirectHttpMotoru()
+    raise YhHata(f"{kaynak} = {ad!r} tanınmıyor (claude | gemini | codex | opencode | direct_http | oto)")
 
 
 def claude_bicimi(c: AjanCiktisi, ham: str) -> str:

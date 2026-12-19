@@ -1,106 +1,61 @@
-"""VAREZ + Yol Haritası tek ortak AI ajan yürütme çekirdeği (`yh_ajan`).
+"""Geriye uyumluluk yönlendiricisi (shim): tek kaynak `01-VAREZ-BEYIN/varez_beyin`.
 
-Desteklenen sağlayıcılar:
-- `claude`      — Claude Code CLI (`claude -p --output-format stream-json`)
-- `gemini`      — Antigravity Gemini 4 CLI (`agy -p`) veya resmi `gemini` CLI
-- `codex`       — OpenAI Codex CLI (`codex exec --json -`)
-- `opencode`    — OpenCode CLI (`opencode run --format json`, OmniRoute + yerel modeller)
-- `direct_http` — Loopback OpenAI-uyumlu HTTP (`127.0.0.1:8091` Qwen4, `1234` LM Studio, `20128` OmniRoute)
+`yh_ajan` ve `yh_ajan.<alt>` içe aktarmaları doğrudan `sys.modules` üzerinden
+`varez_beyin` modül nesnelerine takma ad (alias) olarak bağlanır; böylece iki taraf
+aynı kota defterini, yönlendiriciyi ve test yamalarını (`mock.patch`) paylaşır.
 """
 
-from .adaptorler import (
-    ClaudeAdaptoru,
-    CodexAdaptoru,
-    DirectHTTPAdaptoru,
-    GeminiAdaptoru,
-    OpenCodeAdaptoru,
-    adaptor_al,
-    claude_stream_json_cevir,
-)
-from .guvenlik import YasakYolBekcisi, arac_yolu_bul, gizli_icerir_mi, guvenli_calistir, temiz_ortam
-from .kota import KotaDefteri, ev_dizini, kasa_anahtar_oku, kisi_ayar_oku
-from .secici import (
-    SaglikOnbellegi,
-    YetenekDefteri,
-    adaylari_puanla,
-    canli_yerel_uc_bul,
-    gorev_profili_cikar,
-    yerel_llm_sinifla,
-)
-from .tipler import (
-    CLI_MOTORLAR,
-    DIS_KATMANLAR,
-    GUVENILIR_CLI_MOTORLAR,
-    IS_TURLERI,
-    KADEMELER,
-    KATMAN_SIRASI,
-    MOTORLAR,
-    SOZLESME_SURUMU,
-    VARSAYILAN_OTO_SIRA,
-    YEREL_KATMANLAR,
-    AdaySkoru,
-    AjanHatasi,
-    AjanIstegi,
-    AjanOlay,
-    AjanSonucu,
-    GorevProfili,
-    OlayDinleyici,
-    RotaAdayi,
-    RotaKarari,
-    SaglayiciAdaptoru,
-    SaglayiciDurumu,
-)
-from .yerel_dongu import DirectToolLoop
-from .yonlendirici import YonlendirmePolitikasi, calistir, devir_paketi_hazirla, rotala, yokla_hepsi
+from __future__ import annotations
 
-__all__ = [
-    "CLI_MOTORLAR",
-    "DIS_KATMANLAR",
-    "GUVENILIR_CLI_MOTORLAR",
-    "IS_TURLERI",
-    "KADEMELER",
-    "KATMAN_SIRASI",
-    "MOTORLAR",
-    "SOZLESME_SURUMU",
-    "VARSAYILAN_OTO_SIRA",
-    "YEREL_KATMANLAR",
-    "AdaySkoru",
-    "AjanHatasi",
-    "AjanIstegi",
-    "AjanOlay",
-    "AjanSonucu",
-    "ClaudeAdaptoru",
-    "CodexAdaptoru",
-    "DirectHTTPAdaptoru",
-    "DirectToolLoop",
-    "GeminiAdaptoru",
-    "GorevProfili",
-    "KotaDefteri",
-    "OlayDinleyici",
-    "OpenCodeAdaptoru",
-    "RotaAdayi",
-    "RotaKarari",
-    "SaglayiciAdaptoru",
-    "SaglayiciDurumu",
-    "SaglikOnbellegi",
-    "YasakYolBekcisi",
-    "YetenekDefteri",
-    "YonlendirmePolitikasi",
-    "adaylari_puanla",
-    "adaptor_al",
-    "arac_yolu_bul",
-    "calistir",
-    "canli_yerel_uc_bul",
-    "claude_stream_json_cevir",
-    "devir_paketi_hazirla",
-    "ev_dizini",
-    "gizli_icerir_mi",
-    "gorev_profili_cikar",
-    "guvenli_calistir",
-    "kasa_anahtar_oku",
-    "kisi_ayar_oku",
-    "rotala",
-    "temiz_ortam",
-    "yerel_llm_sinifla",
-    "yokla_hepsi",
-]
+import importlib
+import os
+import sys
+from pathlib import Path
+
+_ALT_MODULLER = (
+    "tipler",
+    "guvenlik",
+    "kota",
+    "adaptorler",
+    "secici",
+    "yerel_dongu",
+    "yonlendirici",
+    "angarya",
+    "hafiza_kilit",
+    "sureklilik",
+    "kopru",
+)
+
+
+def _beyin_kok_bul() -> Path:
+    env_yol = os.environ.get("VAREZ_BEYIN_KOK", "").strip()
+    adaylar: list[Path] = []
+    if env_yol:
+        adaylar.append(Path(env_yol))
+    # .../00-YOL-HARITASI/ROADMAP/motor/yh_ajan/__init__.py -> .../01-VAREZ-BEYIN
+    bura = Path(__file__).resolve()
+    if len(bura.parents) > 4:
+        adaylar.append(bura.parents[4] / "01-VAREZ-BEYIN")
+    adaylar.append(Path("C:/VAREZ-SIRKET/01-VAREZ-BEYIN"))
+    for aday in adaylar:
+        if (aday / "varez_beyin" / "__init__.py").is_file():
+            return aday
+    raise ImportError("varez_beyin paketi bulunamadı (01-VAREZ-BEYIN veya VAREZ_BEYIN_KOK kontrol et)")
+
+
+_KOK = _beyin_kok_bul()
+_KOK_STR = str(_KOK)
+if _KOK_STR not in sys.path:
+    sys.path.insert(0, _KOK_STR)
+
+_VB = importlib.import_module("varez_beyin")
+
+for _ad in _ALT_MODULLER:
+    _mod = importlib.import_module(f"varez_beyin.{_ad}")
+    sys.modules[f"{__name__}.{_ad}"] = _mod
+    globals()[_ad] = _mod
+
+__all__ = list(getattr(_VB, "__all__", ()))
+for _isim in __all__:
+    if hasattr(_VB, _isim):
+        globals()[_isim] = getattr(_VB, _isim)

@@ -27,7 +27,11 @@ listesi olmayan alt madde üst satırınkini alır) ·
 `| sonra: 1a, 2` (açık sıra) · `| paralel` (kardeş sırası yok). Alt maddeler varsayılan olarak bir önceki kardeşi bekler:
 dosyaları ayrı iki iş bağımsız değildir. Paralellik dallardan gelir: işi dosya sahipliğine göre üst maddelere (şerit) böl,
 dalın içi sıralı kalsın. `yh fikir yerlestir` dal başına eş zamanlı ajan ve hızlanmayı söyler; eşik altıysa
-uyarır (`yh kos plan --serit F-NNNN` ayrıntı). Sıcak dosya (dalda ≥ 3 iş) için toplama maddesi önerisine uy. `dogrula` olmayan / soyuna / döngülü başvuruyu eksik sayar. Sonra `yh fikir dogrula F-NNNN` (depolar GitHub'dan doğrulanır; uydurma depo yakalanır) ve
+uyarır (`yh kos plan --serit F-NNNN` ayrıntı). Sıcak dosya (dalda ≥ 3 iş) için toplama maddesi önerisine uy. `dogrula` olmayan / soyuna / döngülü başvuruyu eksik sayar.
+
+**Alt-dal (atomik teslimat paketi) kuralı:** Her alt dal (`- 1 …` üst maddesi) en fazla **3–6 iç adım** içerir, zorunlu `teslimat_kapisi:: <test komutu>` taşır ve tek sıcak dalda (`yh/dal/<ALT-DAL>`) yürür. 6'dan fazla iç adım çıkıyorsa yerleştirme öncesinde 2 sıralı alt dala bölünür. `[kos] yurutme_kipi = "alt_dal"` açıkken aktif alt dal bitmeden araya giren fikirler sırayı bölmez.
+
+Sonra `yh fikir dogrula F-NNNN` (depolar GitHub'dan doğrulanır; uydurma depo yakalanır) ve
 `yh fikir yerlestir F-NNNN` (kişinin fikri otomatik yerleşir; ajan önerisi kişiye gider).
 
 Plan mode (`/yh-fikir`): benzer araması, merdiven ve soru turu plan mode'da salt okunur yürür; kart, karar ve yerleştirme

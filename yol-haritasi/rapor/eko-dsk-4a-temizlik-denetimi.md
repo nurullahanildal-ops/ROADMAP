@@ -47,3 +47,17 @@ Tarih: 2026-12-19 (masaüstü). Salt-okuma denetim; **hiçbir dosya veya klasör
 - **Boş alan (`C:`):** 120,87 GB → **121,98 GB** (+1,11 GB).
 - **Dokunulmayanlar:** `C:\Projeler\` altındaki tüm klasörler (`yol-haritasi`, `yh-op`, `Varez Şirket`, `Doublepc`, `GTA 5 FİVEM CLOTHİNG`, `yh-wt`, `yh-ornek`, `artifacts`, `Onur BukalemunColors.zip`).
 
+## 6. `C:\Projeler\` Arşivleme ve Temizlik (2026-12-19, ek kişi onayı)
+
+- **Arşiv (`C:\VAREZ_BACKUPS\arsiv-2026-12-19\`):**
+  - `yol-haritasi-all.bundle` (`34,8 MB`, 458 ref, `bundle verify` OK)
+  - `yol-haritasi-stash0.patch` (`1,09 MB`), `yol-haritasi-dirty.patch`
+  - `varez-sirket-all.bundle` (`78,26 MB`, `bundle verify` OK)
+  - `varez-sirket-code-dirty.patch` (`0,05 MB`), `varez-sirket-all-dirty.patch` (`0,54 MB`)
+  - `gta5-clothing-notes\CLAUDE.md`
+- **Kaldırılan 8 öğe (`exists=False`):**
+  `yh-op`, `yh-ornek`, `artifacts`, `GTA 5 FİVEM CLOTHİNG`, `yol-haritasi`, `Varez Şirket`, `yh-wt`, `Onur BukalemunColors.zip`.
+- **`C:\Projeler\` içinde kalan tek klasör:** `Doublepc` (henüz `C:\VAREZ-SIRKET\02-PROJELER\Doublepc` yok; dizüstü eşitlemesi/taşıma bekliyor).
+- **Boş alan (`C:`):** 121,87 GB → **126,92 GB** (+5,05 GB; bu oturumda toplam +6,05 GB).
+
+

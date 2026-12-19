@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: kisi
 tarih: 2026-12-19
 dugum: eko-dsk-4a
+uygulandi: 2026-12-19
 ---
 # K-0943 Denetim raporu hazır. Temiz görünen adaylardan hangileri kalıcı silinsin? Eski yol haritası, Varez Şirket, Doublepc ve giyim klasörüne şu an dokunulmayacak.
 

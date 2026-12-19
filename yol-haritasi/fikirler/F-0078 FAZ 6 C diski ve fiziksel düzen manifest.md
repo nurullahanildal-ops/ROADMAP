@@ -9,7 +9,8 @@ oncelik: hemen
 merdiven: 2
 dogrulandi: evet
 maddeler: eko-dsk-1, eko-dsk-1a, eko-dsk-1b, eko-dsk-1c, eko-dsk-2, eko-dsk-2a, eko-dsk-3, eko-dsk-3a, eko-dsk-3b, eko-dsk-3c, eko-dsk-3d, eko-dsk-3e, eko-dsk-4, eko-dsk-4a
-ilerleme: 12/14
+ilerleme: 14/14
+uygulandi: 2026-12-19
 ---
 # F-0078 FAZ 6 C diski ve fiziksel düzen: manifest, hash doğrulamalı onaylı taşıma
 

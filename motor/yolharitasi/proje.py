@@ -22,7 +22,13 @@ from .hata import YhHata
 
 def durum(m: Motor) -> dict[str, Any]:
     """Tek motorun özeti. Kök yoksa ya da yh kurulu değilse yalnız o bilgi döner."""
-    d: dict[str, Any] = {"ad": m.ad, "kok": str(m.kok), "takma": list(m.takma), "kurulu": False}
+    d: dict[str, Any] = {
+        "ad": m.ad,
+        "kok": str(m.kok),
+        "takma": list(m.takma),
+        "grup": m.grup,
+        "kurulu": False,
+    }
     if not m.kok.is_dir():
         d["hata"] = "klasör yok"
         return d
@@ -288,7 +294,13 @@ def _toml_yazi(s: str) -> str:
     return json.dumps(s, ensure_ascii=False)
 
 
-def ekle(ayar: Ayar, yol: Path, ad: str = "", takma: list[str] | None = None) -> dict[str, Any]:
+def ekle(
+    ayar: Ayar,
+    yol: Path,
+    ad: str = "",
+    takma: list[str] | None = None,
+    grup: str = "",
+) -> dict[str, Any]:
     """Sürücü ayarına `[[motor]]` kaydı ekler. Yalnız sürücünün ayar dosyasına yazar; motorun klasörüne dokunmaz.
 
     Kök sürücü köküyle aynı üst klasördeyse göreli (`../ad`), değilse mutlak yazılır. Yazılan ayar yeniden okunamazsa
@@ -304,6 +316,7 @@ def ekle(ayar: Ayar, yol: Path, ad: str = "", takma: list[str] | None = None) ->
         raise YhHata("sürücünün kendisi motor olamaz")
     ad = (ad or hedef.name).strip()
     takma = [t.strip() for t in (takma or []) if t.strip()]
+    grup_temiz = grup.strip().lower()
     for m in motorlar(ayar):
         if m.kok.resolve() == hedef:
             raise YhHata(f"zaten motor: {m.ad} · {hedef}")
@@ -313,6 +326,8 @@ def ekle(ayar: Ayar, yol: Path, ad: str = "", takma: list[str] | None = None) ->
     blok = f"[[motor]]\nad = {_toml_yazi(ad)}\nkok = {_toml_yazi(kok)}\n"
     if takma:
         blok += f"takma = [{', '.join(_toml_yazi(t) for t in takma)}]\n"
+    if grup_temiz:
+        blok += f"grup = {_toml_yazi(grup_temiz)}\n"
     dosya = surucu / AYAR_ADI
     eski = dosya.read_text(encoding="utf-8")
     ayrac = "" if not eski or eski.endswith("\n\n") else ("\n" if eski.endswith("\n") else "\n\n")
@@ -325,14 +340,115 @@ def ekle(ayar: Ayar, yol: Path, ad: str = "", takma: list[str] | None = None) ->
     if not yeni:
         dosya.write_text(eski, encoding="utf-8", newline="\n")
         raise YhHata("ayar yazılamadı, geri alındı: kayıt okunamadı")
-    return {"ad": ad, "kok": kok, "takma": takma, "yh": (hedef / AYAR_ADI).is_file()}
+    return {"ad": ad, "kok": kok, "takma": takma, "grup": grup_temiz, "yh": (hedef / AYAR_ADI).is_file()}
 
 
 def ekle_satir(d: dict[str, Any]) -> str:
     s = f"motor eklendi: {d['ad']} · {d['kok']}"
     if d["takma"]:
         s += f" · takma: {', '.join(d['takma'])}"
+    if d.get("grup"):
+        s += f" · grup: {d['grup']}"
     return s + ("" if d["yh"] else " · hedefte yh kurulu değil: yazmak için önce /yh-kur (kişi onayı)")
+
+
+def _dizin_anahtari(yol: str) -> str:
+    """Karşılaştırma için POSIX biçimine ve Windows'ta küçük harfe normalize et."""
+    s = yol.replace("\\", "/").rstrip("/")
+    return s.casefold() if os.name == "nt" else s
+
+
+def izin_esitle(
+    ayar: Ayar,
+    hedef_dosya: Path | None = None,
+    uygula: bool = False,
+) -> dict[str, Any]:
+    """Kayıtlı `[[motor]]` dizinlerini Claude `permissions.additionalDirectories` listesiyle eşitler.
+
+    Varsayılan hedef proje-içi `<sürücü>/.claude/settings.local.json` dosyasıdır; global ayarlara dokunulmaz.
+    Mevcut JSON anahtarları ve kullanıcı girdileri korunur; `uygula=True` iken var olan dosya önce `.bak` yedeklenir.
+    """
+    import shutil
+
+    hedef = (
+        hedef_dosya.expanduser().resolve()
+        if hedef_dosya is not None
+        else (ayar.kok.resolve() / ".claude" / "settings.local.json")
+    )
+    aday_yollar: list[str] = []
+    gorulen_aday: set[str] = set()
+    for p in [ayar.kok.resolve(), *(m.kok.resolve() for m in motorlar(ayar) if m.kok.is_dir())]:
+        posix = p.as_posix()
+        anahtar = _dizin_anahtari(posix)
+        if anahtar not in gorulen_aday:
+            gorulen_aday.add(anahtar)
+            aday_yollar.append(posix)
+
+    veri: dict[str, Any] = {}
+    if hedef.is_file():
+        try:
+            ham = json.loads(hedef.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as e:
+            raise YhHata(f"{hedef} okunamadı: {e}") from e
+        if not isinstance(ham, dict):
+            raise YhHata(f"{hedef} JSON nesnesi olmalı")
+        veri = ham
+
+    izinler = veri.get("permissions")
+    if izinler is None:
+        izinler = {}
+    elif not isinstance(izinler, dict):
+        raise YhHata(f"{hedef}: permissions nesne olmalı")
+
+    eski_ham = izinler.get("additionalDirectories")
+    if eski_ham is None:
+        mevcut: list[str] = []
+    elif isinstance(eski_ham, list):
+        mevcut = [str(x) for x in eski_ham if str(x).strip()]
+    else:
+        raise YhHata(f"{hedef}: permissions.additionalDirectories liste olmalı")
+
+    gorulen = {_dizin_anahtari(x) for x in mevcut}
+    eklenecek = [p for p in aday_yollar if _dizin_anahtari(p) not in gorulen]
+    toplam = [*mevcut, *eklenecek]
+
+    yedek = ""
+    uygulandi = False
+    if uygula:
+        hedef.parent.mkdir(parents=True, exist_ok=True)
+        if hedef.is_file():
+            yedek_yol = hedef.with_name(hedef.name + ".bak")
+            shutil.copy2(hedef, yedek_yol)
+            yedek = str(yedek_yol)
+        yeni_izinler = dict(izinler)
+        yeni_izinler["additionalDirectories"] = toplam
+        yeni_veri = dict(veri)
+        yeni_veri["permissions"] = yeni_izinler
+        hedef.write_text(json.dumps(yeni_veri, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        uygulandi = True
+
+    return {
+        "dosya": str(hedef),
+        "eklenecek": eklenecek,
+        "mevcut": mevcut,
+        "toplam": toplam,
+        "uygulandi": uygulandi,
+        "yedek": yedek,
+    }
+
+
+def izin_esitle_metni(r: dict[str, Any]) -> str:
+    kip = "uygulandı" if r["uygulandi"] else "kuru koşu, yazılmadı"
+    satirlar = [
+        f"izin-esitle ({kip}): {r['dosya']}",
+        f"mevcut: {len(r['mevcut'])} · eklenecek: {len(r['eklenecek'])} · toplam: {len(r['toplam'])}",
+    ]
+    satirlar.extend(f"  + {p}" for p in r["eklenecek"])
+    if r.get("yedek"):
+        satirlar.append(f"yedek: {r['yedek']}")
+    if not r["uygulandi"] and r["eklenecek"]:
+        satirlar.append("uygulamak için: --uygula")
+    return "\n".join(satirlar)
 
 
 def _eski_duzen(kok: Path) -> bool:

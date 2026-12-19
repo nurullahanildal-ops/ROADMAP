@@ -28,7 +28,8 @@ AKISLAR: tuple[tuple[str, str, str, str], ...] = (
         "yh-kur",
         "Projeyi salt okuma tespit/keşfet ve amaca göre kişi onayıyla yol haritasına kaydet",
         "skills/yh-kur/SKILL.md",
-        'yh kur --tespit <yol> --json · yh kur --kesif <yol> · yh kur --otomatik <yol> --amac "<amaç>" --onay · yh yarim --hepsi',
+        'yh kur --tespit <yol> --json · yh kur --kesif <yol> · yh kur --otomatik <yol> --amac "<amaç>" --onay · yh yarim --hepsi'
+        ' · yh proje ekle <yol> --grup <grup> · yh proje izin-esitle',
     ),
     (
         "yh-fikir",
