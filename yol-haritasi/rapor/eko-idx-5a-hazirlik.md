@@ -82,7 +82,7 @@ Sonuç: bu ölçümde indeks okumayı belirgin azaltmadı (−%5, okuma sınır�
 
 ## İndeks satırlı yeniden ölçüm (EKO-IDX-12, 2026-12-11)
 
-Durum: **üç oturum indeks satırlı istemle koştu (EKO-IDX-12b); ölçüm tablosu henüz yok.**
+Durum: **üç oturum indeks satırlı istemle koştu (EKO-IDX-12b) ve ölçüldü (EKO-IDX-12c).**
 
 - Yineleme istemi artık eski kopyanın indeks satırlarını (`indeks: dosya · sembol satır aralığı`) doğrudan içerir (testli).
 - Görevin dosyaları başlangıç commit'inde yoksa görev başlığıyla aranır; hiç satır çıkmazsa oturum başlatılmaz.
@@ -103,4 +103,29 @@ Sürücü `eko yinele`yi commit'li kodla (`1a0f3ae4`) koştu. Kayıt: `yol-harit
 | EKO-VRZ-3a | `fc9994d5` | `adef5e41` | 0 | 3 | 0 |
 
 Üçü de `claude-sonnet-5-5`, ölçüme sayılır. Oturumlar `eko ara` çağırmadı; indeks bilgisi yalnız istemdeki satırlardan geldi.
+
+### Ölçüm tablosu (EKO-IDX-12c, 2026-12-19)
+
+Yöntem taban ve EKO-IDX-8 ile birebir aynı (`eko/okuma.py`, `usage`, `olcum.gercek_token`); aynı yöntem önce taban oturumlarında koşuldu ve taban tablosunu birebir doğruladı (36 çağrı, 109920 bayt, 1292542 girdi).
+
+| görev | oturum | okuma çağrısı | okuma baytı | tahmini token | tekrar | tur | girdi toplam | cache okuma | çıktı |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| EKO-IDX-2a | `7566bcf6` | 10 | 24356 | 6959 | 0 | 10 | 345753 | 308639 | 10031 |
+| EKO-VRZ-1a | `da067eab` | 19 | 48829 | 13951 | 0 | 19 | 913897 | 860871 | 10044 |
+| EKO-VRZ-3a | `adef5e41` | 7 | 27974 | 7993 | 0 | 8 | 257760 | 223051 | 6171 |
+| **toplam** | | **36** | **101159** | **28903** | **0** | **37** | **1517410** | **1392561** | **26246** |
+| taban toplam | | 36 | 109920 | 31407 | 0 | 34 | 1292542 | 1167792 | 26665 |
+
+### Taban ile yüzde fark (`EKO-IDX-12b` − taban)
+
+| görev | okuma çağrısı | okuma baytı | tahmini token | girdi toplam | çıktı |
+|---|---:|---:|---:|---:|---:|
+| EKO-IDX-2a | 9 → 10 (+1, +%11,1) | 29493 → 24356 (−%17,4) | 8427 → 6959 (−%17,4) | 340256 → 345753 (+%1,6) | 8744 → 10031 (+%14,7) |
+| EKO-VRZ-1a | 12 → 19 (+7, +%58,3) | 43500 → 48829 (+%12,3) | 12429 → 13951 (+%12,2) | 429332 → 913897 (+%112,9) | 6536 → 10044 (+%53,7) |
+| EKO-VRZ-3a | 15 → 7 (−8, −%53,3) | 36927 → 27974 (−%24,2) | 10551 → 7993 (−%24,2) | 522954 → 257760 (−%50,7) | 11385 → 6171 (−%45,8) |
+| **toplam** | **36 → 36 (%0,0)** | **109920 → 101159 (−%8,0)** | **31407 → 28903 (−%8,0)** | **1292542 → 1517410 (+%17,4)** | **26665 → 26246 (−%1,6)** |
+
+Gerçek token örneği: 22 çağrı, 61970 bayt, 33273 token (taban: 17 çağrı, 44475 bayt, 23535 token).
+
+Yorum: Okuma baytı ve tahmini token toplamda **−%8,0** düştü, çağrı sayısı aynı kaldı (**36 → 36**), çıktı **−%1,6** azaldı; ancak `EKO-VRZ-1a` oturumundaki 19 tur nedeniyle toplam girdi **+%17,4** arttı. Görev başına yön hâlâ tutarlı değil (`EKO-VRZ-3a` girdide −%50,7, `EKO-VRZ-1a` +%112,9); tek oturumluk ölçüm dalgalanmadan ayrılmaz. Vektör DB kararı değişmedi (**kurulmaz**, EKO-IDX-5a).
 

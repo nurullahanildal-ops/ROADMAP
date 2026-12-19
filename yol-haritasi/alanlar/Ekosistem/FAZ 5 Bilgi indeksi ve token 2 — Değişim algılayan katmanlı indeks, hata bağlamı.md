@@ -74,13 +74,14 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
     - bulunan:: 1/1
     - surucu:: eko yinele yol-haritasi/rapor/eko-idx-1b-taban.json yol-haritasi/rapor/eko-idx-5a-hazirlik.md
     - kanit:: ölçüm: 3 oturum yinelendi (kod 1a0f3ae4), üçü dönüş 0, indeks satırı 2/3/3, ÖLÇÜME SAYILMAZ yok; kayıt yol-haritasi/_durum/eko/yineleme.jsonl · dosya: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
-  - [ ] **12c** Yeniden ölçüm sonucunu tabloya yaz ve tabanla kıyasla [id:: eko-idx-12c] [dependsOn:: eko-idx-12b] ^eko-idx-12c
+  - [x] **12c** Yeniden ölçüm sonucunu tabloya yaz ve tabanla kıyasla [id:: eko-idx-12c] [dependsOn:: eko-idx-12b] ^eko-idx-12c
     - kabul:: raporun 'İndeks satırlı yeniden ölçüm' bölümünde üç görevin okuma çağrısı / baytı / token tablosu ve taban ile yüzde fark; 'henüz koşulmadı' notu kalkar
     - boyut:: S
     - efor:: sonnet-medium
     - dosyalar:: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
     - sade:: Yeni ölçüm sayıları rapora yazılsın, eskisiyle karşılaştırılsın
     - oncelik:: P3
+    - kanit:: ölçüm 36→36 çağrı, 109920→101159 bayt (-%8,0), 31407→28903 tahmini token (-%8,0), 1292542→1517410 girdi (+%17,4); dosya: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
 - [x] **13** Okuma kancasını kullanıcı kurulumuna da ekle (kur_kullanici) [id:: eko-idx-13] ^eko-idx-13
   - efor:: sonnet-medium
   - dosyalar:: kur_kullanici.py,tests/test_eklenti.py
