@@ -5,6 +5,7 @@ kapsam: madde
 kaynak: vekil
 tarih: 2026-12-10
 dugum: eko-dsk-18
+uygulandi: 2026-12-19
 ---
 # K-0793 Yeni maddelerde yer / sıra: EKO-DSK-18 sırasız olabilir: EKO-BYN-1c ile aynı dosya (yol-haritasi/rapor/), aralarında bağ yok (+11 madde daha). Ne yapılsın?
 

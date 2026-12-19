@@ -126,7 +126,7 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - soru_makine:: ana
     - karar:: K-0787
     - onay:: kişi 2026-12-10: Hepsini sil, S1-S12 (sohbet, AskUserQuestion)
-    - bulunan:: 0/1
+    - bulunan:: 1/1
 - [x] **5** Harita geçişi [id:: eko-dsk-5] [dependsOn:: eko-dsk-1, eko-ckr-7] ^eko-dsk-5
   - kaynak:: [[F-0083 Eski düzenli projelerin haritası ROADMAP'e taşınır]]
   - efor:: sonnet-medium

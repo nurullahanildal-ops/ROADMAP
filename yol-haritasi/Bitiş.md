@@ -1,7 +1,7 @@
 # Bitiş
 
 Bugünden son kilometre taşına kalan alanlar. Olası ~1 gün (en iyi ~1 gün, kötü ~1 gün).
-Güven: orta (345 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
+Güven: orta (346 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4 oturum.
 
 **Kilometre taşları:**
 - ~~FAZ 0 Keşif ve ana plan~~: 48 / 48 madde · bitti (sıra 1, sıralı)
@@ -11,7 +11,7 @@ Güven: orta (345 bitti kaydı, 14 gün). Varsayım: boyut S / M / L = 1 / 2 / 4
 - ~~FAZ 4 Ortak beyin ve beceriler~~: 31 / 31 madde · bitti (sıra 5, sıralı)
 - ~~FAZ 7 Profesyonel kokpit~~: 27 / 27 madde · bitti (sıra 5)
 - ~~FAZ 5 Bilgi indeksi ve token~~: 23 / 23 madde · bitti (sıra 6, sıralı)
-- FAZ 6 C diski ve fiziksel düzen: 47 / 49 madde · kalan ~1 gün (sıra 7, sıralı)
+- FAZ 6 C diski ve fiziksel düzen: 48 / 49 madde · kalan ~1 gün (sıra 7, sıralı)
 - FAZ 6-C Eski kaynak temizliği: 1 / 2 madde · kalan ~1 gün (sıra 7, sıralı)
 - ~~FAZ 8 VAREZ tam entegrasyon~~: 17 / 17 madde · bitti (sıra 7, sıralı)
 - ~~v0.1 Özel yetenek reposu~~: 34 / 34 madde · bitti (sıra 7)
@@ -24,10 +24,9 @@ gantt
   dateFormat YYYY-MM-DD
   axisFormat %d.%m
   section FAZ 6 C diski ve fiziksel düzen
-  FAZ 6 C diski ve fiziksel düzen (2. parça) :a0, 2026-12-19, 1d
-  FAZ 6 C diski ve fiziksel düzen (4. parça) :a1, 2026-12-19, 1d
+  FAZ 6 C diski ve fiziksel düzen (4. parça) :a0, 2026-12-19, 1d
   section FAZ 6-C Eski kaynak temizliği
-  FAZ 6 C diski ve fiziksel düzen :a2, after a0, 1d
+  FAZ 6 C diski ve fiziksel düzen :a1, 2026-12-19, 1d
   section FAZ 9 Ortak doğrulama ve teslim
-  FAZ 9 Ortak doğrulama ve teslim :a3, after a0 a1 a2, 1d
+  FAZ 9 Ortak doğrulama ve teslim :a2, after a0 a1, 1d
 ```
