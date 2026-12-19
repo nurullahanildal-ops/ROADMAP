@@ -137,6 +137,7 @@ class GuncelleTesti(DepoKurulumu):
         self.assertIn("zaten güncel", self._guncelle()[0]["ayrinti"])
 
     def test_metin_ve_cikis_kodu(self) -> None:
+        _commit(self.uzak, "uzakta.txt", "a")  # depo eski: commit / çekme yolu
         (self.depo / "kur_kullanici.py").write_text("# yerel\n", encoding="utf-8")
         metin, kod = surum.guncelle_komutu(self.depo)
         self.assertEqual(kod, 1)
@@ -193,6 +194,7 @@ class GuncelleCommitTesti(DepoKurulumu):
         self.assertEqual(self.commit_cagri, [])
 
     def test_isci_yururken_yarim_is_commitlenmez(self) -> None:
+        _commit(self.uzak, "uzakta.txt", "a")  # depo eski: commit / çekme yolu
         (self.depo / "kur_kullanici.py").write_text("# yarım\n", encoding="utf-8")
         for veri in ({"madde": {"kod": "A-1", "id": "a-1"}}, {"yuvalar": {"1": {"kod": "B-2", "makine": "yerel"}}}):
             self._canli(veri)
@@ -208,6 +210,7 @@ class GuncelleCommitTesti(DepoKurulumu):
         self.assertEqual(self._guncelle()[0]["durum"], "tamam")
 
     def test_otomatik_guncelleme_commit_atmaz(self) -> None:
+        _commit(self.uzak, "uzakta.txt", "a")  # depo eski: commit / çekme yolu
         (self.depo / "kur_kullanici.py").write_text("# yerel\n", encoding="utf-8")
         with mock.patch.dict("os.environ", {surum.OTO_ORTAM: "1"}):
             adimlar = self._guncelle()
@@ -216,6 +219,7 @@ class GuncelleCommitTesti(DepoKurulumu):
         self.assertEqual(self.commit_cagri, [])
 
     def test_commit_olmazsa_durur(self) -> None:
+        _commit(self.uzak, "uzakta.txt", "a")  # depo eski: commit / çekme yolu
         self.commit_bozuk = True
         (self.depo / "kur_kullanici.py").write_text("# yerel\n", encoding="utf-8")
         adimlar = self._guncelle()

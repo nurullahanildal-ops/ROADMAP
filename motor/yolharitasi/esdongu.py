@@ -288,11 +288,12 @@ class Dongu:
         kos.limit_yaz(ayar, kos.limit_ayikla(cikti), self.saat(), is_.hesap)
         dolu = kos.limit_doldu(ayar, self.saat(), is_.hesap)
         _motor_ayari = str(ayar.ham.get("kos", {}).get("motor", "oto")).strip().lower() or "oto"
-        _claude_calisti = (not yedek_motor.yedekte_mi(ayar, m.id)) and _motor_ayari == "claude"
+        _claude_calisti = (not yedek_motor.yedekte_mi(ayar, m.id)) and _motor_ayari in ("claude", "oto")
         _limit_hatasi = bool(kos.LIMIT_DESENI.search(cikti))
         _yk = yedek_motor.karar(ayar, m, self.saat(), baslat=False)
         _yedek_acik = bool(_yk and _yk.yedek)
-        if rc != 0 and ((_claude_calisti and (dolu or _limit_hatasi)) or ((not _claude_calisti) and _limit_hatasi and not _yedek_acik)):
+        _claude_limit = _claude_calisti and (dolu or _limit_hatasi)
+        if rc != 0 and (_claude_limit or (not _claude_calisti and _limit_hatasi and not _yedek_acik)):
             olay.yaz(
                 ayar.durum_dizini, "kos_limit", id=m.id, limit=dolu[0] if dolu else None,
                 sifirlanma=dolu[1] if dolu else None, ozet=kos._ozet(cikti)[:300] or None,

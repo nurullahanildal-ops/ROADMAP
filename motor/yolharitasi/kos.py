@@ -3266,7 +3266,7 @@ def durum_metni(ayar: Ayar, saat: Callable[[], float] = time.time, canli: Callab
     return "\n".join(satirlar)
 
 
-LIMIT_DESENI = re.compile(r"usage limit|rate limit|limit reached|limit_reached|too many requests", re.I)
+LIMIT_DESENI = re.compile(r"hit your limit|usage limit|rate limit|limit reached|limit_reached|too many requests", re.I)
 SOZLESME = (
     "## Alt ajan sözleşmesi\n\n"
     "- Giriş: paket. Bütün planı okuma; gerekirse yalnız `yh goster <ID>` / `yh kaynak <ID>`.\n"
@@ -3547,8 +3547,8 @@ def _tek_motor_calistir(
             p = isci.surec
         else:
             p = subprocess.Popen(komut, env=ortam, **akis)  # noqa: S603
-    except YhHata as e:
-        return 2, f"{motor.ad} başlatılamadı: {e}", "erisim"
+    except YhHata as e:  # yalıtım reddi: başka motora geçmek çare değil, neden aynen kişiye gider
+        return 2, f"{motor.ad} başlatılamadı: {e}", "yalitim"
     except OSError as e:
         return 127, f"{motor.ad} başlatılamadı: {e}", "erisim"
     if yuva is not None:  # MOT-KOS-96: sağlık turu ölü / takılan işçiyi bu pid'le bulur
@@ -4407,7 +4407,7 @@ def _sur(
         limit_yaz(ayar, limit_ayikla(cikti), saat())
         dolu = limit_doldu(ayar, saat())
         _motor_ayari = str(ayar.ham.get("kos", {}).get("motor", "oto")).strip().lower() or "oto"
-        _claude_calisti = (not yedek_motor.yedekte_mi(ayar, m.id)) and _motor_ayari == "claude"
+        _claude_calisti = (not yedek_motor.yedekte_mi(ayar, m.id)) and _motor_ayari in ("claude", "oto")
         _limit_hatasi = bool(LIMIT_DESENI.search(cikti))
         _yk = yedek_motor.karar(ayar, m, saat(), baslat=False)
         _yedek_acik = bool(_yk and _yk.yedek)

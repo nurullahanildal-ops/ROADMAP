@@ -32,6 +32,7 @@ Komut: `python3 <bu skill'in iki üst klasörü>/yh.py <komut>` (Windows: `py -3
     Hedef yoksa ya da istek sürücünün kendisine aitse olağan akış. Motorlar: `yh proje liste`. Listede olmayan proje:
     `yh proje tara [klasör]` (salt okur), kişi seçerse `yh proje ekle <yol> [--ad …] [--takma …]` (yalnız sürücü ayarı).
 12. Oturum sonunda `yh devir` çıktısını **olduğu gibi** cevabın sonuna koy. Kartı kendin yazma.
+13. Angarya önce yerelde: `yh yerel calistir ozetle|bilgi_cikar <dosya>`; `üst motora` derse sen yap.
 
 CLAUDE.md'deki kurallar (§8 onay, push, gizli dosya, korunan yollar) geçerlidir; burada tekrar edilmez.
 

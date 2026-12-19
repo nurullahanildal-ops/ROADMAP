@@ -192,7 +192,7 @@ class KosBaglantisi(KasaTesti):
 
     def calistir(self, kod: str, is_agaci: bool = True) -> tuple[int, str]:
         ayar = dataclasses.replace(self.ayar, is_agaci=self.agac) if is_agaci else self.ayar
-        with mock.patch("yolharitasi.ajan_motoru.motor_sec", return_value=SahteMotor(kod)), \
+        with mock.patch("yolharitasi.ajan_motoru.motor_sec_ayrinti", return_value=(SahteMotor(kod), "", "")), \
                 mock.patch.object(kos, "isci_nabzi"), mock.patch.object(kos, "duraklat_bekcisi"):
             return kos.claude_calistir(ayar, "istem", "sonnet", "low")
 

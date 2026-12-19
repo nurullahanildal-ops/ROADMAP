@@ -409,7 +409,9 @@ def guncelle(
     VS Code paneli. Depo zaten güncelse yerel katmanlar (skill/komut ve panel) git durumuna takılmadan yenilenir."""
     adimlar: list[dict[str, str]] = []
     depo_durumu = depo_katmani(depo, ev, ag=False)["durum"]
-    if depo_durumu == "guncel":
+    # Kişi güncelleme istedi: eski fetch bilgisi ya da günlük önbellek yetmez, uzağa şimdi bakılır (ulaşılamazsa yerel hâl).
+    uzak = _ls_remote(depo) if depo_durumu == "guncel" and _uzak_var(depo) else ""
+    if depo_durumu == "guncel" and (not uzak or _iceriyor(depo, uzak)):
         adimlar.append(_adim("depo", "tamam", "zaten güncel"))
         hesaplar = _kurulu_hesaplar(cl) or [cl or _hesap_dizini()]
         for hesap in hesaplar:

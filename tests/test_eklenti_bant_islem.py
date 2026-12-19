@@ -135,8 +135,9 @@ class YardimciTest(unittest.TestCase):
         self.assertTrue(k(vsix, True)["yap"])  # yalnız panel eski: koşu sürse de yeniden kurulur
         self.assertFalse(k(depo, True)["yap"])  # koşu sürerken depo çekilmez
         self.assertTrue(k(depo, False)["yap"])
-        self.assertIn("push edilmemiş 3", k({**vsix, "onde": 3}, False)["neden"])
-        self.assertFalse(k({**vsix, "onde": None}, False)["yap"])
+        self.assertIn("push edilmemiş 3", k({**depo, "onde": 3}, False)["neden"])
+        self.assertFalse(k({**depo, "onde": None}, False)["yap"])
+        self.assertTrue(k({**vsix, "onde": 3}, False)["yap"])  # yerel katman: push beklenmez
         self.assertFalse(k({"eski": False, "onde": 0, "katmanlar": []}, False)["yap"])
 
 
@@ -157,9 +158,9 @@ setTimeout(()=>{process.stdout.write(JSON.stringify({cagri,ortam,yeniden:html-il
 """
 
 
-def surum(onde: int, eski: bool = True) -> str:
+def surum(onde: int, eski: bool = True, depo: str = "guncel") -> str:
     return json.dumps({"eski": eski, "katmanlar": {
-        "depo": {"durum": "guncel", "ayrinti": f"origin/main: önde {onde} · geride 0 (son fetch'e göre)"},
+        "depo": {"durum": depo, "ayrinti": f"origin/main: önde {onde} · geride 0 (son fetch'e göre)"},
         "vsix": {"durum": "eski" if eski else "guncel", "ayrinti": "panel dosyaları depodan farklı"}}})
 
 
@@ -179,7 +180,7 @@ class OtomatikGuncelleTest(unittest.TestCase):
         self.assertEqual(o["ortam"], [{"YH_GUNCELLE_OTO": "1"}])  # kişi basmadı: `yh guncelle` commit atmaz
 
     def test_push_edilmemisse_beklenir(self) -> None:
-        o = self.kos(surum=surum(2))
+        o = self.kos(surum=surum(2, depo="eski"))  # depo çekilecek ama push edilmemiş commit var
         self.assertNotIn("guncelle", o["cagri"])
         self.assertEqual(o["yeniden"], 0)
 

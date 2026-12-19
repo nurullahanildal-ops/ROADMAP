@@ -13,7 +13,7 @@ class GuvenSiniri(unittest.TestCase):
         self.s = SKILL.read_text(encoding="utf-8")
 
     def test_bolum_kesiften_once(self) -> None:
-        self.assertLess(self.s.index("## Güven sınırı"), self.s.index("**Keşif (salt okuma):**"))
+        self.assertLess(self.s.index("## Güven sınırı"), self.s.index("**Otomatik Tespit ve Keşif (salt okuma):**"))
 
     def test_kurallar(self) -> None:
         duz = " ".join(self.s.split())

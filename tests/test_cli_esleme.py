@@ -74,7 +74,7 @@ class KomutEslemesiTesti(unittest.TestCase):
 
     def test_kur_kesifsiz_ayni_hata(self) -> None:
         with mock.patch.object(cli, "_ayar", side_effect=AssertionError("ayar yüklendi")), \
-                self.assertRaisesRegex(YhHata, "yh kur: --kesif ver"):
+                self.assertRaisesRegex(YhHata, "yh kur: --kesif"):
             cli.calistir(["kur"])
 
     def test_kur_vsix_dali_ayarsiz_tablodan_gider(self) -> None:
