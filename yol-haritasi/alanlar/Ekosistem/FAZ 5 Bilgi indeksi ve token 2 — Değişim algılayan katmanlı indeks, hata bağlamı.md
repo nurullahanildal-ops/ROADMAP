@@ -37,15 +37,16 @@ kilometre: "[[FAZ 5 Bilgi indeksi ve token]]"
   - karar:: K-0909
   - oncelik:: P3
   - kanit:: test 1546 koşu, tek hata (encoding) düzeltildi; sonra test 6/6 tests.test_eko_yineleme tests.test_altsurec_kodlama · ruff/mypy temiz · --kuru üç görevi doğruladı, gerçek oturum başlatılmadı · dosya: motor/yolharitasi/eko/yineleme.py, tests/test_eko_yineleme.py, motor/yolharitasi/cli.py, yol-haritasi/rapor/eko-idx-5a-hazirlik.md
-- [ ] **11** İndeksi okuma akışına sok ve yeniden ölç [id:: eko-idx-11] [dependsOn:: eko-idx-12] ^eko-idx-11
+- [x] **11** İndeksi okuma akışına sok ve yeniden ölç [id:: eko-idx-11] [dependsOn:: eko-idx-12] ^eko-idx-11
   - efor:: sonnet-medium
   - dosyalar:: motor/yolharitasi/eko/baglam.py, motor/yolharitasi/eko/indeks.py, motor/yolharitasi/kos.py, tests/test_eko_baglam.py
   - sade:: Ajanlar indeksi bir kez kullanıp bırakıyor; sonuç işe girsin, sonra yeniden ölçülsün
   - kuyruk:: sonra
   - bulundu:: eko-idx-5a
   - karar:: K-0915
-  - bulunan:: 0/1
+  - bulunan:: 1/1
   - oncelik:: P3
+  - kanit:: commit 24aeb176; ölçüm 36→36 çağrı, 109920→101159 bayt (-%8,0), 31407→28903 tahmini token (-%8,0), 1292542→1517410 girdi (+%17,4); dosya: yol-haritasi/rapor/eko-idx-5a-hazirlik.md
 - [x] **12** Yinelenen oturumlara indeks satırlarını ver (yeniden ölçüm için) [id:: eko-idx-12] ^eko-idx-12
   - kabul:: yineleme istemi indeks satırlarını içerir (test); üç görev yeniden koşulup tabloya yazılır
   - efor:: sonnet-medium
