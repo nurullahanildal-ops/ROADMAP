@@ -26,10 +26,11 @@ kilometre: "[[FAZ 2 Laptop katılım kapısı]]"
   - bulundu:: eko-ktl-8
   - oncelik:: P3
   - kanit:: test 23/23 tests/test_eko_kapi.py + tests/test_altsurec_kodlama.py · dosya: motor/yolharitasi/eko/kapi.py · ruff/mypy temiz · gerçek iki makinede koşulmadı
-- [ ] **11** İkinci Claude hesabının süresi dolan girişini yenile [id:: eko-ktl-11] ^eko-ktl-11
+- [x] **11** İkinci Claude hesabının süresi dolan girişini yenile [id:: eko-ktl-11] ^eko-ktl-11
   - efor:: haiku-low
   - kisi:: el
   - kabul:: CLAUDE_CONFIG_DIR ikinci hesapla claude -p cevap verir (Failed to authenticate yok)
   - sade:: İkinci hesap oturumu süresi dolduğu için koşu o hesapla çalışamıyor; yeniden giriş gerekli
   - bulundu:: eko-byn-7a
   - kilometre:: [[FAZ 4 Ortak beyin ve beceriler]]
+  - kanit:: kişi: 2026-12-19 .claude-varez-ikinci giriş yenilendi; CLAUDE_CONFIG_DIR=.claude-varez-ikinci claude -p auth geçti ('Failed to authenticate' yok, yanıt: 'You've hit your weekly limit · resets 7am (Europe/Istanbul)')

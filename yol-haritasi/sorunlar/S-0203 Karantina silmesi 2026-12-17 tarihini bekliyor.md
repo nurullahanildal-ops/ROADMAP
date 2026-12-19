@@ -3,8 +3,9 @@ tur: sorun
 id: S-0203
 madde: eko-dsk-18
 sorun_turu: dis
-durum: acik
+durum: kapali
 tarih: 2026-12-10
+kapanis: 2026-12-19
 ---
 # S-0203 Karantina silmesi 2026-12-17 tarihini bekliyor
 

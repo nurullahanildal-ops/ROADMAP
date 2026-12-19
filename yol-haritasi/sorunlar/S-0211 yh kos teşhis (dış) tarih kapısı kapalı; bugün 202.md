@@ -3,9 +3,10 @@ tur: sorun
 id: S-0211
 madde: eko-dsk-33
 sorun_turu: dis
-durum: acik
+durum: kapali
 tarih: 2026-12-10
 sinif: dis
+kapanis: 2026-12-19
 ---
 # S-0211 yh kos teşhis (dış): tarih kapısı kapalı; bugün 2026-12-10, silme en erken 2026-12-17. Madde "hazır" göründüğü için kuyr
 
