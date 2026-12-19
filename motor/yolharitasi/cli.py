@@ -1082,6 +1082,8 @@ def _y2(a: argparse.Namespace, ayar: Ayar) -> int | None:
             r = proje_sohbet.sohbet_okundu(ayar)
         else:
             r = proje_sohbet.sohbet_durum(ayar)
+            if a.json:
+                r = {**r, "gunluk": proje_sohbet.model_gunlugu()}  # panel: hangi model ne yaptı, ne okudu
         print(_json.dumps(r, ensure_ascii=False, indent=2) if a.json else proje_sohbet.sohbet_metni(r))
         return 1 if r.get("durum") == "hata" and a.eylem == "gonder" else 0
     elif a.komut == "bildirim":

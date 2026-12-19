@@ -109,5 +109,23 @@ class EklentiBildirimSohbetTest(unittest.TestCase):
         self.assertIn("setState", betik)
 
 
+@unittest.skipUnless(NODE, "node yok")
+class ModelZinciriTesti(unittest.TestCase):
+    """Panel: hangi model hangi işi yaptı, devir zinciri ve model iş günlüğü."""
+
+    def test_zincir_ve_gunluk_gorunur(self) -> None:
+        kod = (
+            "const B=require(process.argv[1]);"
+            "const s=B.sohbetOzet(JSON.stringify({mesajlar:[{rol:'ajan',metin:'tamam',denemeler:["
+            "{ok:false,is:'kod_yazma',motor:'claude',model:'opus',hata:'limit'},"
+            "{ok:true,is:'kod_yazma',motor:'gemini',model:'neon',sure_sn:3}]}],"
+            "gunluk:[{zaman:'2026-12-19T12:00:00',is:'ozetle',motor:'qwen4',ok:true,okudu:'<b>x</b>',sonuc:'y'}]}));"
+            "process.stdout.write(B.sohbetBolumuHtml(s,'P',false));"
+        )
+        html = node(kod, str(EXT.parent / "src" / "bildirim" / "index.js"))
+        for parca in ("claude/opus", "yapamadı: limit", "devredildi", "gemini/neon", "Model iş günlüğü", "Okudu:", "&lt;b&gt;x"):
+            self.assertIn(parca, html)
+
+
 if __name__ == "__main__":
     unittest.main()

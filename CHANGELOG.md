@@ -20,6 +20,7 @@ sürüm numarası: [Semantic Versioning](https://semver.org/).
 
 ### Eklendi
 
+- Proje sohbeti: her yanıtta iş, motor / model ve süre; yapamayan modelden devir zinciri; model iş günlüğü (Qwen4'ün okudukları ve sınavları).
 - Çok projeli kokpit: `[[motor]] grup`, `yh proje izin-esitle`, `Grup → Proje` seçici ve `★ Varez-Merkez` görünümü;
   bildirim gelen kutusu (`yh bildirim`, durum çubuğu, bildirimden projeye geçiş) ve `--resume` devamlı proje sohbeti
   (`yh sohbet`). `yh dal-bekci`. `motor/yh_ajan` artık depo dışındaki `01-VAREZ-BEYIN/varez_beyin` paketine yönlendirir.

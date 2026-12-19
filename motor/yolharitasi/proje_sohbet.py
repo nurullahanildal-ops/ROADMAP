@@ -233,6 +233,7 @@ def sohbet_gonder(
     devam_edildi = False
     sonuc: Any = None
     hata_mesaj = ""
+    denemeler: list[dict[str, Any]] = []  # hangi model ne yaptı / yapamadı (devir zinciri)
 
     # Yol 1: Var olan Claude oturumunu --resume ile sıfırdan okuma yapmadan uyandır
     resume_denenecek = bool(onceki_sid) and (
@@ -250,6 +251,7 @@ def sohbet_gonder(
                 hafif=True,
             )
             aday = run(istek_devam)
+            denemeler += list(getattr(aday, "denemeler", ()) or ())
             if _sonuc_ok(aday):
                 sonuc = aday
                 devam_edildi = True
@@ -268,6 +270,7 @@ def sohbet_gonder(
                 hafif=True,
             )
             aday = run(istek_yeni)
+            denemeler += list(getattr(aday, "denemeler", ()) or ())
             if _sonuc_ok(aday):
                 sonuc = aday
             else:
@@ -291,6 +294,7 @@ def sohbet_gonder(
             "model": d["model"],
             "devam_edildi": devam_edildi,
             "maliyet_usd": float(getattr(sonuc, "maliyet_usd", 0.0) or 0.0),
+            "denemeler": denemeler,
         }
         d["mesajlar"] = [*d["mesajlar"], ajan_kayit][-MAX_MESAJ:]
         d["durum"] = "hazir"
@@ -307,6 +311,7 @@ def sohbet_gonder(
                 "rol": "sistem",
                 "metin": f"Hata: {d['son_hata']}",
                 "zaman": _simdi_iso(),
+                "denemeler": denemeler,
             },
         ][-MAX_MESAJ:]
 
@@ -453,6 +458,15 @@ def bildirim_metni(veri: dict[str, Any]) -> str:
     for b in bs:
         satirlar.append(f"- [{b['proje']}] {b['baslik']}: {b['ozet']}")
     return "\n".join(satirlar)
+
+
+def model_gunlugu(adet: int = 8) -> list[dict[str, Any]]:
+    """Ortak model iş günlüğünün son kayıtları (`varez_beyin` yoksa boş)."""
+    try:
+        from varez_beyin import gunluk
+    except ImportError:
+        return []
+    return gunluk.son(adet)
 
 
 def sohbet_metni(veri: dict[str, Any]) -> str:

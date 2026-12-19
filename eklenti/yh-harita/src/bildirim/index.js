@@ -64,6 +64,7 @@ function sohbetOzet(ham) {
       durum: String(o.durum || "hazir"),
       son_hata: String(o.son_hata || ""),
       mesajlar: Array.isArray(o.mesajlar) ? o.mesajlar.filter((m) => m && typeof m === "object") : [],
+      gunluk: Array.isArray(o.gunluk) ? o.gunluk.filter((k) => k && typeof k === "object") : [],
     };
   } catch (e) {
     return null;
@@ -109,6 +110,31 @@ function gelenKutusuHtml(bildirimVeri) {
     calHtml + kartlar + kalan + "</div>";
 }
 
+// Cevabın altında: hangi iş, hangi model, ne kadar sürdü; yapamayan modelden kime devredildiği.
+function zincirHtml(denemeler) {
+  const ds = Array.isArray(denemeler) ? denemeler.filter((d) => d && typeof d === "object") : [];
+  if (!ds.length) return "";
+  return '<div class="sade">' + ds.map((d) =>
+    (d.ok ? "✓ " : "✗ ") + kacis(d.is || "iş") + " · " + kacis(d.motor || "?") + "/" + kacis(d.model || "?") +
+    " · " + (Number(d.sure_sn) || 0).toFixed(1) + " sn" +
+    (d.ok ? "" : " · yapamadı: " + kacis(d.hata || d.hata_sinifi || "hata"))
+  ).join("<br>↪ devredildi: ") + "</div>";
+}
+
+// Son model işleri (Qwen4 sınavları ve okudukları dahil); satıra tıklayınca okunan ve sonuç açılır.
+function gunlukHtml(kayitlar) {
+  const ks = Array.isArray(kayitlar) ? kayitlar.slice(-8).reverse() : [];
+  if (!ks.length) return "";
+  return '<div class="sgunluk"><h4>Model iş günlüğü</h4>' + ks.map((k) =>
+    "<details><summary>" + kacis(String(k.zaman || "").slice(11, 16)) + (k.ok ? " ✓ " : " ✗ ") + kacis(k.is || "iş") +
+    " · " + kacis(k.motor || "?") + (k.model ? "/" + kacis(k.model) : "") + " · " + (Number(k.sure_sn) || 0).toFixed(1) + " sn</summary>" +
+    (k.okudu ? '<div class="smetin"><b>Okudu:</b> ' + kacis(k.okudu) + "</div>" : "") +
+    (k.sonuc ? '<div class="smetin"><b>Sonuç:</b> ' + kacis(k.sonuc) + "</div>" : "") +
+    (k.not ? '<div class="sade">' + kacis(k.not) + "</div>" : "") +
+    "</details>"
+  ).join("") + "</div>";
+}
+
 function sohbetBolumuHtml(sohbetVeri, projeAd, gonderiliyor) {
   const s = sohbetVeri && typeof sohbetVeri === "object"
     ? sohbetVeri
@@ -127,7 +153,7 @@ function sohbetBolumuHtml(sohbetVeri, projeAd, gonderiliyor) {
         ? "Ajan" + (m.motor ? " · " + m.motor : "") + (m.devam_edildi ? " (devam)" : "")
         : "Sistem";
     return '<div class="smesaj ' + rol + '"><div class="srol sade">' + kacis(ust) +
-      '</div><div class="smetin">' + kacis(m.metin || "") + "</div></div>";
+      '</div><div class="smetin">' + kacis(m.metin || "") + "</div>" + zincirHtml(m.denemeler) + "</div>";
   }).join("");
   const motorSec = MOTORLAR.map((m) =>
     '<option value="' + m + '"' + ((s.motor || "oto") === m ? " selected" : "") + ">" + m + "</option>"
@@ -141,7 +167,7 @@ function sohbetBolumuHtml(sohbetVeri, projeAd, gonderiliyor) {
     '<select id="yh-sohbet-motor" class="psel-sm" aria-label="Motor">' + motorSec + "</select>" +
     '<button type="button" class="ikincil sm" data-sohbet="gonder"' + (mesgul ? " disabled" : "") + ">Gönder</button>" +
     '<button type="button" class="ikincil sm" data-sohbet="yeni"' + (mesgul ? " disabled" : "") + ' title="Önceki oturumu devam ettirmeden yeni oturum başlat">Yeni oturum</button>' +
-    "</div></div>";
+    "</div>" + gunlukHtml(s.gunluk) + "</div>";
 }
 
 module.exports = {

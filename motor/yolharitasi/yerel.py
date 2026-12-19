@@ -443,12 +443,24 @@ def _ekle(ayar: Ayar, ad: str, kayit: dict[str, Any]) -> dict[str, Any]:
     return kayit
 
 
+def _gunluge(**kayit: Any) -> None:
+    """Ortak model iş günlüğü (`varez_beyin` kuruluysa)."""
+    try:
+        from varez_beyin import gunluk
+    except ImportError:
+        return
+    gunluk.ekle(**kayit)
+
+
 def _kaydet(ayar: Ayar, s: Sonuc, girdi: str) -> Sonuc:
     if ayar.salt_okuma:
         return s
     k = _ekle(ayar, "gecmis.jsonl", {"zaman": datetime.now().astimezone().isoformat(timespec="seconds"),
                                      **{x: y for x, y in asdict(s).items() if x != "no"}, "girdi": girdi[:4000]})
     s.no = int(k["no"])
+    if s.kaynak != "betik":
+        _gunluge(is_adi=s.sinif, motor="qwen4", model=s.model, okudu=girdi, sonuc=s.cikti or "", ok=s.kaynak == "yerel",
+                 sure_sn=s.sure, proje=ayar.ad, not_="" if s.kaynak == "yerel" else f"üst motora devredildi: {s.neden}")
     return s
 
 
@@ -554,6 +566,10 @@ def sinav(ayar: Ayar, sinif: str, model: str = "", sinir: int | None = None, kok
         d.mkdir(parents=True, exist_ok=True)
         ad = re.sub(r"[^A-Za-z0-9._-]+", "_", f"{s.ad}-{secilen}")
         (d / f"{ad}.json").write_text(json.dumps(sonuc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        _gunluge(is_adi=f"sınav: {s.ad}", motor="qwen4", model=secilen, proje=ayar.ad, sure_sn=sum(sureler),
+                 okudu=f"{n} sınav örneği (yerel/siniflar/{s.ad}/sinav.jsonl)", sonuc=f"doğru {dogru}/{n}, şema {uyan}/{n}",
+                 ok=sonuc["dogruluk"] >= s.esik,
+                 not_="; ".join(f"yanlış: {h['girdi'][:80]} → {h['cikti']}" for h in hatalar[:3]))
     return sonuc
 
 
