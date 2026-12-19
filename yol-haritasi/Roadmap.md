@@ -3,13 +3,12 @@
 Kod üretir; asıl kaynak alan notları. Kişinin notu bloğun dışına.
 
 <!-- yh:roadmap -->
-**%99 bitti** (1323 / 1332) · FAZ %97 · bitiş ~1 gün
+**%99 bitti** (1324 / 1332) · FAZ %50 · bitiş ~1 gün
 
-**Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~ · ~~FAZ 4 Ortak beyin ve beceriler~~ · ~~FAZ 7 Profesyonel kokpit~~ · ~~FAZ 5 Bilgi indeksi ve token~~ · FAZ 6 C diski ve fiziksel düzen %97 · FAZ 6-C Eski kaynak temizliği %50 · ~~FAZ 8 VAREZ tam entegrasyon~~ · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %30 · ~~v1.0 Açık sürüm~~
+**Kilometre taşları:** ~~FAZ 0 Keşif ve ana plan~~ · ~~FAZ 1 Ortak Git altyapısı~~ · ~~FAZ 2 Laptop katılım kapısı~~ · ~~FAZ 3 Ortak sözleşmeler ve çekirdek~~ · ~~FAZ 4 Ortak beyin ve beceriler~~ · ~~FAZ 7 Profesyonel kokpit~~ · ~~FAZ 5 Bilgi indeksi ve token~~ · ~~FAZ 6 C diski ve fiziksel düzen~~ · FAZ 6-C Eski kaynak temizliği %50 · ~~FAZ 8 VAREZ tam entegrasyon~~ · ~~v0.1 Özel yetenek reposu~~ · FAZ 9 Ortak doğrulama ve teslim %30 · ~~v1.0 Açık sürüm~~
 
 ▶ **Şimdi:** [[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-4a|EKO-DSK-4a Onaylı temizlik listesi]] · Ekosistem › FAZ 6 C diski ve fiziksel düzen › 4 › 4a
-**Sıradaki:** 2. [[FAZ 6 C diski ve fiziksel düzen 4 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-33|EKO-DSK-33]]
-**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (346 bitti kaydı, 14 gün)
+**Bitiş:** en iyi ~1 gün · olası ~1 gün · kötü ~1 gün · güven orta (343 bitti kaydı, 14 gün)
 
 ```mermaid
 flowchart TD
@@ -31,7 +30,7 @@ flowchart TD
   M4 --> M5
   M6(["FAZ 5 Bilgi indeksi ve token ✓"])
   M5 --> M6
-  M7(["FAZ 6 C diski ve fiziksel düzen"])
+  M7(["FAZ 6 C diski ve fiziksel düzen ✓"])
   M6 --> M7
   M8(["FAZ 6-C Eski kaynak temizliği"])
   M7 --> M8
@@ -100,10 +99,7 @@ flowchart TD
   - ~~[[FAZ 6 C diski ve fiziksel düzen — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-31|31 Çözüm: yh kos teşhis (hata): madde `tur:: dis_eylem` taşımıyor. Push kancası yalnız bu türde ve onaylı maddede kişi onayını kul]]~~
 - ~~[[FAZ 6 C diski ve fiziksel düzen 2 — Manifestli, hash doğrulamalı, geri alınabilir|FAZ 6 C diski ve fiziksel düzen (2. parça)]]~~
 - ~~[[FAZ 6 C diski ve fiziksel düzen 3 — Manifestli, hash doğrulamalı, geri alınabilir|FAZ 6 C diski ve fiziksel düzen (3. parça)]]~~
-- -- **[[FAZ 6 C diski ve fiziksel düzen 4 — Manifestli, hash doğrulamalı, geri alınabilir|FAZ 6 C diski ve fiziksel düzen (4. parça)]]**
-  - ~~[[FAZ 6 C diski ve fiziksel düzen 4 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-32|32 Kopyasız karantina: kök artığı klasör ve tek dosya için manifestli yeniden adlandırma]]~~
-  - [[FAZ 6 C diski ve fiziksel düzen 4 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-33|33 C kökü karantinasını kesin sil (2026-12-17 sonrası, ayrı onay)]] · sıra 2
-  - ~~[[FAZ 6 C diski ve fiziksel düzen 4 — Manifestli, hash doğrulamalı, geri alınabilir#^eko-dsk-34|34 Kapı düzeltmesi: FAZ 6 sırası 7 olsun, kapanış denetimi temizlik listesini beklemesin]]~~
+- ~~[[FAZ 6 C diski ve fiziksel düzen 4 — Manifestli, hash doğrulamalı, geri alınabilir|FAZ 6 C diski ve fiziksel düzen (4. parça)]]~~
 - ~~[[FAZ 7 Profesyonel kokpit — 12 sekmeli, panel yerleşimli, iki makineyi gösteren|FAZ 7 Profesyonel kokpit]]~~
 - -- **[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren|FAZ 7 Profesyonel kokpit (2. parça)]]**
   - ~~[[FAZ 7 Profesyonel kokpit 2 — 12 sekmeli, panel yerleşimli, iki makineyi gösteren#^eko-kpt-10|10 Bilgisayarlar paneline bu makinenin ölçümü ve Git ileri / geri sayısı]]~~

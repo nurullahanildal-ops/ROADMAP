@@ -106,27 +106,28 @@ Amaç: Manifestli, hash doğrulamalı, geri alınabilir, onaylı taşıma ile C:
     - oncelik:: P1
     - kanit:: ölçüm: 5 yer ölçüldü (_ORTAK 85, FiveM references 1063, kök klasörler 4+4+4 dosya), hiçbir dosya taşınmadı; dosya: yol-haritasi/rapor/ortak-varliklar-referanslar.md
     - bulunan:: 1/1
-- [ ] **4** Eski kaynak [id:: eko-dsk-4] [dependsOn:: eko-dsk-3] ^eko-dsk-4
+- [x] **4** Eski kaynak [id:: eko-dsk-4] [dependsOn:: eko-dsk-3] ^eko-dsk-4
   - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
   - efor:: sonnet-medium
   - makine:: ana
   - kilometre:: [[FAZ 6-C Eski kaynak temizliği]]
-  - [ ] **4a** Onaylı temizlik listesi [id:: eko-dsk-4a] [dependsOn:: eko-dsk-7b, eko-dsk-18] ^eko-dsk-4a
+  - [x] **4a** Onaylı temizlik listesi [id:: eko-dsk-4a] [dependsOn:: eko-dsk-7b, eko-dsk-18] ^eko-dsk-4a
     - kisi:: onay
     - kaynak:: [[F-0078 FAZ 6 C diski ve fiziksel düzen manifest]]
     - sade:: doğrulanmış her kaynak için tek tek kişi onayı; otomatik silme yok
     - dosyalar:: yol-haritasi/rapor/
     - efor:: sonnet-medium
     - oncelik:: P1
-    - soru:: Diskte kullanılmayan yaklaşık 27 GB var: hiçbir ayarın kullanmadığı iki yerel model, eski geçici derlemeler ve uygulama paketleri, kurulmuş programların kurulum dosyaları, eski bir yol haritası kopyası, boş klasörler, indirilenlerdeki aynı dosyanın kopyaları. Silinsin mi? Silinen geri gelmez.
-    - secenek:: Hepsini sil
-    - secenek:: Yalnız modelleri ve geçici derlemeleri sil
-    - secenek:: Hiçbirini silme
-    - oneri:: Hepsini sil
+    - soru:: Denetim raporu hazır. Temiz görünen adaylardan hangileri kalıcı silinsin? Eski yol haritası, Varez Şirket, Doublepc ve giyim klasörüne şu an dokunulmayacak.
     - soru_makine:: ana
-    - karar:: K-0787
+    - karar:: K-0943
     - onay:: kişi 2026-12-10: Hepsini sil, S1-S12 (sohbet, AskUserQuestion)
     - bulunan:: 1/1
+    - secenek:: Yalnız ETERNALCOM karantinasını sil (1,48 GB)
+    - secenek:: ETERNALCOM karantinasını + eski deneme klasörlerini (yh-wt, yh-ornek, artifacts, zip) sil
+    - secenek:: Hiçbirini silme, şimdilik raporla bırak
+    - oneri:: Yalnız ETERNALCOM karantinasını sil (1,48 GB)
+    - kanit:: kişi: 2026-12-19 K-0943 onayı; reparse_count=0; ETERNALCOM-20261210233926 (+ .json) kalıcı silindi, 2026-12-10 karantinası 0 öğe; C: boş alan 120.87 -> 121.98 GB; rapor: yol-haritasi/rapor/eko-dsk-4a-temizlik-denetimi.md
 - [x] **5** Harita geçişi [id:: eko-dsk-5] [dependsOn:: eko-dsk-1, eko-ckr-7] ^eko-dsk-5
   - kaynak:: [[F-0083 Eski düzenli projelerin haritası ROADMAP'e taşınır]]
   - efor:: sonnet-medium

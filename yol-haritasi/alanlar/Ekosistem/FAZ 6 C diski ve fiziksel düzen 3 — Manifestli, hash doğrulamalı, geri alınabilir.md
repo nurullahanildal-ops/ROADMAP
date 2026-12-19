@@ -108,7 +108,7 @@ kilometre: "[[FAZ 6 C diski ve fiziksel düzen]]"
   - karar:: K-0855
   - onay:: kişi 2026-12-10 panelden: onay
   - sorun:: S-0207
-  - bulunan:: 1/2
+  - bulunan:: 2/2
   - kanit:: dosya: yol-haritasi/rapor/eko-dsk-28-c-koku-artiklari.md · ölçüm: 10 öğe karantinada, 112 dosya, 38974936 bayt, C:\VAREZ_BACKUPS\karantina\2026-12-10, sha256 kaydı ve geri alma komutu raporda · test 45/45 tests/test_eko_tasima.py · C:\mylog.log yönetici izni ister, yerinde · kesin silme EKO-DSK-33, kişi onaylayacak
 - [x] **29** VarezSecrets güvenlik kontrolü: erişim izni ve OneDrive eşitlemesi [id:: eko-dsk-29] ^eko-dsk-29
   - kabul:: İçerik hiçbir ajan tarafından okunmaz. Kişi C:\VarezSecrets için ACL (yalnız kendi kullanıcısı) ve OneDrive/yedek eşitlemesi dışında olduğunu kontrol eder; ajan yalnız icacls çıktısı ve klasör meta verisini rapora yazar. VAREZ DECISIONS.md S7 güvenlik işiyle bağlanır.
